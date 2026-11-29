@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T16:31:48Z",
+ "updated": "2026-11-29T22:54:25Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -23,7 +23,7 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "City of Titusville",
@@ -53,7 +53,7 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 10
+   "count": 7
   },
   {
    "name": "Canaveral Port Authority",
@@ -93,34 +93,6 @@
    "category": "Family",
    "url": "https://www.visitspacecoast.com/event/holiday-lights-at-brevard-zoo/",
    "description": "Select Nights: November 20, 2026 \u2013 January 2, 2027 Event Hours: 6:00 PM \u2013 9:00 PM | Final Admission: 8:00 PM November 20 \u2013 December 12: Friday and Saturday evenings December 18 \u2013 January 2: Nightly, excluding Christmas Eve and Christmas Day Make new family memories under the glow of sparkling lights during this all-new nighttime experience. Immerse yourself in the magic of the holidays as visions ",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "49eed9ba9819193b",
-   "title": "Cocoa Beach Art Show",
-   "start": "2026-11-27T22:00:00Z",
-   "end": "2026-11-29T22:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "- Cocoa Beach FL 32932",
-   "category": "Arts",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9792",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9792",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "c9181b30797d40dd",
-   "title": "Adult Winter Camp at the Zoo",
-   "start": "2026-11-28T14:00:00Z",
-   "end": "2026-11-29T20:00:00Z",
-   "town": "Melbourne",
-   "venue": "BREVARD ZOO, 8225 N. Wickham Rd, Melbourne, FL, 32935, United States",
-   "category": "Family",
-   "url": "https://www.visitspacecoast.com/event/adult-winter-camp-at-the-zoo/",
-   "description": "It\u2019s an adult-only day camp with Brevard Zoo! Join us for a two-day nostalgic weekend filled with activities, new friends, animal experiences, and more! Go behind-the-scenes, build crafts, and experience the Zoo through a new lens. Members: $200 Nonmembers: $220",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
@@ -196,20 +168,6 @@
    "kind": "cruise"
   },
   {
-   "id": "e4f3a1cfbc2301f9",
-   "title": "Sip & Shop at Playalinda Brewing Co.",
-   "start": "2026-11-29T15:00:00Z",
-   "end": "2026-11-29T19:00:00Z",
-   "town": "Titusville",
-   "venue": "Playalinda Brewing Company, 5220 S Washington Ave, Titusville, FL, 32780, United States",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/sip-shop-market-at-playalinda-brewing-company/",
-   "description": "Our Sunday Market Sip & Shop at Playalinda Brewing Company is returning with our favorite way to Sunday Funday! We\u2019re bringing in our favorite & new incredible local vendors, live music, and yes\u2026brunch, bottomless mimosas, & more will be on the docket to help you wind down your weekend in the best way. Join us Sunday, November 29th from 10am-2pm to sip & shop your way through over 27+ local vendor",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
    "id": "46c5365ecc70da67",
    "title": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James \u201cJim\u201d A. Lovell)",
    "start": "2026-11-29T15:47:23Z",
@@ -218,24 +176,10 @@
    "venue": "Space Launch Complex 40",
    "category": "Launches",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/d74afbc7-0de5-491c-be05-4e9c31f736ac/",
-   "description": "Launch in Flight \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
+   "description": "Launch Successful \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
    "source": "Launch Library 2",
    "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
    "kind": "launch"
-  },
-  {
-   "id": "b79b9e46517b56f6",
-   "title": "Melbourne BandWorks presents Holiday Favorites",
-   "start": "2026-11-29T20:00:00Z",
-   "end": "2026-11-29T21:30:00Z",
-   "town": "Melbourne",
-   "venue": "Suntree United Methodist Church, 7400 N Wickham Rd, Melbourne, 32940, United States",
-   "category": "Music",
-   "url": "https://www.visitspacecoast.com/event/melbourne-bandworks-presents-holiday-favorites/",
-   "description": "Start off the Holiday Season with your favorite holiday selections from way back when, such as: The Chipmunk Song, Frosty the Snowman, White Christmas & Sleigh Ride, to name a few. Join us for this free concert!",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
   },
   {
    "id": "85778a8c2ff0f533",
