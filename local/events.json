@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:30:16Z",
+ "updated": "2026-11-29T00:03:47Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,7 +53,7 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 12
+   "count": 11
   },
   {
    "name": "Canaveral Port Authority",
@@ -191,20 +191,6 @@
    "category": "Family",
    "url": "https://www.visitspacecoast.com/event/adult-winter-camp-at-the-zoo/",
    "description": "It\u2019s an adult-only day camp with Brevard Zoo! Join us for a two-day nostalgic weekend filled with activities, new friends, animal experiences, and more! Go behind-the-scenes, build crafts, and experience the Zoo through a new lens. Members: $200 Nonmembers: $220",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "78207e0d91727054",
-   "title": "Cocoa Village Saturday Art Market",
-   "start": "2026-11-28T16:00:00Z",
-   "end": "2026-11-28T22:00:00Z",
-   "town": "Cocoa",
-   "venue": "MYRT THARPE SQUARE, 12 Stone St, Cocoa, FL, 32922",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/cocoa-village-saturday-art-market-2/2026-11-28/",
-   "description": "Enjoy this weekly Saturday Cocoa Village Art Market in the heart of Cocoa Village with an array of artisans. Come browse and shop original local artwork by area artists! Spend the day in Cocoa Village also visiting the many shops and eateries.",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
