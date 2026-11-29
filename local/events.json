@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:03:47Z",
+ "updated": "2026-11-29T07:31:31Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -17,19 +17,19 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "name": "City of Titusville",
@@ -53,13 +53,13 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 34
+   "count": 30
   },
   {
    "name": "Launch Library 2",
@@ -112,76 +112,6 @@
    "kind": "event"
   },
   {
-   "id": "d32660e83ba460d7",
-   "title": "Disney Treasure in port",
-   "start": "2026-11-28T11:00:00Z",
-   "end": "2026-11-28T22:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "e52605ee76901e63",
-   "title": "Harmony of the Seas in port",
-   "start": "2026-11-28T11:00:00Z",
-   "end": "2026-11-28T21:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "3cafafe9a23e55b4",
-   "title": "Carnival Mardi Gras in port",
-   "start": "2026-11-28T11:00:00Z",
-   "end": "2026-11-28T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "835c4912eeee0aa2",
-   "title": "Carnival Vista in port",
-   "start": "2026-11-28T12:00:00Z",
-   "end": "2026-11-28T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "2460ab2141476ac4",
-   "title": "Celebrity Apex in port",
-   "start": "2026-11-28T12:00:00Z",
-   "end": "2026-11-28T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
    "id": "c9181b30797d40dd",
    "title": "Adult Winter Camp at the Zoo",
    "start": "2026-11-28T14:00:00Z",
@@ -191,20 +121,6 @@
    "category": "Family",
    "url": "https://www.visitspacecoast.com/event/adult-winter-camp-at-the-zoo/",
    "description": "It\u2019s an adult-only day camp with Brevard Zoo! Join us for a two-day nostalgic weekend filled with activities, new friends, animal experiences, and more! Go behind-the-scenes, build crafts, and experience the Zoo through a new lens. Members: $200 Nonmembers: $220",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "e7145aa93c111b38",
-   "title": "11th Annual Holiday Pub Crawl Melbourne with KRAMPUS",
-   "start": "2026-11-28T22:00:00Z",
-   "end": "2026-11-29T03:00:00Z",
-   "town": "Melbourne",
-   "venue": "The Creek Saloon, 829 E New Haven Ave, Melbourne, FL, 32901, United States",
-   "category": "Arts",
-   "url": "https://www.visitspacecoast.com/event/holiday-pub-crawl-downtown-melbourne/",
-   "description": "11th Annual Holiday Pub Crawl Melbourne with KRAMPUS, Sat, Nov. 28, 5 pm. Themes are Santa, Elves, Goblins, Naughty Children, Pirates, Fantasy, Viking, Heroes, Faires, Trolls, Knights, Princes & Princesses, Celtic, Fooles, Heroes, and of course, KRAMPUS! All are welcome! Costume Contests! Starts at The Creek, 829 E. New Haven Avenue, Melbourne, FL 32901.",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
@@ -919,6 +835,48 @@
    "category": "Family",
    "url": "https://www.titusville.com/calendar.aspx?EID=2416",
    "description": "https://www.titusville.com/calendar.aspx?EID=2416",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "8fb097bac95a0bd8",
+   "title": "Coffee with the City Manager",
+   "start": "2026-12-08T14:00:00Z",
+   "end": "2026-12-08T15:00:00Z",
+   "town": "Cocoa Beach",
+   "venue": "Cocoa Beach Country Club - Open to the Public - 5000 Tom Warriner Blvd Cocoa Beach FL 32931",
+   "category": "Outdoors",
+   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9607",
+   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9607",
+   "source": "City of Cocoa Beach",
+   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "8b0e8a9cc02909ed",
+   "title": "Odyssey of the Seas in port",
+   "start": "2026-12-08T18:00:00Z",
+   "end": "2026-12-09T01:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "220b93db33fb9a6e",
+   "title": "Community Redevelopment Agency",
+   "start": "2026-12-08T22:30:00Z",
+   "end": "2026-12-08T23:30:00Z",
+   "town": "Titusville",
+   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=2374",
+   "description": "https://www.titusville.com/calendar.aspx?EID=2374",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
    "kind": "event"
