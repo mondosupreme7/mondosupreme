@@ -269,13 +269,16 @@ body.home-page .gb-box{margin-top:4px}
   .home-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
 @media (max-height:720px) and (max-width:900px){
-  body.home-page main.wrap{padding-top:4px;padding-bottom:8px}
-  .home-apps{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px;margin-bottom:6px}
-  .home-app{gap:2px}
-  .home-app .app-tile{width:40px;height:40px}
-  .home-label{font-size:11px;letter-spacing:-.02em}
-  .home-chip,.home-row{min-height:44px;padding:4px 8px}
+  body.home-page main.wrap{padding-top:0;padding-bottom:8px}
+  .home-brief,.today-card{margin-bottom:0}
+  .home-apps{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 4px;margin-bottom:0}
+  .home-app{gap:0;min-height:44px}
+  .home-app .app-tile{width:28px;height:28px}
+  .home-label{font-size:11px;line-height:1;letter-spacing:-.02em}
+  .home-list{gap:0}
+  .home-chip,.home-row{min-height:44px;padding:2px 8px}
   .home-now,.home-chips,.home-stock{margin-bottom:8px}
+  html[data-theme="retro"] body.home-page .ticker-track p{padding-top:2px;padding-bottom:2px}
   html[data-page-scale="125"] body.home-page main.wrap{padding-top:2px}
   html[data-page-scale="125"] .home-apps{gap:4px 4px;margin-bottom:4px}
   html[data-page-scale="125"] .home-app{gap:2px}
