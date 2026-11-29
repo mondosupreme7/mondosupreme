@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T02:41:52-05:00",
+  "updatedAt": "2026-11-29T02:19:30-05:00",
   "sleeve": {
     "start": "2026-11-21",
     "equity": 1000,
@@ -20,13 +20,13 @@
     "Daily marks at the 00:00 UTC close."
   ],
   "watchlist": [
-    {"symbol": "BTC", "name": "Bitcoin", "price": 59866.37, "chg30d": -26, "vs200d": -17, "ma200": 71810.93, "note": ""},
-    {"symbol": "ETH", "name": "Ethereum", "price": 1661.08, "chg30d": -30, "vs200d": -21, "ma200": 2106.24, "note": ""},
-    {"symbol": "SOL", "name": "Solana", "price": 71.58, "chg30d": -30, "vs200d": -18, "ma200": 87.76, "note": ""},
-    {"symbol": "XRP", "name": "XRP", "price": 0.948, "chg30d": -28, "vs200d": -23, "ma200": 1.23, "note": ""},
-    {"symbol": "ADA", "name": "Cardano", "price": 0.1483, "chg30d": -28, "vs200d": -25, "ma200": 0.1972, "note": ""},
-    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.0577, "chg30d": -28, "vs200d": -29, "ma200": 0.081, "note": ""},
-    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.000003691153775475447, "chg30d": -26, "vs200d": -25, "ma200": 0.00000489926475443, "note": ""},
-    {"symbol": "CC", "name": "Canton Coin", "price": 0.0742, "chg30d": -26, "vs200d": -39, "ma200": 0.1209, "note": "under the $20M volume minimum."}
+    {"symbol": "BTC", "name": "Bitcoin", "price": 59321.42, "chg30d": -24, "vs200d": -17, "ma200": 71705.15, "note": ""},
+    {"symbol": "ETH", "name": "Ethereum", "price": 1645.99, "chg30d": -27, "vs200d": -22, "ma200": 2103.09, "note": ""},
+    {"symbol": "SOL", "name": "Solana", "price": 70.46, "chg30d": -26, "vs200d": -20, "ma200": 87.64, "note": ""},
+    {"symbol": "XRP", "name": "XRP", "price": 0.939, "chg30d": -24, "vs200d": -23, "ma200": 1.22, "note": ""},
+    {"symbol": "ADA", "name": "Cardano", "price": 0.1456, "chg30d": -23, "vs200d": -26, "ma200": 0.1966, "note": ""},
+    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.0567, "chg30d": -25, "vs200d": -30, "ma200": 0.0808, "note": ""},
+    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.0000035608812669055427, "chg30d": -23, "vs200d": -27, "ma200": 0.000004885009527976, "note": ""},
+    {"symbol": "CC", "name": "Canton Coin", "price": 0.0742, "chg30d": -21, "vs200d": -38, "ma200": 0.1205, "note": "under the $20M volume minimum."}
   ]
 }
