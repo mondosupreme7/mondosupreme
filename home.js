@@ -369,9 +369,6 @@
       change.textContent = signedPct(row.dayChange);
       line.appendChild(change);
     }
-    if (typeof row.entryLow === 'number' && typeof row.entryHigh === 'number') {
-      line.appendChild(document.createTextNode(' · Buy ' + row.entryLow.toFixed(2) + '–' + row.entryHigh.toFixed(2)));
-    }
     var link = line.closest('a');
     if (link) link.setAttribute('aria-label', 'Top stock. ' + line.textContent);
   }
