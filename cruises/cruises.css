@@ -131,3 +131,7 @@ html[data-theme="dark"] .popup-pick,html[data-theme="harbor"] .popup-pick{backgr
  .hero{padding:28px 0 12px}
  #map{height:min((36svh / var(--page-scale, 1)),340px);min-height:240px}
 }
+html[data-theme="light"] #countCaption,
+html[data-theme="light"] .count-form label,
+html[data-theme="warm"] #countCaption,
+html[data-theme="warm"] .count-form label{color:#14532d !important}
