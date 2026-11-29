@@ -21,3 +21,8 @@
 .sight-list li{background:#fff;border-bottom:1px dashed #000080;padding:6px 0;list-style:none}
 .note{background:#ffff99;border:2px solid #000;padding:8px;font-weight:700}
 .status-line{font:700 13px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace}
+html[data-theme="light"] .lcd,
+html[data-theme="light"] .lcd small,
+html[data-theme="warm"] .lcd,
+html[data-theme="warm"] .lcd small{color:#14532d !important}
+html[data-theme="retro"] .lcd{color:#86efac !important}
