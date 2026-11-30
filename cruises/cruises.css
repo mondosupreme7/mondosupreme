@@ -56,6 +56,7 @@ html[data-theme] .ship-map h2{background:transparent;color:var(--ink)}
 .toolbar input,.toolbar select{font-size:16px}
 .toolbar .btn{min-height:44px}
 .result-count{margin:-8px 0 12px;color:var(--muted);font-size:.9rem}
+p.result-count,.credits p,.credits li{color:var(--ink-muted, var(--muted))}
 .ship-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
 .ship{display:block;width:100%;text-align:left;background:#fff;border:3px ridge #dfdfdf;padding:14px 16px;box-shadow:none;cursor:pointer;font:inherit;color:#111827;min-height:44px}
 .ship.is-selected{border-style:inset}
@@ -64,10 +65,10 @@ html[data-theme] .ship-map h2{background:transparent;color:var(--ink)}
 .ship-line,.ship .meta{display:block;margin-top:3px}
 .ship .is-stale{color:#8a4b12}
 #map,.ship-marker,.leaflet-container{filter:none;animation:none}
-.credits{color:var(--muted);font-size:.88rem;margin:0 0 28px}
-.credits h2{font-size:1.15rem;color:var(--ink);margin:0 0 6px}
+.credits{color:var(--ink-muted, var(--muted));font-size:.88rem;margin:0 0 28px}
 .credits ul{padding-left:1.1rem}
-.credits a{color:var(--accent)}
+#credits h2{font-size:1.15rem;color:var(--ink);margin:0 0 6px}
+#credits a{color:var(--ink)}
 .leaflet-popup.ship-callout{max-width:240px}
 .leaflet-popup.ship-callout .leaflet-popup-content-wrapper{background:var(--paper,#fff);color:var(--ink,#0f172a);border-radius:12px;border:1px solid var(--line,#e2e8f0);box-shadow:0 8px 20px rgba(15,23,42,.16)}
 .leaflet-popup.ship-callout .leaflet-popup-tip{background:var(--paper,#fff);border:1px solid var(--line,#e2e8f0)}
@@ -92,6 +93,7 @@ html[data-theme="dark"] .popup-pick,html[data-theme="harbor"] .popup-pick{backgr
 .leaflet-overlay-pane svg path.leaflet-interactive{pointer-events:none}
 .deals{background:#ffffcc;color:#111827;border:4px ridge #000080;padding:12px;margin:0 0 16px}
 .deals-kicker{margin:0;font:700 12px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;letter-spacing:.08em;color:#111827;text-transform:uppercase}
+.deals .deals-kicker{color:var(--ink)}
 .deals h2{margin:4px 0 6px;color:#111827;font:700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif}
 .deals-lead,.deals-fresh,.deals-note,.deals-count{margin:0 0 8px}
 .deals-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 8px}
