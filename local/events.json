@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:16:34Z",
+ "updated": "2026-11-30T16:15:00Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -17,19 +17,19 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "City of Titusville",
@@ -53,19 +53,19 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 7
+   "count": 8
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 30
+   "count": 27
   },
   {
    "name": "Launch Library 2",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?location__ids=12,27&limit=20",
    "ok": true,
-   "count": 2
+   "count": 1
   }
  ],
  "events": [
@@ -96,90 +96,6 @@
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
-  },
-  {
-   "id": "05192f7742ba19fe",
-   "title": "Disney Fantasy in port",
-   "start": "2026-11-29T11:00:00Z",
-   "end": "2026-11-29T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "be10507798e9ca82",
-   "title": "Star of the Seas in port",
-   "start": "2026-11-29T11:00:00Z",
-   "end": "2026-11-29T21:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "f110aca52a3f604e",
-   "title": "Carnival Venezia in port",
-   "start": "2026-11-29T11:00:00Z",
-   "end": "2026-11-29T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "b36fdd9206d572ba",
-   "title": "Sky Princess in port",
-   "start": "2026-11-29T12:00:00Z",
-   "end": "2026-11-29T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "6829f980b35ce10f",
-   "title": "Norwegian Epic in port",
-   "start": "2026-11-29T12:00:00Z",
-   "end": "2026-11-29T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "46c5365ecc70da67",
-   "title": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James \u201cJim\u201d A. Lovell)",
-   "start": "2026-11-29T15:47:23Z",
-   "end": "2026-11-29T16:47:23Z",
-   "town": "Port Canaveral",
-   "venue": "Space Launch Complex 40",
-   "category": "Launches",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/d74afbc7-0de5-491c-be05-4e9c31f736ac/",
-   "description": "Launch Successful \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
-   "source": "Launch Library 2",
-   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
-   "kind": "launch"
   },
   {
    "id": "85778a8c2ff0f533",
@@ -823,6 +739,76 @@
    "description": "https://www.titusville.com/calendar.aspx?EID=2374",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "ef731064a1b1c038",
+   "title": "Disney Fantasy in port",
+   "start": "2026-12-09T11:00:00Z",
+   "end": "2026-12-09T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "f366631f560ef2b2",
+   "title": "Tornado Hazards: Science and Preparedness",
+   "start": "2026-12-09T13:00:00Z",
+   "end": "2026-12-09T22:00:00Z",
+   "town": "Cocoa Beach",
+   "venue": "City Hall > Community Room - 2 S Orlando Ave 1st Floor Cocoa Beach FL 32931",
+   "category": "Outdoors",
+   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9803",
+   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9803",
+   "source": "City of Cocoa Beach",
+   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "e25f9e208f6b2938",
+   "title": "Norwegian Getaway in port",
+   "start": "2026-12-09T22:00:00Z",
+   "end": "2026-12-10T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "0fac2c96a453bf69",
+   "title": "Titusville Environmental Commission (Cancelled)",
+   "start": "2026-12-09T22:30:00Z",
+   "end": "2026-12-10T04:59:59Z",
+   "town": "Titusville",
+   "venue": "- 555 South Washington Avenue 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=3123",
+   "description": "https://www.titusville.com/calendar.aspx?EID=3123",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "bedcd94c7cb9f2b2",
+   "title": "Melbourne BandWorks presents Soundtracks of the Season with Signature Winds",
+   "start": "2026-12-10T00:00:00Z",
+   "end": "2026-12-11T02:00:00Z",
+   "town": "Melbourne",
+   "venue": "MELBOURNE AUDITORIUM, 625 E Hibiscus Blvd 32901, Melbourne, FL, 32901",
+   "category": "Music",
+   "url": "https://www.visitspacecoast.com/event/melbourne-bandworks-presents-soundtracks-of-the-season-with-signature-winds/",
+   "description": "Nothing captures the magic of the holidays quite like the glow of a classic film and a familiar melody. This year, the Signature Winds (formerly known as the MMB Concert Band) invite you to step out of the \u201ccold\u201d and into the cinema for Soundtracks of the Season. We\u2019re bringing your favorite holiday movie moments to life, from the whimsical spirit of The Polar Express to the timeless charm of Meet",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
   }
  ]
