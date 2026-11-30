@@ -64,8 +64,8 @@
 
   function swotDir() {
     var path = window.location.pathname || '';
-    var inPaper = path.indexOf('/paper/') !== -1 || /\/paper$/.test(path);
-    return inPaper ? '../swot/' : 'swot/';
+    var nested = path.indexOf('/paper/') !== -1 || path.indexOf('/challenge/') !== -1 || /\/paper$/.test(path) || /\/challenge$/.test(path);
+    return nested ? '../swot/' : 'swot/';
   }
 
   function fileUrl(ticker) {
