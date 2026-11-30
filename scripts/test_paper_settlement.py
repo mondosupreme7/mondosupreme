@@ -192,6 +192,47 @@ class PaperSettlementTest(unittest.TestCase):
             ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"],
         )
 
+    def test_early_close_stamp_is_five_minutes_after_the_one_oclock_close(self):
+        self.assertEqual(settle.nyse_early_closes(2026), {
+            date(2026, 11, 27),
+            date(2026, 12, 24),
+        })
+        self.assertEqual(settle.nyse_early_closes(2027), {
+            date(2027, 11, 26),
+        })
+        self.assertEqual(settle.nyse_early_closes(2028), {
+            date(2028, 7, 3),
+            date(2028, 11, 24),
+        })
+        self.assertNotIn(date(2026, 7, 2), settle.nyse_early_closes(2026))
+        self.assertNotIn(date(2027, 7, 2), settle.nyse_early_closes(2027))
+        self.assertTrue(settle.is_nyse_session(date(2026, 7, 2)))
+        self.assertTrue(settle.is_nyse_session(date(2027, 7, 2)))
+        self.assertIn(date(2027, 12, 24), settle.nyse_closures(2027))
+        self.assertNotIn(date(2027, 12, 24), settle.nyse_early_closes(2027))
+        self.assertFalse(settle.is_nyse_session(date(2027, 12, 24)))
+        self.assertEqual(settle.session_stamp(date(2026, 11, 27)), "2026-11-27T13:05:00-05:00")
+        self.assertEqual(settle.session_stamp(date(2026, 12, 24)), "2026-12-24T13:05:00-05:00")
+        self.assertEqual(settle.session_stamp(date(2026, 7, 2)), "2026-07-02T16:05:00-04:00")
+        self.assertEqual(settle.session_stamp(date(2027, 7, 2)), "2027-07-02T16:05:00-04:00")
+        self.assertEqual(settle.session_stamp(date(2027, 11, 26)), "2027-11-26T13:05:00-05:00")
+        self.assertEqual(settle.session_stamp(date(2028, 7, 3)), "2028-07-03T13:05:00-04:00")
+        self.assertEqual(settle.session_stamp(date(2026, 11, 25)), "2026-11-25T16:05:00-05:00")
+
+        book = self.book()
+        book["workingOrders"][0]["firstEligibleSession"] = "2026-11-27"
+        updated, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-27": quiet("2026-11-27")}},
+            at("2026-11-27T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-27"])
+        self.assertEqual(updated["balances"]["asOf"], "2026-11-27T13:05:00-05:00")
+        marks = [event for event in updated["events"] if event["type"] == "mark"]
+        self.assertEqual([event["at"] for event in marks], ["2026-11-27T13:05:00-05:00"])
+        self.assertEqual(updated["balances"]["cash"], 1000)
+        self.assertEqual(updated["balances"]["equity"], 1000)
+
     def test_schedule_gate_is_dst_safe(self):
         book = self.book()
         winter_early = at("2026-11-11T20:30:00+00:00")
