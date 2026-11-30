@@ -1,3 +1,4 @@
+document.documentElement.classList.add('cab-root');
 /* Needlewake — a glass needle in a field of spinning shards. Vector lines and synth live in this file. */
 (function () {
   'use strict';

@@ -1,3 +1,4 @@
+document.documentElement.classList.add('cab-root');
 /* Saltflare — a night-marsh formation shooter. Pixel art and synth live in this file. */
 (function () {
   'use strict';
