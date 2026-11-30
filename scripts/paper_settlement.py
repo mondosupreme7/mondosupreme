@@ -16,12 +16,17 @@ Sessions
     session when the NYSE is open: Veterans Day 2026-11-11 is a session, and
     so is Columbus Day. Early closes (1:00 p.m.) are sessions; the daily bar
     is still the regular-session OHLC.
-    The published NYSE calendar for 2026-2028 is the source for closures.
+    The published NYSE calendar for 2026-2028 is the source for closures and
+    for 1:00 p.m. early closes. Those early closes are the Friday after
+    Thanksgiving, July 3 when that weekday is not itself closed, and
+    December 24 when that weekday is not itself closed. July 2 is a full
+    session in 2026 and 2027. December 24, 2027 is the Christmas closure.
     When January 1 falls on Saturday, NYSE does not close the Friday before
     (the published 2028 rule). Other fixed holidays move to Friday when they
     fall on Saturday and to Monday when they fall on Sunday.
     A session is settleable only at or after 16:30 America/New_York on that
-    date. The cash session ends at 16:00; 16:30 leaves room for the daily bar.
+    date. A regular cash session ends at 16:00 and an early close ends at
+    13:00; 16:30 leaves room for the daily bar on either day.
     Holidays are skipped and do not count toward a fill window or a time stop.
     If the chart request fails, or a symbol that must be settled has no usable
     OHLC on a session being settled, the run stops and does not write the
@@ -64,8 +69,9 @@ Exits (open longs)
 
 Marks and accounting
     Append one mark for each settled session, after that session's fills,
-    exits, and expiries. Timestamps are 16:05 America/New_York on the session
-    date, with that date's EST or EDT offset.
+    exits, and expiries. Timestamps are five minutes after that session's
+    cash close: 16:05 on a regular session and 13:05 on a 1:00 p.m. early
+    close, America/New_York, with that date's EST or EDT offset.
     A flat book is still marked. When no order is working and no position is
     open, each later completed session gets a cash mark. Nothing is in play,
     so no quote is fetched. The run starts at the session after the last
@@ -126,9 +132,10 @@ CHART = (
     "?range=1y&interval=1d&includePrePost=false"
 )
 UA = "MondosupremeStocks/1.0 (+https://mondosupreme.com/stocks/)"
+REGULAR_CLOSE_MINUTES = 16 * 60
+EARLY_CLOSE_MINUTES = 13 * 60
+MARK_LAG_MINUTES = 5
 CLOSE_MINUTES = 16 * 60 + 30
-MARK_HOUR = 16
-MARK_MINUTE = 5
 TERMINAL = {"filled", "partial", "canceled", "cancelled", "expired", "rejected", "closed"}
 CENT = Decimal("0.01")
 PENNY = Decimal("1")
@@ -164,7 +171,9 @@ def parse_day(value):
 
 
 def session_stamp(day):
-    moment = datetime(day.year, day.month, day.day, MARK_HOUR, MARK_MINUTE, tzinfo=EASTERN)
+    minutes = cash_close_minutes(day) + MARK_LAG_MINUTES
+    hour, minute = divmod(minutes, 60)
+    moment = datetime(day.year, day.month, day.day, hour, minute, tzinfo=EASTERN)
     return moment.isoformat(timespec="seconds")
 
 
@@ -311,6 +320,30 @@ def nyse_closures(year):
     closed.add(nth_weekday(year, 11, 3, 4))
     closed.add(observed_fixed(year, 12, 25))
     return closed
+
+
+def nyse_early_closes(year):
+    """1:00 p.m. Eastern early closes. These days stay sessions.
+
+    The published NYSE calendar for 2026-2028 names 2026-11-27, 2026-12-24,
+    2027-11-26, 2028-07-03, and 2028-11-24. July 2 is a regular session in
+    2026 and 2027, because the Independence Day closures are 2026-07-03 and
+    2027-07-05. December 24, 2027 is a full closure, not an early close.
+    """
+    closed = nyse_closures(year)
+    friday_after_thanksgiving = nth_weekday(year, 11, 3, 4) + timedelta(days=1)
+    candidates = (
+        friday_after_thanksgiving,
+        date(year, 7, 3),
+        date(year, 12, 24),
+    )
+    return {day for day in candidates if day.weekday() < 5 and day not in closed}
+
+
+def cash_close_minutes(day):
+    if day in nyse_early_closes(day.year):
+        return EARLY_CLOSE_MINUTES
+    return REGULAR_CLOSE_MINUTES
 
 
 def is_nyse_session(day):
