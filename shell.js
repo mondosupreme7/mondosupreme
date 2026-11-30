@@ -945,11 +945,17 @@
     links.className = 'studio-links';
     links.setAttribute('aria-label', 'Primary');
     links.setAttribute('data-shared-nav', 'links');
-    NAV.forEach(function (item) {
+    [
+      ['Home', '/'],
+      ['Recipes', '/recipes/'],
+      ['Stocks', '/stocks/'],
+      ['Weather', '/weather/'],
+      ['Search', '/search/']
+    ].forEach(function (pair) {
       var a = document.createElement('a');
-      a.href = item.href;
-      a.textContent = item.title;
-      if (isCurrent(item.href)) a.setAttribute('aria-current', 'page');
+      a.href = pair[1];
+      a.textContent = pair[0];
+      if (isCurrent(pair[1])) a.setAttribute('aria-current', 'page');
       links.appendChild(a);
     });
     var start = document.createElement('button');

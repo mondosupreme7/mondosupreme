@@ -25,11 +25,11 @@
 <link rel="stylesheet" href="/recipes/styles.css?v=9">
 <link rel="stylesheet" href="/retro.css?v=3">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
-<link rel="stylesheet" href="/shell.css?v=18">
-<link rel="stylesheet" href="stocks.css?v=23">
+<link rel="stylesheet" href="/shell.css?v=19">
+<link rel="stylesheet" href="stocks.css?v=24">
 <link rel="stylesheet" href="/readable.css?v=19">
-<link rel="stylesheet" href="paper/paper.css?v=10">
-<link rel="stylesheet" href="swot.css?v=2">
+<link rel="stylesheet" href="paper/paper.css?v=11">
+<link rel="stylesheet" href="swot.css?v=3">
 </head>
 <body>
 <div class="ticker quote-tape" aria-hidden="true"><div class="ticker-track" id="tapeTrack"></div></div>
@@ -42,6 +42,7 @@
  <div class="hero quote-hero">
   <h1>Stocks</h1>
   <p class="hero-sub">Oversold research and swing setups</p>
+  <p class="paper-only">Paper only. Not financial advice.</p>
   <p class="paper-regime" id="paperRegime">No new trades: SPY is 0.3% under its 200-day.</p>
   <a class="paper-strip" href="/stocks/challenge/">
    <span class="paper-kicker">Paper challenge</span>
@@ -50,10 +51,9 @@
   </a>
   <a class="paper-strip" href="/stocks/crypto/">
    <span class="paper-eq">Paper crypto</span>
-   <span class="paper-meta">Simulated $1,000 crypto book. Paper only.</span>
+   <span class="paper-meta">Simulated $1,000 crypto book.</span>
    <span class="paper-go">Open paper crypto</span>
   </a>
-  <p>The wide list is an oversold research screen. Only a name that passes the swing rules is a swing candidate, the top stock to watch, or a journal entry. A card uses the latest daily bars and, when a sheet comes back, fundamentals as notes. A separate collapsed list further down repeats that screen for names under $3 or under $2 million a day, above a $0.50 and $250,000 floor. That list is research only and is not part of the paper swing book. Informational only, not financial advice.</p>
  </div>
  <details class="rules-card" id="swingRules">
   <summary>Swing Trading Rules</summary>
@@ -71,13 +71,11 @@
    <li id="rule-11">No emotional, FOMO, or revenge trades.</li>
    <li id="rule-12">Journal and review every trade.</li>
   </ol>
-  <p class="rules-foot">The other swing rules stay as they are. General education, not financial advice.</p>
  </details>
  <div class="quote-main">
  <p id="fresh" class="quote-fresh" aria-busy="true">Loading the screener…</p>
  <section id="swingWatch" class="swing-watch" hidden>
   <h2>Top stock to watch</h2>
-  <p id="swingEmpty" class="swing-empty" hidden>No name passes the swing rules on this pass.</p>
   <button type="button" id="swingOpen" class="swing-card">
    <span class="swing-line">
     <span id="swingSymbol" class="swing-symbol"></span>
@@ -89,7 +87,6 @@
    <span id="swingVerdict" class="swing-verdict"></span>
   </button>
   <div id="swingSwot" class="swot-slot"></div>
-  <p class="swing-note">Not financial advice.</p>
  </section>
  <div class="quote-tools">
   <label>Sort
@@ -136,7 +133,7 @@
    <span class="research-title">Low-price &amp; thin-volume watch (research only)</span>
    <span id="thinCount" class="research-count"></span>
   </summary>
-  <p id="thinWarn" class="thin-warn">Wide spreads, gaps, and slippage. These names are never eligible for the paper swing book. Informational only, not financial advice.</p>
+  <p id="thinWarn" class="thin-warn">Wide spreads, gaps, and slippage. These names are never eligible for the paper swing book.</p>
   <p id="thinNote" class="research-note"></p>
   <ul id="thinRows" class="research-list"></ul>
   <button type="button" id="thinMore" class="btn stocks-more" hidden>Show 25 more</button>
@@ -193,23 +190,22 @@
   <ul id="watchList" class="watch-list"></ul>
   <button id="watchMore" class="btn stocks-more" type="button" hidden>Show 25 more</button>
  </section>
- <p class="quote-disclaimer">Informational only, not financial advice and not a recommendation to buy or sell. The research list is an oversold screen. A swing candidate is a name that passed the stricter swing rules. The low-price and thin-volume watch is a separate research list. It is not a swing candidate and it is not eligible for the paper swing book. Prices are delayed daily closes. Fundamentals come from Yahoo's quote summary when that request succeeds, and otherwise from Nasdaq's public quote, financials, analyst targets, and earnings calendar.</p>
  </div>
  </div>
 </main>
-<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme.com · Not financial advice. · <a href="/">Home</a> · <a href="/recipes/">Recipes</a> · <a href="/daily-recipe/">Recipe TV</a> · <a href="/cruises/">Cruises</a> · <a href="/weather/">Weather</a> · <a href="/wordle/">Wordle</a> · <a href="/search/">Search</a> · <a href="/stocks/">Stocks</a> · <a href="/stocks/crypto/">Paper crypto</a> · <a href="/wiki/">Wiki</a> · <a href="/board/">Paint</a> · <a href="/chat/">Chat</a> · <a href="/arcade/">Arcade</a> · <a href="/pet/">Pet</a> · <a href="/forum/">Forum</a> · <a href="/market/">Market</a> · <a href="/8ball/">8-Ball</a> · <a href="/mmo/">MMO</a> · <a href="/fps/" aria-label="Half Strike Fortress">Half Strike Fortress</a> · <a href="/escape/" aria-label="Cinderlatch">Cinderlatch</a></div></footer>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme.com · Paper only, not financial advice. · <a href="/">Home</a> · <a href="/recipes/">Recipes</a> · <a href="/daily-recipe/">Recipe TV</a> · <a href="/cruises/">Cruises</a> · <a href="/weather/">Weather</a> · <a href="/wordle/">Wordle</a> · <a href="/search/">Search</a> · <a href="/stocks/">Stocks</a> · <a href="/stocks/crypto/">Paper crypto</a> · <a href="/wiki/">Wiki</a> · <a href="/board/">Paint</a> · <a href="/chat/">Chat</a> · <a href="/arcade/">Arcade</a> · <a href="/pet/">Pet</a> · <a href="/forum/">Forum</a> · <a href="/market/">Market</a> · <a href="/8ball/">8-Ball</a> · <a href="/mmo/">MMO</a> · <a href="/fps/" aria-label="Half Strike Fortress">Half Strike Fortress</a> · <a href="/escape/" aria-label="Cinderlatch">Cinderlatch</a></div></footer>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
 <script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
 <script src="/board/vendor/firebase/firebase-database-compat.js"></script>
 <script src="/board/config.js"></script>
-<script src="swot.js?v=3"></script>
-<script src="stocks.js?v=27"></script>
+<script src="swot.js?v=4"></script>
+<script src="stocks.js?v=28"></script>
 <script src="paper/paper.js?v=15"></script>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=5"></script>
-<script src="/shell.js?v=22"></script>
+<script src="/shell.js?v=23"></script>
 <script src="/backup.js"></script>
 </body>
 </html>
