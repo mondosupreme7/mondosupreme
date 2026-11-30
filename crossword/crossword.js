@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const KEY = 'mondosupreme.crossword.v1';
+const FULL_MSG = 'Every square is filled, but something is off. Try Check.';
 const PUZZLES = [
   {
     id: 'cook', title: 'Culinary',
@@ -106,6 +107,7 @@ function paintGrid() {
         input.value = letters[r * 5 + c] || '';
         input.addEventListener('focus', () => { active = r * 5 + c; markWord(); });
         input.addEventListener('pointerdown', () => { if (document.activeElement === input) toggleDir(); });
+        input.addEventListener('beforeinput', e => openForLetter(e, input));
         input.addEventListener('input', () => onType(input));
         input.addEventListener('keydown', e => onKey(e, input));
         wrap.appendChild(input);
@@ -200,6 +202,77 @@ function ensureClock() {
   tickClock();
   clockTimer = setInterval(tickClock, 250);
 }
+function clueRun() {
+  const run = [];
+  puzzle.across.forEach(clue => run.push([clue[0], 'across']));
+  puzzle.down.forEach(clue => run.push([clue[0], 'down']));
+  return run;
+}
+function clueStart(nums, n) {
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) if (nums[r][c] === n) return r * 5 + c;
+  }
+  return -1;
+}
+function nextHole(index) {
+  const run = clueRun();
+  if (!run.length) return null;
+  const nums = numbers();
+  const span = wordCells(index, dir);
+  const origin = span.length ? span[0] : index;
+  const n = nums[Math.floor(origin / 5)][origin % 5];
+  let at = -1;
+  for (let i = 0; i < run.length; i++) {
+    if (run[i][0] === n && run[i][1] === dir) { at = i; break; }
+  }
+  for (let step = 1; step <= run.length; step++) {
+    const clue = run[(at + step) % run.length];
+    const start = clueStart(nums, clue[0]);
+    if (start < 0) continue;
+    const cells = wordCells(start, clue[1]);
+    for (let k = 0; k < cells.length; k++) {
+      if (!letters[cells[k]]) return { index: cells[k], dir: clue[1] };
+    }
+  }
+  return null;
+}
+function advanceTyped(index) {
+  const span = wordCells(index, dir);
+  const pos = span.indexOf(index);
+  if (pos < 0) return;
+  for (let k = pos + 1; k < span.length; k++) {
+    if (!letters[span[k]]) { focusIndex(span[k]); return; }
+  }
+  const next = nextHole(index);
+  if (!next) return;
+  dir = next.dir;
+  focusIndex(next.index);
+}
+function gridFull() {
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      if (puzzle.grid[r][c] === '#') continue;
+      if (!letters[r * 5 + c]) return false;
+    }
+  }
+  return true;
+}
+function noteFill() {
+  const el = $('#msg');
+  if (!el || gridDone) return;
+  if (!solved() && gridFull()) {
+    el.textContent = FULL_MSG;
+    return;
+  }
+  if (el.textContent !== FULL_MSG) return;
+  el.textContent = gridRevealed ? 'Revealed. The streak stays with a solve you typed.' : '';
+}
+function openForLetter(e, input) {
+  if (gridDone || e.isComposing) return;
+  if (e.inputType !== 'insertText' && e.inputType !== 'insertReplacementText') return;
+  if (!e.data || !/^[a-zA-Z]$/.test(e.data)) return;
+  if (input.value) input.value = '';
+}
 function onType(input) {
   if (gridDone) return;
   ensureClock();
@@ -207,13 +280,12 @@ function onType(input) {
   letters[i] = (input.value || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
   input.value = letters[i];
   input.parentNode.classList.remove('bad', 'good');
-  const span = wordCells(i, dir);
-  const pos = span.indexOf(i);
-  if (letters[i] && pos >= 0 && pos < span.length - 1) focusIndex(span[pos + 1]);
+  if (letters[i]) advanceTyped(i);
   saveState.letters = letters;
   saveState.puzzle = puzzle.id;
   writeState();
   if (!gridRevealed && saveState.revealed !== dayStamp() && solved()) finishGrid();
+  noteFill();
 }
 function onKey(e, input) {
   const i = Number(input.dataset.i);
@@ -338,7 +410,11 @@ function setPuzzle(next, keep) {
   paintGrid();
   paintClues();
   markWord();
-  $('#msg').textContent = gridDone ? 'Filled.' : (gridRevealed ? 'Revealed. The streak stays with a solve you typed.' : 'Type a letter. The highlight shows the Across or Down word.');
+  let status = 'Type a letter. The highlight shows the Across or Down word.';
+  if (gridDone) status = 'Filled.';
+  else if (gridRevealed) status = 'Revealed. The streak stays with a solve you typed.';
+  else if (gridFull() && !solved()) status = FULL_MSG;
+  $('#msg').textContent = status;
 }
 function paintArchives() {
   const host = $('#archives');
