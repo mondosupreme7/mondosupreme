@@ -1747,8 +1747,17 @@
       player.x = player.x;
       player.y = player.y;
     } else {
+      var marshal = null;
+      var si;
+      for (si = 0; si < ents.length; si++) {
+        if (ents[si].giver === 'marshal') { marshal = ents[si]; break; }
+      }
       player.x = world.start.x;
       player.y = world.start.y;
+      if (marshal && !solid(marshal.x - TILE, marshal.y)) {
+        player.x = marshal.x - TILE;
+        player.y = marshal.y;
+      }
     }
     if (!realmLive) placeBots();
     syncViewport();

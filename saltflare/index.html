@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="cab-root">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -28,23 +28,6 @@
 <link rel="stylesheet" href="/shell.css?v=14">
 <link rel="stylesheet" href="/readable.css?v=19">
 <link rel="stylesheet" href="saltflare.css?v=2">
-<script>
-(function () {
-  document.documentElement.classList.add('cab-root');
-  function fit() {
-    var vv = window.visualViewport;
-    var root = document.documentElement;
-    root.style.setProperty('--vv-top', ((vv && vv.offsetTop) || 0) + 'px');
-    root.style.setProperty('--vv-h', ((vv && vv.height) || window.innerHeight) + 'px');
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fit);
-    window.visualViewport.addEventListener('scroll', fit);
-  }
-})();
-</script>
 </head>
 <body class="cab salt-page">
 <div class="ticker"><div class="ticker-track">
@@ -112,6 +95,6 @@
 <script src="/era.js"></script>
 <script src="/members.js?v=5"></script>
 <script src="/shell.js?v=20"></script>
-<script src="saltflare.js?v=2"></script>
+<script src="saltflare.js?v=3"></script>
 </body>
 </html>
