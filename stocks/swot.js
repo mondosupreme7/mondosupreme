@@ -64,8 +64,8 @@
 
   function swotDir() {
     var path = window.location.pathname || '';
-    var inPaper = path.indexOf('/paper/') !== -1 || /\/paper$/.test(path);
-    return inPaper ? '../swot/' : 'swot/';
+    var nested = path.indexOf('/paper/') !== -1 || path.indexOf('/challenge/') !== -1 || /\/paper$/.test(path) || /\/challenge$/.test(path);
+    return nested ? '../swot/' : 'swot/';
   }
 
   function fileUrl(ticker) {
@@ -145,11 +145,18 @@
 
     var grid = el('div', 'swot-grid');
     QUADS.forEach(function (quad) {
+      var raw = data[quad[1]];
+      if (!Array.isArray(raw)) return;
+      var items = [];
+      raw.forEach(function (item) {
+        if (typeof item === 'string' && item.trim()) items.push(item.trim());
+      });
+      if (!items.length) return;
       var section = el('section', 'swot-quad ' + quad[2]);
       section.appendChild(el(level, '', quad[0]));
       var list = document.createElement('ul');
-      data[quad[1]].forEach(function (item) {
-        list.appendChild(el('li', '', item.trim()));
+      items.forEach(function (item) {
+        list.appendChild(el('li', '', item));
       });
       section.appendChild(list);
       grid.appendChild(section);

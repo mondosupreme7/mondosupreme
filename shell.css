@@ -29,7 +29,7 @@ body{padding-top:calc(var(--nav-h) + var(--safe-top));padding-bottom:28px;scroll
   background:var(--surface, #fff);
   border-bottom:1px solid var(--line, #e2e8f0);color:var(--ink, #0f172a);overflow:hidden;box-shadow:none
 }
-.studio-brand{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto;font-weight:700;letter-spacing:-.03em;color:#0f172a;text-decoration:none;font-size:clamp(.92rem,2.8vw,1.15rem);white-space:nowrap}
+.studio-brand{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;flex:0 1 auto;font-weight:700;letter-spacing:-.03em;color:#0f172a;text-decoration:none;font-size:clamp(.92rem,2.8vw,1.15rem);white-space:nowrap}
 .studio-mark{flex:none;width:28px;height:28px;border-radius:8px !important;display:inline-flex;align-items:center;justify-content:center;background:var(--accent,#0f172a);color:var(--accent-ink,#fff);font-size:14px;font-weight:800}
 .studio-word{font:700 var(--text-md, 1.125rem)/1 var(--font-ui, Inter, sans-serif);letter-spacing:-.01em;color:var(--ink, #0f172a)}
 .nav-ico{width:16px;height:16px;flex:none;display:block}
@@ -305,7 +305,7 @@ body.is-playing .crt{height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h) 
 }
 .site-footer a{
   display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
-  min-width:44px;min-height:44px;padding-block:10px;padding-inline:2px;touch-action:manipulation;
+  min-width:44px;min-height:44px;padding-block:12px;padding-inline:2px;touch-action:manipulation;
   white-space:normal;overflow:visible;text-overflow:clip
 }
 .app-label{font-size:clamp(10px, 2.9vw, 12px)}

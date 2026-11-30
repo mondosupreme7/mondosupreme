@@ -279,6 +279,8 @@
     document.getElementById('count').textContent = list.length
       ? 'Actionable setups: ' + list.length + '.'
       : '';
+    var tools = document.querySelector('.quote-tools');
+    if (tools) tools.hidden = list.length === 0;
     paintTradeAlerts();
     renderResearch();
   }
@@ -473,6 +475,14 @@
     var stop = row.stop;
     var target = row.target;
     var price = row.price;
+    if (row.swingEligible !== true) {
+      box.replaceChildren();
+      var sizeBox = document.getElementById('sizeHelper');
+      var sizeOut = document.getElementById('sizeOut');
+      if (sizeBox) sizeBox.hidden = true;
+      if (sizeOut) sizeOut.textContent = '';
+      return;
+    }
     if (!state || state === 'No plan after a shock bar' || typeof stop !== 'number' || typeof target !== 'number' || typeof low !== 'number' || typeof high !== 'number') {
       box.appendChild(el('p', row.planNote || 'No entry, stop, and target for this ticker.', 'plan-missing'));
       paintSize(row);
@@ -548,7 +558,7 @@
     if (!box || !out) return;
     var entry = row && typeof row.entryHigh === 'number' ? row.entryHigh : null;
     var stop = row && typeof row.stop === 'number' ? row.stop : null;
-    var planned = row && row.planStyle !== 'none' && !row.shock && !closeDefinedZone(row) && entry != null && stop != null && entry > stop;
+    var planned = row && row.swingEligible === true && row.planStyle !== 'none' && !row.shock && !closeDefinedZone(row) && entry != null && stop != null && entry > stop;
     box.hidden = !planned;
     if (!planned) {
       out.textContent = '';
@@ -971,7 +981,7 @@
       if (typeof market.vsSma50 === 'number') scope += ' and ' + signed(market.vsSma50) + ' versus its 50-day';
       scope += '.';
     }
-    box.textContent = 'Prices as of ' + pricesAsOf(fetchedAt) + '. ' + scope + ' Daily bars, not a live quote. Informational only, not financial advice.';
+    box.textContent = 'Prices as of ' + pricesAsOf(fetchedAt) + '. ' + scope + ' Daily bars, not a live quote.';
   }
   function pricesAsOf(iso) {
     var time = Date.parse(iso);
@@ -1043,6 +1053,64 @@
     if (stillOpenPick(pick)) return 'is-open';
     return 'is-flat';
   }
+  function olderSkipped(pick) {
+    var day = String(pick.pickedOn || '');
+    var skipped = pick.outcome === 'skipped' || pick.status === 'skipped';
+    return skipped && (day === '2026-11-09' || day === '2026-11-10');
+  }
+  function trackItem(pick) {
+    var item = document.createElement('li');
+    item.className = 'track-pick';
+    var head = el('div', null, 'track-head');
+    head.appendChild(el('span', outcomeLabel(pick), 'track-badge ' + outcomeClass(pick)));
+    head.appendChild(el('span', pick.symbol || '', 'track-name'));
+    if (pick.pickedOn) head.appendChild(el('span', pick.pickedOn, 'track-when'));
+    head.appendChild(el('span', typeof pick.returnPct === 'number' ? signed(pick.returnPct) : '—', 'track-return' + (typeof pick.returnPct === 'number' && pick.returnPct ? (pick.returnPct > 0 ? ' is-up' : ' is-down') : '')));
+    var paperTrade = stillOpenPick(pick) || resultedPick(pick);
+    var facts = el('dl', null, 'track-facts');
+    if (paperTrade && typeof pick.fillPrice === 'number') facts.appendChild(trackFact('Fill', money(pick.fillPrice) + (pick.filledOn ? ' · ' + pick.filledOn : ''), true));
+    else if (typeof pick.priceAtPick === 'number') facts.appendChild(trackFact('Signal', money(pick.priceAtPick)));
+    else if (paperTrade && pick.filledOn) facts.appendChild(trackFact('Filled', pick.filledOn));
+    if (typeof pick.entryLow === 'number' && typeof pick.entryHigh === 'number') facts.appendChild(trackFact('Entry', money(pick.entryLow) + '–' + money(pick.entryHigh), true));
+    if (typeof pick.stop === 'number') facts.appendChild(trackFact('Stop', money(pick.stop)));
+    if (typeof pick.target === 'number') facts.appendChild(trackFact('Target', money(pick.target)));
+    if (typeof pick.rewardRisk === 'number') facts.appendChild(trackFact('R:R', pick.rewardRisk.toFixed(1) + ':1'));
+    if (paperTrade && typeof pick.daysHeld === 'number') facts.appendChild(trackFact('Days', String(pick.daysHeld)));
+    if (paperTrade && typeof pick.mfePct === 'number') facts.appendChild(trackFact('MFE', signed(pick.mfePct), false, pctTone(pick.mfePct)));
+    if (paperTrade && typeof pick.maePct === 'number') facts.appendChild(trackFact('MAE', signed(pick.maePct), false, pctTone(pick.maePct)));
+    if (pick.paramVersion) facts.appendChild(trackFact('Version', pick.paramVersion, true));
+    item.append(head, facts);
+    var extra = [];
+    if (typeof pick.fillPrice === 'number' && typeof pick.priceAtPick === 'number') extra.push('Signal close ' + money(pick.priceAtPick));
+    if (pick.name && pick.name !== pick.symbol) extra.push(pick.name);
+    if (pick.sector) extra.push(pick.sector);
+    var marketNote = pick.market || {};
+    if (typeof marketNote.vsSma200 === 'number') extra.push('SPY vs 200-day ' + signed(marketNote.vsSma200));
+    if (pick.signals && pick.signals.length) extra.push(pick.signals.slice(0, 4).join(', '));
+    if (extra.length) {
+      var moreDetail = document.createElement('details');
+      moreDetail.className = 'track-extra';
+      var moreSummary = document.createElement('summary');
+      moreSummary.textContent = 'Signals and notes';
+      var moreBody = el('p', extra.join(' · '), 'track-detail');
+      moreDetail.append(moreSummary, moreBody);
+      item.appendChild(moreDetail);
+    }
+    if (pick.outcome === 'skipped' && pick.skipReason) {
+      item.appendChild(el('p', pick.skipReason + ' Not a paper-book trade.', 'track-note'));
+    } else if ((pick.outcome === 'expired' || pick.outcome === 'never filled') && pick.note) {
+      item.appendChild(el('p', pick.note, 'track-note'));
+    }
+    if (pick.symbol && window.MONDO_SWOT) {
+      var swotSlot = document.createElement('div');
+      swotSlot.className = 'swot-slot';
+      item.appendChild(swotSlot);
+      window.MONDO_SWOT.mount(swotSlot, pick.symbol, {
+        stateKey: 'track:' + (pick.id || pick.symbol)
+      });
+    }
+    return item;
+  }
   function renderTrack(history) {
     if (history) trackHistory = history;
     var summary = document.getElementById('trackSummary');
@@ -1100,67 +1168,34 @@
       }
       summary.appendChild(block);
     });
-    picks.sort(function (a, b) {
+    var current = picks.filter(function (pick) { return !olderSkipped(pick); });
+    var older = picks.filter(olderSkipped);
+    current.sort(function (a, b) {
       return String(b.pickedOn || '').localeCompare(String(a.pickedOn || '')) || (a.rank || 0) - (b.rank || 0);
     });
-    var page = picks.slice(0, trackShown);
-    var frag = document.createDocumentFragment();
-    page.forEach(function (pick) {
-      var item = document.createElement('li');
-      item.className = 'track-pick';
-      var head = el('div', null, 'track-head');
-      head.appendChild(el('span', outcomeLabel(pick), 'track-badge ' + outcomeClass(pick)));
-      head.appendChild(el('span', pick.symbol || '', 'track-name'));
-      if (pick.pickedOn) head.appendChild(el('span', pick.pickedOn, 'track-when'));
-      head.appendChild(el('span', typeof pick.returnPct === 'number' ? signed(pick.returnPct) : '—', 'track-return' + (typeof pick.returnPct === 'number' && pick.returnPct ? (pick.returnPct > 0 ? ' is-up' : ' is-down') : '')));
-      var paperTrade = stillOpenPick(pick) || resultedPick(pick);
-      var facts = el('dl', null, 'track-facts');
-      if (paperTrade && typeof pick.fillPrice === 'number') facts.appendChild(trackFact('Fill', money(pick.fillPrice) + (pick.filledOn ? ' · ' + pick.filledOn : ''), true));
-      else if (typeof pick.priceAtPick === 'number') facts.appendChild(trackFact('Signal', money(pick.priceAtPick)));
-      else if (paperTrade && pick.filledOn) facts.appendChild(trackFact('Filled', pick.filledOn));
-      if (typeof pick.entryLow === 'number' && typeof pick.entryHigh === 'number') facts.appendChild(trackFact('Entry', money(pick.entryLow) + '–' + money(pick.entryHigh), true));
-      if (typeof pick.stop === 'number') facts.appendChild(trackFact('Stop', money(pick.stop)));
-      if (typeof pick.target === 'number') facts.appendChild(trackFact('Target', money(pick.target)));
-      if (typeof pick.rewardRisk === 'number') facts.appendChild(trackFact('R:R', pick.rewardRisk.toFixed(1) + ':1'));
-      if (paperTrade && typeof pick.daysHeld === 'number') facts.appendChild(trackFact('Days', String(pick.daysHeld)));
-      if (paperTrade && typeof pick.mfePct === 'number') facts.appendChild(trackFact('MFE', signed(pick.mfePct), false, pctTone(pick.mfePct)));
-      if (paperTrade && typeof pick.maePct === 'number') facts.appendChild(trackFact('MAE', signed(pick.maePct), false, pctTone(pick.maePct)));
-      if (pick.paramVersion) facts.appendChild(trackFact('Version', pick.paramVersion, true));
-      item.append(head, facts);
-      var extra = [];
-      if (typeof pick.fillPrice === 'number' && typeof pick.priceAtPick === 'number') extra.push('Signal close ' + money(pick.priceAtPick));
-      if (pick.name && pick.name !== pick.symbol) extra.push(pick.name);
-      if (pick.sector) extra.push(pick.sector);
-      var marketNote = pick.market || {};
-      if (typeof marketNote.vsSma200 === 'number') extra.push('SPY vs 200-day ' + signed(marketNote.vsSma200));
-      if (pick.signals && pick.signals.length) extra.push(pick.signals.slice(0, 4).join(', '));
-      if (extra.length) {
-        var moreDetail = document.createElement('details');
-        moreDetail.className = 'track-extra';
-        var moreSummary = document.createElement('summary');
-        moreSummary.textContent = 'Signals and notes';
-        var moreBody = el('p', extra.join(' · '), 'track-detail');
-        moreDetail.append(moreSummary, moreBody);
-        item.appendChild(moreDetail);
-      }
-      if (pick.outcome === 'skipped' && pick.skipReason) {
-        item.appendChild(el('p', pick.skipReason + ' Not a paper-book trade.', 'track-note'));
-      } else if ((pick.outcome === 'expired' || pick.outcome === 'never filled') && pick.note) {
-        item.appendChild(el('p', pick.note, 'track-note'));
-      }
-      if (pick.symbol && window.MONDO_SWOT) {
-        var swotSlot = document.createElement('div');
-        swotSlot.className = 'swot-slot';
-        item.appendChild(swotSlot);
-        window.MONDO_SWOT.mount(swotSlot, pick.symbol, {
-          stateKey: 'track:' + (pick.id || pick.symbol)
-        });
-      }
-      frag.appendChild(item);
+    older.sort(function (a, b) {
+      return String(b.pickedOn || '').localeCompare(String(a.pickedOn || '')) || (a.rank || 0) - (b.rank || 0);
     });
+    var page = current.slice(0, trackShown);
+    var frag = document.createDocumentFragment();
+    page.forEach(function (pick) { frag.appendChild(trackItem(pick)); });
+    if (older.length) {
+      var wrap = document.createElement('li');
+      wrap.className = 'track-pick';
+      var details = document.createElement('details');
+      details.className = 'track-extra';
+      var summary = document.createElement('summary');
+      summary.textContent = older.length + ' older skipped names';
+      var nested = document.createElement('ul');
+      nested.className = 'track-list';
+      older.forEach(function (pick) { nested.appendChild(trackItem(pick)); });
+      details.append(summary, nested);
+      wrap.appendChild(details);
+      frag.appendChild(wrap);
+    }
     list.replaceChildren(frag);
     if (more) {
-      more.hidden = page.length >= picks.length;
+      more.hidden = page.length >= current.length;
       more.textContent = 'Show ' + PAGE + ' more';
     }
   }
@@ -1497,26 +1532,34 @@
       .trim();
   }
 
+  function noPickLine() {
+    return regimeBlocksOfficial()
+      ? 'This pass does not name a top stock to watch.'
+      : 'No name passes the swing rules on this pass.';
+  }
+  function foldNoPick() {
+    var node = document.getElementById('paperRegime');
+    if (!node) return;
+    var line = noPickLine();
+    var text = node.textContent || '';
+    if (text.indexOf(line) !== -1) return;
+    node.textContent = text ? text.replace(/\s+$/, '') + ' ' + line : line;
+    node.removeAttribute('hidden');
+  }
   function paintSwing() {
     var card = document.getElementById('swingWatch');
-    var empty = document.getElementById('swingEmpty');
     var button = document.getElementById('swingOpen');
     var row = swingPick();
     if (!card) return;
-    card.hidden = false;
     if (!row) {
+      card.hidden = true;
       if (button) button.hidden = true;
       var swingSwot = document.getElementById('swingSwot');
       if (swingSwot) swingSwot.replaceChildren();
-      if (empty) {
-        empty.hidden = false;
-        empty.textContent = regimeBlocksOfficial()
-          ? 'SPY is under its 200-day, so this pass does not name a top stock to watch.'
-          : 'No name passes the swing rules on this pass.';
-      }
+      foldNoPick();
       return;
     }
-    if (empty) empty.hidden = true;
+    card.hidden = false;
     if (button) button.hidden = false;
     var company = shortSwingName(row.name);
     document.getElementById('swingSymbol').textContent = row.symbol + (company ? ' ' + company : '');

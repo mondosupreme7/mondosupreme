@@ -36,7 +36,7 @@
       { name: 'Pier snacks', words: ['Fries', 'Cone', 'Slaw', 'Tartar'] },
       { name: 'Garden', words: ['Mulch', 'Trellis', 'Hose', 'Trowel'] },
       { name: 'Night lights', words: ['Beacon', 'Porch', 'Buoy', 'Lantern'] },
-      { name: 'Four-letter seas', words: ['Brine', 'Tide', 'Surf', 'Foam'] }
+      { name: 'Four-letter seas', words: ['Wave', 'Tide', 'Surf', 'Foam'] }
     ]},
     { groups: [
       { name: 'Kitchen heat', words: ['Simmer', 'Broil', 'Roast', 'Sear'] },
@@ -97,6 +97,13 @@
     box.textContent = '';
     grid.textContent = '';
     var bank = puzzle();
+    var catalog = [];
+    bank.groups.forEach(function (group) {
+      group.words.forEach(function (word) { catalog.push(word); });
+    });
+    if (conn.order && conn.order.some(function (word) { return catalog.indexOf(word) < 0; })) conn.order = null;
+    if (!conn.selected) conn.selected = [];
+    conn.selected = conn.selected.filter(function (word) { return catalog.indexOf(word) >= 0; });
     conn.solved.forEach(function (name) {
       var group = bank.groups.filter(function (g) { return g.name === name; })[0];
       if (!group) return;
@@ -270,6 +277,7 @@
   }
   function paintSudo() {
     ensureSudo();
+    finishSudo();
     var n = size;
     var host = $('sudo');
     host.textContent = '';
@@ -285,7 +293,7 @@
       if (sudo.given[r][c]) btn.classList.add('is-given');
       if (sudo.selected === i) btn.classList.add('is-on');
       var value = sudo.values[r][c];
-      if (value && sudo.solved && value !== sudo.solved[r][c] && !sudo.given[r][c]) btn.classList.add('is-bad');
+      if (clashes(r, c)) btn.classList.add('is-bad');
       if (value) btn.textContent = String(value);
       else if (sudo.notes[i]) {
         var small = document.createElement('span');
@@ -304,6 +312,8 @@
     var elapsed = sudo.ended ? sudo.ended - sudo.started : (sudo.started ? Date.now() - sudo.started : 0);
     $('sudoTime').textContent = format(elapsed);
     $('sudoStreak').textContent = 'Streak ' + (data.sudoStreak || 0);
+    var msg = $('sudoMsg');
+    if (msg) msg.textContent = sudo.ended ? ('Solved in ' + format(sudo.ended - sudo.started) + '.') : '';
   }
   function format(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
@@ -330,20 +340,80 @@
       sudo.values[r][c] = digit;
       delete sudo.notes[sudo.selected];
     }
-    if (won()) {
-      sudo.ended = Date.now();
-      var prev = eastern(new Date(Date.now() - 86400000));
-      data.sudoStreak = data.sudoLast === prev ? (data.sudoStreak || 0) + 1 : 1;
-      data.sudoLast = today;
-      postScore('sudoku/' + size + '/' + today, { ms: sudo.ended - sudo.started, streak: data.sudoStreak });
-      $('sudoMsg').textContent = 'Solved in ' + format(sudo.ended - sudo.started) + '.';
-    }
+    finishSudo();
     save(data);
     paintSudo();
   }
-  function won() {
-    for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) if (sudo.values[r][c] !== sudo.solved[r][c]) return false;
+  function rulesHold() {
+    var n = size;
+    var boxR = n === 6 ? 2 : 3;
+    var boxC = 3;
+    var r, c, br, bc, rr, cc, row, col, box;
+    for (r = 0; r < n; r++) {
+      for (c = 0; c < n; c++) {
+        if (sudo.given[r][c] && sudo.values[r][c] !== sudo.given[r][c]) return false;
+      }
+    }
+    function unique(cells) {
+      var seen = {};
+      var i, v;
+      if (cells.length !== n) return false;
+      for (i = 0; i < cells.length; i++) {
+        v = cells[i];
+        if (v < 1 || v > n || seen[v]) return false;
+        seen[v] = true;
+      }
+      return true;
+    }
+    for (r = 0; r < n; r++) {
+      row = [];
+      for (c = 0; c < n; c++) row.push(sudo.values[r][c]);
+      if (!unique(row)) return false;
+    }
+    for (c = 0; c < n; c++) {
+      col = [];
+      for (r = 0; r < n; r++) col.push(sudo.values[r][c]);
+      if (!unique(col)) return false;
+    }
+    for (br = 0; br < n; br += boxR) {
+      for (bc = 0; bc < n; bc += boxC) {
+        box = [];
+        for (rr = 0; rr < boxR; rr++) for (cc = 0; cc < boxC; cc++) box.push(sudo.values[br + rr][bc + cc]);
+        if (!unique(box)) return false;
+      }
+    }
     return true;
+  }
+  function clashes(r, c) {
+    var v = sudo.values[r][c];
+    if (!v || sudo.given[r][c]) return false;
+    var n = size;
+    var boxR = n === 6 ? 2 : 3;
+    var boxC = 3;
+    var i, br, bc, rr, cc;
+    for (i = 0; i < n; i++) {
+      if (i !== c && sudo.values[r][i] === v) return true;
+      if (i !== r && sudo.values[i][c] === v) return true;
+    }
+    br = Math.floor(r / boxR) * boxR;
+    bc = Math.floor(c / boxC) * boxC;
+    for (rr = 0; rr < boxR; rr++) {
+      for (cc = 0; cc < boxC; cc++) {
+        if (br + rr === r && bc + cc === c) continue;
+        if (sudo.values[br + rr][bc + cc] === v) return true;
+      }
+    }
+    return false;
+  }
+  function finishSudo() {
+    if (!sudo || sudo.ended || !rulesHold()) return;
+    sudo.ended = Date.now();
+    if (!sudo.started) sudo.started = sudo.ended;
+    var prev = eastern(new Date(Date.now() - 86400000));
+    data.sudoStreak = data.sudoLast === prev ? (data.sudoStreak || 0) + 1 : 1;
+    data.sudoLast = today;
+    postScore('sudoku/' + size + '/' + today, { ms: sudo.ended - sudo.started, streak: data.sudoStreak });
+    save(data);
   }
   function shareSudo() {
     var text = 'Mondosupreme Sudoku ' + size + '×' + size + ' ' + today + '\n' + (sudo.ended ? format(sudo.ended - sudo.started) : 'In progress') + ' · streak ' + (data.sudoStreak || 0);

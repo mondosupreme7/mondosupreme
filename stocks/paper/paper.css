@@ -309,6 +309,7 @@ html[data-theme] .paper-dl .is-down{
 @media (max-width:900px) and (max-height:700px){
   .quote-tape{display:none}
   .quote-hero > p{display:none}
+  .quote-hero > p.paper-only{display:block;margin:4px 0 0}
   .paper-strip .paper-kicker{display:none}
   .stretch-fine,.stretch-scale{display:none}
   html:not([data-theme="retro"]) .hero.quote-hero{padding:8px 10px !important}

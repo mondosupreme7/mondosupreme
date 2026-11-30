@@ -94,7 +94,11 @@
     grid.appendChild(stat('vs 200-day', pct(row.vs200d), tone(row.vs200d)));
     grid.appendChild(stat('200-day', usd(row.ma200)));
     cardNode.appendChild(grid);
-    if (row.note) cardNode.appendChild(el('p', 'paper-fine', row.note));
+    if (row.note) {
+      var note = String(row.note).trim();
+      if (note && !/^skipped:/i.test(note)) note = 'Skipped: ' + note;
+      cardNode.appendChild(el('p', 'paper-fine', note));
+    }
     return cardNode;
   }
 

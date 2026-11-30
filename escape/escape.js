@@ -62,8 +62,8 @@ const HINTS = {
   ],
   final: [
     'The plate tells you the order, not the numbers.',
-    'You have already seen a stopped year, a plaque, a medal, and a last flame.',
-    'Six digits, nothing between them: year, plaque pair, medal, last flame.'
+    'You have already seen a stopped year, a plaque, a medal, and the last canvas.',
+    'Six digits, nothing between them: year, plaque pair, medal, the last canvas.'
   ]
 };
 const ROOMS = {
@@ -1266,7 +1266,7 @@ function examine(id) {
     }
     return openPad('gallery', 'The stair lock has four wheels.', 4);
   }
-  if (id === 'plate') return openSheet('A plate under the bell: Stopped year. Plaque pair. Medal. Last flame.');
+  if (id === 'plate') return openSheet('A plate under the bell: Stopped year. Plaque pair. Medal. Last canvas.');
   if (id === 'lantern') {
     if (has('final')) return;
     return openPad('final', 'The lantern will not wake until the plate is answered.', 6);
