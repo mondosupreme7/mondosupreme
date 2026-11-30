@@ -256,6 +256,13 @@ body.is-playing .crt{height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h) 
   .studio-apps kbd{display:none}
   .shell-tool{min-height:var(--tap, 44px);min-width:var(--tap, 44px)}
 }
+@media (min-width:901px){
+  html:root{--nav-h:132px}
+  .studio-nav{flex-wrap:wrap;height:auto;overflow:visible;row-gap:0}
+  .studio-links{order:5;flex:1 1 100%;flex-wrap:wrap;overflow:visible;gap:0}
+  .studio-links a{padding:4px 6px;font-size:.8rem}
+  body{padding-top:calc(var(--nav-h) + var(--safe-top))}
+}
 @media (max-width:429px){
   .studio-word{display:none}
 }

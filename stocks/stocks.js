@@ -473,6 +473,14 @@
     var stop = row.stop;
     var target = row.target;
     var price = row.price;
+    if (row.swingEligible !== true) {
+      box.replaceChildren();
+      var sizeBox = document.getElementById('sizeHelper');
+      var sizeOut = document.getElementById('sizeOut');
+      if (sizeBox) sizeBox.hidden = true;
+      if (sizeOut) sizeOut.textContent = '';
+      return;
+    }
     if (!state || state === 'No plan after a shock bar' || typeof stop !== 'number' || typeof target !== 'number' || typeof low !== 'number' || typeof high !== 'number') {
       box.appendChild(el('p', row.planNote || 'No entry, stop, and target for this ticker.', 'plan-missing'));
       paintSize(row);
@@ -548,7 +556,7 @@
     if (!box || !out) return;
     var entry = row && typeof row.entryHigh === 'number' ? row.entryHigh : null;
     var stop = row && typeof row.stop === 'number' ? row.stop : null;
-    var planned = row && row.planStyle !== 'none' && !row.shock && !closeDefinedZone(row) && entry != null && stop != null && entry > stop;
+    var planned = row && row.swingEligible === true && row.planStyle !== 'none' && !row.shock && !closeDefinedZone(row) && entry != null && stop != null && entry > stop;
     box.hidden = !planned;
     if (!planned) {
       out.textContent = '';
