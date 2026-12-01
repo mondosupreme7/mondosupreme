@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Reedline — Mondosupreme</title>
+<meta name="description" content="Reedline — a one-thumb reed run. Tap to hop a lantern beetle. Hold for a higher hop. The daily course is the same for everyone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=9">
+<link rel="stylesheet" href="runner.css?v=1">
+<link rel="stylesheet" href="/retro.css?v=3">
+<link rel="stylesheet" href="/retro-theme.css?v=2">
+<link rel="stylesheet" href="/shell.css?v=16">
+<link rel="stylesheet" href="/readable.css?v=19">
+</head>
+<body class="runner-page">
+<div class="ticker"><div class="ticker-track">
+ <p><span class="flame" aria-hidden="true"></span> ~*~ Reedline ~*~ ★ Tap · Hold · Daily course ★</p>
+ <p aria-hidden="true"><span class="flame" aria-hidden="true"></span> ~*~ Reedline ~*~ ★ Tap · Hold · Daily course ★</p>
+</div></div>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/runner/" class="brand"><span class="logo" aria-hidden="true">✦</span><span>Reedline</span></a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="cabinet" id="app">
+ <header class="bar">
+  <a class="bar-link" id="gamesLink" href="/games/">Games</a>
+  <h1>Reedline</h1>
+  <button type="button" id="pauseBtn" hidden>Pause</button>
+  <button type="button" id="muteBtn" aria-pressed="false">Sound</button>
+ </header>
+ <p id="hud">Score 0 · 0 coins</p>
+ <div class="breeze" id="breeze" hidden><span id="breezeBar"></span></div>
+ <p id="status" class="vh" aria-live="polite"></p>
+ <div id="stage">
+  <canvas id="screen" width="270" height="480" tabindex="0" aria-label="Reedline. A lantern beetle runs along the reeds. Tap to hop. Hold for a higher hop. Tap again in the air for a second hop."></canvas>
+  <p id="tapHint" class="tap-hint" hidden>Tap to hop</p>
+  <div id="title" class="overlay">
+   <p class="kicker">One thumb</p>
+   <h2>Reedline</h2>
+   <p class="lede">The lantern beetle runs on its own. Tap to hop. Hold for a higher arc. Tap again in the air.</p>
+   <p class="lede">The opening breeze is long and gentle. After the first lantern, the air thins. Everyone shares today’s course.</p>
+   <button type="button" id="daily" class="go">Daily</button>
+   <p id="dailyMeta" class="meta"></p>
+   <button type="button" id="endless">Endless</button>
+   <p id="endlessMeta" class="meta"></p>
+  </div>
+  <div id="paused" class="overlay" hidden>
+   <h2>Paused</h2>
+   <p class="lede">The reeds hold still until you come back.</p>
+   <button type="button" id="resume" class="go">Resume</button>
+   <button type="button" id="endRun">End run</button>
+  </div>
+  <div id="over" class="overlay" hidden>
+   <h2>The lamp goes out</h2>
+   <p id="overScore"></p>
+   <p id="overMeta" class="meta"></p>
+   <button type="button" id="again" class="go">Play again</button>
+   <button type="button" id="backTitle">Modes</button>
+  </div>
+ </div>
+</main>
+<noscript><p class="noscript">Reedline needs JavaScript.</p></noscript>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/games/">Games</a> · <a href="/arcade/">Arcade</a></div></footer>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/mondo-juice.js?v=1"></script>
+<script src="reedline.js?v=1"></script>
+<script src="runner.js?v=1"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=5"></script>
+<script src="/shell.js?v=22"></script>
+</body>
+</html>

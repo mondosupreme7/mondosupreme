@@ -306,6 +306,7 @@
       ['Needlewake', '/needlewake/', 'vector shards glass needle field', 'Needlewake — a vector shard shooter. Pilot a glass needle through a field of spinning shards.', ['How do you play Needlewake?']],
       ['Phosphor Halls', '/phosphor/', 'maze lamp moth crumbs wardens cold lamp', 'Phosphor Halls — a lamp moth eats crumbs while four wardens hunt. A cold lamp turns them.', ['How do you play Phosphor Halls?']],
       ['Night Ford', '/nightford/', 'hopper cricket barges porch lights carts river', 'Night Ford — hop a lantern cricket across night carts and river barges until every porch light is burning.', ['How do you play Night Ford?']],
+      ['Reedline', '/runner/', 'endless runner lantern beetle reeds daily course coins jump', 'Reedline — tap to hop a lantern beetle along the reeds. Hold for a higher hop. The daily course is the same for everyone.', ['How do you play Reedline?']],
       ['Virtual Pet', '/pet/', 'virtual pet egg tamagotchi', 'Virtual Pet — a live virtual pet. Feed it, dress it, and wave at friends in the Pet Park.', ['How does the virtual pet work?']],
       ['Forum', '/forum/', 'bulletin board posts blog', 'Mondosupreme Bulletin Board for recipes, cruises, games, and site news.', ['What is the bulletin board for?']],
       ['Marketplace', '/market/', 'classifieds for sale listings', 'Marketplace — post things for sale, add photos from your phone, and message the seller on the listing.', ['How do Marketplace listings work?']],
