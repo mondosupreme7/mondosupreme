@@ -2,9 +2,12 @@ name: Paper day-trade book
 
 # Paper only. No broker, no orders, no secrets. The job simulates the $1,000
 # day-trade book and republishes stocks/day-trade/book.json.
-# Crons are UTC and cover both EST and EDT. 13:00 UTC is 9:00 a.m. EDT
-# (8:00 a.m. EST) and 21:15 UTC is 4:15 p.m. EST (5:15 p.m. EDT). The script
-# checks America/New_York and the NYSE calendar and exits 0 outside the window.
+# Crons are UTC and cover both EST and EDT. Minutes are 7, 22, 37, and 52
+# so the run is not queued on the crowded :00/:15/:30/:45 marks, which GitHub
+# delays or drops. 13:07 UTC is 9:07 a.m. EDT (8:07 a.m. EST) and 21:22 UTC is
+# 4:22 p.m. EST (5:22 p.m. EDT). The script checks America/New_York and the
+# NYSE calendar and exits 0 outside the window. The job if: lines do run a
+# schedule event; they are not what kept the first morning from starting.
 # A GITHUB_TOKEN push does not start the Pages workflow, so this job deploys
 # the site itself when the book changes, the same way the swing settlement does.
 
@@ -14,8 +17,8 @@ on:
       - stocks/day-trade/**
       - .github/workflows/day-trade.yml
   schedule:
-    - cron: '*/15 13-20 * * 1-5'
-    - cron: '0,15 21 * * 1-5'
+    - cron: '7,22,37,52 13-20 * * 1-5'
+    - cron: '7,22 21 * * 1-5'
   workflow_dispatch:
     inputs:
       step:
