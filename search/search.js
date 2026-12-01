@@ -309,6 +309,7 @@
       ['Night Ford', '/nightford/', 'hopper cricket barges porch lights carts river', 'Night Ford — hop a lantern cricket across night carts and river barges until every porch light is burning.', ['How do you play Night Ford?']],
       ['Tiny Town', '/town/', 'city builder daily tiles house park shop road farm well sandbox town', 'Tiny Town — a slow city builder. Place one tile a day, or build freely in Sandbox. Houses like parks, shops need a road, and farms want open meadow.', ['How does Tiny Town score?']],
       ['Tide Pool', '/tidepool/', 'match three swap starfish crab shell urchin anemone snail tide pool', 'Tide Pool — a calm swap-and-match. Swap starfish, crabs, shells, urchins, anemones, and snails.', ['How do you play Tide Pool?']],
+      ['Pocket Solitaire', '/solitaire/', 'klondike solitaire cards draw undo phone', 'Pocket Solitaire — Klondike sized for a phone. Tap a card to its best spot, or drag it. Draw 1 or draw 3.', ['How do you play Pocket Solitaire?']],
       ['Virtual Pet', '/pet/', 'virtual pet egg tamagotchi', 'Virtual Pet — a live virtual pet. Feed it, dress it, and wave at friends in the Pet Park.', ['How does the virtual pet work?']],
       ['Forum', '/forum/', 'bulletin board posts blog', 'Mondosupreme Bulletin Board for recipes, cruises, games, and site news.', ['What is the bulletin board for?']],
       ['Marketplace', '/market/', 'classifieds for sale listings', 'Marketplace — post things for sale, add photos from your phone, and message the seller on the listing.', ['How do Marketplace listings work?']],
