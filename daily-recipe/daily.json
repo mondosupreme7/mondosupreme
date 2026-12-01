@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-11-29T20:29:30Z",
+ "fetchedAt": "2026-12-01T01:59:41Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,76 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "wIsea8L3L9Y",
+   "title": "Coal is the Key to Great Chicken Yakitori",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-11-30",
+   "thumbnail": "https://i.ytimg.com/vi/wIsea8L3L9Y/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=wIsea8L3L9Y",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "My friends at @Patreon challenged me to take the worst gift you can get for Christmas—a lump of coal—and turn it into something special. That's a challenge easily accepted when I have some binchotan charcoal and negima yakitori on the mind! Get the full recipe for this negima yakitori (Grilled Chicken and Scallion Skewers) over on my free Patreon:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscrib"
+  },
+  {
+   "videoId": "lFeZ3eZfgqc",
+   "title": "Melt-in-Your-Mouth Pistachio Snowballs | Vaughn Vreeland | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-11-30",
+   "thumbnail": "https://i.ytimg.com/vi/lFeZ3eZfgqc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=lFeZ3eZfgqc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Our seventh annual Cookie Week is here! Every December, we unveil seven new cookies for your holiday cookie tin. We’re kicking things off with Vaughn’s pistachio snowballs. Inspired by Mexican and Italian wedding cookies, these nutty treats derive their mischievously Grinch-green hue and buttery, melt-in-your-mouth consistency from ground pistachios. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your life? Pick up a copy of Vaughn Vreeland’s “Cookies.” Full of mouthwat"
+  },
+  {
+   "videoId": "CgSuF2O872U",
+   "title": "Best day of the year? Best day of the year. #cookieweek #cookies #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-11-30",
+   "thumbnail": "https://i.ytimg.com/vi/CgSuF2O872U/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=CgSuF2O872U",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "9sOmKVZfm84",
+   "title": "Cookie Week is BACK, baby! First up, Vaughn Vreeland’s Pistachio Snowballs #cookieweek #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-11-30",
+   "thumbnail": "https://i.ytimg.com/vi/9sOmKVZfm84/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=9sOmKVZfm84",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "0V1wJVupAZg",
+   "title": "Turn Your Go-To Cocktail into a Party Favorite",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-11-30",
+   "thumbnail": "https://i.ytimg.com/vi/0V1wJVupAZg/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=0V1wJVupAZg",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Jello shots have graduated from college to the dinner party. 🍸 An upscale, endlessly customizable party dessert. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspi"
+  },
   {
    "videoId": "78VzeIhelZg",
    "title": "Peanut Butter Blossoms!",
@@ -1733,102 +1803,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Mastering a classic lattice pie crust is easier than it looks! Samantha Block shares the techniques needed to learn how to easily cut, chill, weave, and crimp pie dough strips to achieve a professional lattice every time. Master Pie from Scratch with Our Class:  Lattice-Top Fresh Peach Pie Recipe:  Discover new techniques and tips on the America's Test Kitchen App:  Get exclusive access to every recipe, review, and more via our homepage:  Buy The New Cooking School Cookbook: Fundamentals Read about the best seasonal recipes, equipment reviews, and cooking advice through our newsletter Notes fr"
-  },
-  {
-   "videoId": "6i25tlWI0EM",
-   "title": "BADOP! Michelada 🍹 Salty, Sweet, Umami!",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-02",
-   "thumbnail": "https://i.ytimg.com/vi/6i25tlWI0EM/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=6i25tlWI0EM",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get your BADOP! today at"
-  },
-  {
-   "videoId": "yTohZC8TEHw",
-   "title": "Introducing Cooking on the River",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-01",
-   "thumbnail": "https://i.ytimg.com/vi/yTohZC8TEHw/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=yTohZC8TEHw",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "New mini-docuseries coming to my channel!"
-  },
-  {
-   "videoId": "tJ1YdMtYDGU",
-   "title": "This Foolproof Pie Dough is Three Doughs in One | Techniquely with Lan Lam",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-01",
-   "thumbnail": "https://i.ytimg.com/vi/tJ1YdMtYDGU/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=tJ1YdMtYDGU",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Mastering pie dough has never been easier. Lan Lam breaks down the food science behind Andrea Geary’s foolproof all-butter pie crust recipe. Using visual cues and a food processor technique, Lan shows how to balance flakiness, tenderness, and structural support without guesswork. Learn how frozen grated butter creates delicate, flaky pastry layers, while a measured flour-and-butter paste guarantees melt-in-your-mouth tenderness. Lan walks you through rolling, transferring, and crimping pie crust like a pro—demonstrating with both a blind-baked single crust for chocolate cream pie and a double-"
-  },
-  {
-   "videoId": "aB5_3Qr_bwU",
-   "title": "How to Prevent Pie Dough from Cracking",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-01",
-   "thumbnail": "https://i.ytimg.com/vi/aB5_3Qr_bwU/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=aB5_3Qr_bwU",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Lan Lam offers a tip to prevent the biggest risk in homemade pie dough: a crust that cracks. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspire home cooks. Since"
-  },
-  {
-   "videoId": "VsyM8UbF4D0",
-   "title": "I Finally Made NYC's Famous Halal Cart Chicken & Rice",
-   "channel": "Brian Lagerstrom",
-   "handle": "brianlagerstrom",
-   "published": "2026-11-01",
-   "thumbnail": "https://i.ytimg.com/vi/VsyM8UbF4D0/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=VsyM8UbF4D0",
-   "ingredients": [
-    "*As an Amazon Associate I earn from qualifying purchases**",
-    "5, Remove from the heat and steam, covered, 15 min. Keep the lid on the whole time, then fluff with a fork and set aside until time to serve."
-   ],
-   "steps": [
-    "T oil",
-    "15g (1 T) unsalted butter",
-    "2g (⅔ tsp) ground turmeric",
-    "400g (1⅔ cups) chicken stock",
-    "25g (4 tsp) chicken Better Than Bouillon",
-    "5g onion powder",
-    "5g garlic powder",
-    "WHITE SAUCE",
-    "125g (½ cup) mayonnaise",
-    "125g (½ cup) plain yogurt (not Greek)",
-    "10g (2 tsp) lemon juice",
-    "3g (3/4 tsp) kosher salt",
-    "5g (1 clove) garlic, minced",
-    "RED SAUCE",
-    "120g Sriracha",
-    "60g Louisiana Hot Sauce",
-    "TO SERVE",
-    "Head lettuce (diced)",
-    "Tomatoes (small dice)",
-    "For marinade, mix yogurt, lemon juice, olive oil, salt and spices. Toss thighs to coat. Refrigerate for roughly 30 minutes",
-    "Rinse rice until the water runs clear. Drain well.",
-    "Heat 4 T oil in saucepan over medium high until shimmering. Add the rice and toast 4 to 5 minutes, stirring, until nearly opaque",
-    "Stir in butter and turmeric until the butter is melted and rice is yellow. Add stock, Better Than Bouillon, garlic powder, and onion powder. Bring to simmer, stir, then cover and reduce the heat to low. Cook 15 minutes.",
-    "5, Remove from the heat and steam, covered, 15 min. Keep the lid on the whole time, then fluff with a fork and set aside until time to serve."
-   ],
-   "blurb": "My homemade take on NYC's famous halal cart chicken and rice. Get 30% off your first month of Rythm here:  - an easier way to track your bloodwork from home for less than $60. ▶️WATCH NEXT: CHICKEN SOUVLAKI & PITA: GREEK CHICKEN & POTATOES:  📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: CUTTING BOARD:  3QT SAUCIER WITH LID:  12\" STAINLESS SAUTE PAN:  COLANDER/STRAINER:  MEAT WEIGHT:  FAVORITE STAINLESS BOWL:  LOUISIANA HOT SAUCE:  AMAZON STORE:  **As an Amazon Associate I earn from qualifying purchases** RECIPE: CHICKEN 600g (about 1⅓ lbs) boneless, skinless chicken thighs 10g (2 tsp) kosher salt "
   }
  ]
 }
