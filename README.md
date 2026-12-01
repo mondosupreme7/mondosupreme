@@ -20,6 +20,8 @@
 
 [Cinderlatch](https://mondosupreme.com/escape/) is a small mystery in the browser. Progress stays on this device under `mondosupreme.escape.v1`.
 
+[Word Ladder](https://mondosupreme.com/ladder/) is a daily four-letter ladder. Change one letter at a time; every rung has to be a word in `ladder/words.js`. The same puzzle is up for every visitor that day. Progress and the streak stay on this device under `mondosupreme.ladder.v1`.
+
 The static site at the repo root is published to GitHub Pages on every push to `main`. A hash or query on `/` is forwarded to `/recipes/` so older recipe links keep working.
 
 [Cruises](https://mondosupreme.com/cruises/) is a map of the Royal Caribbean International fleet. Ship identities live in `cruises/fleet.json`. A scheduled Action listens to [aisstream.io](https://aisstream.io/) for about 75 seconds every 5 minutes, asks [Open Waters](https://openwaters.io/ais/) for any ship that stayed quiet, and publishes `cruises/positions.json`. The key stays in the `AISSTREAM_API_KEY` repository secret. The page also re-reads that file every 2 minutes and can refresh Open Waters in the browser.
