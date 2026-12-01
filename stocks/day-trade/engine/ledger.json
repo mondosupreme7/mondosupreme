@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "account": {
+    "name": "Mondosupreme paper day-trade book",
+    "kind": "paper",
+    "currency": "USD",
+    "startingEquity": 1000.0,
+    "openedOn": "2026-11-30",
+    "createdAt": "2026-11-30T13:03:18-05:00",
+    "notes": "Paper only. No broker, no live orders, no funded account, no spending. Kept apart from the swing-stock book and the crypto sleeve. Informational only, not financial advice. Trades are simulated only from 1-minute bars that start at or after createdAt."
+  },
+  "rulesRef": "day-trade-book/rules.md",
+  "rulesLabel": "draft v1",
+  "balances": {
+    "cash": 1000.0,
+    "equity": 1000.0,
+    "openNotional": 0.0,
+    "buyingPowerMultiple": 4.0,
+    "buyingPower": 4000.0,
+    "versusStartUsd": 0.0,
+    "versusStartPct": 0.0,
+    "asOf": "2026-11-30T16:24:00-05:00",
+    "asOfEt": "2026-11-30 4:24 PM ET"
+  },
+  "day": {
+    "date": "2026-11-30",
+    "startEquity": 1000.0,
+    "realizedPnl": 0.0,
+    "trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "halted": false,
+    "haltReason": null,
+    "lastProcessedTs": 1796072340,
+    "lastProcessedBarEt": "2026-11-30 3:59 PM ET",
+    "tradedSymbols": [],
+    "maxConcurrent": 0,
+    "blocked": []
+  },
+  "workingOrders": [],
+  "openPositions": [],
+  "closedTrades": [],
+  "dailyLog": [
+    {
+      "date": "2026-11-30",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0,
+      "pnlPct": 0.0,
+      "totalR": 0,
+      "avgR": null,
+      "equityStart": 1000.0,
+      "equityEnd": 1000.0,
+      "processScore": 10,
+      "violations": [],
+      "blockedSignals": 0,
+      "halted": false,
+      "partialSession": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-30T13:03:18-05:00",
+      "type": "account_opened",
+      "note": "Paper day-trade book created with $1,000."
+    },
+    {
+      "at": "2026-11-30T16:23:50-05:00",
+      "type": "eod_review",
+      "date": "2026-11-30",
+      "pnl": 0,
+      "processScore": 10
+    },
+    {
+      "at": "2026-11-30T16:24:00-05:00",
+      "type": "eod_review",
+      "date": "2026-11-30",
+      "pnl": 0,
+      "processScore": 10
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+.game-list{list-style:none;margin:0;padding:0}
+.game-link{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  box-sizing:border-box;min-height:44px;padding:8px 0;gap:2px;
+  border-top:1px solid var(--line,#334155);
+  color:var(--ink,#0f172a);text-decoration:none;overflow:visible
+}
+.game-list li:first-child .game-link{border-top:0}
+.game-link b{
+  font:650 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink,#0f172a);white-space:normal;overflow:visible
+}
+.game-link span{
+  font:500 15px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink-muted,#334155);white-space:normal;overflow:visible
+}
+html[data-theme] .game-link,
+html[data-theme] .game-link:visited,
+html[data-theme] .game-link b{color:var(--ink)!important;text-decoration:none!important;background:transparent!important}
+html[data-theme] .game-link span{color:var(--ink-muted)!important;background:transparent!important}
+html[data-theme="retro"] .game-link span{color:#111827!important}

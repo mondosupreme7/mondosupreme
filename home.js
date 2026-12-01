@@ -401,28 +401,38 @@
     var foot = document.querySelector('footer.site-footer .wrap');
     if (visits && foot && foot.lastElementChild !== visits) foot.appendChild(visits);
   }
-  var RECIPE_FALLBACK = [
-    { id: 'sample-1', title: 'Supreme Tomato Basil Pasta' },
-    { id: 'sample-2', title: 'Fluffy Buttermilk Pancakes' },
-    { id: 'sample-3', title: 'Chickpea Coconut Curry' }
-  ];
+  function etDayKey() {
+    var bit = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date()).forEach(function (part) {
+      if (part.type !== 'literal') bit[part.type] = part.value;
+    });
+    return bit.year && bit.month && bit.day ? bit.year + '-' + bit.month + '-' + bit.day : '';
+  }
+  function dayNumber(key) {
+    var parts = String(key || '').split('-');
+    if (parts.length !== 3) return 0;
+    return Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000);
+  }
   function loadRecipe() {
-    var list = RECIPE_FALLBACK;
-    try {
-      var saved = JSON.parse(localStorage.getItem('mondosupreme.recipes.v1'));
-      if (Array.isArray(saved)) {
-        var usable = saved.filter(function (row) { return row && row.id && String(row.title || '').trim(); });
-        if (usable.length) list = usable;
-      }
-    } catch (e) {}
-    var index = Math.floor(Date.now() / 86400000) % list.length;
-    var row = list[index < 0 ? index + list.length : index];
-    var title = String(row.title || '').replace(/^Sample:\s*/, '');
-    text('homeRecipeLine', title);
-    var link = $('homeRecipe');
-    if (!link) return;
-    link.href = '/recipes/#/recipe/' + encodeURIComponent(row.id);
-    link.setAttribute('aria-label', 'Recipe of the day. ' + title);
+    text('homeRecipeLine', 'Loading a recipe', 'feed-pending');
+    getJSON('/recipes/collections/backyard-chef-index.json').then(function (data) {
+      var items = (data && data.items || []).filter(function (row) {
+        return row && row[0] && String(row[1] || '').trim();
+      });
+      if (!items.length) throw new Error('empty');
+      var index = dayNumber(etDayKey()) % items.length;
+      if (index < 0) index += items.length;
+      var row = items[index];
+      var title = String(row[1]).trim();
+      text('homeRecipeLine', title);
+      var link = $('homeRecipe');
+      if (!link) return;
+      link.href = '/recipes/#/recipe/' + encodeURIComponent(row[0]);
+      link.setAttribute('aria-label', 'Backyard Chef recipe. ' + title);
+    }).catch(function () { fail('homeRecipeLine', 'Recipe didn’t load.', loadRecipe); });
   }
   document.addEventListener('DOMContentLoaded', parkCounter);
   fillIcons();
