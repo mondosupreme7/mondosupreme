@@ -146,7 +146,9 @@ assert.equal(
   'Flat vs $1,000.00 start · risk $0.00 · 0 working orders, no fills'
 );
 const stocksPage = readFileSync(resolve(root, 'stocks/index.html'), 'utf8');
-assert.match(stocksPage, /href="\/stocks\/challenge\/"/);
+const shell = readFileSync(resolve(root, 'shell.js'), 'utf8');
+assert.match(shell, /\['Challenge', '\/stocks\/challenge\/'\]/);
+assert.match(stocksPage, /\/shell\.js\?v=\d+/);
 assert.equal(stocksPage.includes('1 working order'), false);
 assert.equal(stocksPage.includes('risk $19.50'), false);
 assert.match(stocksPage, /paper\/paper\.js\?v=\d+/);
