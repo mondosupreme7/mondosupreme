@@ -795,30 +795,75 @@
     return blocked ? 'No new trades: ' + sentence : sentence;
   }
 
-  /* Prefer the scanner snapshot's regime.note. Build the same sentence from
-     vsSma200 and newEntriesBlocked when the note is missing. Without a regime
-     object, reuse the fresh line and the empty swing-watch sentence. */
+  function regimeNumber(value) {
+    return typeof value === 'number' && isFinite(value) ? value : null;
+  }
+
+  /* A published count wins. One close at or under the average means none of
+     the two required closes are in hand. A close above, with no earlier
+     closes in the snapshot, is not turned into a count. */
+  function closesTowardUnlock(regime, vs) {
+    var keys = ['closesAbove200', 'closesAbove', 'aboveCloses', 'closesDone'];
+    var i;
+    for (i = 0; i < keys.length; i++) {
+      var count = regime ? regimeNumber(regime[keys[i]]) : null;
+      if (count != null && count >= 0) return Math.min(2, Math.floor(count));
+    }
+    if (vs != null && vs <= 0) return 0;
+    return null;
+  }
+
+  function unlockLine(name, vs, price, done) {
+    var level = null;
+    var gap = null;
+    if (price != null && price > 0) {
+      var denom = 1 + vs / 100;
+      if (denom) {
+        level = price / denom;
+        gap = price - level;
+      }
+    }
+    var place = name + ' is ';
+    if (gap != null && level != null) {
+      place += money(Math.abs(gap)) + ' (' + regimePct(vs) + '%) '
+        + (vs < 0 ? 'under' : (vs > 0 ? 'above' : 'from'))
+        + ' its 200-day at ' + money(level);
+    } else if (vs < 0) {
+      place += regimePct(vs) + '% under its 200-day';
+    } else if (vs > 0) {
+      place += regimePct(vs) + '% above its 200-day';
+    } else {
+      place += 'even with its 200-day';
+    }
+    var line = 'No new trades: ' + place + '. Two closes above it, with credit spreads and RSP confirming.';
+    if (done != null) line += ' ' + done + ' of 2 closes.';
+    return line;
+  }
+
+  /* The stored note stays the fallback. While new trades are blocked, the
+     banner is rebuilt from the snapshot's price and 200-day distance. */
   function regimeNote(snapshot) {
     var regime = snapshot && snapshot.regime && typeof snapshot.regime === 'object' && !Array.isArray(snapshot.regime)
       ? snapshot.regime
       : null;
+    var market = snapshot && snapshot.market && typeof snapshot.market === 'object' ? snapshot.market : null;
+    var vs = regime ? regimeNumber(regime.vsSma200) : null;
+    if (vs == null && market) vs = regimeNumber(market.vsSma200);
+    var price = market ? regimeNumber(market.price) : null;
+    if (price == null && regime) price = regimeNumber(regime.price);
+    var symbol = (regime && regime.symbol) || (market && market.symbol) || 'SPY';
+    var blocked = !!(regime && (regime.newEntriesBlocked === true || (regime.newEntriesBlocked == null && vs != null && vs < 0)));
+    if (blocked && vs != null) return unlockLine(symbol, vs, price, closesTowardUnlock(regime, vs));
     if (regime) {
       var note = typeof regime.note === 'string' ? regime.note.trim() : '';
       if (note) return note;
-      if (typeof regime.vsSma200 === 'number' && isFinite(regime.vsSma200)) {
-        var blocked = regime.newEntriesBlocked === true || (regime.newEntriesBlocked == null && regime.vsSma200 < 0);
-        return regimeBuilt(regime.symbol || 'SPY', regime.vsSma200, blocked);
-      }
+      if (vs != null) return regimeBuilt(symbol, vs, false);
       if (regime.newEntriesBlocked === true) return 'No new trades.';
     }
-    var market = snapshot && snapshot.market && typeof snapshot.market === 'object' ? snapshot.market : null;
-    if (!market || typeof market.vsSma200 !== 'number' || !isFinite(market.vsSma200)) return '';
-    var name = market.symbol || 'SPY';
-    if (market.vsSma200 < 0) {
-      return name + ' is under its 200-day, so this pass does not name a top stock to watch.';
-    }
-    var signed = (market.vsSma200 > 0 ? '+' : '') + market.vsSma200.toFixed(1) + '%';
-    return name + ' is ' + signed + ' versus its 200-day.';
+    if (vs == null) return '';
+    if (vs < 0) return symbol + ' is under its 200-day, so this pass does not name a top stock to watch.';
+    var signed = (vs > 0 ? '+' : '') + vs.toFixed(1) + '%';
+    return symbol + ' is ' + signed + ' versus its 200-day.';
   }
 
   function sizingWarning(band) {
