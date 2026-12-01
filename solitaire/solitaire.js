@@ -125,7 +125,7 @@
     var node = document.createElement(playable ? 'button' : 'div');
     if (playable) node.type = 'button';
     var court = E.rank(card) >= 10;
-    node.className = 'card ' + (E.color(card) ? 'red' : 'black') + (court ? ' court' : '') + (playable ? ' playable' : '');
+    node.className = 'card ' + (E.color(card) ? 'red' : 'black') + (court ? ' is-face' : '') + (playable ? ' playable' : '');
     node.setAttribute('data-id', String(E.idOf(card)));
     var rank = document.createElement('span');
     rank.className = 'rank' + (E.rank(card) === 9 ? ' ten' : '');
