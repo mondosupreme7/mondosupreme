@@ -380,13 +380,20 @@ assert.equal(
       vsSma200: -0.32,
       newEntriesBlocked: true,
       note: 'No new trades: SPY is 0.3% under its 200-day.'
-    }
+    },
+    market: { symbol: 'SPY', price: 730.2, vsSma200: -0.32 }
   }),
-  'No new trades: SPY is 0.3% under its 200-day.'
+  'No new trades: SPY is $2.34 (0.3%) under its 200-day at $732.54. Two closes above it, with credit spreads and RSP confirming. 0 of 2 closes.'
 );
 assert.equal(
   paper.regimeNote({ regime: { symbol: 'SPY', vsSma200: -0.32, newEntriesBlocked: true } }),
-  'No new trades: SPY is 0.3% under its 200-day.'
+  'No new trades: SPY is 0.3% under its 200-day. Two closes above it, with credit spreads and RSP confirming. 0 of 2 closes.'
+);
+assert.equal(
+  paper.regimeNote({
+    regime: { symbol: 'SPY', vsSma200: -0.32, newEntriesBlocked: true, closesAbove200: 1 }
+  }),
+  'No new trades: SPY is 0.3% under its 200-day. Two closes above it, with credit spreads and RSP confirming. 1 of 2 closes.'
 );
 assert.equal(
   paper.regimeNote({ regime: { symbol: 'SPY', vsSma200: 1.25, newEntriesBlocked: false } }),
