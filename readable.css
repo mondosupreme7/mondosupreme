@@ -570,7 +570,7 @@ html[data-theme] button.conn-tile[data-tier="1"]{background:#a0c35a!important;co
 html[data-theme] button.conn-tile[data-tier="2"]{background:#b0c4ef!important;color:#1c1917!important}
 html[data-theme] button.conn-tile[data-tier="3"]{background:#ba81c5!important;color:#1c1917!important}
 html[data-theme] .sudo-cell.is-bad{color:#c62828!important}
-html[data-theme] main a:not(.btn):not(.choice):not(.brand):not(.status-card):not(.cat-card):not(.shell-hit):not(.recipe-row):not(.recipe-tile):not(.studio-dock a):not(.home-chip):not(.home-app):not(.home-row):not(.cab-more a) { color: var(--link); }
+html[data-theme] main a:not(.btn):not(.choice):not(.brand):not(.status-card):not(.cat-card):not(.shell-hit):not(.recipe-row):not(.recipe-tile):not(.studio-dock a):not(.home-chip):not(.home-app):not(.home-row):not(.cab-more a):not(.stocks-tab) { color: var(--link); }
 .studio-hero h1, .studio-hero p, .counter-label, .hero h1, .hero p, .mc-brand { color: var(--ink, #0f172a); }
 .studio-nav #shellBackup, .studio-nav #shellRestoreBtn { display: none !important; }
 .quote-body { background: #fff !important; border: 0 !important; }
@@ -630,8 +630,8 @@ html[data-theme="harbor"] .site-footer a,
 html[data-theme="harbor"] .site-footer span {
   color: var(--muted) !important;
 }
-html[data-theme="dark"] a:not(.btn):not(.qbadge):not(.rule-chip):not(.status-card):not(.cat-card):not(.shell-hit):not(.recipe-row):not(.recipe-tile):not(.studio-dock a):not(.studio-app):not(.home-chip):not(.home-app):not(.home-row):not(.ship-callout a):not(.cab-more a),
-html[data-theme="harbor"] a:not(.btn):not(.qbadge):not(.rule-chip):not(.status-card):not(.cat-card):not(.shell-hit):not(.recipe-row):not(.recipe-tile):not(.studio-dock a):not(.studio-app):not(.home-chip):not(.home-app):not(.home-row):not(.ship-callout a):not(.cab-more a) { color: var(--link) !important; }
+html[data-theme="dark"] a:not(.btn):not(.qbadge):not(.rule-chip):not(.status-card):not(.cat-card):not(.shell-hit):not(.recipe-row):not(.recipe-tile):not(.studio-dock a):not(.studio-app):not(.home-chip):not(.home-app):not(.home-row):not(.ship-callout a):not(.cab-more a):not(.stocks-tab),
+html[data-theme="harbor"] a:not(.btn):not(.qbadge):not(.rule-chip):not(.status-card):not(.cat-card):not(.shell-hit):not(.recipe-row):not(.recipe-tile):not(.studio-dock a):not(.studio-app):not(.home-chip):not(.home-app):not(.home-row):not(.ship-callout a):not(.cab-more a):not(.stocks-tab) { color: var(--link) !important; }
 html[data-theme="dark"] a.qbadge,
 html[data-theme="dark"] a.rule-chip,
 html[data-theme="harbor"] a.qbadge,

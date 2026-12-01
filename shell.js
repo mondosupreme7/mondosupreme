@@ -803,6 +803,36 @@
     if ((host.textContent || '').trim()) host.appendChild(document.createTextNode(' · '));
     host.appendChild(link);
   }
+  function linkStocks() {
+    var path = location.pathname || '/';
+    if (path.length > 1 && path.slice(-11) === '/index.html') path = path.slice(0, -10);
+    if (path.charAt(path.length - 1) !== '/') path += '/';
+    if (path.indexOf('/stocks/') !== 0) return;
+    if (document.querySelector('nav.stocks-tabs')) return;
+    var tabs = [
+      ['Scanner', '/stocks/'],
+      ['Paper book', '/stocks/paper/'],
+      ['Challenge', '/stocks/challenge/'],
+      ['Crypto', '/stocks/crypto/'],
+      ['Day trade', '/stocks/day-trade/']
+    ];
+    var nav = document.createElement('nav');
+    nav.className = 'stocks-tabs';
+    nav.setAttribute('aria-label', 'Stocks');
+    tabs.forEach(function (pair) {
+      var a = document.createElement('a');
+      a.className = 'stocks-tab';
+      a.href = pair[1];
+      a.textContent = pair[0];
+      if (path === pair[1]) a.setAttribute('aria-current', 'page');
+      nav.appendChild(a);
+    });
+    var main = document.querySelector('main');
+    if (main) main.insertBefore(nav, main.firstChild);
+    else document.body.insertBefore(nav, document.body.firstChild);
+    var current = nav.querySelector('[aria-current="page"]');
+    if (current) nav.scrollLeft = Math.max(0, current.offsetLeft - nav.offsetLeft - 8);
+  }
   var PAGE_STEPS = [80, 90, 100, 110, 125];
   var PAGE_KEY = 'mondosupreme.pageScale.v1';
   function pagePercent() {
@@ -1204,6 +1234,7 @@
     document.addEventListener('mondo-owner', paintOwner);
     document.addEventListener('mondo-member', paintOwner);
     linkPrivacy();
+    linkStocks();
     function attachChip() {
       if (!appsReady() || attachChip.done) return;
       attachChip.done = true;
