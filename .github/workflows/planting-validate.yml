@@ -1,0 +1,23 @@
+name: Validate plants.json
+
+on:
+  pull_request:
+    paths:
+      - 'planting/**'
+      - '.github/scripts/validate-plants-json.py'
+      - '.github/workflows/planting-validate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate plants.json
+        run: python3 .github/scripts/validate-plants-json.py
