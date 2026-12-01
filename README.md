@@ -14,11 +14,15 @@
 
 [Saltflare](https://mondosupreme.com/saltflare/) is a formation shooter. [Needlewake](https://mondosupreme.com/needlewake/) is a vector shard shooter. Scores stay on this device under `mondosupreme.saltflare.v1` and `mondosupreme.needlewake.v1`. The arcade cabinet already includes a brick breaker, so Needlewake is the shard field instead of a second one.
 
+[Tiny Town](https://mondosupreme.com/town/) is a slow city builder. One tile a day stays on this device under `mondosupreme.town.v1`, and Sandbox lets you place as many as you like. Houses like parks, shops need a road, and farms want open meadow.
+
 [Pet](https://mondosupreme.com/pet/) is Virtual Pet, a keychain virtual pet. The egg, care, and evolutions stay in `mondosupreme.pet.v1`, including time away (capped so a long break does not silently end the pet). The Pet Park shares a snapshot on the same Firebase project once `board/database.rules.json` is published. Only the owner can remove a pet from the park.
 
 [Forum](https://mondosupreme.com/forum/) is a bulletin board for blog posts and replies. Threads stay in `mondosupreme.forum.v1` until `board/database.rules.json` is published, then anyone signed in can post and reply. Only the owner can edit, delete, pin, lock, mark an official post, or ban a writer.
 
 [Cinderlatch](https://mondosupreme.com/escape/) is a small mystery in the browser. Progress stays on this device under `mondosupreme.escape.v1`.
+
+[Word Ladder](https://mondosupreme.com/ladder/) is a daily four-letter ladder. Change one letter at a time; every rung has to be a word in `ladder/words.js`. The same puzzle is up for every visitor that day. Progress and the streak stay on this device under `mondosupreme.ladder.v1`.
 
 The static site at the repo root is published to GitHub Pages on every push to `main`. A hash or query on `/` is forwarded to `/recipes/` so older recipe links keep working.
 

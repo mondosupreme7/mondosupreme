@@ -425,6 +425,7 @@
   var FX_KEY = 'mondosupreme.fx.v1';
   /* One nav for every page: the top bar, the All Apps drawer, and Find. */
   var NAV = [
+    { group: 'Games', title: 'Games', href: '/games/', icon: 'joy', text: 'games list arcade puzzles word crossword pet 8-ball cinderwell' },
     { group: 'Games', title: 'Arcade', href: '/arcade/', icon: 'joy', text: 'arcade games cruiser brick breaker cabinet saltflare needlewake phosphor night ford' },
     { group: 'Games', title: 'Cinderwell', href: '/cinderwell/', icon: 'banner', text: 'cinderwell strategy skirmish kilnward reedhost ore thatch hearth' },
     { group: 'Games', title: 'Cinderlatch', href: '/escape/', icon: 'door', text: 'cinderlatch escape door locked room begin' },
@@ -785,13 +786,21 @@
       about.textContent = 'Mondosupreme is a personal phone home screen for recipes, the Space Coast, and small games.';
       foot.insertBefore(about, foot.firstChild);
     }
+    foot.querySelectorAll('a').forEach(function (anchor) {
+      var href = (anchor.getAttribute('href') || '').split('?')[0].split('#')[0];
+      if (href.charAt(href.length - 1) !== '/') href += '/';
+      if (href === '/privacy/') return;
+      var prev = anchor.previousSibling;
+      if (prev && prev.nodeType === 3) prev.textContent = prev.textContent.replace(/\s*·\s*$/, '');
+      anchor.remove();
+    });
     if (foot.querySelector('a[href="/privacy/"]')) return;
     var link = document.createElement('a');
     link.href = '/privacy/';
     link.textContent = 'Privacy';
     var copy = foot.querySelector('.studio-footer') || foot.querySelector('p:not(.home-visits):not(.studio-about)');
     var host = copy || foot;
-    if (host.childNodes.length) host.appendChild(document.createTextNode(' · '));
+    if ((host.textContent || '').trim()) host.appendChild(document.createTextNode(' · '));
     host.appendChild(link);
   }
   var PAGE_STEPS = [80, 90, 100, 110, 125];

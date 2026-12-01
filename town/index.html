@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Tiny Town — Mondosupreme</title>
+<meta name="description" content="Tiny Town is a slow city builder. Place one tile a day on a small meadow, or build freely in Sandbox. Houses like parks, shops need a road, and farms want open space.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=9">
+<link rel="stylesheet" href="/retro.css?v=3">
+<link rel="stylesheet" href="/retro-theme.css?v=2">
+<link rel="stylesheet" href="/shell.css?v=17">
+<link rel="stylesheet" href="/readable.css?v=19">
+<link rel="stylesheet" href="town.css?v=1">
+</head>
+<body class="town-page">
+<div class="ticker"><div class="ticker-track">
+ <p><span class="flame" aria-hidden="true"></span> ~*~ Tiny Town ~*~ ★ One tile a day ★ Houses · Parks · Shops · Roads · Farms · Wells ★</p>
+ <p aria-hidden="true"><span class="flame" aria-hidden="true"></span> ~*~ Tiny Town ~*~ ★ One tile a day ★ Houses · Parks · Shops · Roads · Farms · Wells ★</p>
+</div></div>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/town/" class="brand"><span class="logo" aria-hidden="true">⌂</span><span>Tiny Town</span></a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="wrap town-main">
+ <header class="town-head town-pad">
+  <div>
+   <h1>Tiny Town</h1>
+   <p id="townSky" class="town-sky">Day</p>
+  </div>
+  <button type="button" class="btn" id="motionBtn">Pause motion</button>
+ </header>
+ <div class="town-modes town-pad" role="group" aria-label="Play mode">
+  <button type="button" class="btn" id="modeDaily" aria-pressed="true">Daily</button>
+  <button type="button" class="btn" id="modeSandbox" aria-pressed="false">Sandbox</button>
+ </div>
+ <p id="townLede" class="town-lede">One tile today. Neighbors decide whether it thrives.</p>
+ <dl class="town-stats">
+  <div>
+   <dt>People</dt>
+   <dd id="statPop">0</dd>
+   <dd class="note" id="statPopNote">Nobody lives here yet</dd>
+  </div>
+  <div>
+   <dt>Happiness</dt>
+   <dd id="statHappy">—</dd>
+  </div>
+  <div>
+   <dt>Harvest</dt>
+   <dd id="statFood">0</dd>
+  </div>
+  <div>
+   <dt>Town score</dt>
+   <dd id="statScore">0</dd>
+   <dd class="note">Trade <span id="statTrade">0</span></dd>
+  </div>
+ </dl>
+ <section id="townCard" class="town-card" hidden aria-labelledby="cardTitle">
+  <h2 id="cardTitle">Welcome back</h2>
+  <div id="townCardCopy"></div>
+  <button type="button" class="btn primary" id="cardDismiss">See the town</button>
+ </section>
+ <p id="townLive" class="visually-hidden" aria-live="polite"></p>
+ <div id="townBoard" class="town-board">
+  <div id="townGrid" class="town-grid" role="grid" aria-label="Town lots" aria-rowcount="7" aria-colcount="7"></div>
+ </div>
+ <h2 id="handLabel" class="hand-label">Today’s three. Place one.</h2>
+ <div id="townHand" class="town-hand" role="group" aria-labelledby="handLabel"></div>
+ <p id="townPreview" class="town-preview"></p>
+ <button type="button" class="btn primary" id="placeBtn" hidden>Place this tile</button>
+ <details class="town-rules">
+  <summary>How a tile scores</summary>
+  <ul>
+   <li>Houses like a park beside them, and a well. A road at the door helps. Three other houses on the block feel crowded.</li>
+   <li>A shop stays shut until a house and a road both touch it.</li>
+   <li>Farms want empty lots beside them, and a well. A house or a shop against a farm cuts the harvest.</li>
+   <li>A road scores when it touches a home, a shop, or a farm, and again when it joins a home to a shop or a farm.</li>
+   <li>People raise the town score only when the harvest can feed them.</li>
+   <li>Parks and farms fill in over the next few days. In Sandbox, older lots ripen as you keep placing.</li>
+  </ul>
+ </details>
+ <section class="town-miles-wrap" aria-labelledby="mileTitle">
+  <h2 id="mileTitle">Milestones</h2>
+  <ul id="townMiles" class="town-miles"></ul>
+ </section>
+ <div id="sandboxTools" class="town-tools" hidden>
+  <button type="button" class="btn" id="clearGo">New town</button>
+  <div id="clearAsk" hidden>
+   <p>Clear this sandbox town and start a new meadow?</p>
+   <button type="button" class="btn" id="clearYes">Clear the town</button>
+   <button type="button" class="btn" id="clearNo">Keep it</button>
+  </div>
+ </div>
+ <noscript><p class="town-pad">Tiny Town needs JavaScript to place tiles. The town stays on this device.</p></noscript>
+</main>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/">Home</a> · <a href="/arcade/">Arcade</a></div></footer>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/mondo-juice.js?v=1"></script>
+<script src="town.js?v=1"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=5"></script>
+<script src="/shell.js?v=22"></script>
+<script src="/backup.js"></script>
+</body>
+</html>

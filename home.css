@@ -15,6 +15,7 @@ body.home-page main.wrap{
 .today-card .home-brief-row{padding:0 10px;border-top:0}
 .today-card .home-brief-row + .home-brief-row{border-top:1px solid var(--line,#334155)}
 .today-card .home-brief-v{overflow:visible;white-space:normal;text-overflow:clip}
+.today-card .home-stock{margin:0}
 .home-brief h2{
   margin:0 0 2px;
   font:600 1.05rem/1.2 var(--font-ui);
@@ -68,12 +69,6 @@ html[data-page-scale="125"] .home-stock .home-row-detail{
   text-overflow:clip;
   overflow-wrap:anywhere
 }
-html[data-page-scale="110"] .home-label,
-html[data-page-scale="125"] .home-label{
-  font-size:11px;
-  letter-spacing:-.03em;
-  overflow-wrap:anywhere
-}
 a.home-brief-row,a.home-brief-row .home-brief-v{color:var(--ink) !important;text-decoration:none !important}
 .home-brief-up{color:#166534 !important}
 .home-brief-down{color:#991b1b !important}
@@ -99,8 +94,8 @@ html[data-theme="dark"] .home-brief-down,html[data-theme="harbor"] .home-brief-d
   gap:8px;
   margin:0 0 16px
 }
-a.home-chip,a.home-row,a.home-app,
-a.home-chip strong,a.home-row b,a.home-app .home-label{
+a.home-chip,a.home-row,
+a.home-chip strong,a.home-row b{
   color:var(--ink) !important;
   text-decoration:none !important
 }
@@ -119,7 +114,7 @@ a.home-row .home-row-detail{
   background:var(--surface);
   box-shadow:0 1px 2px rgb(15 23 42 / .06), 0 1px 1px rgb(15 23 42 / .04)
 }
-.home-chip:active,.home-row:active,.home-app:active,.home-quote:active{background:var(--surface-2)}
+.home-chip:active,.home-row:active,.home-quote:active{background:var(--surface-2)}
 .home-chip-copy,.home-row-copy{min-width:0;flex:1}
 .home-chip strong,.home-row b{
   display:block;
@@ -133,36 +128,15 @@ a.home-row .home-row-detail{
   font:500 0.8125rem/1.3 var(--font-ui);
   color:var(--ink-muted)
 }
-.home-apps{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px 8px;
-  margin:0 0 20px
-}
-.home-app{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:6px;
-  min-width:44px;
-  min-height:44px;
-  padding:2px;
-  border-radius:14px;
-  color:var(--ink);
-  text-decoration:none;
-  text-align:center
-}
-.home-label{
-  display:block;
-  width:100%;
-  font:600 12px/1.15 var(--font-ui);
-  letter-spacing:-.01em;
-  color:var(--ink)
+.home-more{
+  margin:2px 2px 4px;
+  font:650 12px/1.2 var(--font-ui);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-muted)
 }
 .home-ico{display:grid;flex:none}
 .home-ico .app-modern,.home-ico .app-pixel{grid-area:1/1}
-.home-app .app-tile{width:52px;height:52px;border-radius:16px}
-.home-app .app-tile svg{width:26px;height:26px}
 .home-chip .app-tile,.home-row .app-tile{width:40px;height:40px;border-radius:12px}
 .home-chip .app-tile svg,.home-row .app-tile svg{width:22px;height:22px}
 .home-list{
@@ -253,7 +227,6 @@ html[data-theme="retro"] .today-card .home-brief-k,
 html[data-theme="retro"] .today-card .home-brief-v{color:#111827 !important}
 html[data-theme="retro"] .home-quote{background:#ffffcc}
 html[data-theme="retro"] .home-quote-text{font-family:Tahoma,Verdana,sans-serif;color:#111827}
-html[data-theme="retro"] .home-app .app-pixel svg,
 html[data-theme="retro"] .home-chip .app-pixel svg,
 html[data-theme="retro"] .home-row .app-pixel svg{width:28px;height:28px}
 body.home-page .gb-box{margin-top:4px}
@@ -265,24 +238,17 @@ body.home-page .gb-box{margin-top:4px}
     margin-left:auto;
     margin-right:auto
   }
-  .home-apps{grid-template-columns:repeat(8,minmax(0,1fr))}
   .home-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
 @media (max-height:720px) and (max-width:900px){
-  body.home-page main.wrap{padding-top:0;padding-bottom:8px}
+  body.home-page:not(.chat-page):not(.board-page):not(.fps-live) main.wrap{padding-top:0;padding-bottom:8px}
   .home-brief,.today-card{margin-bottom:0}
-  .home-apps{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 4px;margin-bottom:0}
-  .home-app{gap:0;min-height:44px}
-  .home-app .app-tile{width:28px;height:28px}
-  .home-label{font-size:11px;line-height:1;letter-spacing:-.02em}
-  .home-list{gap:0}
+  .home-more{margin:0 2px 2px;line-height:1}
+  .home-list{gap:0;margin-bottom:0}
   .home-chip,.home-row{min-height:44px;padding:2px 8px}
   .home-now,.home-chips,.home-stock{margin-bottom:8px}
   html[data-theme="retro"] body.home-page .ticker-track p{padding-top:2px;padding-bottom:2px}
   html[data-page-scale="125"] body.home-page main.wrap{padding-top:2px}
-  html[data-page-scale="125"] .home-apps{gap:4px 4px;margin-bottom:4px}
-  html[data-page-scale="125"] .home-app{gap:2px}
-  html[data-page-scale="125"] .home-app .app-tile{width:40px;height:40px}
   html[data-page-scale="125"] .home-brief{margin-bottom:6px}
   html[data-page-scale="125"] .home-brief-v{font-size:13px}
 }
@@ -305,7 +271,7 @@ body.home-page .gb-box{margin-top:4px}
   .feed-pending,.feed-card.is-loading strong{animation:none;color:var(--ink-muted) !important;background:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .home-chip,.home-row,.home-app,.home-quote{transition:none}
+  .home-chip,.home-row,.home-quote{transition:none}
 }
 
 /* Guestbook. Compact on the phone; Win98 chrome stays on the retro theme. */
