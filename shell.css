@@ -307,6 +307,7 @@ body.is-playing .crt{height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h) 
   min-width:44px;min-height:44px;padding-block:12px;padding-inline:2px;touch-action:manipulation;
   white-space:normal;overflow:visible;text-overflow:clip
 }
+html[data-theme="retro"] .site-footer a[href="/privacy/"]{color:#fff !important}
 .app-label{font-size:clamp(10px, 2.9vw, 12px)}
 .nav-apps{display:none}
 dialog{max-width:calc((100vw / var(--page-scale, 1)) - 16px);max-height:calc((100dvh / var(--page-scale, 1)) - 16px);box-sizing:border-box}
