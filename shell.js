@@ -425,6 +425,7 @@
   var FX_KEY = 'mondosupreme.fx.v1';
   /* One nav for every page: the top bar, the All Apps drawer, and Find. */
   var NAV = [
+    { group: 'Games', title: 'Games', href: '/games/', icon: 'joy', text: 'games list arcade puzzles word crossword pet 8-ball cinderwell' },
     { group: 'Games', title: 'Arcade', href: '/arcade/', icon: 'joy', text: 'arcade games cruiser brick breaker cabinet saltflare needlewake phosphor night ford' },
     { group: 'Games', title: 'Cinderwell', href: '/cinderwell/', icon: 'banner', text: 'cinderwell strategy skirmish kilnward reedhost ore thatch hearth' },
     { group: 'Games', title: 'Cinderlatch', href: '/escape/', icon: 'door', text: 'cinderlatch escape door locked room begin' },
