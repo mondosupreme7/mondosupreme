@@ -3,6 +3,7 @@
   var MAX_TRADES = 3;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   /* Full-day NYSE closures. Weekends are handled separately. Early closes still count as trading days. */
+  var EARLY = { '2026-11-27': 1, '2026-12-24': 1, '2027-11-26': 1 };
   var CLOSED = {
     '2025-01-01': 1, '2025-01-09': 1, '2025-01-20': 1, '2025-02-17': 1, '2025-04-18': 1,
     '2025-05-26': 1, '2025-06-19': 1, '2025-07-04': 1, '2025-09-01': 1, '2025-11-27': 1, '2025-12-25': 1,
@@ -135,6 +136,70 @@
     return y + '-' + m + '-' + d;
   }
 
+  function etClock(date) {
+    var fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'
+    });
+    var parts = {};
+    fmt.formatToParts(date).forEach(function (part) { parts[part.type] = part.value; });
+    var hour = Number(parts.hour);
+    if (hour === 24) hour = 0;
+    return { iso: parts.year + '-' + parts.month + '-' + parts.day, minutes: hour * 60 + Number(parts.minute) };
+  }
+
+  function closeMinutes(iso) {
+    return EARLY[iso] ? 13 * 60 : 16 * 60;
+  }
+
+  function etStamp(iso, hour, minute) {
+    function at(offset) {
+      var hh = hour < 10 ? '0' + hour : String(hour);
+      var mm = minute < 10 ? '0' + minute : String(minute);
+      return new Date(iso + 'T' + hh + ':' + mm + ':00' + offset);
+    }
+    var est = at('-05:00');
+    var clock = etClock(est);
+    if (clock.iso === iso && clock.minutes === hour * 60 + minute) return est;
+    return at('-04:00');
+  }
+
+  function previousTradingDay(iso) {
+    var cursor = addDays(iso, -1);
+    var guard = 0;
+    while (guard < 12 && !isTradingDay(cursor)) {
+      cursor = addDays(cursor, -1);
+      guard += 1;
+    }
+    return isTradingDay(cursor) ? cursor : '';
+  }
+
+  function marketOpen(date) {
+    var clock = etClock(date);
+    if (!isTradingDay(clock.iso)) return false;
+    return clock.minutes >= 9 * 60 + 30 && clock.minutes < closeMinutes(clock.iso);
+  }
+
+  function lastSessionClose(date) {
+    var clock = etClock(date);
+    var day = clock.iso;
+    if (!(isTradingDay(day) && clock.minutes >= closeMinutes(day))) day = previousTradingDay(day);
+    if (!day) return null;
+    var mins = closeMinutes(day);
+    return etStamp(day, Math.floor(mins / 60), mins % 60);
+  }
+
+  function isBookStale(book, now) {
+    var balances = book.balances || {};
+    var raw = balances.asOf || book.generatedAt;
+    var asOf = raw ? new Date(raw) : null;
+    if (!asOf || isNaN(asOf.getTime())) return false;
+    if (marketOpen(now)) return now.getTime() - asOf.getTime() > 30 * 60 * 1000;
+    var closeAt = lastSessionClose(now);
+    return !!(closeAt && asOf.getTime() < closeAt.getTime());
+  }
+
   function isTradingDay(iso) {
     var parts = String(iso).split('-');
     if (parts.length < 3) return false;
@@ -142,19 +207,6 @@
     var dow = utc.getUTCDay();
     if (dow === 0 || dow === 6) return false;
     return !CLOSED[iso];
-  }
-
-  function tradingDaysAfter(from, to) {
-    if (!from || !to || from >= to) return 0;
-    var n = 0;
-    var cursor = addDays(from, 1);
-    var guard = 0;
-    while (cursor <= to && guard < 400) {
-      if (isTradingDay(cursor)) n += 1;
-      cursor = addDays(cursor, 1);
-      guard += 1;
-    }
-    return n;
   }
 
   function snapshotDate(book) {
@@ -257,6 +309,7 @@
     var tbody = document.createElement('tbody');
     rows.forEach(function (row) {
       var tr = document.createElement('tr');
+      if (row && (row.symbol || row.ticker)) tr.setAttribute('data-symbol', String(row.symbol || row.ticker));
       columns.forEach(function (col) {
         var value = cellValue(row, col);
         var td = el('td', [value.tone, value.num ? 'is-num' : '', value.wrap ? 'dt-wrap' : ''].filter(Boolean).join(' '), value.text);
@@ -449,7 +502,7 @@
     clear(mount);
     var markdown = plan && plan.markdown ? String(plan.markdown) : '';
     if (!markdown.trim()) {
-      mount.appendChild(emptyNote('No plan in this snapshot.'));
+      mount.appendChild(emptyNote('No plan in this book yet.'));
       return;
     }
     var parts = splitSections(markdown);
@@ -492,7 +545,7 @@
     clear(mount);
     var markdown = review && review.markdown ? String(review.markdown) : '';
     if (!markdown.trim()) {
-      mount.appendChild(emptyNote('No review in this snapshot.'));
+      mount.appendChild(emptyNote('No review in this book yet.'));
       return;
     }
     var details = el('details', 'dt-fold');
@@ -515,7 +568,7 @@
       return rule != null && rule !== '';
     }) : [];
     if (!rules.length) {
-      mount.appendChild(emptyNote('No rules in this snapshot.'));
+      mount.appendChild(emptyNote('No rules in this book yet.'));
       return;
     }
     var details = el('details', 'dt-fold');
@@ -559,7 +612,7 @@
     if (names.length) bits.push(String(names.length) + (names.length === 1 ? ' name' : ' names'));
     if (bits.length) mount.appendChild(el('p', 'paper-fine', bits.join(' · ')));
     if (!names.length) {
-      mount.appendChild(emptyNote('No names in this snapshot.'));
+      mount.appendChild(emptyNote('No names in this book yet.'));
       return;
     }
     var showShort = names.some(function (row) {
@@ -591,6 +644,7 @@
     names.forEach(function (row) {
       var item = row || {};
       var tr = document.createElement('tr');
+      if (item.symbol) tr.setAttribute('data-symbol', String(item.symbol));
       tr.appendChild(el('td', '', item.symbol ? String(item.symbol) : '\u2014'));
       tr.appendChild(el('td', 'is-num', signedPct(item.gapPct)));
       tr.appendChild(el('td', 'is-num', rvolText(item)));
@@ -697,13 +751,14 @@
       if (balances.asOfEt) stamp = 'As of ' + String(balances.asOfEt);
       else if (balances.asOf || book.generatedAt) stamp = 'As of ' + whenLabel(balances.asOf || book.generatedAt);
       if (stamp) asOf.appendChild(document.createTextNode(stamp));
-      var snap = snapshotDate(book);
-      var todayEt = etDay(new Date());
-      if (snap && todayEt && tradingDaysAfter(snap, todayEt) > 1) {
-        asOf.appendChild(chip('Stale', 'Stale. This snapshot is more than one trading day old.'));
+      if (isBookStale(book, new Date())) {
+        var staleLabel = marketOpen(new Date())
+          ? 'Stale. The book is more than 30 minutes old during the session.'
+          : 'Stale. The book is older than the last session close.';
+        asOf.appendChild(chip('Stale', staleLabel));
       }
       var log = Array.isArray(book.dailyLog) ? book.dailyLog : [];
-      var sessionDate = today.date || snap;
+      var sessionDate = today.date || snapshotDate(book);
       var session = null;
       for (var i = 0; i < log.length; i++) {
         if (log[i] && String(log[i].date) === String(sessionDate)) session = log[i];
@@ -741,10 +796,10 @@
 
   function fail() {
     var status = document.getElementById('status');
-    if (status) status.textContent = 'The day-trade snapshot did not load.';
+    if (status) status.textContent = 'The day-trade book did not load.';
     ['plan', 'watch', 'openPositions', 'closedTrades', 'dailyLog', 'review', 'rules'].forEach(function (id) {
       var node = document.getElementById(id);
-      if (node && !node.childNodes.length) node.appendChild(emptyNote('The day-trade snapshot did not load.'));
+      if (node && !node.childNodes.length) node.appendChild(emptyNote('The day-trade book did not load.'));
     });
   }
 
@@ -760,7 +815,184 @@
     renderLog(book.dailyLog);
     renderReview(book.latestReview || {});
     renderRules(book);
+    startQuotes(book);
   }
+
+  var BLOCKED = [/E\*?TRADE/i, /ETRADE/i, /Royal Caribbean/i, /\bRCL\b/i, /\bCody\b/i, /\bBrooks\b/i];
+  var quoteTimer = 0;
+  var quoteDelay = 20000;
+
+  function blockedText(value) {
+    var text = value == null ? '' : String(value);
+    for (var i = 0; i < BLOCKED.length; i++) if (BLOCKED[i].test(text)) return '';
+    return text;
+  }
+
+  function tickerOk(symbol) {
+    return /^[A-Z][A-Z0-9.-]{0,9}$/.test(symbol) && !BLOCKED.some(function (re) { return re.test(symbol); });
+  }
+
+  function quoteNumber(value) {
+    if (value == null || value === '') return null;
+    var n = Number(String(value).replace(/[,+%]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+
+  function quoteCell(main, sub) {
+    var td = el('td', 'is-num dt-live-col');
+    td.appendChild(document.createTextNode(main));
+    if (sub) td.appendChild(el('span', 'dt-qsub', sub));
+    return td;
+  }
+
+  function rowFor(root, symbol) {
+    var rows = document.querySelectorAll(root + ' tr[data-symbol]');
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].getAttribute('data-symbol') === symbol) return rows[i];
+    }
+    return null;
+  }
+
+  function armLiveColumns(book) {
+    var watch = document.querySelector('#watch table');
+    if (watch && !watch.querySelector('.dt-live-col')) {
+      var head = watch.querySelector('thead tr');
+      ['Last', 'Change', 'To long', 'To short'].forEach(function (name) {
+        var th = el('th', 'is-num dt-live-col', name);
+        th.scope = 'col';
+        head.appendChild(th);
+      });
+      watch.querySelectorAll('tbody tr').forEach(function (row) {
+        for (var i = 0; i < 4; i++) row.appendChild(el('td', 'is-num dt-live-col', '\u2014'));
+      });
+      var note = el('p', 'dt-unofficial', 'Live quotes are unofficial until the book is updated. They are not a fill.');
+      var mount = document.getElementById('watch');
+      if (mount && watch.parentNode) mount.insertBefore(note, watch.parentNode);
+    }
+    var open = document.querySelector('#openPositions table');
+    if (open && !open.querySelector('.dt-live-col')) {
+      var openHead = open.querySelector('thead tr');
+      ['Last', 'Unrealized'].forEach(function (name) {
+        var th = el('th', 'is-num dt-live-col', name);
+        th.scope = 'col';
+        openHead.appendChild(th);
+      });
+      open.querySelectorAll('tbody tr').forEach(function (row) {
+        row.appendChild(el('td', 'is-num dt-live-col', '\u2014'));
+        row.appendChild(el('td', 'is-num dt-live-col', '\u2014'));
+      });
+      var openNote = el('p', 'dt-unofficial', 'Live, unofficial until booked.');
+      var openMount = document.getElementById('openPositions');
+      if (openMount && open.parentNode) openMount.insertBefore(openNote, open.parentNode);
+    }
+    book.watchlist = book.watchlist || {};
+  }
+
+  function paintQuote(book, quote) {
+    var symbol = blockedText(quote.symbol).toUpperCase();
+    if (!tickerOk(symbol)) return;
+    var last = quoteNumber(quote.last);
+    var when = blockedText(quote.last_timedate || '');
+    var live = quote.realTime === true || quote.realTime === 'true';
+    var stamp = [when, live ? 'Live' : 'Delayed'].filter(Boolean).join(' · ');
+    var change = quoteNumber(String(quote.change_pct || '').replace('%', ''));
+    var watchRow = rowFor('#watch', symbol);
+    if (watchRow) {
+      var cells = watchRow.querySelectorAll('.dt-live-col');
+      var name = (book.watchlist.names || []).filter(function (row) { return row && row.symbol === symbol; })[0] || {};
+      var triggers = (name.triggers || {});
+      var longTrig = triggers.long && triggers.long.trigger;
+      var shortTrig = triggers.short && triggers.short.trigger;
+      function gapTo(trigger) {
+        var level = quoteNumber(trigger);
+        if (last == null || level == null) return '\u2014';
+        var diff = last - level;
+        var pct = level ? (diff / level) * 100 : null;
+        return signedMoney(diff) + (pct == null ? '' : ' · ' + signedPct(pct));
+      }
+      if (cells[0]) cells[0].parentNode.replaceChild(quoteCell(last == null ? '\u2014' : money(last), stamp), cells[0]);
+      if (cells[1]) cells[1].textContent = change == null ? '\u2014' : signedPct(change);
+      if (cells[2]) cells[2].textContent = gapTo(longTrig);
+      if (cells[3]) cells[3].textContent = gapTo(shortTrig);
+    }
+    var pos = rowFor('#openPositions', symbol);
+    if (pos) {
+      var held = (book.openPositions || []).filter(function (row) { return row && (row.symbol || row.ticker) === symbol; })[0] || {};
+      var entry = quoteNumber(held.entry != null ? held.entry : held.entryPrice);
+      var qty = quoteNumber(held.qty != null ? held.qty : held.shares);
+      var side = String(held.side || 'long').toLowerCase();
+      var pnl = (last == null || entry == null || qty == null) ? null : (side === 'short' ? -1 : 1) * (last - entry) * qty;
+      var liveCells = pos.querySelectorAll('.dt-live-col');
+      if (liveCells[0]) liveCells[0].parentNode.replaceChild(quoteCell(last == null ? '\u2014' : money(last), stamp), liveCells[0]);
+      if (liveCells[1]) {
+        liveCells[1].textContent = pnl == null ? '\u2014' : signedMoney(pnl);
+        liveCells[1].className = 'is-num dt-live-col ' + tone(pnl);
+      }
+    }
+  }
+
+  function symbolsFor(book) {
+    var found = {};
+    ((book.watchlist || {}).names || []).forEach(function (row) {
+      if (row && tickerOk(String(row.symbol || ''))) found[row.symbol] = 1;
+    });
+    (book.openPositions || []).forEach(function (row) {
+      var symbol = row && (row.symbol || row.ticker);
+      if (tickerOk(String(symbol || ''))) found[symbol] = 1;
+    });
+    return Object.keys(found);
+  }
+
+  function stopQuotes() {
+    if (quoteTimer) clearTimeout(quoteTimer);
+    quoteTimer = 0;
+  }
+
+  function scheduleQuotes(wait) {
+    stopQuotes();
+    quoteTimer = setTimeout(pullQuotes, wait);
+  }
+
+  var quoteBook = null;
+
+  function pullQuotes() {
+    quoteTimer = 0;
+    if (document.hidden || !quoteBook || !marketOpen(new Date())) return;
+    var symbols = symbolsFor(quoteBook);
+    if (!symbols.length) return;
+    var url = 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=0&output=json&symbols=' + encodeURIComponent(symbols.join('|'));
+    fetch(url, { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('quote');
+      return response.json();
+    }).then(function (payload) {
+      var rows = (((payload || {}).FormattedQuoteResult || {}).FormattedQuote) || [];
+      if (!Array.isArray(rows)) rows = [rows];
+      rows.forEach(function (row) { paintQuote(quoteBook, row || {}); });
+      quoteDelay = 20000;
+      if (!document.hidden && marketOpen(new Date())) scheduleQuotes(quoteDelay);
+    }).catch(function () {
+      quoteDelay = Math.min(60000, quoteDelay * 2);
+      if (!document.hidden && marketOpen(new Date())) scheduleQuotes(quoteDelay);
+    });
+  }
+
+  function startQuotes(book) {
+    stopQuotes();
+    quoteBook = book;
+    if (!marketOpen(new Date())) return;
+    if (!symbolsFor(book).length) return;
+    armLiveColumns(book);
+    quoteDelay = 20000;
+    pullQuotes();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopQuotes();
+    else if (quoteBook && marketOpen(new Date())) {
+      quoteDelay = 20000;
+      pullQuotes();
+    }
+  });
 
   fetch(new URL('book.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
     .then(function (response) {

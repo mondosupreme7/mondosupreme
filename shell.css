@@ -299,8 +299,7 @@ body.is-playing .crt{height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h) 
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;gap:4px;padding-bottom:2px
 }
 .site-header .site-nav a{flex:0 0 auto;white-space:nowrap}
-.site-header .site-nav a[href="/fps/"],
-.site-footer a[href="/fps/"]{
+.site-header .site-nav a[href="/fps/"]{
   white-space:normal;max-width:9.2em;font-size:clamp(11px, 3.1vw, 15px);line-height:1.05;text-align:center
 }
 .site-footer a{
@@ -387,7 +386,7 @@ body.chat-page .site-footer{display:none!important}
   body.chat-page{padding-bottom:var(--dock-h)!important}
 }
 input,textarea,select,button,.btn{scroll-margin-bottom:12px;scroll-margin-top:calc(var(--nav-h) + var(--safe-top, 0px) + 8px)}
-.studio-apps:active,.studio-ghost:active,.studio-account:active,.studio-dock a:active,.studio-dock button:active,.home-app:active,.home-chip:active,.home-row:active{
+.studio-apps:active,.studio-ghost:active,.studio-account:active,.studio-dock a:active,.studio-dock button:active,.home-chip:active,.home-row:active{
   background:var(--surface-2, #e2e8f0)
 }
 @media (max-height:720px) and (max-width:900px){

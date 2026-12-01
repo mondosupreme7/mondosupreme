@@ -1,0 +1,304 @@
+"""Shared helpers for the PAPER-ONLY day-trade book. No live orders, no broker, no money.
+Informational only, not financial advice. Data: public Yahoo chart/screener endpoints via curl."""
+import json, os, re, subprocess, time
+from datetime import datetime, date, timedelta, time as dtime
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+BOOK = os.environ.get("DT_BOOK") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEDGER = os.path.join(BOOK, "ledger.json")
+WATCHLIST = os.path.join(BOOK, "watchlist.json")
+PUBLIC_BOOK = os.path.join(os.path.dirname(BOOK), "book.json")
+
+# ---- Rules (mirror rules.md; change both together) ----
+R = dict(
+    min_price=5.0, min_adv_usd=50e6, min_gap_pct=3.0, min_rvol=2.0, short_min_price=10.0,
+    risk_pct=0.02, max_trades=3, max_open=2, day_loss_stop_pct=-0.04, bp_multiple=4.0,
+    max_stop_pct=0.025, or_min_width=0.003, or_max_width=0.025, vwap_wrong_side_bars=3,
+    slippage=0.0005, target_r=2.0, be_at_r=1.0, max_watch=8,
+    or_minutes=5, orb_last_entry=dtime(11, 0), vwap_first_entry=dtime(10, 30),
+    first_entry=dtime(9, 35), last_entry=dtime(15, 30), flatten=dtime(15, 55),
+    early_last_entry=dtime(12, 30), early_flatten=dtime(12, 55),
+    blackouts=[(dtime(8, 28), dtime(8, 32)), (dtime(9, 58), dtime(10, 2))],
+)
+# Extra one-off blackout windows (date -> list of (start,end)), e.g. FOMC 2:00 PM.
+EXTRA_BLACKOUTS = {"2026-12-09": [(dtime(13, 58), dtime(14, 2))], "2027-01-27": [(dtime(13, 58), dtime(14, 2))]}
+
+# ---- NYSE calendar 2026-2027 (full closures and 1:00 PM early closes) ----
+HOLIDAYS = {
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}
+EARLY_CLOSES = {"2026-11-27", "2026-12-24", "2027-11-26"}
+
+LEVERAGED_WORDS = ("2x", "3x", "-1x", "-2x", "-3x", "ultra", "bull ", "bear ", "inverse", "leveraged", "daily target", "proshares short")
+LEVERAGED_TICKERS = {"TQQQ", "SQQQ", "SOXL", "SOXS", "UPRO", "SPXU", "SPXL", "SPXS", "TNA", "TZA", "LABU", "LABD",
+                     "FAS", "FAZ", "TECL", "TECS", "NVDL", "NVDU", "TSLL", "TSLQ", "TSLZ", "UVXY", "SVXY", "SQQQ",
+                     "SH", "PSQ", "SDS", "QID", "UDOW", "SDOW", "YINN", "YANG", "BOIL", "KOLD", "NUGT", "DUST",
+                     "JNUG", "JDST", "MSTU", "MSTX", "CONL", "BITX", "SBIT", "ETHU", "FNGU", "FNGD", "BULZ", "DPST"}
+
+BLOCKED_PUBLIC = (
+    r"E\*TRADE",
+    r"ETRADE",
+    r"Royal Caribbean",
+    r"\bRCL\b",
+    r"\bCody\b",
+    r"\bBrooks\b",
+)
+
+
+class DataError(RuntimeError):
+    """A quote source failed after retries. Callers log it and exit 0."""
+
+
+def public_blocked(text):
+    for bad in BLOCKED_PUBLIC:
+        if re.search(bad, text or "", re.I):
+            return bad
+    return None
+
+
+def now_et():
+    s = os.environ.get("DT_NOW")  # test override, ISO with offset
+    return datetime.fromisoformat(s).astimezone(ET) if s else datetime.now(ET)
+
+
+def is_session(d):
+    return d.weekday() < 5 and d.isoformat() not in HOLIDAYS
+
+
+def session_times(d):
+    early = d.isoformat() in EARLY_CLOSES
+    return dict(
+        open=datetime.combine(d, dtime(9, 30), ET),
+        close=datetime.combine(d, dtime(13, 0) if early else dtime(16, 0), ET),
+        last_entry=datetime.combine(d, R["early_last_entry"] if early else R["last_entry"], ET),
+        flatten=datetime.combine(d, R["early_flatten"] if early else R["flatten"], ET),
+        early=early,
+    )
+
+
+def prev_session(d):
+    d -= timedelta(days=1)
+    while not is_session(d):
+        d -= timedelta(days=1)
+    return d
+
+
+def _clock(now):
+    return now.timetz().replace(tzinfo=None)
+
+
+def in_window(now, kind):
+    """ET clock gates for the Actions cron. The cron itself is a wider UTC window."""
+    t = _clock(now)
+    if kind == "premarket":
+        return (dtime(8, 50) <= t < dtime(9, 25)) or (dtime(9, 36) <= t < dtime(9, 55))
+    if kind == "intraday":
+        return dtime(9, 30) <= t <= dtime(16, 5)
+    if kind == "eod":
+        return dtime(16, 5) <= t <= dtime(16, 45)
+    return False
+
+
+def due_steps(now):
+    """Which steps a scheduled run should execute. Empty means exit cleanly.
+
+    Early closes review around 1:15 p.m. ET. A full session reviews around 4:15.
+    """
+    if not is_session(now.date()):
+        return []
+    t = _clock(now)
+    early = now.date().isoformat() in EARLY_CLOSES
+    review_at = dtime(13, 5) if early else dtime(16, 5)
+    review_end = dtime(13, 45) if early else dtime(16, 45)
+    if review_at <= t <= review_end:
+        return ["eod"]
+    if t > review_end:
+        return []
+    steps = []
+    if in_window(now, "premarket"):
+        steps.append("premarket")
+    if dtime(9, 30) <= t <= review_at:
+        steps.append("intraday")
+    return steps
+
+
+def in_blackout(dt):
+    t = dt.timetz().replace(tzinfo=None)
+    wins = list(R["blackouts"]) + EXTRA_BLACKOUTS.get(dt.date().isoformat(), [])
+    return any(a <= t <= b for a, b in wins)
+
+
+def is_leveraged(sym, name):
+    n = (name or "").lower()
+    return sym.upper() in LEVERAGED_TICKERS or any(w in n for w in LEVERAGED_WORDS)
+
+
+# ---- Data ----
+def curl_json(url, tries=4):
+    last = None
+    for i in range(tries):
+        try:
+            proc = subprocess.run(
+                ["curl", "-fsS", "--retry", "0", "--max-time", "25", "-A", "Mozilla/5.0", url],
+                capture_output=True, text=True, timeout=35)
+            if proc.returncode != 0 or not proc.stdout.strip():
+                raise RuntimeError((proc.stderr or "empty response").strip()[:200])
+            return json.loads(proc.stdout)
+        except Exception as e:  # noqa
+            last = e
+            time.sleep(min(12, 1.5 * (2 ** i)))
+    raise DataError(f"fetch failed: {last}")
+
+
+def chart(sym, interval="1m", rng="1d", prepost=False):
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval={interval}&range={rng}"
+           f"&includePrePost={'true' if prepost else 'false'}")
+    j = curl_json(url)
+    res = (j.get("chart") or {}).get("result")
+    if not res:
+        raise DataError(f"no chart for {sym}")
+    r = res[0]
+    q = r["indicators"]["quote"][0]
+    bars = []
+    for i, ts in enumerate(r.get("timestamp") or []):
+        o, h, l, c, v = (q[k][i] for k in ("open", "high", "low", "close", "volume"))
+        if None in (o, h, l, c):
+            continue
+        bars.append(dict(t=ts, dt=datetime.fromtimestamp(ts, ET), o=o, h=h, l=l, c=c, v=v or 0))
+    return r["meta"], bars
+
+
+def screener(scr, count=100):
+    try:
+        j = curl_json(f"https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds={scr}&count={count}")
+        return j["finance"]["result"][0]["quotes"]
+    except Exception:
+        return []
+
+
+def session_bars(bars, d, end=None):
+    st = session_times(d)
+    return [b for b in bars if st["open"] <= b["dt"] < st["close"] and (end is None or b["dt"] < end)]
+
+
+def vwap_series(bars):
+    pv = vv = 0.0
+    out = []
+    for b in bars:
+        tp = (b["h"] + b["l"] + b["c"]) / 3
+        pv += tp * b["v"]; vv += b["v"]
+        out.append(pv / vv if vv else tp)
+    return out
+
+
+def five_min(bars):
+    """Aggregate 1m regular-session bars into 5m bars keyed by bucket start."""
+    out = {}
+    for b in bars:
+        k = b["dt"].replace(minute=b["dt"].minute - b["dt"].minute % 5, second=0)
+        x = out.get(k)
+        if not x:
+            out[k] = dict(dt=k, o=b["o"], h=b["h"], l=b["l"], c=b["c"], v=b["v"], n=1)
+        else:
+            x["h"] = max(x["h"], b["h"]); x["l"] = min(x["l"], b["l"]); x["c"] = b["c"]; x["v"] += b["v"]; x["n"] += 1
+    return [out[k] for k in sorted(out)]
+
+
+# ---- Ledger ----
+def load_json(p, default=None):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save_json(p, obj):
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, p)
+
+
+def money(x):
+    return f"-${abs(x):,.2f}" if x < 0 else f"${x:,.2f}"
+
+
+def note_data_failure(message):
+    """Record a quote outage on today's daily log and leave the prior as-of stamp alone."""
+    text = public_blocked(message) and "quote source unavailable" or str(message)[:240]
+    L = load_json(LEDGER)
+    if not L:
+        print(f"DATA_UNAVAILABLE {text}")
+        return
+    now = now_et()
+    today = now.date().isoformat()
+    note = f"{now.isoformat(timespec='seconds')} data unavailable: {text}"
+    log = L.setdefault("dailyLog", [])
+    entry = next((e for e in log if e.get("date") == today), None)
+    if entry is None:
+        equity = (L.get("balances") or {}).get("equity", L.get("account", {}).get("startingEquity", 0))
+        entry = dict(date=today, trades=0, wins=0, losses=0, pnl=0, pnlPct=0.0, totalR=0, avgR=None,
+                     equityStart=equity, equityEnd=equity, processScore=None, violations=[], dataNotes=[],
+                     blockedSignals=0, halted=False, partialSession=False)
+        log.append(entry)
+    notes = entry.setdefault("dataNotes", [])
+    if note not in notes:
+        notes.append(note)
+    entry["dataNotes"] = notes[-5:]
+    L.setdefault("events", []).append(dict(at=now.isoformat(timespec="seconds"), type="data_error", note=text))
+    save_json(LEDGER, L)
+    write_ledger_md(L)
+
+
+def write_ledger_md(L):
+    b = L["balances"]; d = L.get("day") or {}
+    lines = ["# Paper day-trade book (private)", "",
+             "Paper only: no broker, no live orders, no money. Informational only, not financial advice. "
+             "Separate from the swing-stock book and the crypto sleeve. Rules: `rules.md`.", "",
+             "## Book", "",
+             f"- Created **{L['account']['createdAt']}** (no trades simulated from bars before this time).",
+             f"- Starting equity **{money(L['account']['startingEquity'])}**. Equity **{money(b['equity'])}** "
+             f"({b['versusStartPct']:+.2f}% vs start). Cash {money(b['cash'])}.",
+             f"- Paper intraday buying power: {R['bp_multiple']:.0f}x equity = {money(b['equity'] * R['bp_multiple'])}. "
+             "Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.",
+             f"- As of {b['asOfEt']}.", "",
+             "## Today", "",
+             f"- Session {d.get('date', '-')}: trades {d.get('trades', 0)}/{R['max_trades']}, realized {money(d.get('realizedPnl', 0))}, "
+             f"halted: {'yes' if d.get('halted') else 'no'}. Last bar processed: {d.get('lastProcessedBarEt') or '-'}.", ""]
+    lines += ["## Open positions", ""]
+    if L["openPositions"]:
+        lines += ["| Symbol | Side | Setup | Qty | Entry | Stop | Target | Opened |", "|---|---|---|---:|---:|---:|---:|---|"]
+        for p in L["openPositions"]:
+            lines.append(f"| {p['symbol']} | {p['side']} | {p['setup']} | {p['qty']} | {p['entry']:.2f} | {p['stop']:.2f} | {p['target']:.2f} | {p['openedEt']} |")
+    else:
+        lines.append("None. The book is flat.")
+    lines += ["", "## Closed trades (latest 20)", ""]
+    if L["closedTrades"]:
+        lines += ["| Date | Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |", "|---|---|---|---|---:|---:|---:|---|---:|---:|"]
+        for t in L["closedTrades"][-20:]:
+            lines.append(f"| {t['date']} | {t['symbol']} | {t['side']} | {t['setup']} | {t['qty']} | {t['entry']:.2f} | {t['exit']:.2f} | {t['exitReason']} | {money(t['pnl'])} | {t['r']:+.2f} |")
+    else:
+        lines.append("None yet.")
+    lines += ["", "## Daily log and process score", "",
+              "Process score is 0-10 rule adherence, graded separately from P&L.", ""]
+    if L["dailyLog"]:
+        lines += ["| Date | Trades | W/L | Day P&L | Equity | Process | Rolling process (5d) |", "|---|---:|---:|---:|---:|---:|---:|"]
+        for i, e in enumerate(L["dailyLog"]):
+            scored = [x["processScore"] for x in L["dailyLog"][max(0, i - 4):i + 1] if isinstance(x.get("processScore"), (int, float))]
+            score = e.get("processScore")
+            score_s = f"{score}/10" if isinstance(score, (int, float)) else "—"
+            roll = f"{sum(scored)/len(scored):.1f}" if scored else "—"
+            lines.append(f"| {e['date']} | {e['trades']} | {e['wins']}/{e['losses']} | {money(e['pnl'])} | {money(e['equityEnd'])} | {score_s} | {roll} |")
+            for note in (e.get("dataNotes") or [])[-1:]:
+                lines.append(f"| {e['date']} data | | | | | | {note} |")
+    else:
+        lines.append("No completed sessions yet.")
+    with open(os.path.join(BOOK, "ledger.md"), "w") as f:
+        f.write("\n".join(lines) + "\n")

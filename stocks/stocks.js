@@ -964,24 +964,19 @@
   function paintFresh() {
     var box = document.getElementById('fresh');
     box.removeAttribute('aria-busy');
+    box.classList.remove('is-stale');
     if (!rows.length) {
       box.textContent = 'The screener snapshot has not been fetched yet.';
       return;
     }
-    var setups = actionableRows().length;
-    var scope = rows.length + ' names on the oversold research list';
-    if (pricedCount || universeCount) scope += ' from ' + (pricedCount || universeCount) + ' priced names';
-    if (universeCount) scope += ' in a universe of ' + universeCount;
-    scope += '. ' + setups + (setups === 1 ? ' passes' : ' pass') + ' the swing setup.';
-    if (thinTracked) {
-      scope += ' ' + thinUniverse + ' priced names are in the low-price and thin-volume pool: under $3 or under $2M a day, and still at least $0.50 and $250K a day.';
-    }
-    if (market && typeof market.vsSma200 === 'number') {
-      scope += ' SPY is ' + signed(market.vsSma200) + ' versus its 200-day';
-      if (typeof market.vsSma50 === 'number') scope += ' and ' + signed(market.vsSma50) + ' versus its 50-day';
-      scope += '.';
-    }
-    box.textContent = 'Prices as of ' + pricesAsOf(fetchedAt) + '. ' + scope + ' Daily bars, not a live quote.';
+    var when = pricesAsOf(fetchedAt);
+    var ledger = window.PAPER_LEDGER;
+    var today = ledger && ledger.etParts ? ledger.etParts(new Date().toISOString()) : null;
+    var session = ledger && ledger.sessionOf ? ledger.sessionOf(fetchedAt) : '';
+    var age = session && today && ledger.sessionsAfter ? ledger.sessionsAfter(session, today.date) : 0;
+    var stale = age > 1;
+    if (stale) box.classList.add('is-stale');
+    box.textContent = (stale ? 'Stale · ' : '') + 'As of ' + when;
   }
   function pricesAsOf(iso) {
     var time = Date.parse(iso);
