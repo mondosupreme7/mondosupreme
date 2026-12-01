@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="day-page">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Day trading (paper) — Stocks</title>
+<meta name="description" content="Paper day-trade book. A separate simulated $1,000 intraday book. Informational only, not financial advice. No backtest, and no claim these setups make money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=9">
+<link rel="stylesheet" href="/retro.css?v=3">
+<link rel="stylesheet" href="/retro-theme.css?v=2">
+<link rel="stylesheet" href="/shell.css?v=19">
+<link rel="stylesheet" href="../stocks.css?v=23">
+<link rel="stylesheet" href="/readable.css?v=19">
+<link rel="stylesheet" href="../paper/paper.css?v=13">
+<link rel="stylesheet" href="day-trade.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/stocks/" class="brand"><span class="logo">💹</span><span>Stocks</span></a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="wrap paper-book day-book" id="dayBook">
+ <nav class="dt-links" aria-label="Stocks sections">
+  <a href="/stocks/">Stocks</a>
+  <a href="/stocks/paper/">Paper</a>
+  <a href="/stocks/challenge/">Challenge</a>
+  <a href="/stocks/crypto/">Crypto</a>
+  <a href="/stocks/day-trade/" aria-current="page">Day trade</a>
+ </nav>
+ <h1>Day trading (paper)</h1>
+ <p class="dt-disclaimer" id="disclaimer">Paper only. Informational only, not financial advice. No backtest; no claim these setups make money.</p>
+ <p class="dt-meta" id="asOf"></p>
+ <p class="paper-line" id="status" role="status">Loading the day-trade book…</p>
+ <section class="paper-summary" id="balanceSection" aria-labelledby="balanceTitle">
+  <h2 id="balanceTitle" class="visually-hidden">Balances</h2>
+  <div class="paper-stats" id="balanceStats"></div>
+ </section>
+ <section class="paper-section" id="planSection" aria-labelledby="planTitle">
+  <h2 id="planTitle">Today's plan</h2>
+  <div id="plan"></div>
+ </section>
+ <section class="paper-section" id="watchSection" aria-labelledby="watchTitle">
+  <h2 id="watchTitle">Watchlist</h2>
+  <div id="watch"></div>
+ </section>
+ <section class="paper-section" id="openSection" aria-labelledby="openTitle">
+  <h2 id="openTitle">Open positions</h2>
+  <div id="openPositions"></div>
+ </section>
+ <section class="paper-section" id="closedSection" aria-labelledby="closedTitle">
+  <h2 id="closedTitle">Closed trades</h2>
+  <div id="closedTrades"></div>
+ </section>
+ <section class="paper-section" id="logSection" aria-labelledby="logTitle">
+  <h2 id="logTitle">Daily log</h2>
+  <p class="paper-fine" id="logNote">Process score is graded separately from P&amp;L.</p>
+  <div id="dailyLog"></div>
+ </section>
+ <section class="paper-section" id="reviewSection" aria-labelledby="reviewTitle">
+  <h2 id="reviewTitle" class="visually-hidden">Latest review</h2>
+  <div id="review"></div>
+ </section>
+ <section class="paper-section" id="rulesSection" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle" class="visually-hidden">Rules</h2>
+  <div id="rules"></div>
+ </section>
+</main>
+<footer class="site-footer"><div class="wrap"><p>© <span id="yr"></span> Mondosupreme.com · Paper trading, not financial advice. · <a href="/stocks/">Stocks</a> · <a href="/stocks/paper/">Paper book</a> · <a href="/stocks/challenge/">Paper challenge</a> · <a href="/stocks/crypto/">Paper crypto</a></p></div></footer>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/members.js?v=5"></script>
+<script src="/shell.js?v=23"></script>
+<script src="/backup.js"></script>
+<script src="day-trade.js?v=1"></script>
+</body>
+</html>
