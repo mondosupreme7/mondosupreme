@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Run the paper day-trade step that the New York clock calls for, then refresh book.json.
+
+PAPER ONLY. No broker, no orders, no secrets. A scheduled run outside the session
+window exits 0 without writing. Quote outages are logged on the daily log and also
+exit 0. A blocked public word exits 1 so the workflow does not publish it.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dtlib as D
+import export_public
+
+
+def _run(kind, explicit):
+    if kind == "premarket":
+        import premarket_plan
+        premarket_plan.main()
+    elif kind == "intraday":
+        import intraday_step
+        intraday_step.step()
+    elif kind == "eod":
+        import eod_review
+        if explicit and "--force" not in sys.argv:
+            sys.argv.append("--force")
+        eod_review.main()
+    else:
+        raise SystemExit(f"unknown step {kind}")
+
+
+def main():
+    step = (os.environ.get("DT_STEP") or "auto").strip().lower()
+    now = D.now_et()
+    if not D.is_session(now.date()):
+        print(f"SKIP {now.date().isoformat()} is not an NYSE session")
+        return 0
+    if step == "auto":
+        kinds = D.due_steps(now)
+    else:
+        kinds = [step]
+    if not kinds:
+        print(f"SKIP {now.isoformat(timespec='seconds')} outside the day-trade window")
+        return 0
+    for kind in kinds:
+        print(f"RUN {kind} at {now.isoformat(timespec='seconds')}")
+        try:
+            _run(kind, explicit=(step != "auto"))
+        except D.DataError as err:
+            D.note_data_failure(str(err))
+            print(f"DATA_UNAVAILABLE {err}")
+        rc = export_public.main()
+        if rc:
+            return rc
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
