@@ -20,7 +20,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hqjicz4PJ00PRg9jpXNAq6AVyWuQDvpAEU34bn6KlA4=' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://api.open-meteo.com https://api.tidesandcurrents.noaa.gov https://ll.thespacedevs.com https://services9.arcgis.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="/landing.js"></script>
 <title>Mondosupreme</title>
-<meta name="description" content="Mondosupreme — recipes, a daily YouTube recipe show, cruise ship positions, a live Doppler weather radar, a daily word puzzle, an AI cyber-butler search, an oversold stock scanner, a personal wiki, a shared drawing board, a public chat room, an arcade, a virtual pet, a bulletin board, Marketplace classifieds, Craft, and Cinderlatch.">
+<meta name="description" content="Mondosupreme — recipes, weather, cruises, stocks, and games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
@@ -28,9 +28,9 @@
 <link rel="stylesheet" href="/landing.css?v=2">
 <link rel="stylesheet" href="/retro.css?v=3">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
-<link rel="stylesheet" href="/shell.css?v=16">
+<link rel="stylesheet" href="/shell.css?v=21">
 <link rel="stylesheet" href="/readable.css?v=19">
-<link rel="stylesheet" href="/home.css?v=13">
+<link rel="stylesheet" href="/home.css?v=15">
 </head>
 <body class="home-page">
 <div class="ticker"><div class="ticker-track">
@@ -66,33 +66,23 @@ document.getElementById("homeGreet").textContent=homeHello();
     <span class="home-brief-k">Recipe</span>
     <span class="home-brief-v" id="homeRecipeLine">Today’s recipe</span>
    </a>
+   <a class="home-brief-row" id="homeShips" href="/cruises/">
+    <span class="home-brief-k">Sailing</span>
+    <span class="home-brief-v" id="homeShipLine">Checking Port Canaveral</span>
+   </a>
+   <a class="home-brief-row" id="homeStock" href="/stocks/">
+    <span class="home-brief-k">Stocks</span>
+    <span class="home-brief-v" id="homeStockLine">Checking the screener</span>
+   </a>
   </div>
-  <a class="home-brief-row" id="homeShips" href="/cruises/">
-   <span class="home-brief-k">Sailing</span>
-   <span class="home-brief-v" id="homeShipLine">Checking Port Canaveral</span>
-  </a>
-  <a class="home-brief-row home-stock" href="/stocks/">
-   <span class="home-brief-k">Stock</span>
-   <span class="home-brief-v" id="homeStockLine">Checking the screener</span>
-  </a>
  </section>
- <nav class="home-apps" aria-label="Apps">
-  <a class="home-app" href="/recipes/"><span class="home-ico" data-icon="pot"></span><span class="home-label">Recipes</span></a>
-  <a class="home-app" href="/stocks/"><span class="home-ico" data-icon="chart"></span><span class="home-label">Stocks</span></a>
-  <a class="home-app" href="/weather/"><span class="home-ico" data-icon="radar"></span><span class="home-label">Weather</span></a>
-  <a class="home-app" href="/cruises/"><span class="home-ico" data-icon="ship"></span><span class="home-label">Cruises</span></a>
-  <a class="home-app" href="/wordle/"><span class="home-ico" data-icon="word"></span><span class="home-label">Word Game</span></a>
-  <a class="home-app" href="/launches/"><span class="home-ico" data-icon="rocket"></span><span class="home-label">Launches</span></a>
-  <a class="home-app" href="/search/"><span class="home-ico" data-icon="search"></span><span class="home-label">Search</span></a>
-  <a class="home-app" href="/local/"><span class="home-ico" data-icon="pin"></span><span class="home-label">Local</span></a>
-  <a class="home-app" href="/planting/"><span class="home-ico" data-icon="sprout"></span><span class="home-label">Planting</span></a>
- </nav>
+ <h2 class="home-more">More</h2>
  <div class="home-list">
   <a class="home-row" href="/tropics/"><span class="home-ico" data-icon="storm"></span><span class="home-row-copy"><b>Tropics</b><span class="home-row-detail" id="homeTropics">Atlantic storms</span></span></a>
   <a class="home-row" href="/daily-recipe/"><span class="home-ico" data-icon="tv"></span><span class="home-row-copy"><b>Recipe TV</b><span class="home-row-detail">A new kitchen every day</span></span></a>
-  <a class="home-row" href="/cinderwell/"><span class="home-ico" data-icon="banner"></span><span class="home-row-copy"><b>Cinderwell</b><span class="home-row-detail">Two banners over a drowned basin</span></span></a>
-  <a class="home-row" href="/saltflare/"><span class="home-ico" data-icon="flare"></span><span class="home-row-copy"><b>Saltflare</b><span class="home-row-detail">A flare skiff under a moth line</span></span></a>
-  <a class="home-row" href="/needlewake/"><span class="home-ico" data-icon="needle"></span><span class="home-row-copy"><b>Needlewake</b><span class="home-row-detail">A glass needle in a shard field</span></span></a>
+  <a class="home-row" href="/games/"><span class="home-ico" data-icon="joy"></span><span class="home-row-copy"><b>Games</b><span class="home-row-detail">Arcade, puzzles, and the rest</span></span></a>
+  <a class="home-row" href="/local/"><span class="home-ico" data-icon="pin"></span><span class="home-row-copy"><b>Local</b><span class="home-row-detail">What's happening nearby</span></span></a>
+  <a class="home-row" href="/planting/"><span class="home-ico" data-icon="sprout"></span><span class="home-row-copy"><b>Planting</b><span class="home-row-detail">What to plant this month</span></span></a>
  </div>
  <button type="button" class="home-quote" id="quoteNext" aria-label="Show the next quote">
   <span id="quoteText" class="home-quote-text" aria-live="polite">Loading a thought for this visit…</span>
@@ -185,7 +175,7 @@ document.getElementById("homeGreet").textContent=homeHello();
 </main>
 <footer class="site-footer"><div class="wrap">
  <p class="studio-about">Mondosupreme is a personal phone home screen for recipes, the Space Coast, and small games.</p>
- <p class="studio-footer">© <span id="yr"></span> Mondosupreme · <a href="/cinderwell/">Cinderwell</a></p>
+ <p class="studio-footer">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></p>
  <p class="home-visits"><span class="visually-hidden">Visitors: </span><span class="count-lcd counter" id="counter" aria-hidden="true"></span><span class="visually-hidden" id="visitsText"></span></p>
 </div></footer>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
@@ -195,11 +185,11 @@ document.getElementById("homeGreet").textContent=homeHello();
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=5"></script>
-<script src="/shell.js?v=21"></script>
-<script src="/home.js?v=13"></script>
+<script src="/shell.js?v=23"></script>
+<script src="/home.js?v=14"></script>
 <script src="/8ball/oracle.js"></script>
 <script src="/toys.js"></script>
-<script src="/quotes.js"></script>
+<script src="/quotes.js?v=2"></script>
 <script src="/guestbook.js?v=2"></script>
 <script src="/backup.js"></script>
 </body>

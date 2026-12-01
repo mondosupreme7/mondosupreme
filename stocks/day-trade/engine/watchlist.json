@@ -1,0 +1,338 @@
+{
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T13:08:03-05:00",
+  "phase": "post-OR",
+  "spy": {
+    "prevClose": 728.32,
+    "sma20": 738.28,
+    "priorTrendUp": false,
+    "last": 734.31,
+    "vwap": 731.73,
+    "aboveVwap": true
+  },
+  "scanned": 241,
+  "analyzed": 241,
+  "names": [
+    {
+      "symbol": "SMMT",
+      "name": "Summit Therapeutics Inc.",
+      "prevClose": 10.64,
+      "ref": 17.05,
+      "refBasis": "open",
+      "gapPct": 60.24,
+      "price": 20.16,
+      "pmRvol": null,
+      "orRvol": 18.96,
+      "advUsd": 70345298,
+      "orHigh": 17.78,
+      "orLow": 16.3001,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 18.96,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 17.79,
+          "stop": 16.29,
+          "target": 20.82,
+          "riskPerShare": 1.509,
+          "qty": 13,
+          "riskUsd": 19.62,
+          "notional": 231.39
+        },
+        "short": {
+          "trigger": 16.29,
+          "stop": 17.79,
+          "target": 13.27,
+          "riskPerShare": 1.508,
+          "qty": 13,
+          "riskUsd": 19.61,
+          "notional": 211.66
+        }
+      }
+    },
+    {
+      "symbol": "KNTK",
+      "name": "Kinetik Holdings Inc.",
+      "prevClose": 59.78,
+      "ref": 56.25,
+      "refBasis": "open",
+      "gapPct": -5.9,
+      "price": 56.53,
+      "pmRvol": null,
+      "orRvol": 30.36,
+      "advUsd": 73662289,
+      "orHigh": 56.885,
+      "orLow": 55.7,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 30.36,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 56.89,
+          "stop": 55.69,
+          "target": 59.38,
+          "riskPerShare": 1.228,
+          "qty": 16,
+          "riskUsd": 19.66,
+          "notional": 910.7
+        },
+        "short": {
+          "trigger": 55.69,
+          "stop": 56.89,
+          "target": 53.21,
+          "riskPerShare": 1.228,
+          "qty": 16,
+          "riskUsd": 19.65,
+          "notional": 890.59
+        }
+      }
+    },
+    {
+      "symbol": "LFST",
+      "name": "LifeStance Health Group, Inc.",
+      "prevClose": 14.61,
+      "ref": 14.1,
+      "refBasis": "open",
+      "gapPct": -3.49,
+      "price": 13.875,
+      "pmRvol": null,
+      "orRvol": 38.78,
+      "advUsd": 78324939,
+      "orHigh": 14.15,
+      "orLow": 13.9,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 38.78,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 14.16,
+          "stop": 13.89,
+          "target": 14.72,
+          "riskPerShare": 0.277,
+          "qty": 72,
+          "riskUsd": 19.95,
+          "notional": 1020.03
+        },
+        "short": {
+          "trigger": 13.89,
+          "stop": 14.16,
+          "target": 13.33,
+          "riskPerShare": 0.277,
+          "qty": 72,
+          "riskUsd": 19.94,
+          "notional": 999.58
+        }
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "prevClose": 400.36,
+      "ref": 415.23,
+      "refBasis": "open",
+      "gapPct": 3.71,
+      "price": 412.67,
+      "pmRvol": null,
+      "orRvol": 4.39,
+      "advUsd": 14981619986,
+      "orHigh": 417.0,
+      "orLow": 406.89,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 4.39,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 417.01,
+          "stop": 406.88,
+          "target": 437.9,
+          "riskPerShare": 10.339,
+          "qty": 1,
+          "riskUsd": 10.34,
+          "notional": 417.22
+        },
+        "short": {
+          "trigger": 406.88,
+          "stop": 417.01,
+          "target": 386.01,
+          "riskPerShare": 10.333,
+          "qty": 1,
+          "riskUsd": 10.33,
+          "notional": 406.68
+        }
+      }
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk Corporation",
+      "prevClose": 84.97,
+      "ref": 90.8,
+      "refBasis": "open",
+      "gapPct": 6.86,
+      "price": 89.26,
+      "pmRvol": null,
+      "orRvol": 2.13,
+      "advUsd": 7447950630,
+      "orHigh": 94.12,
+      "orLow": 89.93,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 2.13,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 94.13,
+          "stop": 89.92,
+          "target": 102.69,
+          "riskPerShare": 4.257,
+          "qty": 4,
+          "riskUsd": 17.03,
+          "notional": 376.71
+        },
+        "short": {
+          "trigger": 89.92,
+          "stop": 94.13,
+          "target": 81.37,
+          "riskPerShare": 4.255,
+          "qty": 4,
+          "riskUsd": 17.02,
+          "notional": 359.5
+        }
+      }
+    },
+    {
+      "symbol": "VSAT",
+      "name": "ViaSat, Inc.",
+      "prevClose": 64.65,
+      "ref": 68.15,
+      "refBasis": "open",
+      "gapPct": 5.41,
+      "price": 72.51,
+      "pmRvol": null,
+      "orRvol": 2.21,
+      "advUsd": 136308451,
+      "orHigh": 69.6,
+      "orLow": 67.22,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 2.21,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 69.61,
+          "stop": 67.21,
+          "target": 74.51,
+          "riskPerShare": 2.435,
+          "qty": 8,
+          "riskUsd": 19.48,
+          "notional": 557.16
+        },
+        "short": {
+          "trigger": 67.21,
+          "stop": 69.61,
+          "target": 62.31,
+          "riskPerShare": 2.434,
+          "qty": 8,
+          "riskUsd": 19.47,
+          "notional": 537.41
+        }
+      }
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc.",
+      "prevClose": 141.86,
+      "ref": 136.05,
+      "refBasis": "open",
+      "gapPct": -4.1,
+      "price": 137.54,
+      "pmRvol": null,
+      "orRvol": 2.57,
+      "advUsd": 1263925508,
+      "orHigh": 137.96,
+      "orLow": 133.27,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 2.57,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 137.97,
+          "stop": 133.26,
+          "target": 147.6,
+          "riskPerShare": 4.779,
+          "qty": 4,
+          "riskUsd": 19.12,
+          "notional": 552.16
+        },
+        "short": {
+          "trigger": 133.26,
+          "stop": 137.97,
+          "target": 123.64,
+          "riskPerShare": 4.777,
+          "qty": 4,
+          "riskUsd": 19.11,
+          "notional": 532.77
+        }
+      }
+    },
+    {
+      "symbol": "LVS",
+      "name": "Las Vegas Sands Corp.",
+      "prevClose": 41.26,
+      "ref": 39.92,
+      "refBasis": "open",
+      "gapPct": -3.25,
+      "price": 39.26,
+      "pmRvol": null,
+      "orRvol": 2.7,
+      "advUsd": 250781323,
+      "orHigh": 39.92,
+      "orLow": 38.94,
+      "rule201PrevDay": false,
+      "earningsRecent": false,
+      "quoteType": "EQUITY",
+      "rvol": 2.7,
+      "provisional": false,
+      "shortEligible": true,
+      "triggers": {
+        "long": {
+          "trigger": 39.93,
+          "stop": 38.93,
+          "target": 41.99,
+          "riskPerShare": 1.02,
+          "qty": 19,
+          "riskUsd": 19.38,
+          "notional": 759.05
+        },
+        "short": {
+          "trigger": 38.93,
+          "stop": 39.93,
+          "target": 36.87,
+          "riskPerShare": 1.019,
+          "qty": 19,
+          "riskUsd": 19.37,
+          "notional": 739.3
+        }
+      }
+    }
+  ],
+  "earlyClose": false
+}

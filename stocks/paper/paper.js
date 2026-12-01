@@ -454,6 +454,62 @@
     return !closureCache[year][isoDate(date)];
   }
 
+  function isEarlyClose(date) {
+    if (!isNyseSession(date)) return false;
+    var year = date.getUTCFullYear();
+    var friday = addUtcDays(nthWeekday(year, 11, 3, 4), 1);
+    var key = isoDate(date);
+    return key === isoDate(friday) || key === isoDate(utcDate(year, 7, 3)) || key === isoDate(utcDate(year, 12, 24));
+  }
+
+  function etParts(iso) {
+    var time = Date.parse(iso || '');
+    if (!Number.isFinite(time)) return null;
+    var bit = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date(time)).forEach(function (part) {
+      if (part.type !== 'literal') bit[part.type] = part.value;
+    });
+    if (!bit.year || !bit.month || !bit.day || bit.hour == null || bit.minute == null) return null;
+    return { date: bit.year + '-' + bit.month + '-' + bit.day, minutes: (+bit.hour) * 60 + (+bit.minute) };
+  }
+
+  /* Last NYSE session whose close is at or before the timestamp. Weekends and full-day closures are not sessions. */
+  function sessionOf(iso) {
+    var stamp = etParts(iso);
+    var date = stamp && parseISODate(stamp.date);
+    var guard = 0;
+    while (date && guard < 12) {
+      if (isNyseSession(date)) {
+        var key = isoDate(date);
+        var closeAt = isEarlyClose(date) ? 13 * 60 : 16 * 60;
+        if (key !== stamp.date || stamp.minutes >= closeAt) return key;
+      }
+      date = addUtcDays(date, -1);
+      guard += 1;
+    }
+    return '';
+  }
+
+  /* Sessions strictly after the price session, through today. One session is still current. */
+  function sessionsAfter(sessionIso, todayIso) {
+    var start = parseISODate(sessionIso);
+    var end = parseISODate(todayIso);
+    if (!start || !end) return 0;
+    var count = 0;
+    var probe = addUtcDays(start, 1);
+    var guard = 0;
+    while (probe.getTime() <= end.getTime() && guard < 30) {
+      if (isNyseSession(probe)) count += 1;
+      probe = addUtcDays(probe, 1);
+      guard += 1;
+    }
+    return count;
+  }
+
   function stretchSessionDates(startDate, targetDate) {
     var start = parseISODate(startDate);
     var end = parseISODate(targetDate);
@@ -932,6 +988,9 @@
     groupOrders: groupOrders,
     readGoal: readGoal,
     nyseClosures: nyseClosures,
+    sessionOf: sessionOf,
+    sessionsAfter: sessionsAfter,
+    etParts: etParts,
     stretchSessionDates: stretchSessionDates,
     stretchPace: stretchPace,
     stretchWarning: stretchWarning,

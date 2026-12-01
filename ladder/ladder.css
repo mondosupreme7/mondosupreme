@@ -1,0 +1,62 @@
+.ladder-mark{display:block;flex:0 0 auto}
+.ladder{max-width:28rem}
+.ladder h1{margin:0 0 .2rem;font-size:1.7rem;line-height:1.15;text-wrap:balance}
+.ladder-when,.ladder-score,.ladder-streak,.ladder-how,.ladder-msg,.ladder-pad-label{margin:.15rem 0}
+.ladder-when,.ladder-streak,.ladder-how,.ladder-pad-label{color:var(--ink-muted, var(--muted, #334155))}
+.ladder-score{font-weight:700;font-variant-numeric:tabular-nums}
+.ladder-how{max-width:38rem}
+.ladder-board{max-width:20rem;margin:.6rem 0 0}
+.rungs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rung{display:grid;grid-template-columns:3.1rem minmax(0,1fr);align-items:center;gap:8px;margin:0}
+.rung-tag{font:700 .72rem/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted, var(--muted, #334155))}
+.rung-letters{display:flex;gap:6px;min-width:0}
+.ladder-letter,.ladder-slot{
+  flex:1 1 0;min-width:44px;min-height:44px;aspect-ratio:1;max-width:64px;
+  display:grid;place-items:center;box-sizing:border-box;margin:0;padding:0;
+  border:1px solid var(--line-strong, #64748b);border-radius:10px;
+  background:var(--paper, #fff);color:var(--ink, #0f172a);
+  font:700 1.35rem/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-transform:uppercase;touch-action:manipulation;-webkit-user-select:none;user-select:none
+}
+.ladder-letter.is-changed{
+  background:#1e3a8a !important;color:#f8fafc !important;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em
+}
+.rung.is-goal .ladder-letter{border-style:dashed;background:transparent}
+.ladder-slot[aria-pressed="true"]{
+  outline:3px solid var(--focus, #1d4ed8);outline-offset:2px;
+  box-shadow:inset 0 -4px 0 var(--focus, #1d4ed8)
+}
+.ladder-pad{display:flex;flex-wrap:wrap;gap:8px;margin:.35rem 0 .6rem}
+.ladder-key{
+  flex:1 0 44px;max-width:68px;min-width:44px;min-height:44px;
+  font:700 1.05rem/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-transform:uppercase;touch-action:manipulation
+}
+.ladder-msg{min-height:1.4em;font-weight:700}
+.ladder-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:.4rem 0}
+.ladder-actions button,.ladder-result button{min-height:44px;min-width:44px;touch-action:manipulation}
+.ladder-actions button[aria-pressed="true"]{outline:3px solid var(--focus, #1d4ed8);outline-offset:2px}
+.ladder-result{margin-top:1rem;padding:12px;border:1px solid var(--line-strong, #64748b);border-radius:12px;background:var(--paper, #fff);color:var(--ink, #0f172a)}
+.ladder-result h2{margin:0 0 .35rem;font-size:1.15rem}
+.ladder-result p{margin:0 0 .7rem;white-space:pre-line;font-variant-numeric:tabular-nums}
+.ladder-result button{width:100%}
+.ladder [hidden]{display:none !important}
+.ladder ::selection{background:#1e3a8a;color:#f8fafc}
+.rung.is-new{animation:ladder-rung .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes ladder-rung{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ladder button:focus-visible{outline:3px solid var(--focus, #1d4ed8);outline-offset:2px}
+html[data-theme] .ladder-slot,
+html[data-theme] .ladder-letter{background:var(--paper) !important;color:var(--ink) !important;border-color:var(--line-strong) !important}
+html[data-theme] .ladder-letter.is-changed{background:#1e3a8a !important;color:#f8fafc !important;border-color:#1e3a8a !important}
+html[data-theme] .rung.is-goal .ladder-letter{background:transparent !important;color:var(--ink) !important}
+html[data-theme] .ladder button:disabled{color:var(--ink) !important;background:var(--surface-2, var(--chip, var(--paper))) !important;opacity:1 !important}
+@media (max-width:359px){
+  .rung{grid-template-columns:2.6rem minmax(0,1fr);gap:6px}
+  .ladder-letter,.ladder-slot{min-width:44px;font-size:1.15rem}
+  .rung-letters,.ladder-pad{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rung.is-new{animation:none}
+  .ladder button,.ladder-slot{transition:none}
+}

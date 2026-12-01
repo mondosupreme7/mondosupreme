@@ -1,0 +1,73 @@
+name: Check planting links
+
+# Once a month, and on demand, test every sources[].url and crops[].seed.url
+# in planting/plants.json. 404, 410, and DNS failures open or update one
+# issue labeled planting-links. 403, 429, and timeouts are ignored.
+
+on:
+  schedule:
+    - cron: '0 13 1 * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: planting-links
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check source and seed URLs
+        id: check
+        continue-on-error: true
+        run: python3 .github/scripts/check-planting-links.py --report planting-links-report.md
+
+      - name: Ensure planting-links label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create planting-links \
+            --description "Broken source or seed URLs on the planting page" \
+            --color B60205 \
+            --force
+
+      - name: Open or update planting-links issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          number="$(gh issue list --label planting-links --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --title "Broken planting page links" --body-file planting-links-report.md
+            echo "Updated issue #$number"
+          else
+            gh issue create --title "Broken planting page links" --label planting-links --body-file planting-links-report.md
+          fi
+
+      - name: Close planting-links issue when clear
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          numbers="$(gh issue list --label planting-links --state open --json number --jq '.[].number')"
+          if [ -z "$numbers" ]; then
+            echo "No open planting-links issue."
+            exit 0
+          fi
+          for number in $numbers; do
+            gh issue close "$number" --comment "The latest planting link check found no broken URLs (404, 410, or DNS failures)."
+          done
+
+      - name: Fail if links are broken
+        if: steps.check.outcome == 'failure'
+        run: exit 1
