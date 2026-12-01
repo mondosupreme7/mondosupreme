@@ -1,0 +1,500 @@
+/* Pocket Solitaire. The table fills the screen; seven columns share the width. */
+:root {
+  --felt: #e7f3ea;
+  --felt-ink: #143026;
+  --felt-muted: #3d5c4e;
+  --card: #fffaf3;
+  --card-line: #d9d0c0;
+  --red: #9f1239;
+  --black: #1c1917;
+  --gold: #f3d37a;
+  --gold-ink: #1a1408;
+  --slot-line: #1b4332;
+  --btn: #f7fffa;
+  --btn-line: #1b4332;
+  --cw: 44px;
+  --ch: 62px;
+}
+html[data-theme="dark"],
+html[data-theme="harbor"] {
+  --felt: #0e221c;
+  --felt-ink: #e8f6ef;
+  --felt-muted: #b7d4c6;
+  --btn: #16382e;
+  --btn-line: #9fd8c2;
+  --slot-line: #9fd8c2;
+}
+html[data-theme="warm"] {
+  --felt: #f3ead8;
+  --felt-ink: #2a2116;
+  --felt-muted: #5c4a38;
+  --btn: #fffaf3;
+  --btn-line: #6b4e2e;
+  --slot-line: #6b4e2e;
+}
+html[data-theme="retro"] {
+  --felt: #006666;
+  --felt-ink: #ffffff;
+  --felt-muted: #e6ffff;
+  --btn: #008080;
+  --btn-line: #ffffff;
+  --slot-line: #fde047;
+  --gold: #fde047;
+  --gold-ink: #1a1400;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="warm"]):not([data-theme="retro"]) {
+    --felt: #0e221c;
+    --felt-ink: #e8f6ef;
+    --felt-muted: #b7d4c6;
+    --btn: #16382e;
+    --btn-line: #9fd8c2;
+    --slot-line: #9fd8c2;
+  }
+}
+
+html:has(body.sol-page) {
+  height: 100%;
+  overflow: hidden;
+}
+body.sol-page {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--felt) !important;
+  color: var(--felt-ink) !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+body.sol-page .ticker,
+body.sol-page .site-header,
+body.sol-page .site-footer,
+body.sol-page .studio-nav,
+body.sol-page .studio-dock,
+body.sol-page .studio-drawer,
+body.sol-page .era-top,
+body.sol-page .era-foot,
+body.sol-page #themeSprites,
+body.sol-page #starTrail,
+body.sol-page .win98-taskbar {
+  display: none !important;
+}
+body.sol-page ::selection {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.sol-app {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.bar, .rules {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 2px 0;
+}
+.bar h1 {
+  flex: 1 1 8rem;
+  min-width: 0;
+  margin: 0;
+  font-family: Newsreader, Georgia, "Iowan Old Style", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sol-app a, .sol-app button {
+  font: 700 14px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+  color: var(--felt-ink);
+  background: var(--btn);
+  border: 1px solid var(--btn-line);
+  border-radius: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.sol-app button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold-ink);
+}
+.sol-app button:disabled {
+  opacity: 0.45;
+}
+.sol-app button.card,
+#stock {
+  padding: 0;
+  min-width: 0;
+}
+.sol-app button.card {
+  min-height: 0;
+  background: var(--card);
+  border-radius: 5px;
+}
+#stock {
+  width: var(--cw);
+  min-width: 44px;
+  height: var(--ch);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#stock .back,
+#stock .slot,
+.waste > .slot {
+  width: var(--cw);
+  max-width: 100%;
+}
+.sol-app a:focus-visible,
+.sol-app button:focus-visible,
+.sol-page dialog button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.status {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 2px 4px 4px;
+  font: 600 13px/1.3 Inter, ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--felt-ink);
+}
+.hint {
+  font-weight: 650;
+  color: var(--felt-muted);
+}
+
+.table {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, 560px);
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+}
+.top {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: var(--cw) minmax(0, 1fr) var(--cw) var(--cw) var(--cw) var(--cw);
+  gap: 2px;
+  align-items: start;
+  width: 100%;
+  padding-bottom: 6px;
+}
+.waste, .found, .stock-slot {
+  min-height: 44px;
+  height: var(--ch);
+  min-width: 0;
+}
+.waste { position: relative; overflow: hidden; }
+.found, .stock-slot { width: var(--cw); }
+.tableau {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 2px;
+  width: 100%;
+}
+.col {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  height: 100%;
+}
+
+.card, .back, .slot {
+  box-sizing: border-box;
+  height: var(--ch);
+  border-radius: 5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.card, .back {
+  display: block;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  color: var(--black);
+  overflow: hidden;
+}
+.col .card, .col .back {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.waste .card {
+  position: absolute;
+  top: 0;
+  width: var(--cw);
+}
+.card.red { color: var(--red); }
+.card.black { color: var(--black); }
+.card.playable { cursor: grab; }
+body.sol-dragging .card { cursor: grabbing; }
+.rank {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-weight: 800;
+  font-size: calc(var(--cw) * 0.4);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.rank.ten {
+  font-size: calc(var(--cw) * 0.32);
+  letter-spacing: -0.06em;
+}
+.mini {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: calc(var(--cw) * 0.26);
+  height: calc(var(--cw) * 0.26);
+  display: block;
+}
+.pip, .court {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+}
+.pip {
+  width: calc(var(--cw) * 0.64);
+  height: calc(var(--cw) * 0.64);
+}
+.card.court .pip { display: none; }
+.court {
+  font-weight: 800;
+  font-size: calc(var(--cw) * 0.46);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.mini svg, .pip svg, .slot svg { display: block; width: 100%; height: 100%; }
+.back {
+  background:
+    radial-gradient(circle at 50% 46%, transparent 0 16%, #e0b15a 17% 20%, transparent 21%),
+    repeating-linear-gradient(135deg, #0c3d4a 0 4px, #146074 4px 8px);
+  border: 2px solid #e0b15a;
+}
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 2px dashed var(--slot-line);
+  box-shadow: none;
+  color: var(--slot-line);
+  font-weight: 800;
+  font-size: calc(var(--cw) * 0.38);
+  letter-spacing: -0.04em;
+  overflow: hidden;
+}
+.slot .pip {
+  position: static;
+  width: 42%;
+  height: 42%;
+  transform: none;
+}
+.slot svg { width: 100%; height: 100%; }
+#stock {
+  overflow: hidden;
+  display: block;
+}
+#stock .back,
+#stock .slot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.slot.hot, .col.hot, .found.hot .slot, .found.hot .card {
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+.card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  z-index: 25;
+}
+.in-flight { opacity: 0; }
+.sol-ghost {
+  position: fixed;
+  z-index: 40;
+  margin: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+.sol-ghost .card {
+  position: absolute;
+  left: 0;
+  width: var(--cw);
+}
+
+.sol-page dialog {
+  border: 0;
+  border-radius: 16px;
+  padding: 18px 16px 14px;
+  background: #fffaf3;
+  color: #1c1917;
+  width: min(22rem, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+}
+.sol-page dialog::backdrop { background: rgba(8, 16, 14, 0.72); }
+.sol-page dialog h2 {
+  margin: 0 0 8px;
+  font-family: Newsreader, Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #1c1917;
+}
+.sol-page dialog p {
+  margin: 0 0 12px;
+  font: 500 15px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #1c1917;
+}
+.sol-page dialog button {
+  min-height: 44px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #1c1917;
+  background: #1b4332;
+  color: #f7fffa;
+  font: 700 15px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nope { animation: sol-nope 180ms ease-out; }
+}
+@keyframes sol-nope {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+/* The shared theme paints every button and .card. Playing cards stay paper, with red that clears AA on that paper. */
+html[data-theme] body.sol-page {
+  background: var(--felt) !important;
+  background-image: none !important;
+  color: var(--felt-ink) !important;
+}
+html[data-theme] body.sol-page button.card,
+html[data-theme] body.sol-page .card {
+  background: #fffaf3 !important;
+  border-color: #d9d0c0 !important;
+}
+html[data-theme] body.sol-page button.card.red,
+html[data-theme] body.sol-page .card.red,
+html[data-theme] body.sol-page .card.red .rank,
+html[data-theme] body.sol-page .card.red .court,
+html[data-theme] body.sol-page .card.red .pip,
+html[data-theme] body.sol-page .card.red .mini,
+html[data-theme] body.sol-page .card.red svg {
+  color: #9f1239 !important;
+}
+html[data-theme] body.sol-page button.card.black,
+html[data-theme] body.sol-page .card.black,
+html[data-theme] body.sol-page .card.black .rank,
+html[data-theme] body.sol-page .card.black .court,
+html[data-theme] body.sol-page .card.black .pip,
+html[data-theme] body.sol-page .card.black .mini,
+html[data-theme] body.sol-page .card.black svg {
+  color: #1c1917 !important;
+}
+html[data-theme] body.sol-page .slot,
+html[data-theme] body.sol-page .slot svg {
+  color: var(--slot-line) !important;
+}
+html[data-theme] body.sol-page .bar a,
+html[data-theme] body.sol-page .bar button,
+html[data-theme] body.sol-page .rules button {
+  background: var(--btn) !important;
+  color: var(--felt-ink) !important;
+  border-color: var(--btn-line) !important;
+}
+html[data-theme] body.sol-page .rules button[aria-pressed="true"] {
+  background: var(--gold) !important;
+  color: var(--gold-ink) !important;
+  border-color: var(--gold-ink) !important;
+}
+html[data-theme] body.sol-page .status { color: var(--felt-ink) !important; }
+html[data-theme] body.sol-page .hint { color: var(--felt-muted) !important; }
+html[data-theme] body.sol-page .slot { color: var(--slot-line) !important; background: transparent !important; border-color: var(--slot-line) !important; }
+html[data-theme] body.sol-page dialog {
+  background: #fffaf3 !important;
+  color: #1c1917 !important;
+  padding: 4px 0 16px !important;
+  margin: auto !important;
+  width: min(22rem, calc(100% - 32px)) !important;
+  max-width: calc(100% - 32px) !important;
+  max-height: calc(100% - 32px) !important;
+  border-radius: 16px !important;
+  overflow: auto;
+}
+html[data-theme] body.sol-page dialog p {
+  padding: 0 16px !important;
+  margin: 0 0 14px !important;
+}
+html[data-theme] body.sol-page dialog button:not(.shell-x) {
+  margin: 0 16px !important;
+  width: calc(100% - 32px) !important;
+}
+html[data-theme] body.sol-page dialog h2,
+html[data-theme] body.sol-page dialog p { color: #1c1917 !important; }
+html[data-theme] body.sol-page dialog button {
+  background: #1b4332 !important;
+  color: #f7fffa !important;
+  border-color: #1c1917 !important;
+}
+html[data-theme] body.sol-page .back {
+  background:
+    radial-gradient(circle at 50% 46%, transparent 0 16%, #e0b15a 17% 20%, transparent 21%),
+    repeating-linear-gradient(135deg, #0c3d4a 0 4px, #146074 4px 8px) !important;
+  border-color: #e0b15a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-page *,
+  .sol-page *::before,
+  .sol-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

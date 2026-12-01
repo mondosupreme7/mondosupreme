@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#e7f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e221c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Pocket Solitaire — Mondosupreme</title>
+<meta name="description" content="Pocket Solitaire — Klondike sized for a phone. Tap a card to its best spot, or drag it. Draw 1 or draw 3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,600&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css">
+<link rel="stylesheet" href="/retro.css">
+<link rel="stylesheet" href="/retro-theme.css">
+<link rel="stylesheet" href="/shell.css?v=18">
+<link rel="stylesheet" href="/readable.css?v=19">
+<link rel="stylesheet" href="solitaire.css?v=7">
+</head>
+<body class="sol-page">
+<div class="ticker"><div class="ticker-track">
+ <p>Pocket Solitaire</p>
+ <p aria-hidden="true">Pocket Solitaire</p>
+</div></div>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/solitaire/" class="brand"><span>Pocket Solitaire</span></a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="sol-app">
+ <div class="bar">
+  <a href="/" id="homeLink">Home</a>
+  <h1>Pocket Solitaire</h1>
+  <button type="button" id="undo" disabled>Undo</button>
+ </div>
+ <div class="rules">
+  <button type="button" id="newDeal">New</button>
+  <button type="button" id="draw1" aria-pressed="true">Draw 1</button>
+  <button type="button" id="draw3" aria-pressed="false">Draw 3</button>
+  <button type="button" id="winnable" aria-pressed="false">Winnable</button>
+  <button type="button" id="howBtn">How</button>
+ </div>
+ <p class="status" id="status"></p>
+ <div class="table" id="table">
+  <div class="top" id="top"></div>
+  <div class="tableau" id="tableau" role="group" aria-label="Tableau"></div>
+ </div>
+ <p id="live" class="visually-hidden" aria-live="polite"></p>
+</main>
+<dialog id="howDlg" aria-labelledby="howTitle">
+ <h2 id="howTitle">How to play</h2>
+ <p>Tap a card and it moves to the best legal spot. Drag it when you want a different column. Draw 1 turns one card. Draw 3 turns three, and only the top card plays. Build down in alternating colors. Empty columns take kings. Foundations run ace to king in one suit. Undo has no limit. When every card is face up, the rest plays itself.</p>
+ <p>Keys: Enter moves the focused card. 1 through 7 sends it to that column. F sends a single card to its foundation. Z undoes.</p>
+ <button type="button" id="howClose">Close</button>
+</dialog>
+<dialog id="winDlg" aria-labelledby="winTitle">
+ <h2 id="winTitle">Cleared</h2>
+ <p id="winText"></p>
+ <button type="button" id="winNew">New deal</button>
+</dialog>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/mondo-juice.js?v=1"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=5"></script>
+<script src="/shell.js?v=23"></script>
+<script src="engine.js?v=1"></script>
+<script src="solitaire.js?v=3"></script>
+</body>
+</html>
