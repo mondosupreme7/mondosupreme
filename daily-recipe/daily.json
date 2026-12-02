@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-01T01:59:41Z",
+ "fetchedAt": "2026-12-02T10:49:49Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,84 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "qqBWZdZFAjI",
+   "title": "Samin Nosrat’s Nutty Brownie Cookies | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-01",
+   "thumbnail": "https://i.ytimg.com/vi/qqBWZdZFAjI/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=qqBWZdZFAjI",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Samin Nosrat’s brownie cookies are an absolute love letter to chocolate. You get all the best parts of a maximalist brownie in every bite: a just-crisp edge and chewy interior, pockets of melted chocolate and toasty nuts. She keeps this cookie dough in the freezer to bake off at any given moment. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your life? Pick up a copy of Vaughn Vreeland’s “Cookies,” the ultimate collection of NYT Cooking treats:  -----------------------"
+  },
+  {
+   "videoId": "h1YNXuucDC8",
+   "title": "I Didn't Think My Alfredo Could Get Better",
+   "channel": "Sip and Feast",
+   "handle": "sipandfeast",
+   "published": "2026-12-01",
+   "thumbnail": "https://i.ytimg.com/vi/h1YNXuucDC8/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=h1YNXuucDC8",
+   "ingredients": [
+    "1 large head broccoli - chopped, bottom stalk removed",
+    "1 pound (454g) fettuccine or pappardelle",
+    "1/2 cup (113g) unsalted butter",
+    "6 cloves garlic - minced",
+    "1 cup (240ml) heavy cream",
+    "2 cups (180g) grated Parmigiano Reggiano - plus more for serving",
+    "2 cups (480ml) reserved pasta water - for thinning, will most likely not need all of it"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Creamy Garlic Broccoli Alfredo. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  T-fal Jumbo Cooker 5 Quart:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS 1 large head broccoli - chopped, bottom stalk removed 1 pound (4"
+  },
+  {
+   "videoId": "T-tJOtxilbo",
+   "title": "At Millburn Deli in New Jersey, Thanksgiving is every day #thegobbler #sandwichcity #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-01",
+   "thumbnail": "https://i.ytimg.com/vi/T-tJOtxilbo/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=T-tJOtxilbo",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "P-loixzQ1NY",
+   "title": "Samin Nosrat’s go-to cookie … when she needs a brownie #cookieweek #brownie #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-01",
+   "thumbnail": "https://i.ytimg.com/vi/P-loixzQ1NY/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=P-loixzQ1NY",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "1_DSAwhNznc",
+   "title": "The Best Sugar Cookies Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-01",
+   "thumbnail": "https://i.ytimg.com/vi/1_DSAwhNznc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=1_DSAwhNznc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "This Sugar Cookie Recipe bakes cookies with slightly crisp edges and a tender middle that are sturdy enough to withstand decoration with royal icing, buttercream, and more! This no-spread cookie dough holds a clean shape during baking, so use any cookie cutters you like. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
   {
    "videoId": "wIsea8L3L9Y",
    "title": "Coal is the Key to Great Chicken Yakitori",
@@ -184,7 +262,7 @@
   },
   {
    "videoId": "jG3hCM89nxQ",
-   "title": "This Tiramisu Was Made To Convert Pumpkin Haters",
+   "title": "This Ain’t No Basic B*tch Tiramisu",
    "channel": "NOT ANOTHER COOKING SHOW",
    "handle": "notanothercookingshow",
    "published": "2026-11-25",
@@ -226,7 +304,7 @@
   },
   {
    "videoId": "435Z0QFi554",
-   "title": "‘The Gobbler’ Is Always in Season | Sandwich City | NYT Cooking",
+   "title": "‘It Is Incredibly Hard to Make a Sandwich’ | Sandwich City | NYT Cooking",
    "channel": "NYT Cooking",
    "handle": "nytcooking",
    "published": "2026-11-25",
@@ -1733,76 +1811,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "kBSC0XK_GjU",
-   "title": "The Best Way to Move Pie Dough",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-02",
-   "thumbnail": "https://i.ytimg.com/vi/kBSC0XK_GjU/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=kBSC0XK_GjU",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Lan Lam demonstrates the best way to transfer pie dough so it doesn't melt in your hands. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspire home cooks. Since 19"
-  },
-  {
-   "videoId": "hV5QMUY1EEc",
-   "title": "Sub Tea and Vinegar for Red Wine When Making A Braise",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-02",
-   "thumbnail": "https://i.ytimg.com/vi/hV5QMUY1EEc/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=hV5QMUY1EEc",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We break down how and why a strong tea with vinegar is the best substitute for red wine when making a braise. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspire "
-  },
-  {
-   "videoId": "QGnnUpUsD54",
-   "title": "Yotam Ottolenghi’s Ideal Breakfast Is This Feta Frittata | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-02",
-   "thumbnail": "https://i.ytimg.com/vi/QGnnUpUsD54/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=QGnnUpUsD54",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get the FREE recipe:  “Everything’s better with feta” has long been Yotam Ottolenghi’s motto. One of his test kitchen colleagues, Katja Tausig, took this idea to its limit by embedding a whole block of feta in this herby frittata, which appears in Yotam’s new cookbook “Ottolenghi Simple Too.” It’s perfect for an easygoing brunch, Sunday supper or picnic. ------------------------------------------ Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily ins"
-  },
-  {
-   "videoId": "KWDRcbzqRfc",
-   "title": "How to Crimp Pie Crust Evenly",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-02",
-   "thumbnail": "https://i.ytimg.com/vi/KWDRcbzqRfc/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=KWDRcbzqRfc",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Lan Lam explains how to evenly crimp your pie crust and how it will maintain definition while baking. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspire home coo"
-  },
-  {
-   "videoId": "7_oNmK2PBnM",
-   "title": "For a Perfect Lattice Pie Crust, Follow this Guide | ATK Classes",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-02",
-   "thumbnail": "https://i.ytimg.com/vi/7_oNmK2PBnM/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=7_oNmK2PBnM",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Mastering a classic lattice pie crust is easier than it looks! Samantha Block shares the techniques needed to learn how to easily cut, chill, weave, and crimp pie dough strips to achieve a professional lattice every time. Master Pie from Scratch with Our Class:  Lattice-Top Fresh Peach Pie Recipe:  Discover new techniques and tips on the America's Test Kitchen App:  Get exclusive access to every recipe, review, and more via our homepage:  Buy The New Cooking School Cookbook: Fundamentals Read about the best seasonal recipes, equipment reviews, and cooking advice through our newsletter Notes fr"
   }
  ]
 }
