@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T07:02:50Z",
+ "updated": "2026-12-02T04:32:23Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -11,7 +11,7 @@
    "name": "City of Cocoa",
    "url": "https://www.cocoafl.gov/common/modules/iCalendar/iCalendar.aspx?catID=15&feed=calendar",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "name": "City of Cocoa Beach",
@@ -53,7 +53,7 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 8
+   "count": 7
   },
   {
    "name": "Canaveral Port Authority",
@@ -110,34 +110,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "06b0812004a0fabb",
-   "title": "Brevard Count Dog Training Club Lure Course",
-   "start": "2026-12-01T14:00:00Z",
-   "end": "2026-12-01T22:00:00Z",
-   "town": "Cocoa",
-   "venue": "Cocoa Riverfront Park - 401 Riveredge Blvd. Cocoa FL 32922",
-   "category": "Family",
-   "url": "https://www.cocoafl.gov/calendar.aspx?EID=6363",
-   "description": "https://www.cocoafl.gov/calendar.aspx?EID=6363",
-   "source": "City of Cocoa",
-   "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "08435729fe00c844",
-   "title": "Beachside Market at Higgs Park",
-   "start": "2026-12-01T14:00:00Z",
-   "end": "2026-12-01T19:00:00Z",
-   "town": "Melbourne",
-   "venue": "Nancy Higgs Park, 500 Old Florida Trail, Melbourne Beach, FL, 32951, United States",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/beachside-market-at-higgs-park/2026-12-01/",
-   "description": "1st Tuesdays Beachside Market returns for the 2026-27 season. Enjoy food trucks, artisan goods, fresh produce, handmade jewelry, apothecary products, unique fashion finds, fresh baked goodies, and much more. 20+ vendors. Free parking and free entrance. Rain or shine. 9 am \u2013 2pm. Beachside Market Season 10/6, 11/3, 12/1, Jan: None, 2/2, 3/2",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
   },
   {
    "id": "bbdbe2a42cb65ce7",
