@@ -129,6 +129,7 @@
   var recoil = 0;
   var walkPhase = 0;
   var hurtFlash = 0;
+  var hurtArcs = [];
   var hitMark = { until: 0, kill: false };
   var shells = [];
   var impacts = [];
@@ -509,6 +510,7 @@
     player.invul = 1.2;
     player.dying = false;
     pitch = 0;
+    hurtArcs = [];
   }
 
   function makeBot(team, name, slot) {
@@ -854,9 +856,28 @@
     if (fromPlayer) noteHit(ent.hp <= 0);
   }
 
-  function hurtPlayer(dmg, src, weapon) {
+  function noteHurtArc(ax, ay, hit) {
+    var world = Math.atan2(ay - player.y, ax - player.x);
+    var rel = Math.atan2(Math.sin(world - player.ang), Math.cos(world - player.ang));
+    var power = Math.max(0.45, Math.min(1, hit / 22));
+    var i;
+    for (i = 0; i < hurtArcs.length; i++) {
+      var gap = Math.atan2(Math.sin(rel - hurtArcs[i].ang), Math.cos(rel - hurtArcs[i].ang));
+      if (Math.abs(gap) < 0.5) {
+        hurtArcs[i].ang = rel;
+        hurtArcs[i].life = 1;
+        if (power > hurtArcs[i].power) hurtArcs[i].power = power;
+        return;
+      }
+    }
+    if (hurtArcs.length >= 2) hurtArcs.shift();
+    hurtArcs.push({ ang: rel, life: 1, power: power });
+  }
+
+  function hurtPlayer(dmg, src, weapon, ax, ay) {
     if (!player || player.hp <= 0 || player.invul > 0 || state.phase !== 'play') return;
     dmg = Math.max(1, Math.round(dmg));
+    var hit = dmg;
     if (player.armor > 0) {
       var block = Math.min(player.armor, Math.ceil(dmg * 0.5));
       player.armor -= block;
@@ -869,7 +890,8 @@
       hevBeep();
     }
     player.hp -= dmg;
-    hurtFlash = 0.28;
+    if (typeof ax === 'number' && typeof ay === 'number') noteHurtArc(ax, ay, hit);
+    else hurtFlash = 0.28;
     floatText(player.x, player.y, String(dmg), '#ff4040');
     noise(0.05, 0.03);
     if (player.hp <= 0) {
@@ -1266,17 +1288,17 @@
         if (see) steer(m, player.x, player.y, sp, dt);
         if (dist < m.range && m.cool <= 0) {
           m.cool = 0.8;
-          hurtPlayer(m.dmg, m.name, 'crowbar');
+          hurtPlayer(m.dmg, m.name, 'crowbar', m.x, m.y);
         }
       } else if (m.speed > 0) {
         if (see && dist > 3.2) steer(m, player.x, player.y, m.speed, dt);
         if (see && dist < m.range && m.cool <= 0) {
           m.cool = 0.75;
-          if (Math.random() < 0.75) hurtPlayer(m.dmg, m.name, 'mp5');
+          if (Math.random() < 0.75) hurtPlayer(m.dmg, m.name, 'mp5', m.x, m.y);
         }
       } else if (see && dist < m.range && m.cool <= 0) {
         m.cool = 0.42;
-        hurtPlayer(m.dmg, m.name, 'shot');
+        hurtPlayer(m.dmg, m.name, 'shot', m.x, m.y);
         noise(0.04, 0.03);
       }
     }
@@ -1343,7 +1365,7 @@
       var early = roundCount <= 2;
       if (hunting && dist < (early ? 6.5 : 8) && b.cool <= 0 && player.invul <= 0) {
         b.cool = early ? 1.35 : 0.9;
-        if (Math.random() < (early ? 0.28 : 0.42)) hurtPlayer(state.mode === 'tfc' ? 6 : 7, b.name, state.mode === 'tfc' ? 'shot' : 'rifle');
+        if (Math.random() < (early ? 0.28 : 0.42)) hurtPlayer(state.mode === 'tfc' ? 6 : 7, b.name, state.mode === 'tfc' ? 'shot' : 'rifle', b.x, b.y);
       }
     }
   }
@@ -1368,7 +1390,7 @@
       remotes.forEach(look);
       if (!best) continue;
       s.cool = 0.34;
-      if (best === player) hurtPlayer(8, 'Sentry', 'mini');
+      if (best === player) hurtPlayer(8, 'Sentry', 'mini', s.x, s.y);
       else damageEnt(best, 8, 'shot');
       noise(0.03, 0.03);
     }
@@ -1523,6 +1545,10 @@
       if (impacts[im].life <= 0) impacts.splice(im, 1);
     }
     hurtFlash = Math.max(0, hurtFlash - dt);
+    for (var ha = hurtArcs.length - 1; ha >= 0; ha--) {
+      hurtArcs[ha].life -= dt;
+      if (hurtArcs[ha].life <= 0) hurtArcs.splice(ha, 1);
+    }
     for (var i = floats.length - 1; i >= 0; i--) {
       floats[i].life -= dt;
       floats[i].y -= 28 * dt;
@@ -1893,6 +1919,7 @@
       ctx.fillRect(w / 2 - 5, hy, 10, 1);
       ctx.fillRect(w / 2, hy - 5, 1, 10);
     }
+    drawHurtArcs(ctx, w, h);
     if (hitMark.until > performance.now()) {
       var hx = w / 2;
       var hy2 = h / 2;
@@ -2012,6 +2039,31 @@
 
   function shadeHex(hex) {
     return hex;
+  }
+
+  function drawHurtArcs(ctx, w, h) {
+    if (!hurtArcs.length || !player) return;
+    var aimY = (scopeLevel && gun().scope) ? h / 2 : h / 2 + pitch * 0.15;
+    var radius = Math.min(64, Math.max(28, Math.round(Math.min(w, h) * 0.2)));
+    var half = 0.46;
+    var i;
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    for (i = 0; i < hurtArcs.length; i++) {
+      var arc = hurtArcs[i];
+      var alpha = reduceMotion ? (0.85 + 0.15 * arc.power) : arc.life * (0.5 + 0.5 * arc.power);
+      var mid = arc.ang - Math.PI / 2;
+      var width = 4 + Math.round(4 * arc.power);
+      ctx.beginPath();
+      ctx.arc(w / 2, aimY, radius, mid - half, mid + half);
+      ctx.strokeStyle = 'rgba(26, 5, 5, ' + alpha + ')';
+      ctx.lineWidth = width + 4;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 59, 59, ' + alpha + ')';
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    ctx.lineWidth = 1;
   }
 
   function drawGun(ctx, w, h) {
@@ -2462,7 +2514,16 @@
     net.inboxOn = true;
     firebase.database().ref('fps/inbox/' + net.uid).on('child_added', function (snap) {
       var v = snap.val();
-      if (v && v.mode === state.mode && player && state.phase === 'play') hurtPlayer(v.dmg || 1, 'Rival', 'pistol');
+      if (v && v.mode === state.mode && player && state.phase === 'play') {
+        var rival = null;
+        if (v.from) {
+          for (var ri = 0; ri < remotes.length; ri++) {
+            if (remotes[ri].uid === v.from) { rival = remotes[ri]; break; }
+          }
+        }
+        if (rival) hurtPlayer(v.dmg || 1, 'Rival', 'pistol', rival.x, rival.y);
+        else hurtPlayer(v.dmg || 1, 'Rival', 'pistol');
+      }
       snap.ref.remove().catch(function () {});
     }, function () {});
   }
