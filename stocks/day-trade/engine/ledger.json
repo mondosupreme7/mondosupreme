@@ -12,101 +12,102 @@
   "rulesRef": "day-trade-book/rules.md",
   "rulesLabel": "draft v1",
   "balances": {
-    "cash": 979.68,
-    "equity": 979.68,
-    "openNotional": 0.0,
+    "cash": 997.89,
+    "equity": 997.89,
+    "openNotional": 0,
     "buyingPowerMultiple": 4.0,
-    "buyingPower": 3918.72,
-    "versusStartUsd": -20.32,
-    "versusStartPct": -2.03,
-    "asOf": "2026-12-01T20:07:32-05:00",
-    "asOfEt": "2026-12-01 8:07 PM ET"
+    "buyingPower": 3991.56,
+    "versusStartUsd": -2.11,
+    "versusStartPct": -0.21,
+    "asOf": "2026-12-03T15:58:05-05:00",
+    "asOfEt": "2026-12-03 3:58 PM ET"
   },
   "day": {
-    "date": "2026-12-01",
-    "startEquity": 1000.0,
-    "realizedPnl": -20.32,
-    "trades": 1,
-    "wins": 0,
+    "date": "2026-12-03",
+    "startEquity": 979.68,
+    "realizedPnl": 18.21,
+    "trades": 2,
+    "wins": 1,
     "losses": 1,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796158740,
-    "lastProcessedBarEt": "2026-12-01 3:59 PM ET",
+    "lastProcessedTs": 1796331420,
+    "lastProcessedBarEt": "2026-12-03 3:57 PM ET",
     "tradedSymbols": [
-      "CPRT"
+      "DXCM",
+      "HRL"
     ],
-    "maxConcurrent": 1,
+    "maxConcurrent": 2,
     "blocked": [
       {
-        "key": "PCVX:ORB:skipped: OR width 7.46% outside 0.30-2.50%",
-        "at": "2026-12-01T09:35:00-05:00",
-        "symbol": "PCVX",
+        "key": "VSXY:ORB:skipped: OR width 4.73% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "VSXY",
         "setup": "ORB",
-        "reason": "skipped: OR width 7.46% outside 0.30-2.50%"
+        "reason": "skipped: OR width 4.73% outside 0.30-2.50%"
       },
       {
-        "key": "CBRS:ORB:skipped: OR width 6.04% outside 0.30-2.50%",
-        "at": "2026-12-01T09:35:00-05:00",
-        "symbol": "CBRS",
+        "key": "DXCM:ORB:skipped: OR width 3.87% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "DXCM",
         "setup": "ORB",
-        "reason": "skipped: OR width 6.04% outside 0.30-2.50%"
+        "reason": "skipped: OR width 3.87% outside 0.30-2.50%"
       },
       {
-        "key": "HUT:ORB:skipped: OR width 4.02% outside 0.30-2.50%",
-        "at": "2026-12-01T09:35:00-05:00",
-        "symbol": "HUT",
+        "key": "LSCC:ORB:skipped: OR width 5.76% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "LSCC",
         "setup": "ORB",
-        "reason": "skipped: OR width 4.02% outside 0.30-2.50%"
+        "reason": "skipped: OR width 5.76% outside 0.30-2.50%"
       },
       {
-        "key": "BE:ORB:skipped: OR width 6.18% outside 0.30-2.50%",
-        "at": "2026-12-01T09:35:00-05:00",
-        "symbol": "BE",
+        "key": "IBIT:ORB:longs blocked: SPY below VWAP",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "IBIT",
         "setup": "ORB",
-        "reason": "skipped: OR width 6.18% outside 0.30-2.50%"
+        "reason": "longs blocked: SPY below VWAP"
       },
       {
-        "key": "CPRT:ORB:longs blocked: SPY prior-day trend down",
-        "at": "2026-12-01T09:35:00-05:00",
-        "symbol": "CPRT",
+        "key": "MSTR:ORB:skipped: OR width 3.64% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "MSTR",
         "setup": "ORB",
-        "reason": "longs blocked: SPY prior-day trend down"
+        "reason": "skipped: OR width 3.64% outside 0.30-2.50%"
       },
       {
-        "key": "NTSK:ORB:skipped: OR width 4.23% outside 0.30-2.50%",
-        "at": "2026-12-01T09:35:00-05:00",
-        "symbol": "NTSK",
+        "key": "RMBS:ORB:skipped: OR width 5.31% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "RMBS",
         "setup": "ORB",
-        "reason": "skipped: OR width 4.23% outside 0.30-2.50%"
+        "reason": "skipped: OR width 5.31% outside 0.30-2.50%"
       },
       {
-        "key": "RBRK:ORB:skipped: OR width 6.16% outside 0.30-2.50%",
-        "at": "2026-12-01T09:39:00-05:00",
-        "symbol": "RBRK",
+        "key": "QNT:ORB:skipped: OR width 6.56% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "QNT",
         "setup": "ORB",
-        "reason": "skipped: OR width 6.16% outside 0.30-2.50%"
+        "reason": "skipped: OR width 6.56% outside 0.30-2.50%"
       },
       {
-        "key": "FPS:ORB:longs blocked: SPY prior-day trend down",
-        "at": "2026-12-01T09:43:00-05:00",
-        "symbol": "FPS",
+        "key": "HRL:ORB:skipped: OR width 3.82% outside 0.30-2.50%",
+        "at": "2026-12-03T09:35:00-05:00",
+        "symbol": "HRL",
         "setup": "ORB",
-        "reason": "longs blocked: SPY prior-day trend down"
+        "reason": "skipped: OR width 3.82% outside 0.30-2.50%"
       },
       {
-        "key": "RBRK:VWAP rejection:shorts blocked: Rule 201",
-        "at": "2026-12-01T11:41:00-05:00",
-        "symbol": "RBRK",
-        "setup": "VWAP rejection",
-        "reason": "shorts blocked: Rule 201"
+        "key": "IBIT:ORB:shorts blocked: SPY above VWAP",
+        "at": "2026-12-03T09:44:00-05:00",
+        "symbol": "IBIT",
+        "setup": "ORB",
+        "reason": "shorts blocked: SPY above VWAP"
       },
       {
-        "key": "NTSK:VWAP reclaim:longs blocked: SPY prior-day trend down",
-        "at": "2026-12-01T12:32:00-05:00",
-        "symbol": "NTSK",
+        "key": "IBIT:VWAP reclaim:skipped: too wide (stop 4.42% of price > 2.50%)",
+        "at": "2026-12-03T15:15:00-05:00",
+        "symbol": "IBIT",
         "setup": "VWAP reclaim",
-        "reason": "longs blocked: SPY prior-day trend down"
+        "reason": "skipped: too wide (stop 4.42% of price > 2.50%)"
       }
     ]
   },
@@ -141,6 +142,64 @@
       "pnl": -20.32,
       "r": -1.03,
       "date": "2026-12-01"
+    },
+    {
+      "id": "dt-2026-12-03-DXCM-2",
+      "symbol": "DXCM",
+      "side": "long",
+      "setup": "VWAP reclaim",
+      "qty": 19,
+      "trigger": 72.04,
+      "entry": 72.076,
+      "stop": 72.076,
+      "plannedStop": 71.05,
+      "target": 74.1281,
+      "initialRiskPerShare": 1.026,
+      "riskUsd": 19.49,
+      "plannedRiskUsd": 19.59,
+      "notional": 1369.44,
+      "entryTs": 1796312400,
+      "openedAt": "2026-12-03T10:40:00-05:00",
+      "openedEt": "2026-12-03 10:40 AM ET",
+      "beMoved": true,
+      "planned": true,
+      "spyVsVwap": 0.181,
+      "exit": 72.04,
+      "exitAt": "2026-12-03T14:25:00-05:00",
+      "exitEt": "2026-12-03 2:25 PM ET",
+      "exitReason": "breakeven stop",
+      "pnl": -0.68,
+      "r": -0.04,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "dt-2026-12-03-HRL-3",
+      "symbol": "HRL",
+      "side": "long",
+      "setup": "VWAP reclaim",
+      "qty": 65,
+      "trigger": 19.2,
+      "entry": 19.2096,
+      "stop": 19.2096,
+      "plannedStop": 18.91,
+      "target": 19.8088,
+      "initialRiskPerShare": 0.2996,
+      "riskUsd": 19.47,
+      "plannedRiskUsd": 19.59,
+      "notional": 1248.62,
+      "entryTs": 1796318220,
+      "openedAt": "2026-12-03T12:17:00-05:00",
+      "openedEt": "2026-12-03 12:17 PM ET",
+      "beMoved": true,
+      "planned": true,
+      "spyVsVwap": 2.127,
+      "exit": 19.5002,
+      "exitAt": "2026-12-03T15:55:00-05:00",
+      "exitEt": "2026-12-03 3:55 PM ET",
+      "exitReason": "flatten",
+      "pnl": 18.89,
+      "r": 0.97,
+      "date": "2026-12-03"
     }
   ],
   "dailyLog": [
@@ -229,6 +288,66 @@
       "date": "2026-12-01",
       "pnl": -20.32,
       "processScore": 10
+    },
+    {
+      "at": "2026-12-03T10:40:00-05:00",
+      "type": "entry",
+      "symbol": "DXCM",
+      "side": "long",
+      "setup": "VWAP reclaim",
+      "qty": 19,
+      "price": 72.076,
+      "stop": 71.05,
+      "target": 74.1281,
+      "riskUsd": 19.49
+    },
+    {
+      "at": "2026-12-03T11:08:00-05:00",
+      "type": "stop_to_breakeven",
+      "symbol": "DXCM",
+      "stop": 72.076
+    },
+    {
+      "at": "2026-12-03T12:17:00-05:00",
+      "type": "entry",
+      "symbol": "HRL",
+      "side": "long",
+      "setup": "VWAP reclaim",
+      "qty": 65,
+      "price": 19.2096,
+      "stop": 18.91,
+      "target": 19.8088,
+      "riskUsd": 19.47
+    },
+    {
+      "at": "2026-12-03T13:18:00-05:00",
+      "type": "stop_to_breakeven",
+      "symbol": "HRL",
+      "stop": 19.2096
+    },
+    {
+      "at": "2026-12-03T14:25:00-05:00",
+      "type": "exit",
+      "symbol": "DXCM",
+      "side": "long",
+      "setup": "VWAP reclaim",
+      "qty": 19,
+      "price": 72.04,
+      "reason": "breakeven stop",
+      "pnl": -0.68,
+      "r": -0.04
+    },
+    {
+      "at": "2026-12-03T15:55:00-05:00",
+      "type": "exit",
+      "symbol": "HRL",
+      "side": "long",
+      "setup": "VWAP reclaim",
+      "qty": 65,
+      "price": 19.5002,
+      "reason": "flatten",
+      "pnl": 18.89,
+      "r": 0.97
     }
   ]
 }
