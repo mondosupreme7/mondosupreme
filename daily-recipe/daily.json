@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-02T10:49:49Z",
+ "fetchedAt": "2026-12-03T15:02:53Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,104 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "Ta_XWowtSlI",
+   "title": "Cookies-and-Cream Cookies | Eric Kim | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-03",
+   "thumbnail": "https://i.ytimg.com/vi/Ta_XWowtSlI/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Ta_XWowtSlI",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Take a perfect cookie, the Oreo, and put that cookie inside another cookie. And you’ve got Eric Kim’s cookies-and-cream cookies. Pure brilliance. He refers to these as the tuxedo of cookies: a black-and-white number, with shards of chocolate sandwich cookies enveloped in a soft sugar cookie dough (like the kind you might slice and bake from store-bought dough), leading to a delightful duo of textures in every bite. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your lif"
+  },
+  {
+   "videoId": "nxu-_HwIG3c",
+   "title": "Red Velvet Crinkle Cookies",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-02",
+   "thumbnail": "https://i.ytimg.com/vi/nxu-_HwIG3c/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=nxu-_HwIG3c",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": ""
+  },
+  {
+   "videoId": "iDlxObGDOzw",
+   "title": "The Most Elite Potato Dish Ever Invented",
+   "channel": "NOT ANOTHER COOKING SHOW",
+   "handle": "notanothercookingshow",
+   "published": "2026-12-02",
+   "thumbnail": "https://i.ytimg.com/vi/iDlxObGDOzw/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=iDlxObGDOzw",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Thank you to Dose for sponsoring this video - shop their limited time deal at  and use my code “NOT” to get their biggest discount yet! Pommes Anna is a classic French potato cake made with just potatoes and clarified butter, layered and baked until golden and crispy on the outside, soft and buttery on the inside. Of all the incredible things you can do with a potato, this 160-year-old French recipe might be the most beautiful. Just two main ingredients, a cast iron pan, and a little patience. The only problem? Getting it out of the pan in one piece. We're making clarified butter from scratch,"
+  },
+  {
+   "videoId": "aYhWW75X52g",
+   "title": "Cooking on the River: The Extended Full Series",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-02",
+   "thumbnail": "https://i.ytimg.com/vi/aYhWW75X52g/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=aYhWW75X52g",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Watch the three-part Cooking on the River series in full! This video contains the complete, full, extended series. For ad-free viewing, check out my Patreon:  For free, you can get all the recipes from the three-night journey here:  Special thank you to Lena, my head of operations and chef extraordinaire, for joining me and making the chaos of running mobile, campsite kitchens manageable, and to editor David Zimmermann (of Rebel Clef Studios) for masterfully putting together this docuseries. Check out David's work:  Thank you to @MoabMusicFestival hosting such a special occasion. Learn more ab"
+  },
+  {
+   "videoId": "JD30iquUVhc",
+   "title": "Double Crunch Baked Mac and Cheese | Fast Sheet Pan Method | Food Wishes",
+   "channel": "Food Wishes",
+   "handle": "foodwishes",
+   "published": "2026-12-02",
+   "thumbnail": "https://i.ytimg.com/vi/JD30iquUVhc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=JD30iquUVhc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "If your favorite part of mac and cheese is the crispy, crusty top layer, this will be a dream come true. This is all that, and more! This sheet pan mac and cheese is made with three different cheeses and topped with frico (crispy cheese crumbles) and toasted panko breadcrumbs for a delicious and addictive double crunch. This recipe comes together quickly and easily, and only bakes for 10-15 minutes. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about Sheet Pan Mac and Cheese, follow this link:  You can"
+  },
+  {
+   "videoId": "6FvCZqXEO_8",
+   "title": "A Tiramisù, but Make It a Tiny Cookie | Samantha Seneviratne | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-02",
+   "thumbnail": "https://i.ytimg.com/vi/6FvCZqXEO_8/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=6FvCZqXEO_8",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Inspired by tiramisù, Samantha Seneviratne’s seven-layer cookies look adorable and taste even better. Espresso-flavored cake is stacked with vanilla sponge and layered with rum-spiked cream cheese and a bit of chocolate. Like Italian American rainbow cookies, the batter is made with almond paste, which gives it a lovely almond essence and an irresistible chewiness. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your life? Pick up a copy of Vaughn Vreeland’s “Cookies,” t"
+  },
+  {
+   "videoId": "4U9CWrk1beg",
+   "title": "How to Make the Absolute Best Jelly-Filled Doughnuts at Home | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-02",
+   "thumbnail": "https://i.ytimg.com/vi/4U9CWrk1beg/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=4U9CWrk1beg",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Upgrade your winter holiday baking beyond cookies with light, pillowy Sufganiyot (Hanukkah jelly doughnuts). Morgan Bolling shows Julia Collin Davison how to make these traditional doughnuts from scratch by using an enriched yeast dough rested with an autolyse step, so every doughnut puffs up like a cloud before being fried. Filled with sweet strawberry jam and dusted with powdered sugar, these doughnuts are sure to be a hit on any dessert table. Sufganiyot (Hanukkah Jelly Doughnuts) Recipe:  Discover more recipes through the America’s Test Kitchen App:  Get exclusive access to every recipe, r"
+  },
   {
    "videoId": "qqBWZdZFAjI",
    "title": "Samin Nosrat’s Nutty Brownie Cookies | Cookie Week | NYT Cooking",
@@ -1713,104 +1811,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Is stone-ground flour worth the hype, or should you stick with standard all-purpose flour? Today, Jack Bishop explores the history, milling science, and baking performance of modern roller-milled flour versus locally grown, stone-ground varieties. Jack shares test kitchen results from baking biscuits and artisan bread with five all-purpose and five bread flours from regional mills across the country. Plus, he shares a tip on how to achieve the ultimate loaf. Stone-Ground Flour 101:  Almost No-Knead Sourdough Bread Recipe:  Discover more recipes through the America’s Test Kitchen App:  Get excl"
-  },
-  {
-   "videoId": "haWstFj10lo",
-   "title": "You’re Putting Too Much Sh*t In Your Stuffing",
-   "channel": "NOT ANOTHER COOKING SHOW",
-   "handle": "notanothercookingshow",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/haWstFj10lo/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=haWstFj10lo",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Visit  and use code “NACS” at checkout to receive $30 your first box + free croissants for life! Grandma's four-ingredient Thanksgiving stuffing is crispy, buttery, and made without sausage, eggs, or herbs. Just a simple family recipe that's hard to beat. Every family thinks they make the best stuffing, but as far as I'm concerned, nothing comes close to my grandmother's recipe. We've always called it German stuffing, even though it was really her own creation, passed down to my mom and made at our Thanksgiving table for as long as I can remember. This year, I've got my mom in the kitchen to s"
-  },
-  {
-   "videoId": "SgOVOvu7gLI",
-   "title": "Salted Caramel Cheesecake",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/SgOVOvu7gLI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=SgOVOvu7gLI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
-  },
-  {
-   "videoId": "N5GF9J6UPZw",
-   "title": "Potatoes Romanoff: Ultimate Make-Ahead Holiday Side | Food Wishes",
-   "channel": "Food Wishes",
-   "handle": "foodwishes",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/N5GF9J6UPZw/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=N5GF9J6UPZw",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "This potatoes Romanoff recipe is a make-ahead version of what might be the best steakhouse potato side dish ever. Chilled baked potatoes are coarsely grated, gently tossed with seasonings, cheese, and sour cream, then baked again in a casserole dish. This technique delivers a rich, beautiful, comforting dish with a surprisingly light texture, making it ideal for the holiday table. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about Make-Ahead Potatoes Romanoff, follow this link:  You can also find more"
-  },
-  {
-   "videoId": "0qRD1SSMTkI",
-   "title": "How to Make the Very Best Mashed Potatoes | Melissa Clark | Cooking 101 | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/0qRD1SSMTkI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=0qRD1SSMTkI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get the FREE recipe:  Read Melissa’s mashed potatoes 101 guide here:  A fluffy mound of mashed potatoes may be a supporting actor at the dinner table, but it’s a beloved one. Dotted with butter, drizzled with gravy or used as a soft bed for stew, it makes everything around it taste better. And at Thanksgiving, it’s all but essential. It’s also deceptively easy to get wrong. Anyone who has ended up with a pasty, lumpy bowl understands that disappointment. The good news is that the fixes are simple. On this episode of Cooking 101, Melissa Clark teaches us how to make the very best mashed potatoe"
-  },
-  {
-   "videoId": "q9cgtWD3ohk",
-   "title": "The BEST Cream Cheese Frosting Recipe",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-03",
-   "thumbnail": "https://i.ytimg.com/vi/q9cgtWD3ohk/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=q9cgtWD3ohk",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "My classic Cream Cheese Frosting is such an easy recipe that it whips up into an ultra-smooth, sweet, and tangy frosting. It is the perfect topping for many baked goods, from carrot cake to cinnamon rolls! This updated post includes new tips for making a pipable frosting, flavor variations, and ensuring it’s lump-free, so you can make the best cream cheese frosting every time! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
-  },
-  {
-   "videoId": "h0mrtlNL6XY",
-   "title": "Why Should I use a Paper Towel Lid/Cartouche?",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-03",
-   "thumbnail": "https://i.ytimg.com/vi/h0mrtlNL6XY/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=h0mrtlNL6XY",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
-  },
-  {
-   "videoId": "16XBEXZ5Xik",
-   "title": "Yotam Ottolenghi’s Ideal Breakfast Is This Feta Frittata",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-03",
-   "thumbnail": "https://i.ytimg.com/vi/16XBEXZ5Xik/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=16XBEXZ5Xik",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
   }
  ]
 }
