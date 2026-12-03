@@ -35,23 +35,50 @@ class DayTradeTests(unittest.TestCase):
         self.assertIsNone(D.public_blocked("ORCL is a ticker"))
 
     def test_export_shape(self):
-        dest = tempfile.mktemp(suffix=".json")
-        try:
-            self.assertEqual(E.main(dest), 0)
-            with open(dest) as handle:
-                book = json.load(handle)
-        finally:
-            if os.path.exists(dest):
-                os.remove(dest)
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "plans"))
+            os.makedirs(os.path.join(tmp, "reviews"))
+            ledger = {
+                "account": {"startingEquity": 1000.0, "openedOn": "2026-11-30", "currency": "USD"},
+                "balances": {"cash": 1000.0, "equity": 1000.0, "asOf": "2026-11-30T16:24:00-05:00"},
+                "day": {"date": "2026-11-30", "trades": 0, "wins": 0, "losses": 0, "realizedPnl": 0.0,
+                        "halted": False, "haltReason": None, "lastProcessedBarEt": "2026-11-30 3:59 PM ET", "blocked": []},
+                "openPositions": [],
+                "closedTrades": [],
+                "dailyLog": [],
+            }
+            with open(os.path.join(tmp, "ledger.json"), "w") as handle:
+                json.dump(ledger, handle)
+            with open(os.path.join(tmp, "rules.md"), "w") as handle:
+                handle.write("# Paper day-trade book — draft rules (v1.1)\n\nPaper only.\n")
+            with open(os.path.join(tmp, "ledger.md"), "w") as handle:
+                handle.write("Paper only.\n")
+            with open(os.path.join(tmp, "watchlist.json"), "w") as handle:
+                json.dump({"names": [{"symbol": "SMMT"}]}, handle)
+            with open(os.path.join(tmp, "plans", "2026-11-30.md"), "w") as handle:
+                handle.write("# Day-trade plan fixture\n")
+            with open(os.path.join(tmp, "reviews", "2026-11-30.md"), "w") as handle:
+                handle.write("# Day-trade review fixture\n")
+            dest = os.path.join(tmp, "book.json")
+            previous = E.BASE
+            E.BASE = tmp
+            try:
+                self.assertEqual(E.main(dest), 0)
+                with open(dest) as handle:
+                    book = json.load(handle)
+            finally:
+                E.BASE = previous
         for key in ("schemaVersion", "disclaimer", "rulesVersion", "rulesSummary", "balances", "today",
                     "openPositions", "closedTrades", "dailyLog", "watchlist", "latestPlan", "latestReview"):
             self.assertIn(key, book)
+        self.assertEqual(book["schemaVersion"], 1)
         self.assertEqual(book["balances"]["equity"], 1000.0)
+        self.assertEqual(book["balances"]["cash"], 1000.0)
         self.assertEqual(book["today"]["trades"], 0)
         self.assertEqual(book["rulesVersion"], "1.1")
         self.assertIn("not financial advice", book["disclaimer"])
         self.assertIn("no claim these setups make money", book["disclaimer"])
-        self.assertEqual(len(book["watchlist"]["names"]), 8)
+        self.assertEqual(book["watchlist"]["names"][0]["symbol"], "SMMT")
         self.assertTrue(book["latestPlan"]["markdown"].startswith("# Day-trade plan"))
         self.assertIsNone(D.public_blocked(json.dumps(book)))
 
