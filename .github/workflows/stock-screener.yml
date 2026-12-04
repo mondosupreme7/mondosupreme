@@ -10,6 +10,11 @@ name: Update oversold stock screener
 # session and skips a later slot when the committed file already covers that
 # close. Intraday prices are the quote workflow. A failed fetch keeps the
 # previous file.
+# Editing stocks/.rerun/screener on main runs the weekday close scan.
+# scripts/screener_run_flags.py leaves STOCKS_FORCE off for that push, so
+# the New York once-per-session check still skips a second scan. A push of
+# the screener code still forces a refresh. The committed files sit outside
+# this push filter, and the scan does not write the marker.
 
 on:
   pull_request:
@@ -17,12 +22,15 @@ on:
       - scripts/update-oversold-stocks.py
       - scripts/test_oversold_refresh.py
       - .github/workflows/stock-screener.yml
+      - scripts/screener_run_flags.py
   push:
     branches: [main]
     paths:
       - scripts/update-oversold-stocks.py
       - scripts/test_oversold_refresh.py
       - .github/workflows/stock-screener.yml
+      - scripts/screener_run_flags.py
+      - stocks/.rerun/screener
   schedule:
     - cron: '30 20 * * 1-5'
     - cron: '30 21 * * 1-5'
@@ -69,12 +77,20 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
 
+      - name: Choose scan flags
+        id: flags
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: python3 scripts/screener_run_flags.py
+
       - name: Fetch oversold snapshot
         env:
-          STOCKS_FORCE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && '1' || '0' }}
-          STOCKS_AFTER_CLOSE: ${{ github.event_name == 'schedule' && github.event.schedule != '15 12 * * 0' && '1' || '0' }}
-          STOCKS_REFRESH_UNIVERSE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.schedule == '15 12 * * 0') && '1' || '0' }}
-          STOCKS_UNIVERSE_ONLY: ${{ github.event.schedule == '15 12 * * 0' && '1' || '0' }}
+          STOCKS_FORCE: ${{ steps.flags.outputs.force }}
+          STOCKS_AFTER_CLOSE: ${{ steps.flags.outputs.after_close }}
+          STOCKS_REFRESH_UNIVERSE: ${{ steps.flags.outputs.refresh_universe }}
+          STOCKS_UNIVERSE_ONLY: ${{ steps.flags.outputs.universe_only }}
         run: python3 scripts/update-oversold-stocks.py
 
       - name: Commit snapshot

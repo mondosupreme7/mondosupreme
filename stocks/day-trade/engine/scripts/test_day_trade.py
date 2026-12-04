@@ -83,5 +83,103 @@ class DayTradeTests(unittest.TestCase):
         self.assertIsNone(D.public_blocked(json.dumps(book)))
 
 
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+DAY_TRADE_WORKFLOW = os.path.join(ROOT, ".github", "workflows", "day-trade.yml")
+
+
+def paths_under(text, heading):
+    lines = text.splitlines()
+    start = None
+    for index, line in enumerate(lines):
+        if line == heading:
+            start = index + 1
+            break
+    if start is None:
+        raise AssertionError(heading)
+    found = []
+    in_paths = False
+    for line in lines[start:]:
+        if line.startswith("  ") and not line.startswith("   "):
+            break
+        stripped = line.strip()
+        if stripped == "paths:":
+            in_paths = True
+            continue
+        if in_paths and stripped.startswith("- "):
+            found.append(stripped[2:].strip().strip("'\""))
+            continue
+        if in_paths:
+            break
+    return found
+
+
+def job_if(text, job):
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line != f"  {job}:":
+            continue
+        for nxt in lines[index + 1:index + 8]:
+            stripped = nxt.strip()
+            if stripped.startswith("if:"):
+                return stripped[len("if:"):].strip()
+        raise AssertionError(job + " has no if")
+    raise AssertionError(job)
+
+
+class DayTradeWorkflowTest(unittest.TestCase):
+    def test_marker_push_runs_the_scheduled_path(self):
+        with open(DAY_TRADE_WORKFLOW, encoding="utf-8") as handle:
+            text = handle.read()
+        crons = [line.strip() for line in text.splitlines() if "cron:" in line]
+        self.assertEqual(
+            crons,
+            [
+                "- cron: '7,22,37,52 13-20 * * 1-5'",
+                "- cron: '7,22 21 * * 1-5'",
+            ],
+        )
+        self.assertIn("\n  workflow_dispatch:\n", text)
+        self.assertIn("default: auto", text)
+        self.assertEqual(
+            paths_under(text, "  pull_request:"),
+            ["stocks/day-trade/**", ".github/workflows/day-trade.yml"],
+        )
+        self.assertEqual(paths_under(text, "  push:"), ["stocks/.rerun/day-trade"])
+        self.assertEqual(
+            job_if(text, "trade"),
+            "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'",
+        )
+        test_if = job_if(text, "test")
+        for event in ("pull_request", "schedule", "workflow_dispatch", "push"):
+            self.assertIn(f"github.event_name == '{event}'", test_if)
+        self.assertIn("DT_STEP: ${{ github.event.inputs.step || 'auto' }}", text)
+        self.assertIn("git add stocks/day-trade/book.json stocks/day-trade/engine", text)
+        self.assertNotIn("git add stocks/.rerun", text)
+        self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 3)
+        self.assertIn("actions/deploy-pages@", text)
+        marker = os.path.join(ROOT, "stocks", ".rerun", "day-trade")
+        with open(marker, encoding="utf-8") as handle:
+            body = handle.read()
+        self.assertEqual(body.strip(), "placeholder")
+        self.assertTrue(body.endswith("\n"))
+
+    def test_book_code_does_not_write_the_rerun_marker(self):
+        engine = os.path.join(ROOT, "stocks", "day-trade", "engine")
+        seen = False
+        for dirpath, _, names in os.walk(engine):
+            for name in names:
+                if name == "test_day_trade.py" or not name.endswith((".py", ".md", ".json", ".txt")):
+                    continue
+                seen = True
+                path = os.path.join(dirpath, name)
+                with open(path, encoding="utf-8") as handle:
+                    self.assertNotIn(".rerun", handle.read(), path)
+        self.assertTrue(seen)
+        rerun = os.path.join(ROOT, "stocks", ".rerun")
+        for name in os.listdir(rerun):
+            with open(os.path.join(rerun, name), encoding="utf-8") as handle:
+                self.assertIsNone(D.public_blocked(handle.read()), name)
+
+
 if __name__ == "__main__":
     unittest.main()
