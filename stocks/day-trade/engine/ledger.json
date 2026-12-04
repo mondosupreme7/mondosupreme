@@ -19,8 +19,8 @@
     "buyingPower": 3821.08,
     "versusStartUsd": -44.73,
     "versusStartPct": -4.47,
-    "asOf": "2026-12-04T14:16:27-05:00",
-    "asOfEt": "2026-12-04 2:16 PM ET"
+    "asOf": "2026-12-04T14:26:04-05:00",
+    "asOfEt": "2026-12-04 2:26 PM ET"
   },
   "day": {
     "date": "2026-12-04",
@@ -31,8 +31,8 @@
     "losses": 2,
     "halted": true,
     "haltReason": "daily loss stop -4%",
-    "lastProcessedTs": 1796411700,
-    "lastProcessedBarEt": "2026-12-04 2:15 PM ET",
+    "lastProcessedTs": 1796412300,
+    "lastProcessedBarEt": "2026-12-04 2:25 PM ET",
     "tradedSymbols": [
       "DOCU",
       "HRB"
