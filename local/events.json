@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:06:03Z",
+ "updated": "2026-12-04T22:01:37Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -17,13 +17,13 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
    "ok": true,
-   "count": 3
+   "count": 5
   },
   {
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 7
+   "count": 8
   },
   {
    "name": "City of Titusville",
@@ -190,7 +190,7 @@
    "venue": "Space Launch Complex 40",
    "category": "Launches",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
-   "description": "Launch in Flight \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
+   "description": "Launch Successful \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
    "source": "Launch Library 2",
    "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
    "kind": "launch"
@@ -781,6 +781,20 @@
    "description": "https://www.cocoafl.gov/calendar.aspx?EID=6349",
    "source": "City of Cocoa",
    "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "17ebb3ffab8009d7",
+   "title": "Movies in the Park: How the Grinch Stole Christmas",
+   "start": "2026-12-11T23:30:00Z",
+   "end": "2026-12-12T01:30:00Z",
+   "town": "Cocoa Beach",
+   "venue": "City Hall > Centennial Square - 2 S Orlando Ave Cocoa Beach FL 32931",
+   "category": "Arts",
+   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9804",
+   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9804",
+   "source": "City of Cocoa Beach",
+   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
    "kind": "event"
   },
   {
