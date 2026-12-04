@@ -99,7 +99,7 @@ a.paper-swot-link{
 }
 a.paper-swot-link[hidden]{display:none}
 td.quote-row{flex-wrap:wrap}
-.quote-row > .swot-slot,.track-pick > .swot-slot,#swingSwot,#detailSwot{flex:1 0 100%;min-width:0;max-width:100%}
+.quote-row > .swot-slot,#swingSwot,#detailSwot{flex:1 0 100%;min-width:0;max-width:100%}
 
 html[data-theme] .swot-card > summary,
 html[data-theme] .swot-note > summary,

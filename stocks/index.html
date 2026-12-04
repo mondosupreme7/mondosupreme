@@ -26,10 +26,10 @@
 <link rel="stylesheet" href="/retro.css?v=3">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=22">
-<link rel="stylesheet" href="stocks.css?v=25">
+<link rel="stylesheet" href="stocks.css?v=26">
 <link rel="stylesheet" href="/readable.css?v=21">
 <link rel="stylesheet" href="paper/paper.css?v=15">
-<link rel="stylesheet" href="swot.css?v=3">
+<link rel="stylesheet" href="swot.css?v=4">
 </head>
 <body>
 <div class="ticker quote-tape" aria-hidden="true"><div class="ticker-track" id="tapeTrack"></div></div>
@@ -131,9 +131,11 @@
  <section class="track-record" id="trackRecord" aria-labelledby="trackTitle">
   <h2 id="trackTitle">Track record</h2>
   <p class="track-scope">Scanner journal of official setups. Not the paper book.</p>
-  <div id="trackSummary" class="track-summary">Loading picks…</div>
-  <ul id="trackList" class="track-list"></ul>
-  <button type="button" id="trackMore" class="btn stocks-more" hidden>Show 25 more</button>
+  <p id="trackSummary" class="track-strip">Loading picks…</p>
+  <details class="track-fold" id="trackFold">
+   <summary id="trackToggle">Show all trades</summary>
+   <ul id="trackList" class="track-list"></ul>
+  </details>
  </section>
  <section class="quote-card" id="detail" hidden aria-labelledby="detailTitle">
   <div class="quote-card-bar">
@@ -189,7 +191,7 @@
 <script src="/board/vendor/firebase/firebase-database-compat.js"></script>
 <script src="/board/config.js"></script>
 <script src="swot.js?v=4"></script>
-<script src="stocks.js?v=29"></script>
+<script src="stocks.js?v=30"></script>
 <script src="paper/paper.js?v=17"></script>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js"></script>

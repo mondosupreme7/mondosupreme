@@ -22,7 +22,6 @@
   var thinRows = [];
   var thinUniverse = 0;
   var thinTracked = false;
-  var trackShown = PAGE;
   var trackHistory = { picks: [] };
   var market = null;
   var PROMOTED_DOLLAR = 20000000;
@@ -1010,189 +1009,65 @@
   function resultedPick(pick) {
     return pick.outcome === 'target hit' || pick.outcome === 'stopped out' || pick.outcome === 'time stop';
   }
-  function stillOpenPick(pick) {
-    if (pick.status && pick.status !== 'open') return false;
-    if (pick.outcome === 'skipped' || pick.outcome === 'never filled' || pick.outcome === 'expired') return false;
-    return !resultedPick(pick);
-  }
-  function trackKind(label) {
-    if (label === 'Fill' || label === 'Filled' || label === 'Entry') return 'entry';
-    if (label === 'Stop') return 'stop';
-    if (label === 'Target') return 'target';
-    if (label === 'R:R') return 'metric';
-    if (label === 'MFE') return 'gain';
-    if (label === 'MAE') return 'loss';
-    return '';
-  }
   function pctTone(value) {
     if (typeof value !== 'number' || !isFinite(value) || value === 0) return '';
     return value > 0 ? 'is-up' : 'is-down';
   }
-  function trackFact(label, value, wide, tone) {
-    var kind = trackKind(label);
-    var wrap = el('div', null, 'track-fact' + (wide ? ' is-wide' : '') + (kind ? ' is-' + kind : ''));
-    wrap.appendChild(el('dt', label));
-    wrap.appendChild(el('dd', value, tone || ''));
-    return wrap;
-  }
-  function trackCount(label, count) {
-    var item = el('li', null, 'track-count');
-    item.appendChild(el('b', String(count)));
-    item.appendChild(document.createTextNode(' ' + label));
-    return item;
-  }
-  function outcomeClass(pick) {
-    if (pick.outcome === 'target hit') return 'is-win';
-    if (pick.outcome === 'stopped out') return 'is-stop';
-    if (pick.outcome === 'skipped' || pick.status === 'skipped') return 'is-skip';
-    if (stillOpenPick(pick)) return 'is-open';
-    return 'is-flat';
-  }
-  function olderSkipped(pick) {
-    var day = String(pick.pickedOn || '');
-    var skipped = pick.outcome === 'skipped' || pick.status === 'skipped';
-    return skipped && (day === '2026-11-09' || day === '2026-11-10');
-  }
   function trackItem(pick) {
     var item = document.createElement('li');
-    item.className = 'track-pick';
-    var head = el('div', null, 'track-head');
-    head.appendChild(el('span', outcomeLabel(pick), 'track-badge ' + outcomeClass(pick)));
-    head.appendChild(el('span', pick.symbol || '', 'track-name'));
-    if (pick.pickedOn) head.appendChild(el('span', pick.pickedOn, 'track-when'));
-    head.appendChild(el('span', typeof pick.returnPct === 'number' ? signed(pick.returnPct) : '—', 'track-return' + (typeof pick.returnPct === 'number' && pick.returnPct ? (pick.returnPct > 0 ? ' is-up' : ' is-down') : '')));
-    var paperTrade = stillOpenPick(pick) || resultedPick(pick);
-    var facts = el('dl', null, 'track-facts');
-    if (paperTrade && typeof pick.fillPrice === 'number') facts.appendChild(trackFact('Fill', money(pick.fillPrice) + (pick.filledOn ? ' · ' + pick.filledOn : ''), true));
-    else if (typeof pick.priceAtPick === 'number') facts.appendChild(trackFact('Signal', money(pick.priceAtPick)));
-    else if (paperTrade && pick.filledOn) facts.appendChild(trackFact('Filled', pick.filledOn));
-    if (typeof pick.entryLow === 'number' && typeof pick.entryHigh === 'number') facts.appendChild(trackFact('Entry', money(pick.entryLow) + '–' + money(pick.entryHigh), true));
-    if (typeof pick.stop === 'number') facts.appendChild(trackFact('Stop', money(pick.stop)));
-    if (typeof pick.target === 'number') facts.appendChild(trackFact('Target', money(pick.target)));
-    if (typeof pick.rewardRisk === 'number') facts.appendChild(trackFact('R:R', pick.rewardRisk.toFixed(1) + ':1'));
-    if (paperTrade && typeof pick.daysHeld === 'number') facts.appendChild(trackFact('Days', String(pick.daysHeld)));
-    if (paperTrade && typeof pick.mfePct === 'number') facts.appendChild(trackFact('MFE', signed(pick.mfePct), false, pctTone(pick.mfePct)));
-    if (paperTrade && typeof pick.maePct === 'number') facts.appendChild(trackFact('MAE', signed(pick.maePct), false, pctTone(pick.maePct)));
-    if (pick.paramVersion) facts.appendChild(trackFact('Version', pick.paramVersion, true));
-    item.append(head, facts);
-    var extra = [];
-    if (typeof pick.fillPrice === 'number' && typeof pick.priceAtPick === 'number') extra.push('Signal close ' + money(pick.priceAtPick));
-    if (pick.name && pick.name !== pick.symbol) extra.push(pick.name);
-    if (pick.sector) extra.push(pick.sector);
-    var marketNote = pick.market || {};
-    if (typeof marketNote.vsSma200 === 'number') extra.push('SPY vs 200-day ' + signed(marketNote.vsSma200));
-    if (pick.signals && pick.signals.length) extra.push(pick.signals.slice(0, 4).join(', '));
-    if (extra.length) {
-      var moreDetail = document.createElement('details');
-      moreDetail.className = 'track-extra';
-      var moreSummary = document.createElement('summary');
-      moreSummary.textContent = 'Signals and notes';
-      var moreBody = el('p', extra.join(' · '), 'track-detail');
-      moreDetail.append(moreSummary, moreBody);
-      item.appendChild(moreDetail);
-    }
-    if (pick.outcome === 'skipped' && pick.skipReason) {
-      item.appendChild(el('p', pick.skipReason + ' Not a paper-book trade.', 'track-note'));
-    } else if ((pick.outcome === 'expired' || pick.outcome === 'never filled') && pick.note) {
-      item.appendChild(el('p', pick.note, 'track-note'));
-    }
-    if (pick.symbol && window.MONDO_SWOT) {
-      var swotSlot = document.createElement('div');
-      swotSlot.className = 'swot-slot';
-      item.appendChild(swotSlot);
-      window.MONDO_SWOT.mount(swotSlot, pick.symbol, {
-        stateKey: 'track:' + (pick.id || pick.symbol)
-      });
-    }
+    item.className = 'track-row';
+    item.appendChild(el('span', pick.pickedOn || '—', 'track-when'));
+    item.appendChild(el('span', pick.symbol || '—', 'track-name'));
+    var hasReturn = typeof pick.returnPct === 'number' && isFinite(pick.returnPct);
+    var tone = hasReturn ? pctTone(pick.returnPct) : '';
+    item.appendChild(el('span', hasReturn ? signed(pick.returnPct) : outcomeLabel(pick), 'track-return' + (tone ? ' ' + tone : '')));
     return item;
   }
   function renderTrack(history) {
     if (history) trackHistory = history;
     var summary = document.getElementById('trackSummary');
     var list = document.getElementById('trackList');
-    var more = document.getElementById('trackMore');
+    var fold = document.getElementById('trackFold');
+    var toggle = document.getElementById('trackToggle');
     if (!summary || !list) return;
     var source = trackHistory && Array.isArray(trackHistory.picks) ? trackHistory.picks : [];
-    var picks = source.slice();
+    var picks = source.filter(function (pick) { return pick && pick.symbol; });
     if (!picks.length) {
       summary.textContent = 'No tracked picks yet. The after-close scan records official setups that pass the swing rules.';
       list.replaceChildren();
-      if (more) more.hidden = true;
+      if (fold) fold.hidden = true;
       return;
     }
+    if (fold) fold.hidden = false;
     var versions = {};
     picks.forEach(function (pick) {
       var version = pick.paramVersion || 'unversioned';
       if (!versions[version]) versions[version] = [];
       versions[version].push(pick);
     });
-    var ids = Object.keys(versions).sort();
-    var openCount = picks.filter(stillOpenPick).length;
-    summary.replaceChildren();
-    summary.appendChild(el('p', openCount + ' still open. A win rate stays hidden until ' + MIN_CLOSED + ' closed paper trades in a version.', 'track-lead'));
-    ids.forEach(function (version) {
-      var group = versions[version];
-      var closed = group.filter(resultedPick);
-      var block = el('div', null, 'track-version');
-      block.appendChild(el('h3', version, 'track-version-name'));
-      var counts = el('ul', null, 'track-counts');
-      counts.setAttribute('aria-label', 'Outcomes for ' + version);
-      counts.append(
-        trackCount('target', group.filter(function (pick) { return pick.outcome === 'target hit'; }).length),
-        trackCount('stop', group.filter(function (pick) { return pick.outcome === 'stopped out'; }).length),
-        trackCount('time stop', group.filter(function (pick) { return pick.outcome === 'time stop'; }).length),
-        trackCount('expired', group.filter(function (pick) { return pick.outcome === 'expired'; }).length),
-        trackCount('open', group.filter(stillOpenPick).length)
-      );
-      var noFill = group.filter(function (pick) { return pick.outcome === 'never filled'; }).length;
-      if (noFill) counts.appendChild(trackCount('no fill', noFill));
-      var skipped = group.filter(function (pick) {
-        return pick.outcome === 'skipped' || pick.status === 'skipped';
-      }).length;
-      if (skipped) counts.appendChild(trackCount('skipped', skipped));
-      block.appendChild(counts);
-      if (closed.length >= MIN_CLOSED) {
-        var wins = closed.filter(function (pick) { return pick.outcome === 'target hit'; });
-        var returns = closed.map(function (pick) { return pick.returnPct; }).filter(function (value) { return typeof value === 'number'; });
-        var average = returns.length ? returns.reduce(function (sum, value) { return sum + value; }, 0) / returns.length : null;
-        var rate = Math.round((wins.length / closed.length) * 100);
-        var rateText = 'Target hit on ' + rate + '% of ' + closed.length + ' closed trades';
-        if (average != null) rateText += ', average return ' + (average > 0 ? '+' : '') + average.toFixed(1) + '%';
-        rateText += '.';
-        block.appendChild(el('p', rateText, 'track-rate'));
+    var bits = [picks.length + (picks.length === 1 ? ' trade' : ' trades')];
+    Object.keys(versions).forEach(function (version) {
+      var closed = versions[version].filter(resultedPick);
+      if (closed.length < MIN_CLOSED) return;
+      var wins = closed.filter(function (pick) { return pick.outcome === 'target hit'; }).length;
+      var rate = 'win rate ' + Math.round((wins / closed.length) * 100) + '%';
+      var returns = closed.map(function (pick) { return pick.returnPct; }).filter(function (value) {
+        return typeof value === 'number' && isFinite(value);
+      });
+      if (returns.length) {
+        var average = returns.reduce(function (sum, value) { return sum + value; }, 0) / returns.length;
+        rate += ' · avg ' + (average > 0 ? '+' : '') + average.toFixed(1) + '%';
       }
-      summary.appendChild(block);
+      bits.push(Object.keys(versions).length > 1 ? version + ' ' + rate : rate);
     });
-    var current = picks.filter(function (pick) { return !olderSkipped(pick); });
-    var older = picks.filter(olderSkipped);
-    current.sort(function (a, b) {
+    summary.textContent = bits.join(' · ');
+    if (toggle) toggle.textContent = 'Show all trades (' + picks.length + ')';
+    picks.sort(function (a, b) {
       return String(b.pickedOn || '').localeCompare(String(a.pickedOn || '')) || (a.rank || 0) - (b.rank || 0);
     });
-    older.sort(function (a, b) {
-      return String(b.pickedOn || '').localeCompare(String(a.pickedOn || '')) || (a.rank || 0) - (b.rank || 0);
-    });
-    var page = current.slice(0, trackShown);
     var frag = document.createDocumentFragment();
-    page.forEach(function (pick) { frag.appendChild(trackItem(pick)); });
-    if (older.length) {
-      var wrap = document.createElement('li');
-      wrap.className = 'track-pick';
-      var details = document.createElement('details');
-      details.className = 'track-extra';
-      var summary = document.createElement('summary');
-      summary.textContent = older.length + ' older skipped names';
-      var nested = document.createElement('ul');
-      nested.className = 'track-list';
-      older.forEach(function (pick) { nested.appendChild(trackItem(pick)); });
-      details.append(summary, nested);
-      wrap.appendChild(details);
-      frag.appendChild(wrap);
-    }
+    picks.forEach(function (pick) { frag.appendChild(trackItem(pick)); });
     list.replaceChildren(frag);
-    if (more) {
-      more.hidden = page.length >= current.length;
-      more.textContent = 'Show ' + PAGE + ' more';
-    }
   }
   function loadPicks() {
     return fetch('picks-history.json?t=' + Date.now(), { cache: 'no-store' }).then(function (response) {
@@ -1685,8 +1560,6 @@
   }
   var thinMore = document.getElementById('thinMore');
   if (thinMore) thinMore.addEventListener('click', function () { thinShown += PAGE; renderThin(); });
-  var trackMore = document.getElementById('trackMore');
-  if (trackMore) trackMore.addEventListener('click', function () { trackShown += PAGE; renderTrack(trackHistory); });
   var accountInput = document.getElementById('accountSize');
   if (accountInput) {
     var savedAccount = '';
