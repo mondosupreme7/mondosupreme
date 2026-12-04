@@ -12,6 +12,16 @@ import intraday_step as S
 R = D.R
 
 
+def _reviewed(day, ledger=None):
+    """True when this date already has a close review. A later start must not restamp it."""
+    if ledger is None:
+        ledger = D.load_json(D.LEDGER) or {}
+    return any(
+        event.get("type") == "eod_review" and event.get("date") == day
+        for event in (ledger.get("events") or [])
+    )
+
+
 def grade(L, day, trades, wl, st, created):
     v = []
     names = {n["symbol"] for n in (wl or {}).get("names", [])} if wl and wl.get("date") == day["date"] else set()
@@ -69,6 +79,10 @@ def main():
     st = D.session_times(today)
     if now < st["close"] + timedelta(minutes=5) and "--force" not in sys.argv:
         print(f"TOO_EARLY run after {(st['close'] + timedelta(minutes=5)).strftime('%-I:%M %p')} ET (or pass --force)."); print("TRADED=no"); return
+    if _reviewed(today.isoformat()):
+        print(f"SKIP {today.isoformat()} close review already recorded")
+        print("TRADED=no")
+        return
     S.step(now)
     L = D.load_json(D.LEDGER)
     created = datetime.fromisoformat(L["account"]["createdAt"]).astimezone(D.ET)
@@ -111,9 +125,7 @@ def main():
                  processScore=score, violations=viol, blockedSignals=len(day.get("blocked", [])), halted=day.get("halted", False),
                  partialSession=created.date() == today and created > st["open"])
     L["dailyLog"] = [e for e in L["dailyLog"] if e["date"] != entry["date"]] + [entry]
-    already = any(e.get("type") == "eod_review" and e.get("date") == entry["date"] and e.get("pnl") == pnl and e.get("processScore") == score
-                  for e in L["events"])
-    if not already:
+    if not _reviewed(entry["date"], L):
         L["events"].append(dict(at=now.isoformat(timespec="seconds"), type="eod_review", date=entry["date"], pnl=pnl, processScore=score))
     D.save_json(D.LEDGER, L); D.write_ledger_md(L)
     lines = [f"# Day-trade review {today.isoformat()}", "", "Paper only. Informational only, not financial advice.", ""]
@@ -175,6 +187,9 @@ def review_recorded(day_text):
     if not L:
         print(f"MISSED {today.isoformat()} no ledger")
         return 0
+    if _reviewed(today.isoformat(), L):
+        print(f"SKIP {today.isoformat()} close review already recorded")
+        return 0
     open_for_day = [
         p for p in (L.get("openPositions") or [])
         if p.get("date") == today.isoformat() or str(p.get("openedAt") or "").startswith(today.isoformat())
@@ -205,9 +220,7 @@ def review_recorded(day_text):
                  processScore=score, violations=viol, blockedSignals=len(day.get("blocked") or []), halted=day.get("halted", False),
                  partialSession=created.date() == today and created > st["open"])
     L["dailyLog"] = [e for e in (L.get("dailyLog") or []) if e.get("date") != entry["date"]] + [entry]
-    already = any(e.get("type") == "eod_review" and e.get("date") == entry["date"] and e.get("pnl") == pnl and e.get("processScore") == score
-                  for e in (L.get("events") or []))
-    if not already:
+    if not _reviewed(entry["date"], L):
         L.setdefault("events", []).append(dict(at=now.isoformat(timespec="seconds"), type="eod_review", date=entry["date"], pnl=pnl, processScore=score, recordedOnly=True))
     if (len(L.get("closedTrades") or []), len(L.get("openPositions") or []), list(L.get("openPositions") or [])) != before:
         print(f"MISSED {today.isoformat()} backfill would have changed positions; nothing written")

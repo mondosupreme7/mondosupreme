@@ -294,6 +294,23 @@
       "blockedSignals": 10,
       "halted": false,
       "partialSession": false
+    },
+    {
+      "date": "2026-12-04",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -42.62,
+      "pnlPct": -4.27,
+      "totalR": -2.16,
+      "avgR": -1.08,
+      "equityStart": 997.89,
+      "equityEnd": 955.27,
+      "processScore": 10,
+      "violations": [],
+      "blockedSignals": 10,
+      "halted": true,
+      "partialSession": false
     }
   ],
   "events": [
@@ -460,6 +477,14 @@
       "type": "halt",
       "reason": "daily loss stop -4%",
       "realizedPnl": -42.62
+    },
+    {
+      "at": "2026-12-04T18:49:01-05:00",
+      "type": "eod_review",
+      "date": "2026-12-04",
+      "pnl": -42.62,
+      "processScore": 10,
+      "recordedOnly": true
     }
   ]
 }
