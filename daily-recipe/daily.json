@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-03T15:02:53Z",
+ "fetchedAt": "2026-12-04T20:48:36Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -15,6 +15,100 @@
  "count": 120,
  "videos": [
   {
+   "videoId": "yy-TVLC_dEM",
+   "title": "Blood Orange Shortbread | Melissa Clark | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-04",
+   "thumbnail": "https://i.ytimg.com/vi/yy-TVLC_dEM/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=yy-TVLC_dEM",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Melissa Clark’s favorite cookie is a shortbread, and she’s baked thousands over the years, in myriad flavors. Citrus is always one of the most popular. Her buttery, delicate cookies will infuse your day with some much-needed sunshine. A drizzle of blood orange glaze adds a pop of sweetness and color, making them especially festive for holiday cookie boxes and beyond. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your life? Pick up a copy of Vaughn Vreeland’s “Cookies,”"
+  },
+  {
+   "videoId": "IAXXuQHNdXk",
+   "title": "Melissa Clark’s blood orange shortbreads are effortlessly chic #cookies #cookieweek #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-04",
+   "thumbnail": "https://i.ytimg.com/vi/IAXXuQHNdXk/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=IAXXuQHNdXk",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "5JS_kSt6L0A",
+   "title": "Our Cast Iron Potato Kugel Recipe is Crispy Yet Tender | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-04",
+   "thumbnail": "https://i.ytimg.com/vi/5JS_kSt6L0A/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=5JS_kSt6L0A",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Looking for even more ways to make potatoes? Try our foolproof recipe for this savory cast iron potato kugel. Ashley Moore shows Bridget Lancaster how to make crispy, fluffy cast iron potato kugel that’s cooked in rendered chicken fat for extra rich flavor. The results are a crispy yet tender potato dish that will quickly become a favorite potato recipe. Cast Iron Potato Kugel Recipe:  Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Buy our Complete America's Test Kitchen TV Show Cookbook Get exclusi"
+  },
+  {
+   "videoId": "wGiGDdTM69g",
+   "title": "The BEST Chocolate Cake Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-03",
+   "thumbnail": "https://i.ytimg.com/vi/wGiGDdTM69g/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=wGiGDdTM69g",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "This chocolate cake is perfectly soft and moist thanks to two key ingredients—vegetable oil and hot water. The stir-together batter whisks up in about 10 minutes and results in an incredibly decadent slice of cake. This chocolate cake recipe is the cake I bake the most, and one recipe my readers message me about all the time! I first developed it in 2020, and since then, I’ve tweaked the recipe with everything I’ve learned over years of testing it. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
+  {
+   "videoId": "vpiTrsUOXfM",
+   "title": "Why I Cook My Whole Chicken Under a Heavy Pan",
+   "channel": "Sip and Feast",
+   "handle": "sipandfeast",
+   "published": "2026-12-03",
+   "thumbnail": "https://i.ytimg.com/vi/vpiTrsUOXfM/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=vpiTrsUOXfM",
+   "ingredients": [
+    "1 young chicken about 4-5 pounds",
+    "60 ml olive oil for pan frying",
+    "180 ml olive oil",
+    "5 cloves garlic minced",
+    "60 ml fresh lemon juice",
+    "15 g Diamond Crystal Kosher salt",
+    "1 teaspoon black pepper",
+    "10 sage leaves minced",
+    "1 tablespoon chopped rosemary leaves"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Tuscan Brick Chicken. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  Microplane grater/zester:  Lodge 15-inch Cast Iron Pan:  T-fal Jumbo Cooker 5 Quart:  OXO Good Grips Poultry Shears:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS***"
+  },
+  {
+   "videoId": "u1Hq4RJVZxw",
+   "title": "Day 4 of Cookie Week: Eric's cookies-and-cream cookies! #cookies #cookieweek #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-03",
+   "thumbnail": "https://i.ytimg.com/vi/u1Hq4RJVZxw/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=u1Hq4RJVZxw",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
    "videoId": "Ta_XWowtSlI",
    "title": "Cookies-and-Cream Cookies | Eric Kim | Cookie Week | NYT Cooking",
    "channel": "NYT Cooking",
@@ -27,6 +121,20 @@
     "Watch the full method in the video."
    ],
    "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Take a perfect cookie, the Oreo, and put that cookie inside another cookie. And you’ve got Eric Kim’s cookies-and-cream cookies. Pure brilliance. He refers to these as the tuxedo of cookies: a black-and-white number, with shards of chocolate sandwich cookies enveloped in a soft sugar cookie dough (like the kind you might slice and bake from store-bought dough), leading to a delightful duo of textures in every bite. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your lif"
+  },
+  {
+   "videoId": "DifwRS6ZrXE",
+   "title": "Tiramisù gets the rainbow cookie treatment #cookies #tiramisu #cookieweek #nytcooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-03",
+   "thumbnail": "https://i.ytimg.com/vi/DifwRS6ZrXE/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=DifwRS6ZrXE",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
   },
   {
    "videoId": "nxu-_HwIG3c",
@@ -58,7 +166,7 @@
   },
   {
    "videoId": "aYhWW75X52g",
-   "title": "Cooking on the River: The Extended Full Series",
+   "title": "Cooking on the River (Full Series) | All Parts of Our Trip to Moab",
    "channel": "J. Kenji López-Alt",
    "handle": "JKenjiLopezAlt",
    "published": "2026-12-02",
@@ -86,7 +194,7 @@
   },
   {
    "videoId": "6FvCZqXEO_8",
-   "title": "A Tiramisù, but Make It a Tiny Cookie | Samantha Seneviratne | Cookie Week | NYT Cooking",
+   "title": "Tiramisù, but Make It a Tiny Cookie | Samantha Seneviratne | Cookie Week | NYT Cooking",
    "channel": "NYT Cooking",
    "handle": "nytcooking",
    "published": "2026-12-02",
@@ -304,7 +412,7 @@
   },
   {
    "videoId": "IuQASA7uKHQ",
-   "title": "A Cheeseburger-Forward Take on Mac and Cheese | America’s Test Kitchen",
+   "title": "A Guilty Pleasure Staple: Cheeseburger Mac Recipe | America’s Test Kitchen",
    "channel": "America's Test Kitchen",
    "handle": "AmericasTestKitchen",
    "published": "2026-11-27",
@@ -360,7 +468,7 @@
   },
   {
    "videoId": "jG3hCM89nxQ",
-   "title": "This Ain’t No Basic B*tch Tiramisu",
+   "title": "No One Makes Tiramisu Like This",
    "channel": "NOT ANOTHER COOKING SHOW",
    "handle": "notanothercookingshow",
    "published": "2026-11-25",
@@ -1693,124 +1801,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Get the FREE recipes below! Cranberry Curd Tart:  Cranberry Curd Bars:  Cranberry Crème Brûlée:  It’s Bake Time, and it’s a cranberry extravaganza! For November’s Monthly Bake, Vaughn shows us how to make the famous cranberry curd tart from David Tanis, as well as his own two variations on the showstopping dessert: portable cranberry bars and a giant crème brûlée (or … cran brûlée, if you will). Make them for Friendsgiving, or Thanksgiving, or any celebration. 00:00 Intro 02:14 Cranberry Curd Tart 11:43 Cranberry Curd Bars 16:45 Cranberry Crème Brûlée 21:58 Outro Send your photos of this month"
-  },
-  {
-   "videoId": "96KI9DYTYaA",
-   "title": "Jerrelle Guy's Chocolate Tahini Mousse Cake recipe is on NYT Cooking!",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-06",
-   "thumbnail": "https://i.ytimg.com/vi/96KI9DYTYaA/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=96KI9DYTYaA",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "xTmG7TbqgDQ",
-   "title": "Cooking on the River: Episode 2",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-05",
-   "thumbnail": "https://i.ytimg.com/vi/xTmG7TbqgDQ/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=xTmG7TbqgDQ",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're back with Episode 2 of Cooking on the River, a three-part series documenting our trip down the Colorado River where we cooked for 25 guests over 4 days—with no refrigeration. It was the challenge of a lifetime, and we're bringing you along for the ride! All the recipes from the event will be released over on my free Patreon. Check out the dishes—along with these episodes ad-free—here:  Thank you to Lena, my head of operations and chef extraordinaire, for joining me for this once-in-a-lifetime adventure. Thank you to editor David Zimmermann for masterfully putting together this docuseries"
-  },
-  {
-   "videoId": "uUgHubtjaNo",
-   "title": "Pastitsio - If You Love Lasagna, You Need to Try This Greek Version",
-   "channel": "Sip and Feast",
-   "handle": "sipandfeast",
-   "published": "2026-11-05",
-   "thumbnail": "https://i.ytimg.com/vi/uUgHubtjaNo/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=uUgHubtjaNo",
-   "ingredients": [
-    "1 pound (454g) #2 Pastitsio Pasta - or bucatini, long ziti, or ziti",
-    "1/4 cup (25g) grated parmesan cheese",
-    "1/4 cup (60ml) extra virgin olive oil",
-    "3 pounds (1.3kg) ground sirloin (90/10)",
-    "1 large onion - finely diced",
-    "5 cloves garlic - minced",
-    "2 tablespoons (30g) tomato paste",
-    "1/2 cup (120ml) dry red wine",
-    "1 28-ounce can plum tomatoes - blender pulsed",
-    "1 tablespoon (22g) honey",
-    "2 large bay leaves",
-    "1/4 teaspoon ground cloves",
-    "1/2 teaspoon cinnamon",
-    "1 stick (113g) unsalted butter",
-    "3/4 cup (100g) all-purpose flour",
-    "5 cups (1.2L) whole milk warm",
-    "2 large eggs",
-    "1 egg yolk",
-    "1/2 teaspoon ground nutmeg"
-   ],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Greek Pastitsio (Pastichio). I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Melissa #2 Pastitsio Pasta 500g (5 Pack):  Farberware Meat Masher:  T-fal Jumbo Cooker 5 Quart:  Unicorn Magnum Pepper Grinder:  Winco 4.5qt sauce pan:  Staub Ceramic 13\" x 9\" Rectangular Baking Dish Set:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate"
-  },
-  {
-   "videoId": "JEMHwtyK4OA",
-   "title": "Easy Pumpkin Cheesecake Recipe",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-05",
-   "thumbnail": "https://i.ytimg.com/vi/JEMHwtyK4OA/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=JEMHwtyK4OA",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Creamy and gently spiced, this pumpkin cheesecake has plenty of real pumpkin flavor inside a crisp graham cracker crust. You can make it ahead for Thanksgiving or any fall gathering! If you love cheesecake and fall this dessert is a must make! Comes out perfectly every time and it is so very delicious! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
-  },
-  {
-   "videoId": "oUYvoQVyITY",
-   "title": "Melissa's new ep of #Cooking101 has everything you need to know about mashed potatoes #thanksgiving",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/oUYvoQVyITY/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=oUYvoQVyITY",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "mO1m3T9H-2s",
-   "title": "Welcome to Melonville 🍈",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/mO1m3T9H-2s/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=mO1m3T9H-2s",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "From my new miniseries, Cooking on the River!"
-  },
-  {
-   "videoId": "hrcARRT1tRI",
-   "title": "King Arthur vs. Stone-Ground Flour, Which is Best? | America's Test Kitchen",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-04",
-   "thumbnail": "https://i.ytimg.com/vi/hrcARRT1tRI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=hrcARRT1tRI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Is stone-ground flour worth the hype, or should you stick with standard all-purpose flour? Today, Jack Bishop explores the history, milling science, and baking performance of modern roller-milled flour versus locally grown, stone-ground varieties. Jack shares test kitchen results from baking biscuits and artisan bread with five all-purpose and five bread flours from regional mills across the country. Plus, he shares a tip on how to achieve the ultimate loaf. Stone-Ground Flour 101:  Almost No-Knead Sourdough Bread Recipe:  Discover more recipes through the America’s Test Kitchen App:  Get excl"
   }
  ]
 }
