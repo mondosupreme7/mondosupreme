@@ -21,7 +21,7 @@ const SAMPLES=[
 const PUSHED='mondosupreme.recipes.pushed.v1';
 const RULES_BANNER='Server sync waiting on updated Firebase rules — using local storage until published';
 const PHOTO_MAX=200000;
-let recipes, favs, state={q:'',cat:'',tag:'',fav:false,source:'',cuisine:'',protein:'',time:''};
+let recipes, favs, state={q:'',cat:'',tag:'',fav:false,source:'backyard',cuisine:'',protein:'',time:''};
 const CUISINE_ORDER=['British & Irish','Fusion & Everyday','American & BBQ','Southeast Asian','Chinese','Italian','Indian & South Asian','French','German, Nordic & Eastern European','Mexican & Tex-Mex','Greek, Turkish & Mediterranean','Spanish & Portuguese','Middle Eastern & African','Japanese & Korean','Caribbean & Latin American'];
 let chef=null, chefPromise=null, chefParts={}, chefPage=0;
 const CHEF_PAGE=24;
@@ -89,6 +89,10 @@ function toServer(recipe, author, stampCreated){
   const prep=clipNum(recipe.prep,0,10000); if(prep!=null)body.prep=prep;
   const cook=clipNum(recipe.cook,0,10000); if(cook!=null)body.cook=cook;
   const servings=clipNum(recipe.servings,1,999); if(servings!=null)body.servings=servings;
+  const savedFrom=clipStr(recipe.savedFrom,80);
+  if(/^[A-Za-z0-9_-]{1,80}$/.test(savedFrom))body.savedFrom=savedFrom;
+  const cuisine=clipStr(recipe.cuisine,80).replace(/[\r\n]+/g,' ');
+  if(cuisine)body.cuisine=cuisine;
   return body;
 }
 function fromServer(id,v){
@@ -109,6 +113,10 @@ function fromServer(id,v){
   const prep=clipNum(v.prep,0,10000); if(prep!=null)recipe.prep=prep;
   const cook=clipNum(v.cook,0,10000); if(cook!=null)recipe.cook=cook;
   const servings=clipNum(v.servings,1,999); if(servings!=null)recipe.servings=servings;
+  const savedFrom=clipStr(v.savedFrom,80);
+  if(/^[A-Za-z0-9_-]{1,80}$/.test(savedFrom))recipe.savedFrom=savedFrom;
+  const cuisine=clipStr(v.cuisine,80);
+  if(cuisine)recipe.cuisine=cuisine;
   return recipe;
 }
 function byNewest(a,b){return (b.createdAt||0)-(a.createdAt||0)}
@@ -449,6 +457,15 @@ function timeName(r){
   if(/\b(slow|overnight|90[- ]?min(?:ute)?s?|\d+\s*hours?)\b/.test(blob))return 'over60';
   return '';
 }
+function chefAlreadySaved(id){return recipes.some(r=>r&&r.savedFrom===id)}
+function paintSavedButton(btn, id, idleLabel){
+  if(!btn)return;
+  const on=chefAlreadySaved(id);
+  btn.disabled=on;
+  btn.textContent=on?'Saved':idleLabel;
+  btn.setAttribute('aria-label', on?'Saved':'Save to my recipes');
+  if(on)btn.setAttribute('aria-disabled','true'); else btn.removeAttribute('aria-disabled');
+}
 function saveChefToMine(id){
   return loadChefRecipe(id).then(full=>{
     let copy=recipes.find(r=>r.savedFrom===id);
@@ -538,7 +555,7 @@ function recipeActions(r){
   const chef=isChefId(r.id);
   return `<div class="recipe-actions">
     ${r.watch?`<a class="btn" href="${esc(r.watch)}" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube">Watch</a>`:''}
-    ${chef?`<button type="button" class="btn ghost save-chef" data-save="${esc(r.id)}" aria-label="Save to my recipes">Save</button>`:`<a class="btn" href="/grocery/?add=${esc(r.id)}">Grocery</a>`}
+    ${chef?(chefAlreadySaved(r.id)?`<button type="button" class="btn ghost save-chef" data-save="${esc(r.id)}" disabled aria-disabled="true" aria-label="Saved">Saved</button>`:`<button type="button" class="btn ghost save-chef" data-save="${esc(r.id)}" aria-label="Save to my recipes">Save</button>`):`<a class="btn" href="/grocery/?add=${esc(r.id)}">Grocery</a>`}
     ${chef?`<button type="button" class="btn grocery-add" data-groc="${esc(r.id)}" aria-label="Add to Grocery List">Grocery</button>`:''}
   </div>`;
 }
@@ -630,8 +647,10 @@ function renderList(){
   const cats=[...new Set((state.source==='backyard'&&chef?chef.items:recipes).map(r=>r.category).filter(Boolean))].sort();
   const tabs=$('#fileTabs');
   if(tabs){
-    tabs.innerHTML='<button type="button" class="file-tab" data-cat="" aria-pressed="'+(!state.cat)+'">All</button>'+
-      cats.map(c=>'<button type="button" class="file-tab" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+'</button>').join('');
+    const showTabs=cats.length>1;
+    tabs.hidden=!showTabs;
+    tabs.innerHTML=showTabs?('<button type="button" class="file-tab" data-cat="" aria-pressed="'+(!state.cat)+'">All</button>'+
+      cats.map(c=>'<button type="button" class="file-tab" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+'</button>').join('')):'';
   }
   const q=state.q.toLowerCase();
   const mine=state.source==='backyard'?[]:recipes.filter(r=>(!state.cat||r.category===state.cat)&&(!state.tag||(r.tags||[]).includes(state.tag))&&(!state.cuisine||!r.cuisine||r.cuisine===state.cuisine)&&(!state.protein||proteinName(r)===state.protein)&&(!state.time||!timeName(r)||timeName(r)===state.time)&&(!state.fav||favs.has(r.id))&&
@@ -680,7 +699,10 @@ function renderList(){
         const shownCount=(state.cat||state.cuisine||state.protein||state.time)?chefList.length:chef.count;
         countEl.textContent=shownCount.toLocaleString('en-US')+' Backyard Chef recipe'+(shownCount===1?'':'s');
       }
-    }else countEl.hidden=true;
+    }else{
+      countEl.hidden=false;
+      countEl.textContent=mine.length.toLocaleString('en-US')+' saved recipe'+(mine.length===1?'':'s');
+    }
   }
   if(more){
     more.hidden=shownChef.length>=chefList.length;
@@ -1002,7 +1024,14 @@ function paintDetail(r, readonly){
   });
   $('#addGrocery').onclick=()=>{addGroceryLines(lines,r);toast('Added to Grocery List');openGrocery();};
   if($('#cookOpen'))$('#cookOpen').onclick=()=>openCook(r, lines);
-  if($('#saveMine'))$('#saveMine').onclick=()=>{saveChefToMine(r.id)};
+  if($('#saveMine')){
+    paintSavedButton($('#saveMine'), r.id, 'Save to my recipes');
+    $('#saveMine').onclick=()=>{
+      const btn=$('#saveMine');
+      if(!btn||btn.disabled)return;
+      saveChefToMine(r.id).then(copy=>{if(copy)paintSavedButton(btn, r.id, 'Save to my recipes')});
+    };
+  }
   $('#dPrint').onclick=()=>window.print();
   if($('#dEdit'))$('#dEdit').onclick=()=>openEditor(r);
   if($('#dDel'))$('#dDel').onclick=()=>{
@@ -2717,7 +2746,18 @@ function init(){
     const groupMore=e.target.closest('.cuisine-more');
     if(groupMore){e.preventDefault();e.stopPropagation();fillCuisine(groupMore.closest('details'), false);return}
     const save=e.target.closest('[data-save]');
-    if(save){e.preventDefault();e.stopPropagation();saveChefToMine(save.dataset.save);return}
+    if(save){
+      e.preventDefault();e.stopPropagation();
+      if(save.disabled)return;
+      saveChefToMine(save.dataset.save).then(copy=>{
+        if(!copy)return;
+        document.querySelectorAll('[data-save]').forEach(btn=>{
+          if(btn.dataset.save!==save.dataset.save)return;
+          paintSavedButton(btn, save.dataset.save, 'Save');
+        });
+      });
+      return;
+    }
     const groc=e.target.closest('[data-groc]');
     if(groc){e.preventDefault();e.stopPropagation();addChefToGrocery(groc.dataset.groc);return}
     if(e.target.closest('[data-fav]')||e.target.closest('[data-plan]'))return;
@@ -2729,6 +2769,9 @@ function init(){
     const c=e.target.closest('.card');if(c&&e.key==='Enter')location.hash='#/recipe/'+encodeURIComponent(c.dataset.id);
   });
   window.addEventListener('hashchange',route); route();
+  if(state.source==='backyard'&&!location.hash.match(/^#\/recipe\//)){
+    loadChefIndex().then(()=>renderList()).catch(()=>toast('Backyard Chef recipes did not load'));
+  }
   connectRecipes();
 }
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',init);
