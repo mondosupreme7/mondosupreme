@@ -2754,6 +2754,9 @@ def patch_swing_scores():
 
 
 EASTERN = ZoneInfo("America/New_York")
+# Cash close is 16:00 Eastern. 16:15 leaves room for a quote refresh at the
+# bell so that stamp is not treated as the after-close scan.
+CLOSE_READY_MINUTES = 16 * 60 + 15
 
 
 def eastern_now():
@@ -3149,13 +3152,14 @@ def pull_bars(symbols, span, min_bars, allow_etf=False):
     return found, failures
 
 
-def spy_context():
-    try:
-        found, _failures = pull_bars(["SPY"], "2y", 200, allow_etf=True)
-    except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError):
-        return {}
-    bars = found.get("SPY") or []
-    if len(bars) < 200:
+def market_from_bars(bars):
+    """SPY price and percent versus the 50-day and 200-day averages.
+
+    The full scan and the quote refresh both use this. Fewer than 200 closes
+    returns an empty block so the caller can keep the previous one. The
+    under-200-day entry rule is not applied here; regime_block does that.
+    """
+    if not isinstance(bars, list) or len(bars) < 200:
         return {}
     closes = [bar["close"] for bar in bars]
     last = len(closes) - 1
@@ -3170,6 +3174,41 @@ def spy_context():
     }
 
 
+def load_spy_bars():
+    try:
+        found, _failures = pull_bars(["SPY"], "2y", 200, allow_etf=True)
+    except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError):
+        return []
+    bars = found.get("SPY") or []
+    return bars if isinstance(bars, list) else []
+
+
+def spy_context():
+    return market_from_bars(load_spy_bars())
+
+
+def quote_market(previous, spy_bars):
+    """Market block for a quote write.
+
+    Fresh daily bars replace the previous block. A short or failed fetch
+    keeps that previous block. The published regime is regime_block of
+    whichever block this returns, not a copy of the previous regime.
+    """
+    fresh = market_from_bars(spy_bars)
+    if fresh:
+        return fresh
+    market = previous.get("market") if isinstance(previous, dict) else None
+    if isinstance(market, dict):
+        return market
+    return {}
+
+
+def quote_snapshot_context(previous, spy_bars):
+    """Market and regime a quote refresh publishes from these bars."""
+    market = quote_market(previous, spy_bars)
+    return market, regime_block(market)
+
+
 def in_market_hours(moment):
     if moment.weekday() >= 5:
         return False
@@ -3177,19 +3216,61 @@ def in_market_hours(moment):
     return (9 * 60 + 30) <= minutes <= (16 * 60 + 5)
 
 
-def after_close_due():
-    moment = eastern_now()
-    if moment.weekday() >= 5:
-        return False
-    if moment.hour * 60 + moment.minute < 16 * 60 + 15:
-        return False
-    previous = load_json(OUT_PATH)
+def ny_session_date(moment):
+    """New York calendar date of this clock.
+
+    A slot after midnight UTC, including 01:43 UTC, is already the next UTC
+    date and still the previous New York evening. The session is that
+    Eastern date, not the UTC date.
+    """
+    return moment.astimezone(EASTERN).date()
+
+
+def fetched_moment(previous):
     fetched = previous.get("fetchedAt") if isinstance(previous, dict) else ""
+    if not isinstance(fetched, str):
+        return None
     try:
-        scanned = datetime.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(EASTERN)
-    except (TypeError, ValueError):
+        return datetime.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def covers_session_close(previous, session_date):
+    """Whether the committed file was written at or after that session's close.
+
+    Returns None when fetchedAt cannot be read. The quote refresh moves
+    fetchedAt during the cash session, so a stamp on the session date does
+    not by itself mean the close was scanned. Coverage is the 16:15 Eastern
+    mark on the New York session date. A stamp whose UTC date is the next
+    day still covers that session when its New York clock is after the close.
+    """
+    scanned = fetched_moment(previous)
+    if scanned is None:
+        return None
+    ready = datetime(session_date.year, session_date.month, session_date.day, 16, 15, tzinfo=EASTERN)
+    return scanned.astimezone(EASTERN) >= ready
+
+
+def after_close_due(moment=None, previous=None):
+    """One full scan per New York session, after the cash close.
+
+    Before 16:15 Eastern, or on a weekend, the run is not due. fetchedAt is
+    shared with the quote refresh, so a same-day stamp cannot tell a close
+    scan from an intraday quote write. When that is inconclusive, skip only
+    if the committed file already covers this session's close.
+    """
+    local = eastern_now() if moment is None else moment.astimezone(EASTERN)
+    if local.weekday() >= 5:
+        return False
+    if local.hour * 60 + local.minute < CLOSE_READY_MINUTES:
+        return False
+    if previous is None:
+        previous = load_json(OUT_PATH)
+    covered = covers_session_close(previous, ny_session_date(local))
+    if covered is None:
         return True
-    return not (scanned.date() == moment.date() and scanned.hour * 60 + scanned.minute >= 16 * 60 + 15)
+    return not covered
 
 
 def refresh_published_quotes():
@@ -3236,13 +3317,14 @@ def refresh_published_quotes():
     if needed and updated < max(1, math.ceil(needed * MIN_PRICED_RATIO)):
         print("Only " + str(updated) + " of " + str(needed) + " quotes refreshed. Keeping the previous snapshot.")
     else:
+        market, _regime = quote_snapshot_context(previous, load_spy_bars())
         write_doc(
             stocks,
             stamp(now_utc()),
             previous.get("universeCount") or 0,
             previous.get("priced") or 0,
             previous.get("candidates") or 0,
-            previous.get("market") if isinstance(previous.get("market"), dict) else None,
+            market,
         )
         print("Updated " + str(updated) + " prices.", flush=True)
     if open_bars:
