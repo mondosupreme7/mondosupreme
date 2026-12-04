@@ -10,12 +10,19 @@ name: Paper day-trade book
 # schedule event; they are not what kept the first morning from starting.
 # A GITHUB_TOKEN push does not start the Pages workflow, so this job deploys
 # the site itself when the book changes, the same way the swing settlement does.
+# Editing stocks/.rerun/day-trade on main runs the same auto step as the cron,
+# then the same commit and Pages deploy. The push path is only that marker,
+# so the book commit cannot start another run.
 
 on:
   pull_request:
     paths:
       - stocks/day-trade/**
       - .github/workflows/day-trade.yml
+  push:
+    branches: [main]
+    paths:
+      - stocks/.rerun/day-trade
   schedule:
     - cron: '7,22,37,52 13-20 * * 1-5'
     - cron: '7,22 21 * * 1-5'
@@ -42,7 +49,7 @@ concurrency:
 
 jobs:
   test:
-    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -54,7 +61,7 @@ jobs:
 
   trade:
     needs: test
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment:
@@ -69,6 +76,7 @@ jobs:
 
       - name: Run the paper book
         env:
+          # A dispatch run may name a step. Schedule and push have no input, so this stays auto.
           DT_STEP: ${{ github.event.inputs.step || 'auto' }}
           TZ: America/New_York
         run: python3 stocks/day-trade/engine/scripts/run.py
