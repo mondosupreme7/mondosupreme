@@ -343,7 +343,7 @@ class WorkflowTest(unittest.TestCase):
         adds = [line.strip() for line in text.splitlines() if "git add" in line]
         self.assertEqual(crons, ["- cron: '15 0 * * *'"])
         self.assertIn("workflow_dispatch:", text)
-        self.assertEqual(adds, ["git add stocks/crypto.json"])
+        self.assertEqual(adds, ["git add stocks/crypto.json stocks/buys.json"])
         self.assertIn("github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'", text)
         self.assertNotIn("git add -A", text)
         self.assertNotIn("git add .", text)

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import tempfile
@@ -14,6 +15,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ.setdefault(
+    "BUYS_FEED_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-paper-settlement-buys.json"),
+)
 
 import paper_settlement as settle
 

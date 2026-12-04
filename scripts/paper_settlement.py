@@ -668,7 +668,24 @@ def apply_fill(book, order, bar, day, stamp, price):
             + " limit, so the fill is the lesser of the open and the limit. Paper fill only."
         ),
     })
+    publish_fill(order, price, stamp, shares)
     return cash_for(shares_of(order), price), position
+
+
+def publish_fill(order, price, stamp, shares):
+    """A confirmed swing entry. Expiry never reaches this."""
+    import buys_feed
+    buys_feed.record_buy(
+        "swing",
+        order["symbol"],
+        "long",
+        shares,
+        from_cents(price),
+        order["stop"],
+        order.get("target"),
+        stamp,
+        status="filled",
+    )
 
 
 def apply_expiry(book, order, day, stamp, window):
