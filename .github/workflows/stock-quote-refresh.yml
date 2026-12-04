@@ -5,6 +5,8 @@ name: Refresh stock quotes
 # 13:30 UTC is the EDT open, and 21:00 UTC is the EST close. The script skips a
 # scheduled run that falls outside 9:30–16:00 America/New_York. A push or a
 # manual run refreshes anyway. Quotes that fail stay on the previous price.
+# Each write recomputes the SPY market and regime block from daily bars with
+# the same 200-day rule as the full scan, instead of copying the old block.
 
 on:
   push:

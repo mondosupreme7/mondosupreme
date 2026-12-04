@@ -1,20 +1,34 @@
 name: Update oversold stock screener
 
 # Full universe scan once after the US cash close, plus the Sunday constituent
-# refresh. 20:30 UTC is 4:30pm EDT and 21:30 UTC is 4:30pm EST. The script
-# skips a run that is still inside the New York session, and it skips a second
-# after-close scan on the same Eastern day. Intraday prices are the quote
-# workflow. A failed fetch keeps the previous file.
+# refresh. 20:30 UTC is 4:30pm EDT and 21:30 UTC is 4:30pm EST. GitHub starts
+# those marks early or late; a run before 4:15pm New York prints the skip line
+# and exits 0, so the close is never committed. 22:37, 23:41, and 01:43 UTC
+# are later chances off the crowded quarter-hours. 01:43 UTC is already the
+# next UTC date, so that cron is Tuesday–Saturday and still the prior New York
+# session (Monday night through Friday night). The script allows one scan per
+# session and skips a later slot when the committed file already covers that
+# close. Intraday prices are the quote workflow. A failed fetch keeps the
+# previous file.
 
 on:
+  pull_request:
+    paths:
+      - scripts/update-oversold-stocks.py
+      - scripts/test_oversold_refresh.py
+      - .github/workflows/stock-screener.yml
   push:
     branches: [main]
     paths:
       - scripts/update-oversold-stocks.py
+      - scripts/test_oversold_refresh.py
       - .github/workflows/stock-screener.yml
   schedule:
     - cron: '30 20 * * 1-5'
     - cron: '30 21 * * 1-5'
+    - cron: '37 22 * * 1-5'
+    - cron: '41 23 * * 1-5'
+    - cron: '43 1 * * 2-6'
     - cron: '15 12 * * 0'
   workflow_dispatch:
 
@@ -28,7 +42,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test close scan and regime refresh
+        run: python3 -m unittest scripts/test_oversold_refresh.py
+
   update:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 70
     environment:
