@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dtlib as D
 import export_public as E
+import shadow_log as shadow
 
 ET = ZoneInfo("America/New_York")
 
@@ -54,7 +55,7 @@ class DayTradeTests(unittest.TestCase):
             with open(os.path.join(tmp, "ledger.md"), "w") as handle:
                 handle.write("Paper only.\n")
             with open(os.path.join(tmp, "watchlist.json"), "w") as handle:
-                json.dump({"names": [{"symbol": "SMMT"}]}, handle)
+                json.dump({"names": [{"symbol": "SMMT"}], "screenedOut": [{"symbol": "GAP", "gapPct": 1.0}]}, handle)
             with open(os.path.join(tmp, "plans", "2026-11-30.md"), "w") as handle:
                 handle.write("# Day-trade plan fixture\n")
             with open(os.path.join(tmp, "reviews", "2026-11-30.md"), "w") as handle:
@@ -81,6 +82,117 @@ class DayTradeTests(unittest.TestCase):
         self.assertEqual(book["watchlist"]["names"][0]["symbol"], "SMMT")
         self.assertTrue(book["latestPlan"]["markdown"].startswith("# Day-trade plan"))
         self.assertIsNone(D.public_blocked(json.dumps(book)))
+        self.assertNotIn("screenedOut", book["watchlist"])
+
+
+def bar(hour, minute, open_, high, low, close, volume=10000):
+    moment = datetime.datetime(2026, 12, 3, hour, minute, tzinfo=ET)
+    return {"dt": moment, "t": int(moment.timestamp()), "o": open_, "h": high, "l": low, "c": close, "v": volume}
+
+
+def session_orb():
+    """A 9:30 range and a 9:35 break that stays above the stop into the close."""
+    bars = [bar(9, 30, 100.0, 100.40, 99.80, 100.20)]
+    bars.append(bar(9, 35, 100.30, 100.60, 100.20, 100.50))
+    price = 100.50
+    hour, minute = 9, 40
+    while (hour, minute) <= (15, 55):
+        price += 0.02
+        bars.append(bar(hour, minute, price - 0.05, price + 0.05, price - 0.08, price))
+        minute += 5
+        if minute >= 60:
+            hour += 1
+            minute = 0
+    return bars
+
+
+class ShadowTests(unittest.TestCase):
+    def test_blocked_gap_risk_and_max_positions_use_live_thresholds(self):
+        bars = session_orb()
+        wide = [bar(9, 30, 100, 102.0, 99.5, 101.0), bar(9, 35, 101.2, 102.2, 101.0, 101.8)]
+        wide += [bar(10, 0, 101.8, 102.0, 101.5, 101.9)]
+        spy = [dict(item, c=item["c"]) for item in bars]
+        names = [
+            {"symbol": "AAA", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False},
+            {"symbol": "BBB", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False},
+            {"symbol": "CCC", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False},
+        ]
+        screened = [{"symbol": "GAP", "gapPct": 1.0, "rvol": 1.1, "prevClose": 99.0, "rule201PrevDay": False}]
+        rows = shadow.measure_day(
+            "2026-12-03",
+            {"AAA": bars, "BBB": bars, "CCC": bars, "GAP": bars, "SPY": spy, "RCL": bars},
+            names,
+            screened,
+            [],
+            {"priorTrendUp": True},
+            1000.0,
+        )
+        wide_rows = shadow.measure_day(
+            "2026-12-03",
+            {"WIDE": wide, "SPY": spy},
+            [{"symbol": "WIDE", "gapPct": 5.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False}],
+            [],
+            [],
+            {"priorTrendUp": True},
+            1000.0,
+        )
+        wide_hit = next(row for row in wide_rows if row["symbol"] == "WIDE" and row["variant"] == "risk_cap")
+        self.assertIn("too wide", wide_hit["reason"])
+        by_symbol = {(row["symbol"], row["variant"]): row for row in rows}
+        self.assertIn(("GAP", "gap_rvol"), by_symbol)
+        self.assertEqual(by_symbol[("GAP", "gap_rvol")]["reason"], "failed gap/RVOL")
+        self.assertGreater(by_symbol[("GAP", "gap_rvol")]["entry"], by_symbol[("GAP", "gap_rvol")]["stop"])
+        self.assertEqual(by_symbol[("GAP", "gap_rvol")]["exitReason"], "close")
+        self.assertNotIn(("RCL", "gap_rvol"), by_symbol)
+        self.assertNotIn(("RCL", "vwap_reclaim"), by_symbol)
+        blocked_max = [row for row in rows if row["variant"] == "max_positions"]
+        self.assertEqual(len(blocked_max), 1)
+        self.assertEqual(blocked_max[0]["symbol"], "CCC")
+        taken = [row["symbol"] for row in rows if row["symbol"] in {"AAA", "BBB", "CCC"} and row["variant"] not in {"vwap_reclaim"}]
+        self.assertEqual(taken, ["CCC"])
+
+    def test_no_cap_keeps_the_move_past_2r_and_vwap_reclaim_is_shadow_only(self):
+        bars = [bar(9, 30, 100, 100.2, 99.0, 99.2, 5000), bar(9, 35, 99.2, 99.4, 98.0, 98.4, 5000)]
+        bars.append(bar(9, 40, 98.4, 100.2, 98.1, 100.0, 8000))
+        bars.append(bar(9, 45, 100.0, 103.5, 99.6, 103.2, 4000))
+        trade = {
+            "date": "2026-12-03",
+            "symbol": "AAA",
+            "side": "long",
+            "entry": 100.0,
+            "plannedStop": 99.0,
+            "stop": 100.0,
+            "target": 102.0,
+            "openedAt": "2026-12-03T09:45:00-05:00",
+        }
+        rows = shadow.measure_day("2026-12-03", {"AAA": bars}, [], [], [trade], {"priorTrendUp": True}, 1000.0)
+        no_cap = next(row for row in rows if row["variant"] == "no_cap")
+        self.assertEqual(no_cap["entry"], 100.0)
+        self.assertEqual(no_cap["stop"], 99.0)
+        self.assertEqual(no_cap["exitReason"], "close")
+        self.assertGreater(no_cap["r"], 2.0)
+        reclaim = next(row for row in rows if row["variant"] == "vwap_reclaim" and row["side"] == "long")
+        self.assertEqual(reclaim["reason"], "shadow only")
+        self.assertAlmostEqual(reclaim["stop"], 98.1, places=4)
+        self.assertNotEqual(D.R["target_r"], 0)
+        self.assertEqual(D.R["min_gap_pct"], 3.0)
+        self.assertEqual(D.R["min_rvol"], 2.0)
+        self.assertEqual(D.R["risk_pct"], 0.02)
+
+    def test_summary_does_not_promote(self):
+        signals = [{"date": "2026-12-03", "variant": "vwap_reclaim", "r": 0.4} for _ in range(60)]
+        summary = shadow.summarize(signals)
+        stats = summary["byVariant"]["vwap_reclaim"]
+        self.assertEqual(stats["count"], 60)
+        self.assertGreater(stats["ciLow"], 0)
+        self.assertFalse(stats["meetsPromotionBar"])
+        self.assertEqual(summary["promotion"]["promoted"], [])
+        self.assertIn("60", summary["promotion"]["rule"])
+        self.assertIn("above 0", summary["promotion"]["rule"])
+        document = shadow.merge_day(None, "2026-12-03", signals[:1])
+        again = shadow.merge_day(document, "2026-12-03", signals[:1])
+        self.assertEqual(len(again["signals"]), 1)
+        self.assertIsNone(D.public_blocked(json.dumps(again)))
 
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
@@ -153,7 +265,10 @@ class DayTradeWorkflowTest(unittest.TestCase):
         for event in ("pull_request", "schedule", "workflow_dispatch", "push"):
             self.assertIn(f"github.event_name == '{event}'", test_if)
         self.assertIn("DT_STEP: ${{ github.event.inputs.step || 'auto' }}", text)
-        self.assertIn("git add stocks/day-trade/book.json stocks/day-trade/engine", text)
+        self.assertIn(
+            "git add stocks/day-trade/book.json stocks/day-trade/shadow.json stocks/day-trade/engine stocks/buys.json",
+            text,
+        )
         self.assertNotIn("git add stocks/.rerun", text)
         self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 3)
         self.assertIn("actions/deploy-pages@", text)

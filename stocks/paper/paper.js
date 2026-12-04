@@ -529,6 +529,7 @@
     var startDate = String(goal.startDate || '');
     var targetDate = String(goal.targetDate || '');
     var baseline = num(goal.baselineEquity);
+    if (!(baseline > 0)) baseline = num(goal.startEquity);
     var target = num(goal.target);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) return null;
     if (!(baseline > 0) || !(target > baseline)) return null;
@@ -539,6 +540,23 @@
       target: target,
       note: goal.note ? String(goal.note) : ''
     };
+  }
+
+  function goalPending(book) {
+    var goal = book && book.goal;
+    if (!goal || typeof goal !== 'object' || readGoal(book)) return null;
+    var target = num(goal.target);
+    if (!(target > 0)) return null;
+    if (String(goal.status || '') === 'pending' || (!goal.startDate && !goal.targetDate)) {
+      return { target: target };
+    }
+    return null;
+  }
+
+  function pendingStretchLine(target) {
+    var amount = Math.round(Number(target));
+    if (!isFinite(amount) || amount <= 0) amount = 1000000;
+    return 'Stretch goal: $' + amount.toLocaleString('en-US') + ', starts at first trade';
   }
 
   function easternClock(now) {
@@ -1032,6 +1050,8 @@
     orderLog: orderLog,
     groupOrders: groupOrders,
     readGoal: readGoal,
+    goalPending: goalPending,
+    pendingStretchLine: pendingStretchLine,
     nyseClosures: nyseClosures,
     sessionOf: sessionOf,
     sessionsAfter: sessionsAfter,
@@ -1317,6 +1337,7 @@
     if (!mount) return null;
     var summary = summarize(book);
     var spec = readGoal(book);
+    var pending = goalPending(book);
     var pace = spec ? stretchPace(spec, summary.equity, now) : null;
     var mark = latestMarkSession(book);
     mount.textContent = '';
@@ -1324,12 +1345,14 @@
     mount.setAttribute('aria-busy', 'false');
     var titleId = (mount.id || 'stretchGoal') + 'Title';
     mount.setAttribute('aria-labelledby', titleId);
-    var title = el('h2', '', 'Stretch goal');
+    var title = el('h2', '', pending ? pendingStretchLine(pending.target) : 'Stretch goal');
     title.id = titleId;
     mount.appendChild(title);
     attachLegal(pace
       ? stretchWarning(pace)
-      : 'This book has no stretch goal on the ledger. Paper trading only. Informational, not financial advice. Swing rules are not loosened to chase a target.', mount);
+      : (pending
+        ? 'This stretch has not started. It starts at the first filled official paper order. No start date and no deadline until then. It is extreme and very unlikely. Paper trading only. Informational, not financial advice, and not a performance claim. Swing rules are not loosened to chase it.'
+        : 'This book has no stretch goal on the ledger. Paper trading only. Informational, not financial advice. Swing rules are not loosened to chase a target.'), mount);
     var prior = priorStretchLine(book);
     if (!pace) {
       if (prior) mount.appendChild(el('p', 'stretch-fine', prior));
@@ -1417,10 +1440,11 @@
       if (!start || !target) return;
       var ended = formatDay(run.endedOn || run.restartedOn);
       var equity = num(run.endingEquity);
-      var text = 'Prior stretch ' + start + ' through ' + target + ' ended and was restarted';
+      var text = 'Prior stretch ' + start + ' through ' + target + (run.reason ? ' ended' : ' ended and was restarted');
       if (ended) text += ' on ' + ended;
       if (equity != null) text += ' at ' + money(equity);
       text += '.';
+      if (run.reason) text += ' ' + String(run.reason) + '.';
       if (run.outcome === 'flat') text += ' Flat.';
       if (run.closedTrades === 0) text += ' No closed trades.';
       lines.push(text);
@@ -1533,6 +1557,7 @@
     resetSwotIds();
     var rows = tradeLogRows(book);
     var spec = readGoal(book);
+    var pending = goalPending(book);
     mount.textContent = '';
     mount.classList.add('paper-log');
     mount.setAttribute('aria-busy', 'false');
@@ -1547,9 +1572,11 @@
     mount.appendChild(legal);
     var from = spec ? formatDay(spec.startDate) : '';
     var through = spec ? formatDay(spec.targetDate) : '';
-    var windowCopy = from && through
-      ? 'This stretch runs from ' + from + ' through ' + through + '. '
-      : '';
+    var windowCopy = pending
+      ? 'The stretch goal starts at the first trade. '
+      : (from && through
+        ? 'This stretch runs from ' + from + ' through ' + through + '. '
+        : '');
     var prior = priorStretchLine(book);
     mount.appendChild(el('p', 'paper-fine',
       windowCopy
@@ -1611,6 +1638,7 @@
     mount.textContent = '';
     resetSwotIds();
     var spec = readGoal(book);
+    var pending = goalPending(book);
 
     var stretch = el('section', 'stretch-goal');
     stretch.id = 'paperStretch';
@@ -1623,30 +1651,37 @@
     pnl.appendChild(el('h2', '', 'P&L summary'));
     var opened = summary.openedAt ? 'Opened ' + formatWhen(summary.openedAt) + '. ' : '';
     var goalWhen = spec ? ' by ' + formatDay(spec.targetDate) : '';
-    pnl.appendChild(el('p', 'paper-lead', opened + 'Stretch goal ' + money(spec ? spec.target : summary.goal) + goalWhen + '. Very unlikely, and not a forecast.'));
+    var lead = pending
+      ? opened + pendingStretchLine(pending.target) + '. Very unlikely, and not a forecast.'
+      : opened + 'Stretch goal ' + money(spec ? spec.target : summary.goal) + goalWhen + '. Very unlikely, and not a forecast.';
+    pnl.appendChild(el('p', 'paper-lead', lead));
     var grid = el('div', 'paper-stats');
     grid.appendChild(stat('Running equity', money(summary.equity)));
     grid.appendChild(stat('Versus ' + money(summary.start) + ' start', signedMoney(versus) + ' · ' + signedPct(versusPct), tone(versus)));
     grid.appendChild(stat('Open risk', money(summary.openRisk)));
     grid.appendChild(stat('Closed-trade results', closedBlurb(summary), tone(summary.closedCount ? summary.realized : 0)));
     grid.appendChild(stat('Unrealized P&L', signedMoney(summary.unrealized), tone(summary.unrealized)));
-    grid.appendChild(stat('Share of ' + money(summary.goal), plainPct(progress)));
+    if (!pending) grid.appendChild(stat('Share of ' + money(summary.goal), plainPct(progress)));
     pnl.appendChild(grid);
     pnl.appendChild(el('p', 'paper-line',
       'Running cash ' + money(summary.cash)
       + ' · reserved ' + money(summary.reserved)
       + ' · available ' + money(summary.available)));
-    pnl.appendChild(el('p', 'paper-fine',
-      'Market value ' + money(summary.marketValue)
-      + (remaining > 0 ? ' · ' + money(remaining) + ' still to go' : ' · goal reached')));
-    var meter = document.createElement('meter');
-    meter.className = 'paper-meter';
-    meter.min = 0;
-    meter.max = summary.goal > 0 ? summary.goal : 1;
-    meter.value = Math.max(0, Math.min(summary.equity, meter.max));
-    meter.setAttribute('aria-label', 'Running equity versus the goal');
-    meter.setAttribute('value', String(meter.value));
-    pnl.appendChild(meter);
+    if (pending) {
+      pnl.appendChild(el('p', 'paper-fine', 'Market value ' + money(summary.marketValue) + '. The stretch clock has not started.'));
+    } else {
+      pnl.appendChild(el('p', 'paper-fine',
+        'Market value ' + money(summary.marketValue)
+        + (remaining > 0 ? ' · ' + money(remaining) + ' still to go' : ' · goal reached')));
+      var meter = document.createElement('meter');
+      meter.className = 'paper-meter';
+      meter.min = 0;
+      meter.max = summary.goal > 0 ? summary.goal : 1;
+      meter.value = Math.max(0, Math.min(summary.equity, meter.max));
+      meter.setAttribute('aria-label', 'Running equity versus the goal');
+      meter.setAttribute('value', String(meter.value));
+      pnl.appendChild(meter);
+    }
     if (summary.asOf || summary.markSource) {
       var asOf = summary.asOf ? 'As of ' + formatWhen(summary.asOf) + '. ' : '';
       var source = summary.markSource ? summary.markSource.charAt(0).toUpperCase() + summary.markSource.slice(1) + '.' : '';
@@ -1735,8 +1770,10 @@
     if (meta) meta.textContent = stripMeta(summary);
     if (!paceNode) return;
     var spec = book ? readGoal(book) : null;
+    var pending = book ? goalPending(book) : null;
     var pace = spec ? stretchPace(spec, summary.equity, new Date()) : null;
-    if (pace && pace.paceEquity != null) paceNode.textContent = 'Pace ' + money(pace.paceEquity);
+    if (pending) paceNode.textContent = pendingStretchLine(pending.target);
+    else if (pace && pace.paceEquity != null) paceNode.textContent = 'Pace ' + money(pace.paceEquity);
     else if (spec) paceNode.textContent = 'Goal ' + money(spec.target);
     else if (summary.goal) paceNode.textContent = 'Goal ' + money(summary.goal);
   }

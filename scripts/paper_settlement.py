@@ -86,9 +86,13 @@ Marks and accounting
     open longs. Versus start is equity minus starting cash. Goal progress is
     equity / goalEquity.
     An optional top-level goal object (stretch dates, baseline, and target) is
-    kept as stored. A goalHistory array, when present, is kept as stored too.
-    Settlement does not rewrite either, and it does not use them to size an
+    kept as stored once it has a start date. A goalHistory array, when
+    present, is kept as stored too. Settlement does not use either to size an
     order or to relax a gate.
+    A goal with status pending and no start date stays pending until the
+    book's first filled official entry. That fill stamps startDate (the fill
+    session), startEquity and baselineEquity (equity at the fill), and a
+    targetDate 20 NYSE sessions later. A later fill does not move the clock.
     On a fill, the position records bookPctAtEntry: the fill notional divided
     by equity just before that fill. On a close, the closed trade keeps that
     percent when it was recorded, and always records exitAt, realized P&L,
@@ -388,6 +392,82 @@ def session_dates(start, end):
 
 def session_count(start, end):
     return len(session_dates(start, end))
+
+
+STRETCH_SESSIONS = 20
+
+
+def goal_is_pending(goal):
+    """A stretch with no start and no deadline. A dated goal is already running."""
+    if not isinstance(goal, dict):
+        return False
+    if goal.get("startDate") or goal.get("targetDate"):
+        return False
+    return str(goal.get("status") or "") == "pending" or goal.get("target") is not None
+
+
+def stretch_deadline(start, count=STRETCH_SESSIONS):
+    """The session `count` NYSE sessions after start. The start day is not a step."""
+    day = start
+    for _ in range(count):
+        nxt = next_nyse_session(day)
+        if nxt is None:
+            raise SettlementError("could not count stretch sessions")
+        day = nxt
+    return day
+
+
+def maybe_start_stretch(book, day, stamp, equity_cents):
+    """Stamp a pending stretch from the first fill. Later fills leave it alone."""
+    goal = book.get("goal")
+    if not goal_is_pending(goal):
+        return False
+    if book.get("closedTrades"):
+        return False
+    deadline = stretch_deadline(day)
+    equity = from_cents(equity_cents)
+    target = goal.get("target")
+    if not isinstance(target, (int, float)) or isinstance(target, bool):
+        target = 1000000
+    goal["status"] = "active"
+    goal["startDate"] = day.isoformat()
+    goal["startEquity"] = equity
+    goal["baselineEquity"] = equity
+    goal["target"] = target
+    goal["targetDate"] = deadline.isoformat()
+    goal["note"] = (
+        "Paper only. The clock started at the first filled official entry on "
+        + day.isoformat()
+        + ". Baseline is the equity at that fill ("
+        + fmt_money(equity_cents)
+        + "). The deadline is "
+        + str(STRETCH_SESSIONS)
+        + " NYSE sessions later, "
+        + deadline.isoformat()
+        + ". Do not loosen swing gates to chase this."
+    )
+    append_event(book, {
+        "at": stamp,
+        "session": day.isoformat(),
+        "type": "stretch_goal_started",
+        "startDate": goal["startDate"],
+        "startEquity": equity,
+        "baselineEquity": equity,
+        "target": target,
+        "targetDate": goal["targetDate"],
+        "detail": (
+            "Stretch clock started at the first filled official entry on "
+            + day.isoformat()
+            + ". Equity at the fill "
+            + fmt_money(equity_cents)
+            + ". Deadline "
+            + deadline.isoformat()
+            + ", "
+            + str(STRETCH_SESSIONS)
+            + " NYSE sessions later. This is not a daily mark."
+        ),
+    })
+    return True
 
 
 def stretch_sessions(goal):
@@ -1090,8 +1170,14 @@ def apply_session(book, day, bars):
         if bar["low"] <= limit:
             price = min(bar["open"], limit)
             equity_before = cash + market_cents(book)
+            prior_fills = sum(
+                1 for event in book.get("events") or []
+                if isinstance(event, dict) and event.get("type") == "fill"
+            )
             spent, position = apply_fill(book, order, bar, day, stamp, price)
             cash -= spent
+            if prior_fills == 0:
+                maybe_start_stretch(book, day, stamp, equity_before)
             if equity_before > 0:
                 position["bookPctAtEntry"] = book_percent(spent, equity_before)
                 filled = book["workingOrders"][-1]

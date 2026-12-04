@@ -160,6 +160,7 @@ def build(write=True, quiet=False):
     st = D.session_times(today)
     phase = "post-OR" if now >= st["open"] + timedelta(minutes=5) else "pre-open"
     names = []
+    screened = []
     for r in res:
         rv = max([x for x in (r["pmRvol"], r["orRvol"]) if x is not None], default=None)
         r["rvol"] = rv
@@ -169,13 +170,31 @@ def build(write=True, quiet=False):
         r["provisional"] = rv is None
         if ok:
             names.append(r)
+        elif (
+            not D.is_leveraged(r["symbol"], r["name"])
+            and r["prevClose"] >= D.R["min_price"]
+            and r["advUsd"] >= D.R["min_adv_usd"]
+            and (abs(r["gapPct"]) < D.R["min_gap_pct"] or not (rv is not None and rv >= D.R["min_rvol"]))
+            and D.public_blocked(r["symbol"]) is None
+        ):
+            screened.append({
+                "symbol": r["symbol"],
+                "gapPct": r["gapPct"],
+                "rvol": rv,
+                "prevClose": r["prevClose"],
+                "price": r["price"],
+                "advUsd": r["advUsd"],
+                "orHigh": r["orHigh"],
+                "orLow": r["orLow"],
+                "rule201PrevDay": r["rule201PrevDay"],
+            })
     names.sort(key=lambda r: abs(r["gapPct"]) * min(r["rvol"] or 1, 10), reverse=True)
     names = names[: D.R["max_watch"]]
     for n in names:
         n["shortEligible"] = n["price"] >= D.R["short_min_price"] and not n["rule201PrevDay"]
         n["triggers"] = triggers(n, equity, spy)
     wl = dict(date=today.isoformat(), generatedAt=now.isoformat(timespec="seconds"), phase=phase, spy=spy,
-              scanned=len(syms), analyzed=len(res), names=names, earlyClose=st["early"])
+              scanned=len(syms), analyzed=len(res), names=names, screenedOut=screened, earlyClose=st["early"])
     if write:
         os.makedirs(os.path.join(D.BOOK, "plans"), exist_ok=True)
         D.save_json(D.WATCHLIST, wl)

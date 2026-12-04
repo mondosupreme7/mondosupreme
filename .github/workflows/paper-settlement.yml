@@ -54,6 +54,9 @@ jobs:
       - name: Test paper pace
         run: node scripts/test_paper_pace.mjs
 
+      - name: Test the swing replay fixtures
+        run: python3 -m unittest scripts/test_swing_replay.py
+
       - name: Validate company SWOT files
         run: python3 -m unittest scripts/test_swot.py
 

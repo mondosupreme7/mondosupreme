@@ -52,7 +52,7 @@ def build():
         "openPositions": led.get("openPositions", []),
         "closedTrades": led.get("closedTrades", []),
         "dailyLog": led.get("dailyLog", []),
-        "watchlist": watch,
+        "watchlist": {key: value for key, value in watch.items() if key != "screenedOut"} if isinstance(watch, dict) else watch,
         "latestPlan": {"date": plan_date, "markdown": plan_md},
         "latestReview": {"date": review_date, "markdown": review_md},
     }

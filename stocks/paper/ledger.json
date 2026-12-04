@@ -11,11 +11,13 @@
   },
   "goal": {
     "name": "stretch",
-    "startDate": "2026-11-19",
-    "baselineEquity": 1000,
+    "status": "pending",
     "target": 1000000,
-    "targetDate": "2026-12-18",
-    "note": "Paper only. Baseline is the Nov 19, 2026 close ($1,000). Target date is Fri Dec 18, 2026, the last NYSE session on or before Dec 19. Twenty NYSE sessions after the baseline through the target (Thanksgiving 2026-11-26 is closed; the Nov 27 early close still counts). Required compound pace is 1000^(1/20), about 1.4125× per session (about +41% per session; the page rounds that multiple to 1.413×). Do not loosen swing gates to chase this."
+    "startDate": null,
+    "targetDate": null,
+    "baselineEquity": null,
+    "startEquity": null,
+    "note": "Paper only. No start date and no deadline until the first filled official entry. The clock then runs 20 NYSE sessions from that fill's equity. Do not loosen swing gates to chase the $1,000,000 target."
   },
   "goalHistory": [
     {
@@ -32,6 +34,21 @@
       "outcome": "flat",
       "closedTrades": 0,
       "detail": "Ended and restarted on 2026-11-19. Ending equity $1,000, flat. ZD expired unfilled. No closed trades."
+    },
+    {
+      "name": "stretch",
+      "startDate": "2026-11-19",
+      "baselineEquity": 1000,
+      "target": 1000000,
+      "targetDate": "2026-12-18",
+      "note": "Paper only. Baseline is the Nov 19, 2026 close ($1,000). Target date is Fri Dec 18, 2026, the last NYSE session on or before Dec 19. Twenty NYSE sessions after the baseline through the target (Thanksgiving 2026-11-26 is closed; the Nov 27 early close still counts). Required compound pace is 1000^(1/20), about 1.4125× per session (about +41% per session; the page rounds that multiple to 1.413×). Do not loosen swing gates to chase this.",
+      "status": "ended",
+      "endedOn": "2026-12-03",
+      "endingEquity": 1000,
+      "closedTrades": 0,
+      "outcome": "flat",
+      "reason": "reset: clock starts at first trade",
+      "detail": "Ended on 2026-12-03. reset: clock starts at first trade. Ending equity $1,000, flat. No closed trades. The clock now waits for the first fill."
     }
   ],
   "rules": {
@@ -248,6 +265,19 @@
       "session": "2026-12-03",
       "type": "mark",
       "detail": "Marked 2026-12-03. Equity $1,000.00, cash $1,000.00, reserved $0.00, available $1,000.00, market value $0.00, open risk $0.00. Versus start $0.00. Goal progress 0.10%."
+    },
+    {
+      "at": "2026-12-03T16:10:00-05:00",
+      "session": "2026-12-03",
+      "type": "stretch_goal_reset",
+      "reason": "reset: clock starts at first trade",
+      "priorStartDate": "2026-11-19",
+      "priorBaselineEquity": 1000,
+      "priorTarget": 1000000,
+      "priorTargetDate": "2026-12-18",
+      "endingEquity": 1000,
+      "target": 1000000,
+      "detail": "Ended the Nov 19 to Dec 18 stretch. reset: clock starts at first trade. The active goal is pending: no start date and no deadline until the first filled official entry. Ending equity $1,000, flat. No closed trades. This is not a daily mark."
     }
   ],
   "skippedFromJournal": [
@@ -303,7 +333,7 @@
       "events",
       "goalHistory"
     ],
-    "rule": "Append trades, orders, events, and finished stretch goals. Do not delete or rewrite an earlier record. Record a fill, scratch, stop, or target by appending an event and an open position or a closed trade. To change an order, append a later record with the same id and keep the earlier record. To restart the stretch goal, append the previous goal to goalHistory, append a stretch_goal_restarted event, and set goal to the new run. A status of working is not a fill.",
+    "rule": "Append trades, orders, events, and finished stretch goals. Do not delete or rewrite an earlier record. Record a fill, scratch, stop, or target by appending an event and an open position or a closed trade. To change an order, append a later record with the same id and keep the earlier record. To restart the stretch goal, append the previous goal to goalHistory, append a stretch_goal_restarted event, and set goal to the new run. A status of working is not a fill. A pending stretch stays without a start date until settlement stamps one on the book's first filled official entry.",
     "closedTradeFields": [
       "id",
       "symbol",
