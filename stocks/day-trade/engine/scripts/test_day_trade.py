@@ -387,6 +387,227 @@ class RecordedReviewTest(unittest.TestCase):
                 D.LEDGER, D.WATCHLIST, D.BOOK = previous
 
 
+def session_minutes(day, build):
+    bars = []
+    for offset in range(390):
+        hour, minute = divmod(9 * 60 + 30 + offset, 60)
+        bars.append(build(day, hour, minute, offset))
+    return bars
+
+
+def minute_bar(day, hour, minute, open_, high, low, close, volume=20000):
+    moment = datetime.datetime(day.year, day.month, day.day, hour, minute, tzinfo=ET)
+    return {"dt": moment, "t": int(moment.timestamp()), "o": open_, "h": high, "l": low, "c": close, "v": volume}
+
+
+class CloseReviewRepeatTest(unittest.TestCase):
+    def test_second_and_third_close_review_match_the_first(self):
+        day = datetime.date(2026, 12, 4)
+        for slot in ("2026-12-04T16:10:00-05:00", "2026-12-04T16:20:00-05:00", "2026-12-04T16:35:00-05:00"):
+            self.assertEqual(D.due_steps(at(slot)), ["eod"])
+
+        def aaa(_day, hour, minute, _offset):
+            return minute_bar(_day, hour, minute, 100.10, 100.20, 100.00, 100.12)
+
+        def bbb(_day, hour, minute, offset):
+            if offset < 5:
+                return minute_bar(_day, hour, minute, 50.0, 50.20, 49.90, 50.10)
+            if offset == 5:
+                return minute_bar(_day, hour, minute, 50.25, 50.80, 50.20, 50.70)
+            return minute_bar(_day, hour, minute, 50.70, 50.90, 50.60, 50.75)
+
+        def spy(_day, hour, minute, offset):
+            base = 500 + offset * 0.01
+            return minute_bar(_day, hour, minute, base, base + 0.05, base - 0.02, base + 0.03)
+
+        bars = {"AAA": session_minutes(day, aaa), "BBB": session_minutes(day, bbb), "SPY": session_minutes(day, spy)}
+
+        def chart(sym, interval="1m", rng="5d", prepost=False):
+            return {}, bars[sym]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ["BUYS_FEED_PATH"] = os.path.join(tmp, "buys.json")
+            os.environ["DT_SHADOW"] = os.path.join(tmp, "shadow.json")
+            ledger = {
+                "account": {
+                    "name": "paper", "startingEquity": 1000.0, "openedOn": "2026-11-30",
+                    "currency": "USD", "createdAt": "2026-12-04T08:00:00-05:00",
+                },
+                "balances": {
+                    "cash": 1000.0, "equity": 1000.0, "openNotional": 0, "buyingPower": 4000.0,
+                    "versusStartUsd": 0.0, "versusStartPct": 0.0,
+                    "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
+                },
+                "openPositions": [], "closedTrades": [], "events": [], "dailyLog": [],
+            }
+            watch = {
+                "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True}, "screenedOut": [],
+                "names": [
+                    {"symbol": "AAA", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False},
+                    {"symbol": "BBB", "gapPct": 4.0, "rvol": 3.0, "prevClose": 48.0, "rule201PrevDay": False},
+                ],
+            }
+            previous = (D.LEDGER, D.WATCHLIST, D.BOOK, D.PUBLIC_BOOK, D.chart, shadow.SHADOW, E.BASE)
+            D.LEDGER = os.path.join(tmp, "ledger.json")
+            D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+            D.BOOK = tmp
+            D.PUBLIC_BOOK = os.path.join(tmp, "book.json")
+            D.chart = chart
+            shadow.SHADOW = os.environ["DT_SHADOW"]
+            E.BASE = tmp
+            D.save_json(D.LEDGER, ledger)
+            D.save_json(D.WATCHLIST, watch)
+            with open(os.path.join(tmp, "rules.md"), "w", encoding="utf-8") as handle:
+                handle.write("# Paper day-trade book — draft rules (v1.1)\n\nPaper only.\n")
+            try:
+                snaps = []
+                for slot in ("2026-12-04T16:10:00-05:00", "2026-12-04T16:20:00-05:00", "2026-12-04T16:35:00-05:00"):
+                    os.environ["DT_NOW"] = slot
+                    review.main()
+                    self.assertEqual(E.main(os.path.join(tmp, "book.json")), 0)
+                    snap = {}
+                    for name in ("ledger.json", "ledger.md", "shadow.json", "buys.json", "book.json"):
+                        with open(os.path.join(tmp, name), "rb") as handle:
+                            snap[name] = handle.read()
+                    with open(os.path.join(tmp, "reviews", "2026-12-04.md"), "rb") as handle:
+                        snap["review"] = handle.read()
+                    snaps.append(snap)
+                self.assertEqual(snaps[1], snaps[0])
+                self.assertEqual(snaps[2], snaps[0])
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual(len([event for event in saved["events"] if event["type"] == "eod_review"]), 1)
+                self.assertEqual([row["date"] for row in saved["dailyLog"]], ["2026-12-04"])
+                self.assertEqual(len(saved["closedTrades"]), 1)
+                self.assertEqual(saved["openPositions"], [])
+                self.assertEqual(saved["balances"]["asOf"], "2026-12-04T16:10:00-05:00")
+                shadow_doc = json.loads(snaps[0]["shadow.json"])
+                self.assertEqual(len(shadow_doc["signals"]), len({(row["date"], row["symbol"], row["side"], row["variant"]) for row in shadow_doc["signals"]}))
+                self.assertTrue(all(row["date"] == "2026-12-04" for row in shadow_doc["signals"]))
+                feed = json.loads(snaps[0]["buys.json"])
+                self.assertEqual(len(feed["recent"]), 1)
+                self.assertEqual(feed["recent"][0]["symbol"], "BBB")
+                self.assertIn(b"Process score:", snaps[0]["review"])
+            finally:
+                D.LEDGER, D.WATCHLIST, D.BOOK, D.PUBLIC_BOOK, D.chart, shadow.SHADOW, E.BASE = previous
+                os.environ.pop("BUYS_FEED_PATH", None)
+                os.environ.pop("DT_SHADOW", None)
+                os.environ.pop("DT_NOW", None)
+
+
+class IntradayHaltTest(unittest.TestCase):
+    def _bars(self):
+        day = datetime.date(2026, 12, 4)
+        aaa, ccc, spy = [], [], []
+        for offset in range(31):
+            hour, minute = divmod(9 * 60 + 30 + offset, 60)
+            if offset == 2:
+                aaa.append(minute_bar(day, hour, minute, 97.5, 97.8, 97.2, 97.4))
+            else:
+                aaa.append(minute_bar(day, hour, minute, 100.2, 100.4, 100.0, 100.2))
+            if offset < 5:
+                ccc.append(minute_bar(day, hour, minute, 50.05, 50.20, 50.00, 50.10))
+            elif offset == 5:
+                ccc.append(minute_bar(day, hour, minute, 50.25, 50.80, 50.20, 50.70))
+            else:
+                ccc.append(minute_bar(day, hour, minute, 50.70, 50.90, 50.60, 50.75))
+            base = 500 + offset * 0.20
+            spy.append(minute_bar(day, hour, minute, base, base + 0.10, base - 0.02, base + 0.08))
+        return {"AAA": aaa, "CCC": ccc, "SPY": spy}
+
+    def _paths(self, tmp, chart, ledger, watch):
+        os.environ["BUYS_FEED_PATH"] = os.path.join(tmp, "buys.json")
+        with open(os.environ["BUYS_FEED_PATH"], "w", encoding="utf-8") as handle:
+            handle.write('{"latestId":"seed","latest":{},"recent":[]}\n')
+        D.LEDGER = os.path.join(tmp, "ledger.json")
+        D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+        D.BOOK = tmp
+        D.chart = chart
+        D.save_json(D.LEDGER, ledger)
+        D.save_json(D.WATCHLIST, watch)
+
+    def test_halt_and_a_taken_name_do_not_open_another_trade(self):
+        bars = self._bars()
+
+        def chart(sym, interval="1m", rng="5d", prepost=False):
+            return {}, bars[sym]
+
+        watch = {
+            "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True},
+            "names": [{"symbol": "CCC", "gapPct": 4.0, "rvol": 3.0, "prevClose": 48.0, "rule201PrevDay": False}],
+        }
+        account = {
+            "startingEquity": 1000.0, "openedOn": "2026-11-30", "currency": "USD",
+            "createdAt": "2026-12-04T08:00:00-05:00",
+        }
+        balances = {
+            "cash": 1000.0, "equity": 1000.0, "openNotional": 0, "buyingPower": 4000.0,
+            "versusStartUsd": 0.0, "versusStartPct": 0.0,
+            "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
+        }
+        previous = (D.LEDGER, D.WATCHLIST, D.BOOK, D.chart)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                self._paths(tmp, chart, {
+                    "account": account, "balances": dict(balances),
+                    "day": {
+                        "date": "2026-12-04", "startEquity": 1000.0, "realizedPnl": 0.0, "trades": 0,
+                        "wins": 0, "losses": 0, "halted": False, "haltReason": None, "lastProcessedTs": None,
+                        "lastProcessedBarEt": None, "tradedSymbols": [], "maxConcurrent": 0, "blocked": [],
+                    },
+                    "openPositions": [], "closedTrades": [], "events": [], "dailyLog": [],
+                }, watch)
+                events = step_mod.step(at("2026-12-04T10:15:00-05:00"))
+                self.assertTrue(events)
+                self.assertEqual(events[0]["type"], "entry")
+                self.assertEqual(events[0]["symbol"], "CCC")
+            with tempfile.TemporaryDirectory() as tmp:
+                opened = minute_bar(datetime.date(2026, 12, 4), 9, 30, 100.2, 100.4, 100.0, 100.2)
+                self._paths(tmp, chart, {
+                    "account": account, "balances": dict(balances),
+                    "day": {
+                        "date": "2026-12-04", "startEquity": 1000.0, "realizedPnl": 0.0, "trades": 1,
+                        "wins": 0, "losses": 0, "halted": False, "haltReason": None, "lastProcessedTs": None,
+                        "lastProcessedBarEt": None, "tradedSymbols": ["AAA"], "maxConcurrent": 1, "blocked": [],
+                    },
+                    "openPositions": [{
+                        "id": "dt-2026-12-04-AAA-1", "symbol": "AAA", "side": "long", "setup": "ORB", "qty": 20,
+                        "trigger": 100.2, "entry": 100.0, "stop": 98.0, "plannedStop": 98.0, "target": 104.0,
+                        "initialRiskPerShare": 2.0, "riskUsd": 40.0, "plannedRiskUsd": 20.0, "notional": 2000.0,
+                        "entryTs": opened["t"], "openedAt": "2026-12-04T09:30:00-05:00",
+                        "openedEt": "2026-12-04 9:30 AM ET", "beMoved": False, "planned": True,
+                    }],
+                    "closedTrades": [], "events": [], "dailyLog": [],
+                }, watch)
+                with open(os.environ["BUYS_FEED_PATH"], "rb") as handle:
+                    seed = handle.read()
+                events = step_mod.step(at("2026-12-04T10:15:00-05:00"))
+                self.assertEqual([event["type"] for event in events], ["exit", "halt"])
+                saved = D.load_json(D.LEDGER)
+                self.assertTrue(saved["day"]["halted"])
+                self.assertEqual(saved["day"]["tradedSymbols"], ["AAA"])
+                self.assertEqual(saved["openPositions"], [])
+                self.assertFalse(any(event["type"] == "entry" for event in saved["events"]))
+                self.assertLessEqual(saved["day"]["realizedPnl"], -40)
+                with open(os.environ["BUYS_FEED_PATH"], "rb") as handle:
+                    self.assertEqual(handle.read(), seed)
+                again = step_mod.step(at("2026-12-04T10:40:00-05:00"))
+                self.assertEqual(again, [])
+                saved = D.load_json(D.LEDGER)
+                saved["day"]["lastProcessedTs"] = None
+                D.save_json(D.LEDGER, saved)
+                rewound = step_mod.step(at("2026-12-04T10:45:00-05:00"))
+                self.assertFalse(any(event["type"] == "entry" for event in rewound))
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual([event["type"] for event in saved["events"]], ["exit", "halt"])
+                self.assertEqual(saved["day"]["tradedSymbols"], ["AAA"])
+                self.assertEqual(len(saved["closedTrades"]), 1)
+                with open(os.environ["BUYS_FEED_PATH"], "rb") as handle:
+                    self.assertEqual(handle.read(), seed)
+        finally:
+            D.LEDGER, D.WATCHLIST, D.BOOK, D.chart = previous
+            os.environ.pop("BUYS_FEED_PATH", None)
+
+
 class DayTradeWorkflowTest(unittest.TestCase):
     def test_marker_push_runs_the_scheduled_path(self):
         with open(DAY_TRADE_WORKFLOW, encoding="utf-8") as handle:
