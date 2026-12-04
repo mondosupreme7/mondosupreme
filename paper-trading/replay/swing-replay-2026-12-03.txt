@@ -1,0 +1,21 @@
+Swing scan replay through 2026-12-03
+Paper only. Not a live order and not a performance claim.
+Sessions: 60 (2026-09-10 through 2026-12-03).
+Regime gate closed on 8 sessions: 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-27, 2026-11-30.
+Funnel totals (a name is counted on each session it reached):
+  analyzed: 301067
+  noShock: 243879
+  earningsClear: 222714
+  liquidity: 97860
+  trend: 32066
+  pullback: 31230
+  volumeReversal: 5979
+  confirming: 2844
+  score: 160
+  rewardRisk: 8
+  plannedEntry: 8
+  swingEligible: 8
+Official picks: 7. Filled: 3. Fill rate: 0.4286.
+Closed trades with an R: 3. Mean R: -0.3336. Bootstrap 95% CI: -0.9994 to 0.199.
+Nothing is promoted to a live rule until a variant has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. This record does not promote anything.
+Earnings skips use the Nasdaq earnings calendar the live scan uses. A report date inside the live window blocks the name. Dates that calendar does not list are not invented.

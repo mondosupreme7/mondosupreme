@@ -818,6 +818,55 @@
     startQuotes(book);
   }
 
+  function renderShadow(doc) {
+    var mount = document.getElementById('shadow');
+    if (!mount) return;
+    clear(mount);
+    var summary = doc && doc.summary && doc.summary.byVariant;
+    var names = summary ? Object.keys(summary).filter(function (name) {
+      return summary[name] && summary[name].count;
+    }) : [];
+    if (!names.length) {
+      mount.appendChild(el('p', '', 'No shadow variants yet.'));
+      return;
+    }
+    var scroll = el('div', 'dt-scroll dt-log');
+    var table = el('table', 'dt-table');
+    var head = el('thead');
+    var headRow = el('tr');
+    ['Variant', 'Count', 'Mean R', '95% CI'].forEach(function (label) {
+      headRow.appendChild(el('th', label === 'Variant' ? '' : 'is-num', label));
+    });
+    head.appendChild(headRow);
+    table.appendChild(head);
+    var body = el('tbody');
+    names.forEach(function (name) {
+      var stats = summary[name];
+      if (blockedText(name) === '') return;
+      var ci = Array.isArray(stats.ci95) && stats.ci95.length === 2
+        ? Number(stats.ci95[0]).toFixed(2) + ' to ' + Number(stats.ci95[1]).toFixed(2)
+        : '\u2014';
+      var mean = stats.meanR == null ? '\u2014' : Number(stats.meanR).toFixed(2);
+      var tr = el('tr');
+      var variant = el('td');
+      variant.appendChild(el('span', 'dt-label', 'Variant'));
+      variant.appendChild(el('span', 'dt-val', blockedText(name)));
+      tr.appendChild(variant);
+      ['Count', 'Mean R', '95% CI'].forEach(function (label, index) {
+        var value = [String(stats.count), mean, ci][index];
+        var td = el('td', 'is-num');
+        td.appendChild(el('span', 'dt-label', label));
+        td.appendChild(el('span', 'dt-val', value));
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    scroll.appendChild(table);
+    mount.appendChild(scroll);
+    mount.appendChild(el('p', 'paper-fine', 'A variant is not promoted until it has at least 60 signals and the lower bound of this interval is above 0. This page does not promote one.'));
+  }
+
   var BLOCKED = [/E\*?TRADE/i, /ETRADE/i, /Royal Caribbean/i, /\bRCL\b/i, /\bCody\b/i, /\bBrooks\b/i];
   var quoteTimer = 0;
   var quoteDelay = 20000;
@@ -1001,4 +1050,12 @@
     })
     .then(render)
     .catch(fail);
+
+  fetch(new URL('shadow.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('missing');
+      return response.json();
+    })
+    .then(renderShadow)
+    .catch(function () { renderShadow(null); });
 })();

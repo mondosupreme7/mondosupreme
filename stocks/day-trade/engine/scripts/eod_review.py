@@ -145,6 +145,11 @@ def main():
     print(f"REVIEW {today} trades={len(trades)} W/L={wins}/{losses} pnl={D.money(pnl)} totalR={entry['totalR']:+.2f} "
           f"equity={D.money(bal['equity'])} process={score}/10 violations={len(viol)} blocked={entry['blockedSignals']}")
     print(f"TRADED={'yes' if trades else 'no'}")
+    try:
+        import shadow_log
+        shadow_log.record_session(today.isoformat())
+    except Exception as err:
+        print(f"SHADOW_SKIP {err}")
 
 
 if __name__ == "__main__":

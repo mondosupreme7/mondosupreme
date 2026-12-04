@@ -57,6 +57,10 @@
 - Every 15 min 9:45 AM–4:00 PM `intraday_step.py`.
 - 4:10 PM (1:10 PM early close) `eod_review.py`.
 
+## Shadow log (not a live rule)
+
+`stocks/day-trade/engine/scripts/shadow_log.py` runs after the end-of-day review and appends to `stocks/day-trade/shadow.json`. It records signals the live rules blocked, a no-cap exit of each taken trade (same entry and stop, no 2R target, out at the close), and a shadow-only 5-minute VWAP reclaim. Measurement uses 5-minute bars and 0.05% slippage per side. A variant is not a candidate for the live rules until it has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. Nothing in the log is promoted automatically. The v1.1 rules above are unchanged.
+
 ## Changelog
 
 - **v1.1 (2026-11-30, from the replay drill `practice/drills/2026-11-30.md`).** Tightened only; nothing loosened. (1) Stated the news proxy explicitly: |gap| ≥ 3% and RVOL ≥ 2x. (2) Skip when 2%-risk size rounds to 0 shares or the stop is > 2.5% of price (`skipped: too wide`). (3) Skip ORB when the opening range is > 2.5% or < 0.3% of price. (4) One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day. (5) VWAP setup needs 3+ consecutive 5-min closes on the wrong side before the signal bar, and a close exactly at VWAP is not a reclaim. (6) Same-bar stop and target stays stop-first. The review also grades the stop-width and one-per-ticker rules.

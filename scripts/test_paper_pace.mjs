@@ -12,11 +12,16 @@ const paper = globalThis.PAPER_LEDGER;
 assert.ok(paper && paper.stretchPace, 'paper ledger helpers did not load');
 
 const goal = ledger.goal;
-assert.equal(goal.startDate, '2026-11-19');
-assert.equal(goal.baselineEquity, 1000);
+assert.equal(goal.status, 'pending');
+assert.equal(goal.startDate, null);
+assert.equal(goal.targetDate, null);
+assert.equal(goal.baselineEquity, null);
+assert.equal(goal.startEquity, null);
 assert.equal(goal.target, 1000000);
-assert.equal(goal.targetDate, '2026-12-18');
-assert.equal(ledger.goalHistory.length, 1);
+assert.equal(paper.goalPending(ledger).target, 1000000);
+assert.equal(paper.pendingStretchLine(1000000), 'Stretch goal: $1,000,000, starts at first trade');
+assert.equal(paper.readGoal(ledger), null);
+assert.equal(ledger.goalHistory.length, 2);
 const priorGoal = ledger.goalHistory[0];
 assert.equal(priorGoal.name, 'stretch');
 assert.equal(priorGoal.startDate, '2026-11-12');
@@ -29,6 +34,21 @@ assert.equal(priorGoal.restartedOn, '2026-11-19');
 assert.equal(priorGoal.endingEquity, 1000);
 assert.equal(priorGoal.outcome, 'flat');
 assert.equal(priorGoal.closedTrades, 0);
+const resetRun = ledger.goalHistory[1];
+assert.equal(resetRun.startDate, '2026-11-19');
+assert.equal(resetRun.baselineEquity, 1000);
+assert.equal(resetRun.target, 1000000);
+assert.equal(resetRun.targetDate, '2026-12-18');
+assert.equal(resetRun.status, 'ended');
+assert.equal(resetRun.endedOn, '2026-12-03');
+assert.equal(resetRun.reason, 'reset: clock starts at first trade');
+assert.equal(resetRun.endingEquity, 1000);
+assert.equal(resetRun.outcome, 'flat');
+assert.equal(resetRun.closedTrades, 0);
+const resets = ledger.events.filter((event) => event.type === 'stretch_goal_reset');
+assert.equal(resets.length, 1);
+assert.equal(resets[0].reason, 'reset: clock starts at first trade');
+assert.equal(resets[0].endingEquity, 1000);
 const restarts = ledger.events.filter((event) => event.type === 'stretch_goal_restarted');
 assert.equal(restarts.length, 1);
 assert.equal(restarts[0].session, '2026-11-19');
@@ -44,14 +64,28 @@ import json, sys
 sys.path.insert(0, "scripts")
 import paper_settlement as settle
 book = json.load(open("stocks/paper/ledger.json"))
-goal = book["goal"]
 print(json.dumps({
-  "sessions": [day.isoformat() for day in settle.stretch_sessions(goal)],
+  "sessions": [day.isoformat() for day in settle.stretch_sessions({
+    "startDate": "2026-11-19", "targetDate": "2026-12-18", "baselineEquity": 1000, "target": 1000000
+  })],
   "closures": {str(year): sorted(day.isoformat() for day in settle.nyse_closures(year)) for year in (2026, 2027, 2028)}
 }))
 `], { cwd: root, encoding: 'utf8' }));
 
-assert.deepEqual(paper.stretchSessionDates(goal.startDate, goal.targetDate), pythonDays.sessions);
+const started = {
+  startDate: '2026-11-19',
+  targetDate: '2026-12-18',
+  baselineEquity: 1000,
+  startEquity: 1000,
+  target: 1000000,
+  note: 'Paper only. Twenty NYSE sessions after the baseline. Required compound pace is 1000^(1/20), about 1.4125× per session (the page rounds that multiple to 1.413×, about +41% per session).'
+};
+assert.equal(paper.goalPending({ goal: started }), null);
+assert.equal(paper.readGoal({ goal: started }).baseline, 1000);
+assert.equal(paper.readGoal({
+  goal: { startDate: '2026-11-11', targetDate: '2026-12-10', startEquity: 1000, target: 1000000 }
+}).baseline, 1000);
+assert.deepEqual(paper.stretchSessionDates(started.startDate, started.targetDate), pythonDays.sessions);
 for (const year of [2026, 2027, 2028]) {
   assert.deepEqual(paper.nyseClosures(year), pythonDays.closures[String(year)], 'NYSE closures ' + year);
 }
@@ -63,7 +97,7 @@ assert.equal(pythonDays.sessions.includes('2026-11-27'), true);
 assert.equal(pythonDays.sessions.includes('2026-11-19'), false);
 assert.equal(pythonDays.sessions.includes('2026-12-19'), false);
 
-const baseline = paper.stretchPace(goal, 1000, new Date('2026-11-19T15:30:00-05:00'));
+const baseline = paper.stretchPace(started, 1000, new Date('2026-11-19T15:30:00-05:00'));
 assert.equal(baseline.today, '2026-11-19');
 assert.equal(baseline.sessionCount, 20);
 assert.equal(baseline.elapsed, 0);
@@ -78,11 +112,11 @@ assert.ok(Math.abs(baseline.requiredMultiple - baseline.multiple) < 1e-12);
 const shown = paper.formatMultiple(baseline.multiple);
 assert.match(shown, /^1\.41[0-9]×$/);
 assert.equal(shown, '1.413×');
-assert.match(goal.note, /Twenty NYSE sessions/);
-assert.match(goal.note, /1000\^\(1\/20\)/);
-assert.match(goal.note, /1\.4125×/);
-assert.match(goal.note, /1\.413×/);
-assert.match(goal.note, /about \+41%/);
+assert.match(started.note, /Twenty NYSE sessions/);
+assert.match(started.note, /1000\^\(1\/20\)/);
+assert.match(started.note, /1\.4125×/);
+assert.match(started.note, /1\.413×/);
+assert.match(started.note, /about \+41%/);
 assert.equal(shown.includes('1.26'), false);
 assert.equal(shown.includes('1.259'), false);
 const calendarDay = paper.formatMultiple(1000 ** (1 / 30));
@@ -105,7 +139,7 @@ assert.equal(warning.includes('1.26'), false);
 assert.equal(warning.includes(calendarDay), false);
 assert.match(warning, /about 41%/);
 
-const beforeClose = paper.stretchPace(goal, 1000, new Date('2026-11-20T16:29:00-05:00'));
+const beforeClose = paper.stretchPace(started, 1000, new Date('2026-11-20T16:29:00-05:00'));
 assert.equal(beforeClose.elapsed, 0);
 assert.equal(beforeClose.left, 20);
 assert.equal(beforeClose.due, 1);
@@ -113,26 +147,26 @@ assert.ok(Math.abs(beforeClose.paceEquity - 1000 * (1000 ** (1 / 20))) < 0.001);
 assert.ok(beforeClose.gapUsd < -400);
 assert.match(beforeClose.paceNote, /Due by the Nov 20, 2026 close/);
 
-const afterClose = paper.stretchPace(goal, 1000, new Date('2026-11-20T16:30:00-05:00'));
+const afterClose = paper.stretchPace(started, 1000, new Date('2026-11-20T16:30:00-05:00'));
 assert.equal(afterClose.elapsed, 1);
 assert.equal(afterClose.left, 19);
 assert.ok(afterClose.requiredMultiple > afterClose.multiple);
 
-const thanksgiving = paper.stretchPace(goal, 1000, new Date('2026-11-26T12:00:00-05:00'));
+const thanksgiving = paper.stretchPace(started, 1000, new Date('2026-11-26T12:00:00-05:00'));
 assert.equal(thanksgiving.dueSession, '2026-11-25');
 assert.equal(pythonDays.sessions.includes(thanksgiving.today), false);
 
-const shortened = paper.stretchPace(goal, 1000, new Date('2026-11-27T16:30:00-05:00'));
+const shortened = paper.stretchPace(started, 1000, new Date('2026-11-27T16:30:00-05:00'));
 assert.equal(shortened.dueSession, '2026-11-27');
 assert.ok(shortened.elapsed > thanksgiving.elapsed);
 
-const finalDay = paper.stretchPace(goal, 1000, new Date('2026-12-18T16:30:00-05:00'));
+const finalDay = paper.stretchPace(started, 1000, new Date('2026-12-18T16:30:00-05:00'));
 assert.equal(finalDay.elapsed, 20);
 assert.equal(finalDay.left, 0);
 assert.equal(finalDay.paceEquity, 1000000);
 assert.equal(finalDay.requiredMultiple, null);
 
-const saturday = paper.stretchPace(goal, 1000, new Date('2026-12-19T12:00:00-05:00'));
+const saturday = paper.stretchPace(started, 1000, new Date('2026-12-19T12:00:00-05:00'));
 assert.equal(saturday.elapsed, 20);
 assert.equal(saturday.paceEquity, 1000000);
 assert.equal(saturday.dueSession, '2026-12-18');
@@ -163,9 +197,10 @@ assert.equal(challengePage.includes('1 working order'), false);
 assert.equal(challengePage.includes('risk $19.50'), false);
 
 const paperPage = readFileSync(resolve(root, 'stocks/paper/index.html'), 'utf8');
-assert.match(paperPage, /from \$1,000 on Nov 19, 2026 to \$1,000,000 by Dec 18, 2026/);
-assert.match(paperPage, /prior Nov 12, 2026 to Dec 11, 2026 stretch ended Nov 19, 2026/);
-assert.match(paperPage, /Stretch goal \$1,000,000 by Dec 18, 2026/);
+assert.match(paperPage, /Stretch goal: \$1,000,000, starts at first trade/);
+assert.match(stocksPage, /Stretch goal: \$1,000,000, starts at first trade/);
+assert.equal(paperPage.includes('by Dec 18, 2026'), false);
+assert.equal(paperPage.includes('Goal progress'), false);
 assert.match(paperPage, /src="paper\.js\?v=\d+"/);
 assert.equal(paperPage.includes('by Dec 11, 2026'), false);
 assert.equal(paperPage.includes('on Nov 12, 2026 to'), false);

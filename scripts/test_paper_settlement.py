@@ -71,7 +71,7 @@ def load_book():
     book = json.loads(PRODUCTION_TEXT)
     book["events"] = [
         event for event in book["events"]
-        if event.get("type") not in {"mark", "fill", "exit", "expiry", "stretch_goal_restarted"}
+        if event.get("type") not in {"mark", "fill", "exit", "expiry", "stretch_goal_restarted", "stretch_goal_reset"}
     ]
     seen = set()
     original = []
@@ -282,7 +282,7 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(balances["openRiskUsd"], 19.5)
         self.assertEqual(balances["versusStartUsd"], 4.5)
         self.assertEqual(balances["asOf"], "2026-11-11T16:05:00-05:00")
-        self.assertEqual(types(updated), ["account_opened", "order_placed", "fill", "mark"])
+        self.assertEqual(types(updated), ["account_opened", "order_placed", "fill", "stretch_goal_started", "mark"])
         self.assertIn("Goal progress 0.10%", updated["events"][-1]["detail"])
         self.assertIn("Marks ZD 47.55", updated["events"][-1]["detail"])
 
@@ -579,7 +579,8 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(trade["exitPrice"], 47.55)
         self.assertNotEqual(trade["exitPrice"], 49)
         self.assertEqual(trade["realizedPnlUsd"], 4.5)
-        self.assertIn("not a stop and not a target", stopped["events"][3]["detail"])
+        exit_event = next(event for event in stopped["events"] if event.get("type") == "exit")
+        self.assertIn("not a stop and not a target", exit_event["detail"])
 
     def test_time_stop_on_the_eighth_session_and_a_stop_that_wins_that_day(self):
         days = [
@@ -678,58 +679,56 @@ class PaperSettlementTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(path.read_bytes(), before)
 
-    def test_stretch_goal_runs_through_dec_18_and_keeps_the_prior_run(self):
+    def test_stretch_goal_is_pending_until_the_first_fill(self):
         book = json.loads(PRODUCTION_TEXT)
         goal = book["goal"]
-        self.assertEqual(goal["startDate"], "2026-11-19")
-        self.assertEqual(goal["baselineEquity"], 1000)
+        self.assertEqual(goal["status"], "pending")
+        self.assertIsNone(goal["startDate"])
+        self.assertIsNone(goal["targetDate"])
+        self.assertIsNone(goal["baselineEquity"])
+        self.assertIsNone(goal["startEquity"])
         self.assertEqual(goal["target"], 1000000)
-        self.assertEqual(goal["targetDate"], "2026-12-18")
-        sessions = settle.stretch_sessions(goal)
-        self.assertEqual(
-            [day.isoformat() for day in sessions],
-            [
-                "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30",
-                "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04",
-                "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
-                "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18",
-            ],
-        )
-        self.assertNotIn(date(2026, 11, 19), sessions)
-        self.assertNotIn(date(2026, 11, 26), sessions)
-        self.assertIn(date(2026, 11, 27), sessions)
-        self.assertNotIn(date(2026, 12, 19), sessions)
-        self.assertEqual(sessions[0], date(2026, 11, 20))
-        self.assertEqual(sessions[-1], date(2026, 12, 18))
-        self.assertEqual(len(sessions), 20)
-        ratio = (goal["target"] / goal["baselineEquity"]) ** (1 / len(sessions))
-        self.assertAlmostEqual(ratio, 1000 ** (1 / 20), places=10)
-        self.assertGreater(ratio, 1.40)
-        self.assertLess(ratio, 1.43)
-        # A calendar-day compounding through Dec 19 is the 1.26 figure this book does not use.
-        self.assertLess(1000 ** (1 / 30), 1.27)
-        self.assertGreater(ratio - (1000 ** (1 / 30)), 0.14)
+        self.assertTrue(settle.goal_is_pending(goal))
         history = book["goalHistory"]
-        self.assertEqual(len(history), 1)
+        self.assertEqual(len(history), 2)
         prior = history[0]
         self.assertEqual(prior["startDate"], "2026-11-12")
-        self.assertEqual(prior["baselineEquity"], 1000)
-        self.assertEqual(prior["target"], 1000000)
         self.assertEqual(prior["targetDate"], "2026-12-11")
         self.assertEqual(prior["status"], "ended")
         self.assertEqual(prior["endedOn"], "2026-11-19")
-        self.assertEqual(prior["restartedOn"], "2026-11-19")
         self.assertEqual(prior["endingEquity"], 1000)
-        self.assertEqual(prior["outcome"], "flat")
         self.assertEqual(prior["closedTrades"], 0)
-        marks = [event.get("session") for event in book["events"] if event.get("type") == "mark"]
-        self.assertIn("2026-11-19", marks)
-        restarts = [event for event in book["events"] if event.get("type") == "stretch_goal_restarted"]
-        self.assertEqual(len(restarts), 1)
-        self.assertEqual(restarts[0]["session"], "2026-11-19")
-        self.assertEqual(restarts[0]["endingEquity"], 1000)
-        self.assertIn("$1,000", restarts[0]["detail"])
-        self.assertIn("not a daily mark", restarts[0]["detail"])
+        reset = history[1]
+        self.assertEqual(reset["startDate"], "2026-11-19")
+        self.assertEqual(reset["targetDate"], "2026-12-18")
+        self.assertEqual(reset["baselineEquity"], 1000)
+        self.assertEqual(reset["target"], 1000000)
+        self.assertEqual(reset["status"], "ended")
+        self.assertEqual(reset["endedOn"], "2026-12-03")
+        self.assertEqual(reset["reason"], "reset: clock starts at first trade")
+        self.assertEqual(reset["endingEquity"], 1000)
+        self.assertEqual(reset["outcome"], "flat")
+        self.assertEqual(reset["closedTrades"], 0)
+        resets = [event for event in book["events"] if event.get("type") == "stretch_goal_reset"]
+        self.assertEqual(len(resets), 1)
+        self.assertEqual(resets[0]["reason"], "reset: clock starts at first trade")
+        self.assertEqual(resets[0]["endingEquity"], 1000)
+        self.assertIn("not a daily mark", resets[0]["detail"])
+        # The dated run's session math stays available for a started clock. It is not the active goal.
+        dated = {
+            "startDate": "2026-11-19",
+            "baselineEquity": 1000,
+            "target": 1000000,
+            "targetDate": "2026-12-18",
+        }
+        sessions = settle.stretch_sessions(dated)
+        self.assertEqual(len(sessions), 20)
+        self.assertEqual(sessions[0], date(2026, 11, 20))
+        self.assertEqual(sessions[-1], date(2026, 12, 18))
+        self.assertNotIn(date(2026, 11, 26), sessions)
+        self.assertIn(date(2026, 11, 27), sessions)
+        ratio = (dated["target"] / dated["baselineEquity"]) ** (1 / len(sessions))
+        self.assertAlmostEqual(ratio, 1000 ** (1 / 20), places=10)
         original = self.book()
         updated, applied = settle.settle_book(
             original,
@@ -738,12 +737,52 @@ class PaperSettlementTest(unittest.TestCase):
         )
         self.assertEqual(applied, ["2026-11-11"])
         self.assertEqual(updated["goal"], original["goal"])
+        self.assertEqual(updated["goal"]["status"], "pending")
+        self.assertIsNone(updated["goal"]["startDate"])
         self.assertEqual(updated["goalHistory"], original["goalHistory"])
-        self.assertEqual(updated["rules"], original["rules"])
-        self.assertEqual(updated["workingOrders"][0]["shares"], original["workingOrders"][0]["shares"])
-        self.assertEqual(updated["workingOrders"][0]["limitPrice"], original["workingOrders"][0]["limitPrice"])
-        self.assertNotIn("bookPctAtEntry", updated["workingOrders"][0])
-        self.assertNotIn("stretch_goal_restarted", types(updated))
+        self.assertNotIn("stretch_goal_started", types(updated))
+
+    def test_first_fill_starts_the_stretch_clock_and_a_later_fill_does_not(self):
+        opened = self.filled()
+        goal = opened["goal"]
+        self.assertEqual(goal["status"], "active")
+        self.assertEqual(goal["startDate"], "2026-11-11")
+        self.assertEqual(goal["startEquity"], 1000)
+        self.assertEqual(goal["baselineEquity"], 1000)
+        self.assertEqual(goal["target"], 1000000)
+        deadline = settle.stretch_deadline(date(2026, 11, 11))
+        self.assertEqual(goal["targetDate"], deadline.isoformat())
+        self.assertEqual(len(settle.stretch_sessions(goal)), 20)
+        started = [event for event in opened["events"] if event.get("type") == "stretch_goal_started"]
+        self.assertEqual(len(started), 1)
+        self.assertEqual(started[0]["session"], "2026-11-11")
+        self.assertEqual(started[0]["startEquity"], 1000)
+        self.assertIn("not a daily mark", started[0]["detail"])
+        # The same position is already open. The next session must not move the clock.
+        moved, _applied = settle.settle_book(
+            opened,
+            {"ZD": {"2026-11-12": bar(47, 48, 46.8, 47.4)}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(moved["goal"]["startDate"], "2026-11-11")
+        self.assertEqual(moved["goal"]["targetDate"], goal["targetDate"])
+        self.assertEqual(moved["goal"]["startEquity"], 1000)
+        self.assertEqual(
+            len([event for event in moved["events"] if event.get("type") == "stretch_goal_started"]),
+            1,
+        )
+        # An expiry is not a fill, so a pending book stays pending.
+        expired, applied = settle.settle_book(
+            self.book(),
+            {"ZD": {day: bar(50, 51, 47, 49) for day in (
+                "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17",
+            )}},
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied[-1], "2026-11-17")
+        self.assertEqual(expired["goal"]["status"], "pending")
+        self.assertIsNone(expired["goal"]["startDate"])
+        self.assertNotIn("stretch_goal_started", types(expired))
 
     def test_close_writes_exit_time_result_balance_reason_and_book_percent(self):
         opened = self.filled()
@@ -1012,7 +1051,7 @@ class PaperSettlementTest(unittest.TestCase):
         event_types = types(book)
         self.assertEqual(event_types[:2], ["account_opened", "order_placed"])
         self.assertGreaterEqual(len(event_types), 3)
-        self.assertEqual(event_types[-1], "mark")
+        self.assertEqual(event_types[-1], "stretch_goal_reset")
         self.assertIn("stretch_goal_restarted", event_types)
         self.assertEqual(set(event_types[2:-1]), {"mark", "expiry", "stretch_goal_restarted"})
         self.assertNotIn("fill", event_types)
