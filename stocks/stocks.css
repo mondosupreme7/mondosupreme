@@ -476,58 +476,40 @@ html[data-theme="harbor"] .rule-pill.is-fail,html[data-theme="harbor"] .fact-mar
 html[data-theme="dark"] .rule-pill.is-na,html[data-theme="dark"] .fact-mark.is-na,
 html[data-theme="harbor"] .rule-pill.is-na,html[data-theme="harbor"] .fact-mark.is-na{background:#334155;color:#f8fafc}
 html[data-theme="dark"] .quote-card a,html[data-theme="harbor"] .quote-card a{color:#93c5fd!important}
-.track-record{margin:14px 0;padding:12px;background:var(--surface,#fff);color:var(--ink,#0f172a);border:1px solid var(--line,#cbd5e1);border-radius:16px}
+.track-record{margin:14px 0;padding:12px;max-width:100%;overflow-x:clip;background:var(--surface,#fff);color:var(--ink,#0f172a);border:1px solid var(--line,#cbd5e1);border-radius:16px}
 .track-record h2{margin:0 0 6px;font:650 18px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
-.track-scope,.track-note{margin:0 0 8px;font:600 16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
-.track-note{margin-top:4px}
-.track-summary{margin:0 0 8px;font:600 16px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
-.track-lead,.track-rate{margin:0 0 6px}
-.track-version{margin:0 0 8px}
-.track-version-name{margin:8px 0 4px;font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
-.track-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.track-count{min-height:28px;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong,#64748b);background:var(--surface-2,#f1f5f9);color:var(--ink,#0f172a);font:600 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.track-count b{font-weight:700;font-variant-numeric:tabular-nums}
-.track-list{list-style:none;margin:0;padding:0}
-.track-pick{padding:8px 0 4px;border-top:1px solid var(--line,#e2e8f0);color:var(--ink,#0f172a)}
-.track-pick:first-child{border-top:0}
-.track-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
-.track-name{flex:0 1 auto;min-width:0;font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.track-when{flex:0 1 auto;min-width:0;font:600 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#334155)}
-.track-return{margin-left:auto;font:700 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.track-return.is-up,.track-fact dd.is-up{color:var(--stk-gain,#166534)}
-.track-return.is-down,.track-fact dd.is-down{color:var(--stk-loss,#991b1b)}
-.track-fact.is-entry dt{color:var(--stk-entry-ink,#0f4c5c)}
-.track-fact.is-stop dt{color:var(--stk-stop-ink,#991b1b)}
-.track-fact.is-target dt,.track-fact.is-gain dt{color:var(--stk-gain,#166534)}
-.track-fact.is-metric dt{color:var(--stk-metric-ink,#3f3f46)}
-.track-fact.is-loss dt{color:var(--stk-loss,#991b1b)}
-.track-badge{flex:none;min-height:28px;display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;font:700 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap}
-.track-badge.is-win{background:#14532d;color:#dcfce7}
-.track-badge.is-stop{background:#7f1d1d;color:#fee2e2}
-.track-badge.is-open{background:#334155;color:#f8fafc}
-.track-badge.is-skip{background:#3f3f46;color:#fafafa}
-.track-badge.is-flat{background:#1e3a5f;color:#e0f2fe}
-html[data-theme="light"] .track-badge.is-win,html[data-theme="warm"] .track-badge.is-win{background:#dcfce7;color:#14532d}
-html[data-theme="light"] .track-badge.is-stop,html[data-theme="warm"] .track-badge.is-stop{background:#fee2e2;color:#7f1d1d}
-html[data-theme="light"] .track-badge.is-open,html[data-theme="warm"] .track-badge.is-open{background:#e2e8f0;color:#1e293b}
-html[data-theme="light"] .track-badge.is-skip,html[data-theme="warm"] .track-badge.is-skip{background:#e4e4e7;color:#27272a}
-html[data-theme="light"] .track-badge.is-flat,html[data-theme="warm"] .track-badge.is-flat{background:#dbeafe;color:#1e3a8a}
-.track-facts{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:6px 0 0}
-.track-fact{min-width:0}
-.track-fact.is-wide{grid-column:1 / -1}
-.track-fact dt{margin:0;font:700 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted,#334155)}
-.track-fact dd{margin:0;font:600 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#0f172a);overflow-wrap:anywhere}
-.track-extra{margin:2px 0 0}
-.track-extra summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:700 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);touch-action:manipulation}
-.track-extra summary::-webkit-details-marker{display:none}
-.track-extra summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:0 0 auto}
-.track-extra[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.track-detail{margin:0 0 8px;font:600 16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);overflow-wrap:anywhere}
-html[data-theme] .track-record,html[data-theme] .track-record h2,html[data-theme] .track-scope,html[data-theme] .track-note,html[data-theme] .track-summary,html[data-theme] .track-version-name,html[data-theme] .track-pick,html[data-theme] .track-facts,html[data-theme] .track-extra,html[data-theme] .track-detail{background:var(--surface)!important;color:var(--ink)!important}
-html[data-theme] .track-fact dt,html[data-theme] .track-when{color:var(--ink-muted,#334155)!important;background:transparent!important}
-html[data-theme] .track-count{background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line-strong)!important}
-html[data-theme="retro"] .track-count,html[data-theme="retro"] .track-badge{border-radius:0}
-html[data-theme="retro"] .track-count{background:#fff!important;color:#111827!important;border:2px solid #000!important}
+.track-scope{margin:0 0 8px;font:600 16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.track-strip{margin:0 0 4px;font:650 16px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);white-space:normal;overflow-wrap:anywhere}
+.track-fold{margin:0}
+.track-fold summary{
+  display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;
+  min-height:44px;padding:10px 2px;cursor:pointer;list-style:none;touch-action:manipulation;
+  font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);
+  white-space:normal;overflow-wrap:anywhere
+}
+.track-fold summary::-webkit-details-marker{display:none}
+.track-fold summary::after{
+  content:"";flex:0 0 auto;margin-left:auto;width:8px;height:8px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)
+}
+.track-fold[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.track-fold summary:focus-visible{outline:2px solid var(--focus,#2563eb);outline-offset:2px}
+.track-list{list-style:none;margin:0;padding:0;max-width:100%}
+.track-row{
+  display:grid;grid-template-columns:minmax(0,6.6rem) minmax(0,1fr) minmax(0,5.5rem);
+  gap:2px 8px;align-items:baseline;min-width:0;padding:8px 0;
+  border-top:1px solid var(--line,#e2e8f0);color:var(--ink,#0f172a)
+}
+.track-row > span{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.track-name{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.track-when{font:600 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.track-return{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.track-return.is-up{color:var(--stk-gain,#166534)}
+.track-return.is-down{color:var(--stk-loss,#991b1b)}
+html[data-theme] .track-record,html[data-theme] .track-record h2,html[data-theme] .track-scope,html[data-theme] .track-strip,html[data-theme] .track-row,html[data-theme] .track-when,html[data-theme] .track-name{background:var(--surface)!important;color:var(--ink)!important}
+html[data-theme] .track-fold summary{background:transparent!important;color:var(--ink)!important}
+html[data-theme="retro"] .track-record,html[data-theme="retro"] .track-fold summary{background:#d4d0c8!important;color:#111827!important}
+html[data-theme="retro"] .track-fold summary:focus-visible{outline-color:#000080}
 html[data-theme] .setup-title,html[data-theme] .research-card,html[data-theme] .research-card summary,html[data-theme] .research-note,html[data-theme] .research-row,html[data-theme] .size-helper,html[data-theme] .size-helper label,html[data-theme] .size-help,html[data-theme] .size-out{background:transparent!important;color:var(--ink)!important}
 html[data-theme] .research-card{background:var(--surface)!important;border-color:var(--line)!important}
 html[data-theme] .thin-warn{background:var(--stk-stop-tint)!important;color:var(--ink)!important}
@@ -655,23 +637,15 @@ html[data-theme] .quote-card .ladder-labels > span:not(.is-stop):not(.is-target)
 html[data-theme] .quote-line .num-up,
 html[data-theme] .swing-change.num-up,
 html[data-theme] .watch-list .watch-up,
-html[data-theme] .track-return.is-up,
-html[data-theme] .track-fact dd.is-up{color:var(--stk-gain)!important}
+html[data-theme] .track-return.is-up{color:var(--stk-gain)!important}
 html[data-theme] .quote-line .num-down,
 html[data-theme] .swing-change.num-down,
 html[data-theme] .quote-card .quote-day.num-down,
 html[data-theme] .quote-head-px .num-down,
 html[data-theme] .watch-list .watch-down,
-html[data-theme] .track-return.is-down,
-html[data-theme] .track-fact dd.is-down{color:var(--stk-loss)!important}
+html[data-theme] .track-return.is-down{color:var(--stk-loss)!important}
 html[data-theme] .quote-card .quote-day.num-up,
 html[data-theme] .quote-head-px .num-up{color:var(--stk-gain)!important}
-html[data-theme] .track-fact.is-entry dt{color:var(--stk-entry-ink)!important}
-html[data-theme] .track-fact.is-stop dt{color:var(--stk-stop-ink)!important}
-html[data-theme] .track-fact.is-target dt,
-html[data-theme] .track-fact.is-gain dt{color:var(--stk-gain)!important}
-html[data-theme] .track-fact.is-metric dt{color:var(--stk-metric-ink)!important}
-html[data-theme] .track-fact.is-loss dt{color:var(--stk-loss)!important}
 html[data-theme] .quote-line .quote-score,
 html[data-theme] .swing-score{color:var(--stk-metric-ink)!important;background:var(--stk-metric-tint)!important;box-shadow:inset 0 0 0 1px var(--stk-metric-line)}
 html[data-theme] .trade-flag.is-buy{color:var(--stk-entry-ink)!important;background:var(--stk-entry-tint)!important;box-shadow:inset 0 0 0 1px var(--stk-entry-line)}
