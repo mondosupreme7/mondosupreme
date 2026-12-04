@@ -152,6 +152,89 @@ def main():
         print(f"SHADOW_SKIP {err}")
 
 
+def review_recorded(day_text):
+    """Grade a finished session from trades already in the ledger.
+
+    Does not replay bars, open a position, or flatten one. A missing watchlist
+    snapshot or an open position for that day is a missed review, not a score.
+    """
+    try:
+        today = datetime.fromisoformat(day_text).date()
+    except ValueError:
+        print(f"MISSED {day_text} is not a date")
+        return 0
+    if not D.is_session(today):
+        print(f"MISSED {today.isoformat()} is not an NYSE session")
+        return 0
+    now = D.now_et()
+    st = D.session_times(today)
+    if today == now.date() and now < st["close"] + timedelta(minutes=5):
+        print(f"TOO_EARLY run after {(st['close'] + timedelta(minutes=5)).strftime('%-I:%M %p')} ET")
+        return 0
+    L = D.load_json(D.LEDGER)
+    if not L:
+        print(f"MISSED {today.isoformat()} no ledger")
+        return 0
+    open_for_day = [
+        p for p in (L.get("openPositions") or [])
+        if p.get("date") == today.isoformat() or str(p.get("openedAt") or "").startswith(today.isoformat())
+    ]
+    if open_for_day:
+        print(f"MISSED {today.isoformat()} still has an open position; a backfill does not flatten")
+        return 0
+    wl = D.load_json(D.WATCHLIST) or {}
+    if wl.get("date") != today.isoformat():
+        print(f"MISSED {today.isoformat()} close review was not run; watchlist snapshot is {wl.get('date') or 'missing'}; not writing a score")
+        return 0
+    day = L.get("day") or {}
+    if day.get("date") != today.isoformat() or not isinstance(day.get("startEquity"), (int, float)):
+        print(f"MISSED {today.isoformat()} session record was not kept; not writing a score")
+        return 0
+    before = (len(L.get("closedTrades") or []), len(L.get("openPositions") or []), list(L.get("openPositions") or []))
+    trades = [t for t in (L.get("closedTrades") or []) if t.get("date") == today.isoformat()]
+    created = datetime.fromisoformat(L["account"]["createdAt"]).astimezone(D.ET)
+    score, viol = grade(L, day, trades, wl, st, created)
+    pnl = round(sum(t.get("pnl") or 0 for t in trades), 2)
+    wins = sum(1 for t in trades if (t.get("pnl") or 0) > 0)
+    losses = len(trades) - wins
+    rs = [t["r"] for t in trades if isinstance(t.get("r"), (int, float))]
+    start = day["startEquity"]
+    entry = dict(date=today.isoformat(), trades=len(trades), wins=wins, losses=losses, pnl=pnl,
+                 pnlPct=round(100 * pnl / start, 2) if start else 0, totalR=round(sum(rs), 2),
+                 avgR=round(sum(rs) / len(rs), 2) if rs else None, equityStart=start, equityEnd=round(start + pnl, 2),
+                 processScore=score, violations=viol, blockedSignals=len(day.get("blocked") or []), halted=day.get("halted", False),
+                 partialSession=created.date() == today and created > st["open"])
+    L["dailyLog"] = [e for e in (L.get("dailyLog") or []) if e.get("date") != entry["date"]] + [entry]
+    already = any(e.get("type") == "eod_review" and e.get("date") == entry["date"] and e.get("pnl") == pnl and e.get("processScore") == score
+                  for e in (L.get("events") or []))
+    if not already:
+        L.setdefault("events", []).append(dict(at=now.isoformat(timespec="seconds"), type="eod_review", date=entry["date"], pnl=pnl, processScore=score, recordedOnly=True))
+    if (len(L.get("closedTrades") or []), len(L.get("openPositions") or []), list(L.get("openPositions") or [])) != before:
+        print(f"MISSED {today.isoformat()} backfill would have changed positions; nothing written")
+        return 0
+    D.save_json(D.LEDGER, L)
+    D.write_ledger_md(L)
+    lines = [f"# Day-trade review {today.isoformat()}", "", "Paper only. Informational only, not financial advice.", "",
+             "Recorded from the ledger after the session. No bars were replayed and no trade was added.", ""]
+    lines += ["## Results (P&L)", "",
+              f"- Trades {len(trades)} (W {wins} / L {losses}); win rate {('%.0f%%' % (100 * wins / len(trades))) if trades else 'n/a'}.",
+              f"- Day P&L {D.money(pnl)} ({entry['pnlPct']:+.2f}% of start-of-day equity {D.money(start)}); total R {entry['totalR']:+.2f}"
+              + (f", avg R {entry['avgR']:+.2f}." if rs else "."), ""]
+    if trades:
+        lines += ["| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |", "|---|---|---|---:|---:|---:|---|---:|---:|"]
+        for t in trades:
+            lines.append(f"| {t['symbol']} | {t['side']} | {t['setup']} | {t['qty']} | {t['entry']:.2f} ({t['openedEt'][11:]}) | {t['exit']:.2f} ({t['exitEt'][11:]}) | {t['exitReason']} | {D.money(t['pnl'])} | {t['r']:+.2f} |")
+        lines.append("")
+    lines += ["## Process (graded separately from P&L)", "", f"**Process score: {score}/10**.", ""]
+    lines += [f"- Violation: {x}" for x in viol] or ["- No violations."]
+    os.makedirs(os.path.join(D.BOOK, "reviews"), exist_ok=True)
+    with open(os.path.join(D.BOOK, "reviews", f"{today.isoformat()}.md"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"REVIEW {today} trades={len(trades)} W/L={wins}/{losses} pnl={D.money(pnl)} process={score}/10 recorded-only")
+    print(f"TRADED={'yes' if trades else 'no'}")
+    return 0
+
+
 if __name__ == "__main__":
     try:
         main()

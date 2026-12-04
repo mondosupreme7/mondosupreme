@@ -28,6 +28,12 @@ def _run(kind, explicit):
 
 
 def main():
+    # A manual past-session grade. It never goes through the clock or places a trade.
+    backfill = (os.environ.get("DT_REVIEW_DATE") or "").strip()
+    if backfill:
+        import eod_review
+        eod_review.review_recorded(backfill)
+        return export_public.main()
     step = (os.environ.get("DT_STEP") or "auto").strip().lower()
     now = D.now_et()
     if not D.is_session(now.date()):

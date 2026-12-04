@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dtlib as D
+import eod_review as review
 import export_public as E
 import intraday_step as step_mod
 import shadow_log as shadow
@@ -316,6 +317,76 @@ def job_if(text, job):
     raise AssertionError(job)
 
 
+class RecordedReviewTest(unittest.TestCase):
+    def _book(self, tmp, watch_date):
+        ledger = {
+            "account": {"startingEquity": 1000.0, "openedOn": "2026-11-30", "currency": "USD", "createdAt": "2026-11-30T08:00:00-05:00"},
+            "balances": {"cash": 1010.0, "equity": 1010.0, "openNotional": 0, "buyingPower": 4040.0,
+                         "versusStartUsd": 10.0, "versusStartPct": 1.0, "asOf": "2026-12-03T16:00:00-05:00", "asOfEt": "2026-12-03 4:00 PM ET"},
+            "day": {"date": "2026-12-03", "startEquity": 1000.0, "blocked": [], "halted": False, "maxConcurrent": 1},
+            "openPositions": [],
+            "closedTrades": [{
+                "symbol": "AAA", "side": "long", "setup": "ORB", "qty": 10, "date": "2026-12-03",
+                "openedEt": "2026-12-03 9:40 AM ET", "openedAt": "2026-12-03T09:40:00-05:00", "planned": True,
+                "trigger": 100.0, "entry": 100.05, "riskUsd": 19.0, "plannedRiskUsd": 20.0,
+                "stop": 99.0, "plannedStop": 99.0, "exitReason": "target 2R", "exit": 102.15, "exitAt": "2026-12-03T10:10:00-05:00",
+                "exitEt": "2026-12-03 10:10 AM ET", "initialRiskPerShare": 1.05, "pnl": 21.0, "r": 2.0,
+            }],
+            "events": [],
+            "dailyLog": [],
+        }
+        watch = {"date": watch_date, "names": [{"symbol": "AAA"}]}
+        D.save_json(os.path.join(tmp, "ledger.json"), ledger)
+        D.save_json(os.path.join(tmp, "watchlist.json"), watch)
+
+    def test_backfill_grades_stored_trades_and_does_not_add_one(self):
+        def explode(*_args, **_kwargs):
+            raise AssertionError("backfill must not replay the session")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            self._book(tmp, "2026-12-03")
+            previous = (D.LEDGER, D.WATCHLIST, D.BOOK, step_mod.step)
+            D.LEDGER = os.path.join(tmp, "ledger.json")
+            D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+            D.BOOK = tmp
+            step_mod.step = explode
+            try:
+                self.assertEqual(review.review_recorded("2026-12-03"), 0)
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual(len(saved["closedTrades"]), 1)
+                self.assertEqual(saved["openPositions"], [])
+                self.assertEqual(saved["balances"]["cash"], 1010.0)
+                self.assertEqual(len([e for e in saved["events"] if e["type"] == "eod_review"]), 1)
+                review_path = os.path.join(tmp, "reviews", "2026-12-03.md")
+                with open(review_path, encoding="utf-8") as handle:
+                    text = handle.read()
+                self.assertIn("AAA", text)
+                self.assertIn("No bars were replayed", text)
+                self.assertEqual(review.review_recorded("2026-12-03"), 0)
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual(len([e for e in saved["events"] if e["type"] == "eod_review"]), 1)
+                self.assertEqual(len(saved["closedTrades"]), 1)
+            finally:
+                D.LEDGER, D.WATCHLIST, D.BOOK, step_mod.step = previous
+
+    def test_backfill_refuses_without_that_days_watchlist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._book(tmp, "2026-12-04")
+            previous = (D.LEDGER, D.WATCHLIST, D.BOOK)
+            D.LEDGER = os.path.join(tmp, "ledger.json")
+            D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+            D.BOOK = tmp
+            try:
+                self.assertEqual(review.review_recorded("2026-12-03"), 0)
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual(saved["events"], [])
+                self.assertEqual(saved["dailyLog"], [])
+                self.assertFalse(os.path.exists(os.path.join(tmp, "reviews", "2026-12-03.md")))
+                self.assertEqual(len(saved["closedTrades"]), 1)
+            finally:
+                D.LEDGER, D.WATCHLIST, D.BOOK = previous
+
+
 class DayTradeWorkflowTest(unittest.TestCase):
     def test_marker_push_runs_the_scheduled_path(self):
         with open(DAY_TRADE_WORKFLOW, encoding="utf-8") as handle:
@@ -359,6 +430,7 @@ class DayTradeWorkflowTest(unittest.TestCase):
         for event in ("pull_request", "schedule", "workflow_dispatch", "push"):
             self.assertIn(f"github.event_name == '{event}'", test_if)
         self.assertIn("DT_STEP: ${{ github.event.inputs.step || 'auto' }}", text)
+        self.assertIn("DT_REVIEW_DATE: ${{ github.event.inputs.review_date || '' }}", text)
         self.assertIn(
             "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json",
             text,
@@ -366,12 +438,16 @@ class DayTradeWorkflowTest(unittest.TestCase):
         self.assertIn("git add stocks/day-trade/shadow.json", text)
         self.assertIn("[ -f stocks/day-trade/shadow.json ]", text)
         self.assertNotIn("git add stocks/.rerun", text)
-        self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 3)
+        self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 2)
+        self.assertIn("id: pages", text)
+        self.assertIn("if: steps.pages.outcome == 'success'", text)
+        self.assertEqual(job_if(text, "deploy"), "needs.trade.outputs.uploaded == 'true'")
+        self.assertIn("group: pages", text)
         self.assertIn("actions/deploy-pages@", text)
         marker = os.path.join(ROOT, "stocks", ".rerun", "day-trade")
         with open(marker, encoding="utf-8") as handle:
             body = handle.read()
-        self.assertEqual(body.strip(), "2026-12-04T19:14:03Z")
+        self.assertEqual(body.strip(), "2026-12-04T19:24:47Z")
         self.assertTrue(body.endswith("\n"))
 
     def test_book_code_does_not_write_the_rerun_marker(self):

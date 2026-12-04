@@ -17,6 +17,10 @@ name: Paper day-trade book
 # lines do run a schedule event; they are not what kept a morning from starting.
 # A GITHUB_TOKEN push does not start the Pages workflow, so this job deploys
 # the site itself when the book changes, the same way the swing settlement does.
+# Upload and deploy are separate. Deploy runs only after the upload step
+# succeeds, and it waits on the same pages queue as Deploy GitHub Pages. A
+# merge starts both workflows; deploying in the upload's own job then sees
+# no github-pages artifact.
 # Editing stocks/.rerun/day-trade on main runs the same auto step as the cron,
 # then the same commit and Pages deploy. The push path is only that marker,
 # so the book commit cannot start another run. shadow.json is written at the
@@ -66,6 +70,10 @@ on:
           - premarket
           - intraday
           - eod
+      review_date:
+        description: Past session YYYY-MM-DD to grade from the ledger only. Empty runs the clock step.
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -94,11 +102,10 @@ jobs:
   trade:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    outputs:
+      uploaded: ${{ steps.upload.outputs.uploaded }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,7 +116,9 @@ jobs:
       - name: Run the paper book
         env:
           # A dispatch run may name a step. Schedule and push have no input, so this stays auto.
+          # review_date is empty except on a manual dispatch. It grades stored trades and does not place one.
           DT_STEP: ${{ github.event.inputs.step || 'auto' }}
+          DT_REVIEW_DATE: ${{ github.event.inputs.review_date || '' }}
           TZ: America/New_York
         run: python3 stocks/day-trade/engine/scripts/run.py
 
@@ -139,13 +148,30 @@ jobs:
           enablement: true
 
       - name: Upload Pages artifact
+        id: pages
         if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: .
           include-hidden-files: true
 
+      - name: Record the pages upload
+        id: upload
+        if: steps.pages.outcome == 'success'
+        run: echo "uploaded=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: trade
+    if: needs.trade.outputs.uploaded == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.commit.outputs.changed == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
