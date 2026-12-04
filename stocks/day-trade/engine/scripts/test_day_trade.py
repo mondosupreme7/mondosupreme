@@ -275,7 +275,7 @@ class DayTradeWorkflowTest(unittest.TestCase):
         marker = os.path.join(ROOT, "stocks", ".rerun", "day-trade")
         with open(marker, encoding="utf-8") as handle:
             body = handle.read()
-        self.assertEqual(body.strip(), "placeholder")
+        self.assertEqual(body.strip(), "2026-12-04T19:07:16Z")
         self.assertTrue(body.endswith("\n"))
 
     def test_book_code_does_not_write_the_rerun_marker(self):
