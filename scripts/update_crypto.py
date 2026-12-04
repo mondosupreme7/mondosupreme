@@ -536,6 +536,43 @@ def atomic_write(path, text):
     temporary.replace(path)
 
 
+def confirm_buy(position):
+    """Record one filled paper spot buy.
+
+    A watchlist row, an eligibility line, and an expired or unfilled order are
+    not buys. This does not size a trade or change a gate.
+    """
+    if not isinstance(position, dict) or position.get("filled") is False:
+        return False
+    status = str(position.get("status") or "").strip().lower()
+    if status in {"expired", "canceled", "cancelled", "rejected", "unfilled", "working", "pending", "open", "placed", "skipped"}:
+        return False
+    if status and status not in {"filled", "buy", "bought"}:
+        return False
+    qty = position.get("qty", position.get("shares"))
+    filled_at = position.get("at") or position.get("filledAt")
+    if position.get("entry") is None or position.get("stop") is None or qty is None or not filled_at:
+        return False
+    if not isinstance(position.get("symbol"), str):
+        return False
+    import buys_feed
+    try:
+        return buys_feed.record_buy(
+            "crypto",
+            position["symbol"],
+            "buy",
+            qty,
+            position["entry"],
+            position["stop"],
+            position.get("target"),
+            filled_at,
+            status=status or "filled",
+        )
+    except buys_feed.FeedError:
+        print("Buy feed skipped a crypto position that is not a fill.")
+        return False
+
+
 def refresh_path(path, now, fetch):
     path = Path(path)
     original = path.read_text(encoding="utf-8")
@@ -551,6 +588,9 @@ def refresh_path(path, now, fetch):
             symbols.append(row["symbol"])
     marks = fetch(symbols, now)
     apply_quotes(book, marks, now)
+    sleeve = book.get("sleeve") if isinstance(book.get("sleeve"), dict) else {}
+    for position in sleeve.get("positions") or []:
+        confirm_buy(position)
     text = render(book)
     if text == original:
         print("Crypto watchlist unchanged.")

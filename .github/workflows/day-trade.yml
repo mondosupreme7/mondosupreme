@@ -59,6 +59,9 @@ jobs:
       - name: Test the day-trade book
         run: python3 stocks/day-trade/engine/scripts/test_day_trade.py
 
+      - name: Test the buy feed
+        run: python3 -m unittest scripts/test_buys_feed.py
+
   trade:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
@@ -86,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stocks/day-trade/book.json stocks/day-trade/engine
+          git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Day-trade book unchanged."

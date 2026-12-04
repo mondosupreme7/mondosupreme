@@ -216,6 +216,7 @@ def step(now=None):
             day["trades"] += 1; day["tradedSymbols"].append(s)
             day["maxConcurrent"] = max(day["maxConcurrent"], len(L["openPositions"]))
             ev("entry", dt=dt, symbol=s, side=side, setup=setup, qty=qty, price=p["entry"], stop=stop, target=p["target"], riskUsd=p["riskUsd"])
+            _record_entry(p)
     if minutes:
         day["lastProcessedTs"] = minutes[-1]
         day["lastProcessedBarEt"] = et_str(datetime.fromtimestamp(minutes[-1], D.ET))
@@ -239,6 +240,18 @@ def step(now=None):
     else:
         print(f"NO_CHANGE (processed through {day['lastProcessedBarEt']}; open {len(L['openPositions'])}; trades today {day['trades']}; blocked signals {len(day['blocked'])})")
     return events
+
+
+def _record_entry(p):
+    """A confirmed day-trade entry. Stops, targets, and the flatten are not entries."""
+    scripts = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir, os.pardir, os.pardir, os.pardir, "scripts"))
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import buys_feed
+    buys_feed.record_buy(
+        "day-trade", p["symbol"], p["side"], p["qty"], p["entry"], p["stop"], p["target"], p["openedAt"],
+        status="filled",
+    )
 
 
 if __name__ == "__main__":

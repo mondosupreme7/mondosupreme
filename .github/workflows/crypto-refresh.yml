@@ -38,6 +38,9 @@ jobs:
       - name: Test crypto refresh
         run: python3 -m unittest scripts/test_crypto_refresh.py
 
+      - name: Test the buy feed
+        run: python3 -m unittest scripts/test_buys_feed.py
+
   refresh:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -64,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stocks/crypto.json
+          git add stocks/crypto.json stocks/buys.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Crypto watchlist unchanged."

@@ -1,0 +1,52 @@
+{
+  "latestId": "dt-2026-12-03-HRL-1",
+  "latest": {
+    "book": "day-trade",
+    "symbol": "HRL",
+    "side": "long",
+    "qty": 65,
+    "entry": 19.2096,
+    "stop": 18.91,
+    "target": 19.8088,
+    "at": "2026-12-03T17:17:00Z",
+    "atEt": "2026-12-03 12:17 ET"
+  },
+  "recent": [
+    {
+      "book": "day-trade",
+      "symbol": "HRL",
+      "side": "long",
+      "qty": 65,
+      "entry": 19.2096,
+      "stop": 18.91,
+      "target": 19.8088,
+      "at": "2026-12-03T17:17:00Z",
+      "atEt": "2026-12-03 12:17 ET",
+      "id": "dt-2026-12-03-HRL-1"
+    },
+    {
+      "book": "day-trade",
+      "symbol": "DXCM",
+      "side": "long",
+      "qty": 19,
+      "entry": 72.076,
+      "stop": 71.05,
+      "target": 74.1281,
+      "at": "2026-12-03T15:40:00Z",
+      "atEt": "2026-12-03 10:40 ET",
+      "id": "dt-2026-12-03-DXCM-1"
+    },
+    {
+      "book": "day-trade",
+      "symbol": "CPRT",
+      "side": "short",
+      "qty": 35,
+      "entry": 30.2549,
+      "stop": 30.82,
+      "target": 29.1246,
+      "at": "2026-12-01T15:06:00Z",
+      "atEt": "2026-12-01 10:06 ET",
+      "id": "dt-2026-12-01-CPRT-1"
+    }
+  ]
+}
