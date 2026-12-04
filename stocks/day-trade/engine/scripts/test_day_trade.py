@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dtlib as D
 import export_public as E
+import intraday_step as step_mod
 import shadow_log as shadow
 
 ET = ZoneInfo("America/New_York")
@@ -195,6 +196,83 @@ class ShadowTests(unittest.TestCase):
         self.assertIsNone(D.public_blocked(json.dumps(again)))
 
 
+def one_minute(hour, minute, open_, high, low, close, volume=20000):
+    moment = datetime.datetime(2026, 12, 4, hour, minute, tzinfo=ET)
+    return {"dt": moment, "t": int(moment.timestamp()), "o": open_, "h": high, "l": low, "c": close, "v": volume}
+
+
+class DuplicateTriggerTest(unittest.TestCase):
+    def test_second_intraday_step_does_not_open_a_second_entry(self):
+        aaa = []
+        spy = []
+        for offset in range(90):
+            hour, minute = divmod(9 * 60 + 30 + offset, 60)
+            if offset < 5:
+                aaa.append(one_minute(hour, minute, 100.10, 100.40, 100.00, 100.20))
+            elif offset == 5:
+                aaa.append(one_minute(hour, minute, 100.30, 100.70, 100.25, 100.55))
+            else:
+                aaa.append(one_minute(hour, minute, 100.50, 100.80, 100.30, 100.60))
+            base = 500 + offset * 0.15
+            spy.append(one_minute(hour, minute, base, base + 0.10, base - 0.05, base + 0.08))
+
+        def chart(sym, interval="1m", rng="5d", prepost=False):
+            return {}, {"AAA": aaa, "SPY": spy}[sym]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ["BUYS_FEED_PATH"] = os.path.join(tmp, "buys.json")
+            ledger = {
+                "account": {
+                    "startingEquity": 1000.0,
+                    "openedOn": "2026-11-30",
+                    "currency": "USD",
+                    "createdAt": "2026-12-04T08:00:00-05:00",
+                },
+                "balances": {
+                    "cash": 1000.0, "equity": 1000.0, "openNotional": 0, "buyingPower": 4000.0,
+                    "versusStartUsd": 0.0, "versusStartPct": 0.0,
+                    "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
+                },
+                "openPositions": [], "closedTrades": [], "events": [], "dailyLog": [],
+            }
+            watch = {
+                "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True},
+                "names": [{"symbol": "AAA", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False}],
+            }
+            previous = (D.LEDGER, D.WATCHLIST, D.BOOK, D.chart)
+            D.LEDGER = os.path.join(tmp, "ledger.json")
+            D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+            D.BOOK = tmp
+            D.chart = chart
+            D.save_json(D.LEDGER, ledger)
+            D.save_json(D.WATCHLIST, watch)
+            try:
+                first = step_mod.step(at("2026-12-04T10:15:00-05:00"))
+                self.assertEqual([event["type"] for event in first], ["entry"])
+                self.assertEqual(first[0]["symbol"], "AAA")
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual(len(saved["openPositions"]), 1)
+                self.assertEqual(saved["day"]["trades"], 1)
+                second = step_mod.step(at("2026-12-04T10:40:00-05:00"))
+                self.assertEqual(second, [])
+                saved["day"]["lastProcessedTs"] = None
+                D.save_json(D.LEDGER, saved)
+                third = step_mod.step(at("2026-12-04T10:45:00-05:00"))
+                self.assertFalse(any(event["type"] == "entry" for event in third))
+                saved = D.load_json(D.LEDGER)
+                entries = [event for event in saved["events"] if event["type"] == "entry"]
+                self.assertEqual(len(entries), 1)
+                self.assertEqual(len(saved["openPositions"]), 1)
+                self.assertEqual(saved["day"]["tradedSymbols"], ["AAA"])
+                with open(os.environ["BUYS_FEED_PATH"], encoding="utf-8") as handle:
+                    feed = json.load(handle)
+                self.assertEqual(len(feed["recent"]), 1)
+                self.assertEqual(feed["recent"][0]["symbol"], "AAA")
+            finally:
+                D.LEDGER, D.WATCHLIST, D.BOOK, D.chart = previous
+                os.environ.pop("BUYS_FEED_PATH", None)
+
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 DAY_TRADE_WORKFLOW = os.path.join(ROOT, ".github", "workflows", "day-trade.yml")
 
@@ -246,8 +324,24 @@ class DayTradeWorkflowTest(unittest.TestCase):
         self.assertEqual(
             crons,
             [
-                "- cron: '7,22,37,52 13-20 * * 1-5'",
+                "- cron: '11 13 * * 1-5'",
+                "- cron: '41 13 * * 1-5'",
+                "- cron: '53 13 * * 1-5'",
+                "- cron: '17 14 * * 1-5'",
+                "- cron: '47 14 * * 1-5'",
+                "- cron: '53 14 * * 1-5'",
+                "- cron: '23 15 * * 1-5'",
+                "- cron: '53 15 * * 1-5'",
+                "- cron: '17 17 * * 1-5'",
+                "- cron: '17 18 * * 1-5'",
+                "- cron: '19 19 * * 1-5'",
+                "- cron: '11 20 * * 1-5'",
+                "- cron: '29 20 * * 1-5'",
+                "- cron: '43 20 * * 1-5'",
                 "- cron: '7,22 21 * * 1-5'",
+                "- cron: '11 21 * * 1-5'",
+                "- cron: '29 21 * * 1-5'",
+                "- cron: '43 21 * * 1-5'",
             ],
         )
         self.assertIn("\n  workflow_dispatch:\n", text)
@@ -266,16 +360,18 @@ class DayTradeWorkflowTest(unittest.TestCase):
             self.assertIn(f"github.event_name == '{event}'", test_if)
         self.assertIn("DT_STEP: ${{ github.event.inputs.step || 'auto' }}", text)
         self.assertIn(
-            "git add stocks/day-trade/book.json stocks/day-trade/shadow.json stocks/day-trade/engine stocks/buys.json",
+            "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json",
             text,
         )
+        self.assertIn("git add stocks/day-trade/shadow.json", text)
+        self.assertIn("[ -f stocks/day-trade/shadow.json ]", text)
         self.assertNotIn("git add stocks/.rerun", text)
         self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 3)
         self.assertIn("actions/deploy-pages@", text)
         marker = os.path.join(ROOT, "stocks", ".rerun", "day-trade")
         with open(marker, encoding="utf-8") as handle:
             body = handle.read()
-        self.assertEqual(body.strip(), "2026-12-04T19:07:16Z")
+        self.assertEqual(body.strip(), "2026-12-04T19:14:03Z")
         self.assertTrue(body.endswith("\n"))
 
     def test_book_code_does_not_write_the_rerun_marker(self):

@@ -327,7 +327,7 @@ class BuyFeedTests(unittest.TestCase):
         expected = {
             "paper-settlement.yml": "git add stocks/paper/ledger.json stocks/buys.json",
             "crypto-refresh.yml": "git add stocks/crypto.json stocks/buys.json",
-            "day-trade.yml": "git add stocks/day-trade/book.json stocks/day-trade/shadow.json stocks/day-trade/engine stocks/buys.json",
+            "day-trade.yml": "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json",
         }
         for name, line in expected.items():
             text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
