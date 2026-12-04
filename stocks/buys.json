@@ -1,17 +1,41 @@
 {
-  "latestId": "dt-2026-12-03-HRL-1",
+  "latestId": "dt-2026-12-04-HRB-1",
   "latest": {
     "book": "day-trade",
-    "symbol": "HRL",
+    "symbol": "HRB",
     "side": "long",
-    "qty": 65,
-    "entry": 19.2096,
-    "stop": 18.91,
-    "target": 19.8088,
-    "at": "2026-12-03T17:17:00Z",
-    "atEt": "2026-12-03 12:17 ET"
+    "qty": 58,
+    "entry": 50.1951,
+    "stop": 49.86,
+    "target": 50.8653,
+    "at": "2026-12-04T16:40:00Z",
+    "atEt": "2026-12-04 11:40 ET"
   },
   "recent": [
+    {
+      "book": "day-trade",
+      "symbol": "HRB",
+      "side": "long",
+      "qty": 58,
+      "entry": 50.1951,
+      "stop": 49.86,
+      "target": 50.8653,
+      "at": "2026-12-04T16:40:00Z",
+      "atEt": "2026-12-04 11:40 ET",
+      "id": "dt-2026-12-04-HRB-1"
+    },
+    {
+      "book": "day-trade",
+      "symbol": "DOCU",
+      "side": "short",
+      "qty": 41,
+      "entry": 89.955,
+      "stop": 90.44,
+      "target": 88.985,
+      "at": "2026-12-04T16:01:00Z",
+      "atEt": "2026-12-04 11:01 ET",
+      "id": "dt-2026-12-04-DOCU-1"
+    },
     {
       "book": "day-trade",
       "symbol": "HRL",
