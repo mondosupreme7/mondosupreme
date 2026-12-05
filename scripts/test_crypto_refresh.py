@@ -575,9 +575,11 @@ class RetryTest(unittest.TestCase):
         self.assertNotIn(Decimal("999"), marks["BTC"]["closes"])
         yahoo = [url for url in opener.urls if "finance.yahoo.com" in url]
         gecko = [url for url in opener.urls if "coingecko.com" in url]
-        self.assertEqual(len(yahoo), crypto.ATTEMPTS)
+        self.assertEqual(len(yahoo), crypto.QUICK_ATTEMPTS)
+        self.assertNotEqual(len(yahoo), crypto.ATTEMPTS)
         self.assertEqual(len(gecko), 1)
-        self.assertEqual(sleeps, [nominal_wait(index) for index in range(crypto.ATTEMPTS - 1)])
+        self.assertEqual(sleeps, [nominal_wait(index) for index in range(crypto.QUICK_ATTEMPTS - 1)])
+        self.assertLess(sum(sleeps), 60)
 
     def test_gecko_coin_does_not_call_yahoo(self):
         sleeps = []
@@ -620,21 +622,23 @@ class RetryTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(after, before)
         self.assertFalse(path.with_name("crypto.json.tmp").exists())
-        self.assertIn("429 after 8 tries", output)
+        self.assertIn("429 after " + str(crypto.QUICK_ATTEMPTS) + " tries", output)
         self.assertIn("CoinGecko fallback failed (429 after 3 tries)", output)
         self.assertIn("File not written.", output)
         self.assertNotIn("Updated ", output)
         yahoo = [url for url in opener.urls if "finance.yahoo.com" in url]
         gecko = [url for url in opener.urls if "coingecko.com" in url]
-        self.assertEqual(len(yahoo), crypto.ATTEMPTS)
+        self.assertEqual(len(yahoo), crypto.QUICK_ATTEMPTS)
+        self.assertNotEqual(len(yahoo), crypto.ATTEMPTS)
         self.assertEqual(len(gecko), crypto.FALLBACK_ATTEMPTS)
         for index, url in enumerate(yahoo):
             host = "query1" if index % 2 == 0 else "query2"
             self.assertIn(host + ".finance.yahoo.com", url)
         self.assertIn("/coins/bitcoin/", gecko[0])
-        expected = [nominal_wait(index) for index in range(crypto.ATTEMPTS - 1)]
+        expected = [nominal_wait(index) for index in range(crypto.QUICK_ATTEMPTS - 1)]
         expected += [nominal_wait(index) for index in range(crypto.FALLBACK_ATTEMPTS - 1)]
         self.assertEqual(sleeps, expected)
+        self.assertLess(sum(sleeps), 60)
 
     def test_missing_close_exhausted_does_not_write_and_exits_nonzero(self):
         sleeps = []
@@ -648,14 +652,57 @@ class RetryTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(after, before)
         self.assertFalse(path.with_name("crypto.json.tmp").exists())
-        self.assertIn("missing close after 8 tries", output)
+        self.assertIn("missing close after " + str(crypto.QUICK_ATTEMPTS) + " tries", output)
         self.assertIn("CoinGecko fallback failed (missing close after 3 tries)", output)
         self.assertIn("File not written.", output)
         self.assertNotIn("429 after", output)
         self.assertNotIn("Updated ", output)
-        expected = [nominal_wait(index) for index in range(crypto.ATTEMPTS - 1)]
+        expected = [nominal_wait(index) for index in range(crypto.QUICK_ATTEMPTS - 1)]
         expected += [nominal_wait(index) for index in range(crypto.FALLBACK_ATTEMPTS - 1)]
         self.assertEqual(sleeps, expected)
+        self.assertLess(sum(sleeps), 60)
+
+
+class AlpacaWindowTest(unittest.TestCase):
+    def test_required_window_matches_the_screen(self):
+        spec = crypto.read_rules(RULES)
+        self.assertEqual(crypto.REQUIRED_CLOSES, spec["days"] + 1)
+        self.assertEqual(crypto.yahoo_attempts("BTC"), crypto.QUICK_ATTEMPTS)
+        self.assertEqual(crypto.yahoo_attempts("ADA"), crypto.QUICK_ATTEMPTS)
+        self.assertEqual(crypto.yahoo_attempts("DOGE"), crypto.QUICK_ATTEMPTS)
+        self.assertNotIn("NOTCOIN", crypto.YAHOO_GECKO)
+        self.assertEqual(crypto.yahoo_attempts("NOTCOIN"), crypto.ATTEMPTS)
+
+    def test_listing_shorter_than_the_fallback_keeps_a_full_window(self):
+        alpaca = [Decimal(100)] * (crypto.REQUIRED_CLOSES - 1) + [Decimal(81)]
+        fallback = [Decimal(100)] * 400 + [Decimal(80)]
+        buf = StringIO()
+        with redirect_stdout(buf):
+            out = crypto.apply_alpaca_closes(
+                "ADA",
+                {"closes": fallback, "volume": Decimal(50_000_000)},
+                alpaca,
+            )
+        self.assertEqual(out["closes"][-1], Decimal(81))
+        self.assertEqual(len(out["closes"]), crypto.REQUIRED_CLOSES)
+        self.assertLess(len(out["closes"]), len(fallback))
+        self.assertEqual(out["volume"], Decimal(50_000_000))
+        self.assertNotIn("shorter than the fallback", buf.getvalue())
+        self.assertNotIn("TESTALPACA", buf.getvalue())
+
+    def test_window_short_series_keeps_the_fallback(self):
+        alpaca = [Decimal(81)] * (crypto.REQUIRED_CLOSES - 1)
+        fallback = [Decimal(80)] * 300
+        buf = StringIO()
+        with redirect_stdout(buf):
+            out = crypto.apply_alpaca_closes(
+                "ADA",
+                {"closes": fallback, "volume": Decimal(40_000_000)},
+                alpaca,
+            )
+        self.assertIs(out["closes"], fallback)
+        self.assertEqual(out["closes"][-1], Decimal(80))
+        self.assertIn("ADA Alpaca close series is shorter than the fallback. Using fallback closes.", buf.getvalue())
 
 
 class WorkflowTest(unittest.TestCase):
@@ -681,6 +728,11 @@ class WorkflowTest(unittest.TestCase):
         needed_minutes = (symbols * (per_symbol + fallback) + gap) / 60 + 15
         self.assertEqual(values, [5, 120])
         self.assertGreaterEqual(values[1], needed_minutes)
+        quick = sum(crypto.BACKOFF_SCHEDULE[:crypto.QUICK_ATTEMPTS - 1]) * crypto.JITTER_HIGH
+        quick_gecko = sum(crypto.BACKOFF_SCHEDULE[:crypto.FALLBACK_ATTEMPTS - 1]) * crypto.JITTER_HIGH
+        yahoo_coins = len(crypto.YAHOO_GECKO)
+        quick_minutes = (yahoo_coins * (quick + quick_gecko) + gap) / 60
+        self.assertLess(quick_minutes, 5)
 
 
 if __name__ == "__main__":

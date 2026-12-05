@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -230,6 +231,40 @@ def gecko_missing():
     return json.dumps({"prices": [[stamp, 100]], "total_volumes": [[stamp, 50_000_000]]}).encode()
 
 
+def query_value(url, key):
+    parsed = urllib.parse.urlparse(url)
+    values = urllib.parse.parse_qs(parsed.query)
+    found = values.get(key) or []
+    if not found:
+        raise AssertionError(key + " missing from " + url)
+    return found[0]
+
+
+def window_of(url):
+    def moment(key):
+        return datetime.fromisoformat(query_value(url, key).replace("Z", "+00:00"))
+
+    return moment("start"), moment("end")
+
+
+def completed_bars(days, last_close, end=END):
+    """Midnight UTC bars whose completed closes end on `end`."""
+    bars = []
+    for age in range(days, 0, -1):
+        close_day = end - timedelta(days=age - 1)
+        stamp_day = close_day - timedelta(days=1)
+        price = last_close if age == 1 else 100
+        bars.append({
+            "t": datetime(stamp_day.year, stamp_day.month, stamp_day.day, tzinfo=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "o": price,
+            "h": price,
+            "l": price,
+            "c": price,
+            "v": 7,
+        })
+    return bars
+
+
 def stock_ohlc(moment, close, volume=111):
     return {
         "t": moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -287,6 +322,29 @@ class Isolated(unittest.TestCase):
         self.assertNotIn("/orders", url)
         self.assertNotIn(KEY, url)
         self.assertNotIn(SECRET, url)
+
+    def assert_stock_daily_url(self, url):
+        self.assert_data_url(url)
+        self.assertIn("/v2/stocks/bars", url)
+        self.assertIn("feed=iex", url)
+        self.assertIn("adjustment=all", url)
+        self.assertIn("timeframe=1Day", url)
+        self.assertIn("limit=10000", url)
+        self.assertIn("start=", url)
+        self.assertIn("end=", url)
+        start, end = window_of(url)
+        self.assertGreaterEqual((end - start).days, 300)
+
+    def assert_crypto_daily_url(self, url):
+        self.assert_data_url(url)
+        self.assertIn("/v1beta3/crypto/us/bars", url)
+        self.assertIn("timeframe=1Day", url)
+        self.assertIn("limit=10000", url)
+        self.assertIn("start=", url)
+        self.assertNotIn("feed=iex", url)
+        self.assertNotIn("adjustment=", url)
+        start, end = window_of(url)
+        self.assertGreaterEqual((end - start).days, 300)
 
 
 class CryptoPriceTest(Isolated):
@@ -471,6 +529,107 @@ class CryptoPriceTest(Isolated):
         self.assertIn("shorter than the fallback", output)
         self.assert_clean(output)
 
+    def test_listing_shorter_than_coingecko_keeps_alpaca_inside_the_window(self):
+        self.use_keys()
+        # 210 closes cover the 201-day screen and are shorter than CoinGecko's year.
+        bars = completed_bars(210, 81)
+
+        def handler(request, _count):
+            url = request.full_url
+            if "data.alpaca.markets" in url:
+                self.assert_crypto_daily_url(url)
+                self.assertNotIn("page_token", url)
+                body = {"bars": {"BTC/USD": bars}, "echo": SECRET}
+                return json.dumps(body).encode()
+            if "coingecko.com" in url:
+                return gecko_chart()
+            return missing_yahoo()
+
+        gecko_mark = crypto.parse_gecko(json.loads(gecko_chart()), NOW)
+        self.assertGreater(len(gecko_mark["closes"]), len(bars))
+        marks, opener, sleeps, output = self.fetch(handler)
+        yahoo = [url for url in opener.urls if "finance.yahoo.com" in url]
+        gecko = [url for url in opener.urls if "coingecko.com" in url]
+        self.assertEqual(len(yahoo), crypto.QUICK_ATTEMPTS)
+        self.assertNotEqual(len(yahoo), crypto.ATTEMPTS)
+        self.assertEqual(len(gecko), 1)
+        self.assertEqual(sleeps, [nominal(0)])
+        self.assertLess(sum(sleeps), 60)
+        self.assertEqual(len(marks["BTC"]["closes"]), 210)
+        self.assertGreaterEqual(len(marks["BTC"]["closes"]), crypto.REQUIRED_CLOSES)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal(81))
+        self.assertEqual(marks["BTC"]["volume"], Decimal(50_000_000))
+        self.assertNotEqual(marks["BTC"]["volume"], Decimal(7))
+        self.assertNotIn("shorter than the fallback", output)
+        self.assertIn("Trying CoinGecko.", output)
+        self.assert_clean(output)
+        self.assertNotIn(SECRET, output)
+
+    def test_short_alpaca_reaches_coingecko_without_eight_yahoo_tries(self):
+        self.use_keys()
+
+        def handler(request, _count):
+            url = request.full_url
+            if "data.alpaca.markets" in url:
+                self.assert_crypto_daily_url(url)
+                return short_alpaca(81)
+            if "coingecko.com" in url:
+                return gecko_chart()
+            return missing_yahoo()
+
+        marks, opener, sleeps, output = self.fetch(handler)
+        yahoo = [url for url in opener.urls if "finance.yahoo.com" in url]
+        self.assertEqual(len(yahoo), crypto.QUICK_ATTEMPTS)
+        self.assertNotEqual(len(yahoo), crypto.ATTEMPTS)
+        self.assertEqual(sleeps, [nominal(0)])
+        self.assertTrue(all(seconds < 48 for seconds in sleeps))
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal(111))
+        self.assertEqual(marks["BTC"]["volume"], Decimal(50_000_000))
+        self.assertIn("shorter than the fallback", output)
+        self.assertIn("Trying CoinGecko.", output)
+        self.assert_clean(output)
+
+    def test_crypto_pages_merge_across_symbols(self):
+        self.use_keys()
+        btc = completed_bars(220, 81)
+        ada = completed_bars(220, 55)
+        half = len(btc) // 2
+
+        def handler(request, count):
+            url = request.full_url
+            if "data.alpaca.markets" not in url:
+                return yahoo_chart(80, 40_000_000)
+            self.assert_crypto_daily_url(url)
+            self.assertIn("BTC%2FUSD", url)
+            self.assertIn("ADA%2FUSD", url)
+            if count == 1:
+                self.assertNotIn("page_token", url)
+                body = {
+                    "bars": {"BTC/USD": btc[:half]},
+                    "next_page_token": "next/page+2",
+                    "echo": SECRET,
+                }
+            else:
+                self.assertEqual(query_value(url, "page_token"), "next/page+2")
+                body = {
+                    "bars": {"BTC/USD": btc[half:], "ADA/USD": ada},
+                    "echo": SECRET,
+                }
+            return json.dumps(body).encode()
+
+        marks, opener, _sleeps, output = self.fetch(handler, ["BTC", "ADA"])
+        alpaca_urls = [url for url in opener.urls if "data.alpaca.markets" in url]
+        self.assertEqual(len(alpaca_urls), 2)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal(81))
+        self.assertEqual(marks["ADA"]["closes"][-1], Decimal(55))
+        self.assertEqual(marks["BTC"]["volume"], Decimal(40_000_000))
+        self.assertNotEqual(marks["BTC"]["volume"], Decimal(7))
+        self.assertNotIn("shorter than the fallback", output)
+        self.assertNotIn("no completed close", output)
+        self.assert_clean(output)
+        self.assertNotIn("next/page+2", output)
+        self.assertNotIn(SECRET, output)
+
     def test_success_write_keeps_the_book_shape_and_omits_keys(self):
         self.use_keys()
 
@@ -557,8 +716,7 @@ class StockPriceTest(Isolated):
         def handler(request, _count):
             self.assert_data_url(request.full_url)
             self.assertIn("/v2/stocks/bars", request.full_url)
-            self.assertIn("feed=iex", request.full_url)
-            self.assertIn("adjustment=split", request.full_url)
+            self.assert_stock_daily_url(request.full_url)
             self.assertIn("timeframe=1Day", request.full_url)
             self.assertIn("BRK.B", request.full_url)
             self.assertIn("AAPL,MSFT,BRK.B", request.full_url)
@@ -627,6 +785,113 @@ class StockPriceTest(Isolated):
         self.assertEqual([bar["close"] for bar in bars], [10.0, 12.0])
         self.assertNotIn("volume", bars[0])
         self.assertEqual(len(opener.urls), 2)
+        self.assert_stock_daily_url(opener.urls[0])
+        self.assertIn("page_token=page-2", opener.urls[1])
+
+    def test_pages_split_across_symbols_and_drop_duplicate_stamps(self):
+        self.use_keys()
+        first = datetime(2026, 6, 1, 5, 0, tzinfo=timezone.utc)
+        second = datetime(2026, 6, 2, 5, 0, tzinfo=timezone.utc)
+
+        def handler(request, count):
+            self.assert_stock_daily_url(request.full_url)
+            if count == 1:
+                self.assertNotIn("page_token", request.full_url)
+                body = {
+                    "bars": {
+                        "AAPL": [stock_ohlc(first, 10)],
+                        "MSFT": [stock_ohlc(first, 20)],
+                    },
+                    "next_page_token": "next/page+2",
+                    "echo": SECRET,
+                }
+            elif count == 2:
+                self.assertEqual(query_value(request.full_url, "page_token"), "next/page+2")
+                body = {
+                    "bars": {"MSFT": [stock_ohlc(first, 99), stock_ohlc(second, 21)]},
+                    "next_page_token": "page-3",
+                    "echo": SECRET,
+                }
+            else:
+                self.assertEqual(query_value(request.full_url, "page_token"), "page-3")
+                body = {"bars": {"AAPL": [stock_ohlc(second, 11, volume=222)]}, "echo": SECRET}
+            return json.dumps(body).encode()
+
+        opener = Opener(handler)
+        buf = StringIO()
+        with redirect_stdout(buf):
+            alpaca_data.prefetch_stock_daily(
+                ["AAPL", "MSFT"],
+                "2y",
+                opener=opener,
+                pause=lambda _seconds: None,
+                rng=MidRng(),
+                now=NOW,
+            )
+        apple = alpaca_data.stock_bars("AAPL", "2y")
+        microsoft = alpaca_data.stock_bars("MSFT", "2y")
+        self.assertEqual([bar["close"] for bar in apple], [10.0, 11.0])
+        self.assertEqual([bar["close"] for bar in microsoft], [20.0, 21.0])
+        self.assertNotIn("volume", apple[0])
+        self.assertNotIn(222, apple[1].values())
+        self.assertEqual(len(opener.urls), 3)
+        output = buf.getvalue()
+        self.assert_clean(output)
+        self.assertNotIn("next/page+2", output)
+        self.assertNotIn(SECRET, output)
+
+    def test_page_cap_does_not_keep_a_truncated_series(self):
+        self.use_keys()
+        original = alpaca_data.PAGE_CAP
+        alpaca_data.PAGE_CAP = 2
+        try:
+            def handler(request, count):
+                self.assert_stock_daily_url(request.full_url)
+                moment = datetime(2026, 6, count, 5, 0, tzinfo=timezone.utc)
+                body = {
+                    "bars": {"AAPL": [stock_ohlc(moment, count)]},
+                    "next_page_token": "again-" + str(count),
+                    "echo": SECRET,
+                }
+                return json.dumps(body).encode()
+
+            opener = Opener(handler)
+            buf = StringIO()
+            with redirect_stdout(buf):
+                alpaca_data.prefetch_stock_daily(
+                    ["AAPL"],
+                    "2y",
+                    opener=opener,
+                    pause=lambda _seconds: None,
+                    rng=MidRng(),
+                    now=NOW,
+                )
+        finally:
+            alpaca_data.PAGE_CAP = original
+        self.assertEqual(alpaca_data.stock_bars("AAPL", "2y"), [])
+        self.assertEqual(len(opener.urls), 2)
+        output = buf.getvalue()
+        self.assertIn("history page limit", output)
+        self.assertIn("Using Yahoo.", output)
+        self.assert_clean(output)
+        self.assertNotIn(SECRET, output)
+
+    def test_daily_history_covers_the_indicator_window(self):
+        screen = alpaca_data.history_days("2y", "1Day")
+        self.assertGreaterEqual(screen, 300)
+        self.assertGreaterEqual(
+            screen,
+            alpaca_data.calendar_days_for_sessions(alpaca_data.SCREEN_SESSIONS),
+        )
+        self.assertGreaterEqual(alpaca_data.history_days("6mo", "1Day"), 300)
+        self.assertGreaterEqual(alpaca_data.history_days("5d", "1Day"), 300)
+        self.assertGreaterEqual(alpaca_data.history_days("3mo", "1Day"), 300)
+        self.assertGreaterEqual(alpaca_data.crypto_history_days(), 300)
+        self.assertGreaterEqual(alpaca_data.crypto_history_days(), crypto.REQUIRED_CLOSES)
+        self.assertEqual(alpaca_data.history_days("1d", "1Min"), alpaca_data.SPAN_DAYS["1d"])
+        self.assertLess(alpaca_data.history_days("1d", "1Min"), 30)
+        self.assertGreaterEqual(alpaca_data.history_days("5d", "1Min"), 7)
+        self.assertGreaterEqual(alpaca_data.history_days("10d", "5Min"), 14)
 
     def test_overlay_keeps_yahoo_volume_and_session_timestamp(self):
         yahoo_time = datetime(2026, 1, 2, 14, 30, tzinfo=timezone.utc)
@@ -801,7 +1066,11 @@ class DayTradePriceTest(Isolated):
             self.assert_data_url(request.full_url)
             self.assertIn("feed=iex", request.full_url)
             self.assertIn("timeframe=1Min", request.full_url)
-            self.assertIn("adjustment=split", request.full_url)
+            self.assertIn("adjustment=all", request.full_url)
+            self.assertIn("start=", request.full_url)
+            start, end = window_of(request.full_url)
+            self.assertEqual((end - start).days, alpaca_data.history_days("1d", "1Min"))
+            self.assertLess((end - start).days, 30)
             if count == 1:
                 return http_error(request, 429, retry_after=9, reason=SECRET)
             body = {"bars": {"AAPL": [stock_ohlc(moment, 10.75, volume=8675309)]}, "echo": SECRET}

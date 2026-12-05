@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Read-only Alpaca market data for the paper price refresh.
 
-Stocks use https://data.alpaca.markets/v2/stocks/bars with feed=iex.
-Crypto uses https://data.alpaca.markets/v1beta3/crypto/us/bars.
-The paper trading host is not read and no order is sent.
+Stocks use https://data.alpaca.markets/v2/stocks/bars with feed=iex and
+adjustment=all. Crypto uses https://data.alpaca.markets/v1beta3/crypto/us/bars.
+Daily reads pass an explicit start, end, timeframe=1Day, and limit=10000, then
+follow next_page_token until it is gone. The paper trading host is not read
+and no order is sent.
 
 IEX volume is a subset of consolidated volume, and Alpaca crypto volume is
 venue volume. Neither is copied onto bars that feed a volume gate. Callers
@@ -33,9 +35,13 @@ CRYPTO_BARS = "/v1beta3/crypto/us/bars"
 ATTEMPTS = 3
 CHUNK = 40
 PAGE_LIMIT = 10000
-PAGE_CAP = 8
+# Safety stop only. A token still outstanding after this many pages means the
+# series was cut off, so the read fails instead of returning a short history.
+PAGE_CAP = 40
 # Free tier is 200 requests a minute. Stay under that, including retries.
 MIN_GAP = 0.35
+# Named spans are calendar days. Daily requests also apply DAILY_CALENDAR_FLOOR
+# and a trading-session conversion; see history_days.
 SPAN_DAYS = {
     "1d": 5,
     "5d": 14,
@@ -45,6 +51,15 @@ SPAN_DAYS = {
     "1y": 420,
     "2y": 820,
 }
+# At least ~300 calendar days, so a daily read is not a short recent page.
+DAILY_CALENDAR_FLOOR = 320
+# Screener: 252-session high/low, or the 200-day average taken 20 sessions
+# earlier (220). 272 leaves room for holidays. Day-trade daily is a 20-day
+# average. Six-month quote marks only need a few bars, but the request is
+# still a daily bar read and keeps the floor.
+SCREEN_SESSIONS = 272
+QUOTE_SESSIONS = 140
+DAY_TRADE_DAILY_SESSIONS = 40
 TIMEFRAME = {
     "1m": "1Min",
     "5m": "5Min",
@@ -62,6 +77,8 @@ CRYPTO_PAIRS = {
     "DOGE": "DOGE/USD",
     "SHIB": "SHIB/USD",
 }
+# Crypto trades every day. 420 calendar days covers the 200-day screen, the
+# slope day, and the ~300 day floor, with room for a gap.
 CRYPTO_LOOKBACK_DAYS = 420
 
 _lock = threading.Lock()
@@ -387,6 +404,42 @@ def _window(now, days):
     return start, end
 
 
+def calendar_days_for_sessions(sessions):
+    """Calendar days that hold `sessions` weekday sessions, plus a holiday buffer.
+
+    Five sessions are a week. The extra 14 days cover holidays and a weekend
+    that falls on the edge of the window.
+    """
+    weeks = (int(sessions) + 4) // 5
+    return weeks * 7 + 14
+
+
+def _sessions_for(range_name):
+    if range_name in {"1y", "2y"}:
+        return SCREEN_SESSIONS
+    if range_name == "6mo":
+        return QUOTE_SESSIONS
+    return DAY_TRADE_DAILY_SESSIONS
+
+
+def history_days(range_name, timeframe):
+    """Calendar days to request for one chart range.
+
+    Intraday ranges stay on the named span. A one-minute week is not a year
+    of minutes. Daily bars start at least DAILY_CALENDAR_FLOOR days back, and
+    a stock span also counts the trading sessions its indicators need.
+    """
+    if timeframe != "1Day":
+        return SPAN_DAYS.get(range_name, 10)
+    named = SPAN_DAYS.get(range_name, SPAN_DAYS["2y"])
+    return max(named, DAILY_CALENDAR_FLOOR, calendar_days_for_sessions(_sessions_for(range_name)))
+
+
+def crypto_history_days():
+    """Calendar days of 00:00 UTC crypto bars. Crypto has a session every day."""
+    return max(CRYPTO_LOOKBACK_DAYS, DAILY_CALENDAR_FLOOR)
+
+
 def _stock_query(symbols, timeframe, start, end):
     return [
         ("symbols", ",".join(symbols)),
@@ -394,7 +447,7 @@ def _stock_query(symbols, timeframe, start, end):
         ("start", _rfc3339(start)),
         ("end", _rfc3339(end)),
         ("limit", PAGE_LIMIT),
-        ("adjustment", "split"),
+        ("adjustment", "all"),
         ("feed", "iex"),
         ("sort", "asc"),
     ]
@@ -513,18 +566,44 @@ def _stop_prefetch(error):
     return text.startswith("429") or text.startswith("HTTP 5") or text.startswith("timeout")
 
 
+def _merge_rows(into, symbol, rows):
+    """Append one symbol's page. A later page may be the only place that symbol appears."""
+    bucket = into.setdefault(symbol, [])
+    seen = set()
+    for row in bucket:
+        if isinstance(row, dict) and row.get("t") is not None:
+            seen.add(row.get("t"))
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        stamp = row.get("t")
+        if stamp is not None and stamp in seen:
+            continue
+        if stamp is not None:
+            seen.add(stamp)
+        bucket.append(row)
+
+
 def _collect(payload, into):
     if not isinstance(payload, dict):
         raise AlpacaError("empty response")
     bars = payload.get("bars")
-    if isinstance(bars, dict):
-        for symbol, rows in bars.items():
-            if isinstance(symbol, str) and isinstance(rows, list):
-                into.setdefault(symbol, []).extend(rows)
+    if bars is None:
+        bars = {}
+    if not isinstance(bars, dict):
+        raise AlpacaError("empty response")
+    for symbol, rows in bars.items():
+        if isinstance(symbol, str) and isinstance(rows, list):
+            _merge_rows(into, symbol, rows)
     token = payload.get("next_page_token")
     if not isinstance(token, str) or not token.strip():
         return None
     return token.strip()
+
+
+def _sort_bars(found):
+    for rows in found.values():
+        rows.sort(key=lambda row: row.get("t") if isinstance(row, dict) and isinstance(row.get("t"), str) else "")
 
 
 def _pages(path, pairs, opener, pause, rng):
@@ -543,6 +622,9 @@ def _pages(path, pairs, opener, pause, rng):
         token = _collect(payload, found)
         if not token:
             break
+    else:
+        raise AlpacaError("history page limit")
+    _sort_bars(found)
     return found
 
 
@@ -555,7 +637,7 @@ def _crypto_pages(pairs, start, end, opener, pause, rng):
 
 
 def _crypto_rows(pairs, now, opener, pause, rng):
-    start, end = _window(now, CRYPTO_LOOKBACK_DAYS)
+    start, end = _window(now, crypto_history_days())
     try:
         return _crypto_pages(pairs, start, end, opener, pause, rng)
     except AlpacaError as error:
@@ -626,7 +708,7 @@ def crypto_missing(symbol):
 
 
 def _fill_stock(mapping, span, opener, pause, rng, now):
-    start, end = _window(now, SPAN_DAYS.get(span, SPAN_DAYS["2y"]))
+    start, end = _window(now, history_days(span, "1Day"))
     aborted = False
     for chunk in _chunks(list(mapping), CHUNK):
         if aborted:
@@ -688,7 +770,7 @@ def trade_bars(symbol, interval, range_name, opener=None, pause=None, rng=None, 
     opener = _opener(opener)
     pause = _pause(pause)
     rng = _rng(rng)
-    start, end = _window(now, SPAN_DAYS.get(range_name, 10))
+    start, end = _window(now, history_days(range_name, timeframe))
     alpaca_symbol = to_alpaca_equity(symbol)
     rows = _stock_pages([alpaca_symbol], timeframe, start, end, opener, pause, rng)
     out = []

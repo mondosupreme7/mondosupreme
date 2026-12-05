@@ -4,7 +4,9 @@
 Paper book only. This does not place an order and it is not advice. Closes
 are read from Alpaca's crypto bars when the market-data keys are set, then
 from the Yahoo chart for BTC-USD, ETH-USD, SOL-USD, XRP-USD, ADA-USD, and
-DOGE-USD, then from the CoinGecko market chart. Shiba Inu and Canton stay on
+DOGE-USD, then from the CoinGecko market chart. Those six try Yahoo twice
+and then CoinGecko; the eight-try wait is only for a source nothing else can
+replace. Shiba Inu and Canton stay on
 CoinGecko when Alpaca has no completed close. The $20M volume gate stays on
 Yahoo or CoinGecko volume; Alpaca's venue volume is not used for that gate.
 Shiba Inu keeps the source's full decimal. The job writes price, 30-day
@@ -45,8 +47,10 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-# Eight reads per symbol. The seven waits sum to 400s (~6.7 min). Jitter of
-# 0.85x-1.15x keeps that band inside about 5.7-7.7 minutes.
+# Eight reads is the last resort, for a source nothing else can replace.
+# The seven waits sum to 400s (~6.7 min). Jitter of 0.85x-1.15x keeps that
+# band inside about 5.7-7.7 minutes. Coins that CoinGecko can price do not
+# spend this budget on Yahoo; see QUICK_ATTEMPTS.
 ATTEMPTS = 8
 BACKOFF_SCHEDULE = (6, 12, 24, 48, 80, 110, 120)
 JITTER_LOW = 0.85
@@ -54,6 +58,12 @@ JITTER_HIGH = 1.15
 RETRY_AFTER_CAP = 120
 SYMBOL_PAUSE = 2.0
 FALLBACK_ATTEMPTS = 3
+# Two Yahoo tries, then CoinGecko. One wait is the first backoff slot (~6s),
+# so six coins stay inside a few minutes even when Yahoo has no 00:00 close.
+QUICK_ATTEMPTS = 2
+# 200-day average plus the earlier day the slope reads. A series that covers
+# this window is enough; extra fallback history is pre-listing length.
+REQUIRED_CLOSES = 201
 RETRYABLE_HTTP = (429, 500, 502, 503, 504)
 MISSING_CLOSE = "missing the 00:00 UTC close"
 # Free CoinGecko ids for the Yahoo symbols. Same public market_chart endpoint
@@ -570,21 +580,38 @@ def public_error(error):
     return alpaca_data.redact(str(error).splitlines()[0][:200])
 
 
-def apply_alpaca_closes(symbol, mark, closes):
+def yahoo_attempts(symbol):
+    """Yahoo tries before CoinGecko.
+
+    The six coins with a CoinGecko id get a short budget. Eight tries only
+    when Yahoo is the only source left for that symbol.
+    """
+    if symbol in YAHOO_GECKO:
+        return QUICK_ATTEMPTS
+    return ATTEMPTS
+
+
+def apply_alpaca_closes(symbol, mark, closes, required=None):
     """Use Alpaca's completed closes with the fallback's volume.
 
-    A shorter Alpaca series is discarded so a missing UTC day cannot shrink
-    the 200-day. Alpaca's own volume is never the volume gate.
+    The comparison is the screen's window, not the fallback's full length.
+    A coin that listed on Alpaca later can be shorter overall and still cover
+    every close the 200-day reads. A series that is short of that window
+    keeps the fallback so a gap cannot shrink the average. Alpaca's own
+    volume is never the volume gate.
     """
+    if required is None:
+        required = REQUIRED_CLOSES
     if not closes:
         return mark
-    if len(closes) < len(mark["closes"]):
-        print(
-            symbol + " Alpaca close series is shorter than the fallback. Using fallback closes.",
-            flush=True,
-        )
-        return mark
-    return {"closes": closes, "volume": mark["volume"]}
+    fallback = mark["closes"]
+    if len(closes) >= required or len(closes) >= len(fallback):
+        return {"closes": closes, "volume": mark["volume"]}
+    print(
+        symbol + " Alpaca close series is shorter than the fallback. Using fallback closes.",
+        flush=True,
+    )
+    return mark
 
 
 def _alpaca_closes(symbol):
@@ -607,7 +634,7 @@ def fetch_symbol(symbol, now, opener, pause, rng):
         return apply_alpaca_closes(symbol, mark, alpaca_closes)
     url = YAHOO.format(symbol=urllib.parse.quote(market, safe=""))
     try:
-        mark = load_mark(opener, url, parse_yahoo, now, pause, ATTEMPTS, rng)
+        mark = load_mark(opener, url, parse_yahoo, now, pause, yahoo_attempts(symbol), rng)
     except RefreshError as yahoo_error:
         coin = YAHOO_GECKO.get(symbol)
         if not coin:
