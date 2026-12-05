@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/shell.css?v=22">
 <link rel="stylesheet" href="../stocks.css?v=30">
 <link rel="stylesheet" href="/readable.css?v=21">
-<link rel="stylesheet" href="paper.css?v=22">
+<link rel="stylesheet" href="paper.css?v=23">
 <link rel="stylesheet" href="../swot.css?v=4">
 </head>
 <body>
@@ -43,10 +43,9 @@
   <p class="paper-eq" id="paperEquity">Equity $1,000.00</p>
   <p class="paper-pace" id="paperPace">Stretch goal: $1,000,000, starts at first trade</p>
  </section>
- <details class="legal-note">
-  <summary>Paper only · not advice</summary>
-  <p class="paper-banner">Paper / simulated trading. Not a live brokerage account, and not real money. Stretch goal: $1,000,000, starts at first trade. It is extreme and very unlikely. Earlier stretch dates stay in the ledger. Each new trade risks 25% or more of the paper book, sized by the stop distance and capped by cash. This is a very aggressive, high-variance setting. A few losses in a row can cut the book sharply. Not financial advice, and not a performance claim. Swing rules are not loosened to chase it.</p>
-  <p class="paper-disclaimer">Informational only, not financial advice and not a recommendation to buy or sell. This is a paper, simulated book. It is not a live brokerage account. Times are America/New_York.</p>
+ <details class="legal-note" id="paperDisclaimer">
+  <summary id="paperRisk">Each trade risks 25% or more of the book. Very aggressive. A few losses can cut it sharply.</summary>
+  <p class="paper-disclaimer">Paper / simulated. Not real money. Not financial advice, and not a performance claim. The stretch goal is very unlikely, not a forecast. Swing rules are not loosened. Times are America/New_York.</p>
  </details>
  <div id="paperApp" class="paper-seed" aria-live="polite">
   <section class="paper-summary" aria-labelledby="paperPnlTitle">
@@ -85,7 +84,7 @@
   </section>
  </div>
 </main>
-<footer class="site-footer"><div class="wrap"><p>© <span id="yr"></span> Mondosupreme.com · Paper trading, not financial advice. · <a href="/privacy/">Privacy</a></p></div></footer>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
@@ -96,6 +95,6 @@
 <script src="/shell.js?v=26"></script>
 <script src="/backup.js"></script>
 <script src="../swot.js?v=4"></script>
-<script src="paper.js?v=22"></script>
+<script src="paper.js?v=23"></script>
 </body>
 </html>

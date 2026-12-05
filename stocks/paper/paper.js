@@ -1373,6 +1373,7 @@
 
   function attachLegal(text, mount) {
     var pageNote = document.querySelector('.paper-book > .legal-note');
+    if (pageNote && pageNote.id === 'paperDisclaimer') return;
     if (pageNote && mount && !mount.contains(pageNote)) {
       var warn = pageNote.querySelector('.stretch-warn');
       if (!warn) {
@@ -1760,7 +1761,7 @@
       mount.appendChild(rules);
       host = el('details', 'challenge-fold');
       host.appendChild(el('summary', '', 'History'));
-    } else {
+    } else if (!options.skipLegal) {
       var legal = legalNote('');
       legal.appendChild(el('p', 'paper-banner', 'Paper / simulated trading. Not a live brokerage account, and not real money. Informational only, not financial advice, and not a performance claim.'));
       legal.appendChild(el('p', 'stretch-warn', sizingWarning(root.PAPER_LEDGER && root.PAPER_LEDGER.riskBand)));
@@ -1873,37 +1874,30 @@
     var spec = readGoal(book);
     var pending = goalPending(book);
 
-    var stretch = el('section', 'stretch-goal');
-    stretch.id = 'paperStretch';
-    renderStretch(book, stretch);
-    mount.appendChild(stretch);
-
     var pnl = el('section', 'paper-summary');
     pnl.id = 'paperPnl';
     pnl.setAttribute('aria-labelledby', 'paperPnlTitle');
-    pnl.appendChild(el('h2', '', 'P&L summary'));
-    var opened = summary.openedAt ? 'Opened ' + formatWhen(summary.openedAt) + '. ' : '';
-    var goalWhen = spec ? ' by ' + formatDay(spec.targetDate) : '';
-    var lead = pending
-      ? opened + pendingStretchLine(pending.target) + '. Very unlikely, and not a forecast.'
-      : opened + 'Stretch goal ' + money(spec ? spec.target : summary.goal) + goalWhen + '. Very unlikely, and not a forecast.';
-    pnl.appendChild(el('p', 'paper-lead', lead));
+    pnl.appendChild(el('h2', 'visually-hidden', 'P&L summary'));
+    pnl.lastChild.id = 'paperPnlTitle';
     var grid = el('div', 'paper-stats');
     grid.appendChild(stat('Running equity', money(summary.equity)));
     grid.appendChild(stat('Versus ' + money(summary.start) + ' start', signedMoney(versus) + ' · ' + signedPct(versusPct), tone(versus)));
     grid.appendChild(stat('Open risk', money(summary.openRisk)));
-    grid.appendChild(stat('Closed-trade results', closedBlurb(summary), tone(summary.closedCount ? summary.realized : 0)));
-    grid.appendChild(stat('Unrealized P&L', signedMoney(summary.unrealized), tone(summary.unrealized)));
-    if (!pending) grid.appendChild(stat('Share of ' + money(summary.goal), plainPct(progress)));
+    grid.appendChild(stat('Cash available', money(summary.available)));
     pnl.appendChild(grid);
-    pnl.appendChild(el('p', 'paper-line',
-      'Running cash ' + money(summary.cash)
-      + ' · reserved ' + money(summary.reserved)
-      + ' · available ' + money(summary.available)));
+    var detail = el('details', 'paper-fold');
+    detail.appendChild(el('summary', '', 'P&L detail'));
+    var moreGrid = el('div', 'paper-stats');
+    moreGrid.appendChild(stat('Closed-trade results', closedBlurb(summary), tone(summary.closedCount ? summary.realized : 0)));
+    moreGrid.appendChild(stat('Unrealized P&L', signedMoney(summary.unrealized), tone(summary.unrealized)));
+    if (!pending) moreGrid.appendChild(stat('Share of ' + money(summary.goal), plainPct(progress)));
+    detail.appendChild(moreGrid);
+    detail.appendChild(el('p', 'paper-line',
+      'Running cash ' + money(summary.cash) + ' · reserved ' + money(summary.reserved)));
     if (pending) {
-      pnl.appendChild(el('p', 'paper-fine', 'Market value ' + money(summary.marketValue) + '. The stretch clock has not started.'));
+      detail.appendChild(el('p', 'paper-fine', 'Market value ' + money(summary.marketValue) + '. The stretch clock has not started.'));
     } else {
-      pnl.appendChild(el('p', 'paper-fine',
+      detail.appendChild(el('p', 'paper-fine',
         'Market value ' + money(summary.marketValue)
         + (remaining > 0 ? ' · ' + money(remaining) + ' still to go' : ' · goal reached')));
       var meter = document.createElement('meter');
@@ -1913,21 +1907,58 @@
       meter.value = Math.max(0, Math.min(summary.equity, meter.max));
       meter.setAttribute('aria-label', 'Running equity versus the goal');
       meter.setAttribute('value', String(meter.value));
-      pnl.appendChild(meter);
+      detail.appendChild(meter);
     }
     if (summary.asOf || summary.markSource) {
       var asOf = summary.asOf ? 'As of ' + formatWhen(summary.asOf) + '. ' : '';
       var source = summary.markSource ? summary.markSource.charAt(0).toUpperCase() + summary.markSource.slice(1) + '.' : '';
-      pnl.appendChild(el('p', 'paper-fine', asOf + source));
+      detail.appendChild(el('p', 'paper-fine', asOf + source));
     }
+    pnl.appendChild(detail);
     mount.appendChild(pnl);
+
+    var bookRows = tradeLogRows(book).filter(function (row) {
+      return row && (row.state === 'open' || row.state === 'closed');
+    });
+    var openRows = bookRows.filter(function (row) { return row.state === 'open'; });
+    var closedRows = bookRows.filter(function (row) { return row.state === 'closed'; });
+    var openSec = el('section', 'paper-section');
+    openSec.appendChild(el('h2', '', 'Open positions'));
+    openSec.appendChild(el('p', 'paper-lead', openRows.length ? String(openRows.length) : 'None'));
+    mount.appendChild(openSec);
 
     mount.appendChild(renderOrdersSection(book));
 
+    var closedSec = el('section', 'paper-section');
+    closedSec.appendChild(el('h2', '', 'Closed trades'));
+    if (!closedRows.length) {
+      closedSec.appendChild(el('p', 'paper-lead', 'No closed trades yet.'));
+      var explainer = el('details', 'paper-fold');
+      explainer.appendChild(el('summary', '', 'What a closed trade shows'));
+      explainer.appendChild(el('p', 'paper-lead', 'When a trade ends, it stays here whether it is a winner, a loser, a scratch, a stop, or a target. Each record shows the Eastern time, ticker, side, shares, entry or fill range, stop, target, exit date and price, realized profit or loss in dollars and percent, and running cash after the trade. Times are America/New_York.'));
+      closedSec.appendChild(explainer);
+    }
+    mount.appendChild(closedSec);
+
     var log = el('section', 'paper-log');
     log.id = 'paperTradeLog';
-    renderTradeLog(book, log, { linked: false, tradesOnly: true });
+    if (bookRows.length) renderTradeLog(book, log, { linked: false, tradesOnly: true, skipLegal: true });
+    else {
+      log.setAttribute('aria-busy', 'false');
+      log.classList.add('is-empty');
+      var logTitle = el('h2', 'visually-hidden', 'Paper trade log');
+      logTitle.id = 'paperLogTitle';
+      log.appendChild(logTitle);
+    }
     mount.appendChild(log);
+
+    var stretchWrap = el('details', 'paper-fold');
+    stretchWrap.appendChild(el('summary', '', 'Stretch detail'));
+    var stretch = el('section', 'stretch-goal');
+    stretch.id = 'paperStretch';
+    stretchWrap.appendChild(stretch);
+    renderStretch(book, stretch);
+    mount.appendChild(stretchWrap);
 
     var events = el('section', 'paper-section');
     events.id = 'paperEvents';
@@ -1996,6 +2027,10 @@
     var rule = document.getElementById('rule-6');
     if (rule) {
       rule.textContent = 'Each paper trade risks ' + Number(band.min) + '% or more of the paper book, sized by the stop distance and capped by cash.';
+    }
+    var riskLine = document.getElementById('paperRisk');
+    if (riskLine) {
+      riskLine.textContent = 'Each trade risks ' + Number(band.min) + '% or more of the book. Very aggressive. A few losses can cut it sharply.';
     }
     var help = document.getElementById('sizeHelp');
     if (help) {
