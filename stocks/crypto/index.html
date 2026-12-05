@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/shell.css?v=22">
 <link rel="stylesheet" href="../stocks.css?v=29">
 <link rel="stylesheet" href="/readable.css?v=21">
-<link rel="stylesheet" href="../paper/paper.css?v=20">
+<link rel="stylesheet" href="../paper/paper.css?v=21">
 </head>
 <body>
 <header class="site-header"><div class="wrap hdr">
@@ -37,23 +37,27 @@
 </div></header>
 <main class="wrap paper-book">
  <h1>Paper crypto</h1>
+ <p class="crypto-stale" id="stale" hidden>Prices may be stale. The last refresh did not finish. A quote source can return HTTP 429.</p>
+ <p class="paper-regime" id="status"></p>
+ <p class="paper-fine" id="updated"></p>
+ <p class="paper-only" id="paperOnly">Paper / simulated. Not real money. Informational only, not financial advice.</p>
  <section class="paper-summary" id="sleeveCard" aria-labelledby="sleeveTitle" aria-busy="true">
   <h2 id="sleeveTitle">Sleeve</h2>
-  <p class="paper-line" id="paperOnly">Paper only · informational, not financial advice</p>
-  <p class="paper-fine" id="updated"></p>
   <div class="paper-stats" id="sleeveStats"></div>
-  <p class="paper-line" id="status"></p>
  </section>
- <section class="paper-section" aria-labelledby="rulesTitle">
-  <h2 id="rulesTitle">Draft rules</h2>
-  <ol class="paper-history" id="rules"></ol>
- </section>
+ <details class="crypto-fold">
+  <summary>Draft rules</summary>
+  <section class="paper-section" aria-labelledby="rulesTitle">
+   <h2 id="rulesTitle" class="visually-hidden">Draft rules</h2>
+   <ol class="paper-history" id="rules"></ol>
+  </section>
+ </details>
  <section class="paper-section" aria-labelledby="watchTitle">
   <h2 id="watchTitle">Watchlist</h2>
   <div id="watch"></div>
  </section>
 </main>
-<footer class="site-footer"><div class="wrap"><p>© <span id="yr"></span> Mondosupreme.com · Paper trading, not financial advice. · <a href="/privacy/">Privacy</a></p></div></footer>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
@@ -63,6 +67,6 @@
 <script src="/members.js?v=5"></script>
 <script src="/shell.js?v=26"></script>
 <script src="/backup.js"></script>
-<script src="crypto.js?v=2"></script>
+<script src="crypto.js?v=3"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   var status = document.getElementById('status');
   var rules = document.getElementById('rules');
   var watch = document.getElementById('watch');
+  var stale = document.getElementById('stale');
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function el(tag, className, text) {
@@ -87,19 +88,46 @@
     var cardNode = el('article', 'paper-card');
     var symbol = row.symbol || '';
     var name = row.name && row.name !== symbol ? symbol + ' ' + row.name : (symbol || row.name || '');
-    cardNode.appendChild(el('h3', '', name));
+    var fold = el('details', 'crypto-fold');
+    var summary = el('summary', 'crypto-signal');
+    summary.appendChild(document.createTextNode((name || 'Coin') + ' · ' + usd(row.price) + ' · '));
+    var versus = tone(row.vs200d);
+    summary.appendChild(el('span', versus === 'is-down' ? 'num-down' : (versus === 'is-up' ? 'num-up' : ''), pct(row.vs200d) + ' vs 200-day'));
+    fold.appendChild(summary);
     var grid = el('div', 'paper-stats');
     grid.appendChild(stat('Price', usd(row.price)));
     grid.appendChild(stat('30-day', pct(row.chg30d), tone(row.chg30d)));
     grid.appendChild(stat('vs 200-day', pct(row.vs200d), tone(row.vs200d)));
     grid.appendChild(stat('200-day', usd(row.ma200)));
-    cardNode.appendChild(grid);
+    fold.appendChild(grid);
     if (row.note) {
       var note = String(row.note).trim();
       if (note && !/^skipped:/i.test(note)) note = 'Skipped: ' + note;
-      cardNode.appendChild(el('p', 'paper-fine', note));
+      fold.appendChild(el('p', 'paper-fine', note));
     }
+    cardNode.appendChild(fold);
     return cardNode;
+  }
+
+  function staleCopy(data) {
+    if (!data || typeof data !== 'object') return '';
+    if (typeof data.warning === 'string' && data.warning.trim()) return data.warning.trim();
+    if (data.stale === true || /429|stale/i.test(String(data.status || ''))) {
+      return 'Prices may be stale. The last refresh did not finish. A quote source can return HTTP 429.';
+    }
+    var date = new Date(data.updatedAt);
+    if (!isNaN(date.getTime()) && Date.now() - date.getTime() > 36 * 60 * 60 * 1000) {
+      return 'Prices may be stale. The last refresh did not finish. A quote source can return HTTP 429.';
+    }
+    return '';
+  }
+
+  function paintStale(data) {
+    if (!stale) return;
+    var text = staleCopy(data);
+    stale.textContent = text;
+    if (text) stale.removeAttribute('hidden');
+    else stale.setAttribute('hidden', '');
   }
 
   function fail(message) {
@@ -114,6 +142,7 @@
     })
     .then(function (data) {
       var sleeve = data.sleeve || {};
+      paintStale(data);
       if (updated) updated.textContent = updatedLabel(data.updatedAt);
       if (stats) {
         stats.appendChild(stat('Equity', usd(sleeve.equity)));
