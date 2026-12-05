@@ -1092,7 +1092,7 @@ select, textarea{
   border:1px solid var(--line-strong);
   border-radius:var(--radius-md)
 }
-textarea{padding:var(--space-3);min-height:96px}
+textarea{padding:var(--space-3);min-height:96px;field-sizing:content;max-height:15em}
 input::placeholder,textarea::placeholder{color:var(--ink-subtle);opacity:1}
 :is(input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
 :is(input,select,textarea):user-invalid{border-color:var(--danger)}
