@@ -1385,8 +1385,29 @@
     mount.appendChild(legalNote(text));
   }
 
+  function stretchLineText(book) {
+    var pending = goalPending(book);
+    if (pending) return pendingStretchLine(pending.target) + '. Very unlikely, not a forecast.';
+    var spec = readGoal(book);
+    if (spec) return 'Stretch goal: ' + money(spec.target) + '. Very unlikely, not a forecast.';
+    return 'Stretch goal. Very unlikely, not a forecast.';
+  }
+
+  function renderStretchLine(book, mount) {
+    mount.textContent = '';
+    mount.classList.add('stretch-goal', 'stretch-line');
+    mount.setAttribute('aria-busy', 'false');
+    var titleId = (mount.id || 'stretchGoal') + 'Title';
+    mount.setAttribute('aria-labelledby', titleId);
+    var title = el('p', 'stretch-line-text', stretchLineText(book));
+    title.id = titleId;
+    mount.appendChild(title);
+    return null;
+  }
+
   function renderStretch(book, mount, now) {
     if (!mount) return null;
+    if (mount.classList.contains('stretch-line')) return renderStretchLine(book, mount);
     var summary = summarize(book);
     var spec = readGoal(book);
     var pending = goalPending(book);
@@ -1919,8 +1940,15 @@
     }).catch(function () {
       if (stretch) {
         stretch.setAttribute('aria-busy', 'false');
-        var warn = stretch.querySelector('.stretch-warn') || document.querySelector('.paper-book > .legal-note .stretch-warn');
-        if (warn) warn.textContent = 'The paper book could not be loaded. The stretch goal is still an extreme, very unlikely paper exercise. Not financial advice, and not a performance claim.';
+        if (stretch.classList.contains('stretch-line')) {
+          stretch.textContent = '';
+          var line = el('p', 'stretch-line-text', 'Stretch goal. Very unlikely, not a forecast.');
+          line.id = (stretch.id || 'stretchGoal') + 'Title';
+          stretch.appendChild(line);
+        } else {
+          var warn = stretch.querySelector('.stretch-warn') || document.querySelector('.paper-book > .legal-note .stretch-warn');
+          if (warn) warn.textContent = 'The paper book could not be loaded. The stretch goal is still an extreme, very unlikely paper exercise. Not financial advice, and not a performance claim.';
+        }
       }
       if (log && (!app || !app.contains(log))) {
         log.setAttribute('aria-busy', 'false');

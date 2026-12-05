@@ -21,51 +21,29 @@
 <meta name="description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/recipes/styles.css?v=9">
 <link rel="stylesheet" href="/retro.css?v=3">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=22">
-<link rel="stylesheet" href="stocks.css?v=27">
+<link rel="stylesheet" href="stocks.css?v=28">
 <link rel="stylesheet" href="/readable.css?v=21">
-<link rel="stylesheet" href="paper/paper.css?v=18">
+<link rel="stylesheet" href="paper/paper.css?v=19">
 <link rel="stylesheet" href="swot.css?v=4">
 </head>
 <body>
-<div class="ticker quote-tape" aria-hidden="true"><div class="ticker-track" id="tapeTrack"></div></div>
 <header class="site-header"><div class="wrap hdr">
  <a href="/stocks/" class="brand"><span class="logo">💹</span><span>Stocks</span></a>
  <nav class="site-nav" aria-label="Site"></nav>
 </div></header>
 <main class="wrap">
  <div class="quote-layout">
- <div class="hero quote-hero">
-  <h1>Stocks</h1>
-  <p class="hero-sub">Oversold research and swing setups</p>
-  <p class="paper-only">Paper only. Not financial advice.</p>
-  <p class="paper-regime" id="paperRegime">No new trades: SPY is 0.3% under its 200-day.</p>
-  <section class="stretch-goal" id="stretchGoal" aria-labelledby="stretchTitle">
-   <h2 id="stretchTitle">Stretch goal: $1,000,000, starts at first trade</h2>
-  </section>
- </div>
- <details class="rules-card" id="swingRules">
-  <summary>Swing Trading Rules</summary>
-  <ol class="rules-list">
-   <li id="rule-1">Trade with the trend, buying pullbacks above the 200-day average.</li>
-   <li id="rule-2">Only enter on a clear setup.</li>
-   <li id="rule-3">Avoid holding through earnings.</li>
-   <li id="rule-4">Plan your entry, stop, and target before you buy.</li>
-   <li id="rule-5">Take only trades with at least 2:1 reward-to-risk.</li>
-   <li id="rule-6">Each paper trade risks 25% or more of the paper book, sized by the stop distance and capped by cash.</li>
-   <li id="rule-7">Always use a stop and never lower it.</li>
-   <li id="rule-8">Take partial profits and trail the rest.</li>
-   <li id="rule-9">Exit if the trade stalls for 5–10 days.</li>
-   <li id="rule-10">Never average down.</li>
-   <li id="rule-11">No emotional, FOMO, or revenge trades.</li>
-   <li id="rule-12">Journal and review every trade.</li>
-  </ol>
- </details>
  <div class="quote-main">
+ <p class="paper-only">Paper / simulated. Not real money. Informational only, not financial advice.</p>
+ <p class="paper-regime" id="paperRegime">No new trades: SPY is 0.3% under its 200-day.</p>
+ <section class="stretch-goal stretch-line" id="stretchGoal" aria-labelledby="stretchGoalTitle">
+  <p id="stretchGoalTitle" class="stretch-line-text">Stretch goal: $1,000,000, starts at first trade. Very unlikely, not a forecast.</p>
+ </section>
  <p id="fresh" class="as-of" aria-busy="true">Loading the screener…</p>
  <section id="swingWatch" class="swing-watch" hidden>
   <h2>Top stock to watch</h2>
@@ -89,7 +67,7 @@
    </select>
   </label>
  </div>
- <h2 class="setup-title" id="setupTitle">Actionable setups</h2>
+ <h1 class="setup-title" id="setupTitle">Actionable setups</h1>
  <p id="count" class="quote-count"></p>
  <p id="tradeAlerts" class="trade-alerts" hidden></p>
  <div class="quote-scroll">
@@ -112,6 +90,23 @@
   </table>
  </div>
  <p id="empty" class="empty" hidden>No stocks in this snapshot.</p>
+ <details class="rules-card" id="swingRules">
+  <summary>Swing rules (12)</summary>
+  <ol class="rules-list">
+   <li id="rule-1">Trade with the trend, buying pullbacks above the 200-day average.</li>
+   <li id="rule-2">Only enter on a clear setup.</li>
+   <li id="rule-3">Avoid holding through earnings.</li>
+   <li id="rule-4">Plan your entry, stop, and target before you buy.</li>
+   <li id="rule-5">Take only trades with at least 2:1 reward-to-risk.</li>
+   <li id="rule-6">Each paper trade risks 25% or more of the paper book, sized by the stop distance and capped by cash.</li>
+   <li id="rule-7">Always use a stop and never lower it.</li>
+   <li id="rule-8">Take partial profits and trail the rest.</li>
+   <li id="rule-9">Exit if the trade stalls for 5–10 days.</li>
+   <li id="rule-10">Never average down.</li>
+   <li id="rule-11">No emotional, FOMO, or revenge trades.</li>
+   <li id="rule-12">Journal and review every trade.</li>
+  </ol>
+ </details>
  <details class="research-card" id="researchCard">
   <summary>
    <span class="research-title">Oversold research list</span>
@@ -124,22 +119,22 @@
  <details class="research-card thin-watch" id="thinCard">
   <summary>
    <span class="research-title">Low-price &amp; thin-volume watch (research only)</span>
+   <span id="thinWarn" class="thin-warn">Wide spreads, gaps, and slippage. These names are never eligible for the paper swing book.</span>
    <span id="thinCount" class="research-count"></span>
   </summary>
-  <p id="thinWarn" class="thin-warn">Wide spreads, gaps, and slippage. These names are never eligible for the paper swing book.</p>
   <p id="thinNote" class="research-note"></p>
   <ul id="thinRows" class="research-list"></ul>
   <button type="button" id="thinMore" class="btn stocks-more" hidden>Show 25 more</button>
  </details>
- <section class="track-record" id="trackRecord" aria-labelledby="trackTitle">
-  <h2 id="trackTitle">Track record</h2>
-  <p class="track-scope">Scanner journal of official setups. Not the paper book.</p>
+ <details class="track-record" id="trackRecord">
+  <summary id="trackToggle">Scanner journal, not the paper book</summary>
+  <h2 id="trackTitle" class="visually-hidden">Track record</h2>
+  <p class="track-scope" hidden>Scanner journal of official setups. Not the paper book.</p>
   <p id="trackSummary" class="track-strip">Loading picks…</p>
-  <details class="track-fold" id="trackFold">
-   <summary id="trackToggle">Show all trades</summary>
+  <div class="track-fold" id="trackFold">
    <ul id="trackList" class="track-list"></ul>
-  </details>
- </section>
+  </div>
+ </details>
  <section class="quote-card" id="detail" hidden aria-labelledby="detailTitle">
   <div class="quote-card-bar">
    <div class="quote-head-copy">
@@ -188,14 +183,14 @@
  </div>
  </div>
 </main>
-<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme.com · Paper only, not financial advice. · <a href="/privacy/">Privacy</a></div></footer>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
 <script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
 <script src="/board/vendor/firebase/firebase-database-compat.js"></script>
 <script src="/board/config.js"></script>
 <script src="swot.js?v=4"></script>
-<script src="stocks.js?v=31"></script>
-<script src="paper/paper.js?v=20"></script>
+<script src="stocks.js?v=32"></script>
+<script src="paper/paper.js?v=21"></script>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>

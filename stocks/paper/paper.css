@@ -357,5 +357,22 @@ html[data-theme] .paper-dl .is-down{
   .paper-log .num-down,.stretch-goal .num-down{color:CanvasText !important}
 }
 .paper-stat b,.paper-eq,.paper-pace,.paper-line,.paper-dl dd{font-variant-numeric:tabular-nums lining-nums}
-html[data-theme] :is(.num-up,.tick.up,.delta.up,.watch-up,.is-up){color:var(--stk-gain)!important;background:transparent!important}
-html[data-theme] :is(.num-down,.tick.down,.delta.down,.watch-down,.is-down){color:var(--stk-loss)!important;background:transparent!important}
+.stretch-goal.stretch-line{margin:8px 0 12px;padding:0;border:0;background:transparent;box-shadow:none}
+.stretch-line-text{margin:0;font:600 15px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+html[data-theme] .stretch-goal.stretch-line,
+html[data-theme] .stretch-goal.stretch-line .stretch-line-text{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-theme] .quote-card .quote-card-bar{background:transparent!important;border-left:0!important;border-bottom:1px solid var(--line)!important;color:var(--ink)!important}
+html[data-theme] .quote-main > .paper-only,
+html[data-theme] .quote-main > .paper-regime{color:var(--ink)!important;background:transparent!important}
+html[data-theme="light"] .quote-table th:first-child,
+html[data-theme="light"] .quote-table td:first-child{background:#F1F5F9!important}
+html[data-theme="warm"] .quote-table th:first-child,
+html[data-theme="warm"] .quote-table td:first-child{background:#FFF7ED!important}
+html[data-theme="dark"] .quote-table th:first-child,
+html[data-theme="dark"] .quote-table td:first-child{background:#1E293B!important}
+html[data-theme="harbor"] .quote-table th:first-child,
+html[data-theme="harbor"] .quote-table td:first-child{background:#16324C!important}
+html[data-theme="retro"] .quote-table th,
+html[data-theme="retro"] .quote-table td,
+html[data-theme="retro"] .quote-table th:first-child,
+html[data-theme="retro"] .quote-table td:first-child{background:#d4d0c8!important;color:#111827!important}

@@ -203,6 +203,12 @@
     if (value < 0) return '−' + magnitude;
     return magnitude;
   }
+  function changeCell(value) {
+    var node = el('td', dayText(value), 'num');
+    if (typeof value === 'number' && value < 0) node.classList.add('num-down');
+    else if (typeof value === 'number' && value > 0) node.classList.add('num-up');
+    return node;
+  }
   function renderTable() {
     var body = document.getElementById('rows');
     var list = visibleRows();
@@ -210,10 +216,10 @@
     var frag = document.createDocumentFragment();
     shown.forEach(function (row) {
       var tr = document.createElement('tr');
-      tr.className = 'is-compact' + (row.symbol === selected ? ' is-open' : '');
+      tr.className = row.symbol === selected ? 'is-open' : '';
       tr.tabIndex = 0;
       var cell = document.createElement('td');
-      cell.className = 'quote-row';
+      cell.className = 'quote-ticker';
       var saved = !!watch[row.symbol];
       var pinBtn = el('button', saved ? 'Saved' : 'Watch', 'watch-btn' + (saved ? ' is-on' : ''));
       pinBtn.type = 'button';
@@ -233,18 +239,19 @@
         }
       });
       var line = document.createElement('div');
-      line.className = 'quote-line';
+      line.className = 'ticker-cell';
+      line.appendChild(pinBtn);
       line.appendChild(el('span', row.symbol, 'tick'));
-      line.appendChild(el('span', row.price == null ? '—' : money(row.price), 'quote-px'));
-      var change = el('span', dayText(row.dayChange), 'quote-chg');
-      if (typeof row.dayChange === 'number' && row.dayChange < 0) change.classList.add('num-down');
-      else if (typeof row.dayChange === 'number' && row.dayChange > 0) change.classList.add('num-up');
-      line.appendChild(change);
-      line.appendChild(el('span', rowScore(row), 'quote-score'));
-      var flag = tradeFlag(row);
-      if (flag) line.appendChild(el('span', flag.label, 'trade-flag is-' + flag.kind));
-      cell.append(pinBtn, line);
+      cell.appendChild(line);
       tr.appendChild(cell);
+      tr.appendChild(el('td', row.price == null ? '—' : money(row.price), 'num'));
+      tr.appendChild(el('td', typeof row.rsi === 'number' ? row.rsi.toFixed(1) : '—', 'num'));
+      tr.appendChild(changeCell(row.bbDistancePct));
+      tr.appendChild(changeCell(row.vsSma200));
+      tr.appendChild(changeCell(row.drop5));
+      tr.appendChild(changeCell(row.drop21));
+      tr.appendChild(el('td', typeof row.range52 === 'number' ? row.range52.toFixed(1) + '%' : '—', 'num'));
+      tr.appendChild(el('td', rowScore(row), 'num'));
       if (window.MONDO_SWOT) {
         var swotSlot = document.createElement('div');
         swotSlot.className = 'swot-slot';
@@ -937,23 +944,6 @@
     }
   }
 
-  function paintTape() {
-    var track = document.getElementById('tapeTrack');
-    var bits = actionableRows().slice(0, 12);
-    function line() {
-      var node = document.createElement('p');
-      if (!bits.length) {
-        node.textContent = 'No actionable swing setup on this pass';
-      } else {
-        node.textContent = bits.map(function (row) {
-          return row.symbol + ' ' + money(row.price) + ' ' + signed(row.dayChange) + ' swing ' + rowScore(row);
-        }).join('   ·   ');
-      }
-      return node;
-    }
-    track.replaceChildren(line(), line());
-  }
-
   function paintRegime(data) {
     var node = document.getElementById('paperRegime');
     if (!node) return;
@@ -1065,7 +1055,7 @@
       bits.push(Object.keys(versions).length > 1 ? version + ' ' + rate : rate);
     });
     summary.textContent = bits.join(' · ');
-    if (toggle) toggle.textContent = 'Show all trades (' + picks.length + ')';
+    if (toggle) toggle.textContent = 'Scanner journal, not the paper book';
     picks.sort(function (a, b) {
       return String(b.pickedOn || '').localeCompare(String(a.pickedOn || '')) || (a.rank || 0) - (b.rank || 0);
     });
@@ -1492,7 +1482,6 @@
       paintRegime(data);
       paintFresh();
       loadPicks();
-      paintTape();
       paintSwing();
       retryPrices();
       renderWatch();
@@ -1523,12 +1512,6 @@
   }
 
   var rulesCard = document.getElementById('swingRules');
-  var rulesWide = window.matchMedia('(min-width: 960px)');
-  function openRulesOnDesktop() {
-    if (rulesWide.matches && rulesCard) rulesCard.open = true;
-  }
-  openRulesOnDesktop();
-  if (rulesWide.addEventListener) rulesWide.addEventListener('change', openRulesOnDesktop);
   document.getElementById('detailWhy').addEventListener('click', function (event) {
     var link = event.target.closest ? event.target.closest('a.rule-chip') : null;
     if (!link || !rulesCard) return;
