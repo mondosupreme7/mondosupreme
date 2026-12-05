@@ -689,59 +689,73 @@
       if (!right) return -1;
       return left < right ? 1 : -1;
     });
-    var region = el('div', 'dt-scroll dt-log');
-    region.tabIndex = 0;
-    region.setAttribute('role', 'region');
-    region.setAttribute('aria-label', 'Daily log');
-    var table = el('table', 'dt-table');
-    table.appendChild(el('caption', 'visually-hidden', 'Daily log. Process score is graded separately from P&L.'));
-    var thead = document.createElement('thead');
-    var headRow = document.createElement('tr');
-    var logHeads = ['Date', 'Trades', 'W/L', 'P&L', 'Process', 'Violations'];
-    logHeads.forEach(function (name, index) {
-      var th = el('th', index === 1 || index === 2 || index === 3 ? 'is-num' : '', name);
-      th.scope = 'col';
-      headRow.appendChild(th);
-    });
-    thead.appendChild(headRow);
-    table.appendChild(thead);
     function logCell(label, className, text) {
       var td = el('td', className);
       td.appendChild(el('span', 'dt-label', label));
       td.appendChild(el('span', 'dt-val', text));
       return td;
     }
-    var tbody = document.createElement('tbody');
+    function logTable(rows, label) {
+      var region = el('div', 'dt-scroll dt-log');
+      region.tabIndex = 0;
+      region.setAttribute('role', 'region');
+      region.setAttribute('aria-label', label);
+      var table = el('table', 'dt-table');
+      table.appendChild(el('caption', 'visually-hidden', label + '. Process score is graded separately from P&L.'));
+      var thead = document.createElement('thead');
+      var headRow = document.createElement('tr');
+      var logHeads = ['Date', 'Trades', 'W/L', 'P&L', 'Process', 'Violations'];
+      logHeads.forEach(function (name, index) {
+        var th = el('th', index === 1 || index === 2 || index === 3 ? 'is-num' : '', name);
+        th.scope = 'col';
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      rows.forEach(function (row) {
+        var item = row || {};
+        var tr = document.createElement('tr');
+        var date = item.date ? dayLabel(item.date) : '\u2014';
+        if (item.partialSession === true) date += ' · partial';
+        if (item.halted === true) date += ' · halted';
+        tr.appendChild(logCell('Date', '', date));
+        tr.appendChild(logCell('Trades', 'is-num', item.trades == null ? '\u2014' : String(item.trades)));
+        var wins = item.wins == null ? '\u2014' : String(item.wins);
+        var losses = item.losses == null ? '\u2014' : String(item.losses);
+        tr.appendChild(logCell('W/L', 'is-num', wins + '/' + losses));
+        var pnl = signedMoney(item.pnl);
+        if (finite(item.pnlPct) != null) pnl += ' · ' + signedPct(item.pnlPct);
+        tr.appendChild(logCell('P&L', 'is-num ' + tone(item.pnl), pnl));
+        var score = finite(item.processScore);
+        var scoreText = score == null ? '\u2014' : (Math.abs(score - Math.round(score)) < 1e-8 ? String(Math.round(score)) : score.toFixed(1)) + '/10';
+        tr.appendChild(logCell('Process', '', scoreText));
+        tr.appendChild(logCell('Violations', 'dt-wrap', violationText(item.violations)));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      region.appendChild(table);
+      return region;
+    }
+    var today = String((list[0] && list[0].date) || '');
+    var current = [];
+    var older = [];
     list.forEach(function (row) {
-      var item = row || {};
-      var tr = document.createElement('tr');
-      var date = item.date ? dayLabel(item.date) : '\u2014';
-      if (item.partialSession === true) date += ' · partial';
-      if (item.halted === true) date += ' · halted';
-      tr.appendChild(logCell('Date', '', date));
-      tr.appendChild(logCell('Trades', 'is-num', item.trades == null ? '\u2014' : String(item.trades)));
-      var wins = item.wins == null ? '\u2014' : String(item.wins);
-      var losses = item.losses == null ? '\u2014' : String(item.losses);
-      tr.appendChild(logCell('W/L', 'is-num', wins + '/' + losses));
-      var pnl = signedMoney(item.pnl);
-      if (finite(item.pnlPct) != null) pnl += ' · ' + signedPct(item.pnlPct);
-      tr.appendChild(logCell('P&L', 'is-num ' + tone(item.pnl), pnl));
-      var score = finite(item.processScore);
-      var scoreText = score == null ? '\u2014' : (Math.abs(score - Math.round(score)) < 1e-8 ? String(Math.round(score)) : score.toFixed(1)) + '/10';
-      tr.appendChild(logCell('Process', '', scoreText));
-      tr.appendChild(logCell('Violations', 'dt-wrap', violationText(item.violations)));
-      tbody.appendChild(tr);
+      if (today && String((row && row.date) || '') === today) current.push(row);
+      else older.push(row);
     });
-    table.appendChild(tbody);
-    region.appendChild(table);
-    mount.appendChild(region);
+    mount.appendChild(logTable(current, 'Daily log'));
+    if (older.length) {
+      var details = el('details', 'dt-fold');
+      details.appendChild(el('summary', '', 'Older days'));
+      details.appendChild(logTable(older, 'Older days'));
+      mount.appendChild(details);
+    }
   }
 
   function renderBalances(book) {
     var stats = document.getElementById('balanceStats');
     var asOf = document.getElementById('asOf');
-    var disclaimer = document.getElementById('disclaimer');
-    if (disclaimer && book.disclaimer) disclaimer.textContent = String(book.disclaimer);
     var balances = book.balances || {};
     var today = book.today || {};
     var account = book.account || {};
@@ -769,6 +783,8 @@
       if (today.halted === true) {
         asOf.appendChild(chip('Halted', today.haltReason ? 'Halted. ' + String(today.haltReason) : 'Halted for the day.'));
         if (today.haltReason) asOf.appendChild(el('span', '', String(today.haltReason)));
+      } else {
+        asOf.appendChild(chip('Active', 'Active. The day is not halted.'));
       }
     }
     if (!stats) return;
@@ -787,11 +803,14 @@
     var cap = finite(today.maxTrades);
     if (cap == null || cap <= 0) cap = MAX_TRADES;
     var openCount = Array.isArray(book.openPositions) ? book.openPositions.length : null;
+    var score = session ? finite(session.processScore) : null;
+    var scoreText = score == null ? '\u2014' : (Math.abs(score - Math.round(score)) < 1e-8 ? String(Math.round(score)) : score.toFixed(1)) + '/10, graded separately from P&L';
     stats.appendChild(stat('Equity', money(balances.equity, 2)));
     stats.appendChild(stat('Vs start', (versus == null ? '\u2014' : signedMoney(versus)) + ' · ' + signedPct(versusPct), tone(versus)));
     stats.appendChild(stat("Today's P&L", pnl == null ? '\u2014' : signedMoney(pnl), tone(pnl)));
     stats.appendChild(stat('Trades today', trades == null ? '\u2014' : String(trades) + '/' + String(cap)));
     stats.appendChild(stat('Open positions', openCount == null ? '\u2014' : String(openCount)));
+    stats.appendChild(stat('Process', scoreText));
   }
 
   function fail() {
