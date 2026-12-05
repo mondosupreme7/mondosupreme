@@ -106,6 +106,27 @@ html[data-theme="dark"] .paper-badge.is-filled,html[data-theme="harbor"] .paper-
 .paper-events li,.paper-skip li{padding:8px 0;border-top:1px solid var(--line,#e2e8f0);overflow-wrap:anywhere}
 .paper-events time{display:block;font:650 .8rem/1.3 var(--font-ui,Inter,sans-serif);color:var(--ink-muted,#334155)}
 .paper-events p{margin:2px 0 0}
+.paper-ledger{max-width:100%;min-width:0}
+.paper-ledger+.paper-ledger{margin-top:4px;padding-top:4px;border-top:1px solid var(--line,#e2e8f0)}
+.paper-ledger summary{
+  display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  min-height:44px;margin:0;padding:8px 2px;cursor:pointer;list-style:none;touch-action:manipulation;
+  font:650 1.05rem/1.3 var(--font-ui,Inter,sans-serif);color:var(--ink,#0f172a);background:transparent;
+  border-radius:var(--radius-md,12px);white-space:normal;overflow-wrap:anywhere
+}
+.paper-ledger summary::-webkit-details-marker{display:none}
+.paper-ledger summary::marker{content:none}
+.paper-ledger summary::before{
+  content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:translateY(-1px) rotate(-45deg)
+}
+.paper-ledger[open]>summary::before{transform:translateY(1px) rotate(45deg)}
+.paper-ledger summary:focus-visible{outline:2px solid var(--focus,#2563eb);outline-offset:2px}
+.paper-ledger,.paper-ledger summary,.paper-ledger summary::before,.paper-ledger::details-content{transition:none;animation:none}
+@media (prefers-reduced-motion: reduce){
+  .paper-ledger,.paper-ledger summary,.paper-ledger summary::before,.paper-ledger::details-content{transition:none;animation:none}
+}
+.paper-ledger .paper-events{max-width:100%;min-width:0;overflow-wrap:anywhere}
 .paper-disclaimer{
   margin:4px 0 0;padding:8px 10px;border:1px solid var(--line,#e2e8f0);border-radius:var(--radius-md,12px);
   background:var(--surface,#fff);color:var(--ink-muted,#334155);font-size:.9rem
@@ -116,6 +137,10 @@ html[data-theme] .paper-card,
 html[data-theme] .paper-disclaimer{
   background:var(--surface);color:var(--ink);border-color:var(--line)
 }
+html[data-theme] .paper-ledger summary{background:transparent !important;color:var(--ink) !important}
+html[data-theme] .paper-ledger summary:focus-visible{outline:2px solid var(--focus) !important}
+html[data-theme] .paper-ledger+.paper-ledger{border-top-color:var(--line) !important}
+html[data-theme="retro"] .paper-ledger summary:focus-visible{outline-color:#000080 !important}
 html[data-theme] .paper-stat{background:var(--surface-2);color:var(--ink)}
 html[data-theme] .paper-banner,html[data-theme] .paper-callout,html[data-theme] .paper-badge.is-working{
   background:var(--warning-bg);color:var(--warning-ink)
