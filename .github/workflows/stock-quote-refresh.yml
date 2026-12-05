@@ -49,6 +49,9 @@ jobs:
         env:
           STOCKS_QUOTES: "1"
           STOCKS_FORCE: ${{ github.event_name != 'schedule' && '1' || '0' }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
         run: python3 scripts/update-oversold-stocks.py
 
       - name: Commit snapshot

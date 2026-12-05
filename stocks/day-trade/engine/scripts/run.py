@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run the paper day-trade step that the New York clock calls for, then refresh book.json.
 
-PAPER ONLY. No broker, no orders, no secrets. A scheduled run outside the session
+PAPER ONLY. No broker and no orders. Market-data keys, when set, are only read for prices.
+A scheduled run outside the session
 window exits 0 without writing. Quote outages are logged on the daily log and also
 exit 0. A blocked public word exits 1 so the workflow does not publish it.
 """

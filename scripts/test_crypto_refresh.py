@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -433,6 +434,22 @@ def busy(request, retry_after=None):
 
 
 class RetryTest(unittest.TestCase):
+    def setUp(self):
+        import alpaca_data
+        self._saved = {}
+        for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY", "APCA_API_BASE_URL"):
+            self._saved[name] = os.environ.pop(name, None)
+        alpaca_data.reset()
+
+    def tearDown(self):
+        import alpaca_data
+        for name, value in self._saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+        alpaca_data.reset()
+
     def fetch(self, handler, symbols, sleeps):
         opener = Scripted(handler)
 
