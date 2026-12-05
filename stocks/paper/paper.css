@@ -158,10 +158,9 @@ html[data-theme] .paper-banner,html[data-theme] .paper-callout,html[data-theme] 
   html:not(.cinder-live) .studio-dock{height:var(--dock-h);padding:6px 4px 0}
   html.paper-page,html.paper-page body,
   html.challenge-page,html.challenge-page body{
-    scroll-padding-top:calc(var(--nav-h, 48px) + 16px);
-    scroll-padding-bottom:calc(var(--dock-h, 56px) + 32px)
+    scroll-padding-top:calc(var(--nav-h, 48px) + 16px)
   }
-  html.paper-page body,html.challenge-page body{padding-top:var(--nav-h, 48px);padding-bottom:calc(var(--dock-h, 56px) + 32px)}
+  html.paper-page body,html.challenge-page body{padding-top:var(--nav-h, 48px)}
 }
 @media (max-width:900px) and (max-height:720px){
   html:not(.cinder-live){--nav-h:44px;--dock-h:52px}
@@ -376,7 +375,6 @@ html[data-theme="retro"] .quote-table td:first-child{background:#d4d0c8!importan
 html.challenge-page .paper-strip{align-items:stretch;width:100%;gap:8px;padding:12px;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px}
 html.challenge-page .paper-strip .stretch-goal,
 html.challenge-page .paper-strip h2{width:100%;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
-html.challenge-page main.wrap{padding-bottom:calc(var(--dock-h, 56px) + env(safe-area-inset-bottom, 0px) + 1rem)}
 html.challenge-page .stretch-clock,
 html.challenge-page .paper-meta{margin:0;font:600 15px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)}
 html.challenge-page .paper-only{margin:0;font:600 15px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
@@ -408,7 +406,6 @@ html[data-theme].challenge-page .paper-meta .num-down{color:var(--stk-loss) !imp
   html.challenge-page .challenge-fold[open] .stretch-scale,
   html.challenge-page .challenge-fold[open] .stretch-stats small{display:block}
 }
-html.crypto-page main.wrap{padding-bottom:calc(var(--dock-h, 56px) + env(safe-area-inset-bottom, 0px) + 1rem)}
 html.crypto-page .crypto-stale{
   margin:0 0 8px;padding:10px 12px;border-radius:12px;
   background:var(--warning-bg,#fef3c7);color:var(--warning-ink,#78350f);

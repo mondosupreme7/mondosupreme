@@ -507,16 +507,17 @@ html[data-theme] .thin-warn{background:transparent!important;color:var(--stk-los
 html[data-theme] .thin-row,html[data-theme] .thin-row .research-name,html[data-theme] .thin-row .research-meta{color:var(--ink)!important;background:transparent!important}
 html[data-theme="retro"] .thin-warn{border-radius:0;background:transparent!important;color:#800000!important}
 html[data-theme] .size-helper input{background:var(--surface)!important;color:var(--ink)!important;font-size:max(1rem,1em)}
-/* Phone clearance is a fixed nav and dock. Viewport units and the keyboard inset are not part of it. */
+/* Phone clearance is a fixed nav and dock. Viewport units and the keyboard inset are not part of it.
+   --dock-h is the dock's used height. The home-indicator inset is separate, so the end of the page clears both. */
 @media (max-width:900px){
   html:not(.cinder-live),
   body:not(.cinder-live){
     scroll-padding-top:calc(var(--nav-h, 48px) + 16px);
-    scroll-padding-bottom:calc(var(--dock-h, 56px) + 32px)
+    scroll-padding-bottom:calc(var(--dock-h, 56px) + env(safe-area-inset-bottom, 0px) + 16px)
   }
   html:not(.cinder-live) body:not(.cinder-live){
     padding-top:calc(var(--nav-h, 48px) + var(--safe-top, 0px));
-    padding-bottom:calc(var(--dock-h, 56px) + 32px)
+    padding-bottom:calc(var(--dock-h, 56px) + env(safe-area-inset-bottom, 0px) + 16px)
   }
   input,textarea,select,button,.btn{
     scroll-margin-top:12px;
