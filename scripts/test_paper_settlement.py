@@ -1047,13 +1047,16 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(book["balances"]["cash"], 1000)
         self.assertEqual(book["balances"]["cashReserved"], 0)
         self.assertEqual(book["balances"]["openRiskUsd"], 0)
-        # Later sessions append marks. The restart stays in the book, and it is not the last event once a session mark follows it.
+        # Later sessions append marks. The reset stays in the book, and it is not the last event once a session mark follows it.
         event_types = types(book)
         self.assertEqual(event_types[:2], ["account_opened", "order_placed"])
         self.assertGreaterEqual(len(event_types), 3)
-        self.assertEqual(event_types[-1], "stretch_goal_reset")
         self.assertIn("stretch_goal_restarted", event_types)
-        self.assertEqual(set(event_types[2:-1]), {"mark", "expiry", "stretch_goal_restarted"})
+        self.assertIn("stretch_goal_reset", event_types)
+        reset_at = event_types.index("stretch_goal_reset")
+        self.assertEqual(set(event_types[2:reset_at]), {"mark", "expiry", "stretch_goal_restarted"})
+        self.assertTrue(all(kind == "mark" for kind in event_types[reset_at + 1:]))
+        self.assertIn(event_types[-1], ("mark", "stretch_goal_reset"))
         self.assertNotIn("fill", event_types)
         marks = [event["session"] for event in book["events"] if event.get("type") == "mark"]
         self.assertIn("2026-11-17", marks)
