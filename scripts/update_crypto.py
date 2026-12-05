@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Refresh the paper crypto watchlist from the latest 00:00 UTC close.
 
-Paper book only. This does not place an order and it is not advice. Quotes are
-public daily history: the Yahoo chart for BTC-USD, ETH-USD, SOL-USD, XRP-USD,
-ADA-USD, and DOGE-USD, and the CoinGecko market chart for shiba-inu and
-canton-network. If Yahoo is still unusable after its retries, those six coins
-try that same public CoinGecko chart. Shiba Inu keeps CoinGecko's full decimal.
-The job writes price, 30-day change, percent versus the 200-day, the 200-day,
-and the note. It also writes updatedAt and the status line. Sleeve and rules
-are left as stored. A failed or incomplete quote leaves the file untouched.
-No partial book and no stand-in price.
+Paper book only. This does not place an order and it is not advice. Closes
+are read from Alpaca's crypto bars when the market-data keys are set, then
+from the Yahoo chart for BTC-USD, ETH-USD, SOL-USD, XRP-USD, ADA-USD, and
+DOGE-USD, then from the CoinGecko market chart. Shiba Inu and Canton stay on
+CoinGecko when Alpaca has no completed close. The $20M volume gate stays on
+Yahoo or CoinGecko volume; Alpaca's venue volume is not used for that gate.
+Shiba Inu keeps the source's full decimal. The job writes price, 30-day
+change, percent versus the 200-day, the 200-day, and the note. It also writes
+updatedAt and the status line. Sleeve and rules are left as stored. A failed
+or incomplete quote leaves the file untouched. No partial book and no
+stand-in price.
 """
 
 from __future__ import annotations
@@ -563,31 +565,71 @@ def load_mark(opener, url, parse, now, pause, attempts, rng):
     return run_retries(operation, pause, attempts=attempts, rng=rng)
 
 
+def public_error(error):
+    import alpaca_data
+    return alpaca_data.redact(str(error).splitlines()[0][:200])
+
+
+def apply_alpaca_closes(symbol, mark, closes):
+    """Use Alpaca's completed closes with the fallback's volume.
+
+    A shorter Alpaca series is discarded so a missing UTC day cannot shrink
+    the 200-day. Alpaca's own volume is never the volume gate.
+    """
+    if not closes:
+        return mark
+    if len(closes) < len(mark["closes"]):
+        print(
+            symbol + " Alpaca close series is shorter than the fallback. Using fallback closes.",
+            flush=True,
+        )
+        return mark
+    return {"closes": closes, "volume": mark["volume"]}
+
+
+def _alpaca_closes(symbol):
+    import alpaca_data
+
+    if not alpaca_data.configured():
+        return None
+    if alpaca_data.crypto_missing(symbol):
+        print(symbol + " Alpaca had no completed close. Trying the next source.", flush=True)
+        return None
+    return alpaca_data.cached_crypto_closes(symbol)
+
+
 def fetch_symbol(symbol, now, opener, pause, rng):
     venue, market, _full = SOURCE_BY_SYMBOL[symbol]
+    alpaca_closes = _alpaca_closes(symbol)
     if venue != "yahoo":
         url = GECKO.format(coin=urllib.parse.quote(market, safe=""))
-        return load_mark(opener, url, parse_gecko, now, pause, ATTEMPTS, rng)
+        mark = load_mark(opener, url, parse_gecko, now, pause, ATTEMPTS, rng)
+        return apply_alpaca_closes(symbol, mark, alpaca_closes)
     url = YAHOO.format(symbol=urllib.parse.quote(market, safe=""))
     try:
-        return load_mark(opener, url, parse_yahoo, now, pause, ATTEMPTS, rng)
+        mark = load_mark(opener, url, parse_yahoo, now, pause, ATTEMPTS, rng)
     except RefreshError as yahoo_error:
         coin = YAHOO_GECKO.get(symbol)
         if not coin:
             raise
-        print(symbol + " Yahoo failed (" + str(yahoo_error) + "). Trying CoinGecko.", flush=True)
+        print(symbol + " Yahoo failed (" + public_error(yahoo_error) + "). Trying CoinGecko.", flush=True)
         gecko_url = GECKO.format(coin=urllib.parse.quote(coin, safe=""))
         try:
-            return load_mark(opener, gecko_url, parse_gecko, now, pause, FALLBACK_ATTEMPTS, rng)
+            mark = load_mark(opener, gecko_url, parse_gecko, now, pause, FALLBACK_ATTEMPTS, rng)
         except RefreshError as gecko_error:
             raise RefreshError(
                 str(yahoo_error) + "; CoinGecko fallback failed (" + str(gecko_error) + ")"
             ) from gecko_error
+        return apply_alpaca_closes(symbol, mark, alpaca_closes)
+    return apply_alpaca_closes(symbol, mark, alpaca_closes)
 
 
 def fetch_marks(symbols, now, opener=None, pause=time.sleep, rng=None):
+    import alpaca_data
+
     opener = opener or urllib.request.build_opener()
     rng = rng or random
+    alpaca_data.prefetch_crypto(symbols, now, opener, pause, rng)
     marks = {}
     for index, symbol in enumerate(symbols):
         if index:
@@ -750,7 +792,7 @@ def main(argv=None, *, opener=None, pause=None, rng=None):
     try:
         return refresh_path(Path(args.file), now, fetch)
     except (OSError, json.JSONDecodeError, RefreshError, ArithmeticError) as error:
-        print("Crypto refresh failed (" + str(error).splitlines()[0][:200] + "). File not written.")
+        print("Crypto refresh failed (" + public_error(error) + "). File not written.")
         return 1
 
 

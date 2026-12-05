@@ -5,7 +5,10 @@ The universe is US common stocks listed on Nasdaq, the NYSE, and NYSE American,
 taken from the Nasdaq Trader symbol directories. ETFs, ETNs, warrants, units,
 rights, preferreds, and test issues are left out. RCL is left out on purpose.
 The list is written to scripts/universe.json.
-RCL is left out on purpose. Daily bars come from Yahoo's public chart endpoint.
+RCL is left out on purpose. Daily opens, highs, lows, and closes come from
+Alpaca's IEX feed when it returns a bar, and otherwise from Yahoo's public
+chart. Average dollar volume, relative volume, and the thin-volume gates stay
+on Yahoo volume. IEX volume is not substituted for those gates.
 The published file keeps a wide oversold research list. Only names that pass the
 hard swing gates are swing candidates, and only those can be journaled.
 Names under $3 or under $2 million of average daily dollar volume stay off that
@@ -1909,8 +1912,7 @@ def build_copy(row, facts):
     return row
 
 
-def fetch_bars(symbol, gate, opener, span="2y", min_bars=60, allow_etf=False):
-    gate.wait()
+def _yahoo_bars(symbol, opener, span, min_bars, allow_etf):
     url = (
         "https://query1.finance.yahoo.com/v8/finance/chart/"
         + urllib.parse.quote(symbol)
@@ -1957,12 +1959,73 @@ def fetch_bars(symbol, gate, opener, span="2y", min_bars=60, allow_etf=False):
     return bars, " ".join(name.split())[:64], exchange[:24]
 
 
+_alpaca_price_only_logged = False
+
+
+def _note_alpaca_price_only():
+    global _alpaca_price_only_logged
+    if _alpaca_price_only_logged:
+        return
+    _alpaca_price_only_logged = True
+    print("Yahoo chart unavailable. Using Alpaca closes. IEX volume was not used.", flush=True)
+
+
+def _prefetch_daily(symbols, span):
+    import alpaca_data
+
+    if not symbols:
+        return
+    alpaca_data.prefetch_stock_daily(symbols, span)
+
+
+def _cached_alpaca_daily(symbol, span):
+    import alpaca_data
+
+    if not alpaca_data.configured():
+        return []
+    found = alpaca_data.stock_bars(symbol, span)
+    if found is None:
+        alpaca_data.prefetch_stock_daily([symbol], span)
+        found = alpaca_data.stock_bars(symbol, span)
+    return found or []
+
+
+def fetch_bars(symbol, gate, opener, span="2y", min_bars=60, allow_etf=False, price_only=False):
+    import alpaca_data
+
+    cached = _cached_alpaca_daily(symbol, span)
+    gate.wait()
+    yahoo_bars = None
+    name = symbol
+    exchange = ""
+    yahoo_error = None
+    try:
+        yahoo_bars, name, exchange = _yahoo_bars(symbol, opener, span, min_bars, allow_etf)
+    except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, KeyError, ValueError) as error:
+        yahoo_error = error
+    try:
+        bars = alpaca_data.combine_daily(
+            yahoo_bars,
+            cached,
+            price_only=price_only,
+            min_bars=min_bars,
+        )
+    except RuntimeError:
+        if yahoo_error is not None:
+            raise yahoo_error
+        raise
+    if yahoo_bars is None:
+        _note_alpaca_price_only()
+    return bars, name, exchange
+
+
 def fetch_chart(symbol, gate, opener):
     bars, name, exchange = fetch_bars(symbol, gate, opener, "2y", int(swing_param("liquidity.minBars", 60)))
     return analyze(symbol, bars, name, exchange)
 
 
 def scan_once(symbols, gap):
+    _prefetch_daily(symbols, "2y")
     gate = Gate(gap)
     local = threading.local()
     rows = []
@@ -2127,7 +2190,11 @@ def write_doc(rows, fetched_at, universe_count, priced, candidates, market=None,
     if regime is not None:
         document["regime"] = regime
     document["source"] = (
-        "Yahoo Finance public daily chart API (https://query1.finance.yahoo.com/v8/finance/chart). "
+        "Daily opens, highs, lows, and closes come from Alpaca market data "
+        "(IEX feed, https://data.alpaca.markets/v2/stocks/bars) when that source returns a bar, "
+        "otherwise Yahoo Finance public daily chart API (https://query1.finance.yahoo.com/v8/finance/chart). "
+        "Average dollar volume, relative volume, and thin-volume filters stay on Yahoo volume "
+        "because IEX volume is not the consolidated volume those gates were set with. "
         "Fundamentals come from Yahoo quoteSummary (summaryProfile, summaryDetail, financialData, "
         "defaultKeyStatistics, calendarEvents) when the public crumb is available, otherwise from "
         "Nasdaq's public quote, financials, analyst target, ratings, and earnings calendar "
@@ -3121,7 +3188,8 @@ def evaluate_picks(bars_by_symbol, document=None, save=True):
     return document
 
 
-def pull_bars(symbols, span, min_bars, allow_etf=False):
+def pull_bars(symbols, span, min_bars, allow_etf=False, price_only=False):
+    _prefetch_daily(symbols, span)
     gate = Gate(CHART_GAP)
     local = threading.local()
     found = {}
@@ -3134,7 +3202,9 @@ def pull_bars(symbols, span, min_bars, allow_etf=False):
         return local.opener
 
     def one(symbol):
-        bars, _name, _exchange = fetch_bars(symbol, gate, opener_for(), span, min_bars, allow_etf=allow_etf)
+        bars, _name, _exchange = fetch_bars(
+            symbol, gate, opener_for(), span, min_bars, allow_etf=allow_etf, price_only=price_only
+        )
         return bars
 
     with ThreadPoolExecutor(max_workers=CHART_WORKERS) as pool:
@@ -3176,7 +3246,7 @@ def market_from_bars(bars):
 
 def load_spy_bars():
     try:
-        found, _failures = pull_bars(["SPY"], "2y", 200, allow_etf=True)
+        found, _failures = pull_bars(["SPY"], "2y", 200, allow_etf=True, price_only=True)
     except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError):
         return []
     bars = found.get("SPY") or []
@@ -3287,8 +3357,8 @@ def refresh_published_quotes():
     published = [row.get("symbol") for row in stocks if row.get("symbol")]
     light = [symbol for symbol in published if symbol not in open_symbols]
     print("Refreshing " + str(len(light)) + " quotes and " + str(len(open_symbols)) + " open picks.", flush=True)
-    light_bars, light_failures = pull_bars(light, "5d", 2) if light else ({}, [])
-    open_bars, open_failures = pull_bars(open_symbols, "6mo", 5) if open_symbols else ({}, [])
+    light_bars, light_failures = pull_bars(light, "5d", 2, price_only=True) if light else ({}, [])
+    open_bars, open_failures = pull_bars(open_symbols, "6mo", 5, price_only=True) if open_symbols else ({}, [])
     updated = 0
     by_symbol = {row.get("symbol"): row for row in stocks}
     for symbol, bars in light_bars.items():

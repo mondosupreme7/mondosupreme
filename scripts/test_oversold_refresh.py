@@ -213,6 +213,8 @@ class WorkflowScheduleTest(unittest.TestCase):
         code_paths = [
             "scripts/update-oversold-stocks.py",
             "scripts/test_oversold_refresh.py",
+            "scripts/test_alpaca_prices.py",
+            "scripts/alpaca_data.py",
             ".github/workflows/stock-screener.yml",
             "scripts/screener_run_flags.py",
         ]

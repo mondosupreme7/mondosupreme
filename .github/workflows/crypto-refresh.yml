@@ -16,6 +16,8 @@ on:
     paths:
       - scripts/update_crypto.py
       - scripts/test_crypto_refresh.py
+      - scripts/test_alpaca_prices.py
+      - scripts/alpaca_data.py
       - .github/workflows/crypto-refresh.yml
       - stocks/crypto.json
   schedule:
@@ -41,6 +43,9 @@ jobs:
       - name: Test the buy feed
         run: python3 -m unittest scripts/test_buys_feed.py
 
+      - name: Test Alpaca price fallback
+        run: python3 -m unittest scripts/test_alpaca_prices.py
+
   refresh:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -63,6 +68,10 @@ jobs:
           persist-credentials: true
 
       - name: Refresh the paper watchlist
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
         run: python3 scripts/update_crypto.py
 
       - name: Commit watchlist

@@ -1,6 +1,7 @@
 name: Paper day-trade book
 
-# Paper only. No broker, no orders, no secrets. The job simulates the $1,000
+# Paper only. No broker and no orders. The paper step may read market-data
+# keys; it never places an order. The job simulates the $1,000
 # day-trade book and republishes stocks/day-trade/book.json.
 # Schedules are UTC and cover both EST and EDT. Minutes are odd and off the
 # quarter hour. The old 7/22/37/52 block from 13:00 through 20:59 UTC stayed
@@ -99,6 +100,9 @@ jobs:
       - name: Test the buy feed
         run: python3 -m unittest scripts/test_buys_feed.py
 
+      - name: Test Alpaca price fallback
+        run: python3 -m unittest scripts/test_alpaca_prices.py
+
   trade:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
@@ -120,6 +124,9 @@ jobs:
           DT_STEP: ${{ github.event.inputs.step || 'auto' }}
           DT_REVIEW_DATE: ${{ github.event.inputs.review_date || '' }}
           TZ: America/New_York
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
         run: python3 stocks/day-trade/engine/scripts/run.py
 
       - name: Commit the book

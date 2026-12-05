@@ -21,6 +21,8 @@ on:
     paths:
       - scripts/update-oversold-stocks.py
       - scripts/test_oversold_refresh.py
+      - scripts/test_alpaca_prices.py
+      - scripts/alpaca_data.py
       - .github/workflows/stock-screener.yml
       - scripts/screener_run_flags.py
   push:
@@ -28,6 +30,8 @@ on:
     paths:
       - scripts/update-oversold-stocks.py
       - scripts/test_oversold_refresh.py
+      - scripts/test_alpaca_prices.py
+      - scripts/alpaca_data.py
       - .github/workflows/stock-screener.yml
       - scripts/screener_run_flags.py
       - stocks/.rerun/screener
@@ -62,6 +66,9 @@ jobs:
       - name: Test close scan and regime refresh
         run: python3 -m unittest scripts/test_oversold_refresh.py
 
+      - name: Test Alpaca price fallback
+        run: python3 -m unittest scripts/test_alpaca_prices.py
+
   update:
     needs: test
     if: github.event_name != 'pull_request'
@@ -91,6 +98,9 @@ jobs:
           STOCKS_AFTER_CLOSE: ${{ steps.flags.outputs.after_close }}
           STOCKS_REFRESH_UNIVERSE: ${{ steps.flags.outputs.refresh_universe }}
           STOCKS_UNIVERSE_ONLY: ${{ steps.flags.outputs.universe_only }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
         run: python3 scripts/update-oversold-stocks.py
 
       - name: Commit snapshot

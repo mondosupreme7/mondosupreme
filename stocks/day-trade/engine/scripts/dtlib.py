@@ -1,6 +1,11 @@
 """Shared helpers for the PAPER-ONLY day-trade book. No live orders, no broker, no money.
-Informational only, not financial advice. Data: public Yahoo chart/screener endpoints via curl."""
-import json, os, re, subprocess, time
+Informational only, not financial advice. Prices: Alpaca IEX bars, then Yahoo.
+RVOL, ADV, and VWAP weights stay on Yahoo volume. The screener list stays on Yahoo."""
+import json, os, re, subprocess, sys, time
+
+_SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "scripts"))
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
 from datetime import datetime, date, timedelta, time as dtime
 from zoneinfo import ZoneInfo
 
@@ -154,7 +159,7 @@ def curl_json(url, tries=4):
     raise DataError(f"fetch failed: {last}")
 
 
-def chart(sym, interval="1m", rng="1d", prepost=False):
+def _yahoo_chart(sym, interval="1m", rng="1d", prepost=False):
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval={interval}&range={rng}"
            f"&includePrePost={'true' if prepost else 'false'}")
     j = curl_json(url)
@@ -170,6 +175,35 @@ def chart(sym, interval="1m", rng="1d", prepost=False):
             continue
         bars.append(dict(t=ts, dt=datetime.fromtimestamp(ts, ET), o=o, h=h, l=l, c=c, v=v or 0))
     return r["meta"], bars
+
+
+def chart(sym, interval="1m", rng="1d", prepost=False, *, yahoo_fetch=None, opener=None, pause=None, random_rng=None):
+    """Alpaca OHLC over Yahoo volume. Yahoo's full bar is the fallback.
+
+    IEX volume is not written onto the bar. If Yahoo has no volume to keep,
+    this raises and does not return an IEX-volume series.
+    """
+    import alpaca_data
+
+    alpaca_bars = None
+    if alpaca_data.enabled():
+        try:
+            alpaca_bars = alpaca_data.trade_bars(
+                sym, interval, rng, opener=opener, pause=pause, rng=random_rng,
+            )
+        except alpaca_data.AlpacaError as error:
+            print(f"{sym} Alpaca failed ({error}). Using Yahoo.", flush=True)
+            alpaca_bars = None
+    fetch = yahoo_fetch or _yahoo_chart
+    try:
+        meta, bars = fetch(sym, interval, rng, prepost)
+    except DataError:
+        if alpaca_bars:
+            print(f"{sym} Yahoo volume unavailable; not using IEX volume.", flush=True)
+        raise
+    if alpaca_bars:
+        bars = alpaca_data.overlay_trade_bars(bars, alpaca_bars, daily=(interval == "1d"))
+    return meta, bars
 
 
 def screener(scr, count=100):
