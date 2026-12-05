@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T02:58:27Z",
+  "updated": "2026-12-05T04:30:40Z",
   "sources": [
     "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
@@ -8,10 +8,10 @@
     "RCL"
   ],
   "counts": {
-    "nasdaq": 3046,
-    "nyse": 1813,
+    "nasdaq": 3047,
+    "nyse": 1811,
     "amex": 236,
-    "union": 5095
+    "union": 5094
   },
   "symbols": [
     "A",
@@ -161,7 +161,6 @@
     "AHMA",
     "AHR",
     "AHRT",
-    "AHT",
     "AI",
     "AIAI",
     "AIB",
@@ -912,7 +911,6 @@
     "CCEL",
     "CCEP",
     "CCG",
-    "CCHH",
     "CCI",
     "CCJ",
     "CCK",
@@ -1725,6 +1723,7 @@
     "FDMT",
     "FDS",
     "FDSB",
+    "FDVS",
     "FDX",
     "FDXF",
     "FE",
@@ -2052,7 +2051,6 @@
     "GPGI",
     "GPI",
     "GPK",
-    "GPMT",
     "GPN",
     "GPOR",
     "GPRE",
@@ -3264,6 +3262,7 @@
     "NTCL",
     "NTCT",
     "NTGR",
+    "NTH",
     "NTHI",
     "NTIC",
     "NTIP",
@@ -3428,6 +3427,7 @@
     "OPK",
     "OPLN",
     "OPNW",
+    "OPRA",
     "OPRT",
     "OPRX",
     "OPTH",
@@ -4148,7 +4148,6 @@
     "SINT",
     "SION",
     "SIRI",
-    "SITC",
     "SITE",
     "SITM",
     "SJ",
