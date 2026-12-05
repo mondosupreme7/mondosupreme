@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "disclaimer": "Paper only. Shadow measurement from 5-minute bars. Not a live rule, not a backtest claim, and not financial advice.",
+ "barSize": "5m",
+ "slippagePerSide": 0.0005,
+ "signals": [],
+ "summary": {
+  "byVariant": {
+   "gap_rvol": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "gap_rvol",
+    "meetsPromotionBar": false
+   },
+   "risk_cap": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "risk_cap",
+    "meetsPromotionBar": false
+   },
+   "max_positions": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "max_positions",
+    "meetsPromotionBar": false
+   },
+   "regime": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "regime",
+    "meetsPromotionBar": false
+   },
+   "or_width": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "or_width",
+    "meetsPromotionBar": false
+   },
+   "blackout": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "blackout",
+    "meetsPromotionBar": false
+   },
+   "day_stop": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "day_stop",
+    "meetsPromotionBar": false
+   },
+   "no_cap": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "no_cap",
+    "meetsPromotionBar": false
+   },
+   "vwap_reclaim": {
+    "count": 0,
+    "meanR": null,
+    "ci95": null,
+    "ciLow": null,
+    "variant": "vwap_reclaim",
+    "meetsPromotionBar": false
+   }
+  },
+  "promotion": {
+   "minSignals": 60,
+   "ciLowAbove": 0,
+   "promoted": [],
+   "rule": "Nothing is promoted to a live rule until a variant has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. This record does not promote anything."
+  }
+ }
+}

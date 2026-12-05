@@ -516,7 +516,7 @@ html[data-theme] .size-helper input{background:var(--surface)!important;color:va
   }
   html:not(.cinder-live) body:not(.cinder-live){
     padding-top:calc(var(--nav-h, 48px) + var(--safe-top, 0px));
-    padding-bottom:calc(var(--dock-h, 56px) + 32px)
+    padding-bottom:0
   }
   input,textarea,select,button,.btn{
     scroll-margin-top:12px;

@@ -112,12 +112,14 @@
   function staleCopy(data) {
     if (!data || typeof data !== 'object') return '';
     if (typeof data.warning === 'string' && data.warning.trim()) return data.warning.trim();
-    if (data.stale === true || /429|stale/i.test(String(data.status || ''))) {
-      return 'Prices may be stale. The last refresh did not finish. A quote source can return HTTP 429.';
+    if (data.stale === true || /429|rate-?limit/i.test(String(data.status || ''))) {
+      return 'Prices may be stale. The last refresh did not finish. A quote source returned HTTP 429.';
     }
     var date = new Date(data.updatedAt);
     if (!isNaN(date.getTime()) && Date.now() - date.getTime() > 36 * 60 * 60 * 1000) {
-      return 'Prices may be stale. The last refresh did not finish. A quote source can return HTTP 429.';
+      var mins = Math.max(1, Math.round((Date.now() - date.getTime()) / 60000));
+      var when = updatedLabel(data.updatedAt).replace(/^Updated\s+/, '');
+      return 'Prices may be stale. Last refresh was ' + mins + ' min ago, ' + when + '.';
     }
     return '';
   }
