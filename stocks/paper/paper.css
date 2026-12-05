@@ -356,3 +356,6 @@ html[data-theme] .paper-dl .is-down{
   .paper-log .num-up,.stretch-goal .num-up{color:LinkText !important}
   .paper-log .num-down,.stretch-goal .num-down{color:CanvasText !important}
 }
+.paper-stat b,.paper-eq,.paper-pace,.paper-line,.paper-dl dd{font-variant-numeric:tabular-nums lining-nums}
+html[data-theme] :is(.num-up,.tick.up,.delta.up,.watch-up,.is-up){color:var(--stk-gain)!important;background:transparent!important}
+html[data-theme] :is(.num-down,.tick.down,.delta.down,.watch-down,.is-down){color:var(--stk-loss)!important;background:transparent!important}
