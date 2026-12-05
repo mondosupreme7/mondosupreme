@@ -1034,6 +1034,43 @@
     return rows;
   }
 
+  /* Expired-order ledger rows are recognized only from fields already on the
+     entry: type expiry/expired, status expired, or a non-empty expiredOn.
+     A placement line or a daily mark stays in the main ledger. */
+  function isExpiredLedgerEntry(event) {
+    if (!event || typeof event !== 'object') return false;
+    var type = String(event.type || '').toLowerCase();
+    if (type === 'expiry' || type === 'expired') return true;
+    var status = String(event.status || '').toLowerCase();
+    if (status === 'expired') return true;
+    return event.expiredOn != null && String(event.expiredOn).trim() !== '';
+  }
+
+  function partitionLedger(events) {
+    if (!Array.isArray(events)) return null;
+    var main = [];
+    var expired = [];
+    events.forEach(function (event) {
+      if (isExpiredLedgerEntry(event)) expired.push(event);
+      else main.push(event);
+    });
+    return { main: main, expired: expired };
+  }
+
+  function ledgerHeading(events) {
+    var parts = partitionLedger(events);
+    if (!parts) return 'Ledger';
+    var count = parts.main.length;
+    return 'Ledger (' + count + (count === 1 ? ' entry)' : ' entries)');
+  }
+
+  function expiredOrderHeading(events) {
+    var parts = partitionLedger(events);
+    if (!parts || !parts.expired.length) return '';
+    var count = parts.expired.length;
+    return (count === 1 ? 'Expired order' : 'Expired orders') + ' (' + count + ')';
+  }
+
   var root = typeof globalThis !== 'undefined' ? globalThis : this;
   root.PAPER_LEDGER = {
     summarize: summarize,
@@ -1063,6 +1100,9 @@
     formatMultiple: formatMultiple,
     formatGainPct: formatGainPct,
     tradeLogRows: tradeLogRows,
+    isExpiredLedgerEntry: isExpiredLedgerEntry,
+    ledgerHeading: ledgerHeading,
+    expiredOrderHeading: expiredOrderHeading,
     paperRiskBand: paperRiskBand,
     swingStrength: swingStrength,
     sizePaperOrder: sizePaperOrder,
@@ -1628,6 +1668,19 @@
     }
   }
 
+  function renderEventItem(event) {
+    var record = event && typeof event === 'object' ? event : {};
+    var item = el('li');
+    item.appendChild(timeNode(record.at));
+    var detail = el('p', '', record.detail || record.type || '');
+    if (record.symbol && String(record.detail || '').indexOf(record.symbol) === -1) {
+      var name = el('b', '', record.symbol + ' ');
+      detail.insertBefore(name, detail.firstChild);
+    }
+    item.appendChild(detail);
+    return item;
+  }
+
   function renderBook(book, mount) {
     mount.setAttribute('aria-busy', 'false');
     var summary = summarize(book);
@@ -1696,21 +1749,29 @@
 
     var events = el('section', 'paper-section');
     events.id = 'paperEvents';
-    events.appendChild(el('h2', '', 'Ledger'));
+    var parts = partitionLedger(book && book.events);
+    var ledger = el('details', 'paper-ledger');
+    ledger.appendChild(el('summary', '', parts ? ledgerHeading(book.events) : 'Ledger'));
     var list = el('ol', 'paper-events');
-    (Array.isArray(book.events) ? book.events : []).forEach(function (event) {
-      var item = el('li');
-      item.appendChild(timeNode(event.at));
-      var detail = el('p', '', event.detail || event.type || '');
-      if (event.symbol && String(event.detail || '').indexOf(event.symbol) === -1) {
-        var name = el('b', '', event.symbol + ' ');
-        detail.insertBefore(name, detail.firstChild);
-      }
-      item.appendChild(detail);
-      list.appendChild(item);
+    (parts ? parts.main : []).forEach(function (event) {
+      list.appendChild(renderEventItem(event));
     });
-    if (!list.childNodes.length) list.appendChild(el('li', '', 'No ledger events yet.'));
-    events.appendChild(list);
+    if (!list.childNodes.length) {
+      list.appendChild(el('li', '', parts && book.events.length ? 'No other ledger entries.' : 'No ledger events yet.'));
+    }
+    ledger.appendChild(list);
+    events.appendChild(ledger);
+    var expiredLabel = parts ? expiredOrderHeading(book.events) : '';
+    if (expiredLabel) {
+      var expired = el('details', 'paper-ledger');
+      expired.appendChild(el('summary', '', expiredLabel));
+      var expiredList = el('ol', 'paper-events');
+      parts.expired.forEach(function (event) {
+        expiredList.appendChild(renderEventItem(event));
+      });
+      expired.appendChild(expiredList);
+      events.appendChild(expired);
+    }
     mount.appendChild(events);
 
     var skipped = Array.isArray(book.skippedFromJournal) ? book.skippedFromJournal : [];

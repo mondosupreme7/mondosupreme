@@ -205,11 +205,62 @@ assert.match(paperPage, /src="paper\.js\?v=\d+"/);
 assert.equal(paperPage.includes('by Dec 11, 2026'), false);
 assert.equal(paperPage.includes('on Nov 12, 2026 to'), false);
 
+const ledgerMarkup = paperPage.match(/<details class="paper-ledger"[^>]*>[\s\S]*?<\/details>/);
+assert.ok(ledgerMarkup, 'paper page ledger is a details element');
+assert.equal(/\sopen(\s|=|>)/.test(ledgerMarkup[0]), false);
+assert.match(ledgerMarkup[0], /<summary>Ledger<\/summary>/);
+assert.equal((paperPage.match(/class="paper-ledger"/g) || []).length, 1);
+assert.equal(paperPage.includes('Expired orders ('), false);
+assert.equal(paperPage.includes('Expired order ('), false);
+
+const paperCss = readFileSync(resolve(root, 'stocks/paper/paper.css'), 'utf8');
+assert.match(paperCss, /\.paper-ledger summary\{[\s\S]*?min-height:44px/);
+assert.match(paperCss, /\.paper-ledger summary:focus-visible\{outline:2px solid var\(--focus/);
+assert.match(paperCss, /@media \(prefers-reduced-motion: reduce\)\{[\s\S]*?\.paper-ledger/);
+
+const expired = ledger.events.filter((event) => paper.isExpiredLedgerEntry(event));
+const kept = ledger.events.filter((event) => !paper.isExpiredLedgerEntry(event));
+assert.equal(expired.length + kept.length, ledger.events.length);
+assert.ok(expired.some((event) => event.symbol === 'ZD' && event.type === 'expiry'));
+assert.equal(
+  paper.ledgerHeading(ledger.events),
+  'Ledger (' + kept.length + (kept.length === 1 ? ' entry)' : ' entries') + ')'
+);
+assert.equal(
+  paper.expiredOrderHeading(ledger.events),
+  (expired.length === 1 ? 'Expired order' : 'Expired orders') + ' (' + expired.length + ')'
+);
+assert.equal(paper.ledgerHeading([{ type: 'fill', symbol: 'AAA' }]), 'Ledger (1 entry)');
+assert.equal(paper.ledgerHeading([{ type: 'expiry' }, { type: 'mark' }]), 'Ledger (1 entry)');
+assert.equal(paper.expiredOrderHeading([
+  { type: 'expiry', symbol: 'ZD' },
+  { status: 'expired', expiredOn: '2026-11-17' }
+]), 'Expired orders (2)');
+assert.equal(paper.ledgerHeading([]), 'Ledger (0 entries)');
+assert.equal(paper.expiredOrderHeading([]), '');
+assert.equal(paper.ledgerHeading(null), 'Ledger');
+assert.equal(paper.expiredOrderHeading(undefined), '');
+assert.equal(paper.isExpiredLedgerEntry({ type: 'order_placed', symbol: 'ZD' }), false);
+assert.equal(paper.isExpiredLedgerEntry({ type: 'mark', detail: 'ZD expired unfilled' }), false);
+assert.equal(paper.isExpiredLedgerEntry({ type: 'EXPIRY' }), true);
+assert.equal(paper.isExpiredLedgerEntry({ status: 'Expired' }), true);
+assert.equal(paper.isExpiredLedgerEntry({ expiredOn: '2026-11-17' }), true);
+assert.equal(paper.isExpiredLedgerEntry({ expiredOn: '  ' }), false);
+
 const paperSource = readFileSync(resolve(root, 'stocks/paper/paper.js'), 'utf8');
 assert.equal(paperSource.includes('Nov 12, 2026'), false);
 assert.equal(paperSource.includes('Dec 11, 2026'), false);
 assert.equal(paperSource.includes('Dec 12, 2026'), false);
 assert.match(paperSource, /formatDay\(spec\.targetDate\)/);
+assert.match(paperSource, /ledgerHeading\(book\.events\)/);
+assert.match(paperSource, /expiredOrderHeading\(book\.events\)/);
+assert.equal(paperSource.includes("el('h2', '', 'Ledger')"), false);
+const ledgerRender = paperSource.slice(
+  paperSource.indexOf("events.id = 'paperEvents'"),
+  paperSource.indexOf('mount.appendChild(events);')
+);
+assert.ok(ledgerRender.includes("el('details', 'paper-ledger')"));
+assert.equal(/\bopen\b/.test(ledgerRender), false);
 
 const rows = paper.tradeLogRows(ledger);
 assert.equal(rows.length, 1);

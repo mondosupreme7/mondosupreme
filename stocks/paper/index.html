@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/shell.css?v=22">
 <link rel="stylesheet" href="../stocks.css?v=26">
 <link rel="stylesheet" href="/readable.css?v=21">
-<link rel="stylesheet" href="paper.css?v=16">
+<link rel="stylesheet" href="paper.css?v=17">
 <link rel="stylesheet" href="../swot.css?v=4">
 </head>
 <body>
@@ -90,12 +90,14 @@
    <h2>Closed trades</h2>
    <p class="paper-lead">No closed trades yet. When a trade ends, it stays here whether it is a winner, a loser, a scratch, a stop, or a target. Each record shows the Eastern time, ticker, side, shares, entry or fill range, stop, target, exit date and price, realized profit or loss in dollars and percent, and running cash after the trade.</p>
   </section>
-  <section class="paper-section">
-   <h2>Ledger</h2>
-   <ol class="paper-events">
-    <li><time datetime="2026-11-10T21:35:01-05:00">Nov 10, 2026, 9:35 PM EST</time><p>Started paper book with $1,000 cash. Goal is $1,000,000 without loosening the swing gates.</p></li>
-    <li><time datetime="2026-11-10T21:35:01-05:00">Nov 10, 2026, 9:35 PM EST</time><p>Working buy limit 5 shares of ZD at 46.65 (zone 46.09–46.65), stop 42.75, target 55.81. First eligible session 2026-11-11. Risk $19.50 (1.95%) if filled at the limit. Older official journal names were not eligible under the current gates and were not taken.</p></li>
-   </ol>
+  <section class="paper-section" id="paperEvents">
+   <details class="paper-ledger">
+    <summary>Ledger</summary>
+    <ol class="paper-events">
+     <li><time datetime="2026-11-10T21:35:01-05:00">Nov 10, 2026, 9:35 PM EST</time><p>Started paper book with $1,000 cash. Goal is $1,000,000 without loosening the swing gates.</p></li>
+     <li><time datetime="2026-11-10T21:35:01-05:00">Nov 10, 2026, 9:35 PM EST</time><p>Working buy limit 5 shares of ZD at 46.65 (zone 46.09–46.65), stop 42.75, target 55.81. First eligible session 2026-11-11. Risk $19.50 (1.95%) if filled at the limit. Older official journal names were not eligible under the current gates and were not taken.</p></li>
+    </ol>
+   </details>
   </section>
  </div>
 </main>
@@ -110,6 +112,6 @@
 <script src="/shell.js?v=26"></script>
 <script src="/backup.js"></script>
 <script src="../swot.js?v=4"></script>
-<script src="paper.js?v=18"></script>
+<script src="paper.js?v=19"></script>
 </body>
 </html>
