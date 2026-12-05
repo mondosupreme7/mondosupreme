@@ -181,7 +181,10 @@ def chart(sym, interval="1m", rng="1d", prepost=False, *, yahoo_fetch=None, open
     """Alpaca OHLC over Yahoo volume. Yahoo's full bar is the fallback.
 
     IEX volume is not written onto the bar. If Yahoo has no volume to keep,
-    this raises and does not return an IEX-volume series.
+    this raises and does not return an IEX-volume series. Daily bars ask for
+    the indicator window (a 20-day average on the 3-month chart, at least
+    ~300 calendar days). Intraday bars stay on this range: a 5-day minute
+    chart is not a year of minutes. run.py reaches prices only through here.
     """
     import alpaca_data
 

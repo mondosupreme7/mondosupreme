@@ -50,9 +50,10 @@ jobs:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    # Eight coins. Each Yahoo retry budget is about 6-8 minutes of waits
-    # (429, 5xx, timeouts, or a chart missing the 00:00 UTC close), then a
-    # short CoinGecko fallback. 15 minutes was shorter than one coin.
+    # Yahoo gets two tries when CoinGecko can answer, then CoinGecko.
+    # Eight tries is only for a source nothing else can replace. A run with
+    # Alpaca closes and a CoinGecko volume should finish in a few minutes.
+    # 120 still covers one symbol that has to spend the last-resort budget.
     timeout-minutes: 120
     concurrency:
       group: crypto-refresh
