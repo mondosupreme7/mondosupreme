@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:01:37Z",
+ "updated": "2026-12-05T03:39:48Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -11,7 +11,7 @@
    "name": "City of Cocoa",
    "url": "https://www.cocoafl.gov/common/modules/iCalendar/iCalendar.aspx?catID=15&feed=calendar",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "City of Cocoa Beach",
@@ -222,20 +222,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "140d870813efe0ae",
-   "title": "HCVMS Hot Cocoa Holidays Moonlight and Music on the Promonade",
-   "start": "2026-12-04T23:00:00Z",
-   "end": "2026-12-05T02:00:00Z",
-   "town": "Cocoa",
-   "venue": "Cocoa Riverfront Park - 401 Riveredge Blvd. Cocoa FL 32922",
-   "category": "Family",
-   "url": "https://www.cocoafl.gov/calendar.aspx?EID=6299",
-   "description": "Get in the holiday spirit with Hot Cocoa Holidays in Cocoa Village, where the streets are adorned with beautiful icicles and there\u2019s something for everyone to enjoy. From live entertainment to giving back, and unique shopping experiences, the holiday season is truly magical here. https://www.cocoafl.gov/calendar.aspx?EID=6299",
-   "source": "City of Cocoa",
-   "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "7560699573bfa3fd",
