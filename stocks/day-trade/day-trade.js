@@ -520,7 +520,6 @@
       renderBlocks(lead, parts.preamble);
       mount.appendChild(lead);
     }
-    var biasOpen = false;
     parts.sections.forEach(function (section) {
       var details = el('details', 'dt-fold');
       var summary = el('summary');
@@ -531,10 +530,6 @@
       var body = el('div', 'dt-md');
       renderBlocks(body, section.lines.join('\n'));
       details.appendChild(body);
-      if (!biasOpen && /^bias\b/i.test(section.title)) {
-        details.open = true;
-        biasOpen = true;
-      }
       mount.appendChild(details);
     });
   }

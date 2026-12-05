@@ -109,6 +109,15 @@
     return cardNode;
   }
 
+  function agePhrase(ms) {
+    var mins = Math.max(1, Math.round(ms / 60000));
+    if (mins < 90) return mins === 1 ? '1 min ago' : mins + ' min ago';
+    var hours = Math.max(1, Math.round(ms / 3600000));
+    if (hours <= 48) return hours === 1 ? '1 hour ago' : hours + ' hours ago';
+    var days = Math.max(1, Math.round(ms / 86400000));
+    return days === 1 ? '1 day ago' : days + ' days ago';
+  }
+
   function staleCopy(data) {
     if (!data || typeof data !== 'object') return '';
     if (typeof data.warning === 'string' && data.warning.trim()) return data.warning.trim();
@@ -117,9 +126,8 @@
     }
     var date = new Date(data.updatedAt);
     if (!isNaN(date.getTime()) && Date.now() - date.getTime() > 36 * 60 * 60 * 1000) {
-      var mins = Math.max(1, Math.round((Date.now() - date.getTime()) / 60000));
       var when = updatedLabel(data.updatedAt).replace(/^Updated\s+/, '');
-      return 'Prices may be stale. Last refresh was ' + mins + ' min ago, ' + when + '.';
+      return 'Prices may be stale. Last refresh was ' + agePhrase(Date.now() - date.getTime()) + ', ' + when + '.';
     }
     return '';
   }
