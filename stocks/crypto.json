@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T22:37:02-05:00",
+  "updatedAt": "2026-12-04T23:59:13-05:00",
   "sleeve": {
     "start": "2026-11-21",
     "equity": 1000,
@@ -20,13 +20,13 @@
     "Daily marks at the 00:00 UTC close."
   ],
   "watchlist": [
-    {"symbol": "BTC", "name": "Bitcoin", "price": 45365.09, "chg30d": -44, "vs200d": -36, "ma200": 71035.36, "note": ""},
-    {"symbol": "ETH", "name": "Ethereum", "price": 1412.19, "chg30d": -42, "vs200d": -32, "ma200": 2085.56, "note": ""},
-    {"symbol": "SOL", "name": "Solana", "price": 57.54, "chg30d": -40, "vs200d": -34, "ma200": 87.07, "note": ""},
-    {"symbol": "XRP", "name": "XRP", "price": 0.7344, "chg30d": -44, "vs200d": -39, "ma200": 1.21, "note": ""},
+    {"symbol": "BTC", "name": "Bitcoin", "price": 45439.05, "chg30d": -44, "vs200d": -36, "ma200": 71026.94, "note": ""},
+    {"symbol": "ETH", "name": "Ethereum", "price": 1412.8, "chg30d": -42, "vs200d": -32, "ma200": 2085.35, "note": ""},
+    {"symbol": "SOL", "name": "Solana", "price": 57.55, "chg30d": -40, "vs200d": -34, "ma200": 87.06, "note": ""},
+    {"symbol": "XRP", "name": "XRP", "price": 0.7346, "chg30d": -44, "vs200d": -39, "ma200": 1.21, "note": ""},
     {"symbol": "ADA", "name": "Cardano", "price": 0.1213, "chg30d": -39, "vs200d": -37, "ma200": 0.1931, "note": ""},
-    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.0469, "chg30d": -39, "vs200d": -41, "ma200": 0.0791, "note": ""},
-    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.0000029484427671155245, "chg30d": -38, "vs200d": -39, "ma200": 0.000004809313996544, "note": ""},
+    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.047, "chg30d": -39, "vs200d": -41, "ma200": 0.0791, "note": ""},
+    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.000002945, "chg30d": -38, "vs200d": -39, "ma200": 0.000004809, "note": ""},
     {"symbol": "CC", "name": "Canton Coin", "price": 0.0645, "chg30d": -35, "vs200d": -45, "ma200": 0.118, "note": "under the $20M volume minimum."}
   ]
 }
