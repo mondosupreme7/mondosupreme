@@ -64,7 +64,7 @@ html[data-theme] .as-of.is-stale{background:var(--warning-bg,#fef3c7)!important;
 .research-card summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:0 0 auto}
 .research-card[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .research-title{flex:1 1 auto;min-width:0;text-wrap:balance}
-.research-count{flex:0 0 auto;white-space:nowrap;min-height:28px;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--surface-2,#f1f5f9);color:var(--ink,#0f172a);border:1px solid var(--line-strong,#64748b);font:700 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.research-count{flex:0 0 auto;white-space:nowrap;min-height:28px;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--surface-2,#f1f5f9);color:var(--ink,#0f172a);border:1px solid var(--line-strong,#64748b);font:700 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums}
 .research-count:empty{display:none}
 html[data-theme="retro"] .research-count{border-radius:0;background:#fff;color:#111827;border:2px solid #000}
 .research-note{margin:0 0 8px;font:600 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
@@ -112,12 +112,12 @@ html[data-theme="retro"] .research-count{border-radius:0;background:#fff;color:#
 .qbadge.is-bounce{background:#ffe14a;color:#111827}
 .qbadge.is-caution{background:#ffcc33;color:#111827;animation:none}
 @keyframes qblink{50%{opacity:.45}}
-.num-down{color:#ff5555}
-.num-up{color:#86efac}
+.num-up,.watch-up,.is-up,.tick.up,.delta.up{color:var(--stk-gain,#166534)}
+.num-down,.watch-down,.is-down,.tick.down,.delta.down{color:var(--stk-loss,#991b1b)}
 .quote-card{margin:12px 0;background:#c0c0c0;color:#111827;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #404040;border-bottom:2px solid #404040;padding:10px 10px 6px}
 .quote-card-bar{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#F1F5F9;color:#0F172A;border-left:3px solid #2563EB;padding:8px 10px 8px 12px;margin:-10px -10px 8px}
 .quote-card-bar h2{margin:0;font:600 16px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0F172A}
-.quote-card canvas{width:100%;height:auto;max-width:100%;background:#020802;border:2px inset #808080;display:block;box-sizing:border-box}
+.quote-card canvas{width:100%;height:clamp(152px,16rem,320px);max-width:100%;background:#020802;border:2px inset #808080;display:block;box-sizing:border-box}
 html[data-theme]:not([data-theme="retro"]) .quote-card canvas{border:1px solid var(--line-strong,#64748b);border-radius:12px}
 .quote-card a{color:#111827}
 .why-box{display:flex;flex-direction:column;gap:8px;margin:0;padding:8px 10px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--surface-2,#f1f5f9);color:var(--ink,#111827)}
@@ -140,7 +140,7 @@ html[data-theme]:not([data-theme="retro"]) .quote-card canvas{border:1px solid v
   font:650 15px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center
 }
 #toast.show{transform:translateX(-50%);opacity:1}
-.watch-list li{display:flex;align-items:center;gap:6px;padding:0;border-top:1px dotted var(--line,#CBD5E1);min-height:44px;min-width:0}
+.watch-list li{display:flex;align-items:center;gap:6px;padding:0;border-top:1px solid var(--line,#e2e8f0);min-height:44px;min-width:0}
 .watch-list li.watch-empty{min-height:0;padding:2px 0 4px;border-top:0;font:600 14px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#1c1917)}
 .watch-list li .watch-meta{flex:1;min-width:0;flex-wrap:wrap;align-items:center;row-gap:0}
 .watch-list .watch-when{flex:1 1 100%}
@@ -150,7 +150,7 @@ html[data-theme]:not([data-theme="retro"]) .quote-card canvas{border:1px solid v
 .watch-list .watch-remove{flex:0 0 auto;min-width:44px;padding:0 10px;white-space:nowrap}
 .watch-meta{display:flex;align-items:baseline;gap:4px;min-width:0;font:600 13px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#1C1917)}
 .watch-when{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.watch-at,.watch-now{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.watch-at,.watch-now{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
 .watch-scan{
   flex:0 0 auto;display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;
   background:var(--surface-2,#f1f5f9);color:var(--ink-muted,#334155);
@@ -158,11 +158,9 @@ html[data-theme]:not([data-theme="retro"]) .quote-card canvas{border:1px solid v
   font:600 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
 }
 .watch-now{margin-left:auto}
-.watch-up{color:var(--stk-gain,#166534)}
-.watch-down{color:var(--stk-loss,#991b1b)}
 .stocks-more{display:block;width:100%;min-height:44px;margin:10px 0 0}
 .swing-watch{
-  margin:0 0 12px;padding:12px;background:var(--surface,#fff);color:var(--ink,#0f172a);
+  margin:0 0 8px;padding:10px 12px;background:var(--surface,#fff);color:var(--ink,#0f172a);
   border:1px solid var(--line,#cbd5e1);border-radius:16px
 }
 .swing-watch h2{margin:0 0 8px;font:650 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
@@ -179,7 +177,7 @@ button.swing-card[hidden]{display:none !important}
 }
 .swing-price,.swing-change{
   flex:none;font:650 15px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-variant-numeric:tabular-nums;color:var(--ink,#0f172a)
+  font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)
 }
 .swing-score{
   flex:none;margin-left:auto;min-width:36px;height:28px;padding:0 8px;border-radius:999px;
@@ -194,7 +192,7 @@ button.swing-card[hidden]{display:none !important}
   font:600 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
 }
 .stocks-more[hidden]{display:none}
-.rules-card{margin:0 0 12px;background:#F1F5F9;color:#0F172A;border:1px solid #E2E8F0;border-radius:14px;padding:0 12px 10px}
+.rules-card{margin:0 0 8px;background:#F1F5F9;color:#0F172A;border:1px solid #E2E8F0;border-radius:14px;padding:0 12px 8px}
 .rules-card summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:8px 12px 8px 14px;background:#F1F5F9;color:#0F172A;border-left:3px solid #2563EB;border-radius:14px 14px 0 0;font:600 18px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .rules-card summary::-webkit-details-marker{display:none}
 .rules-card summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:0 0 auto}
@@ -206,12 +204,12 @@ a.rule-chip{text-decoration:none;color:#111827}
  .quote-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:16px;align-items:start}
  .quote-hero{grid-column:1;grid-row:1;min-width:0}
  .paper-log{grid-column:1;grid-row:2;min-width:0}
- .rules-card{grid-column:2;grid-row:1 / span 3;position:sticky;top:72px;max-height:calc((100vh / var(--page-scale, 1)) - 88px);max-height:calc((100dvh / var(--page-scale, 1)) - 88px);overflow:auto;margin:0}
+ .rules-card{grid-column:2;grid-row:1 / span 3;position:sticky;top:72px;margin:0}
  .quote-main{grid-column:1;grid-row:3;min-width:0}
 }
 td.quote-row{display:flex;align-items:center;gap:8px;min-height:44px;width:100%}
 .quote-line{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
-.quote-px,.quote-chg,.quote-score{font:650 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quote-px,.quote-chg,.quote-score{font:650 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .quote-score{
   margin-left:auto;color:var(--stk-metric-ink,#3f3f46);background:var(--stk-metric-tint,#eaeaeb);
   box-shadow:inset 0 0 0 1px var(--stk-metric-line,#52525b);border-radius:4px
@@ -380,7 +378,7 @@ html[data-theme="harbor"] .rules-card,
 html[data-theme="harbor"] .rules-list{color:#F8FAFC!important}
 .quote-head-copy{min-width:0;flex:1}
 .quote-sub{margin:2px 0 0;font:600 13px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#334155)}
-.quote-head-px{display:flex;align-items:baseline;gap:8px;margin:4px 0 0;font:700 22px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.quote-head-px{display:flex;align-items:baseline;gap:8px;margin:4px 0 0;font:700 22px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums}
 .quote-day{font-size:16px}
 #detailClose{min-height:44px;min-width:72px;flex:none}
 .detail-verdict{margin:0 0 10px;font:600 16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
@@ -408,7 +406,7 @@ html[data-theme="harbor"] .rules-list{color:#F8FAFC!important}
 .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .plan-tile{min-height:64px;padding:8px 10px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line,#cbd5e1);display:flex;flex-direction:column;gap:2px}
 .plan-k{font:700 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.plan-v{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#0f172a)}
+.plan-v{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)}
 .plan-hint{font:600 12px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
 .plan-buy .plan-k{color:var(--stk-entry-ink,#0f4c5c)}
 .plan-stop .plan-k,.plan-stop .plan-hint{color:var(--stk-stop-ink,#991b1b)}
@@ -503,9 +501,7 @@ html[data-theme="dark"] .quote-card a,html[data-theme="harbor"] .quote-card a{co
 .track-row > span{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .track-name{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .track-when{font:600 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
-.track-return{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
-.track-return.is-up{color:var(--stk-gain,#166534)}
-.track-return.is-down{color:var(--stk-loss,#991b1b)}
+.track-return{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;text-align:right}
 html[data-theme] .track-record,html[data-theme] .track-record h2,html[data-theme] .track-scope,html[data-theme] .track-strip,html[data-theme] .track-row,html[data-theme] .track-when,html[data-theme] .track-name{background:var(--surface)!important;color:var(--ink)!important}
 html[data-theme] .track-fold summary{background:transparent!important;color:var(--ink)!important}
 html[data-theme="retro"] .track-record,html[data-theme="retro"] .track-fold summary{background:#d4d0c8!important;color:#111827!important}
@@ -634,27 +630,15 @@ html[data-theme] .quote-card .ladder-labels .is-target{color:var(--stk-target-in
 html[data-theme] .quote-card .plan-rr .plan-k{color:var(--stk-metric-ink)!important}
 html[data-theme] .quote-card .plan-v,
 html[data-theme] .quote-card .ladder-labels > span:not(.is-stop):not(.is-target){color:var(--ink)!important}
-html[data-theme] .quote-line .num-up,
-html[data-theme] .swing-change.num-up,
-html[data-theme] .watch-list .watch-up,
-html[data-theme] .track-return.is-up{color:var(--stk-gain)!important}
-html[data-theme] .quote-line .num-down,
-html[data-theme] .swing-change.num-down,
-html[data-theme] .quote-card .quote-day.num-down,
-html[data-theme] .quote-head-px .num-down,
-html[data-theme] .watch-list .watch-down,
-html[data-theme] .track-return.is-down{color:var(--stk-loss)!important}
-html[data-theme] .quote-card .quote-day.num-up,
-html[data-theme] .quote-head-px .num-up{color:var(--stk-gain)!important}
+html[data-theme] :is(.num-up,.tick.up,.delta.up,.watch-up,.is-up),
+html[data-theme] :is(.num-down,.tick.down,.delta.down,.watch-down,.is-down){background:transparent!important}
+html[data-theme] :is(.num-up,.tick.up,.delta.up,.watch-up,.is-up){color:var(--stk-gain)!important}
+html[data-theme] :is(.num-down,.tick.down,.delta.down,.watch-down,.is-down){color:var(--stk-loss)!important}
 html[data-theme] .quote-line .quote-score,
 html[data-theme] .swing-score{color:var(--stk-metric-ink)!important;background:var(--stk-metric-tint)!important;box-shadow:inset 0 0 0 1px var(--stk-metric-line)}
 html[data-theme] .trade-flag.is-buy{color:var(--stk-entry-ink)!important;background:var(--stk-entry-tint)!important;box-shadow:inset 0 0 0 1px var(--stk-entry-line)}
 html[data-theme] .trade-flag.is-stop{color:var(--stk-stop-ink)!important;background:var(--stk-stop-tint)!important;box-shadow:inset 0 0 0 1px var(--stk-stop-line)}
 html[data-theme] .trade-flag.is-target{color:var(--stk-target-ink)!important;background:var(--stk-target-tint)!important;box-shadow:inset 0 0 0 1px var(--stk-target-line)}
-html[data-theme="retro"] .quote-table .num-up{color:#86efac!important}
-html[data-theme="retro"] .quote-table .num-down{color:#fca5a5!important}
-html[data-theme] main a#paperStrip .paper-meta .is-up{color:var(--stk-gain)!important;background:transparent!important}
-html[data-theme] main a#paperStrip .paper-meta .is-down{color:var(--stk-loss)!important;background:transparent!important}
 html[data-theme="retro"] .plan-tile,
 html[data-theme="retro"] .plan-state,
 html[data-theme="retro"] .trade-flag,

@@ -655,14 +655,18 @@
   }
 
   function chartCssHeight() {
-    var vv = window.visualViewport;
-    var visible = (vv && vv.height) || window.innerHeight || 800;
-    var narrow = window.matchMedia('(max-width: 720px)').matches;
-    if (!narrow && visible > 760) return 320;
-    /* Short phones: the chart shares the open disclosure with the note and links.
-       visualViewport excludes Firefox toolbars that safe-area insets do not. */
-    var budget = Math.round(visible * 0.32);
-    return Math.max(152, Math.min(narrow ? 200 : 320, budget));
+    var canvas = document.getElementById('chart');
+    if (!canvas) return 256;
+    var inline = canvas.style.height;
+    canvas.style.height = '';
+    var style = window.getComputedStyle(canvas);
+    var fromCss = parseFloat(style.height);
+    if (style.boxSizing === 'border-box') {
+      fromCss -= (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+    }
+    canvas.style.height = inline;
+    if (fromCss >= 152 && fromCss <= 320) return Math.round(fromCss);
+    return 256;
   }
   function chartBox(canvas) {
     var details = canvas.parentElement;
