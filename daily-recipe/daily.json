@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-04T20:48:36Z",
+ "fetchedAt": "2026-12-05T20:28:11Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,34 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "bdn29lSHv9o",
+   "title": "These Pineapple Cake Cookies Have a Secret Ingredient | Sue Li | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-05",
+   "thumbnail": "https://i.ytimg.com/vi/bdn29lSHv9o/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=bdn29lSHv9o",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Sue Li’s mini cookies are a take on classic Taiwanese pineapple cake. Here, it’s emulated in a French financier batter with the addition of grated Parmesan, which adds nuttiness and complexity. A sweet-tart jammy center and a tiny slice of pineapple gives these their individual flavor. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your life? Pick up a copy of Vaughn Vreeland’s “Cookies,” the ultimate collection of NYT Cooking treats:  ----------------------------------"
+  },
+  {
+   "videoId": "YM84Q_WBaZw",
+   "title": "8 Gifts Home Cooks Will Love ($15-$400+) | Gear Heads",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-05",
+   "thumbnail": "https://i.ytimg.com/vi/YM84Q_WBaZw/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=YM84Q_WBaZw",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Skip the novelty gadgets this holiday season and give your favorite some kitchen gear they’ll actually use! In this holiday gift guide Hannah Crowley and Lisa McManus share eight well-tested and top-rated gifts—ranging from a $15 kitchen workhorse to a $420 splurge. Drawn from our top pieces of kitchen gear, these kitchen tools cover every type of cook and budget: durable Vollrath mixing bowls, a razor-sharp Mercer paring knife, the cult-classic Super Benriner mandoline, broiler-safe Staub baking dishes, a sleek OXO electric kettle, a silky-smooth Smithey cast iron skillet, a \"Fuzzy Logic\" Zoj"
+  },
   {
    "videoId": "yy-TVLC_dEM",
    "title": "Blood Orange Shortbread | Melissa Clark | Cookie Week | NYT Cooking",
@@ -44,7 +72,7 @@
   },
   {
    "videoId": "5JS_kSt6L0A",
-   "title": "Our Cast Iron Potato Kugel Recipe is Crispy Yet Tender | America’s Test Kitchen",
+   "title": "For a New Potato Side Dish, Try Potato Kugel | America’s Test Kitchen",
    "channel": "America's Test Kitchen",
    "handle": "AmericasTestKitchen",
    "published": "2026-12-04",
@@ -1773,34 +1801,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Take the stress out of the holiday season with foolproof Thanksgiving recipes straight from the test kitchen. Learn how to roast juicy, evenly cooked turkey breast with crisp skin; make an updated green bean casserole featuring fresh green beans and a rich homemade mushroom sauce; and bake a showstopping Dutch apple pie. Whether you are cooking for a crowd or hosting a smaller gathering, these step-by-step recipes guarantee holiday success. Whole Roast Turkey Breast with Gravy Recipe:  Quick Green Bean Casserole Recipe:  The Best Cranberry Sauce:  Crushed Red Potatoes with Garlic and Herbs Rec"
-  },
-  {
-   "videoId": "QfnuXRKgIw0",
-   "title": "Here are Vaughn's remixes on the famous Cranberry Curd Tart #thanksgiving #dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-06",
-   "thumbnail": "https://i.ytimg.com/vi/QfnuXRKgIw0/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=QfnuXRKgIw0",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "BVuroCfqabE",
-   "title": "I Yassified the Famous Cranberry Curd Tart | Bake Time | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-06",
-   "thumbnail": "https://i.ytimg.com/vi/BVuroCfqabE/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=BVuroCfqabE",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get the FREE recipes below! Cranberry Curd Tart:  Cranberry Curd Bars:  Cranberry Crème Brûlée:  It’s Bake Time, and it’s a cranberry extravaganza! For November’s Monthly Bake, Vaughn shows us how to make the famous cranberry curd tart from David Tanis, as well as his own two variations on the showstopping dessert: portable cranberry bars and a giant crème brûlée (or … cran brûlée, if you will). Make them for Friendsgiving, or Thanksgiving, or any celebration. 00:00 Intro 02:14 Cranberry Curd Tart 11:43 Cranberry Curd Bars 16:45 Cranberry Crème Brûlée 21:58 Outro Send your photos of this month"
   }
  ]
 }
