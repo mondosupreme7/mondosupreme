@@ -26,9 +26,9 @@
 <link rel="stylesheet" href="/retro.css?v=3">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=22">
-<link rel="stylesheet" href="../stocks.css?v=28">
+<link rel="stylesheet" href="../stocks.css?v=29">
 <link rel="stylesheet" href="/readable.css?v=21">
-<link rel="stylesheet" href="../paper/paper.css?v=19">
+<link rel="stylesheet" href="../paper/paper.css?v=20">
 <link rel="stylesheet" href="../swot.css?v=4">
 </head>
 <body>
@@ -38,24 +38,21 @@
 </div></header>
 <main class="wrap paper-book">
  <h1>Paper challenge</h1>
- <p>Paper stretch from $1,000 to $1,000,000. Simulated, not a forecast.</p>
  <section class="paper-strip" id="paperStrip" aria-label="Paper challenge">
   <p class="paper-regime" id="paperRegime">No new trades: SPY is 0.3% under its 200-day.</p>
+  <section class="stretch-goal" id="stretchGoal" aria-busy="true" aria-labelledby="stretchTitle">
+   <h2 id="stretchTitle">Stretch goal: $1,000,000. Very unlikely, not a forecast.</h2>
+   <p class="stretch-clock">Starts at first trade.</p>
+  </section>
   <p class="paper-meta" id="paperMeta">Flat vs $1,000.00 start · risk $0.00 · 0 working orders, no fills</p>
- </section>
- <details class="legal-note">
-  <summary>Paper only · not advice</summary>
-  <p class="stretch-warn">This is an extreme stretch goal. It is very unlikely to be reached. Paper trading only. Informational, not financial advice, and not a performance claim. Swing rules are not loosened to chase it.</p>
- </details>
- <section class="stretch-goal" id="stretchGoal" aria-busy="true" aria-labelledby="stretchTitle">
-  <h2 id="stretchTitle">Stretch goal: $1,000,000, starts at first trade</h2>
+  <p class="paper-only">Paper / simulated. Not real money. Informational only, not financial advice, and not a performance claim. Swing rules are not loosened.</p>
  </section>
  <section class="paper-log" id="paperTradeLog" aria-busy="true" aria-labelledby="paperLogTitle">
-  <h2 id="paperLogTitle">Challenge trade log</h2>
+  <h2 id="paperLogTitle" class="visually-hidden">Challenge trade log</h2>
   <p class="paper-log-empty">Loading the paper book…</p>
  </section>
 </main>
-<footer class="site-footer"><div class="wrap"><p>© <span id="yr"></span> Mondosupreme.com · Paper trading, not financial advice. · <a href="/privacy/">Privacy</a></p></div></footer>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
@@ -66,6 +63,6 @@
 <script src="/shell.js?v=26"></script>
 <script src="/backup.js"></script>
 <script src="../swot.js?v=4"></script>
-<script src="../paper/paper.js?v=21"></script>
+<script src="../paper/paper.js?v=22"></script>
 </body>
 </html>

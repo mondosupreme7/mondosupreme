@@ -1405,9 +1405,118 @@
     return null;
   }
 
+  function challengeClock(pace, pending) {
+    if (pending) return 'Starts at first trade.';
+    if (!pace) return 'The stretch clock has not started.';
+    var count = pace.elapsed + ' sessions elapsed, ' + pace.left + ' left.';
+    return pace.paceNote ? count + ' ' + pace.paceNote : count;
+  }
+
+  function renderChallengeStretch(book, mount, now) {
+    var summary = summarize(book);
+    var spec = readGoal(book);
+    var pending = goalPending(book);
+    var pace = spec ? stretchPace(spec, summary.equity, now) : null;
+    var prior = priorStretchLine(book);
+    var mark = latestMarkSession(book);
+    mount.textContent = '';
+    mount.classList.add('stretch-goal');
+    mount.setAttribute('aria-busy', 'false');
+    var titleId = (mount.id || 'stretchGoal') + 'Title';
+    mount.setAttribute('aria-labelledby', titleId);
+    var head = pending
+      ? pendingStretchLine(pending.target).replace(', starts at first trade', '. Very unlikely, not a forecast.')
+      : (spec
+        ? 'Stretch goal: ' + money(spec.target) + '. Very unlikely, not a forecast.'
+        : 'Stretch goal. Very unlikely, not a forecast.');
+    var title = el('h2', '', head);
+    title.id = titleId;
+    mount.appendChild(title);
+    mount.appendChild(el('p', 'stretch-clock', challengeClock(pace, pending)));
+    if (pace) {
+      var detail = el('details', 'challenge-fold');
+      detail.appendChild(el('summary', '', 'Stretch detail'));
+      var gapClass = '';
+      var gapText = '\u2014';
+      if (pace.gapUsd != null && pace.gapPct != null) {
+        if (Math.abs(pace.gapUsd) < 0.005) {
+          gapText = 'Even with the pace line \u00b7 ' + signedMoney(0) + ' (' + signedPct(0) + ')';
+        } else if (pace.gapUsd > 0) {
+          gapClass = 'num-up';
+          gapText = 'Ahead by ' + money(pace.gapUsd) + ' (' + signedPct(pace.gapPct) + ')';
+        } else {
+          gapClass = 'num-down';
+          gapText = 'Behind by ' + money(Math.abs(pace.gapUsd)) + ' (' + signedPct(pace.gapPct) + ')';
+        }
+      }
+      var need = '\u2014';
+      var needNote = '';
+      if (!(pace.sessionCount > 0)) {
+        need = 'No sessions';
+        needNote = 'The ledger dates do not contain an NYSE session.';
+      } else if (pace.left <= 0) {
+        need = summary.equity >= pace.target ? 'Goal reached' : 'No sessions left';
+        needNote = summary.equity >= pace.target
+          ? 'The book is at the target.'
+          : 'The window is over and the book is short of the target.';
+      } else if (!(summary.equity > 0)) {
+        need = 'Not reachable';
+        needNote = 'A flat or negative book cannot compound to the target.';
+      } else {
+        need = formatMultiple(pace.requiredMultiple) + ' per remaining session';
+        needNote = 'About ' + formatGainPct(pace.requiredMultiple) + ' each remaining session';
+        if (pace.multiple && Math.abs(pace.requiredMultiple - pace.multiple) >= 0.0005) {
+          needNote += '. The original pace was ' + formatMultiple(pace.multiple) + '.';
+        }
+      }
+      var stats = el('dl', 'stretch-stats');
+      stats.appendChild(stretchStat('Paper equity', money(summary.equity), mark ? 'Latest daily mark ' + formatDay(mark) : 'Latest daily mark'));
+      stats.appendChild(stretchStat('Pace line for today', money(pace.paceEquity), pace.paceNote));
+      stats.appendChild(stretchStat('Versus the pace line', gapText, '', gapClass));
+      stats.appendChild(stretchStat(
+        'Sessions',
+        pace.elapsed + ' elapsed \u00b7 ' + pace.left + ' left',
+        formatDay(pace.startDate) + ' baseline through ' + formatDay(pace.targetDate)
+      ));
+      stats.appendChild(stretchStat('Still required', need, needNote));
+      detail.appendChild(stats);
+      var scale = el('div', 'stretch-scale');
+      var progress = document.createElement('progress');
+      progress.className = 'stretch-meter';
+      progress.max = 1000;
+      progress.value = Math.round(logShare(summary.equity, pace.baseline, pace.target) * 1000);
+      progress.setAttribute('aria-label', 'Paper equity on the log path from the baseline to the stretch goal');
+      progress.setAttribute('aria-valuetext', money(summary.equity) + ' paper equity. Pace line ' + money(pace.paceEquity) + '. ' + gapText);
+      scale.appendChild(progress);
+      if (pace.sessionCount > 0) {
+        var tick = el('span', 'stretch-tick');
+        tick.setAttribute('aria-hidden', 'true');
+        var pct = (pace.due / pace.sessionCount) * 100;
+        tick.style.left = pct + '%';
+        tick.style.transform = 'translateX(' + (pace.due <= 0 ? '0' : (pace.due >= pace.sessionCount ? '-100%' : '-50%')) + ')';
+        scale.appendChild(tick);
+      }
+      detail.appendChild(scale);
+      detail.appendChild(el('p', 'stretch-fine',
+        'Log scale from ' + money(pace.baseline) + ' to ' + money(pace.target)
+        + '. The mark on the bar is the pace line. '
+        + pace.sessionCount + ' sessions, about ' + formatGainPct(pace.multiple)
+        + ' each (' + formatMultiple(pace.multiple) + ').'));
+      mount.appendChild(detail);
+    }
+    if (prior) {
+      var earlier = el('details', 'challenge-fold');
+      earlier.appendChild(el('summary', '', 'Earlier stretch dates'));
+      earlier.appendChild(el('p', 'stretch-fine', prior));
+      mount.appendChild(earlier);
+    }
+    return pace;
+  }
+
   function renderStretch(book, mount, now) {
     if (!mount) return null;
     if (mount.classList.contains('stretch-line')) return renderStretchLine(book, mount);
+    if (document.documentElement.classList.contains('challenge-page')) return renderChallengeStretch(book, mount, now);
     var summary = summarize(book);
     var spec = readGoal(book);
     var pending = goalPending(book);
@@ -1627,6 +1736,7 @@
   function renderTradeLog(book, mount, options) {
     if (!mount) return;
     options = options || {};
+    var challenge = document.documentElement.classList.contains('challenge-page');
     resetSwotIds();
     var rows = tradeLogRows(book).filter(function (row) {
       if (options.tradesOnly) return row && (row.state === 'open' || row.state === 'closed');
@@ -1639,13 +1749,23 @@
     mount.setAttribute('aria-busy', 'false');
     var titleId = (mount.id || 'paperLog') + 'Title';
     mount.setAttribute('aria-labelledby', titleId);
-    var title = el('h2', '', 'Paper trade log');
+    var title = el('h2', challenge ? 'visually-hidden' : '', challenge ? 'Challenge trade log' : 'Paper trade log');
     title.id = titleId;
     mount.appendChild(title);
-    var legal = legalNote('');
-    legal.appendChild(el('p', 'paper-banner', 'Paper / simulated trading. Not a live brokerage account, and not real money. Informational only, not financial advice, and not a performance claim.'));
-    legal.appendChild(el('p', 'stretch-warn', sizingWarning(root.PAPER_LEDGER && root.PAPER_LEDGER.riskBand)));
-    mount.appendChild(legal);
+    var host = mount;
+    if (challenge) {
+      var rules = el('details', 'challenge-fold');
+      rules.appendChild(el('summary', '', 'Rules'));
+      rules.appendChild(el('p', 'paper-lead', sizingWarning(root.PAPER_LEDGER && root.PAPER_LEDGER.riskBand)));
+      mount.appendChild(rules);
+      host = el('details', 'challenge-fold');
+      host.appendChild(el('summary', '', 'History'));
+    } else {
+      var legal = legalNote('');
+      legal.appendChild(el('p', 'paper-banner', 'Paper / simulated trading. Not a live brokerage account, and not real money. Informational only, not financial advice, and not a performance claim.'));
+      legal.appendChild(el('p', 'stretch-warn', sizingWarning(root.PAPER_LEDGER && root.PAPER_LEDGER.riskBand)));
+      mount.appendChild(legal);
+    }
     var from = spec ? formatDay(spec.startDate) : '';
     var through = spec ? formatDay(spec.targetDate) : '';
     var windowCopy = pending
@@ -1654,19 +1774,20 @@
         ? 'This stretch runs from ' + from + ' through ' + through + '. '
         : '');
     var prior = priorStretchLine(book);
-    mount.appendChild(el('p', 'paper-fine',
-      windowCopy
-      + (options.tradesOnly
-        ? 'Open positions and closed trades are listed here. '
-        : 'Working orders, open positions, and closed trades are listed here. ')
-      + (prior ? prior + ' ' : '')
-      + 'Entry and exit times are America/New_York. A fill or exit from the daily bar is recorded at 4:05 p.m. Eastern on that session.'));
+    host.appendChild(el('p', 'paper-fine', challenge
+      ? 'Entry and exit times are America/New_York. A fill or exit from the daily bar is recorded at 4:05 p.m. Eastern on that session.'
+      : windowCopy
+        + (options.tradesOnly
+          ? 'Open positions and closed trades are listed here. '
+          : 'Working orders, open positions, and closed trades are listed here. ')
+        + (prior ? prior + ' ' : '')
+        + 'Entry and exit times are America/New_York. A fill or exit from the daily bar is recorded at 4:05 p.m. Eastern on that session.'));
     if (!rows.length) {
-      mount.appendChild(el('p', 'paper-log-empty', options.tradesOnly
+      host.appendChild(el('p', 'paper-log-empty', options.tradesOnly
         ? 'No open positions or closed trades.'
         : 'No working orders.'));
     } else {
-      mount.appendChild(el('p', 'paper-lead', logLead(rows)));
+      host.appendChild(el('p', 'paper-lead', logLead(rows)));
       rows.forEach(function (row) {
         var toneClass = row.tone === 'up' ? 'is-up' : (row.tone === 'down' ? 'is-down' : 'is-neutral');
         var card = el('article', 'paper-log-card ' + toneClass);
@@ -1696,7 +1817,7 @@
         var notes = setupDetails(book, row);
         if (notes) card.appendChild(notes);
         addSwot(card, heading, row.symbol, 'log');
-        mount.appendChild(card);
+        host.appendChild(card);
       });
     }
     if (options.linked !== false) {
@@ -1704,8 +1825,9 @@
       var link = el('a', '', 'Open the full paper trade log');
       link.href = '/stocks/paper/';
       more.appendChild(link);
-      mount.appendChild(more);
+      host.appendChild(more);
     }
+    if (challenge) mount.appendChild(host);
   }
 
   function renderEventItem(event) {
@@ -1950,7 +2072,17 @@
           if (warn) warn.textContent = 'The paper book could not be loaded. The stretch goal is still an extreme, very unlikely paper exercise. Not financial advice, and not a performance claim.';
         }
       }
-      if (log && (!app || !app.contains(log))) {
+      if (log && (!app || !app.contains(log)) && document.documentElement.classList.contains('challenge-page')) {
+        log.setAttribute('aria-busy', 'false');
+        log.textContent = '';
+        var failedTitle = el('h2', 'visually-hidden', 'Challenge trade log');
+        failedTitle.id = 'paperLogTitle';
+        log.appendChild(failedTitle);
+        var failedHistory = el('details', 'challenge-fold');
+        failedHistory.appendChild(el('summary', '', 'History'));
+        failedHistory.appendChild(el('p', 'paper-log-empty', 'The paper book could not be loaded.'));
+        log.appendChild(failedHistory);
+      } else if (log && (!app || !app.contains(log))) {
         log.setAttribute('aria-busy', 'false');
         log.textContent = '';
         var failed = legalNote('Paper / simulated trading. Not a live brokerage account. Informational only, not financial advice.');
