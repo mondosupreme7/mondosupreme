@@ -9,8 +9,11 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from email.message import Message
+from io import StringIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -336,6 +339,308 @@ class ChartTest(unittest.TestCase):
         self.assertIn("query2.finance.yahoo.com", calls[1])
 
 
+class MidRng:
+    def uniform(self, low, high):
+        return (low + high) / 2.0
+
+
+class Response:
+    def __init__(self, body):
+        self.body = body
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+class Scripted:
+    def __init__(self, handler):
+        self.handler = handler
+        self.urls = []
+        self.agents = []
+
+    def open(self, request, timeout=30):
+        self.urls.append(request.full_url)
+        self.agents.append(request.get_header("User-agent"))
+        result = self.handler(request, len(self.urls))
+        if isinstance(result, Exception):
+            raise result
+        return Response(result)
+
+
+def nominal_wait(index):
+    return crypto.BACKOFF_SCHEDULE[index] * ((crypto.JITTER_LOW + crypto.JITTER_HIGH) / 2.0)
+
+
+def yahoo_bars(start, closes, volumes):
+    timestamps = []
+    day = start
+    for _close in closes:
+        timestamps.append(int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp()))
+        day += timedelta(days=1)
+    payload = {
+        "chart": {
+            "result": [{
+                "meta": {"currency": "USD"},
+                "timestamp": timestamps,
+                "indicators": {"quote": [{"close": closes, "volume": volumes}]},
+            }]
+        }
+    }
+    return json.dumps(payload).encode()
+
+
+def completed_yahoo():
+    # The bar that starts 2026-11-21 closes at 2026-11-22 00:00. NOW is 00:15.
+    # The bar that starts 2026-11-22 is still open and must be ignored.
+    start = datetime(2026, 11, 21, tzinfo=timezone.utc).date()
+    return yahoo_bars(start, [80, 999], [40_000_000, 1])
+
+
+def missing_yahoo():
+    start = datetime(2026, 11, 20, tzinfo=timezone.utc).date()
+    return yahoo_bars(start, [70], [40_000_000])
+
+
+def gecko_body(include_end, price=111):
+    end = datetime(2026, 11, 22, tzinfo=timezone.utc)
+    prices = []
+    volumes = []
+    ages = range(2, -1, -1) if include_end else range(2, 0, -1)
+    for age in ages:
+        moment = end - timedelta(days=age)
+        stamp = int(moment.timestamp()) * 1000
+        prices.append([stamp, price if age == 0 else 100])
+        volumes.append([stamp, 50_000_000])
+    if include_end:
+        live = int(NOW.timestamp()) * 1000
+        prices.append([live, 999])
+        volumes.append([live, 1])
+    return json.dumps({"prices": prices, "total_volumes": volumes}).encode()
+
+
+def busy(request, retry_after=None):
+    headers = None
+    if retry_after is not None:
+        headers = Message()
+        headers["Retry-After"] = str(retry_after)
+    return urllib.error.HTTPError(request.full_url, 429, "busy", headers, None)
+
+
+class RetryTest(unittest.TestCase):
+    def fetch(self, handler, symbols, sleeps):
+        opener = Scripted(handler)
+
+        def pause(seconds):
+            sleeps.append(seconds)
+
+        marks = crypto.fetch_marks(symbols, NOW, opener=opener, pause=pause, rng=MidRng())
+        return marks, opener
+
+    def test_backoff_stays_inside_five_to_eight_minutes(self):
+        self.assertEqual(crypto.ATTEMPTS, 8)
+        self.assertEqual(len(crypto.BACKOFF_SCHEDULE), crypto.ATTEMPTS - 1)
+        total = sum(crypto.BACKOFF_SCHEDULE)
+        self.assertGreaterEqual(total * crypto.JITTER_LOW, 5 * 60)
+        self.assertLessEqual(total * crypto.JITTER_HIGH, 8 * 60)
+
+    def test_rate_limit_then_success_uses_the_other_yahoo_host(self):
+        sleeps = []
+
+        def handler(request, count):
+            if count == 1:
+                return busy(request)
+            return completed_yahoo()
+
+        marks, opener = self.fetch(handler, ["BTC"], sleeps)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal("80"))
+        self.assertEqual(marks["BTC"]["volume"], Decimal(40_000_000))
+        self.assertNotIn(Decimal("999"), marks["BTC"]["closes"])
+        self.assertEqual(len(opener.urls), 2)
+        self.assertIn("query1.finance.yahoo.com", opener.urls[0])
+        self.assertIn("query2.finance.yahoo.com", opener.urls[1])
+        self.assertTrue(opener.agents[0].startswith("Mozilla/5.0"))
+        self.assertEqual(sleeps, [nominal_wait(0)])
+        self.assertNotIn("coingecko.com", " ".join(opener.urls))
+
+    def test_missing_close_then_success(self):
+        sleeps = []
+
+        def handler(request, count):
+            if count == 1:
+                return missing_yahoo()
+            return completed_yahoo()
+
+        marks, opener = self.fetch(handler, ["BTC"], sleeps)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal("80"))
+        self.assertNotIn(Decimal("999"), marks["BTC"]["closes"])
+        self.assertEqual(len(opener.urls), 2)
+        self.assertIn("query2.finance.yahoo.com", opener.urls[1])
+        self.assertEqual(sleeps, [nominal_wait(0)])
+
+    def test_retry_after_replaces_the_backoff(self):
+        sleeps = []
+
+        def handler(request, count):
+            if count == 1:
+                return busy(request, retry_after=17)
+            return completed_yahoo()
+
+        marks, opener = self.fetch(handler, ["BTC"], sleeps)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal("80"))
+        self.assertEqual(sleeps, [17.0])
+        self.assertEqual(crypto.backoff_seconds(0, 9999, MidRng()), float(crypto.RETRY_AFTER_CAP))
+        self.assertEqual(crypto.backoff_seconds(0, -4, MidRng()), 0.0)
+
+    def test_timeout_then_success(self):
+        sleeps = []
+
+        def handler(request, count):
+            if count == 1:
+                return urllib.error.URLError("timed out")
+            return completed_yahoo()
+
+        marks, opener = self.fetch(handler, ["BTC"], sleeps)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal("80"))
+        self.assertIn("query2.finance.yahoo.com", opener.urls[1])
+        self.assertEqual(sleeps, [nominal_wait(0)])
+
+    def test_client_error_is_not_retried(self):
+        sleeps = []
+        calls = []
+
+        class Opener:
+            def open(self, request, timeout=30):
+                calls.append(request.full_url)
+                raise urllib.error.HTTPError(request.full_url, 404, "missing", None, None)
+
+        with self.assertRaises(crypto.RefreshError) as caught:
+            crypto.read_url(
+                Opener(),
+                "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=1y",
+                pause=lambda seconds: sleeps.append(seconds),
+                rng=MidRng(),
+            )
+        self.assertEqual(calls, ["https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=1y"])
+        self.assertEqual(sleeps, [])
+        self.assertIn("HTTP 404", str(caught.exception))
+        self.assertNotIn("after", str(caught.exception))
+
+    def test_symbols_are_fetched_one_at_a_time(self):
+        sleeps = []
+
+        def handler(request, _count):
+            return completed_yahoo()
+
+        _marks, opener = self.fetch(handler, ["BTC", "ETH"], sleeps)
+        self.assertEqual(sleeps, [crypto.SYMBOL_PAUSE])
+        self.assertIn("BTC-USD", opener.urls[0])
+        self.assertIn("ETH-USD", opener.urls[1])
+        self.assertEqual(len(opener.urls), 2)
+
+    def test_yahoo_exhausted_tries_coingecko_then_uses_that_close(self):
+        sleeps = []
+
+        def handler(request, _count):
+            if "coingecko.com" in request.full_url:
+                self.assertIn("/coins/bitcoin/", request.full_url)
+                return gecko_body(True, 111)
+            return missing_yahoo()
+
+        marks, opener = self.fetch(handler, ["BTC"], sleeps)
+        self.assertEqual(marks["BTC"]["closes"][-1], Decimal("111"))
+        self.assertEqual(marks["BTC"]["volume"], Decimal(50_000_000))
+        self.assertNotIn(Decimal("999"), marks["BTC"]["closes"])
+        yahoo = [url for url in opener.urls if "finance.yahoo.com" in url]
+        gecko = [url for url in opener.urls if "coingecko.com" in url]
+        self.assertEqual(len(yahoo), crypto.ATTEMPTS)
+        self.assertEqual(len(gecko), 1)
+        self.assertEqual(sleeps, [nominal_wait(index) for index in range(crypto.ATTEMPTS - 1)])
+
+    def test_gecko_coin_does_not_call_yahoo(self):
+        sleeps = []
+
+        def handler(request, count):
+            self.assertNotIn("finance.yahoo.com", request.full_url)
+            self.assertIn("/coins/shiba-inu/", request.full_url)
+            if count == 1:
+                return busy(request)
+            return gecko_body(True, 111)
+
+        marks, opener = self.fetch(handler, ["SHIB"], sleeps)
+        self.assertEqual(marks["SHIB"]["closes"][-1], Decimal("111"))
+        self.assertEqual(len(opener.urls), 2)
+        self.assertEqual(sleeps, [nominal_wait(0)])
+
+    def run_main(self, handler, sleeps):
+        opener = Scripted(handler)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "crypto.json"
+            path.write_text(PRODUCTION, encoding="utf-8")
+            before = path.read_bytes()
+            buf = StringIO()
+            with redirect_stdout(buf):
+                code = crypto.main(
+                    ["--file", str(path), "--now", NOW.isoformat()],
+                    opener=opener,
+                    pause=lambda seconds: sleeps.append(seconds),
+                    rng=MidRng(),
+                )
+            return code, path.read_bytes(), before, buf.getvalue(), opener, path
+
+    def test_rate_limit_exhausted_does_not_write_and_exits_nonzero(self):
+        sleeps = []
+
+        def handler(request, _count):
+            return busy(request)
+
+        code, after, before, output, opener, path = self.run_main(handler, sleeps)
+        self.assertEqual(code, 1)
+        self.assertEqual(after, before)
+        self.assertFalse(path.with_name("crypto.json.tmp").exists())
+        self.assertIn("429 after 8 tries", output)
+        self.assertIn("CoinGecko fallback failed (429 after 3 tries)", output)
+        self.assertIn("File not written.", output)
+        self.assertNotIn("Updated ", output)
+        yahoo = [url for url in opener.urls if "finance.yahoo.com" in url]
+        gecko = [url for url in opener.urls if "coingecko.com" in url]
+        self.assertEqual(len(yahoo), crypto.ATTEMPTS)
+        self.assertEqual(len(gecko), crypto.FALLBACK_ATTEMPTS)
+        for index, url in enumerate(yahoo):
+            host = "query1" if index % 2 == 0 else "query2"
+            self.assertIn(host + ".finance.yahoo.com", url)
+        self.assertIn("/coins/bitcoin/", gecko[0])
+        expected = [nominal_wait(index) for index in range(crypto.ATTEMPTS - 1)]
+        expected += [nominal_wait(index) for index in range(crypto.FALLBACK_ATTEMPTS - 1)]
+        self.assertEqual(sleeps, expected)
+
+    def test_missing_close_exhausted_does_not_write_and_exits_nonzero(self):
+        sleeps = []
+
+        def handler(request, _count):
+            if "coingecko.com" in request.full_url:
+                return gecko_body(False)
+            return missing_yahoo()
+
+        code, after, before, output, _opener, path = self.run_main(handler, sleeps)
+        self.assertEqual(code, 1)
+        self.assertEqual(after, before)
+        self.assertFalse(path.with_name("crypto.json.tmp").exists())
+        self.assertIn("missing close after 8 tries", output)
+        self.assertIn("CoinGecko fallback failed (missing close after 3 tries)", output)
+        self.assertIn("File not written.", output)
+        self.assertNotIn("429 after", output)
+        self.assertNotIn("Updated ", output)
+        expected = [nominal_wait(index) for index in range(crypto.ATTEMPTS - 1)]
+        expected += [nominal_wait(index) for index in range(crypto.FALLBACK_ATTEMPTS - 1)]
+        self.assertEqual(sleeps, expected)
+
+
 class WorkflowTest(unittest.TestCase):
     def test_schedule_is_0015_utc_every_day_and_commit_is_json_only(self):
         text = WORKFLOW.read_text(encoding="utf-8")
@@ -347,6 +652,18 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'", text)
         self.assertNotIn("git add -A", text)
         self.assertNotIn("git add .", text)
+
+    def test_refresh_job_timeout_covers_the_retry_budget(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        values = [int(line.split(":", 1)[1]) for line in text.splitlines() if "timeout-minutes:" in line]
+        symbols = len(json.loads(PRODUCTION)["watchlist"])
+        per_symbol = sum(crypto.BACKOFF_SCHEDULE) * crypto.JITTER_HIGH
+        fallback = sum(crypto.BACKOFF_SCHEDULE[:crypto.FALLBACK_ATTEMPTS - 1]) * crypto.JITTER_HIGH
+        gap = crypto.SYMBOL_PAUSE * (symbols - 1)
+        # Sleep budget for every coin, plus the Pages deploy after a slow run.
+        needed_minutes = (symbols * (per_symbol + fallback) + gap) / 60 + 15
+        self.assertEqual(values, [5, 120])
+        self.assertGreaterEqual(values[1], needed_minutes)
 
 
 if __name__ == "__main__":

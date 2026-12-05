@@ -4,16 +4,19 @@
 Paper book only. This does not place an order and it is not advice. Quotes are
 public daily history: the Yahoo chart for BTC-USD, ETH-USD, SOL-USD, XRP-USD,
 ADA-USD, and DOGE-USD, and the CoinGecko market chart for shiba-inu and
-canton-network. Shiba Inu keeps CoinGecko's full decimal. The job writes
-price, 30-day change, percent versus the 200-day, the 200-day, and the note.
-It also writes updatedAt and the status line. Sleeve and rules are left as
-stored. A failed or incomplete quote leaves the file untouched.
+canton-network. If Yahoo is still unusable after its retries, those six coins
+try that same public CoinGecko chart. Shiba Inu keeps CoinGecko's full decimal.
+The job writes price, 30-day change, percent versus the 200-day, the 200-day,
+and the note. It also writes updatedAt and the status line. Sleeve and rules
+are left as stored. A failed or incomplete quote leaves the file untouched.
+No partial book and no stand-in price.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import time
 import urllib.error
@@ -21,6 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -35,7 +39,32 @@ GECKO = (
     "https://api.coingecko.com/api/v3/coins/{coin}/market_chart"
     "?vs_currency=usd&days=365"
 )
-UA = "MondosupremeStocks/1.0 (+https://mondosupreme.com/stocks/crypto/)"
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+# Eight reads per symbol. The seven waits sum to 400s (~6.7 min). Jitter of
+# 0.85x-1.15x keeps that band inside about 5.7-7.7 minutes.
+ATTEMPTS = 8
+BACKOFF_SCHEDULE = (6, 12, 24, 48, 80, 110, 120)
+JITTER_LOW = 0.85
+JITTER_HIGH = 1.15
+RETRY_AFTER_CAP = 120
+SYMBOL_PAUSE = 2.0
+FALLBACK_ATTEMPTS = 3
+RETRYABLE_HTTP = (429, 500, 502, 503, 504)
+MISSING_CLOSE = "missing the 00:00 UTC close"
+# Free CoinGecko ids for the Yahoo symbols. Same public market_chart endpoint
+# SHIB and CC already use. No API key.
+YAHOO_GECKO = {
+    "BTC": "bitcoin",
+    "ETH": "ethereum",
+    "SOL": "solana",
+    "XRP": "ripple",
+    "ADA": "cardano",
+    "DOGE": "dogecoin",
+}
+_YAHOO_HOST = re.compile(r"query[12](?=\.finance\.yahoo\.com)")
 # symbol, venue, market id, full decimal precision
 SOURCES = (
     ("BTC", "yahoo", "BTC-USD", False),
@@ -320,7 +349,7 @@ def apply_quotes(book, marks, now):
 
 def trailing(by_date, end):
     if end not in by_date:
-        raise RefreshError("missing the 00:00 UTC close")
+        raise RefreshError(MISSING_CLOSE)
     closes = []
     day = end
     while day in by_date:
@@ -411,53 +440,160 @@ def parse_gecko(payload, now):
     return {"closes": closes, "volume": volume_by_day[end]}
 
 
-def read_url(opener, url, pause=time.sleep):
-    last = "quote source failed"
-    current = url
-    for attempt in range(4):
-        try:
-            request = urllib.request.Request(
-                current,
-                headers={"User-Agent": UA, "Accept": "application/json"},
-            )
-            with opener.open(request, timeout=30) as response:
-                return response.read()
-        except urllib.error.HTTPError as error:
-            last = "HTTP " + str(error.code)
-            if error.code in (429, 500, 502, 503, 504) and attempt + 1 < 4:
-                if error.code == 429 and "query1" in current:
-                    current = current.replace("query1", "query2", 1)
-                pause(min(8, 0.4 * (2 ** attempt)))
-                continue
-            break
-        except (urllib.error.URLError, TimeoutError, OSError) as error:
-            last = str(error).splitlines()[0][:160]
-            if attempt + 1 < 4:
-                pause(min(8, 0.4 * (2 ** attempt)))
-                continue
-            break
-    raise RefreshError("quote source failed (" + last + ")")
+def yahoo_url_for_attempt(url, attempt):
+    """Alternate query1 and query2. Other hosts stay as written."""
+    if "finance.yahoo.com" not in url:
+        return url
+    host = "query1" if attempt % 2 == 0 else "query2"
+    return _YAHOO_HOST.sub(host, url, count=1)
 
 
-def load_chart(opener, url, pause):
+def retry_after_seconds(error):
+    """Seconds from a Retry-After header, or None when the header is absent."""
+    headers = getattr(error, "headers", None)
+    if headers is None or not hasattr(headers, "get"):
+        return None
+    raw = headers.get("Retry-After")
+    if raw is None or isinstance(raw, bool):
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
     try:
-        return json.loads(read_url(opener, url, pause), parse_float=Decimal)
-    except json.JSONDecodeError as error:
-        raise RefreshError("quote source failed (bad JSON)") from error
+        return float(text)
+    except ValueError:
+        pass
+    try:
+        when = parsedate_to_datetime(text)
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return None
+    if when is None:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return (when - datetime.now(timezone.utc)).total_seconds()
 
 
-def fetch_marks(symbols, now, opener=None, pause=time.sleep):
+def backoff_seconds(retry_index, retry_after, rng=None):
+    """Wait before the next try. A Retry-After header replaces the schedule."""
+    if retry_after is not None:
+        seconds = float(retry_after)
+        if seconds < 0:
+            seconds = 0.0
+        if seconds > RETRY_AFTER_CAP:
+            seconds = float(RETRY_AFTER_CAP)
+        return seconds
+    rng = rng or random
+    slot = min(max(int(retry_index), 0), len(BACKOFF_SCHEDULE) - 1)
+    return BACKOFF_SCHEDULE[slot] * rng.uniform(JITTER_LOW, JITTER_HIGH)
+
+
+def _release(error):
+    close = getattr(error, "close", None)
+    if not close:
+        return
+    try:
+        close()
+    except Exception:
+        return
+
+
+def run_retries(operation, pause, attempts=ATTEMPTS, rng=None):
+    """Call operation(attempt) until it returns or the budget is spent.
+
+    One budget covers HTTP 429, 500, 502, 503, 504, timeouts, and a chart
+    that parsed but is missing the 00:00 UTC close. pause(seconds) is the
+    sleep, so tests can pass a fake. Other failures raise immediately.
+    """
+    if attempts < 1:
+        raise RefreshError("quote source failed")
+    for attempt in range(attempts):
+        try:
+            return operation(attempt)
+        except urllib.error.HTTPError as error:
+            _release(error)
+            if error.code not in RETRYABLE_HTTP:
+                raise RefreshError("quote source failed (HTTP " + str(error.code) + ")") from error
+            label = "429" if error.code == 429 else "HTTP " + str(error.code)
+            if attempt + 1 >= attempts:
+                raise RefreshError(label + " after " + str(attempt + 1) + " tries") from error
+            pause(backoff_seconds(attempt, retry_after_seconds(error), rng))
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            if attempt + 1 >= attempts:
+                raise RefreshError("timeout after " + str(attempt + 1) + " tries") from error
+            pause(backoff_seconds(attempt, None, rng))
+        except RefreshError as error:
+            if str(error) != MISSING_CLOSE:
+                raise
+            if attempt + 1 >= attempts:
+                raise RefreshError("missing close after " + str(attempt + 1) + " tries") from error
+            pause(backoff_seconds(attempt, None, rng))
+    raise RefreshError("quote source failed")
+
+
+def http_get(opener, url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "application/json,text/plain;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    with opener.open(request, timeout=30) as response:
+        return response.read()
+
+
+def read_url(opener, url, pause=time.sleep, attempts=ATTEMPTS, rng=None):
+    def operation(attempt):
+        return http_get(opener, yahoo_url_for_attempt(url, attempt))
+
+    return run_retries(operation, pause, attempts=attempts, rng=rng)
+
+
+def load_mark(opener, url, parse, now, pause, attempts, rng):
+    def operation(attempt):
+        body = http_get(opener, yahoo_url_for_attempt(url, attempt))
+        try:
+            payload = json.loads(body, parse_float=Decimal)
+        except json.JSONDecodeError as error:
+            raise RefreshError("quote source failed (bad JSON)") from error
+        return parse(payload, now)
+
+    return run_retries(operation, pause, attempts=attempts, rng=rng)
+
+
+def fetch_symbol(symbol, now, opener, pause, rng):
+    venue, market, _full = SOURCE_BY_SYMBOL[symbol]
+    if venue != "yahoo":
+        url = GECKO.format(coin=urllib.parse.quote(market, safe=""))
+        return load_mark(opener, url, parse_gecko, now, pause, ATTEMPTS, rng)
+    url = YAHOO.format(symbol=urllib.parse.quote(market, safe=""))
+    try:
+        return load_mark(opener, url, parse_yahoo, now, pause, ATTEMPTS, rng)
+    except RefreshError as yahoo_error:
+        coin = YAHOO_GECKO.get(symbol)
+        if not coin:
+            raise
+        print(symbol + " Yahoo failed (" + str(yahoo_error) + "). Trying CoinGecko.", flush=True)
+        gecko_url = GECKO.format(coin=urllib.parse.quote(coin, safe=""))
+        try:
+            return load_mark(opener, gecko_url, parse_gecko, now, pause, FALLBACK_ATTEMPTS, rng)
+        except RefreshError as gecko_error:
+            raise RefreshError(
+                str(yahoo_error) + "; CoinGecko fallback failed (" + str(gecko_error) + ")"
+            ) from gecko_error
+
+
+def fetch_marks(symbols, now, opener=None, pause=time.sleep, rng=None):
     opener = opener or urllib.request.build_opener()
+    rng = rng or random
     marks = {}
-    for symbol in symbols:
-        venue, market, _full = SOURCE_BY_SYMBOL[symbol]
+    for index, symbol in enumerate(symbols):
+        if index:
+            pause(SYMBOL_PAUSE)
         print("Fetching " + symbol + ".", flush=True)
-        if venue == "yahoo":
-            url = YAHOO.format(symbol=urllib.parse.quote(market, safe=""))
-            marks[symbol] = parse_yahoo(load_chart(opener, url, pause), now)
-        else:
-            url = GECKO.format(coin=urllib.parse.quote(market, safe=""))
-            marks[symbol] = parse_gecko(load_chart(opener, url, pause), now)
+        marks[symbol] = fetch_symbol(symbol, now, opener, pause, rng)
     return marks
 
 
@@ -601,14 +737,18 @@ def refresh_path(path, now, fetch):
     return 0
 
 
-def main(argv=None):
+def main(argv=None, *, opener=None, pause=None, rng=None):
     parser = argparse.ArgumentParser(description="Refresh the paper crypto watchlist from the 00:00 UTC close.")
     parser.add_argument("--file", default=str(DEFAULT_PATH))
     parser.add_argument("--now", default="", help="ISO datetime with a timezone. Defaults to now.")
     args = parser.parse_args(argv)
     now = parse_now(args.now) if args.now else datetime.now(timezone.utc)
+
+    def fetch(symbols, moment):
+        return fetch_marks(symbols, moment, opener=opener, pause=pause or time.sleep, rng=rng)
+
     try:
-        return refresh_path(Path(args.file), now, fetch_marks)
+        return refresh_path(Path(args.file), now, fetch)
     except (OSError, json.JSONDecodeError, RefreshError, ArithmeticError) as error:
         print("Crypto refresh failed (" + str(error).splitlines()[0][:200] + "). File not written.")
         return 1
