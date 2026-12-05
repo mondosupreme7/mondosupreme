@@ -1071,6 +1071,17 @@
     return (count === 1 ? 'Expired order' : 'Expired orders') + ' (' + count + ')';
   }
 
+  /* Order cards outside the expired disclosure. Expired and canceled orders
+     stay out of that list. Open positions, closed trades, and working orders stay in. */
+  function hidesOrderCard(record) {
+    if (!record || typeof record !== 'object') return false;
+    if (record.state === 'open' || record.state === 'closed' || record.state === 'working') return false;
+    var status = String(record.status || '').toLowerCase();
+    if (status === 'expired' || status === 'canceled' || status === 'cancelled') return true;
+    if (status.indexOf('expired') === 0 || status.indexOf('canceled') === 0 || status.indexOf('cancelled') === 0) return true;
+    return record.expiredOn != null && String(record.expiredOn).trim() !== '';
+  }
+
   var root = typeof globalThis !== 'undefined' ? globalThis : this;
   root.PAPER_LEDGER = {
     summarize: summarize,
@@ -1103,6 +1114,7 @@
     isExpiredLedgerEntry: isExpiredLedgerEntry,
     ledgerHeading: ledgerHeading,
     expiredOrderHeading: expiredOrderHeading,
+    hidesOrderCard: hidesOrderCard,
     paperRiskBand: paperRiskBand,
     swingStrength: swingStrength,
     sizePaperOrder: sizePaperOrder,
@@ -1587,7 +1599,7 @@
     if (other) bits.push(other + (other === 1 ? ' other order' : ' other orders'));
     var sentence = bits.join(', ') + '.';
     if (!closed) sentence += ' No closed trades yet.';
-    sentence += ' A working or expired order is not a fill.';
+    sentence += ' A working order is not a fill.';
     return sentence;
   }
 
@@ -1595,7 +1607,10 @@
     if (!mount) return;
     options = options || {};
     resetSwotIds();
-    var rows = tradeLogRows(book);
+    var rows = tradeLogRows(book).filter(function (row) {
+      if (options.tradesOnly) return row && (row.state === 'open' || row.state === 'closed');
+      return !hidesOrderCard(row);
+    });
     var spec = readGoal(book);
     var pending = goalPending(book);
     mount.textContent = '';
@@ -1620,11 +1635,15 @@
     var prior = priorStretchLine(book);
     mount.appendChild(el('p', 'paper-fine',
       windowCopy
-      + 'Every paper order and trade on this book is listed here, along with any order that is still working. '
+      + (options.tradesOnly
+        ? 'Open positions and closed trades are listed here. '
+        : 'Working orders, open positions, and closed trades are listed here. ')
       + (prior ? prior + ' ' : '')
       + 'Entry and exit times are America/New_York. A fill or exit from the daily bar is recorded at 4:05 p.m. Eastern on that session.'));
     if (!rows.length) {
-      mount.appendChild(el('p', 'paper-log-empty', 'No paper trades yet. This book has no orders, open positions, or closed trades. Nothing here is a live brokerage order.'));
+      mount.appendChild(el('p', 'paper-log-empty', options.tradesOnly
+        ? 'No open positions or closed trades.'
+        : 'No working orders.'));
     } else {
       mount.appendChild(el('p', 'paper-lead', logLead(rows)));
       rows.forEach(function (row) {
@@ -1679,6 +1698,24 @@
     }
     item.appendChild(detail);
     return item;
+  }
+
+  function renderOrdersSection(book) {
+    var section = el('section', 'paper-section');
+    section.id = 'paperOrders';
+    section.appendChild(el('h2', '', 'Orders'));
+    var groups = groupOrders(orderLog(book || {})).filter(function (group) {
+      return isWorking(latestOrder(group));
+    });
+    if (!groups.length) {
+      section.appendChild(el('p', 'paper-lead', 'No working orders.'));
+    } else {
+      section.appendChild(el('p', 'paper-lead', 'Only orders that are still working are listed here.'));
+      groups.forEach(function (group) {
+        section.appendChild(renderOrder(group));
+      });
+    }
+    return section;
   }
 
   function renderBook(book, mount) {
@@ -1742,9 +1779,11 @@
     }
     mount.appendChild(pnl);
 
+    mount.appendChild(renderOrdersSection(book));
+
     var log = el('section', 'paper-log');
     log.id = 'paperTradeLog';
-    renderTradeLog(book, log, { linked: false });
+    renderTradeLog(book, log, { linked: false, tradesOnly: true });
     mount.appendChild(log);
 
     var events = el('section', 'paper-section');

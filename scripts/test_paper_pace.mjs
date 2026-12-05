@@ -195,6 +195,8 @@ assert.match(challengePage, /id="paperMeta">Flat vs \$1,000\.00 start · risk \$
 assert.match(challengePage, /paper\.js\?v=\d+/);
 assert.equal(challengePage.includes('1 working order'), false);
 assert.equal(challengePage.includes('risk $19.50'), false);
+assert.equal(challengePage.includes('ZD'), false);
+assert.equal(/expired/i.test(challengePage), false);
 
 const paperPage = readFileSync(resolve(root, 'stocks/paper/index.html'), 'utf8');
 assert.match(paperPage, /Stretch goal: \$1,000,000, starts at first trade/);
@@ -202,6 +204,11 @@ assert.match(stocksPage, /Stretch goal: \$1,000,000, starts at first trade/);
 assert.equal(paperPage.includes('by Dec 18, 2026'), false);
 assert.equal(paperPage.includes('Goal progress'), false);
 assert.match(paperPage, /src="paper\.js\?v=\d+"/);
+const ordersBlock = paperPage.slice(paperPage.indexOf('id="paperOrders"'), paperPage.indexOf('Open positions'));
+assert.match(ordersBlock, /<h2>Orders<\/h2>/);
+assert.match(ordersBlock, /No working orders\./);
+assert.equal(ordersBlock.includes('ZD'), false);
+assert.equal(/expired/i.test(ordersBlock), false);
 assert.equal(paperPage.includes('by Dec 11, 2026'), false);
 assert.equal(paperPage.includes('on Nov 12, 2026 to'), false);
 
@@ -254,6 +261,9 @@ assert.equal(paperSource.includes('Dec 12, 2026'), false);
 assert.match(paperSource, /formatDay\(spec\.targetDate\)/);
 assert.match(paperSource, /ledgerHeading\(book\.events\)/);
 assert.match(paperSource, /expiredOrderHeading\(book\.events\)/);
+assert.match(paperSource, /hidesOrderCard\(row\)/);
+assert.match(paperSource, /tradesOnly: true/);
+assert.match(paperSource, /No working orders\./);
 assert.equal(paperSource.includes("el('h2', '', 'Ledger')"), false);
 const ledgerRender = paperSource.slice(
   paperSource.indexOf("events.id = 'paperEvents'"),
@@ -274,6 +284,16 @@ assert.equal(rows[0].fill, null);
 assert.equal(rows[0].bookPct, null);
 assert.match(rows[0].reason, /Not a fill/);
 assert.match(rows[0].reason, /Expired/);
+assert.equal(paper.hidesOrderCard(rows[0]), true);
+assert.equal(paper.hidesOrderCard({ status: 'canceled' }), true);
+assert.equal(paper.hidesOrderCard({ status: 'cancelled', state: 'order' }), true);
+assert.equal(paper.hidesOrderCard({ status: 'working', state: 'working' }), false);
+assert.equal(paper.hidesOrderCard({ status: 'Open', state: 'open' }), false);
+assert.equal(paper.hidesOrderCard({ status: 'Gain', state: 'closed' }), false);
+assert.equal(
+  paper.tradeLogRows(ledger).filter((row) => !paper.hidesOrderCard(row)).some((row) => row.symbol === 'ZD'),
+  false
+);
 assert.equal(rows[0].shares, 5);
 assert.equal(rows[0].riskPct, 1.95);
 assert.equal(rows[0].riskUsd, 19.5);
