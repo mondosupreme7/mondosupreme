@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:22:05Z",
+ "updated": "2026-12-06T10:55:38Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 7
+   "count": 10
   },
   {
    "name": "City of Titusville",
@@ -59,7 +59,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 35
+   "count": 30
   },
   {
    "name": "Launch Library 2",
@@ -124,90 +124,6 @@
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
-  },
-  {
-   "id": "f1d8008730d0f30d",
-   "title": "Norwegian Getaway in port",
-   "start": "2026-12-04T22:00:00Z",
-   "end": "2026-12-05T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "7560699573bfa3fd",
-   "title": "Disney Treasure in port",
-   "start": "2026-12-05T11:00:00Z",
-   "end": "2026-12-05T22:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "543a50959568be2f",
-   "title": "Harmony of the Seas in port",
-   "start": "2026-12-05T11:00:00Z",
-   "end": "2026-12-05T21:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "e5d861b5f46930d4",
-   "title": "Carnival Mardi Gras in port",
-   "start": "2026-12-05T11:00:00Z",
-   "end": "2026-12-05T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "1f09709bcbe86e34",
-   "title": "Carnival Freedom in port",
-   "start": "2026-12-05T12:00:00Z",
-   "end": "2026-12-05T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "c2b4e9c784a8143a",
-   "title": "Celebrity Apex in port",
-   "start": "2026-12-05T12:00:00Z",
-   "end": "2026-12-05T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
   },
   {
    "id": "0255be42b2f62ad2",
@@ -1020,6 +936,62 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "6f8cd6ff0453d6de",
+   "title": "Flag and Memorial Committee",
+   "start": "2026-12-15T16:00:00Z",
+   "end": "2026-12-15T17:00:00Z",
+   "town": "Titusville",
+   "venue": "<p>American Space Museum, 308 Pine Street, Titusville, FL. 32796</p> -",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=2380",
+   "description": "https://www.titusville.com/calendar.aspx?EID=2380",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "6934d1eead4ec784",
+   "title": "Odyssey of the Seas in port",
+   "start": "2026-12-15T18:00:00Z",
+   "end": "2026-12-16T01:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "6d140705d9fe49ca",
+   "title": "Development Review Committee",
+   "start": "2026-12-15T19:00:00Z",
+   "end": "2026-12-16T04:59:59Z",
+   "town": "Titusville",
+   "venue": "- Council Chamber at City Hall 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=3125",
+   "description": "https://www.titusville.com/calendar.aspx?EID=3125",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "e2b90bdee9fda9e7",
+   "title": "Student Advisory Council",
+   "start": "2026-12-15T21:00:00Z",
+   "end": "2026-12-15T22:00:00Z",
+   "town": "Titusville",
+   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=2241",
+   "description": "https://www.titusville.com/calendar.aspx?EID=2241",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
   }
  ]
 }
