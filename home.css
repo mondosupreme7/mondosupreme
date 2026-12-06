@@ -240,7 +240,7 @@ body.home-page .gb-box{margin-top:4px}
   }
   .home-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
-@media (max-height:720px) and (max-width:900px){
+@media (max-height:900px) and (max-width:900px){
   body.home-page:not(.chat-page):not(.board-page):not(.fps-live) main.wrap{padding-top:0;padding-bottom:8px}
   .home-brief,.today-card{margin-bottom:0}
   .home-more{margin:0 2px 2px;line-height:1}
@@ -251,6 +251,15 @@ body.home-page .gb-box{margin-top:4px}
   html[data-page-scale="125"] body.home-page main.wrap{padding-top:2px}
   html[data-page-scale="125"] .home-brief{margin-bottom:6px}
   html[data-page-scale="125"] .home-brief-v{font-size:13px}
+}
+/* A long quote cannot fit above the dock once the Planting row has used the
+   first screen. Start the whole card below that screen instead of letting
+   the dock cut the sentence. Taller phones keep the card on the first screen. */
+@media (max-width:900px) and (max-height:720px){
+  body.home-page .home-quote{margin-top:160px}
+}
+@media (max-width:900px) and (min-height:721px) and (max-height:810px){
+  body.home-page .home-quote{margin-top:240px}
 }
 .feed-pending{
   color:transparent !important;
