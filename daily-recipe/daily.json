@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-05T20:28:11Z",
+ "fetchedAt": "2026-12-06T20:29:07Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,71 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "XeBt_nfGCZ0",
+   "title": "The Final Boss of Italian Cooking",
+   "channel": "Brian Lagerstrom",
+   "handle": "brianlagerstrom",
+   "published": "2026-12-06",
+   "thumbnail": "https://i.ytimg.com/vi/XeBt_nfGCZ0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=XeBt_nfGCZ0",
+   "ingredients": [
+    "*As an Amazon Associate I earn from qualifying purchases**",
+    "5 sweet Italian sausage links, halved",
+    "1 full slab spare or baby back ribs, cut into 2-rib sections",
+    "2 cans Bianco DiNapoli crushed tomatoes, blended",
+    "2 bay leaves",
+    "1 cup reserved pasta water"
+   ],
+   "steps": [
+    "T olive oil",
+    "Trim the hard white fat from chuck. Cut into 1½-inch pieces (850g after trimming). Cut the ribs into 2-rib sections. Toss w salt and oil. Halve sausage. Arrange all meat in a single layer on sheet tray.",
+    "Broil, high with rack 6in below broiler for 8–10 min, rotating tray halfway, til golden brown but not burnt.",
+    "When meat is done, adjust the oven to 250°F / 120°C.",
+    "Heat olive oil in 6.75 qt or larger pot. Add onions and lrg pinch salt. sweat over med heat, 10-12 minutes, until soft.",
+    "Add garlic. sweat for 2-3 min. Add tomato paste and chilies. fry for 2–3 min",
+    "Raise the heat to med-high. add wine. Bring to a boil and reduce for 2 min, until wine has reduced by 75% and a spatula leaves trail.",
+    "Stir in tomatoes, water, sugar, bay, & Parm rind. Bring to simmer. add all the meat & juices.",
+    "Bring back to simmer, cover, & braise at 250°F / 120°C for 2-3½ hours. At 1 hour, check for a slight bubble and take the sauce temp. You're aiming for 195–200°F.",
+    "After 2-3 hours, check rib meat and chuck with two forks. They should pull apart with little effort but not fall apart. If still tough, braise another 30-60 minutes and test again.",
+    "Let the pot cool uncovered on the stove for 30-60 minutes, then refrigerate overnight with the lid partially on.",
+    "The next day, preheat oven to 200°F/95°C. Skim 80% of the solid fat off the top of the sauce. Bring to a simmer over med heat, then lower to medium-low and cook for 15 min to warm the meat through, stirring gently from the bottom so it doesn't scorch or shred.",
+    "Use a spider to move the meat to a sheet tray. Discard the bay & Parm rind. Covermeat with foil and hold in a 200°F/95°C oven.",
+    "Reduce sauce over med-high by about 20%. Taste and adjust with salt. Reserve 2c sauce.",
+    "In a large pot of well-salted, boiling water, cook 1½ lb rigatoni to package instruction. Reserve 1c pasta water before draining.",
+    "Add the drained rigatoni to pot with the sauce, plus cubed butter. Stir over low heat until the butter is fully incorporated and the pasta is coated. If tight or gloppy, add more pasta water.",
+    "Arrange meats in separate piles on a platter and spoon the reserved sauce over each. Serve the rigatoni on a large, shallow platter with plenty of aged, grated Parmesan and some spicy Southern Italian red wine."
+   ],
+   "blurb": "3 meats, 1 rich tomato sauce, and a few restaurant techniques that make this Sunday gravy ridiculously delicious. Get $30 off your first Wildgrain box & free croissants for life when you visit  and use code BRIAN at checkout. ▶️WATCH NEXT: 5 FAST RESTAURANT PASTA SAUCES:  SPICY SAUSAGE RIGATONI:  📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: SPIDER STRAINER:  CUTTING BOARD:  DIGITAL SCALE:  6.75 QT DUTCH OVEN:  HALF SHEET PAN:  IMMERSION BLENDER:  INSTANT READ THERMOMETER:  SINGLE BURNER COOKTOP:  AMAZON STORE:  **As an Amazon Associate I earn from qualifying purchases** FULL DETAILED RECIPE AT:  "
+  },
+  {
+   "videoId": "QlLV1FFPhww",
+   "title": "Oreo Balls! 3 ingredients, no baking.",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-06",
+   "thumbnail": "https://i.ytimg.com/vi/QlLV1FFPhww/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=QlLV1FFPhww",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": ""
+  },
+  {
+   "videoId": "6v5JGP4jcDQ",
+   "title": "Hypnotize Your Holiday Guests With My Peppermint Pinwheels | Dan Pelosi | Cookie Week | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-06",
+   "thumbnail": "https://i.ytimg.com/vi/6v5JGP4jcDQ/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=6v5JGP4jcDQ",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get the free recipe:  It’s Cookie Week! See all 7 cookie recipes here:  Dan Pelosi’s take on the classic slice-and-bake pinwheel cookie adds peppermint and vanilla extracts to a simple buttery dough for a cheerful holiday spin (pun intended). It’s a candy-stripe masterpiece that’s sure to light up your cookie box. — Subscribe to our Bake Time newsletter:  Want even more cookies or a colorful gift for the baker in your life? Pick up a copy of Vaughn Vreeland’s “Cookies,” the ultimate collection of NYT Cooking treats:  ------------------------------------------ Download the Cooking app for daily"
+  },
   {
    "videoId": "bdn29lSHv9o",
    "title": "These Pineapple Cake Cookies Have a Secret Ingredient | Sue Li | Cookie Week | NYT Cooking",
@@ -1759,48 +1824,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Want to make the best-ever Thanksgiving dinner? America’s Test Kitchen’s Dan Souza invites nine test cooks to his home to create the all-time best Thanksgiving meal using top rated recipes. Gear Heads' Hannah Crowley brings her must-have Thanksgiving equipment, from digital scales to roasting pans to the perfect pie plate. Meanwhile, Cocktail Lab host Joe Gitter whips up a festive Browned Butter and Maple Old-Fashioned. Editors-in-residence Vallery Lomas, Nik Sharma, and Jonathan Zaragoza tackle the sides with Extra-Crunchy Green Bean Casserole, Butter-Roasted Carrots with Hazelnut Crumble and"
-  },
-  {
-   "videoId": "9Uu6yXx1yFw",
-   "title": "Pumpkin Cheesecake!",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-07",
-   "thumbnail": "https://i.ytimg.com/vi/9Uu6yXx1yFw/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=9Uu6yXx1yFw",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
-  },
-  {
-   "videoId": "oeaEfHAKaOM",
-   "title": "Chef John's Favorite Italian Sausage, Beans & Greens",
-   "channel": "Food Wishes",
-   "handle": "foodwishes",
-   "published": "2026-11-06",
-   "thumbnail": "https://i.ytimg.com/vi/oeaEfHAKaOM/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=oeaEfHAKaOM",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Chef John shows you how to make his \"favorite favorite\" Italian Sausage, Beans, and Greens. This simple, rustic Italian comfort food features mild Italian sausages cooked in olive oil, combined with white beans, fresh greens, and a rich chicken broth. It is the epitome of a quick, flavorful, and hearty one-pan dinner!"
-  },
-  {
-   "videoId": "YUy9YUxKVCI",
-   "title": "Easy Recipes for a Full Thanksgiving Dinner | America's Test Kitchen",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-06",
-   "thumbnail": "https://i.ytimg.com/vi/YUy9YUxKVCI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=YUy9YUxKVCI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Take the stress out of the holiday season with foolproof Thanksgiving recipes straight from the test kitchen. Learn how to roast juicy, evenly cooked turkey breast with crisp skin; make an updated green bean casserole featuring fresh green beans and a rich homemade mushroom sauce; and bake a showstopping Dutch apple pie. Whether you are cooking for a crowd or hosting a smaller gathering, these step-by-step recipes guarantee holiday success. Whole Roast Turkey Breast with Gravy Recipe:  Quick Green Bean Casserole Recipe:  The Best Cranberry Sauce:  Crushed Red Potatoes with Garlic and Herbs Rec"
   }
  ]
 }
