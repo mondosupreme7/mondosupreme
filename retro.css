@@ -109,9 +109,12 @@ body.chat-page .era-top,body.board-page .era-top{padding:4px 6px}
 .gb-field{display:grid;gap:2px;margin:0;min-width:0;font:700 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827}
 .gb-form input:not([type="radio"]),.gb-form textarea,.gb-tools select{width:100%;box-sizing:border-box;font-size:16px;min-height:44px}
 .gb-more{background:#c0c0c0;color:#111827;border:2px outset #fff}
-.gb-more summary{min-height:44px;display:flex;align-items:center;padding:8px 10px;font:700 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;cursor:pointer}
+.gb-more summary{min-height:44px;display:flex;align-items:center;padding:8px 10px;font:700 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;cursor:pointer;list-style:none}
+.gb-more summary::-webkit-details-marker{display:none}
+.gb-more summary::marker{content:none}
+.gb-more summary::after{content:"";flex:none;width:12px;height:12px;margin-left:auto;background:currentColor;clip-path:polygon(18% 32%, 50% 64%, 82% 32%, 82% 48%, 50% 80%, 18% 48%);transition:transform 150ms}
+.gb-more[open]>summary::after{transform:rotate(180deg)}
 .gb-more-body{display:grid;gap:8px;padding:0 8px 8px}
-.gb-more:not([open]) > .gb-more-body{display:none}
 .gb-opt{font-weight:600}
 .gb-mood-row{display:flex;flex-wrap:wrap;gap:6px}
 .gb-mood{position:relative;flex:0 0 auto;width:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;background:#c0c0c0;color:#111827;border:2px outset #fff;font:700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;touch-action:manipulation}
@@ -155,6 +158,7 @@ body.night::after{display:none}
 @media(prefers-reduced-motion:reduce){
  .ticker-track,.globe,.flame,.ticker .hot,.torch,.wire-globe,.hazard,.atspin,.badge{animation:none}
  body.night .art .rain{animation:none}
+ .gb-more summary::after{transition:none}
 }
 @media print{
  .ticker,.era-top,.era-foot,.globe,.flame{display:none!important}
