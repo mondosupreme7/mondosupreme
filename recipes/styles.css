@@ -71,7 +71,9 @@ html[data-theme="retro"] .card:hover{outline:2px solid #000080}
 .cuisine-group{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0 0 12px;border:1px solid var(--line,#e2e8f0);border-radius:16px;background:var(--surface,#fff);padding:0 12px 12px}
 .cuisine-group summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;cursor:pointer;list-style:none}
 .cuisine-group summary::-webkit-details-marker{display:none}
-.cuisine-count{color:var(--ink-muted,#334155);font-size:.875rem;font-weight:600}
+.cuisine-group summary::after{content:"";flex:none;width:12px;height:12px;background:currentColor;clip-path:polygon(18% 32%, 50% 64%, 82% 32%, 82% 48%, 50% 80%, 18% 48%);transition:transform 150ms}
+.cuisine-group[open]>summary::after{transform:rotate(180deg)}
+.cuisine-count{color:var(--ink-muted,#334155);font-size:.875rem;font-weight:600;margin-left:auto}
 .cuisine-cards{width:100%;margin-top:4px}
 .cuisine-line{margin:0 0 6px;color:var(--ink-muted,#334155);font-size:.875rem}
 #grid.is-grouped{display:flex;flex-direction:column;width:100%;max-width:100%;gap:12px}
@@ -222,7 +224,7 @@ html[data-theme="dark"] .fav-btn.is-on .fav-heart,html[data-theme="harbor"] .fav
 .recipe-tile-wrap .fav-btn,.recipe-card .thumb .fav-btn{position:absolute;top:8px;right:8px;z-index:2;background:var(--surface,#fff)}
 @keyframes fav-pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 .fav-btn.is-pop{animation:fav-pop .28s ease}
-@media (prefers-reduced-motion:reduce){.fav-btn.is-pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.fav-btn.is-pop{animation:none}.cuisine-group summary::after{transition:none}}
 #cookMode{width:min(100%,28rem);max-width:calc((100vw / var(--page-scale, 1)) - 24px);margin:auto;padding:20px 16px calc(16px + (env(safe-area-inset-bottom) / var(--page-scale, 1)));border:0;border-radius:16px;background:#0b1220;color:#f8fafc}
 html[data-theme="light"] #cookMode,html[data-theme="warm"] #cookMode{background:#f7f4ee;color:#111827}
 #cookMode::backdrop{background:rgb(0 0 0 / .72)}
