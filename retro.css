@@ -150,6 +150,19 @@ body.night .night-main{background:#000;color:#86efac;border:3px ridge #dfdfdf}
 body.night .site-header{background:#c0c0c0;border-bottom:2px solid #404040;box-shadow:none}
 body.night::after{display:none}
 .cruise-note,.wiki-note{background:#ffffcc;color:#111827;border:3px ridge #dfdfdf;border-radius:0}
+@media (max-height:900px) and (max-width:900px){
+ html[data-theme="retro"] body.home-page .ticker{
+  font-size:12px !important;line-height:1.15;border-bottom-width:2px
+ }
+ html[data-theme="retro"] body.home-page .ticker .ticker-track p{
+  padding-top:0;padding-bottom:0;line-height:1.15
+ }
+ html[data-theme="retro"] body.home-page .ticker .globe{width:14px;height:14px}
+ html[data-theme="retro"] body.home-page .ticker .flame{width:10px;height:14px}
+ html[data-theme="retro"] body.home-page:not(.night) main.wrap{margin-top:0;border-top-width:0 !important}
+ html[data-theme="retro"] body.home-page .home-more{margin-bottom:0}
+ html[data-theme="retro"] body.home-page .home-row{padding-top:0;padding-bottom:0}
+}
 @media(max-width:430px){
  .wordart{transform:none}
  .con-sign{white-space:normal}
