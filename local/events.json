@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:29:31Z",
+ "updated": "2026-12-07T10:33:28Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 10
+   "count": 11
   },
   {
    "name": "City of Titusville",
@@ -53,13 +53,13 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 14
+   "count": 15
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 30
+   "count": 28
   },
   {
    "name": "Launch Library 2",
@@ -124,48 +124,6 @@
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
-  },
-  {
-   "id": "03064cbef2eb46a3",
-   "title": "Star of the Seas in port",
-   "start": "2026-12-06T11:00:00Z",
-   "end": "2026-12-06T21:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "07edb0317411e83a",
-   "title": "Carnival Vista in port",
-   "start": "2026-12-06T12:00:00Z",
-   "end": "2026-12-06T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "faf3d00d81728264",
-   "title": "Norwegian Epic in port",
-   "start": "2026-12-06T12:00:00Z",
-   "end": "2026-12-06T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
   },
   {
    "id": "0ea80b14b3e731ce",
@@ -963,6 +921,48 @@
    "description": "https://www.titusville.com/calendar.aspx?EID=2241",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "b8f5265d72d3cee0",
+   "title": "Explorer of the Seas in port",
+   "start": "2026-12-16T12:00:00Z",
+   "end": "2026-12-16T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "9e461f6e6c775fb5",
+   "title": "Special City Council (Amendment 3 Impacts)",
+   "start": "2026-12-16T22:00:00Z",
+   "end": "2026-12-17T04:59:59Z",
+   "town": "Titusville",
+   "venue": "- Council Chamber at City Hall 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=3124",
+   "description": "https://www.titusville.com/calendar.aspx?EID=3124",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "08264735525c404f",
+   "title": "Critters, Colours, & Craft Brews at Playalinda Brewing Co.",
+   "start": "2026-12-16T22:30:00Z",
+   "end": "2026-12-17T00:00:00Z",
+   "town": "Merritt Island",
+   "venue": "Playalinda Brewing Company, 5220 S Washington Ave, Titusville, FL, 32780, United States",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/critters-colours-craft-brews-at-playalinda-brewing-co/",
+   "description": "With holiday cheer in the air and Florida\u2019s wildlife held dear, join us for Critters, Colours, and Craft Brews! This collab with our friends from Merritt Island Wildlife Association is where nature inspires creativity and a little seasonal magic brings us together at Playalinda Brewing Company! Wednesday, December 16th || 5:30pm Get into the holiday spirit as you paint and personalize your very ow",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
   }
  ]
