@@ -33,6 +33,7 @@
   }
   function settleOpen() {
     document.querySelectorAll('.coast-card.is-loading strong').forEach(function (node) {
+      if (node.id === 'waterTemp') return;
       setText(node.id, 'Not available', 'is-missing');
     });
   }
@@ -97,7 +98,7 @@
   }
   function loadMarine() {
     var marine = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON +
-      '&hourly=wave_height,wave_period,sea_surface_temperature&forecast_days=2&timezone=America%2FNew_York&length_unit=imperial';
+      '&hourly=wave_height,wave_period,sea_surface_temperature&forecast_days=2&timezone=America%2FNew_York&length_unit=imperial&temperature_unit=fahrenheit';
     var sky = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
       '&current=temperature_2m,wind_speed_10m,wind_direction_10m,uv_index&daily=sunrise,sunset,uv_index_max&forecast_days=2&timezone=America%2FNew_York&temperature_unit=fahrenheit&wind_speed_unit=mph';
     return Promise.all([
@@ -118,7 +119,23 @@
       setText('uv', uv || 'Not available', uv ? '' : 'is-missing');
       if (wx.daily && wx.daily.sunrise) setText('sunrise', new Date(wx.daily.sunrise[0]).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }));
       if (wx.daily && wx.daily.sunset) setText('sunset', new Date(wx.daily.sunset[0]).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }));
-      if (sst.length && $('waterTemp') && $('waterTemp').textContent === 'Loading') setText('waterTemp', Math.round(sst[0]) + '°');
+      var water = $('waterTemp');
+      var waterCard = water && water.closest('article');
+      var waterOpen = water && (water.textContent === 'Loading' || water.textContent === 'Not available' || (waterCard && waterCard.classList.contains('is-missing')));
+      if (waterOpen) {
+        var times = sea.hourly && sea.hourly.time || [];
+        var hour = i;
+        var key = new Intl.DateTimeFormat('sv-SE', {
+          timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', hourCycle: 'h23'
+        }).format(new Date()).replace(' ', 'T').slice(0, 13);
+        for (var h = 0; h < times.length; h++) {
+          if (String(times[h]).slice(0, 13) === key) hour = h;
+        }
+        var reading = sst[hour];
+        if (reading == null || isNaN(Number(reading))) setText('waterTemp', 'Not available', 'is-missing');
+        else setText('waterTemp', Math.round(Number(reading)) + '°');
+      }
     });
   }
   function boot() {
@@ -166,6 +183,8 @@
     });
     loadMarine().then(settleOpen).catch(function () {
       setText('tideNote', ($('tideNote').textContent || '') + ' Marine weather did not load.');
+      var water = $('waterTemp');
+      if (water && water.textContent === 'Loading') setText('waterTemp', 'Not available', 'is-missing');
       settleOpen();
     });
     var year = $('yr');
