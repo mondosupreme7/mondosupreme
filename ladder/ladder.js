@@ -149,17 +149,6 @@
     save();
     paint();
   }
-  function lettersFor(slot) {
-    var word = current();
-    var out = [];
-    for (var c = 97; c <= 122; c++) {
-      var ch = String.fromCharCode(c);
-      if (ch === word.charAt(slot)) continue;
-      var next = word.slice(0, slot) + ch + word.slice(slot + 1);
-      if (dict[next] && chain().indexOf(next) < 0) out.push(ch);
-    }
-    return out;
-  }
   function undo() {
     if (done() || chain().length < 2) return;
     chain().pop();
@@ -215,10 +204,11 @@
     }
     return lines.join('\n');
   }
-  function letter(ch, changed) {
+  function letter(ch, changed, match) {
     var span = document.createElement('span');
-    span.className = 'ladder-letter' + (changed ? ' is-changed' : '');
+    span.className = 'ladder-letter' + (changed ? ' is-changed' : '') + (match ? ' is-match' : '');
     span.textContent = ch.toUpperCase();
+    if (match) span.setAttribute('aria-label', ch.toUpperCase() + ', matches goal');
     return span;
   }
   function addRung(list, tag, word, prev, opts) {
@@ -236,11 +226,13 @@
     if (opts.live) {
       for (var s = 0; s < 4; s++) {
         var btn = document.createElement('button');
+        var liveChar = word.charAt(s);
+        var liveMatch = !opts.placeholder && liveChar === goal.charAt(s);
         btn.type = 'button';
-        btn.className = 'ladder-slot';
-        btn.textContent = word.charAt(s).toUpperCase();
+        btn.className = 'ladder-slot' + (liveMatch ? ' is-match' : '');
+        btn.textContent = liveChar.toUpperCase();
         btn.setAttribute('aria-pressed', s === day().slot ? 'true' : 'false');
-        btn.setAttribute('aria-label', word.charAt(s).toUpperCase() + ', letter ' + (s + 1) + ' of 4');
+        btn.setAttribute('aria-label', liveChar.toUpperCase() + ', letter ' + (s + 1) + ' of 4' + (liveMatch ? ', matches goal' : ''));
         (function (index) {
           btn.addEventListener('click', function () {
             if (done()) return;
@@ -255,7 +247,10 @@
       }
       row.setAttribute('aria-label', 'Current word ' + word.toUpperCase());
     } else {
-      for (var n = 0; n < 4; n++) letters.appendChild(letter(word.charAt(n), n === changedAt));
+      for (var n = 0; n < 4; n++) {
+        var tileChar = word.charAt(n);
+        letters.appendChild(letter(tileChar, n === changedAt, !opts.placeholder && tileChar === goal.charAt(n)));
+      }
       var label = tag + ' ' + word.toUpperCase();
       if (changedAt >= 0) label += ', letter ' + (changedAt + 1) + ' changed';
       row.setAttribute('aria-label', label);
@@ -290,10 +285,14 @@
       label.hidden = true;
       pad.hidden = true;
     } else {
-      var choices = lettersFor(day().slot);
       label.hidden = false;
       pad.hidden = false;
-      label.textContent = choices.length ? 'New letter' : 'No word from that letter. Try another one, or undo.';
+      var skip = current().charAt(day().slot);
+      var choices = [];
+      for (var c = 97; c <= 122; c++) {
+        var ch = String.fromCharCode(c);
+        if (ch !== skip) choices.push(ch);
+      }
       choices.forEach(function (ch) {
         var key = document.createElement('button');
         key.type = 'button';
