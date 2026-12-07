@@ -256,7 +256,7 @@ class BuyFeedTests(unittest.TestCase):
         ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         events = [event for event in ledger["events"] if event.get("type") == "entry"]
         events.sort(key=lambda event: event["at"])
-        self.assertEqual([event["symbol"] for event in events], ["CPRT", "DXCM", "HRL", "DOCU", "HRB"])
+        self.assertEqual([event["symbol"] for event in events], ["CPRT", "DXCM", "HRL", "DOCU", "HRB", "COLD", "TDS"])
         self.assertEqual(events[0]["at"], "2026-12-01T10:06:00-05:00")
         self.assertEqual(events[1]["at"], "2026-12-03T10:40:00-05:00")
         self.assertEqual(events[2]["at"], "2026-12-03T12:17:00-05:00")
@@ -287,9 +287,11 @@ class BuyFeedTests(unittest.TestCase):
         text = FEED.read_text(encoding="utf-8")
         payload = json.loads(text, parse_float=Decimal)
         self.assertEqual(keys_of(pairs(text)), ROOT_KEYS)
-        self.assertEqual(payload["latestId"], "dt-2026-12-04-HRB-1")
-        self.assertEqual([item["symbol"] for item in payload["recent"]], ["HRB", "DOCU", "HRL", "DXCM", "CPRT"])
+        self.assertEqual(payload["latestId"], "dt-2026-12-07-TDS-1")
+        self.assertEqual([item["symbol"] for item in payload["recent"]], ["TDS", "COLD", "HRB", "DOCU", "HRL", "DXCM", "CPRT"])
         self.assertEqual([item["id"] for item in payload["recent"]], [
+            "dt-2026-12-07-TDS-1",
+            "dt-2026-12-07-COLD-1",
             "dt-2026-12-04-HRB-1",
             "dt-2026-12-04-DOCU-1",
             "dt-2026-12-03-HRL-1",
