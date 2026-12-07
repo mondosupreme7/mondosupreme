@@ -256,7 +256,10 @@ class BuyFeedTests(unittest.TestCase):
         ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         events = [event for event in ledger["events"] if event.get("type") == "entry"]
         events.sort(key=lambda event: event["at"])
-        self.assertEqual([event["symbol"] for event in events], ["CPRT", "DXCM", "HRL", "DOCU", "HRB", "COLD", "TDS"])
+        self.assertEqual(
+            [event["symbol"] for event in events],
+            ["CPRT", "DXCM", "HRL", "DOCU", "HRB", "COLD", "TDS"],
+        )
         self.assertEqual(events[0]["at"], "2026-12-01T10:06:00-05:00")
         self.assertEqual(events[1]["at"], "2026-12-03T10:40:00-05:00")
         self.assertEqual(events[2]["at"], "2026-12-03T12:17:00-05:00")
@@ -288,7 +291,10 @@ class BuyFeedTests(unittest.TestCase):
         payload = json.loads(text, parse_float=Decimal)
         self.assertEqual(keys_of(pairs(text)), ROOT_KEYS)
         self.assertEqual(payload["latestId"], "dt-2026-12-07-TDS-1")
-        self.assertEqual([item["symbol"] for item in payload["recent"]], ["TDS", "COLD", "HRB", "DOCU", "HRL", "DXCM", "CPRT"])
+        self.assertEqual(
+            [item["symbol"] for item in payload["recent"]],
+            ["TDS", "COLD", "HRB", "DOCU", "HRL", "DXCM", "CPRT"],
+        )
         self.assertEqual([item["id"] for item in payload["recent"]], [
             "dt-2026-12-07-TDS-1",
             "dt-2026-12-07-COLD-1",
@@ -303,6 +309,16 @@ class BuyFeedTests(unittest.TestCase):
         def num(value):
             return buys_feed._number_text(value)
 
+        self.assertEqual(by_symbol["TDS"]["at"], "2026-12-07T14:41:00Z")
+        self.assertEqual(by_symbol["TDS"]["atEt"], "2026-12-07 09:41 ET")
+        self.assertEqual(by_symbol["TDS"]["side"], "short")
+        self.assertEqual(num(by_symbol["TDS"]["qty"]), "25")
+        self.assertEqual(num(by_symbol["TDS"]["entry"]), "35.907")
+        self.assertEqual(by_symbol["COLD"]["at"], "2026-12-07T14:40:00Z")
+        self.assertEqual(by_symbol["COLD"]["atEt"], "2026-12-07 09:40 ET")
+        self.assertEqual(by_symbol["COLD"]["side"], "short")
+        self.assertEqual(num(by_symbol["COLD"]["qty"]), "83")
+        self.assertEqual(num(by_symbol["COLD"]["entry"]), "16.3218")
         self.assertEqual(by_symbol["HRB"]["at"], "2026-12-04T16:40:00Z")
         self.assertEqual(by_symbol["HRB"]["atEt"], "2026-12-04 11:40 ET")
         self.assertEqual(by_symbol["HRB"]["side"], "long")
