@@ -504,3 +504,19 @@ html.cinder-live .era-foot,
 body.cinder-live .era-foot{
   display:none !important;
 }
+@media (prefers-contrast: more){
+  :root[data-theme]{
+    --line:var(--line-strong);
+    --ink-subtle:var(--ink-muted);
+    --nav:var(--surface)
+  }
+  :root[data-theme="retro"]{
+    --line-strong:#404040;
+    --nav:#c0c0c0
+  }
+  .studio-dock{
+    background:var(--surface);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none
+  }
+}
