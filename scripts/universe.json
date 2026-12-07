@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T20:28:10Z",
+  "updated": "2026-12-07T21:35:28Z",
   "sources": [
     "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
@@ -8,10 +8,10 @@
     "RCL"
   ],
   "counts": {
-    "nasdaq": 3047,
+    "nasdaq": 3046,
     "nyse": 1811,
     "amex": 236,
-    "union": 5094
+    "union": 5093
   },
   "symbols": [
     "A",
@@ -1869,7 +1869,6 @@
     "FTF",
     "FTFT",
     "FTH",
-    "FTHM",
     "FTI",
     "FTK",
     "FTLF",
@@ -4464,7 +4463,6 @@
     "TGE",
     "TGEN",
     "TGHL",
-    "TGL",
     "TGLS",
     "TGS",
     "TGT",
@@ -4594,6 +4592,7 @@
     "TSBK",
     "TSCO",
     "TSEM",
+    "TSGB",
     "TSHA",
     "TSLA",
     "TSLX",
