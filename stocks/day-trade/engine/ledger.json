@@ -19,95 +19,64 @@
     "buyingPower": 3821.08,
     "versusStartUsd": -44.73,
     "versusStartPct": -4.47,
-    "asOf": "2026-12-04T14:26:04-05:00",
-    "asOfEt": "2026-12-04 2:26 PM ET"
+    "asOf": "2026-12-07T09:38:22-05:00",
+    "asOfEt": "2026-12-07 9:38 AM ET"
   },
   "day": {
-    "date": "2026-12-04",
-    "startEquity": 997.89,
-    "realizedPnl": -42.62,
-    "trades": 2,
+    "date": "2026-12-07",
+    "startEquity": 955.27,
+    "realizedPnl": 0.0,
+    "trades": 0,
     "wins": 0,
-    "losses": 2,
-    "halted": true,
-    "haltReason": "daily loss stop -4%",
-    "lastProcessedTs": 1796412300,
-    "lastProcessedBarEt": "2026-12-04 2:25 PM ET",
-    "tradedSymbols": [
-      "DOCU",
-      "HRB"
-    ],
-    "maxConcurrent": 1,
+    "losses": 0,
+    "halted": false,
+    "haltReason": null,
+    "lastProcessedTs": 1796654220,
+    "lastProcessedBarEt": "2026-12-07 9:37 AM ET",
+    "tradedSymbols": [],
+    "maxConcurrent": 0,
     "blocked": [
       {
-        "key": "DOCU:ORB:skipped: OR width 6.50% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "DOCU",
+        "key": "MOD:ORB:skipped: OR width 6.36% outside 0.30-2.50%",
+        "at": "2026-12-07T09:35:00-05:00",
+        "symbol": "MOD",
         "setup": "ORB",
-        "reason": "skipped: OR width 6.50% outside 0.30-2.50%"
+        "reason": "skipped: OR width 6.36% outside 0.30-2.50%"
       },
       {
-        "key": "S:ORB:skipped: OR width 10.39% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "S",
+        "key": "RBLX:ORB:skipped: OR width 2.78% outside 0.30-2.50%",
+        "at": "2026-12-07T09:35:00-05:00",
+        "symbol": "RBLX",
         "setup": "ORB",
-        "reason": "skipped: OR width 10.39% outside 0.30-2.50%"
+        "reason": "skipped: OR width 2.78% outside 0.30-2.50%"
       },
       {
-        "key": "TTD:ORB:skipped: OR width 3.75% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "TTD",
+        "key": "TSLA:ORB:skipped: OR width 3.33% outside 0.30-2.50%",
+        "at": "2026-12-07T09:35:00-05:00",
+        "symbol": "TSLA",
         "setup": "ORB",
-        "reason": "skipped: OR width 3.75% outside 0.30-2.50%"
+        "reason": "skipped: OR width 3.33% outside 0.30-2.50%"
       },
       {
-        "key": "PATH:ORB:skipped: OR width 6.88% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "PATH",
+        "key": "FFIV:ORB:skipped: OR width 4.65% outside 0.30-2.50%",
+        "at": "2026-12-07T09:35:00-05:00",
+        "symbol": "FFIV",
         "setup": "ORB",
-        "reason": "skipped: OR width 6.88% outside 0.30-2.50%"
+        "reason": "skipped: OR width 4.65% outside 0.30-2.50%"
       },
       {
-        "key": "GWRE:ORB:skipped: OR width 5.15% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "GWRE",
+        "key": "SHOP:ORB:skipped: OR width 2.61% outside 0.30-2.50%",
+        "at": "2026-12-07T09:35:00-05:00",
+        "symbol": "SHOP",
         "setup": "ORB",
-        "reason": "skipped: OR width 5.15% outside 0.30-2.50%"
+        "reason": "skipped: OR width 2.61% outside 0.30-2.50%"
       },
       {
-        "key": "TTAN:ORB:skipped: OR width 8.09% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "TTAN",
+        "key": "NVDA:ORB:shorts blocked: SPY above VWAP",
+        "at": "2026-12-07T09:36:00-05:00",
+        "symbol": "NVDA",
         "setup": "ORB",
-        "reason": "skipped: OR width 8.09% outside 0.30-2.50%"
-      },
-      {
-        "key": "HRB:ORB:skipped: OR width 3.25% outside 0.30-2.50%",
-        "at": "2026-12-04T09:35:00-05:00",
-        "symbol": "HRB",
-        "setup": "ORB",
-        "reason": "skipped: OR width 3.25% outside 0.30-2.50%"
-      },
-      {
-        "key": "ATRC:ORB:skipped: OR width 11.88% outside 0.30-2.50%",
-        "at": "2026-12-04T09:36:00-05:00",
-        "symbol": "ATRC",
-        "setup": "ORB",
-        "reason": "skipped: OR width 11.88% outside 0.30-2.50%"
-      },
-      {
-        "key": "PATH:VWAP rejection:shorts blocked: Rule 201",
-        "at": "2026-12-04T10:50:00-05:00",
-        "symbol": "PATH",
-        "setup": "VWAP rejection",
-        "reason": "shorts blocked: Rule 201"
-      },
-      {
-        "key": "S:VWAP reclaim:longs blocked: SPY below VWAP",
-        "at": "2026-12-04T11:20:00-05:00",
-        "symbol": "S",
-        "setup": "VWAP reclaim",
-        "reason": "longs blocked: SPY below VWAP"
+        "reason": "shorts blocked: SPY above VWAP"
       }
     ]
   },
