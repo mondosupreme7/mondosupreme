@@ -13,28 +13,31 @@
   "rulesLabel": "draft v1",
   "balances": {
     "cash": 955.27,
-    "equity": 955.27,
-    "openNotional": 0,
+    "equity": 959.77,
+    "openNotional": 2252.38,
     "buyingPowerMultiple": 4.0,
-    "buyingPower": 3821.08,
-    "versusStartUsd": -44.73,
-    "versusStartPct": -4.47,
-    "asOf": "2026-12-07T09:38:22-05:00",
-    "asOfEt": "2026-12-07 9:38 AM ET"
+    "buyingPower": 1586.7,
+    "versusStartUsd": -40.23,
+    "versusStartPct": -4.02,
+    "asOf": "2026-12-07T09:51:34-05:00",
+    "asOfEt": "2026-12-07 9:51 AM ET"
   },
   "day": {
     "date": "2026-12-07",
     "startEquity": 955.27,
     "realizedPnl": 0.0,
-    "trades": 0,
+    "trades": 2,
     "wins": 0,
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796654220,
-    "lastProcessedBarEt": "2026-12-07 9:37 AM ET",
-    "tradedSymbols": [],
-    "maxConcurrent": 0,
+    "lastProcessedTs": 1796655000,
+    "lastProcessedBarEt": "2026-12-07 9:50 AM ET",
+    "tradedSymbols": [
+      "COLD",
+      "TDS"
+    ],
+    "maxConcurrent": 2,
     "blocked": [
       {
         "key": "MOD:ORB:skipped: OR width 6.36% outside 0.30-2.50%",
@@ -77,11 +80,65 @@
         "symbol": "NVDA",
         "setup": "ORB",
         "reason": "shorts blocked: SPY above VWAP"
+      },
+      {
+        "key": "BBWI:ORB:skipped: OR width 2.64% outside 0.30-2.50%",
+        "at": "2026-12-07T09:38:00-05:00",
+        "symbol": "BBWI",
+        "setup": "ORB",
+        "reason": "skipped: OR width 2.64% outside 0.30-2.50%"
       }
     ]
   },
   "workingOrders": [],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "id": "dt-2026-12-07-COLD-6",
+      "symbol": "COLD",
+      "side": "short",
+      "setup": "ORB",
+      "qty": 83,
+      "trigger": 16.33,
+      "entry": 16.3218,
+      "stop": 16.55,
+      "plannedStop": 16.55,
+      "target": 15.8655,
+      "initialRiskPerShare": 0.2282,
+      "riskUsd": 18.94,
+      "plannedRiskUsd": 19.11,
+      "notional": 1354.71,
+      "entryTs": 1796654400,
+      "openedAt": "2026-12-07T09:40:00-05:00",
+      "openedEt": "2026-12-07 9:40 AM ET",
+      "beMoved": false,
+      "planned": true,
+      "spyVsVwap": -1.022,
+      "last": 16.36
+    },
+    {
+      "id": "dt-2026-12-07-TDS-7",
+      "symbol": "TDS",
+      "side": "short",
+      "setup": "ORB",
+      "qty": 25,
+      "trigger": 36.21,
+      "entry": 35.907,
+      "stop": 36.66,
+      "plannedStop": 36.66,
+      "target": 34.4011,
+      "initialRiskPerShare": 0.753,
+      "riskUsd": 18.82,
+      "plannedRiskUsd": 19.11,
+      "notional": 897.68,
+      "entryTs": 1796654460,
+      "openedAt": "2026-12-07T09:41:00-05:00",
+      "openedEt": "2026-12-07 9:41 AM ET",
+      "beMoved": false,
+      "planned": true,
+      "spyVsVwap": -1.063,
+      "last": 35.6
+    }
+  ],
   "closedTrades": [
     {
       "id": "dt-2026-12-01-CPRT-1",
@@ -454,6 +511,30 @@
       "pnl": -42.62,
       "processScore": 10,
       "recordedOnly": true
+    },
+    {
+      "at": "2026-12-07T09:40:00-05:00",
+      "type": "entry",
+      "symbol": "COLD",
+      "side": "short",
+      "setup": "ORB",
+      "qty": 83,
+      "price": 16.3218,
+      "stop": 16.55,
+      "target": 15.8655,
+      "riskUsd": 18.94
+    },
+    {
+      "at": "2026-12-07T09:41:00-05:00",
+      "type": "entry",
+      "symbol": "TDS",
+      "side": "short",
+      "setup": "ORB",
+      "qty": 25,
+      "price": 35.907,
+      "stop": 36.66,
+      "target": 34.4011,
+      "riskUsd": 18.82
     }
   ]
 }

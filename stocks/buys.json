@@ -1,17 +1,41 @@
 {
-  "latestId": "dt-2026-12-04-HRB-1",
+  "latestId": "dt-2026-12-07-TDS-1",
   "latest": {
     "book": "day-trade",
-    "symbol": "HRB",
-    "side": "long",
-    "qty": 58,
-    "entry": 50.1951,
-    "stop": 49.86,
-    "target": 50.8653,
-    "at": "2026-12-04T16:40:00Z",
-    "atEt": "2026-12-04 11:40 ET"
+    "symbol": "TDS",
+    "side": "short",
+    "qty": 25,
+    "entry": 35.907,
+    "stop": 36.66,
+    "target": 34.4011,
+    "at": "2026-12-07T14:41:00Z",
+    "atEt": "2026-12-07 09:41 ET"
   },
   "recent": [
+    {
+      "book": "day-trade",
+      "symbol": "TDS",
+      "side": "short",
+      "qty": 25,
+      "entry": 35.907,
+      "stop": 36.66,
+      "target": 34.4011,
+      "at": "2026-12-07T14:41:00Z",
+      "atEt": "2026-12-07 09:41 ET",
+      "id": "dt-2026-12-07-TDS-1"
+    },
+    {
+      "book": "day-trade",
+      "symbol": "COLD",
+      "side": "short",
+      "qty": 83,
+      "entry": 16.3218,
+      "stop": 16.55,
+      "target": 15.8655,
+      "at": "2026-12-07T14:40:00Z",
+      "atEt": "2026-12-07 09:40 ET",
+      "id": "dt-2026-12-07-COLD-1"
+    },
     {
       "book": "day-trade",
       "symbol": "HRB",

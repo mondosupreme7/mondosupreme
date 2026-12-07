@@ -5,17 +5,20 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 ## Book
 
 - Created **2026-11-30T13:03:18-05:00** (no trades simulated from bars before this time).
-- Starting equity **$1,000.00**. Equity **$955.27** (-4.47% vs start). Cash $955.27.
-- Paper intraday buying power: 4x equity = $3,821.08. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
-- As of 2026-12-07 9:38 AM ET.
+- Starting equity **$1,000.00**. Equity **$959.77** (-4.02% vs start). Cash $955.27.
+- Paper intraday buying power: 4x equity = $3,839.08. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
+- As of 2026-12-07 9:51 AM ET.
 
 ## Today
 
-- Session 2026-12-07: trades 0/3, realized $0.00, halted: no. Last bar processed: 2026-12-07 9:37 AM ET.
+- Session 2026-12-07: trades 2/3, realized $0.00, halted: no. Last bar processed: 2026-12-07 9:50 AM ET.
 
 ## Open positions
 
-None. The book is flat.
+| Symbol | Side | Setup | Qty | Entry | Stop | Target | Opened |
+|---|---|---|---:|---:|---:|---:|---|
+| COLD | short | ORB | 83 | 16.32 | 16.55 | 15.87 | 2026-12-07 9:40 AM ET |
+| TDS | short | ORB | 25 | 35.91 | 36.66 | 34.40 | 2026-12-07 9:41 AM ET |
 
 ## Closed trades (latest 20)
 
