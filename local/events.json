@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:18:12Z",
+ "updated": "2026-12-07T01:29:31Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -11,7 +11,7 @@
    "name": "City of Cocoa",
    "url": "https://www.cocoafl.gov/common/modules/iCalendar/iCalendar.aspx?catID=15&feed=calendar",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "name": "City of Cocoa Beach",
@@ -23,7 +23,7 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "City of Titusville",
@@ -126,20 +126,6 @@
    "kind": "event"
   },
   {
-   "id": "0255be42b2f62ad2",
-   "title": "Historic Cocoa Village Mainstreet Holiday Art and Craft Bazaar",
-   "start": "2026-12-05T15:00:00Z",
-   "end": "2026-12-06T21:00:00Z",
-   "town": "Cocoa",
-   "venue": "<p>Cocoa Riverfront Park</p> - Downtown Cocoa Village Cocoa FL 32922",
-   "category": "Food & Markets",
-   "url": "https://www.cocoafl.gov/calendar.aspx?EID=6360",
-   "description": "Art & Craft Fair on the streets of Cocoa Village, Over 200 Exhibitors Two days of fabulous Arts and Crafts in the streets of Historic Cocoa Village! Street Entertainment Kid & Pet Friendly Fantastic Food Free Admission! Free Parking! Fun for the Whole Family! https://www.cocoafl.gov/calendar.aspx?EID=6360",
-   "source": "City of Cocoa",
-   "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
-   "kind": "event"
-  },
-  {
    "id": "03064cbef2eb46a3",
    "title": "Star of the Seas in port",
    "start": "2026-12-06T11:00:00Z",
@@ -180,20 +166,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "0187c7beabab2b3d",
-   "title": "Silent Piano Concert",
-   "start": "2026-12-06T21:00:00Z",
-   "end": "2026-12-06T23:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "Alan Shepard Park - 299 East Cocoa Beach Cswy Cocoa Beach FL 32931",
-   "category": "Music",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9797",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9797",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "0ea80b14b3e731ce",
