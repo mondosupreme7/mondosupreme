@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-07T09:51:34-05:00",
+ "generatedAt": "2026-12-07T16:10:25-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
  "rulesVersion": "1.1",
  "rulesSummary": [
@@ -18,25 +18,25 @@
   "currency": "USD"
  },
  "balances": {
-  "cash": 955.27,
-  "equity": 959.77,
-  "openNotional": 2252.38,
+  "cash": 1010.14,
+  "equity": 1010.14,
+  "openNotional": 0.0,
   "buyingPowerMultiple": 4.0,
-  "buyingPower": 1586.7,
-  "versusStartUsd": -40.23,
-  "versusStartPct": -4.02,
-  "asOf": "2026-12-07T09:51:34-05:00",
-  "asOfEt": "2026-12-07 9:51 AM ET"
+  "buyingPower": 4040.56,
+  "versusStartUsd": 10.14,
+  "versusStartPct": 1.01,
+  "asOf": "2026-12-07T16:10:25-05:00",
+  "asOfEt": "2026-12-07 4:10 PM ET"
  },
  "today": {
   "date": "2026-12-07",
   "trades": 2,
-  "wins": 0,
+  "wins": 2,
   "losses": 0,
-  "realizedPnl": 0.0,
+  "realizedPnl": 54.87,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-07 9:50 AM ET",
+  "lastProcessedBarEt": "2026-12-07 3:59 PM ET",
   "blocked": [
    {
     "key": "MOD:ORB:skipped: OR width 6.36% outside 0.30-2.50%",
@@ -89,54 +89,7 @@
    }
   ]
  },
- "openPositions": [
-  {
-   "id": "dt-2026-12-07-COLD-6",
-   "symbol": "COLD",
-   "side": "short",
-   "setup": "ORB",
-   "qty": 83,
-   "trigger": 16.33,
-   "entry": 16.3218,
-   "stop": 16.55,
-   "plannedStop": 16.55,
-   "target": 15.8655,
-   "initialRiskPerShare": 0.2282,
-   "riskUsd": 18.94,
-   "plannedRiskUsd": 19.11,
-   "notional": 1354.71,
-   "entryTs": 1796654400,
-   "openedAt": "2026-12-07T09:40:00-05:00",
-   "openedEt": "2026-12-07 9:40 AM ET",
-   "beMoved": false,
-   "planned": true,
-   "spyVsVwap": -1.022,
-   "last": 16.36
-  },
-  {
-   "id": "dt-2026-12-07-TDS-7",
-   "symbol": "TDS",
-   "side": "short",
-   "setup": "ORB",
-   "qty": 25,
-   "trigger": 36.21,
-   "entry": 35.907,
-   "stop": 36.66,
-   "plannedStop": 36.66,
-   "target": 34.4011,
-   "initialRiskPerShare": 0.753,
-   "riskUsd": 18.82,
-   "plannedRiskUsd": 19.11,
-   "notional": 897.68,
-   "entryTs": 1796654460,
-   "openedAt": "2026-12-07T09:41:00-05:00",
-   "openedEt": "2026-12-07 9:41 AM ET",
-   "beMoved": false,
-   "planned": true,
-   "spyVsVwap": -1.063,
-   "last": 35.6
-  }
- ],
+ "openPositions": [],
  "closedTrades": [
   {
    "id": "dt-2026-12-01-CPRT-1",
@@ -282,6 +235,66 @@
    "pnl": -20.88,
    "r": -1.07,
    "date": "2026-12-04"
+  },
+  {
+   "id": "dt-2026-12-07-COLD-6",
+   "symbol": "COLD",
+   "side": "short",
+   "setup": "ORB",
+   "qty": 83,
+   "trigger": 16.33,
+   "entry": 16.3218,
+   "stop": 16.3218,
+   "plannedStop": 16.55,
+   "target": 15.8655,
+   "initialRiskPerShare": 0.2282,
+   "riskUsd": 18.94,
+   "plannedRiskUsd": 19.11,
+   "notional": 1354.71,
+   "entryTs": 1796654400,
+   "openedAt": "2026-12-07T09:40:00-05:00",
+   "openedEt": "2026-12-07 9:40 AM ET",
+   "beMoved": true,
+   "planned": true,
+   "spyVsVwap": -1.022,
+   "last": 16.36,
+   "exit": 15.998,
+   "exitAt": "2026-12-07T15:55:00-05:00",
+   "exitEt": "2026-12-07 3:55 PM ET",
+   "exitReason": "flatten",
+   "pnl": 26.88,
+   "r": 1.42,
+   "date": "2026-12-07"
+  },
+  {
+   "id": "dt-2026-12-07-TDS-7",
+   "symbol": "TDS",
+   "side": "short",
+   "setup": "ORB",
+   "qty": 25,
+   "trigger": 36.21,
+   "entry": 35.907,
+   "stop": 35.907,
+   "plannedStop": 36.66,
+   "target": 34.4011,
+   "initialRiskPerShare": 0.753,
+   "riskUsd": 18.82,
+   "plannedRiskUsd": 19.11,
+   "notional": 897.68,
+   "entryTs": 1796654460,
+   "openedAt": "2026-12-07T09:41:00-05:00",
+   "openedEt": "2026-12-07 9:41 AM ET",
+   "beMoved": true,
+   "planned": true,
+   "spyVsVwap": -1.063,
+   "last": 35.6,
+   "exit": 34.7874,
+   "exitAt": "2026-12-07T15:55:00-05:00",
+   "exitEt": "2026-12-07 3:55 PM ET",
+   "exitReason": "flatten",
+   "pnl": 27.99,
+   "r": 1.49,
+   "date": "2026-12-07"
   }
  ],
  "dailyLog": [
@@ -334,6 +347,23 @@
    "violations": [],
    "blockedSignals": 10,
    "halted": true,
+   "partialSession": false
+  },
+  {
+   "date": "2026-12-07",
+   "trades": 2,
+   "wins": 2,
+   "losses": 0,
+   "pnl": 54.87,
+   "pnlPct": 5.74,
+   "totalR": 2.91,
+   "avgR": 1.46,
+   "equityStart": 955.27,
+   "equityEnd": 1010.14,
+   "processScore": 10,
+   "violations": [],
+   "blockedSignals": 7,
+   "halted": false,
    "partialSession": false
   }
  ],
@@ -712,7 +742,7 @@
   "markdown": "# Day-trade plan 2026-12-07 (post-OR, written 2026-12-07T09:50:29-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 728.16 vs 20-day avg 734.15: trend down (prior close below 20-day avg).\n- SPY now 723.16 vs session VWAP 723.77: below.\n- Longs: BLOCKED all day (prior-day trend down). Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $955.27; risk per trade $19.11 (2%); max 3 trades, max 2 open; daily stop -$38.21.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 177 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| MOD | +46.4% | n/a/22.88 | 142.64 | $274M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| RBLX | +10.6% | n/a/5.3 | 59.73 | $640M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| TDS | +6.1% | n/a/8.12 | 34.465 | $57M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| TSLA | -9.7% | n/a/4.38 | 410.61 | $14,736M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| COLD | +3.7% | n/a/4.7 | 15.76 | $67M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| NVDA | -6.5% | n/a/2.63 | 138.66 | $27,236M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| SHOP | +5.2% | n/a/2.81 | 141.64 | $1,270M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| BBWI | -4.8% | n/a/2.95 | 18.085 | $123M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **MOD** OR 196.01-208.88 (6.36% wide): ORB skipped: OR width 6.36% outside 0.30-2.50%. VWAP setup only.\n- **RBLX** OR 65.35-67.19 (2.78% wide): ORB skipped: OR width 2.78% outside 0.30-2.50%. VWAP setup only.\n- **TDS** OR 36.22-36.645 (1.17% wide). ORB long: buy-stop 36.66, stop 36.21, target 37.61, ~40 sh, risk $18.73 (blocked: trend). ORB short: sell-stop 36.21, stop 36.66, target 35.26, ~40 sh, risk $18.72.\n- **TSLA** OR 359.005-371.16 (3.33% wide): ORB skipped: OR width 3.33% outside 0.30-2.50%. VWAP setup only.\n- **COLD** OR 16.34-16.54 (1.22% wide). ORB long: buy-stop 16.55, stop 16.33, target 17.01, ~83 sh, risk $18.95 (blocked: trend). ORB short: sell-stop 16.33, stop 16.55, target 15.87, ~83 sh, risk $18.94.\n- **NVDA** OR 127.43-130.29 (2.22% wide). ORB long: buy-stop 130.3, stop 127.42, target 136.26, ~6 sh, risk $17.67 (blocked: trend). ORB short: sell-stop 127.42, stop 130.3, target 121.47, ~6 sh, risk $17.66.\n- **SHOP** OR 148.91-152.85 (2.61% wide): ORB skipped: OR width 2.61% outside 0.30-2.50%. VWAP setup only.\n- **BBWI** OR 17.2-17.66 (2.64% wide): ORB skipped: OR width 2.64% outside 0.30-2.50%. VWAP setup only.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
-  "date": "2026-12-04",
-  "markdown": "# Day-trade review 2026-12-04\n\nPaper only. Informational only, not financial advice.\n\nRecorded from the ledger after the session. No bars were replayed and no trade was added.\n\n## Results (P&L)\n\n- Trades 2 (W 0 / L 2); win rate 0%.\n- Day P&L -$42.62 (-4.27% of start-of-day equity $997.89); total R -2.16, avg R -1.08.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| DOCU | short | VWAP rejection | 41 | 89.95 (11:01 AM ET) | 90.49 (11:03 AM ET) | stop | -$21.74 | -1.09 |\n| HRB | long | VWAP reclaim | 58 | 50.20 (11:40 AM ET) | 49.84 (12:18 PM ET) | stop | -$20.88 | -1.07 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10**.\n\n- No violations.\n"
+  "date": "2026-12-07",
+  "markdown": "# Day-trade review 2026-12-07\n\nPaper only. Informational only, not financial advice.\n\n## Results (P&L)\n\n- Trades 2 (W 2 / L 0); win rate 100%.\n- Day P&L $54.87 (+5.74% of start-of-day equity $955.27); total R +2.91, avg R +1.46.\n- Equity end $1,010.14 (+1.01% vs $1,000 start). Flat: yes.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| COLD | short | ORB | 83 | 16.32 (9:40 AM ET) | 16.00 (3:55 PM ET) | flatten | $26.88 | +1.42 |\n| TDS | short | ORB | 25 | 35.91 (9:41 AM ET) | 34.79 (3:55 PM ET) | flatten | $27.99 | +1.49 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10** (10 minus 2 per violation). Checks: followed written triggers, 2% sizing, stops never widened and honored, 3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.\n\n- No violations.\n\nSignals the rules blocked (stood aside correctly):\n\n- 09:35 MOD ORB: skipped: OR width 6.36% outside 0.30-2.50%\n- 09:35 RBLX ORB: skipped: OR width 2.78% outside 0.30-2.50%\n- 09:35 TSLA ORB: skipped: OR width 3.33% outside 0.30-2.50%\n- 09:35 FFIV ORB: skipped: OR width 4.65% outside 0.30-2.50%\n- 09:35 SHOP ORB: skipped: OR width 2.61% outside 0.30-2.50%\n- 09:36 NVDA ORB: shorts blocked: SPY above VWAP\n- 09:38 BBWI ORB: skipped: OR width 2.64% outside 0.30-2.50%\n\nNote: entries and exits are simulated mechanically by `intraday_step.py`, so a perfect score mostly shows the engine obeyed the rules. Any manually logged trade is graded by the same checks.\n\n"
  }
 }

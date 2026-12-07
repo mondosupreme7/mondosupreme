@@ -5,20 +5,17 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 ## Book
 
 - Created **2026-11-30T13:03:18-05:00** (no trades simulated from bars before this time).
-- Starting equity **$1,000.00**. Equity **$959.77** (-4.02% vs start). Cash $955.27.
-- Paper intraday buying power: 4x equity = $3,839.08. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
-- As of 2026-12-07 9:51 AM ET.
+- Starting equity **$1,000.00**. Equity **$1,010.14** (+1.01% vs start). Cash $1,010.14.
+- Paper intraday buying power: 4x equity = $4,040.56. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
+- As of 2026-12-07 4:10 PM ET.
 
 ## Today
 
-- Session 2026-12-07: trades 2/3, realized $0.00, halted: no. Last bar processed: 2026-12-07 9:50 AM ET.
+- Session 2026-12-07: trades 2/3, realized $54.87, halted: no. Last bar processed: 2026-12-07 3:59 PM ET.
 
 ## Open positions
 
-| Symbol | Side | Setup | Qty | Entry | Stop | Target | Opened |
-|---|---|---|---:|---:|---:|---:|---|
-| COLD | short | ORB | 83 | 16.32 | 16.55 | 15.87 | 2026-12-07 9:40 AM ET |
-| TDS | short | ORB | 25 | 35.91 | 36.66 | 34.40 | 2026-12-07 9:41 AM ET |
+None. The book is flat.
 
 ## Closed trades (latest 20)
 
@@ -29,6 +26,8 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 | 2026-12-03 | HRL | long | VWAP reclaim | 65 | 19.21 | 19.50 | flatten | $18.89 | +0.97 |
 | 2026-12-04 | DOCU | short | VWAP rejection | 41 | 89.95 | 90.49 | stop | -$21.74 | -1.09 |
 | 2026-12-04 | HRB | long | VWAP reclaim | 58 | 50.20 | 49.84 | stop | -$20.88 | -1.07 |
+| 2026-12-07 | COLD | short | ORB | 83 | 16.32 | 16.00 | flatten | $26.88 | +1.42 |
+| 2026-12-07 | TDS | short | ORB | 25 | 35.91 | 34.79 | flatten | $27.99 | +1.49 |
 
 ## Daily log and process score
 
@@ -39,3 +38,4 @@ Process score is 0-10 rule adherence, graded separately from P&L.
 | 2026-11-30 | 0 | 0/0 | $0.00 | $1,000.00 | 10/10 | 10.0 |
 | 2026-12-01 | 1 | 0/1 | -$20.32 | $979.68 | 10/10 | 10.0 |
 | 2026-12-04 | 2 | 0/2 | -$42.62 | $955.27 | 10/10 | 10.0 |
+| 2026-12-07 | 2 | 2/0 | $54.87 | $1,010.14 | 10/10 | 10.0 |
