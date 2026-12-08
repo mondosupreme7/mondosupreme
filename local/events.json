@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:58:16Z",
+ "updated": "2026-12-08T22:26:37Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -17,13 +17,13 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "name": "City of Titusville",
@@ -123,20 +123,6 @@
    "description": "See beautiful architecture and gorgeous holiday decorations! This unique event is a wonderful way to celebrate the holiday season and makes a great gift idea for the person who has everything. For the seventh year, the Museums of Brevard(MOB) is offering holiday tours of 8 Brevard County historic homes. Tours are available throughout December. Check with each home to verify their hours during this",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "8fb097bac95a0bd8",
-   "title": "Coffee with the City Manager",
-   "start": "2026-12-08T14:00:00Z",
-   "end": "2026-12-08T15:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "City Hall > Community Room - 2 S Orlando Ave 1st Floor Cocoa Beach FL 32931",
-   "category": "Outdoors",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9607",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9607",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
    "kind": "event"
   },
   {
