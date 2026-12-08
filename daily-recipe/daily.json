@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-06T20:29:07Z",
+ "fetchedAt": "2026-12-08T01:58:36Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,48 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "xqMPvhouKz0",
+   "title": "These peppermint pinwheels are swirly, festive and ready to party #cookieweek #christmas #cookies",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-07",
+   "thumbnail": "https://i.ytimg.com/vi/xqMPvhouKz0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=xqMPvhouKz0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "oichb-ufZmg",
+   "title": "1-Hour Homemade Chicken Noodle Soup (Double Stock Method) | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-07",
+   "thumbnail": "https://i.ytimg.com/vi/oichb-ufZmg/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=oichb-ufZmg",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Rich, comforting homemade chicken noodle soup usually takes hours on the back burner, unless you know how to build a double stock. In this step-by-step lesson Eric Haessler teaches you how to make chicken noodle soup in about an hour. He starts by searing bone-in, skin-on chicken breasts to build a savory fond before simmering them in store-bought chicken broth with onion, carrot, celery, thyme, and bay leaf, for a full-bodied broth that tastes like it simmered all day. Old-Fashioned Chicken Noodle Soup Recipe:  Discover new techniques and tips on the America's Test Kitchen App:  Get exclusive"
+  },
+  {
+   "videoId": "cdNdvSsofl0",
+   "title": "Taiwanese Pineapple Cake, but Make it Cookies #cookieweek #pineapple #baking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-06",
+   "thumbnail": "https://i.ytimg.com/vi/cdNdvSsofl0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=cdNdvSsofl0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
   {
    "videoId": "XeBt_nfGCZ0",
    "title": "The Final Boss of Italian Cooking",
@@ -1219,7 +1261,7 @@
   },
   {
    "videoId": "kzjrcouLVjI",
-   "title": "How I Make the Flakiest Apple Pie for Thanksgiving",
+   "title": "How I Make the Flakiest Apple Pie",
    "channel": "Sip and Feast",
    "handle": "sipandfeast",
    "published": "2026-11-17",
@@ -1768,62 +1810,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "See Eric’s Thanksgiving menu here:  Get all the recipes for free below! Roast Turkey With Garlic and Chiles:  Scallion Smashed Potatoes:  Acorn Squash Macaroni and Cheese:  Sausage and Apple Cornbread Dressing:  Soy-Butter Glazed Green Beans and Carrots:  Kale and Cheese Rice Casserole:  Quick-Pickled Radishes, Cauliflower and Cucumbers:  Doenjang Cream Gravy:  Gochujang Cranberry Sauce:  Cardamom Banana Pudding:  Eric Kim shows us how to cook his Thanksgiving menu, a love letter to the Southern buffet, from start to finish. “I’m a Southern boy at heart, having grown up in Atlanta with cassero"
-  },
-  {
-   "videoId": "CS16SacXjP4",
-   "title": "Eric Kim’s Southern and Korean Thanksgiving menu — with 10 brand-new recipes — has it all!",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-09",
-   "thumbnail": "https://i.ytimg.com/vi/CS16SacXjP4/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=CS16SacXjP4",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "G05hqkITvCQ",
-   "title": "Your Guilty Pleasure Pasta Just Got a SERIOUS Upgrade",
-   "channel": "Brian Lagerstrom",
-   "handle": "brianlagerstrom",
-   "published": "2026-11-08",
-   "thumbnail": "https://i.ytimg.com/vi/G05hqkITvCQ/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=G05hqkITvCQ",
-   "ingredients": [
-    "*As an Amazon Associate I earn from qualifying purchases**",
-    "450–500g (about 1 lb, or 2 large) boneless, skinless chicken breasts"
-   ],
-   "steps": [
-    "blend all seasoning ingredients on high for about 30 seconds until finely ground and well combined. Measure 50g into a shallow bowl and store the untouched remainder",
-    "Cut chicken in half. Slice each thick lobe horizontally into two cutlets, making six pieces total. Pound any thicker areas to about ¾ inch",
-    "Press both sides of each chicken piece into the 50g seasoning Refrigerate uncovered on a rack over a tray for 20–30 minutes.",
-    "Meanwhile, bring 4 liters/qts of water to a rolling boil in a large pot. Finely grate Parmesan, cube 75g butter and measure half-and-half.",
-    "Transfer to a plate and pour the pan butter over the chicken. Rest the chicken while making the pasta.",
-    "Add 2 very large 3 finger pinch of salt to the boiling water along with the fettuccine. Stir to separate and cook according to the package instructions.",
-    "Reserve bout 1½ cups pasta water, then drain",
-    "In the empty Dutch oven over medium heat, bring 1/2c pasta water and half-and-half to a gentle simmer. Add 75g cubed butter and stir until opaque and smooth with no greasy slick.",
-    "Fold in the pasta gently. There should be enough liquid in the bottom of the pan that when you pull away the pasta, the liquid is fully coating the bottom of the pan. If needed, add more pasta water.",
-    "Turn off the heat and sprinkle in 75g Parmesan evenly over the pasta. Very gently turn and fold the pasta until the parmesan is melted into the sauce.",
-    "Loosen with small splashes of reserved pasta water if needed until glossy and slightly loose, with just a little sauce pooling underneath. Fold to incorporate very gently so you don’t break the pasta. Taste and add salt only if needed.",
-    "Transfer the chicken to a clean cutting board and chop into bite-size pieces. Swirl pasta into warm bowls, top with a sprinkle of grated parmesan and a serving of the chopped chicken"
-   ],
-   "blurb": "This blackened chicken Alfredo recipe improves every detail of your favorite '90s pasta. Get $20 off your first order of Cometeer at  ▶️WATCH NEXT: 📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: 12\" SAUTE PAN:  CUTTING BOARD:  BLENDER:  6.75 QT DUTCH OVEN:  MEAT PRESS:  INSTANT READ THERMOMETER:  QUARTER SHEET PAN + RACK:  FAVORITE STAINLESS BOWL:  PORTABLE BUTANE BURNER:  AMAZON STORE:  **As an Amazon Associate I earn from qualifying purchases** Blackened Seasoning: 25g (about 3½ T) smoked paprika 8g (about 1 T + ½ tsp) ground black pepper 15g (about 1½ T) garlic powder 30g (about ¼ cup) onion pow"
-  },
-  {
-   "videoId": "uNiCqbdvWZY",
-   "title": "We Tested Hundreds of Thanksgiving Recipes—These Are the Best | America’s Test Kitchen",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-07",
-   "thumbnail": "https://i.ytimg.com/vi/uNiCqbdvWZY/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=uNiCqbdvWZY",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Want to make the best-ever Thanksgiving dinner? America’s Test Kitchen’s Dan Souza invites nine test cooks to his home to create the all-time best Thanksgiving meal using top rated recipes. Gear Heads' Hannah Crowley brings her must-have Thanksgiving equipment, from digital scales to roasting pans to the perfect pie plate. Meanwhile, Cocktail Lab host Joe Gitter whips up a festive Browned Butter and Maple Old-Fashioned. Editors-in-residence Vallery Lomas, Nik Sharma, and Jonathan Zaragoza tackle the sides with Extra-Crunchy Green Bean Casserole, Butter-Roasted Carrots with Hazelnut Crumble and"
   }
  ]
 }
