@@ -8,35 +8,35 @@
   },
   "browseUrl": "https://www.royalcaribbean.com/cruises?departureCode_PCN=true",
   "currency": "USD",
-  "fetchedAt": "2026-12-07T03:59:10Z",
+  "fetchedAt": "2026-12-08T03:50:42Z",
   "source": "Royal Caribbean public cruise search (https://www.royalcaribbean.com/cruises/graph).",
   "deals": [
     {
-      "id": "EX-2026-12-11-EX05E063",
+      "id": "UT-2026-12-11-UT3BH176",
       "line": "Royal Caribbean International",
-      "ship": "Explorer of the Seas",
-      "shipCode": "EX",
-      "mmsi": "311316000",
+      "ship": "Utopia of the Seas",
+      "shipCode": "UT",
+      "mmsi": "311001259",
       "sailDate": "2026-12-11",
-      "endDate": "2026-12-16",
-      "nights": 5,
-      "title": "5-Night Perfect Day CocoCay & Caribbean Cruise",
+      "endDate": "2026-12-14",
+      "nights": 3,
+      "title": "3-Night Perfect Day CocoCay & Bahamas Cruise",
       "ports": [
         "Port Canaveral",
-        "Grand Turk",
+        "Nassau",
         "Perfect Day at CocoCay"
       ],
-      "portsLabel": "Port Canaveral \u2192 Grand Turk \u2192 Perfect Day at CocoCay",
-      "startingPrice": 784.46,
-      "startingCabin": "Ocean View",
-      "perNight": 156.89,
+      "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Perfect Day at CocoCay",
+      "startingPrice": 1893.45,
+      "startingCabin": "Balcony",
+      "perNight": 631.15,
       "cabins": {
         "interior": null,
-        "oceanView": 784.46,
-        "balcony": 1162.96
+        "oceanView": null,
+        "balcony": 1893.45
       },
-      "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-627001733&sailDate=2026-12-11&shipCode=EX&packageCode=EX05E063&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
-      "packageCode": "EX05E063",
+      "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT03PCN-3464558580&sailDate=2026-12-11&shipCode=UT&packageCode=UT3BH176&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
+      "packageCode": "UT3BH176",
       "bestValue": false,
       "under100": false
     },
@@ -57,13 +57,13 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Charlotte Amalie \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 967.86,
+      "startingPrice": 749.86,
       "startingCabin": "Interior",
-      "perNight": 138.27,
+      "perNight": 107.12,
       "cabins": {
-        "interior": 967.86,
-        "oceanView": 1136.36,
-        "balcony": 2196.36
+        "interior": 749.86,
+        "oceanView": 882.86,
+        "balcony": 1704.36
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM07PCN-4284516355&sailDate=2026-12-12&shipCode=HM&packageCode=HM07E508&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "HM07E508",
@@ -71,92 +71,31 @@
       "under100": false
     },
     {
-      "id": "ST-2026-12-13-ST07E490",
-      "line": "Royal Caribbean International",
-      "ship": "Star of the Seas",
-      "shipCode": "ST",
-      "mmsi": "311001551",
-      "sailDate": "2026-12-13",
-      "endDate": "2026-12-20",
-      "nights": 7,
-      "title": "7-Night Perfect Day CocoCay & Caribbean Cruise",
-      "ports": [
-        "Port Canaveral",
-        "Perfect Day at CocoCay",
-        "Charlotte Amalie",
-        "Philipsburg"
-      ],
-      "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Charlotte Amalie \u2192 Philipsburg",
-      "startingPrice": 3780.3,
-      "startingCabin": "Balcony",
-      "perNight": 540.04,
-      "cabins": {
-        "interior": null,
-        "oceanView": null,
-        "balcony": 3780.3
-      },
-      "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-1055410459&sailDate=2026-12-13&shipCode=ST&packageCode=ST07E490&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
-      "packageCode": "ST07E490",
-      "bestValue": false,
-      "under100": false
-    },
-    {
-      "id": "UT-2026-12-14-UT4BH346",
+      "id": "UT-2026-12-18-UT3BH175",
       "line": "Royal Caribbean International",
       "ship": "Utopia of the Seas",
       "shipCode": "UT",
       "mmsi": "311001259",
-      "sailDate": "2026-12-14",
-      "endDate": "2026-12-18",
-      "nights": 4,
-      "title": "4-Night Perfect Day CocoCay & Bahamas Cruise",
+      "sailDate": "2026-12-18",
+      "endDate": "2026-12-21",
+      "nights": 3,
+      "title": "3-Night Perfect Day CocoCay & Bahamas Cruise",
       "ports": [
         "Port Canaveral",
-        "Perfect Day at CocoCay",
-        "Nassau"
+        "Nassau",
+        "Perfect Day at CocoCay"
       ],
-      "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 560.18,
-      "startingCabin": "Interior",
-      "perNight": 140.04,
+      "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Perfect Day at CocoCay",
+      "startingPrice": 1294.36,
+      "startingCabin": "Balcony",
+      "perNight": 431.45,
       "cabins": {
-        "interior": 560.18,
+        "interior": null,
         "oceanView": null,
-        "balcony": null
+        "balcony": 1294.36
       },
-      "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2026-12-14&shipCode=UT&packageCode=UT4BH346&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
-      "packageCode": "UT4BH346",
-      "bestValue": false,
-      "under100": false
-    },
-    {
-      "id": "ST-2026-12-20-ST07W710",
-      "line": "Royal Caribbean International",
-      "ship": "Star of the Seas",
-      "shipCode": "ST",
-      "mmsi": "311001551",
-      "sailDate": "2026-12-20",
-      "endDate": "2026-12-27",
-      "nights": 7,
-      "title": "7-Night Perfect Day CocoCay & Caribbean Cruise",
-      "ports": [
-        "Port Canaveral",
-        "Perfect Day at CocoCay",
-        "Puerto Costa Maya",
-        "Roatan",
-        "Cozumel"
-      ],
-      "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Puerto Costa Maya \u2192 Roatan \u2192 Cozumel",
-      "startingPrice": 1818.24,
-      "startingCabin": "Interior",
-      "perNight": 259.75,
-      "cabins": {
-        "interior": 1818.24,
-        "oceanView": null,
-        "balcony": 2444.74
-      },
-      "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2334033785&sailDate=2026-12-20&shipCode=ST&packageCode=ST07W710&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
-      "packageCode": "ST07W710",
+      "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT03PCN-3464558580&sailDate=2026-12-18&shipCode=UT&packageCode=UT3BH175&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
+      "packageCode": "UT3BH175",
       "bestValue": false,
       "under100": false
     },
@@ -176,13 +115,13 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 830.08,
+      "startingPrice": 867.58,
       "startingCabin": "Interior",
-      "perNight": 276.69,
+      "perNight": 289.19,
       "cabins": {
-        "interior": 830.08,
-        "oceanView": 950.08,
-        "balcony": 902.58
+        "interior": 867.58,
+        "oceanView": null,
+        "balcony": 1026.08
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT03PCN-3464558580&sailDate=2026-12-21&shipCode=UT&packageCode=UT3BH213&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT3BH213",
@@ -206,13 +145,13 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Philipsburg \u2192 San Juan \u2192 Perfect Day at CocoCay",
-      "startingPrice": 2131.63,
-      "startingCabin": "Ocean View",
-      "perNight": 304.52,
+      "startingPrice": 2375.13,
+      "startingCabin": "Balcony",
+      "perNight": 339.3,
       "cabins": {
-        "interior": 2274.13,
-        "oceanView": 2131.63,
-        "balcony": 2349.63
+        "interior": 2438.63,
+        "oceanView": null,
+        "balcony": 2375.13
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM07PCN-1431829222&sailDate=2026-12-23&shipCode=HM&packageCode=HM07E521&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "HM07E521",
@@ -236,46 +175,16 @@
         "Philipsburg"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Charlotte Amalie \u2192 Philipsburg",
-      "startingPrice": 2145.2,
-      "startingCabin": "Ocean View",
-      "perNight": 306.46,
+      "startingPrice": 2045.2,
+      "startingCabin": "Interior",
+      "perNight": 292.17,
       "cabins": {
-        "interior": 2244.7,
+        "interior": 2045.2,
         "oceanView": 2145.2,
         "balcony": 2327.7
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT07PCN-1055410461&sailDate=2026-12-24&shipCode=UT&packageCode=UT07E497&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT07E497",
-      "bestValue": false,
-      "under100": false
-    },
-    {
-      "id": "ST-2026-12-27-ST07E491",
-      "line": "Royal Caribbean International",
-      "ship": "Star of the Seas",
-      "shipCode": "ST",
-      "mmsi": "311001551",
-      "sailDate": "2026-12-27",
-      "endDate": "2027-01-03",
-      "nights": 7,
-      "title": "7-Night Perfect Day CocoCay & Caribbean Cruise",
-      "ports": [
-        "Port Canaveral",
-        "Perfect Day at CocoCay",
-        "Charlotte Amalie",
-        "Philipsburg"
-      ],
-      "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Charlotte Amalie \u2192 Philipsburg",
-      "startingPrice": 5207.61,
-      "startingCabin": "Balcony",
-      "perNight": 743.94,
-      "cabins": {
-        "interior": null,
-        "oceanView": null,
-        "balcony": 5207.61
-      },
-      "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-1055410459&sailDate=2026-12-27&shipCode=ST&packageCode=ST07E491&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
-      "packageCode": "ST07E491",
       "bestValue": false,
       "under100": false
     },
@@ -297,13 +206,13 @@
         "Grand Turk"
       ],
       "portsLabel": "Port Canaveral \u2192 Grand Bahama Island \u2192 San Juan \u2192 Puerto Plata \u2192 Grand Turk",
-      "startingPrice": 2659.82,
+      "startingPrice": 1959.82,
       "startingCabin": "Interior",
-      "perNight": 379.97,
+      "perNight": 279.97,
       "cabins": {
-        "interior": 2659.82,
-        "oceanView": 3123.82,
-        "balcony": 3231.32
+        "interior": 1959.82,
+        "oceanView": 2085.32,
+        "balcony": null
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX07PCN-696200053&sailDate=2026-12-28&shipCode=EX&packageCode=EX07E502&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX07E502",
@@ -331,7 +240,7 @@
       "perNight": 328.57,
       "cabins": {
         "interior": 1314.3,
-        "oceanView": null,
+        "oceanView": 1864.3,
         "balcony": 1766.8
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2026-12-31&shipCode=UT&packageCode=UT4BH418&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -386,13 +295,13 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 1028.49,
-      "startingCabin": "Balcony",
-      "perNight": 257.12,
+      "startingPrice": 941.49,
+      "startingCabin": "Interior",
+      "perNight": 235.37,
       "cabins": {
-        "interior": null,
+        "interior": 941.49,
         "oceanView": null,
-        "balcony": 1028.49
+        "balcony": 1134.49
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-01-04&shipCode=UT&packageCode=UT4BH346&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT4BH346",
@@ -415,13 +324,13 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 466.98,
-      "startingCabin": "Interior",
-      "perNight": 116.75,
+      "startingPrice": 488.48,
+      "startingCabin": "Balcony",
+      "perNight": 122.12,
       "cabins": {
-        "interior": 466.98,
-        "oceanView": 481.48,
-        "balcony": 487.48
+        "interior": 496.98,
+        "oceanView": 536.98,
+        "balcony": 488.48
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM04PCN-4069340908&sailDate=2027-01-05&shipCode=HM&packageCode=HM4BH365&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "HM4BH365",
@@ -474,11 +383,11 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Charlotte Amalie \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 1081.51,
+      "startingPrice": 846.01,
       "startingCabin": "Interior",
-      "perNight": 154.5,
+      "perNight": 120.86,
       "cabins": {
-        "interior": 1081.51,
+        "interior": 846.01,
         "oceanView": 1239.01,
         "balcony": 1168.51
       },
@@ -504,11 +413,11 @@
         "Philipsburg"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Charlotte Amalie \u2192 Philipsburg",
-      "startingPrice": 1837.77,
+      "startingPrice": 1987.27,
       "startingCabin": "Interior",
-      "perNight": 262.54,
+      "perNight": 283.9,
       "cabins": {
-        "interior": 1837.77,
+        "interior": 1987.27,
         "oceanView": 2044.77,
         "balcony": 2334.77
       },
@@ -533,45 +442,16 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 541.99,
-      "startingCabin": "Interior",
-      "perNight": 135.5,
+      "startingPrice": 534.49,
+      "startingCabin": "Balcony",
+      "perNight": 133.62,
       "cabins": {
         "interior": 541.99,
-        "oceanView": 801.49,
-        "balcony": 644.49
+        "oceanView": 681.99,
+        "balcony": 534.49
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-01-11&shipCode=UT&packageCode=UT4BH346&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT4BH346",
-      "bestValue": false,
-      "under100": false
-    },
-    {
-      "id": "EX-2027-01-13-EX05W636",
-      "line": "Royal Caribbean International",
-      "ship": "Explorer of the Seas",
-      "shipCode": "EX",
-      "mmsi": "311316000",
-      "sailDate": "2027-01-13",
-      "endDate": "2027-01-18",
-      "nights": 5,
-      "title": "5-Night Western Caribbean Getaway Cruise",
-      "ports": [
-        "Port Canaveral",
-        "Puerto Costa Maya",
-        "Cozumel"
-      ],
-      "portsLabel": "Port Canaveral \u2192 Puerto Costa Maya \u2192 Cozumel",
-      "startingPrice": 1947.5,
-      "startingCabin": "Balcony",
-      "perNight": 389.5,
-      "cabins": {
-        "interior": null,
-        "oceanView": null,
-        "balcony": 1947.5
-      },
-      "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-1677965205&sailDate=2027-01-13&shipCode=EX&packageCode=EX05W636&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
-      "packageCode": "EX05W636",
       "bestValue": false,
       "under100": false
     },
@@ -591,13 +471,13 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 860.06,
+      "startingPrice": 842.56,
       "startingCabin": "Interior",
-      "perNight": 286.69,
+      "perNight": 280.85,
       "cabins": {
-        "interior": 860.06,
+        "interior": 842.56,
         "oceanView": null,
-        "balcony": 932.56
+        "balcony": 935.06
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT03PCN-3464558580&sailDate=2027-01-15&shipCode=UT&packageCode=UT3BH175&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT3BH175",
@@ -627,7 +507,7 @@
       "cabins": {
         "interior": 952.13,
         "oceanView": null,
-        "balcony": 1743.63
+        "balcony": null
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM07PCN-1431829222&sailDate=2027-01-16&shipCode=HM&packageCode=HM07E524&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "HM07E524",
@@ -681,13 +561,13 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 368.51,
+      "startingPrice": 355.51,
       "startingCabin": "Interior",
-      "perNight": 92.13,
+      "perNight": 88.88,
       "cabins": {
-        "interior": 368.51,
+        "interior": 355.51,
         "oceanView": 387.51,
-        "balcony": 416.01
+        "balcony": 417.51
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX04PCN-4069341204&sailDate=2027-01-18&shipCode=EX&packageCode=EX4BH361&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX4BH361",
@@ -710,13 +590,13 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 684.43,
+      "startingPrice": 723.93,
       "startingCabin": "Balcony",
-      "perNight": 171.11,
+      "perNight": 180.98,
       "cabins": {
         "interior": null,
         "oceanView": null,
-        "balcony": 684.43
+        "balcony": 723.93
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-01-18&shipCode=UT&packageCode=UT4BH347&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT4BH347",
@@ -745,7 +625,7 @@
       "cabins": {
         "interior": 695.03,
         "oceanView": null,
-        "balcony": 1438.03
+        "balcony": null
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-3287199458&sailDate=2027-01-22&shipCode=EX&packageCode=EX05E064&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX05E064",
@@ -774,7 +654,7 @@
       "cabins": {
         "interior": 513.06,
         "oceanView": 573.06,
-        "balcony": 565.56
+        "balcony": 535.56
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT03PCN-3464558580&sailDate=2027-01-22&shipCode=UT&packageCode=UT3BH175&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT3BH175",
@@ -797,11 +677,11 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 678.98,
+      "startingPrice": 608.48,
       "startingCabin": "Interior",
-      "perNight": 135.8,
+      "perNight": 121.7,
       "cabins": {
-        "interior": 678.98,
+        "interior": 608.48,
         "oceanView": 678.98,
         "balcony": 708.48
       },
@@ -827,11 +707,11 @@
         "Philipsburg"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Charlotte Amalie \u2192 Philipsburg",
-      "startingPrice": 1631.27,
-      "startingCabin": "Ocean View",
-      "perNight": 233.04,
+      "startingPrice": 1542.27,
+      "startingCabin": "Interior",
+      "perNight": 220.32,
       "cabins": {
-        "interior": 1897.27,
+        "interior": 1542.27,
         "oceanView": 1631.27,
         "balcony": 1974.27
       },
@@ -861,7 +741,7 @@
       "perNight": 132.12,
       "cabins": {
         "interior": 561.49,
-        "oceanView": 751.99,
+        "oceanView": 711.99,
         "balcony": 528.49
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-01-25&shipCode=UT&packageCode=UT4BH346&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -950,7 +830,7 @@
       "perNight": 180.35,
       "cabins": {
         "interior": 541.06,
-        "oceanView": 585.06,
+        "oceanView": 672.56,
         "balcony": 690.06
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT03PCN-3464558580&sailDate=2027-01-29&shipCode=UT&packageCode=UT3BH175&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -976,11 +856,11 @@
         "Cozumel"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Puerto Costa Maya \u2192 Roatan \u2192 Cozumel",
-      "startingPrice": 1580.74,
-      "startingCabin": "Balcony",
-      "perNight": 225.82,
+      "startingPrice": 1396.24,
+      "startingCabin": "Interior",
+      "perNight": 199.46,
       "cabins": {
-        "interior": 1633.24,
+        "interior": 1396.24,
         "oceanView": 1757.74,
         "balcony": 1580.74
       },
@@ -1005,12 +885,12 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 666.99,
+      "startingPrice": 624.99,
       "startingCabin": "Interior",
-      "perNight": 166.75,
+      "perNight": 156.25,
       "cabins": {
-        "interior": 666.99,
-        "oceanView": null,
+        "interior": 624.99,
+        "oceanView": 1107.99,
         "balcony": 744.99
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-02-01&shipCode=UT&packageCode=UT4BH346&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -1034,11 +914,11 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 589.98,
+      "startingPrice": 538.48,
       "startingCabin": "Interior",
-      "perNight": 147.5,
+      "perNight": 134.62,
       "cabins": {
-        "interior": 589.98,
+        "interior": 538.48,
         "oceanView": 608.48,
         "balcony": 599.48
       },
@@ -1063,11 +943,11 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Grand Turk \u2192 Perfect Day at CocoCay",
-      "startingPrice": 580.68,
+      "startingPrice": 551.18,
       "startingCabin": "Interior",
-      "perNight": 116.14,
+      "perNight": 110.24,
       "cabins": {
-        "interior": 580.68,
+        "interior": 551.18,
         "oceanView": 1069.68,
         "balcony": 1854.18
       },
@@ -1122,13 +1002,13 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Charlotte Amalie \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 1283.01,
-      "startingCabin": "Interior",
-      "perNight": 183.29,
+      "startingPrice": 1273.51,
+      "startingCabin": "Balcony",
+      "perNight": 181.93,
       "cabins": {
         "interior": 1283.01,
         "oceanView": 1573.51,
-        "balcony": 1769.01
+        "balcony": 1273.51
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM07PCN-4284516355&sailDate=2027-02-06&shipCode=HM&packageCode=HM07E508&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "HM07E508",
@@ -1210,13 +1090,13 @@
         "Cozumel"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Cozumel",
-      "startingPrice": 573.05,
+      "startingPrice": 537.55,
       "startingCabin": "Interior",
-      "perNight": 114.61,
+      "perNight": 107.51,
       "cabins": {
-        "interior": 573.05,
+        "interior": 537.55,
         "oceanView": 795.05,
-        "balcony": 831.05
+        "balcony": 1187.05
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-1161832262&sailDate=2027-02-10&shipCode=EX&packageCode=EX05W638&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX05W638",
@@ -1328,13 +1208,13 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Bimini \u2192 Nassau",
-      "startingPrice": 405.62,
+      "startingPrice": 420.62,
       "startingCabin": "Interior",
-      "perNight": 101.41,
+      "perNight": 105.16,
       "cabins": {
-        "interior": 405.62,
+        "interior": 420.62,
         "oceanView": 438.12,
-        "balcony": 568.62
+        "balcony": 598.62
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX04PCN-3730050818&sailDate=2027-02-15&shipCode=EX&packageCode=EX04E026&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX04E026",
@@ -1362,7 +1242,7 @@
       "perNight": 235.37,
       "cabins": {
         "interior": 941.49,
-        "oceanView": null,
+        "oceanView": 1141.99,
         "balcony": 1153.99
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-02-15&shipCode=UT&packageCode=UT4BH346&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -1385,12 +1265,12 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay",
-      "startingPrice": 346.8,
-      "startingCabin": "Interior",
-      "perNight": 173.4,
+      "startingPrice": 387.8,
+      "startingCabin": "Balcony",
+      "perNight": 193.9,
       "cabins": {
-        "interior": 346.8,
-        "oceanView": 404.3,
+        "interior": 393.8,
+        "oceanView": 434.3,
         "balcony": 387.8
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM02PCN-4287409234&sailDate=2027-02-18&shipCode=HM&packageCode=HM2BH022&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -1414,11 +1294,11 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Perfect Day at CocoCay",
-      "startingPrice": 527.56,
-      "startingCabin": "Interior",
-      "perNight": 175.85,
+      "startingPrice": 627.56,
+      "startingCabin": "Ocean View",
+      "perNight": 209.19,
       "cabins": {
-        "interior": 527.56,
+        "interior": 642.56,
         "oceanView": 627.56,
         "balcony": 647.56
       },
@@ -1507,8 +1387,8 @@
       "perNight": 149.6,
       "cabins": {
         "interior": 598.4,
-        "oceanView": 1101.9,
-        "balcony": 648.4
+        "oceanView": 771.4,
+        "balcony": 604.4
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=UT04PCN-4069341576&sailDate=2027-02-22&shipCode=UT&packageCode=UT4BH348&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
       "packageCode": "UT4BH348",
@@ -1534,13 +1414,13 @@
         "Kralendijk"
       ],
       "portsLabel": "Port Canaveral \u2192 Nassau \u2192 Cabo Rojo \u2192 Oranjestad \u2192 Willemstad \u2192 Kralendijk",
-      "startingPrice": 1062.64,
+      "startingPrice": 1013.14,
       "startingCabin": "Interior",
-      "perNight": 118.07,
+      "perNight": 112.57,
       "cabins": {
-        "interior": 1062.64,
+        "interior": 1013.14,
         "oceanView": 2063.14,
-        "balcony": 2985.14
+        "balcony": 2555.64
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX09PCN-2538858863&sailDate=2027-02-24&shipCode=EX&packageCode=EX09D183&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX09D183",
@@ -1628,7 +1508,7 @@
       "perNight": 200.06,
       "cabins": {
         "interior": 1400.39,
-        "oceanView": null,
+        "oceanView": 2261.39,
         "balcony": 2026.39
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2334033785&sailDate=2027-02-28&shipCode=ST&packageCode=ST07W709&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
@@ -1681,12 +1561,12 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 552.38,
-      "startingCabin": "Ocean View",
-      "perNight": 138.09,
+      "startingPrice": 562.38,
+      "startingCabin": "Balcony",
+      "perNight": 140.59,
       "cabins": {
         "interior": 609.38,
-        "oceanView": 552.38,
+        "oceanView": 643.88,
         "balcony": 562.38
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM04PCN-4069340908&sailDate=2027-03-02&shipCode=HM&packageCode=HM4BH366&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA",
@@ -1769,11 +1649,11 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Charlotte Amalie \u2192 Puerto Plata \u2192 Perfect Day at CocoCay",
-      "startingPrice": 1022.06,
+      "startingPrice": 908.56,
       "startingCabin": "Interior",
-      "perNight": 146.01,
+      "perNight": 129.79,
       "cabins": {
-        "interior": 1022.06,
+        "interior": 908.56,
         "oceanView": 1098.56,
         "balcony": 1174.56
       },
@@ -1922,7 +1802,7 @@
       "cabins": {
         "interior": 1213.6,
         "oceanView": 1431.6,
-        "balcony": 1451.6
+        "balcony": 1530.6
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM07PCN-2764364175&sailDate=2027-03-13&shipCode=HM&packageCode=HM07E525&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "HM07E525",
@@ -2039,7 +1919,7 @@
       "cabins": {
         "interior": 445.47,
         "oceanView": 580.97,
-        "balcony": 621.97
+        "balcony": 923.47
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-3790279662&sailDate=2027-03-19&shipCode=EX&packageCode=EX05W639&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX05W639",
@@ -2151,11 +2031,11 @@
         "Nassau"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Nassau",
-      "startingPrice": 1075.4,
-      "startingCabin": "Interior",
-      "perNight": 268.85,
+      "startingPrice": 1155.9,
+      "startingCabin": "Ocean View",
+      "perNight": 288.98,
       "cabins": {
-        "interior": 1075.4,
+        "interior": 1219.4,
         "oceanView": 1155.9,
         "balcony": 1195.4
       },
@@ -2180,18 +2060,18 @@
         "Cozumel"
       ],
       "portsLabel": "Port Canaveral \u2192 Puerto Costa Maya \u2192 Cozumel",
-      "startingPrice": 567.5,
+      "startingPrice": 452.5,
       "startingCabin": "Interior",
-      "perNight": 113.5,
+      "perNight": 90.5,
       "cabins": {
-        "interior": 567.5,
+        "interior": 452.5,
         "oceanView": 691.5,
-        "balcony": 979.0
+        "balcony": 1033.5
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-1677965205&sailDate=2027-03-24&shipCode=EX&packageCode=EX05W635&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX05W635",
       "bestValue": false,
-      "under100": false
+      "under100": true
     },
     {
       "id": "UT-2027-03-26-UT3BH215",
@@ -2238,11 +2118,11 @@
         "Perfect Day at CocoCay"
       ],
       "portsLabel": "Port Canaveral \u2192 Philipsburg \u2192 San Juan \u2192 Perfect Day at CocoCay",
-      "startingPrice": 1043.13,
+      "startingPrice": 922.63,
       "startingCabin": "Interior",
-      "perNight": 149.02,
+      "perNight": 131.8,
       "cabins": {
-        "interior": 1043.13,
+        "interior": 922.63,
         "oceanView": 1412.63,
         "balcony": 1408.63
       },
@@ -2360,7 +2240,7 @@
       "perNight": 126.44,
       "cabins": {
         "interior": 632.18,
-        "oceanView": 1154.68,
+        "oceanView": 1092.68,
         "balcony": 997.18
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-2184217661&sailDate=2027-04-02&shipCode=EX&packageCode=EX05E063&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
@@ -2419,7 +2299,7 @@
       "perNight": 136.63,
       "cabins": {
         "interior": 956.4,
-        "oceanView": 1140.9,
+        "oceanView": 1101.4,
         "balcony": 1073.9
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=HM07PCN-2507154650&sailDate=2027-04-03&shipCode=HM&packageCode=HM07E507&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
@@ -2502,13 +2382,13 @@
         "Cozumel"
       ],
       "portsLabel": "Port Canaveral \u2192 Puerto Costa Maya \u2192 Cozumel",
-      "startingPrice": 415.75,
+      "startingPrice": 442.75,
       "startingCabin": "Interior",
-      "perNight": 83.15,
+      "perNight": 88.55,
       "cabins": {
-        "interior": 415.75,
-        "oceanView": 546.75,
-        "balcony": 643.25
+        "interior": 442.75,
+        "oceanView": 573.75,
+        "balcony": 670.25
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-1677965205&sailDate=2027-04-07&shipCode=EX&packageCode=EX05W636&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX05W636",
@@ -2621,13 +2501,13 @@
         "Grand Turk"
       ],
       "portsLabel": "Port Canaveral \u2192 Grand Turk",
-      "startingPrice": 417.12,
+      "startingPrice": 447.12,
       "startingCabin": "Interior",
-      "perNight": 104.28,
+      "perNight": 111.78,
       "cabins": {
-        "interior": 417.12,
-        "oceanView": 692.62,
-        "balcony": 665.62
+        "interior": 447.12,
+        "oceanView": 698.62,
+        "balcony": 696.12
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX04PCN-1082066547&sailDate=2027-04-12&shipCode=EX&packageCode=EX04E026&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX04E026",
@@ -2836,7 +2716,7 @@
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX05PCN-1161832262&sailDate=2027-04-21&shipCode=EX&packageCode=EX05W705&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX05W705",
-      "bestValue": false,
+      "bestValue": true,
       "under100": true
     },
     {
@@ -2916,13 +2796,13 @@
         "Cozumel"
       ],
       "portsLabel": "Port Canaveral \u2192 Perfect Day at CocoCay \u2192 Puerto Costa Maya \u2192 Roatan \u2192 Cozumel",
-      "startingPrice": 1366.86,
+      "startingPrice": 1399.86,
       "startingCabin": "Interior",
-      "perNight": 195.27,
+      "perNight": 199.98,
       "cabins": {
-        "interior": 1366.86,
-        "oceanView": 1503.36,
-        "balcony": 1658.36
+        "interior": 1399.86,
+        "oceanView": 1540.36,
+        "balcony": 1701.36
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2334033785&sailDate=2027-04-25&shipCode=ST&packageCode=ST07W771&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "ST07W771",
@@ -2949,18 +2829,18 @@
         "Barcelona"
       ],
       "portsLabel": "Port Canaveral \u2192 Madeira (Funchal) \u2192 Seville (Cadiz) \u2192 M\u00e1laga \u2192 Cartagena \u2192 Palma De Mallorca \u2192 Barcelona",
-      "startingPrice": 979.92,
-      "startingCabin": "Interior",
-      "perNight": 69.99,
+      "startingPrice": 2097.42,
+      "startingCabin": "Balcony",
+      "perNight": 149.82,
       "cabins": {
-        "interior": 979.92,
+        "interior": null,
         "oceanView": null,
-        "balcony": 2004.92
+        "balcony": 2097.42
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=EX14PCN-3673175876&sailDate=2027-04-26&shipCode=EX&packageCode=EX14T262&destinationCode=T.ATL&selectedCurrencyCode=USD&country=USA",
       "packageCode": "EX14T262",
-      "bestValue": true,
-      "under100": true
+      "bestValue": false,
+      "under100": false
     },
     {
       "id": "UT-2027-04-26-UT4BH455",
@@ -3605,7 +3485,7 @@
       "perNight": 163.2,
       "cabins": {
         "interior": 816.02,
-        "oceanView": 875.52,
+        "oceanView": 1157.52,
         "balcony": 1078.02
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=AD05PCN-627002653&sailDate=2027-05-28&shipCode=AD&packageCode=AD05E088&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
@@ -3694,7 +3574,7 @@
       "cabins": {
         "interior": 1652.73,
         "oceanView": 1902.73,
-        "balcony": 2224.73
+        "balcony": 2054.73
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2639875519&sailDate=2027-05-30&shipCode=ST&packageCode=ST07E535&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "ST07E535",
@@ -3871,7 +3751,7 @@
       "cabins": {
         "interior": 1522.23,
         "oceanView": 2052.23,
-        "balcony": 2484.23
+        "balcony": 2224.73
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2334033785&sailDate=2027-06-06&shipCode=ST&packageCode=ST07W772&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "ST07W772",
@@ -4370,8 +4250,8 @@
       "perNight": 226.03,
       "cabins": {
         "interior": 1582.23,
-        "oceanView": 2091.73,
-        "balcony": 2314.73
+        "oceanView": 2131.23,
+        "balcony": 2224.73
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2334033785&sailDate=2027-06-27&shipCode=ST&packageCode=ST07W772&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "ST07W772",
@@ -6340,7 +6220,7 @@
       "perNight": 239.44,
       "cabins": {
         "interior": 1676.11,
-        "oceanView": 1784.11,
+        "oceanView": 2062.11,
         "balcony": 1726.11
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-2334033785&sailDate=2027-09-19&shipCode=ST&packageCode=ST07W772&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
@@ -7229,8 +7109,8 @@
       "perNight": 214.84,
       "cabins": {
         "interior": 1503.88,
-        "oceanView": 1513.88,
-        "balcony": 1814.38
+        "oceanView": 1539.88,
+        "balcony": 1846.88
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=ST07PCN-1431829380&sailDate=2027-10-31&shipCode=ST&packageCode=ST07E537&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "ST07E537",
@@ -8384,7 +8264,7 @@
       "cabins": {
         "interior": 866.97,
         "oceanView": 950.97,
-        "balcony": 1006.97
+        "balcony": 1156.97
       },
       "url": "https://www.royalcaribbean.com/booking/landing?groupId=AD05PCN-1808005447&sailDate=2027-12-24&shipCode=AD&packageCode=AD05E103&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA",
       "packageCode": "AD05E103",
