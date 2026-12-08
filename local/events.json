@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:04:09Z",
+ "updated": "2026-12-08T10:58:16Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 10
+   "count": 8
   },
   {
    "name": "City of Titusville",
@@ -59,7 +59,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 28
+   "count": 25
   },
   {
    "name": "Launch Library 2",
@@ -123,76 +123,6 @@
    "description": "See beautiful architecture and gorgeous holiday decorations! This unique event is a wonderful way to celebrate the holiday season and makes a great gift idea for the person who has everything. For the seventh year, the Museums of Brevard(MOB) is offering holiday tours of 8 Brevard County historic homes. Tours are available throughout December. Check with each home to verify their hours during this",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "0ea80b14b3e731ce",
-   "title": "Disney Wish in port",
-   "start": "2026-12-07T11:00:00Z",
-   "end": "2026-12-07T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "3fc6e644132548b9",
-   "title": "Utopia of the Seas in port",
-   "start": "2026-12-07T11:30:00Z",
-   "end": "2026-12-07T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "06904a000a706f85",
-   "title": "Sky Princess in port",
-   "start": "2026-12-07T12:00:00Z",
-   "end": "2026-12-07T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "23356953762d27d9",
-   "title": "Space Coast Transportation Organization Citizens' Advisory Committee",
-   "start": "2026-12-07T14:30:00Z",
-   "end": "2026-12-08T04:59:00Z",
-   "town": "Titusville",
-   "venue": "<p>Center for Collaboration 1100 Rockledge Boulevard Rockledge, FL 32955</p> -",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2518",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2518",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "f84629f62a41f73a",
-   "title": "North Brevard County Hospital District Board",
-   "start": "2026-12-07T19:00:00Z",
-   "end": "2026-12-08T04:59:00Z",
-   "town": "Titusville",
-   "venue": "<p><span style=\"color: rgb(51, 51, 51); font-family: Arial; font-size: 15.2px; font-style: normal; font-variant-ligature",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2416",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2416",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
    "kind": "event"
   },
   {
