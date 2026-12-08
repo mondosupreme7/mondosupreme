@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:33:28Z",
+ "updated": "2026-12-08T00:04:09Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "name": "City of Titusville",
@@ -177,20 +177,6 @@
    "category": "Family",
    "url": "https://www.titusville.com/calendar.aspx?EID=2518",
    "description": "https://www.titusville.com/calendar.aspx?EID=2518",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "f896110e58eea833",
-   "title": "Historic Preservation Board",
-   "start": "2026-12-07T18:00:00Z",
-   "end": "2026-12-07T19:00:00Z",
-   "town": "Titusville",
-   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2348",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2348",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
    "kind": "event"
@@ -899,9 +885,9 @@
    "id": "6d140705d9fe49ca",
    "title": "Development Review Committee",
    "start": "2026-12-15T19:00:00Z",
-   "end": "2026-12-16T04:59:59Z",
+   "end": "2026-12-16T04:59:00Z",
    "town": "Titusville",
-   "venue": "- Council Chamber at City Hall 555 South Washington Avenue Titusville FL 32796",
+   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
    "category": "Family",
    "url": "https://www.titusville.com/calendar.aspx?EID=3125",
    "description": "https://www.titusville.com/calendar.aspx?EID=3125",
@@ -941,9 +927,9 @@
    "id": "9e461f6e6c775fb5",
    "title": "Special City Council (Amendment 3 Impacts)",
    "start": "2026-12-16T22:00:00Z",
-   "end": "2026-12-17T04:59:59Z",
+   "end": "2026-12-17T04:59:00Z",
    "town": "Titusville",
-   "venue": "- Council Chamber at City Hall 555 South Washington Avenue Titusville FL 32796",
+   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
    "category": "Family",
    "url": "https://www.titusville.com/calendar.aspx?EID=3124",
    "description": "https://www.titusville.com/calendar.aspx?EID=3124",
