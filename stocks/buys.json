@@ -1,17 +1,29 @@
 {
-  "latestId": "dt-2026-12-07-TDS-1",
+  "latestId": "dt-2026-12-08-AGCO-1",
   "latest": {
     "book": "day-trade",
-    "symbol": "TDS",
+    "symbol": "AGCO",
     "side": "short",
-    "qty": 25,
-    "entry": 35.907,
-    "stop": 36.66,
-    "target": 34.4011,
-    "at": "2026-12-07T14:41:00Z",
-    "atEt": "2026-12-07 09:41 ET"
+    "qty": 41,
+    "entry": 98.2309,
+    "stop": 98.53,
+    "target": 97.6326,
+    "at": "2026-12-08T15:30:00Z",
+    "atEt": "2026-12-08 10:30 ET"
   },
   "recent": [
+    {
+      "book": "day-trade",
+      "symbol": "AGCO",
+      "side": "short",
+      "qty": 41,
+      "entry": 98.2309,
+      "stop": 98.53,
+      "target": 97.6326,
+      "at": "2026-12-08T15:30:00Z",
+      "atEt": "2026-12-08 10:30 ET",
+      "id": "dt-2026-12-08-AGCO-1"
+    },
     {
       "book": "day-trade",
       "symbol": "TDS",

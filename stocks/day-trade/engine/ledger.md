@@ -5,13 +5,13 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 ## Book
 
 - Created **2026-11-30T13:03:18-05:00** (no trades simulated from bars before this time).
-- Starting equity **$1,000.00**. Equity **$1,010.14** (+1.01% vs start). Cash $1,010.14.
-- Paper intraday buying power: 4x equity = $4,040.56. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
-- As of 2026-12-08 10:20 AM ET.
+- Starting equity **$1,000.00**. Equity **$988.06** (-1.19% vs start). Cash $988.06.
+- Paper intraday buying power: 4x equity = $3,952.24. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
+- As of 2026-12-08 10:50 AM ET.
 
 ## Today
 
-- Session 2026-12-08: trades 0/3, realized $0.00, halted: no. Last bar processed: 2026-12-08 10:19 AM ET.
+- Session 2026-12-08: trades 1/3, realized -$22.08, halted: no. Last bar processed: 2026-12-08 10:49 AM ET.
 
 ## Open positions
 
@@ -28,6 +28,7 @@ None. The book is flat.
 | 2026-12-04 | HRB | long | VWAP reclaim | 58 | 50.20 | 49.84 | stop | -$20.88 | -1.07 |
 | 2026-12-07 | COLD | short | ORB | 83 | 16.32 | 16.00 | flatten | $26.88 | +1.42 |
 | 2026-12-07 | TDS | short | ORB | 25 | 35.91 | 34.79 | flatten | $27.99 | +1.49 |
+| 2026-12-08 | AGCO | short | VWAP rejection | 41 | 98.23 | 98.77 | stop | -$22.08 | -1.80 |
 
 ## Daily log and process score
 

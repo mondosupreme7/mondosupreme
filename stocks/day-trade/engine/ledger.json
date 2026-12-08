@@ -12,29 +12,31 @@
   "rulesRef": "day-trade-book/rules.md",
   "rulesLabel": "draft v1",
   "balances": {
-    "cash": 1010.14,
-    "equity": 1010.14,
+    "cash": 988.06,
+    "equity": 988.06,
     "openNotional": 0,
     "buyingPowerMultiple": 4.0,
-    "buyingPower": 4040.56,
-    "versusStartUsd": 10.14,
-    "versusStartPct": 1.01,
-    "asOf": "2026-12-08T10:20:27-05:00",
-    "asOfEt": "2026-12-08 10:20 AM ET"
+    "buyingPower": 3952.24,
+    "versusStartUsd": -11.94,
+    "versusStartPct": -1.19,
+    "asOf": "2026-12-08T10:50:28-05:00",
+    "asOfEt": "2026-12-08 10:50 AM ET"
   },
   "day": {
     "date": "2026-12-08",
     "startEquity": 1010.14,
-    "realizedPnl": 0.0,
-    "trades": 0,
+    "realizedPnl": -22.08,
+    "trades": 1,
     "wins": 0,
-    "losses": 0,
+    "losses": 1,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796743140,
-    "lastProcessedBarEt": "2026-12-08 10:19 AM ET",
-    "tradedSymbols": [],
-    "maxConcurrent": 0,
+    "lastProcessedTs": 1796744940,
+    "lastProcessedBarEt": "2026-12-08 10:49 AM ET",
+    "tradedSymbols": [
+      "AGCO"
+    ],
+    "maxConcurrent": 1,
     "blocked": [
       {
         "key": "COGT:ORB:skipped: OR width 4.70% outside 0.30-2.50%",
@@ -315,6 +317,35 @@
       "pnl": 27.99,
       "r": 1.49,
       "date": "2026-12-07"
+    },
+    {
+      "id": "dt-2026-12-08-AGCO-8",
+      "symbol": "AGCO",
+      "side": "short",
+      "setup": "VWAP rejection",
+      "qty": 41,
+      "trigger": 98.28,
+      "entry": 98.2309,
+      "stop": 98.53,
+      "plannedStop": 98.53,
+      "target": 97.6326,
+      "initialRiskPerShare": 0.2991,
+      "riskUsd": 12.26,
+      "plannedRiskUsd": 20.2,
+      "notional": 4027.47,
+      "entryTs": 1796743800,
+      "openedAt": "2026-12-08T10:30:00-05:00",
+      "openedEt": "2026-12-08 10:30 AM ET",
+      "beMoved": false,
+      "planned": true,
+      "spyVsVwap": -0.955,
+      "exit": 98.7694,
+      "exitAt": "2026-12-08T10:33:00-05:00",
+      "exitEt": "2026-12-08 10:33 AM ET",
+      "exitReason": "stop",
+      "pnl": -22.08,
+      "r": -1.8,
+      "date": "2026-12-08"
     }
   ],
   "dailyLog": [
@@ -626,6 +657,30 @@
       "date": "2026-12-07",
       "pnl": 54.87,
       "processScore": 10
+    },
+    {
+      "at": "2026-12-08T10:30:00-05:00",
+      "type": "entry",
+      "symbol": "AGCO",
+      "side": "short",
+      "setup": "VWAP rejection",
+      "qty": 41,
+      "price": 98.2309,
+      "stop": 98.53,
+      "target": 97.6326,
+      "riskUsd": 12.26
+    },
+    {
+      "at": "2026-12-08T10:33:00-05:00",
+      "type": "exit",
+      "symbol": "AGCO",
+      "side": "short",
+      "setup": "VWAP rejection",
+      "qty": 41,
+      "price": 98.7694,
+      "reason": "stop",
+      "pnl": -22.08,
+      "r": -1.8
     }
   ]
 }
