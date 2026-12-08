@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-08T01:58:36Z",
+ "fetchedAt": "2026-12-08T23:31:45Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,65 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "UVX0xIEk0Fs",
+   "title": "The Cookie My Family Has Made Every Christmas for Decades",
+   "channel": "Sip and Feast",
+   "handle": "sipandfeast",
+   "published": "2026-12-08",
+   "thumbnail": "https://i.ytimg.com/vi/UVX0xIEk0Fs/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=UVX0xIEk0Fs",
+   "ingredients": [
+    "1 cup (226g) unsalted butter softened to room temperature",
+    "2 cups (400g) granulated sugar",
+    "2 large eggs room temperature",
+    "15 ounces (426g) ricotta cheese drained and at room temperature",
+    "2 teaspoons vanilla extract",
+    "2 tablespoons lemon zest plus more for decoration if desired",
+    "4 cups (520g) all-purpose flour",
+    "1 teaspoon baking soda",
+    "1 teaspoon baking powder",
+    "1 teaspoon salt",
+    "1/4 cup (57g) butter melted",
+    "2 cups (260g) confectioner's sugar",
+    "1/4 cup (60g) heavy cream",
+    "1 teaspoon vanilla extract",
+    "1 pinch salt",
+    "2-3 tablespoons sprinkles optional"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making EASY Lemon Ricotta Cookies. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  OXO Digital Scale:  Kitchen Cordless Hand Mixer:  Microplane grater/zester:  Oxo Medium (#40) cookie scoop:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS 1 cup (226g) unsalted butter softened to room temperature 2 cups (400g) granulated sugar 2 large eggs r"
+  },
+  {
+   "videoId": "SjtvJYJkHeI",
+   "title": "Easy Gingerbread Cookies Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-08",
+   "thumbnail": "https://i.ytimg.com/vi/SjtvJYJkHeI/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=SjtvJYJkHeI",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "These gingerbread cookies are soft and perfectly chewy in the middle. I spent months testing this dough to get that balance: sturdy enough to roll, cut, and decorate but still soft when you bite into them. And it’s not so soft that the baked cookies fall apart; they hold their shape, so your gingerbread men keep their arms and legs! My gingerbread cookies have soft centers with edges firm enough to hold icing and sprinkle decorations. If you find gingerbread dough hard to work with, use my trick for an easier way to roll out sticky dough! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes"
+  },
+  {
+   "videoId": "J4OYpIzVU4U",
+   "title": "Butter Oyster Sauce Spaghetti",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-08",
+   "thumbnail": "https://i.ytimg.com/vi/J4OYpIzVU4U/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=J4OYpIzVU4U",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "BADOP! is the perfect stocking stuffer for that food nerd in your life. Our Black Friday sale has been extended through the end of the year: Order 2 of the limited-edition Founder's Tins for 15% off or 3 tins for 20% off! Head to badop.co to get yours. 🧂 Get the full recipe for this Butter Oyster Sauce Spaghetti on BADOP!'s:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media "
+  },
   {
    "videoId": "xqMPvhouKz0",
    "title": "These peppermint pinwheels are swirly, festive and ready to party #cookieweek #christmas #cookies",
@@ -30,7 +89,7 @@
   },
   {
    "videoId": "oichb-ufZmg",
-   "title": "1-Hour Homemade Chicken Noodle Soup (Double Stock Method) | America’s Test Kitchen",
+   "title": "The Fastest Way to Make Chicken Noodle Soup | America’s Test Kitchen",
    "channel": "America's Test Kitchen",
    "handle": "AmericasTestKitchen",
    "published": "2026-12-07",
@@ -1768,48 +1827,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making One Pan Spinach Garlic Mushroom Chicken. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  Winco 14” stainless steel fry pan:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS 2 pounds (454g) thin sliced chicken cutlets poun"
-  },
-  {
-   "videoId": "hUIwhkeatbg",
-   "title": "Acorn squash + 4 cheeses = the ultimate Thanksgiving mac and cheese from Eric Kim #thanksgiving",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-10",
-   "thumbnail": "https://i.ytimg.com/vi/hUIwhkeatbg/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=hUIwhkeatbg",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "SsOCHXKOCa0",
-   "title": "It's a giant Cranberry Curd Tart Crème Brûlée. Cran Brûlée? #thanksgiving #dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-10",
-   "thumbnail": "https://i.ytimg.com/vi/SsOCHXKOCa0/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=SsOCHXKOCa0",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "wccIrNzRd10",
-   "title": "Eric Kim Cooks His Ideal Thanksgiving, From Start to Finish | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-09",
-   "thumbnail": "https://i.ytimg.com/vi/wccIrNzRd10/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=wccIrNzRd10",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "See Eric’s Thanksgiving menu here:  Get all the recipes for free below! Roast Turkey With Garlic and Chiles:  Scallion Smashed Potatoes:  Acorn Squash Macaroni and Cheese:  Sausage and Apple Cornbread Dressing:  Soy-Butter Glazed Green Beans and Carrots:  Kale and Cheese Rice Casserole:  Quick-Pickled Radishes, Cauliflower and Cucumbers:  Doenjang Cream Gravy:  Gochujang Cranberry Sauce:  Cardamom Banana Pudding:  Eric Kim shows us how to cook his Thanksgiving menu, a love letter to the Southern buffet, from start to finish. “I’m a Southern boy at heart, having grown up in Atlanta with cassero"
   }
  ]
 }
