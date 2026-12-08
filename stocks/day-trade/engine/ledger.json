@@ -14,79 +14,83 @@
   "balances": {
     "cash": 1010.14,
     "equity": 1010.14,
-    "openNotional": 0.0,
+    "openNotional": 0,
     "buyingPowerMultiple": 4.0,
     "buyingPower": 4040.56,
     "versusStartUsd": 10.14,
     "versusStartPct": 1.01,
-    "asOf": "2026-12-07T16:10:25-05:00",
-    "asOfEt": "2026-12-07 4:10 PM ET"
+    "asOf": "2026-12-08T09:37:58-05:00",
+    "asOfEt": "2026-12-08 9:37 AM ET"
   },
   "day": {
-    "date": "2026-12-07",
-    "startEquity": 955.27,
-    "realizedPnl": 54.87,
-    "trades": 2,
-    "wins": 2,
+    "date": "2026-12-08",
+    "startEquity": 1010.14,
+    "realizedPnl": 0.0,
+    "trades": 0,
+    "wins": 0,
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796677140,
-    "lastProcessedBarEt": "2026-12-07 3:59 PM ET",
-    "tradedSymbols": [
-      "COLD",
-      "TDS"
-    ],
-    "maxConcurrent": 2,
+    "lastProcessedTs": 1796740560,
+    "lastProcessedBarEt": "2026-12-08 9:36 AM ET",
+    "tradedSymbols": [],
+    "maxConcurrent": 0,
     "blocked": [
       {
-        "key": "MOD:ORB:skipped: OR width 6.36% outside 0.30-2.50%",
-        "at": "2026-12-07T09:35:00-05:00",
-        "symbol": "MOD",
+        "key": "COGT:ORB:skipped: OR width 4.70% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "COGT",
         "setup": "ORB",
-        "reason": "skipped: OR width 6.36% outside 0.30-2.50%"
+        "reason": "skipped: OR width 4.70% outside 0.30-2.50%"
       },
       {
-        "key": "RBLX:ORB:skipped: OR width 2.78% outside 0.30-2.50%",
-        "at": "2026-12-07T09:35:00-05:00",
-        "symbol": "RBLX",
-        "setup": "ORB",
-        "reason": "skipped: OR width 2.78% outside 0.30-2.50%"
-      },
-      {
-        "key": "TSLA:ORB:skipped: OR width 3.33% outside 0.30-2.50%",
-        "at": "2026-12-07T09:35:00-05:00",
-        "symbol": "TSLA",
-        "setup": "ORB",
-        "reason": "skipped: OR width 3.33% outside 0.30-2.50%"
-      },
-      {
-        "key": "FFIV:ORB:skipped: OR width 4.65% outside 0.30-2.50%",
-        "at": "2026-12-07T09:35:00-05:00",
-        "symbol": "FFIV",
-        "setup": "ORB",
-        "reason": "skipped: OR width 4.65% outside 0.30-2.50%"
-      },
-      {
-        "key": "SHOP:ORB:skipped: OR width 2.61% outside 0.30-2.50%",
-        "at": "2026-12-07T09:35:00-05:00",
-        "symbol": "SHOP",
-        "setup": "ORB",
-        "reason": "skipped: OR width 2.61% outside 0.30-2.50%"
-      },
-      {
-        "key": "NVDA:ORB:shorts blocked: SPY above VWAP",
-        "at": "2026-12-07T09:36:00-05:00",
-        "symbol": "NVDA",
+        "key": "LTH:ORB:shorts blocked: SPY above VWAP",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "LTH",
         "setup": "ORB",
         "reason": "shorts blocked: SPY above VWAP"
       },
       {
-        "key": "BBWI:ORB:skipped: OR width 2.64% outside 0.30-2.50%",
-        "at": "2026-12-07T09:38:00-05:00",
-        "symbol": "BBWI",
+        "key": "ASO:ORB:skipped: OR width 2.85% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "ASO",
         "setup": "ORB",
-        "reason": "skipped: OR width 2.64% outside 0.30-2.50%"
+        "reason": "skipped: OR width 2.85% outside 0.30-2.50%"
+      },
+      {
+        "key": "THO:ORB:skipped: OR width 3.55% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "THO",
+        "setup": "ORB",
+        "reason": "skipped: OR width 3.55% outside 0.30-2.50%"
+      },
+      {
+        "key": "SAIL:ORB:skipped: OR width 4.57% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "SAIL",
+        "setup": "ORB",
+        "reason": "skipped: OR width 4.57% outside 0.30-2.50%"
+      },
+      {
+        "key": "OLLI:ORB:skipped: OR width 3.02% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "OLLI",
+        "setup": "ORB",
+        "reason": "skipped: OR width 3.02% outside 0.30-2.50%"
+      },
+      {
+        "key": "TOL:ORB:skipped: OR width 2.91% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "TOL",
+        "setup": "ORB",
+        "reason": "skipped: OR width 2.91% outside 0.30-2.50%"
+      },
+      {
+        "key": "CYTK:ORB:skipped: OR width 3.81% outside 0.30-2.50%",
+        "at": "2026-12-08T09:35:00-05:00",
+        "symbol": "CYTK",
+        "setup": "ORB",
+        "reason": "skipped: OR width 3.81% outside 0.30-2.50%"
       }
     ]
   },
