@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/retro.css?v=5">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=23">
-<link rel="stylesheet" href="weather.css?v=7">
+<link rel="stylesheet" href="weather.css?v=8">
 <link rel="stylesheet" href="/readable.css?v=22">
 </head>
 <body class="wx-page">
@@ -66,27 +66,12 @@
    <div class="wx-scan" aria-hidden="true"></div>
   </div>
   <div class="wx-controls">
-   <label class="wx-source">Source
-    <select id="wxSource" aria-label="Radar source">
-     <option value="iem" selected>IEM NEXRAD</option>
-     <option value="rain">RainViewer</option>
-     <option value="noaa">NOAA radar</option>
-    </select>
-   </label>
    <p id="wxPhase" class="wx-phase">Past</p>
    <div class="wx-transport" role="group" aria-label="Radar playback">
     <button class="btn wx-btn wx-icon" id="wxPlay" type="button" aria-pressed="false" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
     <button class="btn wx-btn wx-icon" id="wxPrev" type="button" aria-label="Step back"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
     <button class="btn wx-btn wx-icon" id="wxNext" type="button" aria-label="Step forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-    <label class="wx-speed">Speed
-     <select id="wxSpeed" aria-label="Loop speed">
-      <option value="1100">Slow</option>
-      <option value="700" selected>Normal</option>
-      <option value="350">Fast</option>
-     </select>
-    </label>
    </div>
-   <label class="wx-slider">Opacity <input id="wxOpacity" type="range" min="20" max="100" value="70" aria-valuemin="20" aria-valuemax="100"></label>
    <label class="wx-scrub">Radar time
     <input id="wxScrub" type="range" min="0" max="24" value="24" aria-valuemin="0" aria-valuemax="24" aria-label="Radar time">
     <span id="wxScrubRead">Now</span>
@@ -96,8 +81,26 @@
     <button class="btn wx-btn" id="wxPast" type="button" aria-pressed="false">Past</button>
     <button class="btn wx-btn" id="wxFuture" type="button" aria-pressed="true">Past + future</button>
    </div>
-   <label class="wx-check"><input id="wxRain" type="checkbox" checked> 2-hour loop</label>
-   <label class="wx-check"><input id="wxNexrad" type="checkbox" checked> NEXRAD</label>
+   <details class="wx-more">
+    <summary>Radar options</summary>
+    <label class="wx-source">Source
+     <select id="wxSource" aria-label="Radar source">
+      <option value="iem" selected>IEM NEXRAD</option>
+      <option value="rain">RainViewer</option>
+      <option value="noaa">NOAA radar</option>
+     </select>
+    </label>
+    <label class="wx-speed">Speed
+     <select id="wxSpeed" aria-label="Loop speed">
+      <option value="1100">Slow</option>
+      <option value="700" selected>Normal</option>
+      <option value="350">Fast</option>
+     </select>
+    </label>
+    <label class="wx-slider">Opacity <input id="wxOpacity" type="range" min="20" max="100" value="70" aria-valuemin="20" aria-valuemax="100"></label>
+    <label class="wx-check"><input id="wxRain" type="checkbox" checked> 2-hour loop</label>
+    <label class="wx-check"><input id="wxNexrad" type="checkbox" checked> NEXRAD</label>
+   </details>
   </div>
   <p id="wxRadarNote" class="wx-note">The loop plays past, now, and future when the source has a forecast. Otherwise it loops past to now.</p>
  </section>

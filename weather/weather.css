@@ -35,6 +35,15 @@ html[data-theme] .wx-live.is-forecast{background:#c2410c!important;color:#fff!im
 .wx-scan{display:none;position:absolute;inset:0;pointer-events:none;z-index:500;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
 html[data-theme="retro"] .wx-scan{display:block}
 .wx-controls{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:8px 8px calc(8px + (env(safe-area-inset-bottom) / var(--page-scale, 1)))}
+.wx-more{width:100%;min-width:0}
+.wx-more summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;cursor:pointer;list-style:none;color:var(--ink,#0f172a);font:650 14px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wx-more summary::-webkit-details-marker{display:none}
+.wx-more summary::marker{content:none}
+.wx-more summary::after{content:"";flex:none;width:12px;height:12px;margin-left:auto;background:currentColor;clip-path:polygon(18% 32%, 50% 64%, 82% 32%, 82% 48%, 50% 80%, 18% 48%);transition:transform 150ms}
+.wx-more[open]>summary::after{transform:rotate(180deg)}
+.wx-more[open]{display:flex;flex-direction:column;gap:8px}
+.wx-more .wx-check{display:flex;align-items:center;gap:8px;min-height:44px}
+html[data-theme="retro"] .wx-more summary{color:#111827;font:700 14px/1.2 Tahoma,Verdana,sans-serif}
 .wx-transport{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;min-width:0}
 .wx-icon{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .wx-icon svg{width:22px;height:22px;display:block}
@@ -96,21 +105,18 @@ html:not([data-theme="retro"]) .wx-map-wrap{margin:2px 4px;border-width:2px}
 html:not([data-theme="retro"]) .wx-crt,
 html:not([data-theme="retro"]) .wx-star{margin:0 0 8px;background:transparent;border:0}
 html:not([data-theme="retro"]) .wx-screen-title{display:none}
-html:not([data-theme="retro"]) .wx-controls{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;padding:4px 2px}
-html:not([data-theme="retro"]) .wx-source{flex:1 1 auto;min-width:0;min-height:44px;gap:6px}
+html:not([data-theme="retro"]) .wx-controls{display:flex;flex-flow:row wrap;align-items:center;gap:2px 6px;padding:0 2px}
+html:not([data-theme="retro"]) .wx-phase{order:3;flex:0 0 auto;min-height:44px;padding:0 8px}
+html:not([data-theme="retro"]) .wx-transport{order:1;flex:0 0 auto;width:auto}
+html:not([data-theme="retro"]) #wxHorizon{order:1;display:flex;flex:0 1 auto;flex-wrap:nowrap;margin:0;min-width:0}
+html:not([data-theme="retro"]) #wxHorizon .btn{flex:0 0 auto;min-height:44px;padding:0 8px;white-space:nowrap}
+html:not([data-theme="retro"]) .wx-scrub{order:2;flex:1 1 100%;flex-direction:row;align-items:center;gap:8px;min-width:0;min-height:44px}
+html:not([data-theme="retro"]) .wx-scrub input{flex:1 1 auto;width:auto;min-width:0}
+html:not([data-theme="retro"]) .wx-more{order:3;flex:1 1 auto;width:auto;min-width:0}
+html:not([data-theme="retro"]) .wx-source{flex:1 1 100%;min-width:0;min-height:44px;gap:6px}
 html:not([data-theme="retro"]) .wx-source select{min-width:0}
-html:not([data-theme="retro"]) .wx-phase{flex:0 0 auto;min-height:28px;padding:0 8px}
-html:not([data-theme="retro"]) .wx-transport{flex:0 0 auto;width:auto}
-html:not([data-theme="retro"]) .wx-slider,
-html:not([data-theme="retro"]) .wx-scrub,
 html:not([data-theme="retro"]) .wx-track,
-html:not([data-theme="retro"]) .wx-speed,
-html:not([data-theme="retro"]) #wxPrev,
-html:not([data-theme="retro"]) #wxNext,
-html:not([data-theme="retro"]) #wxHorizon,
-html:not([data-theme="retro"]) .wx-check,
 html:not([data-theme="retro"]) .wx-note,
-html:not([data-theme="retro"]) main.wrap > .wx-sub,
 html:not([data-theme="retro"]) .wx-alert.is-clear{display:none}
 html:not([data-theme="retro"]) .wx-ships{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 8px}
 html:not([data-theme="retro"]) .wx-star-top{display:none}
@@ -133,10 +139,10 @@ html:not([data-theme="retro"]) .wx-alert strong,
 html:not([data-theme="retro"]) .wx-alert div{display:inline}
 html:not([data-theme="retro"]) .wx-alert strong{margin-right:6px}
 html:not([data-theme="retro"]) .wx-alert:nth-child(n+2){display:none}
-html:not([data-theme="retro"]) .wx-sub{margin:6px 0 2px;color:var(--ink-muted,#cbd5e1);letter-spacing:0;font-size:13px}
+html:not([data-theme="retro"]) .wx-sub{margin:0;color:var(--ink-muted,#cbd5e1);letter-spacing:0;font-size:13px}
 html:not([data-theme="retro"]) .wx-hour .bar{display:none}
 html:not([data-theme="retro"]) .wx-hourly{padding-bottom:0}
-html:not([data-theme="retro"]) .wx-hour{flex:1 1 0;min-width:0;font-size:12px;line-height:1.25;color:var(--ink,#f8fafc)}
+html:not([data-theme="retro"]) .wx-hour{flex:1 1 0;min-width:0;font-size:12px;line-height:1.15;color:var(--ink,#f8fafc)}
 html:not([data-theme="retro"]) .wx-days{flex-direction:column;overflow:visible;gap:0}
 html:not([data-theme="retro"]) .wx-day{flex:none;min-height:0;width:auto;height:32px;overflow:hidden;display:grid;grid-template-columns:2.7rem 5.8rem minmax(0,1fr) 2.4rem;column-gap:8px;align-items:center;padding:0;background:transparent;border:0;border-top:1px solid var(--line,#334155);color:var(--ink,#f8fafc)}
 html:not([data-theme="retro"]) .wx-day > *{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -157,5 +163,6 @@ html:not([data-theme="retro"]) #wxMusic{display:none}
 @media(prefers-reduced-motion:reduce){
  .wx-live{animation:none}
  .wx-scan{display:none}
+ .wx-more summary::after{transition:none}
 }
 @keyframes wx-blink{50%{opacity:.35}}
