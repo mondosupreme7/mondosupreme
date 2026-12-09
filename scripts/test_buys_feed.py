@@ -9,7 +9,7 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -253,100 +253,67 @@ class BuyFeedTests(unittest.TestCase):
         self.assertEqual(located, scripts / "buys_feed.py")
 
     def test_seed_is_the_real_entry_fills(self):
-        ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
-        events = [event for event in ledger["events"] if event.get("type") == "entry"]
-        events.sort(key=lambda event: event["at"])
-        self.assertEqual(
-            [event["symbol"] for event in events],
-            ["CPRT", "DXCM", "HRL", "DOCU", "HRB", "COLD", "TDS"],
-        )
-        self.assertEqual(events[0]["at"], "2026-12-01T10:06:00-05:00")
-        self.assertEqual(events[1]["at"], "2026-12-03T10:40:00-05:00")
-        self.assertEqual(events[2]["at"], "2026-12-03T12:17:00-05:00")
-        closed = {trade["symbol"]: trade for trade in ledger["closedTrades"]}
-        self.assertNotEqual(events[1]["stop"], closed["DXCM"]["stop"])
-        self.assertNotEqual(events[2]["stop"], closed["HRL"]["stop"])
-        swing = json.loads((ROOT / "stocks" / "paper" / "ledger.json").read_text(encoding="utf-8"))
-        self.assertEqual([event["type"] for event in swing["events"] if event.get("type") == "fill"], [])
-        self.assertEqual(swing["openPositions"], [])
-        self.assertEqual(swing["closedTrades"], [])
-        sleeve = json.loads((ROOT / "stocks" / "crypto.json").read_text(encoding="utf-8"))["sleeve"]
-        self.assertEqual(sleeve["positions"], [])
+        """The committed feed is exactly the confirmed entry fills in the paper books.
+
+        Checked by invariants (rebuild from the ledgers, schema, ordering,
+        latestId), not by a hard-coded ticker list, so a new trade does not
+        break this test.
+        """
+        fills = _ledger_entry_fills()
+        self.assertTrue(fills, "no entry fills found in the ledgers")
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "buys.json"
-            for event in events:
-                buys_feed.record_buy(
-                    "day-trade", event["symbol"], event["side"], event["qty"], event["price"],
-                    event["stop"], event["target"], event["at"], path=path,
-                )
+            for book, symbol, side, qty, entry, stop, target, at in fills:
+                buys_feed.record_buy(book, symbol, side, qty, entry, stop, target, at, path=path)
             built = path.read_bytes()
             self.assertEqual(built, FEED.read_bytes())
-            for event in events:
+            for book, symbol, side, qty, entry, stop, target, at in fills:
                 self.assertFalse(buys_feed.record_buy(
-                    "day-trade", event["symbol"], event["side"], event["qty"], event["price"],
-                    event["stop"], event["target"], event["at"], path=path,
+                    book, symbol, side, qty, entry, stop, target, at, path=path,
                 ))
             self.assertEqual(path.read_bytes(), built)
+
         text = FEED.read_text(encoding="utf-8")
         payload = json.loads(text, parse_float=Decimal)
-        self.assertEqual(keys_of(pairs(text)), ROOT_KEYS)
-        self.assertEqual(payload["latestId"], "dt-2026-12-07-TDS-1")
-        self.assertEqual(
-            [item["symbol"] for item in payload["recent"]],
-            ["TDS", "COLD", "HRB", "DOCU", "HRL", "DXCM", "CPRT"],
-        )
-        self.assertEqual([item["id"] for item in payload["recent"]], [
-            "dt-2026-12-07-TDS-1",
-            "dt-2026-12-07-COLD-1",
-            "dt-2026-12-04-HRB-1",
-            "dt-2026-12-04-DOCU-1",
-            "dt-2026-12-03-HRL-1",
-            "dt-2026-12-03-DXCM-1",
-            "dt-2026-12-01-CPRT-1",
-        ])
-        by_symbol = {item["symbol"]: item for item in payload["recent"]}
+        root = pairs(text)
+        self.assertEqual(keys_of(root), ROOT_KEYS)
+        self.assertTrue(text.startswith('{\n  "latestId": '))
+        self.assertEqual(keys_of(root[1][1]), ENTRY_KEYS)
+        for item in root[2][1]:
+            self.assertEqual(keys_of(item), ENTRY_KEYS + ["id"])
 
-        def num(value):
-            return buys_feed._number_text(value)
+        recent = payload["recent"]
+        self.assertTrue(recent)
+        self.assertLessEqual(len(recent), buys_feed.MAX_RECENT)
+        self.assertEqual(payload["latestId"], recent[0]["id"])
+        self.assertEqual(payload["latest"], {key: recent[0][key] for key in ENTRY_KEYS})
+        stamps = [item["at"] for item in recent]
+        self.assertEqual(stamps, sorted(stamps, reverse=True))
+        ids = [item["id"] for item in recent]
+        self.assertEqual(len(ids), len(set(ids)))
+        for item in recent:
+            self.assertIn(item["book"], buys_feed.PREFIX)
+            self.assertIn(item["side"], buys_feed.SIDES[item["book"]])
+            stem = buys_feed.PREFIX[item["book"]] + "-" + item["atEt"][:10] + "-" + item["symbol"] + "-"
+            self.assertTrue(item["id"].startswith(stem), item["id"])
+            self.assertTrue(item["id"][len(stem):].isdigit(), item["id"])
+            self.assertRegex(item["at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+            self.assertEqual(buys_feed._clock(item["at"])[1], item["atEt"])
+            for key in ("qty", "entry", "stop"):
+                self.assertGreater(Decimal(str(item[key])), 0, key)
+            if item["target"] is not None:
+                self.assertGreater(Decimal(str(item["target"])), 0)
 
-        self.assertEqual(by_symbol["TDS"]["at"], "2026-12-07T14:41:00Z")
-        self.assertEqual(by_symbol["TDS"]["atEt"], "2026-12-07 09:41 ET")
-        self.assertEqual(by_symbol["TDS"]["side"], "short")
-        self.assertEqual(num(by_symbol["TDS"]["qty"]), "25")
-        self.assertEqual(num(by_symbol["TDS"]["entry"]), "35.907")
-        self.assertEqual(by_symbol["COLD"]["at"], "2026-12-07T14:40:00Z")
-        self.assertEqual(by_symbol["COLD"]["atEt"], "2026-12-07 09:40 ET")
-        self.assertEqual(by_symbol["COLD"]["side"], "short")
-        self.assertEqual(num(by_symbol["COLD"]["qty"]), "83")
-        self.assertEqual(num(by_symbol["COLD"]["entry"]), "16.3218")
-        self.assertEqual(by_symbol["HRB"]["at"], "2026-12-04T16:40:00Z")
-        self.assertEqual(by_symbol["HRB"]["atEt"], "2026-12-04 11:40 ET")
-        self.assertEqual(by_symbol["HRB"]["side"], "long")
-        self.assertEqual(num(by_symbol["HRB"]["qty"]), "58")
-        self.assertEqual(by_symbol["DOCU"]["side"], "short")
-        self.assertEqual(by_symbol["DOCU"]["at"], "2026-12-04T16:01:00Z")
-        self.assertEqual(by_symbol["DOCU"]["atEt"], "2026-12-04 11:01 ET")
-        self.assertEqual(by_symbol["HRL"]["at"], "2026-12-03T17:17:00Z")
-        self.assertEqual(by_symbol["HRL"]["atEt"], "2026-12-03 12:17 ET")
-        self.assertEqual(by_symbol["HRL"]["side"], "long")
-        self.assertEqual(num(by_symbol["HRL"]["qty"]), "65")
-        self.assertEqual(num(by_symbol["HRL"]["entry"]), "19.2096")
-        self.assertEqual(num(by_symbol["HRL"]["stop"]), "18.91")
-        self.assertEqual(num(by_symbol["HRL"]["target"]), "19.8088")
-        self.assertEqual(by_symbol["DXCM"]["at"], "2026-12-03T15:40:00Z")
-        self.assertEqual(by_symbol["DXCM"]["atEt"], "2026-12-03 10:40 ET")
-        self.assertEqual(num(by_symbol["DXCM"]["stop"]), "71.05")
-        self.assertEqual(num(by_symbol["DXCM"]["entry"]), "72.076")
-        self.assertNotEqual(num(by_symbol["DXCM"]["stop"]), num(closed["DXCM"]["stop"]))
-        self.assertEqual(by_symbol["CPRT"]["side"], "short")
-        self.assertEqual(by_symbol["CPRT"]["at"], "2026-12-01T15:06:00Z")
-        self.assertEqual(by_symbol["CPRT"]["atEt"], "2026-12-01 10:06 ET")
-        self.assertEqual(num(by_symbol["CPRT"]["qty"]), "35")
-        self.assertEqual(num(by_symbol["CPRT"]["entry"]), "30.2549")
+        # Every feed row is a ledger entry fill, and every ledger entry fill
+        # (within the 20-row cap) is in the feed.
+        feed_keys = sorted(_fill_key("feed", item) for item in recent)
+        ledger_keys = sorted(_fill_key("ledger", fill) for fill in fills)
+        if len(ledger_keys) <= buys_feed.MAX_RECENT:
+            self.assertEqual(feed_keys, ledger_keys)
+        else:
+            self.assertTrue(set(feed_keys) <= set(ledger_keys))
+
         self.assertNotIn("generatedAt", text)
-        self.assertNotIn("ZD", text)
-        self.assertNotIn('"book": "swing"', text)
-        self.assertNotIn('"book": "crypto"', text)
         for word in BLOCKED:
             self.assertNotIn(word, text)
 
@@ -364,6 +331,65 @@ class BuyFeedTests(unittest.TestCase):
             self.assertNotIn("git add .", text)
             self.assertNotIn("git add stocks/.rerun", text)
             self.assertNotIn("stocks/.rerun/", "\n".join(adds))
+
+
+def _moment(value):
+    return datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+
+
+def _ledger_entry_fills():
+    """Confirmed entry fills from the day-trade, swing, and crypto paper books.
+
+    Returns tuples (book, symbol, side, qty, entry, stop, target, at) in time order.
+    Day-trade entries come from entry events, which keep the planned stop even
+    after a move to breakeven. Swing entries come from open positions and closed
+    trades. Crypto entries come from filled sleeve positions.
+    """
+    fills = []
+    ledger = json.loads(LEDGER.read_text(encoding="utf-8"), parse_float=Decimal)
+    for event in ledger["events"]:
+        if event.get("type") == "entry":
+            fills.append((
+                "day-trade", event["symbol"], event["side"], event["qty"], event["price"],
+                event["stop"], event["target"], event["at"],
+            ))
+    swing = json.loads((ROOT / "stocks" / "paper" / "ledger.json").read_text(encoding="utf-8"), parse_float=Decimal)
+    for position in list(swing.get("openPositions") or []) + list(swing.get("closedTrades") or []):
+        fills.append((
+            "swing", position["symbol"], "long", position["shares"], position["entryPrice"],
+            position["stop"], position.get("target"), position["entryAt"],
+        ))
+    sleeve = json.loads((ROOT / "stocks" / "crypto.json").read_text(encoding="utf-8"), parse_float=Decimal)["sleeve"]
+    for position in sleeve.get("positions") or []:
+        status = str(position.get("status") or "").strip().lower()
+        filled_at = position.get("at") or position.get("filledAt")
+        qty = position.get("qty", position.get("shares"))
+        if position.get("filled") is False or status in buys_feed.NOT_FILL:
+            continue
+        if status and status not in {"filled", "buy", "bought"}:
+            continue
+        if position.get("entry") is None or position.get("stop") is None or qty is None or not filled_at:
+            continue
+        fills.append((
+            "crypto", position["symbol"], "buy", qty, position["entry"],
+            position["stop"], position.get("target"), filled_at,
+        ))
+    fills.sort(key=lambda fill: _moment(fill[7]))
+    return fills
+
+
+def _fill_key(kind, item):
+    num = buys_feed._number_text
+    if kind == "feed":
+        book, symbol, side = item["book"], item["symbol"], item["side"]
+        qty, entry, stop, target, at = item["qty"], item["entry"], item["stop"], item["target"], item["at"]
+    else:
+        book, symbol, side, qty, entry, stop, target, at = item
+    stamp = _moment(at).astimezone(timezone.utc).replace(microsecond=0).isoformat()
+    return (
+        book, symbol, side, num(qty), num(entry), num(stop),
+        "" if target is None else num(target), stamp,
+    )
 
 
 def _at(index):
