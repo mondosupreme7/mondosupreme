@@ -1,17 +1,41 @@
 {
-  "latestId": "dt-2026-12-08-AGCO-1",
+  "latestId": "dt-2026-12-09-SAIL-1",
   "latest": {
     "book": "day-trade",
-    "symbol": "AGCO",
+    "symbol": "SAIL",
     "side": "short",
-    "qty": 41,
-    "entry": 98.2309,
-    "stop": 98.53,
-    "target": 97.6326,
-    "at": "2026-12-08T15:30:00Z",
-    "atEt": "2026-12-08 10:30 ET"
+    "qty": 123,
+    "entry": 24.2529,
+    "stop": 24.41,
+    "target": 23.9386,
+    "at": "2026-12-09T17:21:00Z",
+    "atEt": "2026-12-09 12:21 ET"
   },
   "recent": [
+    {
+      "book": "day-trade",
+      "symbol": "SAIL",
+      "side": "short",
+      "qty": 123,
+      "entry": 24.2529,
+      "stop": 24.41,
+      "target": 23.9386,
+      "at": "2026-12-09T17:21:00Z",
+      "atEt": "2026-12-09 12:21 ET",
+      "id": "dt-2026-12-09-SAIL-1"
+    },
+    {
+      "book": "day-trade",
+      "symbol": "NAVN",
+      "side": "short",
+      "qty": 74,
+      "entry": 33.8631,
+      "stop": 34.13,
+      "target": 33.3292,
+      "at": "2026-12-09T16:16:00Z",
+      "atEt": "2026-12-09 11:16 ET",
+      "id": "dt-2026-12-09-NAVN-1"
+    },
     {
       "book": "day-trade",
       "symbol": "AGCO",
