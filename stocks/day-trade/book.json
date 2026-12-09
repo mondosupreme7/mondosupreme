@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T09:51:33-05:00",
+ "generatedAt": "2026-12-09T10:20:30-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
  "rulesVersion": "1.1",
  "rulesSummary": [
@@ -25,8 +25,8 @@
   "buyingPower": 3952.24,
   "versusStartUsd": -11.94,
   "versusStartPct": -1.19,
-  "asOf": "2026-12-09T09:51:33-05:00",
-  "asOfEt": "2026-12-09 9:51 AM ET"
+  "asOf": "2026-12-09T10:20:30-05:00",
+  "asOfEt": "2026-12-09 10:20 AM ET"
  },
  "today": {
   "date": "2026-12-09",
@@ -36,7 +36,7 @@
   "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-09 9:50 AM ET",
+  "lastProcessedBarEt": "2026-12-09 10:19 AM ET",
   "blocked": [
    {
     "key": "MOD:ORB:skipped: OR width 0.17% outside 0.30-2.50%",
