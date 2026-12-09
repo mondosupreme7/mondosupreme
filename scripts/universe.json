@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T21:35:35Z",
+  "updated": "2026-12-09T21:35:28Z",
   "sources": [
     "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
@@ -8,10 +8,10 @@
     "RCL"
   ],
   "counts": {
-    "nasdaq": 3045,
+    "nasdaq": 3046,
     "nyse": 1811,
     "amex": 236,
-    "union": 5092
+    "union": 5093
   },
   "symbols": [
     "A",
@@ -2638,7 +2638,6 @@
     "KYNB",
     "KYTX",
     "L",
-    "LAB",
     "LABT",
     "LAC",
     "LAD",
@@ -4500,6 +4499,7 @@
     "TLS",
     "TLSA",
     "TLSI",
+    "TLWR",
     "TLYS",
     "TM",
     "TMC",
@@ -4561,6 +4561,7 @@
     "TRI",
     "TRIN",
     "TRIP",
+    "TRLN",
     "TRLV",
     "TRMB",
     "TRMD",
