@@ -14,13 +14,13 @@
   "balances": {
     "cash": 946.23,
     "equity": 946.23,
-    "openNotional": 0,
+    "openNotional": 0.0,
     "buyingPowerMultiple": 4.0,
     "buyingPower": 3784.92,
     "versusStartUsd": -53.77,
     "versusStartPct": -5.38,
-    "asOf": "2026-12-09T14:30:40-05:00",
-    "asOfEt": "2026-12-09 2:30 PM ET"
+    "asOf": "2026-12-09T16:10:32-05:00",
+    "asOfEt": "2026-12-09 4:10 PM ET"
   },
   "day": {
     "date": "2026-12-09",
@@ -31,8 +31,8 @@
     "losses": 2,
     "halted": true,
     "haltReason": "daily loss stop -4%",
-    "lastProcessedTs": 1796844540,
-    "lastProcessedBarEt": "2026-12-09 2:29 PM ET",
+    "lastProcessedTs": 1796849940,
+    "lastProcessedBarEt": "2026-12-09 3:59 PM ET",
     "tradedSymbols": [
       "NAVN",
       "SAIL"
@@ -499,6 +499,23 @@
       "blockedSignals": 10,
       "halted": false,
       "partialSession": false
+    },
+    {
+      "date": "2026-12-09",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -41.83,
+      "pnlPct": -4.23,
+      "totalR": -2.14,
+      "avgR": -1.07,
+      "equityStart": 988.06,
+      "equityEnd": 946.23,
+      "processScore": 10,
+      "violations": [],
+      "blockedSignals": 11,
+      "halted": true,
+      "partialSession": false
     }
   ],
   "events": [
@@ -826,6 +843,13 @@
       "type": "halt",
       "reason": "daily loss stop -4%",
       "realizedPnl": -41.83
+    },
+    {
+      "at": "2026-12-09T16:10:32-05:00",
+      "type": "eod_review",
+      "date": "2026-12-09",
+      "pnl": -41.83,
+      "processScore": 10
     }
   ]
 }

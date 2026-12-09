@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T14:30:40-05:00",
+ "generatedAt": "2026-12-09T16:10:32-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
  "rulesVersion": "1.1",
  "rulesSummary": [
@@ -20,13 +20,13 @@
  "balances": {
   "cash": 946.23,
   "equity": 946.23,
-  "openNotional": 0,
+  "openNotional": 0.0,
   "buyingPowerMultiple": 4.0,
   "buyingPower": 3784.92,
   "versusStartUsd": -53.77,
   "versusStartPct": -5.38,
-  "asOf": "2026-12-09T14:30:40-05:00",
-  "asOfEt": "2026-12-09 2:30 PM ET"
+  "asOf": "2026-12-09T16:10:32-05:00",
+  "asOfEt": "2026-12-09 4:10 PM ET"
  },
  "today": {
   "date": "2026-12-09",
@@ -36,7 +36,7 @@
   "realizedPnl": -41.83,
   "halted": true,
   "haltReason": "daily loss stop -4%",
-  "lastProcessedBarEt": "2026-12-09 2:29 PM ET",
+  "lastProcessedBarEt": "2026-12-09 3:59 PM ET",
   "blocked": [
    {
     "key": "MOD:ORB:skipped: OR width 0.17% outside 0.30-2.50%",
@@ -497,6 +497,23 @@
    "blockedSignals": 10,
    "halted": false,
    "partialSession": false
+  },
+  {
+   "date": "2026-12-09",
+   "trades": 2,
+   "wins": 0,
+   "losses": 2,
+   "pnl": -41.83,
+   "pnlPct": -4.23,
+   "totalR": -2.14,
+   "avgR": -1.07,
+   "equityStart": 988.06,
+   "equityEnd": 946.23,
+   "processScore": 10,
+   "violations": [],
+   "blockedSignals": 11,
+   "halted": true,
+   "partialSession": false
   }
  ],
  "watchlist": {
@@ -874,7 +891,7 @@
   "markdown": "# Day-trade plan 2026-12-09 (post-OR, written 2026-12-09T09:50:39-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 724.57 vs 20-day avg 732.03: trend down (prior close below 20-day avg).\n- SPY now 726.72 vs session VWAP 724.25: above.\n- Longs: BLOCKED all day (prior-day trend down). Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $988.06; risk per trade $19.76 (2%); max 3 trades, max 2 open; daily stop -$39.52.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 149 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| MOD | +23.8% | n/a/38.53 | 204.41 | $436M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| CHWY | +21.2% | n/a/20.69 | 20.58 | $169M | earnings (recent) | yes |\n| AVAV | +18.2% | n/a/23.87 | 104.705 | $167M | earnings (recent) | yes |\n| DNTH | +15.7% | n/a/13.64 | 81.055 | $81M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| NAVN | +13.2% | n/a/22.91 | 28.81 | $95M | earnings (recent) | yes |\n| MDGL | +7.6% | n/a/11.11 | 435.05 | $171M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| ORA | -6.9% | n/a/27.86 | 90.6 | $76M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| SAIL | -6.5% | n/a/9.17 | 26.175 | $144M | earnings (recent) | yes |\n\n## Exact triggers\n\n- **MOD** OR 252.78-253.22 (0.17% wide): ORB skipped: OR width 0.17% outside 0.30-2.50%. VWAP setup only.\n- **CHWY** OR 24.41-25.32 (3.66% wide): ORB skipped: OR width 3.66% outside 0.30-2.50%. VWAP setup only.\n- **AVAV** OR 121.58-131.56 (7.88% wide): ORB skipped: OR width 7.88% outside 0.30-2.50%. VWAP setup only.\n- **DNTH** OR 92.46-95.91 (3.66% wide): ORB skipped: OR width 3.66% outside 0.30-2.50%. VWAP setup only.\n- **NAVN** OR 32.385-34.8 (7.19% wide): ORB skipped: OR width 7.19% outside 0.30-2.50%. VWAP setup only.\n- **MDGL** OR 457.23-468.985 (2.54% wide): ORB skipped: OR width 2.54% outside 0.30-2.50%. VWAP setup only.\n- **ORA** OR 84.01-84.76 (0.89% wide). ORB long: buy-stop 84.77, stop 84.0, target 86.44, ~23 sh, risk $18.68 (blocked: trend). ORB short: sell-stop 84.0, stop 84.77, target 82.33, ~23 sh, risk $18.68.\n- **SAIL** OR 24.26-24.62 (1.47% wide). ORB long: buy-stop 24.63, stop 24.25, target 25.43, ~50 sh, risk $19.62 (blocked: trend). ORB short: sell-stop 24.25, stop 24.63, target 23.45, ~50 sh, risk $19.61.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
-  "date": "2026-12-08",
-  "markdown": "# Day-trade review 2026-12-08\n\nPaper only. Informational only, not financial advice.\n\nRecorded from the ledger after the session. No bars were replayed and no trade was added.\n\n## Results (P&L)\n\n- Trades 1 (W 0 / L 1); win rate 0%.\n- Day P&L -$22.08 (-2.19% of start-of-day equity $1,010.14); total R -1.80, avg R -1.80.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| AGCO | short | VWAP rejection | 41 | 98.23 (10:30 AM ET) | 98.77 (10:33 AM ET) | stop | -$22.08 | -1.80 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10**.\n\n- No violations.\n"
+  "date": "2026-12-09",
+  "markdown": "# Day-trade review 2026-12-09\n\nPaper only. Informational only, not financial advice.\n\n## Results (P&L)\n\n- Trades 2 (W 0 / L 2); win rate 0%.\n- Day P&L -$41.83 (-4.23% of start-of-day equity $988.06); total R -2.14, avg R -1.07.\n- Equity end $946.23 (-5.38% vs $1,000 start). Flat: yes.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| NAVN | short | VWAP rejection | 74 | 33.86 (11:16 AM ET) | 34.15 (11:24 AM ET) | stop | -$21.01 | -1.06 |\n| SAIL | short | VWAP rejection | 123 | 24.25 (12:21 PM ET) | 24.42 (12:27 PM ET) | stop | -$20.82 | -1.08 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10** (10 minus 2 per violation). Checks: followed written triggers, 2% sizing, stops never widened and honored, 3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.\n\n- No violations.\n\nSignals the rules blocked (stood aside correctly):\n\n- 09:35 MOD ORB: skipped: OR width 0.17% outside 0.30-2.50%\n- 09:35 CHWY ORB: skipped: OR width 3.66% outside 0.30-2.50%\n- 09:35 AVAV ORB: skipped: OR width 7.88% outside 0.30-2.50%\n- 09:35 DNTH ORB: skipped: OR width 3.66% outside 0.30-2.50%\n- 09:35 NAVN ORB: skipped: OR width 7.19% outside 0.30-2.50%\n- 09:35 MDGL ORB: skipped: OR width 2.54% outside 0.30-2.50%\n- 09:36 ORA ORB: longs blocked: SPY prior-day trend down\n- 09:36 SAIL ORB: longs blocked: SPY prior-day trend down\n- 09:44 ORA ORB: shorts blocked: SPY above VWAP\n- 10:23 SAIL ORB: shorts blocked: SPY above VWAP\n- 10:35 DNTH VWAP reclaim: longs blocked: SPY prior-day trend down\n\nNote: entries and exits are simulated mechanically by `intraday_step.py`, so a perfect score mostly shows the engine obeyed the rules. Any manually logged trade is graded by the same checks.\n\n"
  }
 }
