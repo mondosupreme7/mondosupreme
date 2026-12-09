@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:26:37Z",
+ "updated": "2026-12-09T07:12:36Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -11,7 +11,7 @@
    "name": "City of Cocoa",
    "url": "https://www.cocoafl.gov/common/modules/iCalendar/iCalendar.aspx?catID=15&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "name": "City of Cocoa Beach",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 8
+   "count": 7
   },
   {
    "name": "City of Titusville",
@@ -59,7 +59,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 25
+   "count": 31
   },
   {
    "name": "Launch Library 2",
@@ -138,20 +138,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "220b93db33fb9a6e",
-   "title": "Community Redevelopment Agency",
-   "start": "2026-12-08T22:30:00Z",
-   "end": "2026-12-08T23:30:00Z",
-   "town": "Titusville",
-   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2374",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2374",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "ef731064a1b1c038",
@@ -866,6 +852,104 @@
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
+  },
+  {
+   "id": "140a9278e652ab06",
+   "title": "Disney Wish in port",
+   "start": "2026-12-18T11:00:00Z",
+   "end": "2026-12-18T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT10",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "e33a09ae07388d3d",
+   "title": "Disney Fantasy in port",
+   "start": "2026-12-18T11:00:00Z",
+   "end": "2026-12-18T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "9b971b915c436a48",
+   "title": "Utopia of the Seas in port",
+   "start": "2026-12-18T11:30:00Z",
+   "end": "2026-12-18T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "9e9c3314f3a92b9b",
+   "title": "Carnival Vista in port",
+   "start": "2026-12-18T12:00:00Z",
+   "end": "2026-12-18T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "672744f3b2b9e691",
+   "title": "Carnival Glory in port",
+   "start": "2026-12-18T12:00:00Z",
+   "end": "2026-12-18T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT3",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "010a8190d026fbf2",
+   "title": "HCVMS Hot Cocoa Holidays Holiday Bike Parade",
+   "start": "2026-12-18T22:00:00Z",
+   "end": "2026-12-19T01:00:00Z",
+   "town": "Cocoa",
+   "venue": "Cocoa Riverfront Park - 401 Riveredge Blvd. Cocoa FL 32922",
+   "category": "Family",
+   "url": "https://www.cocoafl.gov/calendar.aspx?EID=6298",
+   "description": "Get in the holiday spirit with Hot Cocoa Holidays in Cocoa Village, where the streets are adorned with beautiful icicles and there\u2019s something for everyone to enjoy. From live entertainment to giving back, and unique shopping experiences, the holiday season is truly magical here. https://www.cocoafl.gov/calendar.aspx?EID=6298",
+   "source": "City of Cocoa",
+   "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "c93c59b5e42b2f33",
+   "title": "Norwegian Escape in port",
+   "start": "2026-12-18T22:00:00Z",
+   "end": "2026-12-19T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
   }
  ]
 }
