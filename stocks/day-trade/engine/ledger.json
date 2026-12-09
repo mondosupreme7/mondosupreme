@@ -19,8 +19,8 @@
     "buyingPower": 3952.24,
     "versusStartUsd": -11.94,
     "versusStartPct": -1.19,
-    "asOf": "2026-12-09T10:20:30-05:00",
-    "asOfEt": "2026-12-09 10:20 AM ET"
+    "asOf": "2026-12-09T10:50:32-05:00",
+    "asOfEt": "2026-12-09 10:50 AM ET"
   },
   "day": {
     "date": "2026-12-09",
@@ -31,8 +31,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796829540,
-    "lastProcessedBarEt": "2026-12-09 10:19 AM ET",
+    "lastProcessedTs": 1796831340,
+    "lastProcessedBarEt": "2026-12-09 10:49 AM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -98,6 +98,20 @@
         "symbol": "ORA",
         "setup": "ORB",
         "reason": "shorts blocked: SPY above VWAP"
+      },
+      {
+        "key": "SAIL:ORB:shorts blocked: SPY above VWAP",
+        "at": "2026-12-09T10:23:00-05:00",
+        "symbol": "SAIL",
+        "setup": "ORB",
+        "reason": "shorts blocked: SPY above VWAP"
+      },
+      {
+        "key": "DNTH:VWAP reclaim:longs blocked: SPY prior-day trend down",
+        "at": "2026-12-09T10:35:00-05:00",
+        "symbol": "DNTH",
+        "setup": "VWAP reclaim",
+        "reason": "longs blocked: SPY prior-day trend down"
       }
     ]
   },
