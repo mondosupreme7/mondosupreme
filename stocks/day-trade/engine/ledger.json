@@ -19,8 +19,8 @@
     "buyingPower": 3784.92,
     "versusStartUsd": -53.77,
     "versusStartPct": -5.38,
-    "asOf": "2026-12-09T12:30:36-05:00",
-    "asOfEt": "2026-12-09 12:30 PM ET"
+    "asOf": "2026-12-09T14:30:40-05:00",
+    "asOfEt": "2026-12-09 2:30 PM ET"
   },
   "day": {
     "date": "2026-12-09",
@@ -31,8 +31,8 @@
     "losses": 2,
     "halted": true,
     "haltReason": "daily loss stop -4%",
-    "lastProcessedTs": 1796837340,
-    "lastProcessedBarEt": "2026-12-09 12:29 PM ET",
+    "lastProcessedTs": 1796844540,
+    "lastProcessedBarEt": "2026-12-09 2:29 PM ET",
     "tradedSymbols": [
       "NAVN",
       "SAIL"
