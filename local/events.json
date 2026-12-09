@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:12:36Z",
+ "updated": "2026-12-09T22:32:06Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -17,13 +17,13 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "City of Titusville",
@@ -65,7 +65,7 @@
    "name": "Launch Library 2",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?location__ids=12,27&limit=20",
    "ok": true,
-   "count": 0
+   "count": 1
   }
  ],
  "events": [
@@ -152,20 +152,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "f366631f560ef2b2",
-   "title": "Tornado Hazards: Science and Preparedness",
-   "start": "2026-12-09T13:00:00Z",
-   "end": "2026-12-09T22:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "City Hall > Community Room - 2 S Orlando Ave 1st Floor Cocoa Beach FL 32931",
-   "category": "Outdoors",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9803",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9803",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "e25f9e208f6b2938",
@@ -950,6 +936,20 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "6ab709591beb009e",
+   "title": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+   "start": "2026-12-19T08:53:00Z",
+   "end": "2026-12-19T11:18:00Z",
+   "town": "Port Canaveral",
+   "venue": "Space Launch Complex 40",
+   "category": "Launches",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+   "description": "Go for Launch \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
+   "source": "Launch Library 2",
+   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+   "kind": "launch"
   }
  ]
 }
