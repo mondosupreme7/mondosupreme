@@ -7,11 +7,11 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 - Created **2026-11-30T13:03:18-05:00** (no trades simulated from bars before this time).
 - Starting equity **$1,000.00**. Equity **$926.56** (-7.34% vs start). Cash $926.56.
 - Paper buying power is cash only ($926.56). Notional cannot exceed cash. No leverage.
-- As of 2026-12-10 2:30 PM ET.
+- As of 2026-12-10 4:10 PM ET.
 
 ## Today
 
-- Session 2026-12-10: trades 1/3, realized -$19.67, halted: no. Last bar processed: 2026-12-10 2:29 PM ET.
+- Session 2026-12-10: trades 1/3, realized -$19.67, halted: no. Last bar processed: 2026-12-10 3:59 PM ET.
 
 ## Open positions
 
@@ -45,3 +45,4 @@ Process score is 0-10 rule adherence, graded separately from P&L.
 | 2026-12-07 | 2 | 2/0 | $54.87 | $1,010.14 | 10/10 | 10.0 |
 | 2026-12-08 | 1 | 0/1 | -$22.08 | $988.06 | 10/10 | 10.0 |
 | 2026-12-09 | 2 | 0/2 | -$41.83 | $946.23 | 10/10 | 10.0 |
+| 2026-12-10 | 1 | 0/1 | -$19.67 | $926.56 | 10/10 | 10.0 |

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-10T14:30:34-05:00",
+ "generatedAt": "2026-12-10T16:10:30-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
  "rulesVersion": "1.2",
  "rulesSummary": [
@@ -20,13 +20,13 @@
  "balances": {
   "cash": 926.56,
   "equity": 926.56,
-  "openNotional": 0,
-  "buyingPowerMultiple": 1,
+  "openNotional": 0.0,
+  "buyingPowerMultiple": 1.0,
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-10T14:30:34-05:00",
-  "asOfEt": "2026-12-10 2:30 PM ET"
+  "asOf": "2026-12-10T16:10:30-05:00",
+  "asOfEt": "2026-12-10 4:10 PM ET"
  },
  "today": {
   "date": "2026-12-10",
@@ -36,7 +36,7 @@
   "realizedPnl": -19.67,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-10 2:29 PM ET",
+  "lastProcessedBarEt": "2026-12-10 3:59 PM ET",
   "blocked": [
    {
     "key": "BIRK:ORB:skipped: OR width 5.23% outside 0.30-2.50%",
@@ -142,6 +142,13 @@
     "symbol": "XPEV",
     "setup": "VWAP reclaim",
     "reason": "longs blocked: SPY prior-day trend down"
+   },
+   {
+    "key": "UEC:VWAP rejection:shorts blocked: under $10",
+    "at": "2026-12-10T15:25:00-05:00",
+    "symbol": "UEC",
+    "setup": "VWAP rejection",
+    "reason": "shorts blocked: under $10"
    }
   ]
  },
@@ -571,6 +578,23 @@
    "blockedSignals": 11,
    "halted": true,
    "partialSession": false
+  },
+  {
+   "date": "2026-12-10",
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "pnl": -19.67,
+   "pnlPct": -2.08,
+   "totalR": -1.1,
+   "avgR": -1.1,
+   "equityStart": 946.23,
+   "equityEnd": 926.56,
+   "processScore": 10,
+   "violations": [],
+   "blockedSignals": 16,
+   "halted": false,
+   "partialSession": false
   }
  ],
  "watchlist": {
@@ -948,7 +972,7 @@
   "markdown": "# Day-trade plan 2026-12-10 (post-OR, written 2026-12-10T09:50:31-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 724.61 vs 20-day avg 730.76: trend down (prior close below 20-day avg).\n- SPY now 722.24 vs session VWAP 721.1: above.\n- Longs: BLOCKED all day (prior-day trend down). Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $946.23; risk per trade $18.92 (2%); max 3 trades, max 2 open; daily stop -$37.85.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 155 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| SARO | -5.2% | n/a/13.57 | 29.62 | $119M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| ADBE | -5.0% | n/a/12.95 | 208.19 | $700M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| SYM | -7.2% | n/a/6.96 | 35.6 | $65M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| CIEN | -5.1% | n/a/7.81 | 264.34 | $794M | earnings (recent) | yes |\n| GKOS | +6.2% | n/a/3.44 | 250.82 | $312M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| UEC | -5.0% | n/a/3.83 | 6.02 | $63M | earnings (recent) | no |\n| FIG | -5.5% | n/a/3.36 | 17.07 | $196M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| XPEV | +6.2% | n/a/2.78 | 7.955 | $61M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n\n## Exact triggers\n\n- **SARO** OR 27.96-28.38 (1.49% wide). ORB long: buy-stop 28.39, stop 27.95, target 29.31, ~41 sh, risk $18.62 (blocked: trend). ORB short: sell-stop 27.95, stop 28.39, target 27.03, ~41 sh, risk $18.61.\n- **ADBE** OR 197.76-204.75 (3.47% wide): ORB skipped: OR width 3.47% outside 0.30-2.50%. VWAP setup only.\n- **SYM** OR 32.42-33.4 (2.98% wide): ORB skipped: OR width 2.98% outside 0.30-2.50%. VWAP setup only.\n- **CIEN** OR 249.21-257.52 (3.28% wide): ORB skipped: OR width 3.28% outside 0.30-2.50%. VWAP setup only.\n- **GKOS** OR 260.01-266.785 (2.57% wide): ORB skipped: OR width 2.57% outside 0.30-2.50%. VWAP setup only.\n- **UEC** OR 5.34-5.72 (6.87% wide): ORB skipped: OR width 6.87% outside 0.30-2.50%. VWAP setup only.\n- **FIG** OR 15.885-16.395 (3.16% wide): ORB skipped: OR width 3.16% outside 0.30-2.50%. VWAP setup only.\n- **XPEV** OR 8.435-8.52 (1.0% wide). ORB long: buy-stop 8.53, stop 8.43, target 8.74, ~181 sh, risk $18.87 (blocked: trend). ORB short: not eligible.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
-  "date": "2026-12-09",
-  "markdown": "# Day-trade review 2026-12-09\n\nPaper only. Informational only, not financial advice.\n\n## Results (P&L)\n\n- Trades 2 (W 0 / L 2); win rate 0%.\n- Day P&L -$41.83 (-4.23% of start-of-day equity $988.06); total R -2.14, avg R -1.07.\n- Equity end $946.23 (-5.38% vs $1,000 start). Flat: yes.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| NAVN | short | VWAP rejection | 74 | 33.86 (11:16 AM ET) | 34.15 (11:24 AM ET) | stop | -$21.01 | -1.06 |\n| SAIL | short | VWAP rejection | 123 | 24.25 (12:21 PM ET) | 24.42 (12:27 PM ET) | stop | -$20.82 | -1.08 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10** (10 minus 2 per violation). Checks: followed written triggers, 2% sizing, stops never widened and honored, 3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.\n\n- No violations.\n\nSignals the rules blocked (stood aside correctly):\n\n- 09:35 MOD ORB: skipped: OR width 0.17% outside 0.30-2.50%\n- 09:35 CHWY ORB: skipped: OR width 3.66% outside 0.30-2.50%\n- 09:35 AVAV ORB: skipped: OR width 7.88% outside 0.30-2.50%\n- 09:35 DNTH ORB: skipped: OR width 3.66% outside 0.30-2.50%\n- 09:35 NAVN ORB: skipped: OR width 7.19% outside 0.30-2.50%\n- 09:35 MDGL ORB: skipped: OR width 2.54% outside 0.30-2.50%\n- 09:36 ORA ORB: longs blocked: SPY prior-day trend down\n- 09:36 SAIL ORB: longs blocked: SPY prior-day trend down\n- 09:44 ORA ORB: shorts blocked: SPY above VWAP\n- 10:23 SAIL ORB: shorts blocked: SPY above VWAP\n- 10:35 DNTH VWAP reclaim: longs blocked: SPY prior-day trend down\n\nNote: entries and exits are simulated mechanically by `intraday_step.py`, so a perfect score mostly shows the engine obeyed the rules. Any manually logged trade is graded by the same checks.\n\n"
+  "date": "2026-12-10",
+  "markdown": "# Day-trade review 2026-12-10\n\nPaper only. Informational only, not financial advice.\n\n## Results (P&L)\n\n- Trades 1 (W 0 / L 1); win rate 0%.\n- Day P&L -$19.67 (-2.08% of start-of-day equity $946.23); total R -1.10, avg R -1.10.\n- Equity end $926.56 (-7.34% vs $1,000 start). Flat: yes.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| ADBE | short | VWAP rejection | 17 | 201.67 (11:25 AM ET) | 202.83 (11:35 AM ET) | stop | -$19.67 | -1.10 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10** (10 minus 2 per violation). Checks: followed written triggers, 2% sizing, stops never widened and honored, 3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.\n\n- No violations.\n\nSignals the rules blocked (stood aside correctly):\n\n- 09:35 BIRK ORB: skipped: OR width 5.23% outside 0.30-2.50%\n- 09:35 ADBE ORB: skipped: OR width 3.47% outside 0.30-2.50%\n- 09:35 SYM ORB: skipped: OR width 2.98% outside 0.30-2.50%\n- 09:35 CIEN ORB: skipped: OR width 3.28% outside 0.30-2.50%\n- 09:35 UEC ORB: skipped: OR width 6.87% outside 0.30-2.50%\n- 09:35 FIG ORB: skipped: OR width 3.16% outside 0.30-2.50%\n- 09:35 XPEV ORB: longs blocked: SPY prior-day trend down\n- 09:38 GKOS ORB: skipped: OR width 2.57% outside 0.30-2.50%\n- 10:09 SARO ORB: longs blocked: SPY prior-day trend down\n- 10:45 ADBE VWAP reclaim: longs blocked: SPY prior-day trend down\n- 10:50 XPEV VWAP rejection: shorts blocked: under $10\n- 11:35 UEC VWAP reclaim: longs blocked: SPY prior-day trend down\n- 11:55 SYM VWAP reclaim: longs blocked: SPY prior-day trend down\n- 11:56 FIG VWAP reclaim: longs blocked: SPY prior-day trend down\n- 13:46 XPEV VWAP reclaim: longs blocked: SPY prior-day trend down\n- 15:25 UEC VWAP rejection: shorts blocked: under $10\n\nNote: entries and exits are simulated mechanically by `intraday_step.py`, so a perfect score mostly shows the engine obeyed the rules. Any manually logged trade is graded by the same checks.\n\n"
  }
 }
