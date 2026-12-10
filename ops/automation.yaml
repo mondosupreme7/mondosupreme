@@ -1,0 +1,355 @@
+# ops/automation.yaml - single source of truth for every recurring job on
+# mondosupreme.com: who owns it, when it runs, how automatable it is, and which
+# workflow file runs it.
+#
+# Docs only. Nothing reads this file yet and no workflow was changed by the PR
+# that added it. The Grok Bot routines cannot be deployed from the repo, so the
+# `routine` blocks below are a mirror: when a routine changes, change this file
+# in the same PR, and the other way round.
+#
+# Job types
+#   A  fully deterministic. A GitHub Actions workflow does all of it, no LLM.
+#   B  deterministic detection plus judgment. The workflow runs the checks and
+#      writes a report, an issue, or a webhook call. A bot wakes only when the
+#      report flags something.
+#   C  judgment only. Stays a bot routine.
+#
+# Safety rules that apply to every job (enforced in review, see ops/README.md)
+#   - Secrets live only in GitHub Actions secrets. They are never printed,
+#     logged, committed, or shown on the site. This file lists secret NAMES only.
+#   - Paper trading is simulated money. No broker, no orders.
+#   - Never loosen the swing gates (scripts/swing-params.json). No job may edit
+#     that file or the day-trade rules.md without a human-approved PR.
+#   - No owner name or email anywhere in the repo or on the site.
+#   - Free tier only (public repo = free Actions minutes).
+#
+# `wakes_per_week` is a count of bot runs. now = today's routine. after = once
+# the job is migrated. Figures marked (est) are estimates from the routine
+# schedule and from PR history; confirm them against the routine run log.
+
+version: 1
+updated: "2026-12-10"
+repo: mondosupreme7/mondosupreme-recipes
+site: https://mondosupreme.com
+credit_weight_scale: {low: 1, med: 2, high: 4}   # relative cost of one bot run
+
+# --------------------------------------------------------------------------
+# Jobs: the 13 active routines, the 2 paused ones, in migration-priority order
+# within each status group. `rank` is the migration order (1 = first).
+# --------------------------------------------------------------------------
+jobs:
+  - id: J05
+    name: Paper book buy alerts
+    owner_bot: Director
+    routine: {kind: schedule, schedule: "polls stocks/buys.json; cadence per routine (confirm)"}
+    type: A
+    rank: 1
+    status: migrate
+    workflow: .github/workflows/buy-alert.yml          # proposed; not created yet
+    approach: >
+      Event-driven instead of polling. The workflows that already write
+      stocks/buys.json (day-trade.yml, paper-settlement.yml, crypto-refresh.yml)
+      get one tiny final step, or a push-on-path workflow, that compares latestId
+      before and after. Only when it changed, it POSTs the new entry to a Grok Bot
+      webhook-trigger routine, which messages the user. No change means no bot run.
+      Fallback with zero bot cost: open a labeled GitHub issue (GitHub mobile push).
+    wakes_per_week: {now: "N polls (est ~65 at 30-min polls in market hours)", after: "~4 real buys (est)"}
+    credit_weight: low
+    secrets_needed: [GROK_WEBHOOK_BUY_ALERT]           # URL plus key; user adds it
+    notes:
+      - Webhook URL and key come from the routine panel; the user adds the secret. Never printed.
+      - buys.json is already de-duplicated by id (scripts/buys_feed.py), so a re-run cannot double alert.
+
+  - id: J03
+    name: Auto-merge team PRs
+    owner_bot: Director
+    routine: {kind: trigger, trigger: "github pr-opened"}
+    type: A
+    rank: 2
+    status: migrate
+    workflow: .github/workflows/auto-merge.yml         # proposed
+    approach: >
+      On pull_request, a guard job decides whether the PR is mergeable by
+      automation, then runs `gh pr merge --auto --squash`, so GitHub waits for
+      checks to finish (fixes today's race where the routine fires while CI is
+      still running). Needs "Allow auto-merge" on, plus a ruleset that requires
+      the checks that exist on that PR.
+    guards:
+      - Refuse when the PR touches .github/**, ops/**, scripts/swing-params.json,
+        stocks/day-trade/engine/rules.md, or any secret-looking string.
+      - Refuse game PRs (label needs-playthrough or paths under the game folders), because Director plays them through first.
+      - Refuse drafts, PRs with a do-not-merge label, and PRs from outside the repo.
+      - Refuse when the body has no "## Algorithm" section.
+    caveat: >
+      A merge made with GITHUB_TOKEN does not start other workflows, so the Pages
+      deploy would not run. Fix in the same PR: add workflow_dispatch to
+      pages.yml and have the merge job dispatch it, or use a fine-grained token
+      stored as a secret. Verify with a docs-only PR first.
+    wakes_per_week: {now: "~20 (est, range 10-30; 30 PRs in the last 7 days)", after: "~1 (refused PRs only)"}
+    credit_weight: med
+    secrets_needed: []
+
+  - id: J06
+    name: Daily Website Designer usability fix
+    owner_bot: Website Designer
+    routine: {kind: schedule, schedule: "daily 1 PM ET"}
+    type: B
+    rank: 3
+    status: migrate
+    workflow: .github/workflows/site-qa.yml            # proposed
+    parts:
+      A: [Playwright iPhone 390x640 and 390x844 dark, light, Retro, 1280 desktop, axe, keyboard focus, console errors, failed requests, broken links, tap targets >= 44px, contrast, reload state, performance, reduced motion]
+      B: [Decide whether a finding is real and worth a fix today]
+      C: [Design the fix and write the PR]
+    approach: >
+      Nightly job sweeps every page (matrix by section; start from
+      scripts/contrast-audit.mjs and runner-harness.mjs). It uploads a JSON
+      report as an Actions artifact, and keeps one open issue labeled site-qa
+      with the ranked findings. Only a new or worse finding wakes WD, through
+      the webhook. A clean run is silent and costs no bot run.
+    wakes_per_week: {now: 7, after: "~1.5 (est, days with a new finding)"}
+    credit_weight: high                                # headless browser runs in a bot box
+    secrets_needed: [GROK_WEBHOOK_SITE_QA]
+    notes:
+      - Do not commit reports to main (each commit redeploys Pages). Use artifacts plus the issue.
+
+  - id: J02
+    name: Daily Mondosupreme improvements
+    owner_bot: Website Designer
+    routine: {kind: schedule, schedule: "daily 8 AM ET"}
+    type: C
+    rank: null
+    status: delete
+    workflow: null
+    approach: >
+      Overlaps J06. Both pick one UX fix for WD, and WD has twice answered
+      "already on main" for the 12/10 briefs, because the queue was stale. Once J06
+      reports measured findings, J02 only restates them. Delete it and keep
+      J06 as the single source of WD work. Any idea backlog lives in the
+      site-qa issue.
+    wakes_per_week: {now: 7, after: 0}
+    credit_weight: med
+
+  - id: J08
+    name: Daily paper scorecard
+    owner_bot: Stock Trader
+    routine: {kind: schedule, schedule: "weekdays 4:30 PM ET"}
+    type: A
+    rank: 5
+    status: migrate
+    workflow: .github/workflows/day-trade.yml (extend) plus paper-settlement.yml
+    approach: >
+      The math already exists: eod_review.py computes P&L, win rate, R and the 0-10
+      process score, writes reviews/YYYY-MM-DD.md, and updates ledger.md and
+      book.json; paper_settlement.py settles the swing book. Add a small
+      scorecard.py that joins the day-trade, swing, and crypto equity into
+      stocks/scorecard.json (committed only when it changes). A bot wakes only on
+      a flag: daily stop hit, process score under 8, losing streak, or a new
+      high or low.
+    wakes_per_week: {now: 5, after: "~1 (est, flagged days)"}
+    credit_weight: med
+    secrets_needed: [GROK_WEBHOOK_SCORECARD_FLAG]
+    notes: ["Informational and paper-only wording stays on the published card."]
+
+  - id: J13
+    name: Strategy Tester daily trade review
+    owner_bot: Strategy Tester
+    routine: {kind: schedule, schedule: "weekdays 4:30 PM ET"}
+    type: C
+    rank: null
+    status: delete
+    workflow: null
+    approach: >
+      Same data and same time as J08. At about 1 trade a day, a daily review is
+      noise: the backtest pass bar needs 150 or more trades. Delete it. The J08
+      flag payload (and shadow.json, which eod already writes) covers anything
+      worth testing, and J12 does the testing weekly.
+    wakes_per_week: {now: 5, after: 0}
+    credit_weight: med
+
+  - id: J01
+    name: Backyard Chef recipes
+    owner_bot: Backyard Chef
+    routine: {kind: schedule, schedule: "daily 9 AM ET"}
+    type: B
+    rank: 4
+    status: migrate
+    workflow: .github/workflows/backyard-chef-detect.yml   # proposed
+    parts:
+      A: [Read the channel RSS (fallback: the public /videos page, as scripts/update-daily-recipe.py does), diff video ids against recipes/collections/backyard-chef-index.json, fetch captions]
+      B: [Skip shorts and non-recipe uploads]
+      C: [Write the recipe from the captions, categorize, publish through a cloud agent PR]
+    approach: >
+      Daily workflow lists new video ids and, when there are any, writes the
+      captions to an artifact and POSTs the ids to the webhook. No new upload
+      means no bot run. The recipe writing stays a bot.
+    wakes_per_week: {now: 7, after: "~2 (est, one per upload day)"}
+    credit_weight: med
+    secrets_needed: [GROK_WEBHOOK_BACKYARD_CHEF]
+    notes:
+      - YouTube may reject datacenter IPs for captions. Keep the bot path as fallback when the workflow cannot fetch them.
+
+  - id: J11
+    name: Daily Video Game Creator game fix
+    owner_bot: Video Game Creator
+    routine: {kind: schedule, schedule: "daily 2 PM ET"}
+    type: B
+    rank: 6
+    status: migrate
+    workflow: .github/workflows/game-qa.yml            # proposed, after J06 proves the harness
+    parts:
+      A: [Load at 390x640, 390x844 and 320; tap targets; console errors; FPS; save survives reload; mute; reduced motion; per-game scripted play loop]
+      B: [Is a failure real]
+      C: [Pick the fix inspired by a named real game; Director plays the PR through before merge]
+    approach: >
+      Reuse the J06 Playwright setup. Each game gets a small smoke script. The
+      nightly run rotates or sweeps games and wakes VGC only on a failure. The
+      playthrough before merge stays human-style judgment.
+    wakes_per_week: {now: 7, after: "~2 (est)"}
+    credit_weight: high
+    secrets_needed: [GROK_WEBHOOK_GAME_QA]
+
+  - id: J09
+    name: Weekly paper performance review
+    owner_bot: Stock Trader
+    routine: {kind: schedule, schedule: "Fri 6 PM ET"}
+    type: B
+    rank: 7
+    status: migrate
+    workflow: .github/workflows/weekly-review.yml      # proposed
+    parts:
+      A: [Expectancy by setup, bootstrap interval (scripts/paper_measure.py), process score trend, shadow variants versus the promotion bar]
+      C: [What to change and why]
+    approach: >
+      Workflow writes the weekly stats to an artifact and a GitHub issue. The bot
+      reads it for the judgment part. It stays one weekly bot run, but starts from
+      finished numbers, so each run is shorter.
+    wakes_per_week: {now: 1, after: 1}
+    credit_weight: med
+
+  - id: J10
+    name: Sunday earnings and macro calendar
+    owner_bot: Stock Trader
+    routine: {kind: schedule, schedule: "Sun 6 PM ET"}
+    type: A
+    rank: 8
+    status: migrate
+    workflow: .github/workflows/week-calendar.yml      # proposed
+    approach: >
+      Macro dates (CPI, FOMC, jobs) are a published yearly list; keep them in
+      ops/ or dtlib.py. Earnings come from the data the screener already pulls
+      for the universe (scripts/update-oversold-stocks.py reads earnings).
+      Render stocks/week-calendar.json. No bot is needed unless a date is missing.
+    wakes_per_week: {now: 1, after: 0}
+    credit_weight: low
+
+  - id: J07
+    name: Nightly day-trade prep
+    owner_bot: Stock Trader
+    routine: {kind: schedule, schedule: "Sun-Thu 8 PM ET"}
+    type: B
+    rank: 9
+    status: keep_then_trim
+    workflow: stocks/day-trade/engine/scripts/premarket_plan.py (already runs in day-trade.yml at 9:15 and 9:40 ET)
+    parts:
+      A: [Watchlist, gap and relative volume, opening-range levels, triggers, calendar events for tomorrow]
+      C: [Which names and which bias to favor, what to skip, event-day caution]
+    approach: >
+      Keep as a bot while Stock Trader is still proving an edge; this is the
+      judgment that matters most. Later, add an 8 PM "prep packet" step and wake
+      the bot only on event days (CPI, FOMC, jobs, earnings on a watchlist name).
+    wakes_per_week: {now: 5, after: "5 now, ~2-3 later"}
+    credit_weight: med
+
+  - id: J12
+    name: Strategy Tester weekly study
+    owner_bot: Strategy Tester
+    routine: {kind: schedule, schedule: "Sat 10 AM ET"}
+    type: C
+    rank: null
+    status: keep
+    workflow: .github/workflows/backtest.yml           # proposed, optional: runs pre-registered variants
+    approach: >
+      Idea generation and reading results are judgment. Running a pre-registered
+      variant battery on Alpaca IEX bars (develop Jun 2024-Jun 2025, test
+      Jul 2025-Nov 2026, costs 0.05% and 0.10%) is deterministic, so it can run as a
+      workflow_dispatch job with a variants file. Optional second step.
+    wakes_per_week: {now: 1, after: 1}
+    credit_weight: high
+
+  - id: J04
+    name: Monthly planting page refresh
+    owner_bot: Gardener
+    routine: {kind: schedule, schedule: "1st of the month"}
+    type: B
+    rank: 10
+    status: keep
+    workflow: .github/workflows/planting-links.yml (already exists, monthly on the 1st) and planting-validate.yml
+    approach: >
+      The link check and plants.json validation already run in Actions and open or
+      update one labeled issue. Make the Gardener routine wake only when that issue
+      is open. Updating plant data stays judgment.
+    wakes_per_week: {now: 0.23, after: 0.1}
+    credit_weight: med
+
+  - id: P1
+    name: Stock trade alerts (paused)
+    owner_bot: Director
+    routine: {kind: schedule, schedule: paused}
+    type: A
+    rank: null
+    status: delete
+    workflow: null
+    approach: Superseded by J05. Delete the routine.
+    wakes_per_week: {now: 0, after: 0}
+
+  - id: P2
+    name: Weekly stock pick review (paused)
+    owner_bot: Stock Trader
+    routine: {kind: schedule, schedule: paused}
+    type: B
+    rank: null
+    status: delete
+    workflow: null
+    approach: >
+      stocks/picks-history.json is already written by the screener. Fold any review
+      into J09. Delete the routine.
+    wakes_per_week: {now: 0, after: 0}
+
+# --------------------------------------------------------------------------
+# Workflows that exist on main today (read from .github/workflows, 2026-12-10).
+# These are deterministic already; none uses an LLM.
+# --------------------------------------------------------------------------
+existing_workflows:
+  - {file: day-trade.yml, name: Paper day-trade book, schedule: "18 crons Mon-Fri, UTC, covering 9:11 AM to 4:43 PM ET in EST and EDT", also: "pull_request and push on stocks/.rerun/day-trade, workflow_dispatch", does: "premarket_plan, intraday_step, eod_review, shadow_log, export_public; commits book.json, ledger, plans, reviews, watchlist archive, buys.json; deploys Pages", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
+  - {file: paper-settlement.yml, name: Settle paper book, schedule: "30 20 and 30 21 UTC weekdays (4:30 PM ET)", also: "pull_request and push tests", does: "settles stocks/paper/ledger.json from daily OHLC; writes buys.json", secrets: []}
+  - {file: stock-screener.yml, name: Update oversold stock screener, schedule: "weekday close scans plus Sunday universe refresh", also: "push on stocks/.rerun/screener", does: "scripts/update-oversold-stocks.py -> stocks/oversold.json, picks-history.json", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
+  - {file: stock-quote-refresh.yml, name: Refresh stock quotes, schedule: "13:30 UTC; every 30 min 14:00-20:30 UTC; 21:00 UTC, weekdays", does: "light price refresh of the swing list and SPY regime block", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
+  - {file: crypto-refresh.yml, name: Refresh crypto watchlist, schedule: "00:15 UTC daily", also: "tests on pull_request and push", does: "marks stocks/crypto.json; writes buys.json", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
+  - {file: daily-recipe.yml, name: Update daily YouTube recipe pool, schedule: "12:15 UTC daily", does: "daily-recipe/daily.json from channel RSS (not the Backyard Chef collection)", secrets: []}
+  - {file: local-events.yml, name: Update local events, schedule: "every 30 min at :15 and :45", also: "push", does: "local/events.json from public calendars and Launch Library", secrets: []}
+  - {file: cruise-positions.yml, name: Update cruise positions, schedule: "every 5 minutes", does: "cruises/positions.json from aisstream, plus daily canaveral-deals.json", secrets: [AISSTREAM_API_KEY]}
+  - {file: planting-links.yml, name: Check planting links, schedule: "13:00 UTC on the 1st of the month", does: "checks plants.json URLs; opens, updates or closes one labeled issue", secrets: []}
+  - {file: planting-validate.yml, name: Validate plants.json, schedule: "pull_request on plants.json", does: "schema check", secrets: []}
+  - {file: pages.yml, name: Deploy GitHub Pages, schedule: "push to main", does: "uploads the repo root and deploys", secrets: []}
+
+# --------------------------------------------------------------------------
+# Secrets: names only. Values live in GitHub Actions secrets and nowhere else.
+# --------------------------------------------------------------------------
+secrets:
+  existing: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL, AISSTREAM_API_KEY]
+  proposed: [GROK_WEBHOOK_BUY_ALERT, GROK_WEBHOOK_SITE_QA, GROK_WEBHOOK_GAME_QA, GROK_WEBHOOK_BACKYARD_CHEF, GROK_WEBHOOK_SCORECARD_FLAG]
+  rules:
+    - Never echo a secret. Do not run workflows with set -x or debug logging when a secret is in the environment.
+    - Webhook calls send ids and short summaries only, never the secret or credentials.
+    - Fork PRs get no secrets. Do not use pull_request_target to run PR code.
+
+# --------------------------------------------------------------------------
+# Migration order and phases
+# --------------------------------------------------------------------------
+phases:
+  - {phase: 0, name: Delete, jobs: [J02, J13, P1, P2], note: Needs no code. Saves about 12 bot runs a week.}
+  - {phase: 1, name: Event-driven alerts and merge, jobs: [J05, J03]}
+  - {phase: 2, name: QA sweeps that wake a bot only on findings, jobs: [J06, J01, J11]}
+  - {phase: 3, name: Reporting, jobs: [J08, J09, J10]}
+  - {phase: 4, name: Trim only after Stock Trader shows an edge, jobs: [J07, J12]}
