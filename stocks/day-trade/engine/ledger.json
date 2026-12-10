@@ -19,8 +19,8 @@
     "buyingPower": 3784.92,
     "versusStartUsd": -53.77,
     "versusStartPct": -5.38,
-    "asOf": "2026-12-10T09:38:19-05:00",
-    "asOfEt": "2026-12-10 9:38 AM ET"
+    "asOf": "2026-12-10T09:51:28-05:00",
+    "asOfEt": "2026-12-10 9:51 AM ET"
   },
   "day": {
     "date": "2026-12-10",
@@ -31,8 +31,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796913420,
-    "lastProcessedBarEt": "2026-12-10 9:37 AM ET",
+    "lastProcessedTs": 1796914200,
+    "lastProcessedBarEt": "2026-12-10 9:50 AM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -84,6 +84,13 @@
         "symbol": "XPEV",
         "setup": "ORB",
         "reason": "longs blocked: SPY prior-day trend down"
+      },
+      {
+        "key": "GKOS:ORB:skipped: OR width 2.57% outside 0.30-2.50%",
+        "at": "2026-12-10T09:38:00-05:00",
+        "symbol": "GKOS",
+        "setup": "ORB",
+        "reason": "skipped: OR width 2.57% outside 0.30-2.50%"
       }
     ]
   },
