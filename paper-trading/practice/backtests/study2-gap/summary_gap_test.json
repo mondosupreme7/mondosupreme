@@ -1,0 +1,654 @@
+{
+ "window": "test",
+ "sessions": 357,
+ "quarters": [
+  "2025Q3",
+  "2025Q4",
+  "2026Q1",
+  "2026Q2",
+  "2026Q3",
+  "2026Q4"
+ ],
+ "preregSha256": "85668736f5d17835e40a2ac7fba8a59004c20ed92c52f419221d832769ff86a0",
+ "simSha256": "b2bea97e8ee1fa2461e8dc32ea265f797c7ae2cb6055d74949b368b5a81c7c35",
+ "variants": {
+  "G1_gap_up_fade_short": {
+   "cost5bp": {
+    "n": 17581,
+    "winPct": 45.0,
+    "avgWinR": 0.836,
+    "avgLossR": -0.726,
+    "expR": 0.0142,
+    "ci95": [
+     -0.0474,
+     0.0746
+    ],
+    "tradeDays": 357,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1544,
+      "expR": -0.0176
+     },
+     "2025Q4": {
+      "n": 2638,
+      "expR": 0.1331
+     },
+     "2026Q1": {
+      "n": 2753,
+      "expR": -0.0631
+     },
+     "2026Q2": {
+      "n": 4300,
+      "expR": 0.0152
+     },
+     "2026Q3": {
+      "n": 3487,
+      "expR": -0.0131
+     },
+     "2026Q4": {
+      "n": 2859,
+      "expR": 0.0278
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 12663,
+      "expR": 0.413
+     },
+     "stop": {
+      "n": 4918,
+      "expR": -1.013
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 17581,
+    "winPct": 43.7,
+    "avgWinR": 0.825,
+    "avgLossR": -0.729,
+    "expR": -0.0104,
+    "ci95": [
+     -0.0712,
+     0.0504
+    ],
+    "tradeDays": 357,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1544,
+      "expR": -0.0418
+     },
+     "2025Q4": {
+      "n": 2638,
+      "expR": 0.1072
+     },
+     "2026Q1": {
+      "n": 2753,
+      "expR": -0.0867
+     },
+     "2026Q2": {
+      "n": 4300,
+      "expR": -0.0093
+     },
+     "2026Q3": {
+      "n": 3487,
+      "expR": -0.0373
+     },
+     "2026Q4": {
+      "n": 2859,
+      "expR": 0.0031
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 12663,
+      "expR": 0.384
+     },
+     "stop": {
+      "n": 4918,
+      "expR": -1.025
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 3/6 (most)": false
+    },
+    "positiveQuarters": "3/6",
+    "PASS": false
+   }
+  },
+  "G2_gap_down_fade_long": {
+   "cost5bp": {
+    "n": 15387,
+    "winPct": 43.1,
+    "avgWinR": 0.905,
+    "avgLossR": -0.753,
+    "expR": -0.008,
+    "ci95": [
+     -0.1032,
+     0.093
+    ],
+    "tradeDays": 353,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1219,
+      "expR": -0.0117
+     },
+     "2025Q4": {
+      "n": 1916,
+      "expR": 0.0901
+     },
+     "2026Q1": {
+      "n": 3025,
+      "expR": -0.0069
+     },
+     "2026Q2": {
+      "n": 3255,
+      "expR": 0.049
+     },
+     "2026Q3": {
+      "n": 2997,
+      "expR": -0.0375
+     },
+     "2026Q4": {
+      "n": 2975,
+      "expR": -0.1033
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 10499,
+      "expR": 0.459
+     },
+     "stop": {
+      "n": 4888,
+      "expR": -1.012
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 15387,
+    "winPct": 42.1,
+    "avgWinR": 0.888,
+    "avgLossR": -0.757,
+    "expR": -0.0323,
+    "ci95": [
+     -0.1253,
+     0.065
+    ],
+    "tradeDays": 353,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1219,
+      "expR": -0.0359
+     },
+     "2025Q4": {
+      "n": 1916,
+      "expR": 0.0645
+     },
+     "2026Q1": {
+      "n": 3025,
+      "expR": -0.0312
+     },
+     "2026Q2": {
+      "n": 3255,
+      "expR": 0.024
+     },
+     "2026Q3": {
+      "n": 2997,
+      "expR": -0.0615
+     },
+     "2026Q4": {
+      "n": 2975,
+      "expR": -0.1264
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 10499,
+      "expR": 0.429
+     },
+     "stop": {
+      "n": 4888,
+      "expR": -1.023
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 2/6 (most)": false
+    },
+    "positiveQuarters": "2/6",
+    "PASS": false
+   }
+  },
+  "G3_gap_continuation": {
+   "cost5bp": {
+    "n": 32968,
+    "winPct": 40.2,
+    "avgWinR": 0.89,
+    "avgLossR": -0.741,
+    "expR": -0.0525,
+    "ci95": [
+     -0.1102,
+     0.0094
+    ],
+    "tradeDays": 357,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 2763,
+      "expR": -0.045
+     },
+     "2025Q4": {
+      "n": 4554,
+      "expR": -0.1372
+     },
+     "2026Q1": {
+      "n": 5778,
+      "expR": -0.0164
+     },
+     "2026Q2": {
+      "n": 7555,
+      "expR": -0.0785
+     },
+     "2026Q3": {
+      "n": 6484,
+      "expR": -0.0337
+     },
+     "2026Q4": {
+      "n": 5834,
+      "expR": -0.0129
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 22413,
+      "expR": 0.4
+     },
+     "stop": {
+      "n": 10555,
+      "expR": -1.012
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 32968,
+    "winPct": 39.0,
+    "avgWinR": 0.88,
+    "avgLossR": -0.744,
+    "expR": -0.0762,
+    "ci95": [
+     -0.1345,
+     -0.0169
+    ],
+    "tradeDays": 357,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 2763,
+      "expR": -0.0688
+     },
+     "2025Q4": {
+      "n": 4554,
+      "expR": -0.1599
+     },
+     "2026Q1": {
+      "n": 5778,
+      "expR": -0.0406
+     },
+     "2026Q2": {
+      "n": 7555,
+      "expR": -0.1019
+     },
+     "2026Q3": {
+      "n": 6484,
+      "expR": -0.0577
+     },
+     "2026Q4": {
+      "n": 5834,
+      "expR": -0.037
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 22413,
+      "expR": 0.37
+     },
+     "stop": {
+      "n": 10555,
+      "expR": -1.024
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 0/6 (most)": false
+    },
+    "positiveQuarters": "0/6",
+    "PASS": false
+   }
+  },
+  "G4_gap_up_fade_short_riskoff": {
+   "cost5bp": {
+    "n": 2488,
+    "winPct": 53.5,
+    "avgWinR": 0.57,
+    "avgLossR": -0.543,
+    "expR": 0.0995,
+    "ci95": [
+     -0.173,
+     0.1913
+    ],
+    "tradeDays": 18,
+    "byQuarter": {
+     "2026Q1": {
+      "n": 493,
+      "expR": -0.0704
+     },
+     "2026Q2": {
+      "n": 989,
+      "expR": 0.2085
+     },
+     "2026Q4": {
+      "n": 1006,
+      "expR": 0.0755
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 2199,
+      "expR": 0.246
+     },
+     "stop": {
+      "n": 289,
+      "expR": -1.013
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 2488,
+    "winPct": 50.3,
+    "avgWinR": 0.57,
+    "avgLossR": -0.542,
+    "expR": 0.0739,
+    "ci95": [
+     -0.1874,
+     0.1643
+    ],
+    "tradeDays": 18,
+    "byQuarter": {
+     "2026Q1": {
+      "n": 493,
+      "expR": -0.094
+     },
+     "2026Q2": {
+      "n": 989,
+      "expR": 0.1817
+     },
+     "2026Q4": {
+      "n": 1006,
+      "expR": 0.0502
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 2199,
+      "expR": 0.218
+     },
+     "stop": {
+      "n": 289,
+      "expR": -1.025
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "True",
+     "positive quarters 2/6 (most)": false
+    },
+    "positiveQuarters": "2/6",
+    "PASS": false
+   }
+  },
+  "G5_gap_up_fade_short_riskon": {
+   "cost5bp": {
+    "n": 15093,
+    "winPct": 43.6,
+    "avgWinR": 0.89,
+    "avgLossR": -0.749,
+    "expR": 0.0001,
+    "ci95": [
+     -0.0614,
+     0.064
+    ],
+    "tradeDays": 339,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1544,
+      "expR": -0.0176
+     },
+     "2025Q4": {
+      "n": 2638,
+      "expR": 0.1331
+     },
+     "2026Q1": {
+      "n": 2260,
+      "expR": -0.0615
+     },
+     "2026Q2": {
+      "n": 3311,
+      "expR": -0.0425
+     },
+     "2026Q3": {
+      "n": 3487,
+      "expR": -0.0131
+     },
+     "2026Q4": {
+      "n": 1853,
+      "expR": 0.0019
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 10464,
+      "expR": 0.448
+     },
+     "stop": {
+      "n": 4629,
+      "expR": -1.013
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 15093,
+    "winPct": 42.6,
+    "avgWinR": 0.875,
+    "avgLossR": -0.752,
+    "expR": -0.0242,
+    "ci95": [
+     -0.0859,
+     0.0438
+    ],
+    "tradeDays": 339,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1544,
+      "expR": -0.0418
+     },
+     "2025Q4": {
+      "n": 2638,
+      "expR": 0.1072
+     },
+     "2026Q1": {
+      "n": 2260,
+      "expR": -0.0851
+     },
+     "2026Q2": {
+      "n": 3311,
+      "expR": -0.0664
+     },
+     "2026Q3": {
+      "n": 3487,
+      "expR": -0.0373
+     },
+     "2026Q4": {
+      "n": 1853,
+      "expR": -0.0225
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 10464,
+      "expR": 0.419
+     },
+     "stop": {
+      "n": 4629,
+      "expR": -1.025
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 2/6 (most)": false
+    },
+    "positiveQuarters": "2/6",
+    "PASS": false
+   }
+  },
+  "G6_gap_down_long_5session": {
+   "cost5bp": {
+    "n": 15387,
+    "winPct": 31.3,
+    "avgWinR": 2.221,
+    "avgLossR": -1.019,
+    "expR": 0.0092,
+    "ci95": [
+     -0.1744,
+     0.2255
+    ],
+    "tradeDays": 353,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1219,
+      "expR": 0.1974
+     },
+     "2025Q4": {
+      "n": 1916,
+      "expR": -0.1404
+     },
+     "2026Q1": {
+      "n": 3025,
+      "expR": -0.0069
+     },
+     "2026Q2": {
+      "n": 3255,
+      "expR": 0.1331
+     },
+     "2026Q3": {
+      "n": 2997,
+      "expR": 0.0889
+     },
+     "2026Q4": {
+      "n": 2975,
+      "expR": -0.1709
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 5730,
+      "expR": 1.819
+     },
+     "stop": {
+      "n": 8674,
+      "expR": -1.012
+     },
+     "stop gap-through": {
+      "n": 983,
+      "expR": -1.529
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 15387,
+    "winPct": 31.0,
+    "avgWinR": 2.187,
+    "avgLossR": -1.026,
+    "expR": -0.0153,
+    "ci95": [
+     -0.1993,
+     0.1952
+    ],
+    "tradeDays": 353,
+    "byQuarter": {
+     "2025Q3": {
+      "n": 1219,
+      "expR": 0.1705
+     },
+     "2025Q4": {
+      "n": 1916,
+      "expR": -0.163
+     },
+     "2026Q1": {
+      "n": 3025,
+      "expR": -0.0313
+     },
+     "2026Q2": {
+      "n": 3255,
+      "expR": 0.107
+     },
+     "2026Q3": {
+      "n": 2997,
+      "expR": 0.0634
+     },
+     "2026Q4": {
+      "n": 2975,
+      "expR": -0.1931
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 5730,
+      "expR": 1.771
+     },
+     "stop": {
+      "n": 8674,
+      "expR": -1.023
+     },
+     "stop gap-through": {
+      "n": 983,
+      "expR": -1.534
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 3/6 (most)": false
+    },
+    "positiveQuarters": "3/6",
+    "PASS": false
+   }
+  }
+ }
+}
