@@ -2,11 +2,71 @@
 """PAPER-ONLY day-trade book: written pre-session plan + watchlist. Informational only, not advice.
 Run ~9:15 ET (pre-open names/bias) and again after 9:36 ET (opening-range levels and exact triggers).
 Prints a short summary and NOTABLE=yes/no."""
-import os, sys
+import json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dtlib as D
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+WATCH_ARCHIVE = os.environ.get("DT_WATCH_ARCHIVE") or os.path.join(ROOT, "paper-trading", "watchlists")
+
+def _session_day(day):
+    if not isinstance(day, str) or len(day) != 10 or day[4] != "-" or day[7] != "-":
+        return None
+    if not (day[:4] + day[5:7] + day[8:]).isdigit():
+        return None
+    return day
+
+
+def _publishable(wl):
+    """Drop rows that must not be written to the public archive."""
+    copy = json.loads(json.dumps(wl))
+    for key in ("names", "screenedOut"):
+        rows = copy.get(key)
+        if isinstance(rows, list):
+            copy[key] = [row for row in rows if not D.public_blocked(json.dumps(row))]
+    if D.public_blocked(json.dumps(copy)):
+        return None
+    return copy
+
+
+def archive_morning_watchlist(wl, folder=None):
+    """Save the 9:15 pre-open watchlist once. A later run must not replace it."""
+    if not isinstance(wl, dict) or wl.get("phase") != "pre-open":
+        return None
+    published = _publishable(wl)
+    if published is None:
+        print("ARCHIVE_SKIP blocked public word")
+        return None
+    day = _session_day(published.get("date"))
+    if day is None:
+        return None
+    folder = folder or WATCH_ARCHIVE
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, day + ".json")
+    if os.path.exists(path):
+        return path
+    payload = json.dumps(published, indent=2) + "\n"
+    if D.public_blocked(payload):
+        print("ARCHIVE_SKIP blocked public word")
+        return None
+    tmp = path + "." + str(os.getpid()) + ".tmp"
+    try:
+        with open(tmp, "w") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.link(tmp, path)
+        except FileExistsError:
+            return path
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    print(f"ARCHIVE {day}")
+    return path
+
 
 CORE = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "AMD", "NFLX", "PLTR", "COIN", "MSTR",
         "SMCI", "MU", "INTC", "ORCL", "CRM", "ADBE", "UBER", "SHOP", "SNOW", "CRWD", "PANW", "ARM", "TSM",
@@ -198,6 +258,7 @@ def build(write=True, quiet=False):
     if write:
         os.makedirs(os.path.join(D.BOOK, "plans"), exist_ok=True)
         D.save_json(D.WATCHLIST, wl)
+        archive_morning_watchlist(wl)
         md = render(wl, equity, st)
         path = os.path.join(D.BOOK, "plans", f"{today.isoformat()}.md")
         with open(path, "w") as f:
@@ -269,6 +330,11 @@ def render(wl, equity, st):
 
 
 def main():
+    # The day-trade workflow calls this after the paper step. It archives the
+    # watchlist that step just wrote and does not build another one.
+    if "--archive-written" in sys.argv:
+        archive_morning_watchlist(D.load_json(D.WATCHLIST, {}) or {})
+        return
     wl = build()
     if wl is None:
         return

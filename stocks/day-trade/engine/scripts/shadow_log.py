@@ -4,8 +4,9 @@
 After the end-of-day review, record signals the live rules blocked and two
 measurements that are not live rules: a no-cap exit of each taken trade, and
 a 5-minute VWAP-reclaim signal. Prices come from 5-minute bars. Slippage is
-the live book's per-side rate. This file does not place orders, does not
-change a live threshold, and does not promote a variant.
+the live book's per-side rate. A reclaim is settled on bars after the signal
+bar, because the stop is that bar's own extreme. This file does not place
+orders, does not change a live threshold, and does not promote a variant.
 """
 import json, math, os, sys
 from datetime import datetime
@@ -61,6 +62,20 @@ def _walk(side, entry, stop, bars, start):
         if hit:
             return round(_stop_price(side, stop, bar), 4), "stop"
     return round(_slip_exit(side, bars[-1]["c"]), 4), "close"
+
+
+def _settle_reclaim(side, entry, stop, bars, index):
+    """Grade a reclaim after the signal bar.
+
+    The stop is that bar's low or high, and it printed before the close.
+    Walking the signal bar marks every reclaim as a stop. Later bars can hit
+    the stop. If the signal is the last bar, the exit is that session close.
+    """
+    if not bars or index < 0 or index >= len(bars):
+        return None, None
+    if index + 1 >= len(bars):
+        return round(_slip_exit(side, bars[index]["c"]), 4), "close"
+    return _walk(side, entry, stop, bars, index + 1)
 
 
 def _row(day, symbol, side, variant, reason, entry, stop, exit_px, exit_reason):
@@ -138,8 +153,9 @@ def _vwap_reclaim(bars):
     """Shadow-only reclaim: a 5-minute close back through session VWAP.
 
     Long: the bar trades below VWAP and closes above it. Short is the mirror.
-    The stop is that bar's low or high. One signal per side. Exit is the
-    session close, or the stop if a later bar hits it. Not a live setup.
+    The stop is that bar's low or high. One signal per side. The signal bar
+    is not a stop. Exit is the session close, or the stop if a later bar hits
+    it. Not a live setup.
     """
     if len(bars) < 2:
         return []
@@ -157,6 +173,28 @@ def _vwap_reclaim(bars):
         if len(sides) == 2:
             break
     return found
+
+
+def _vwap_rows(day, bars_by_symbol):
+    """Reclaim rows for one session. Settlement starts on the bar after the signal."""
+    rows = []
+    seen = set()
+    for symbol, bars in (bars_by_symbol or {}).items():
+        if symbol == "SPY" or not bars or D.public_blocked(symbol):
+            continue
+        for side, index, raw_entry, swing in _vwap_reclaim(bars):
+            key = (day, symbol, side, "vwap_reclaim")
+            if key in seen:
+                continue
+            entry = _slip_entry(side, raw_entry)
+            exit_px, how = _settle_reclaim(side, entry, swing, bars, index)
+            if exit_px is None:
+                continue
+            record = _row(day, symbol, side, "vwap_reclaim", "shadow only", entry, swing, exit_px, how)
+            if record:
+                seen.add(key)
+                rows.append(record)
+    return rows
 
 
 def _failed_gap_rvol(row):
@@ -349,12 +387,7 @@ def measure_day(day, bars_by_symbol, names, screened, trades, spy, equity, halt_
                     start = len(bars) - 1
         add(symbol, side, "no_cap", "taken live; no 2R target; exit at close", entry, stop, bars, start)
 
-    for symbol, bars in bars_by_symbol.items():
-        if symbol == "SPY" or not bars or D.public_blocked(symbol):
-            continue
-        for side, index, raw_entry, swing in _vwap_reclaim(bars):
-            entry = _slip_entry(side, raw_entry)
-            add(symbol, side, "vwap_reclaim", "shadow only", entry, swing, bars, index)
+    rows.extend(_vwap_rows(day, bars_by_symbol))
     return rows
 
 
@@ -480,7 +513,139 @@ def record_session(day=None, bars_by_symbol=None, fetch=None, path=None):
     return document
 
 
+def rescore_vwap(document, bars_by_day):
+    """Replace VWAP-reclaim rows for symbol-days that have bars.
+
+    Other variants, and reclaim rows whose bars were not supplied, stay.
+    This does not place a trade and does not change a live threshold.
+    """
+    document = dict(document) if isinstance(document, dict) else _blank()
+    covered = set()
+    for day, bars_by_symbol in (bars_by_day or {}).items():
+        if not isinstance(bars_by_symbol, dict):
+            continue
+        for symbol, bars in bars_by_symbol.items():
+            if bars:
+                covered.add((day, symbol))
+    kept = []
+    for row in document.get("signals") or []:
+        key = (row.get("date"), row.get("symbol"))
+        if row.get("variant") == "vwap_reclaim" and key in covered:
+            continue
+        kept.append(row)
+    for day, bars_by_symbol in (bars_by_day or {}).items():
+        if not isinstance(bars_by_symbol, dict):
+            continue
+        present = {symbol: bars for symbol, bars in bars_by_symbol.items() if bars}
+        kept.extend(_vwap_rows(day, present))
+    kept.sort(key=lambda row: (
+        row.get("date") or "", row.get("variant") or "", row.get("symbol") or "", row.get("side") or "",
+    ))
+    document["schemaVersion"] = 1
+    document["signals"] = kept
+    document["summary"] = summarize(kept)
+    document["slippagePerSide"] = R["slippage"]
+    document["barSize"] = "5m"
+    document["disclaimer"] = _blank()["disclaimer"]
+    if D.public_blocked(json.dumps(document)):
+        clean = [row for row in kept if not D.public_blocked(json.dumps(row))]
+        document["signals"] = clean
+        document["summary"] = summarize(clean)
+    return document
+
+
+def _sessions_for(symbol, days, fetch):
+    """One 5-minute fetch, split into the session days the log already has."""
+    _meta, bars = fetch(symbol, "5m", "10d", prepost=False)
+    found = {}
+    for day in days:
+        session = [bar for bar in D.session_bars(bars, datetime.fromisoformat(day).date())]
+        if session and session[0]["dt"].minute % 5:
+            session = D.five_min(session)
+        found[day] = session
+    return found
+
+
+def rescore_saved(path=None, fetch=None, workers=8):
+    """Replay stored VWAP-reclaim names through the corrected settler and save."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    path = path or SHADOW
+    document = D.load_json(path, _blank()) or _blank()
+    wanted = {}
+    for row in document.get("signals") or []:
+        if row.get("variant") != "vwap_reclaim":
+            continue
+        symbol = row.get("symbol")
+        day = row.get("date")
+        if symbol and day and not D.public_blocked(symbol):
+            wanted.setdefault(symbol, set()).add(day)
+    if not wanted:
+        print("SHADOW_RESCORE no vwap rows")
+        return None
+    fetch = fetch or D.chart
+    bars_by_day = {}
+    pending = sorted(wanted)
+
+    def load(symbol):
+        try:
+            return symbol, _sessions_for(symbol, wanted[symbol], fetch), None
+        except (D.DataError, OSError, ValueError, KeyError, TypeError):
+            return symbol, None, "error"
+
+    misses = []
+    for width in (workers, 1):
+        if not pending:
+            break
+        batch = pending
+        pending = []
+        with ThreadPoolExecutor(max_workers=max(1, width)) as pool:
+            results = list(pool.map(load, batch))
+        for symbol, sessions, err in results:
+            if err or sessions is None:
+                pending.append(symbol)
+                continue
+            for day, bars in sessions.items():
+                if bars:
+                    bars_by_day.setdefault(day, {})[symbol] = bars
+                else:
+                    misses.append(symbol + ":" + day)
+        if width == 1:
+            misses.extend(pending)
+            pending = []
+    if not bars_by_day:
+        print("SHADOW_RESCORE no bars")
+        return None
+    before = ((document.get("summary") or {}).get("byVariant") or {})
+    updated = rescore_vwap(document, bars_by_day)
+    after = updated["summary"]["byVariant"]
+    for name, stats in before.items():
+        if name == "vwap_reclaim":
+            continue
+        if after.get(name) != stats:
+            print("SHADOW_RESCORE " + name + " summary changed; not writing")
+            return None
+    if D.public_blocked(json.dumps(updated)):
+        print("SHADOW_RESCORE blocked public word")
+        return None
+    D.save_json(path, updated)
+    stats = after.get("vwap_reclaim") or {}
+    wins = sum(
+        1 for row in updated["signals"]
+        if row.get("variant") == "vwap_reclaim" and isinstance(row.get("r"), (int, float)) and row["r"] > 0
+    )
+    print(f"SHADOW_RESCORE vwap={stats.get('count')} wins={wins} missed={len(misses)}")
+    return updated
+
+
 def main():
+    if "--rescore" in sys.argv:
+        try:
+            result = rescore_saved()
+        except (D.DataError, OSError, ValueError):
+            print("SHADOW_RESCORE failed")
+            return 1
+        return 0 if result else 1
     try:
         record_session()
     except (D.DataError, OSError, ValueError) as err:

@@ -26,6 +26,9 @@ name: Paper day-trade book
 # then the same commit and Pages deploy. The push path is only that marker,
 # so the book commit cannot start another run. shadow.json is written at the
 # close review, so the commit adds it only when the file is already there.
+# The premarket step archives the 9:15 pre-open watchlist once to
+# paper-trading/watchlists/YYYY-MM-DD.json. A later run does not replace that
+# file. The commit adds the directory only when a dated file is already there.
 
 on:
   pull_request:
@@ -127,7 +130,9 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
-        run: python3 stocks/day-trade/engine/scripts/run.py
+        run: |
+          python3 stocks/day-trade/engine/scripts/run.py
+          python3 stocks/day-trade/engine/scripts/premarket_plan.py --archive-written
 
       - name: Commit the book
         id: commit
@@ -137,6 +142,9 @@ jobs:
           git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json
           if [ -f stocks/day-trade/shadow.json ]; then
             git add stocks/day-trade/shadow.json
+          fi
+          if [ -d paper-trading/watchlists ] && find paper-trading/watchlists -name '*.json' -print -quit | grep -q .; then
+            git add paper-trading/watchlists
           fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
