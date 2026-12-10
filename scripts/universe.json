@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T21:35:28Z",
+  "updated": "2026-12-10T21:35:32Z",
   "sources": [
     "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
@@ -8,10 +8,10 @@
     "RCL"
   ],
   "counts": {
-    "nasdaq": 3046,
+    "nasdaq": 3045,
     "nyse": 1811,
     "amex": 236,
-    "union": 5093
+    "union": 5092
   },
   "symbols": [
     "A",
@@ -310,6 +310,7 @@
     "ANTA",
     "ANTX",
     "ANVS",
+    "AOMC",
     "AOMR",
     "AON",
     "AORT",
@@ -3101,6 +3102,7 @@
     "MZTI",
     "NA",
     "NABL",
+    "NACB",
     "NAGE",
     "NAII",
     "NAK",
@@ -3390,7 +3392,6 @@
     "OMCL",
     "OMDA",
     "OMER",
-    "OMEX",
     "OMF",
     "OMSE",
     "OMSW",
@@ -3949,7 +3950,6 @@
     "RPC",
     "RPD",
     "RPGL",
-    "RPID",
     "RPM",
     "RPRX",
     "RPT",
@@ -4459,7 +4459,6 @@
     "TGB",
     "TGE",
     "TGEN",
-    "TGHL",
     "TGLS",
     "TGS",
     "TGT",
