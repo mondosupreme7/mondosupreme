@@ -8,6 +8,7 @@ import dtlib as D
 import eod_review as review
 import export_public as E
 import intraday_step as step_mod
+import premarket_plan as plan
 import shadow_log as shadow
 
 ET = ZoneInfo("America/New_York")
@@ -195,6 +196,87 @@ class ShadowTests(unittest.TestCase):
         again = shadow.merge_day(document, "2026-12-03", signals[:1])
         self.assertEqual(len(again["signals"]), 1)
         self.assertIsNone(D.public_blocked(json.dumps(again)))
+
+    def test_vwap_reclaim_scores_a_known_win_and_a_known_loss(self):
+        # Equal volume, so the reclaim bar is hand-checkable. The stop is that
+        # bar's extreme. The next bar decides the outcome. The signal bar's own
+        # low or high must not count as the stop.
+        long_win = [
+            bar(9, 30, 10, 10, 10, 10, 1000),
+            bar(9, 35, 10, 10.5, 9.5, 10.2, 1000),
+            bar(9, 40, 10.2, 10.8, 10.0, 10.6, 1000),
+        ]
+        long_loss = [
+            bar(9, 30, 10, 10, 10, 10, 1000),
+            bar(9, 35, 10, 10.5, 9.5, 10.2, 1000),
+            bar(9, 40, 10.0, 10.4, 9.4, 10.3, 1000),
+        ]
+        short_win = [
+            bar(9, 30, 10, 10, 10, 10, 1000),
+            bar(9, 35, 10, 10.5, 9.6, 9.7, 1000),
+            bar(9, 40, 9.7, 9.9, 9.2, 9.3, 1000),
+        ]
+        short_loss = [
+            bar(9, 30, 10, 10, 10, 10, 1000),
+            bar(9, 35, 10, 10.5, 9.6, 9.7, 1000),
+            bar(9, 40, 10.0, 10.6, 9.8, 9.9, 1000),
+        ]
+        rows = shadow.measure_day(
+            "2026-12-03",
+            {"WIN": long_win, "LOSS": long_loss, "SWIN": short_win, "SLOSS": short_loss},
+            [], [], [], {"priorTrendUp": True}, 1000.0,
+        )
+        by_key = {(row["symbol"], row["side"]): row for row in rows if row["variant"] == "vwap_reclaim"}
+        self.assertEqual(set(by_key), {("WIN", "long"), ("LOSS", "long"), ("SWIN", "short"), ("SLOSS", "short")})
+        winner = by_key[("WIN", "long")]
+        loser = by_key[("LOSS", "long")]
+        short_winner = by_key[("SWIN", "short")]
+        short_loser = by_key[("SLOSS", "short")]
+        self.assertEqual(winner["reason"], "shadow only")
+        self.assertEqual(winner["exitReason"], "close")
+        self.assertEqual(winner["entry"], 10.2051)
+        self.assertEqual(winner["stop"], 9.5)
+        self.assertEqual(winner["exit"], 10.5947)
+        self.assertEqual(winner["r"], 0.5525)
+        self.assertGreater(winner["exit"], winner["entry"])
+        self.assertEqual(loser["exitReason"], "stop")
+        self.assertEqual(loser["entry"], 10.2051)
+        self.assertEqual(loser["stop"], 9.5)
+        self.assertEqual(loser["exit"], 9.4953)
+        self.assertEqual(loser["r"], -1.0067)
+        self.assertLess(loser["exit"], loser["entry"])
+        self.assertEqual(short_winner["exitReason"], "close")
+        self.assertEqual(short_winner["entry"], 9.6951)
+        self.assertEqual(short_winner["stop"], 10.5)
+        self.assertEqual(short_winner["exit"], 9.3047)
+        self.assertEqual(short_winner["r"], 0.4851)
+        self.assertLess(short_winner["exit"], short_winner["entry"])
+        self.assertEqual(short_loser["exitReason"], "stop")
+        self.assertEqual(short_loser["entry"], 9.6951)
+        self.assertEqual(short_loser["stop"], 10.5)
+        self.assertEqual(short_loser["exit"], 10.5053)
+        self.assertEqual(short_loser["r"], -1.0066)
+        self.assertGreater(short_loser["exit"], short_loser["entry"])
+        stale = {
+            "date": "2026-12-07", "symbol": "ZZZ", "side": "long", "variant": "vwap_reclaim",
+            "reason": "shadow only", "entry": 10.0, "stop": 9.0, "exit": 8.9, "exitReason": "stop", "r": -1.1,
+        }
+        other = {
+            "date": "2026-12-03", "symbol": "GAP", "side": "long", "variant": "gap_rvol",
+            "reason": "failed gap/RVOL", "entry": 1.0, "stop": 0.5, "exit": 0.9, "exitReason": "close", "r": -0.0778,
+        }
+        rescored = shadow.rescore_vwap(
+            {"signals": [stale, other, dict(winner, symbol="WIN", date="2026-12-03")]},
+            {"2026-12-03": {"WIN": long_win}},
+        )
+        kept = [row for row in rescored["signals"] if row["symbol"] == "ZZZ"]
+        self.assertEqual(kept, [stale])
+        gap = [row for row in rescored["signals"] if row["variant"] == "gap_rvol"]
+        self.assertEqual(gap, [other])
+        fixed = next(row for row in rescored["signals"] if row["symbol"] == "WIN")
+        self.assertEqual(fixed["r"], 0.5525)
+        self.assertEqual(fixed["exitReason"], "close")
+        self.assertNotEqual(D.R["target_r"], 0)
 
 
 def one_minute(hour, minute, open_, high, low, close, volume=20000):
@@ -658,6 +740,10 @@ class DayTradeWorkflowTest(unittest.TestCase):
         )
         self.assertIn("git add stocks/day-trade/shadow.json", text)
         self.assertIn("[ -f stocks/day-trade/shadow.json ]", text)
+        self.assertIn("premarket_plan.py --archive-written", text)
+        self.assertIn("git add paper-trading/watchlists", text)
+        self.assertIn("paper-trading/watchlists/YYYY-MM-DD.json", text)
+        self.assertNotIn("archive-watchlist.yml", text)
         self.assertNotIn("git add stocks/.rerun", text)
         self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 2)
         self.assertIn("id: pages", text)
@@ -687,6 +773,83 @@ class DayTradeWorkflowTest(unittest.TestCase):
         for name in os.listdir(rerun):
             with open(os.path.join(rerun, name), encoding="utf-8") as handle:
                 self.assertIsNone(D.public_blocked(handle.read()), name)
+
+
+class MorningWatchlistArchiveTest(unittest.TestCase):
+    def test_preopen_archive_is_append_only_and_skips_later_phases(self):
+        import inspect
+        self.assertIn("archive_morning_watchlist(wl)", inspect.getsource(plan.build))
+        with tempfile.TemporaryDirectory() as tmp:
+            morning = {"date": "2026-12-09", "phase": "pre-open", "names": [{"symbol": "AAA"}], "screenedOut": []}
+            first = plan.archive_morning_watchlist(morning, tmp)
+            self.assertTrue(first.endswith("2026-12-09.json"))
+            with open(first, encoding="utf-8") as handle:
+                self.assertEqual(json.load(handle)["names"][0]["symbol"], "AAA")
+            later = {"date": "2026-12-09", "phase": "pre-open", "names": [{"symbol": "BBB"}], "screenedOut": []}
+            self.assertEqual(plan.archive_morning_watchlist(later, tmp), first)
+            with open(first, encoding="utf-8") as handle:
+                self.assertEqual(json.load(handle)["names"][0]["symbol"], "AAA")
+            post = {"date": "2026-12-09", "phase": "post-OR", "names": [{"symbol": "CCC"}]}
+            self.assertIsNone(plan.archive_morning_watchlist(post, tmp))
+            self.assertFalse(os.path.exists(os.path.join(tmp, "2026-12-12.json")))
+            self.assertIsNone(plan.archive_morning_watchlist(
+                {"date": "2026-12-12", "phase": "post-OR", "names": [{"symbol": "CCC"}]}, tmp,
+            ))
+            self.assertFalse(os.path.exists(os.path.join(tmp, "2026-12-12.json")))
+            other = plan.archive_morning_watchlist(
+                {"date": "2026-12-10", "phase": "pre-open", "names": [{"symbol": "DDD"}]}, tmp,
+            )
+            self.assertTrue(os.path.exists(first))
+            self.assertTrue(other.endswith("2026-12-10.json"))
+            filtered = plan.archive_morning_watchlist({
+                "date": "2026-12-11",
+                "phase": "pre-open",
+                "names": [{"symbol": "AAA"}, {"symbol": "Cody"}],
+                "screenedOut": [],
+            }, tmp)
+            with open(filtered, encoding="utf-8") as handle:
+                text = handle.read()
+            self.assertIsNone(D.public_blocked(text))
+            self.assertEqual([row["symbol"] for row in json.loads(text)["names"]], ["AAA"])
+            self.assertIsNone(plan.archive_morning_watchlist(
+                {"date": "2026-12-13", "phase": "pre-open", "names": [], "note": "Cody"}, tmp,
+            ))
+            self.assertFalse(os.path.exists(os.path.join(tmp, "2026-12-13.json")))
+
+    def test_archive_written_does_not_rebuild_the_watchlist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = (D.WATCHLIST, plan.WATCH_ARCHIVE, sys.argv)
+            D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+            plan.WATCH_ARCHIVE = os.path.join(tmp, "archive")
+            D.save_json(D.WATCHLIST, {
+                "date": "2026-12-09", "phase": "pre-open", "names": [{"symbol": "AAA"}],
+            })
+
+            def explode(*_args, **_kwargs):
+                raise AssertionError("archive must not rebuild the watchlist")
+
+            old_build = plan.build
+            plan.build = explode
+            sys.argv = ["premarket_plan.py", "--archive-written"]
+            try:
+                plan.main()
+                path = os.path.join(plan.WATCH_ARCHIVE, "2026-12-09.json")
+                self.assertTrue(os.path.exists(path))
+                D.save_json(D.WATCHLIST, {
+                    "date": "2026-12-09", "phase": "pre-open", "names": [{"symbol": "BBB"}],
+                })
+                plan.main()
+                with open(path, encoding="utf-8") as handle:
+                    self.assertEqual(json.load(handle)["names"][0]["symbol"], "AAA")
+                D.save_json(D.WATCHLIST, {
+                    "date": "2026-12-09", "phase": "post-OR", "names": [{"symbol": "CCC"}],
+                })
+                plan.main()
+                with open(path, encoding="utf-8") as handle:
+                    self.assertEqual(json.load(handle)["names"][0]["symbol"], "AAA")
+            finally:
+                plan.build = old_build
+                D.WATCHLIST, plan.WATCH_ARCHIVE, sys.argv = previous
 
 
 if __name__ == "__main__":
