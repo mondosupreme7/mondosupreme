@@ -7,11 +7,11 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 - Created **2026-11-30T13:03:18-05:00** (no trades simulated from bars before this time).
 - Starting equity **$1,000.00**. Equity **$926.56** (-7.34% vs start). Cash $926.56.
 - Paper intraday buying power: 4x equity = $3,706.24. Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.
-- As of 2026-12-10 12:30 PM ET.
+- As of 2026-12-10 2:30 PM ET.
 
 ## Today
 
-- Session 2026-12-10: trades 1/3, realized -$19.67, halted: no. Last bar processed: 2026-12-10 12:29 PM ET.
+- Session 2026-12-10: trades 1/3, realized -$19.67, halted: no. Last bar processed: 2026-12-10 2:29 PM ET.
 
 ## Open positions
 

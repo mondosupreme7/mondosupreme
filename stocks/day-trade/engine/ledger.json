@@ -19,8 +19,8 @@
     "buyingPower": 3706.24,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-10T12:30:31-05:00",
-    "asOfEt": "2026-12-10 12:30 PM ET"
+    "asOf": "2026-12-10T14:30:34-05:00",
+    "asOfEt": "2026-12-10 2:30 PM ET"
   },
   "day": {
     "date": "2026-12-10",
@@ -31,8 +31,8 @@
     "losses": 1,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1796923740,
-    "lastProcessedBarEt": "2026-12-10 12:29 PM ET",
+    "lastProcessedTs": 1796930940,
+    "lastProcessedBarEt": "2026-12-10 2:29 PM ET",
     "tradedSymbols": [
       "ADBE"
     ],
@@ -133,6 +133,13 @@
         "key": "FIG:VWAP reclaim:longs blocked: SPY prior-day trend down",
         "at": "2026-12-10T11:56:00-05:00",
         "symbol": "FIG",
+        "setup": "VWAP reclaim",
+        "reason": "longs blocked: SPY prior-day trend down"
+      },
+      {
+        "key": "XPEV:VWAP reclaim:longs blocked: SPY prior-day trend down",
+        "at": "2026-12-10T13:46:00-05:00",
+        "symbol": "XPEV",
         "setup": "VWAP reclaim",
         "reason": "longs blocked: SPY prior-day trend down"
       }
