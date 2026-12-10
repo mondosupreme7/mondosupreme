@@ -163,7 +163,7 @@ def spy_context(today, now):
     return ctx
 
 
-def triggers(n, equity, spy):
+def triggers(n, equity, spy, policy=None):
     if n.get("orHigh") is None:
         return None
     h, l = n["orHigh"], n["orLow"]
@@ -171,8 +171,7 @@ def triggers(n, equity, spy):
     out = {"orWidthPct": round(w * 100, 2), "orbSkip": None}
     if not (D.R["or_min_width"] <= w <= D.R["or_max_width"]):
         out["orbSkip"] = f"skipped: OR width {w * 100:.2f}% outside 0.30-2.50%"
-    risk_usd = equity * D.R["risk_pct"]
-    bp = equity * D.R["bp_multiple"]
+    policy = policy or {"risk_pct": D.R["risk_pct"], "bp_multiple": D.R["bp_multiple"]}
     for side in ("long", "short"):
         if side == "long":
             trig = round(h + 0.01, 2); stop = round(l - 0.01, 2)
@@ -181,13 +180,20 @@ def triggers(n, equity, spy):
             trig = round(l - 0.01, 2); stop = round(h + 0.01, 2)
             entry = trig * (1 - D.R["slippage"])
         rps = abs(entry - stop)
-        qty = int(min(risk_usd / rps if rps > 0 else 0, (bp / D.R["max_open"]) / entry)) if entry else 0
+        if policy["bp_multiple"] > 1:
+            # Prior plan estimate only: buying power split across the open-position cap.
+            risk_usd = equity * policy["risk_pct"]
+            bp = equity * policy["bp_multiple"]
+            qty = int(min(risk_usd / rps if rps > 0 else 0, (bp / D.R["max_open"]) / entry)) if entry else 0
+            skip_size = None if qty >= 1 else "skipped: size rounds to 0 shares"
+        else:
+            qty, skip_size = D.size_position(equity, entry, rps, equity, 0, policy)
         tgt = entry + D.R["target_r"] * rps if side == "long" else entry - D.R["target_r"] * rps
         skip = None
         if entry and rps / entry > D.R["max_stop_pct"]:
             skip = f"skipped: too wide (stop {100 * rps / entry:.2f}% of price)"
         elif qty < 1:
-            skip = "skipped: size rounds to 0 shares"
+            skip = skip_size or "skipped: size rounds to 0 shares"
         out[side] = dict(skip=skip, trigger=trig, stop=stop, target=round(tgt, 2), riskPerShare=round(rps, 3), qty=qty,
                          riskUsd=round(qty * rps, 2), notional=round(qty * entry, 2))
     return out
@@ -201,6 +207,7 @@ def build(write=True, quiet=False):
         return None
     L = D.load_json(D.LEDGER, {})
     equity = (L.get("balances") or {}).get("equity", 1000.0)
+    policy = D.sizing_policy(L, today)
     quotes = {}
     for scr in ("day_gainers", "day_losers", "most_actives"):
         for q in D.screener(scr, 100):
@@ -252,14 +259,14 @@ def build(write=True, quiet=False):
     names = names[: D.R["max_watch"]]
     for n in names:
         n["shortEligible"] = n["price"] >= D.R["short_min_price"] and not n["rule201PrevDay"]
-        n["triggers"] = triggers(n, equity, spy)
+        n["triggers"] = triggers(n, equity, spy, policy)
     wl = dict(date=today.isoformat(), generatedAt=now.isoformat(timespec="seconds"), phase=phase, spy=spy,
               scanned=len(syms), analyzed=len(res), names=names, screenedOut=screened, earlyClose=st["early"])
     if write:
         os.makedirs(os.path.join(D.BOOK, "plans"), exist_ok=True)
         D.save_json(D.WATCHLIST, wl)
         archive_morning_watchlist(wl)
-        md = render(wl, equity, st)
+        md = render(wl, equity, st, policy)
         path = os.path.join(D.BOOK, "plans", f"{today.isoformat()}.md")
         with open(path, "w") as f:
             f.write(md)
@@ -269,7 +276,8 @@ def build(write=True, quiet=False):
     return wl
 
 
-def render(wl, equity, st):
+def render(wl, equity, st, policy=None):
+    policy = policy or {"risk_pct": D.R["risk_pct"], "bp_multiple": D.R["bp_multiple"]}
     spy = wl["spy"]
     trend = "up (prior close above 20-day avg)" if spy["priorTrendUp"] else "down (prior close below 20-day avg)"
     longs_ok = spy["priorTrendUp"]
@@ -282,7 +290,8 @@ def render(wl, equity, st):
               if spy.get("vwap") else "- SPY VWAP: not formed yet (pre-open)."),
              f"- Longs: {'allowed only while SPY is above VWAP at the trigger' if longs_ok else 'BLOCKED all day (prior-day trend down)'}. "
              "Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).",
-             f"- Equity {D.money(equity)}; risk per trade {D.money(equity * D.R['risk_pct'])} (2%); max 3 trades, max 2 open; "
+             f"- Equity {D.money(equity)}; risk per trade {D.money(equity * policy['risk_pct'])} "
+             f"({D.pct_label(policy['risk_pct'])}); max 3 trades, max 2 open; "
              f"daily stop {D.money(equity * D.R['day_loss_stop_pct'])}.",
              f"- Session: new entries 9:35 AM to {le} ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by {fl} ET."
              + (" EARLY CLOSE today." if st["early"] else ""), "",

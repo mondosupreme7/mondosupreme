@@ -1,4 +1,4 @@
-# Paper day-trade book — draft rules (v1.1)
+# Paper day-trade book — draft rules (v1.2)
 
 **Paper only.** No broker, no live orders, no funded account, no spending. Informational only, not financial advice. No backtest has been run and nothing here is a claim that these setups make money. Kept completely apart from the $1,000 swing-stock book and the $1,000 crypto sleeve: no shared cash, risk, or results.
 
@@ -36,9 +36,9 @@
 
 ## Risk and limits
 
-- Risk **2% of equity** per trade: shares = floor(2% × equity ÷ |entry − stop|). **Skip** the trade if that rounds to **0 shares** (`skipped: size rounds to 0 shares`) or if the stop is **wider than 2.5% of the entry price** (`skipped: too wide`). Skips are logged in `ledger.json` → `day.blocked`.
+- From the **Fri Dec 11, 2026** open, risk **0.5% of equity** per trade. The fraction is `sizing.riskPct` in `ledger.json`. Shares = floor(riskPct × equity ÷ |entry − stop|). Then cap the shares so the notional is no more than available cash (cash minus open notional). **Cash only.** `sizing.buyingPowerMultiple` is **1**, so notional cannot exceed cash. **Skip** the trade if that rounds to **0 shares** (`skipped: size rounds to 0 shares`, including when the cash cap is what rounds it to zero) or if the stop is **wider than 2.5% of the entry price** (`skipped: too wide`). Skips are logged in `ledger.json` → `day.blocked`.
+- Sessions before Dec 11, 2026 keep the share counts already recorded. Those trades and the equity history are not resized. The prior fraction and buying-power multiple stay on `sizing` for a replay of those sessions only.
 - **Max 3 trades/day, max 2 open at once.** **Daily loss stop −4%** of start-of-day equity (realized): no new entries for the rest of the day.
-- Size also capped by **4x intraday paper buying power** (equity × 4 minus open notional). Real US margin accounts under $25K are restricted by FINRA's **pattern-day-trader rule** (4+ day trades in 5 business days); this paper book ignores it, so results here would not be reachable in a real small account at this frequency.
 
 ## Fill model (simulated from 1-minute Yahoo bars)
 
@@ -59,9 +59,10 @@
 
 ## Shadow log (not a live rule)
 
-`stocks/day-trade/engine/scripts/shadow_log.py` runs after the end-of-day review and appends to `stocks/day-trade/shadow.json`. It records signals the live rules blocked, a no-cap exit of each taken trade (same entry and stop, no 2R target, out at the close), and a shadow-only 5-minute VWAP reclaim. Measurement uses 5-minute bars and 0.05% slippage per side. A variant is not a candidate for the live rules until it has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. Nothing in the log is promoted automatically. The v1.1 rules above are unchanged.
+`stocks/day-trade/engine/scripts/shadow_log.py` runs after the end-of-day review and appends to `stocks/day-trade/shadow.json`. It records signals the live rules blocked, a no-cap exit of each taken trade (same entry and stop, no 2R target, out at the close), and a shadow-only 5-minute VWAP reclaim. Measurement uses 5-minute bars and 0.05% slippage per side. A variant is not a candidate for the live rules until it has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. Nothing in the log is promoted automatically. v1.2 changes only the risk percent and the cash cap. The shadow log is still not a live rule.
 
 ## Changelog
 
+- **v1.2 (effective at the 2026-12-11 open).** New trades risk 0.5% of equity, read from `ledger.json`, then capped so notional does not exceed available cash. The 4x paper buying power is removed. Setups, stops, the 2R target, flatten time, and the −4% daily loss stop are unchanged. Trades already on the book keep their recorded size.
 - **v1.1 (2026-11-30, from the replay drill `practice/drills/2026-11-30.md`).** Tightened only; nothing loosened. (1) Stated the news proxy explicitly: |gap| ≥ 3% and RVOL ≥ 2x. (2) Skip when 2%-risk size rounds to 0 shares or the stop is > 2.5% of price (`skipped: too wide`). (3) Skip ORB when the opening range is > 2.5% or < 0.3% of price. (4) One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day. (5) VWAP setup needs 3+ consecutive 5-min closes on the wrong side before the signal bar, and a close exactly at VWAP is not a reclaim. (6) Same-bar stop and target stays stop-first. The review also grades the stop-width and one-per-ticker rules.
 - **v1 (2026-11-30).** Initial draft.

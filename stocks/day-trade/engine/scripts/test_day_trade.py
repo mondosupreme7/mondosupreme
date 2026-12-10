@@ -86,6 +86,66 @@ class DayTradeTests(unittest.TestCase):
         self.assertTrue(book["latestPlan"]["markdown"].startswith("# Day-trade plan"))
         self.assertIsNone(D.public_blocked(json.dumps(book)))
         self.assertNotIn("screenedOut", book["watchlist"])
+        self.assertIn("0.5% of equity", " ".join(book["rulesSummary"]))
+        self.assertIn("cash only", " ".join(book["rulesSummary"]).lower())
+        self.assertNotIn("4x", " ".join(book["rulesSummary"]).lower())
+
+    def test_half_percent_cash_sizing_reads_the_ledger(self):
+        ledger = D.load_json(D.LEDGER)
+        before = D.sizing_policy(ledger, datetime.date(2026, 12, 10))
+        after = D.sizing_policy(ledger, datetime.date(2026, 12, 11))
+        self.assertEqual(before["risk_pct"], ledger["sizing"]["priorRiskPct"])
+        self.assertEqual(before["risk_pct"], 0.02)
+        self.assertEqual(before["bp_multiple"], 4.0)
+        self.assertEqual(after["risk_pct"], ledger["sizing"]["riskPct"])
+        self.assertEqual(after["risk_pct"], 0.005)
+        self.assertEqual(after["bp_multiple"], ledger["sizing"]["buyingPowerMultiple"])
+        self.assertEqual(after["bp_multiple"], 1)
+        self.assertEqual(ledger["balances"]["buyingPowerMultiple"], 1)
+        self.assertEqual(ledger["balances"]["cash"], ledger["balances"]["equity"])
+        self.assertEqual(ledger["balances"]["buyingPower"], ledger["balances"]["cash"])
+        self.assertEqual(D.R["risk_pct"], 0.02)
+
+        # floor(0.005 * 10000 / 10) = 5. Notional $100 is inside the cash.
+        qty, why = D.size_position(10000, 20, 10, 10000, 0, after)
+        self.assertEqual(qty, 5)
+        self.assertIsNone(why)
+        self.assertEqual(qty * 20, 100)
+
+        # Cash cap binds. Risk wants 5 shares ($100); $50 cash buys 2.
+        capped, why = D.size_position(10000, 20, 10, 50, 0, after)
+        self.assertEqual(capped, 2)
+        self.assertIsNone(why)
+        self.assertLessEqual(capped * 20, 50)
+
+        # No leverage. A 4x book would buy 80 shares ($4,000). Cash stops at 20 ($1,000).
+        tight, why = D.size_position(1000, 50, 0.10, 1000, 0, after)
+        self.assertEqual(tight, 20)
+        self.assertEqual(tight * 50, 1000)
+        self.assertIsNone(why)
+        old = D.sizing_policy({"sizing": {
+            "riskPct": 0.005, "buyingPowerMultiple": 1, "effectiveFrom": "2026-12-11",
+            "priorRiskPct": 0.02, "priorBuyingPowerMultiple": 4,
+        }}, datetime.date(2026, 12, 10))
+        leveraged, _why = D.size_position(1000, 50, 0.10, 1000, 0, old)
+        self.assertEqual(leveraged, 80)
+        self.assertGreater(leveraged * 50, 1000)
+
+        # The percent is the ledger field, not a constant in the formula.
+        custom = D.sizing_policy({"sizing": {
+            "riskPct": 0.01, "buyingPowerMultiple": 1, "effectiveFrom": "2026-12-11",
+        }}, datetime.date(2026, 12, 11))
+        self.assertEqual(custom["risk_pct"], 0.01)
+        wider, _why = D.size_position(10000, 20, 10, 10000, 0, custom)
+        self.assertEqual(wider, 10)
+
+        zero, why = D.size_position(1000, 200, 100, 1000, 0, after)
+        self.assertEqual(zero, 0)
+        self.assertEqual(why, "skipped: size rounds to 0 shares")
+        cash_zero, why = D.size_position(10000, 20, 10, 0, 0, after)
+        self.assertEqual(cash_zero, 0)
+        self.assertIn("available cash", why)
+        self.assertIn("0 shares", why)
 
 
 def bar(hour, minute, open_, high, low, close, volume=10000):
@@ -180,7 +240,8 @@ class ShadowTests(unittest.TestCase):
         self.assertNotEqual(D.R["target_r"], 0)
         self.assertEqual(D.R["min_gap_pct"], 3.0)
         self.assertEqual(D.R["min_rvol"], 2.0)
-        self.assertEqual(D.R["risk_pct"], 0.02)
+        self.assertEqual(D.sizing_policy(D.load_json(D.LEDGER), "2026-12-03")["risk_pct"], 0.02)
+        self.assertEqual(D.sizing_policy(D.load_json(D.LEDGER), "2026-12-11")["risk_pct"], 0.005)
 
     def test_summary_does_not_promote(self):
         signals = [{"date": "2026-12-03", "variant": "vwap_reclaim", "r": 0.4} for _ in range(60)]

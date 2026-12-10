@@ -42,7 +42,7 @@ def build():
             "Two setups: 5-minute opening-range breakout (9:35-11:00 AM) and VWAP reclaim/rejection (10:30 AM-3:30 PM).",
             "Watchlist: gap of at least 3% with relative volume of at least 2x, price $5+, $50M+ average dollar volume, no leveraged or inverse ETFs.",
             "Longs only when SPY's prior close is above its 20-day average and SPY is above VWAP; shorts only when SPY is below VWAP.",
-            "Risk 2% of equity per trade, 2:1 target, breakeven at +1R; skip stops wider than 2.5%.",
+            "From the 2026-12-11 open, each new paper trade risks 0.5% of equity, cash only. Notional cannot exceed available cash. Target stays 2:1, breakeven at +1R. Skip a stop wider than 2.5% or a size that rounds to 0 shares.",
             "Max 3 trades a day, 2 open at once, stop for the day at -4%.",
             "0.05% slippage on entries and stops; stop assumed first if a bar hits both."
         ],

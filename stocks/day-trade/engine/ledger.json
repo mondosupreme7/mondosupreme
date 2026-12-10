@@ -10,13 +10,22 @@
     "notes": "Paper only. No broker, no live orders, no funded account, no spending. Kept apart from the swing-stock book and the crypto sleeve. Informational only, not financial advice. Trades are simulated only from 1-minute bars that start at or after createdAt."
   },
   "rulesRef": "day-trade-book/rules.md",
-  "rulesLabel": "draft v1",
+  "rulesLabel": "draft v1.2",
+  "sizing": {
+    "riskPct": 0.005,
+    "buyingPowerMultiple": 1,
+    "effectiveFrom": "2026-12-11",
+    "cashOnly": true,
+    "priorRiskPct": 0.02,
+    "priorBuyingPowerMultiple": 4.0,
+    "notes": "From the 2026-12-11 open, each new paper trade risks riskPct of equity. Shares are floor(riskPct times equity divided by the per-share stop distance), then capped so notional does not exceed available cash (cash minus open notional). buyingPowerMultiple is 1, so notional cannot exceed cash. Sessions before effectiveFrom use priorRiskPct and priorBuyingPowerMultiple for new entries in a replay. Recorded trades and equity history are not resized."
+  },
   "balances": {
     "cash": 926.56,
     "equity": 926.56,
     "openNotional": 0,
-    "buyingPowerMultiple": 4.0,
-    "buyingPower": 3706.24,
+    "buyingPowerMultiple": 1,
+    "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
     "asOf": "2026-12-10T14:30:34-05:00",

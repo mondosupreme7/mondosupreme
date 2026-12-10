@@ -825,7 +825,7 @@ class PaperSettlementTest(unittest.TestCase):
         )
         self.assertEqual(updated["goal"], opened["goal"])
 
-    def test_new_paper_orders_risk_at_least_25_percent_and_the_zd_order_stays(self):
+    def test_new_paper_orders_risk_half_a_percent_and_the_zd_order_stays(self):
         book = json.loads(PRODUCTION_TEXT)
         order = book["workingOrders"][0]
         self.assertEqual(order["shares"], 5)
@@ -833,54 +833,74 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(order["riskPctAtLimit"], 1.95)
         self.assertEqual(order["limitPrice"], 46.65)
         minimum, maximum = settle.paper_risk_band(book["rules"])
-        self.assertEqual(minimum, 25)
-        self.assertEqual(maximum, 50)
+        self.assertEqual(minimum, Decimal("0.5"))
+        self.assertEqual(maximum, Decimal("0.5"))
+        prior_min, prior_max = settle.paper_risk_band(book["rules"], session="2026-12-10")
+        self.assertEqual(prior_min, 25)
+        self.assertEqual(prior_max, 50)
+        opened_min, opened_max = settle.paper_risk_band(book["rules"], session="2026-12-11")
+        self.assertEqual(opened_min, Decimal("0.5"))
+        self.assertEqual(opened_max, Decimal("0.5"))
         self.assertEqual(settle.swing_strength(36), 0)
         self.assertEqual(settle.swing_strength(100), 1)
         self.assertEqual(settle.swing_strength(None), 0)
 
-        floor = settle.size_paper_order(10000, 10000, 20, 10, strength=0)
-        self.assertEqual(floor["riskTargetPct"], 25)
-        self.assertEqual(floor["shares"], 250)
-        self.assertEqual(floor["riskUsd"], 2500)
-        self.assertEqual(floor["riskPct"], 25)
-        self.assertEqual(floor["bookPct"], 50)
-        self.assertFalse(floor["cappedByCash"])
-        self.assertIn("25.00%", floor["reason"])
-
+        # floor(0.005 * 10000 / 10) = 5. Strength does not change a fixed fraction.
+        sized = settle.size_paper_order(10000, 10000, 20, 10, strength=0)
+        self.assertEqual(sized["riskTargetPct"], 0.5)
+        self.assertEqual(sized["shares"], 5)
+        self.assertEqual(sized["riskUsd"], 50)
+        self.assertEqual(sized["riskPct"], 0.5)
+        self.assertEqual(sized["bookPct"], 1)
+        self.assertEqual(sized["notional"], 100)
+        self.assertFalse(sized["cappedByCash"])
+        self.assertFalse(sized["cappedByBook"])
+        self.assertIn("0.50%", sized["reason"])
         strong = settle.size_paper_order(10000, 10000, 20, 10, strength=1)
-        self.assertEqual(strong["riskTargetPct"], 50)
-        self.assertEqual(strong["shares"], 500)
-        self.assertEqual(strong["notional"], 10000)
-        self.assertEqual(strong["bookPct"], 100)
-        self.assertEqual(strong["riskPct"], 50)
-        self.assertTrue(strong["cappedByBook"])
-        self.assertIn("No margin", strong["reason"])
+        self.assertEqual(strong["shares"], sized["shares"])
+        self.assertEqual(strong["riskTargetPct"], 0.5)
 
-        cash_capped = settle.size_paper_order(1000, 200, 20, 10, strength=0)
-        self.assertEqual(cash_capped["shares"], 10)
-        self.assertEqual(cash_capped["riskUsd"], 100)
-        self.assertEqual(cash_capped["riskPct"], 10)
-        self.assertEqual(cash_capped["bookPct"], 20)
+        # Same inputs on the prior schedule still use the ledger's old band.
+        prior = settle.size_paper_order(10000, 10000, 20, 10, strength=0, session="2026-12-10")
+        self.assertEqual(prior["shares"], 250)
+        self.assertEqual(prior["riskTargetPct"], 25)
+        self.assertEqual(prior["riskPct"], 25)
+
+        # Cash cap binds: risk wants 5 shares ($100); $80 cash buys 4.
+        cash_capped = settle.size_paper_order(10000, 80, 20, 10, strength=0)
+        self.assertEqual(cash_capped["shares"], 4)
+        self.assertEqual(cash_capped["notional"], 80)
+        self.assertEqual(cash_capped["riskUsd"], 40)
         self.assertTrue(cash_capped["cappedByCash"])
-        self.assertLess(cash_capped["notional"], 1000)
+        self.assertLessEqual(cash_capped["notional"], 80)
 
-        no_leverage = settle.size_paper_order(1000, 5000, 10, 5, strength=1)
+        # No leverage. Cash above equity cannot buy past 100% of the book.
+        no_leverage = settle.size_paper_order(1000, 5000, 10, 9.99, strength=1)
         self.assertEqual(no_leverage["shares"], 100)
         self.assertEqual(no_leverage["notional"], 1000)
         self.assertTrue(no_leverage["cappedByBook"])
         self.assertLessEqual(no_leverage["notional"], 1000)
+        self.assertLessEqual(no_leverage["notional"], 5000)
+        self.assertIn("No margin", no_leverage["reason"])
 
-        tight = settle.size_paper_order(1000, 1000, 46.65, 42.75, strength=0)
-        self.assertEqual(tight["shares"], 21)
-        self.assertEqual(tight["riskUsd"], 81.9)
-        self.assertEqual(tight["riskPct"], 8.19)
-        self.assertEqual(tight["bookPct"], 97.97)
-        self.assertTrue(tight["cappedByCash"])
-        self.assertNotEqual(tight["shares"], 5)
+        # The percent is the ledger field. 1% on the same prices is 10 shares, not 5.
+        one_pct = {
+            "minRiskPerTradePct": 1,
+            "maxRiskPerTradePct": 1,
+            "riskPerTradePct": 1,
+        }
+        read = settle.size_paper_order(10000, 10000, 20, 10, rules=one_pct)
+        self.assertEqual(read["shares"], 10)
+        self.assertEqual(read["riskTargetPct"], 1)
 
+        zero_risk = settle.size_paper_order(1000, 1000, 200, 100)
+        self.assertEqual(zero_risk["shares"], 0)
+        self.assertIn("risk budget", zero_risk["reason"])
+        zero_cash = settle.size_paper_order(100000, 0, 20, 10)
+        self.assertEqual(zero_cash["shares"], 0)
+        self.assertTrue(zero_cash["cappedByCash"])
+        self.assertIn("available cash", zero_cash["reason"])
         self.assertEqual(settle.size_paper_order(1000, 1000, 40, 40)["shares"], 0)
-        self.assertEqual(settle.size_paper_order(1000, 0, 20, 10)["shares"], 0)
 
         updated, _applied = settle.settle_book(
             self.book(),
@@ -892,8 +912,9 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(updated["workingOrders"][0]["riskUsdAtLimit"], 19.5)
         self.assertEqual(updated["openPositions"][0]["shares"], 5)
         self.assertEqual(updated["openPositions"][0]["riskPctAtLimit"], 1.95)
-        self.assertEqual(updated["rules"]["minRiskPerTradePct"], 25)
-        self.assertEqual(updated["rules"]["maxRiskPerTradePct"], 50)
+        self.assertEqual(updated["rules"]["minRiskPerTradePct"], 0.5)
+        self.assertEqual(updated["rules"]["maxRiskPerTradePct"], 0.5)
+        self.assertEqual(updated["rules"]["riskPerTradePct"], 0.5)
 
     def iso_day(self, value, label):
         self.assertIsInstance(value, str, label + " must be a YYYY-MM-DD string")

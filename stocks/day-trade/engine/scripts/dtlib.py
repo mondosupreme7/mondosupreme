@@ -1,7 +1,7 @@
 """Shared helpers for the PAPER-ONLY day-trade book. No live orders, no broker, no money.
 Informational only, not financial advice. Prices: Alpaca IEX bars, then Yahoo.
 RVOL, ADV, and VWAP weights stay on Yahoo volume. The screener list stays on Yahoo."""
-import json, os, re, subprocess, sys, time
+import json, math, os, re, subprocess, sys, time
 
 _SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "scripts"))
 if _SCRIPTS not in sys.path:
@@ -18,6 +18,9 @@ PUBLIC_BOOK = os.path.join(os.path.dirname(BOOK), "book.json")
 # ---- Rules (mirror rules.md; change both together) ----
 R = dict(
     min_price=5.0, min_adv_usd=50e6, min_gap_pct=3.0, min_rvol=2.0, short_min_price=10.0,
+    # Fixture fallback when a ledger has no sizing block. Live books read
+    # sizing.riskPct and sizing.buyingPowerMultiple. Do not size from these
+    # two constants when the ledger has those fields.
     risk_pct=0.02, max_trades=3, max_open=2, day_loss_stop_pct=-0.04, bp_multiple=4.0,
     max_stop_pct=0.025, or_min_width=0.003, or_max_width=0.025, vwap_wrong_side_bars=3,
     slippage=0.0005, target_r=2.0, be_at_r=1.0, max_watch=8,
@@ -135,6 +138,104 @@ def in_blackout(dt):
     t = dt.timetz().replace(tzinfo=None)
     wins = list(R["blackouts"]) + EXTRA_BLACKOUTS.get(dt.date().isoformat(), [])
     return any(a <= t <= b for a, b in wins)
+
+
+def _as_date(when):
+    if when is None:
+        return None
+    if isinstance(when, datetime):
+        return when.date()
+    if isinstance(when, date):
+        return when
+    return date.fromisoformat(str(when)[:10])
+
+
+def sizing_policy(ledger, when=None):
+    """Risk fraction and buying-power multiple for one session.
+
+    Reads sizing.riskPct and sizing.buyingPowerMultiple. A session before
+    sizing.effectiveFrom reads the prior fields on that same object, so a
+    replay does not resize trades that were already recorded. when=None is
+    the forward rule. A ledger with no sizing block uses the module fallback.
+    """
+    policy = {}
+    if isinstance(ledger, dict) and isinstance(ledger.get("sizing"), dict):
+        policy = ledger["sizing"]
+    use_prior = False
+    day = _as_date(when)
+    if day is not None and policy.get("effectiveFrom"):
+        try:
+            use_prior = day < date.fromisoformat(str(policy["effectiveFrom"])[:10])
+        except ValueError:
+            use_prior = False
+    if policy and (policy.get("riskPct") is not None or policy.get("priorRiskPct") is not None):
+        if use_prior:
+            risk = policy.get("priorRiskPct", policy.get("riskPct"))
+            multiple = policy.get("priorBuyingPowerMultiple", policy.get("buyingPowerMultiple", 1))
+        else:
+            risk = policy.get("riskPct")
+            multiple = policy.get("buyingPowerMultiple", 1)
+        return {"risk_pct": float(risk), "bp_multiple": float(multiple)}
+    return {"risk_pct": float(R["risk_pct"]), "bp_multiple": float(R["bp_multiple"])}
+
+
+def pct_label(fraction):
+    """0.005 -> 0.5%. The fraction comes from the ledger; this only prints it."""
+    percent = float(fraction) * 100
+    text = f"{percent:.2f}".rstrip("0").rstrip(".")
+    return text + "%"
+
+
+def size_position(equity, entry, stop_distance, cash_available, open_notional, policy):
+    """Share count for one new paper day-trade.
+
+    Shares = floor(riskPct * equity / per-share stop distance). When the
+    buying-power multiple is 1 or less, notional is then capped at available
+    cash. A multiple above 1 is only the prior schedule. Returns (shares,
+    reason). reason is None when the count is at least 1.
+    """
+    risk_pct = float(policy["risk_pct"])
+    multiple = float(policy["bp_multiple"])
+    if entry <= 0 or stop_distance <= 0 or equity <= 0 or risk_pct <= 0:
+        return 0, "skipped: size rounds to 0 shares"
+    risk_qty = math.floor(float(equity) * risk_pct / float(stop_distance))
+    if multiple <= 1:
+        if cash_available is None:
+            cash_available = float(equity) - float(open_notional or 0)
+        available = max(0.0, float(cash_available))
+        cash_qty = math.floor(available / float(entry)) if available > 0 else 0
+        qty = min(risk_qty, cash_qty)
+        if qty < 1:
+            if risk_qty < 1:
+                return 0, "skipped: size rounds to 0 shares"
+            return 0, "skipped: size rounds to 0 shares (notional would exceed available cash)"
+        return int(qty), None
+    bp_avail = float(equity) * multiple - float(open_notional or 0)
+    bp_qty = math.floor(bp_avail / float(entry)) if bp_avail > 0 else 0
+    qty = min(risk_qty, bp_qty)
+    if qty < 1:
+        return 0, "skipped: size rounds to 0 shares"
+    return int(qty), None
+
+
+def stamp_buying_power(balances, ledger):
+    """Write the forward buying-power fields. Does not change cash or equity.
+
+    The published multiple is the forward rule (cash only once it is 1).
+    Session sizing still uses sizing_policy for that session's date, so a
+    replay before the effective date does not resize recorded trades.
+    """
+    forward = sizing_policy(ledger, None)
+    multiple = forward["bp_multiple"]
+    balances["buyingPowerMultiple"] = multiple
+    cash = float(balances.get("cash") or 0)
+    equity = balances.get("equity")
+    equity = cash if equity is None else float(equity)
+    open_notional = float(balances.get("openNotional") or 0)
+    if multiple <= 1:
+        balances["buyingPower"] = round(max(0.0, cash - open_notional), 2)
+    else:
+        balances["buyingPower"] = round(equity * multiple - open_notional, 2)
 
 
 def is_leveraged(sym, name):
@@ -294,6 +395,26 @@ def note_data_failure(message):
     write_ledger_md(L)
 
 
+def _buying_power_line(ledger):
+    """One ledger.md line. Cash only when the forward multiple is 1."""
+    balances = ledger.get("balances") or {}
+    forward = sizing_policy(ledger, None)
+    if forward["bp_multiple"] <= 1:
+        amount = balances.get("buyingPower")
+        if amount is None:
+            amount = balances.get("cash", balances.get("equity", 0))
+        return (
+            f"- Paper buying power is cash only ({money(amount)}). "
+            "Notional cannot exceed cash. No leverage."
+        )
+    multiple = forward["bp_multiple"]
+    equity = balances.get("equity") or 0
+    return (
+        f"- Paper intraday buying power: {multiple:.0f}x equity = {money(equity * multiple)}. "
+        "This is the prior schedule, before the cash-only rule."
+    )
+
+
 def write_ledger_md(L):
     b = L["balances"]; d = L.get("day") or {}
     lines = ["# Paper day-trade book (private)", "",
@@ -303,8 +424,7 @@ def write_ledger_md(L):
              f"- Created **{L['account']['createdAt']}** (no trades simulated from bars before this time).",
              f"- Starting equity **{money(L['account']['startingEquity'])}**. Equity **{money(b['equity'])}** "
              f"({b['versusStartPct']:+.2f}% vs start). Cash {money(b['cash'])}.",
-             f"- Paper intraday buying power: {R['bp_multiple']:.0f}x equity = {money(b['equity'] * R['bp_multiple'])}. "
-             "Real margin accounts under $25K are limited by FINRA's pattern-day-trader rule; this paper book ignores it.",
+             _buying_power_line(L),
              f"- As of {b['asOfEt']}.", "",
              "## Today", "",
              f"- Session {d.get('date', '-')}: trades {d.get('trades', 0)}/{R['max_trades']}, realized {money(d.get('realizedPnl', 0))}, "
