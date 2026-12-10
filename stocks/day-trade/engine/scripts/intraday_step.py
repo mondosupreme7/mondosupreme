@@ -3,7 +3,7 @@
 Replays completed 1-minute bars since the last run: entries (ORB after 9:35, VWAP after 10:30), stops,
 targets, breakeven trail, limits, flatten at 3:55 (12:55 on early closes). Never trades bars that start
 before the book's createdAt. Prints EVENTS lines or NO_CHANGE. Informational only, not advice."""
-import math, os, sys
+import os, sys
 from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dtlib as D
@@ -201,15 +201,16 @@ def step(now=None):
                 block(s, setup, dt, f"skipped: too wide (stop {100 * rps / entry:.2f}% of price > 2.50%)"); continue
             equity = L["balances"]["cash"]
             open_notional = sum(p["qty"] * p["entry"] for p in L["openPositions"])
-            bp_avail = equity * R["bp_multiple"] - open_notional
-            qty = math.floor(min(equity * R["risk_pct"] / rps, bp_avail / entry))
+            policy = D.sizing_policy(L, dt)
+            available = max(0.0, equity - open_notional)
+            qty, why = D.size_position(equity, entry, rps, available, open_notional, policy)
             if qty < 1:
-                block(s, setup, dt, "skipped: size rounds to 0 shares"); continue
+                block(s, setup, dt, why or "skipped: size rounds to 0 shares"); continue
             tgt = entry + R["target_r"] * rps if lng else entry - R["target_r"] * rps
             p = dict(id=f"dt-{today.isoformat()}-{s}-{len(L['closedTrades']) + len(L['openPositions']) + 1}", symbol=s, side=side,
                      setup=setup, qty=qty, trigger=trig, entry=round(entry, 4), stop=stop, plannedStop=stop,
                      target=round(tgt, 4), initialRiskPerShare=round(rps, 4), riskUsd=round(qty * rps, 2),
-                     plannedRiskUsd=round(equity * R["risk_pct"], 2), notional=round(qty * entry, 2),
+                     plannedRiskUsd=round(equity * policy["risk_pct"], 2), notional=round(qty * entry, 2),
                      entryTs=T, openedAt=iso(dt), openedEt=et_str(dt), beMoved=False, planned=True,
                      spyVsVwap=round(spy_prev - spy_vw, 3))
             L["openPositions"].append(p)
@@ -229,7 +230,7 @@ def step(now=None):
     bal = L["balances"]
     bal["equity"] = round(bal["cash"] + unreal, 2)
     bal["openNotional"] = round(sum(p["qty"] * p["entry"] for p in L["openPositions"]), 2)
-    bal["buyingPower"] = round(bal["equity"] * R["bp_multiple"] - bal["openNotional"], 2)
+    D.stamp_buying_power(bal, L)
     bal["versusStartUsd"] = round(bal["equity"] - L["account"]["startingEquity"], 2)
     bal["versusStartPct"] = round(100 * bal["versusStartUsd"] / L["account"]["startingEquity"], 2)
     bal["asOf"] = iso(now); bal["asOfEt"] = et_str(now)

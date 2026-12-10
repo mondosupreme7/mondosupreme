@@ -584,14 +584,20 @@
     var low = sizer({ equity: account, cash: account, entry: entry, stop: stop, strength: 0 });
     var high = sizer({ equity: account, cash: account, entry: entry, stop: stop, strength: 1 });
     if (!low.shares && !high.shares) {
-      out.textContent = 'The stop is ' + money(distance) + ' away. Even at the top of the risk band, that does not buy a whole share inside the cash cap. No margin.';
+      out.textContent = (low.reason || 'No shares.') + ' Cash only. No margin.';
+      return;
+    }
+    if (low.shares === high.shares && low.riskTargetPct === high.riskTargetPct) {
+      out.textContent = low.shares + ' shares at ' + low.riskTargetPct + '% of equity ('
+        + money(low.riskUsd) + ' at risk, ' + low.bookPct + '% of the book). '
+        + 'Sized by the stop distance and capped by available cash. Cash only. A sketch, not a recommendation.';
       return;
     }
     out.textContent = low.shares + ' shares at the ' + low.riskTargetPct + '% minimum ('
       + money(low.riskUsd) + ' at risk, ' + low.bookPct + '% of the book). '
       + high.shares + ' shares at the ' + high.riskTargetPct + '% maximum for the strongest setup ('
       + money(high.riskUsd) + ' at risk, ' + high.bookPct + '% of the book). '
-      + 'Sized by the stop distance and capped by cash. A few losses in a row can cut the book sharply.';
+      + 'Sized by the stop distance and capped by cash.';
   }
   function paintFacts(row) {
     var box = document.getElementById('detailFacts');

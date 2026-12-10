@@ -410,6 +410,7 @@ assert.equal(loss[0].resultUsd, -2);
 assert.equal(loss[0].balanceAfter, 998);
 assert.match(loss[0].reason, /Stop/);
 
+paper.rules = ledger.rules;
 const pySizes = JSON.parse(execFileSync('python3', ['-c', `
 import json, sys
 sys.path.insert(0, "scripts")
@@ -417,11 +418,11 @@ import paper_settlement as settle
 cases = [
     {"equity": 10000, "cash_available": 10000, "entry": 20, "stop": 10, "strength": 0},
     {"equity": 10000, "cash_available": 10000, "entry": 20, "stop": 10, "strength": 1},
-    {"equity": 1000, "cash_available": 200, "entry": 20, "stop": 10, "strength": 0},
-    {"equity": 1000, "cash_available": 5000, "entry": 10, "stop": 5, "strength": 1},
-    {"equity": 1000, "cash_available": 1000, "entry": 46.65, "stop": 42.75, "strength": 0},
+    {"equity": 10000, "cash_available": 80, "entry": 20, "stop": 10, "strength": 0},
+    {"equity": 1000, "cash_available": 5000, "entry": 10, "stop": 9.99, "strength": 1},
+    {"equity": 1000, "cash_available": 1000, "entry": 200, "stop": 100, "strength": 0},
     {"equity": 1000, "cash_available": 1000, "entry": 40, "stop": 40, "strength": 0},
-    {"equity": 1000, "cash_available": 0, "entry": 20, "stop": 10, "strength": 0},
+    {"equity": 100000, "cash_available": 0, "entry": 20, "stop": 10, "strength": 0},
 ]
 print(json.dumps([settle.size_paper_order(**case) for case in cases]))
 `], { cwd: root, encoding: 'utf8' }));
@@ -429,11 +430,11 @@ print(json.dumps([settle.size_paper_order(**case) for case in cases]))
 const jsSizes = [
   { equity: 10000, cash: 10000, entry: 20, stop: 10, strength: 0 },
   { equity: 10000, cash: 10000, entry: 20, stop: 10, strength: 1 },
-  { equity: 1000, cash: 200, entry: 20, stop: 10, strength: 0 },
-  { equity: 1000, cash: 5000, entry: 10, stop: 5, strength: 1 },
-  { equity: 1000, cash: 1000, entry: 46.65, stop: 42.75, strength: 0 },
+  { equity: 10000, cash: 80, entry: 20, stop: 10, strength: 0 },
+  { equity: 1000, cash: 5000, entry: 10, stop: 9.99, strength: 1 },
+  { equity: 1000, cash: 1000, entry: 200, stop: 100, strength: 0 },
   { equity: 1000, cash: 1000, entry: 40, stop: 40, strength: 0 },
-  { equity: 1000, cash: 0, entry: 20, stop: 10, strength: 0 }
+  { equity: 100000, cash: 0, entry: 20, stop: 10, strength: 0 }
 ].map((item) => paper.sizePaperOrder(item));
 
 assert.equal(pySizes.length, jsSizes.length);
@@ -449,14 +450,31 @@ pySizes.forEach((expected, index) => {
   assert.equal(actual.cappedByBook, expected.cappedByBook, 'book cap ' + index);
   assert.equal(actual.reason, expected.reason, 'reason ' + index);
 });
-assert.equal(jsSizes[0].shares, 250);
-assert.equal(jsSizes[1].bookPct, 100);
-assert.notEqual(jsSizes[4].shares, 5);
+assert.equal(jsSizes[0].shares, 5);
+assert.equal(jsSizes[0].riskTargetPct, 0.5);
+assert.equal(jsSizes[1].shares, 5);
+assert.equal(jsSizes[2].shares, 4);
+assert.equal(jsSizes[2].cappedByCash, true);
+assert.equal(jsSizes[3].shares, 100);
+assert.equal(jsSizes[3].notional, 1000);
+assert.equal(jsSizes[3].cappedByBook, true);
+assert.equal(jsSizes[4].shares, 0);
+assert.match(jsSizes[4].reason, /risk budget/);
+assert.equal(jsSizes[6].shares, 0);
+assert.equal(jsSizes[6].cappedByCash, true);
 assert.match(paper.sizingWarning({ min: 25, max: 50 }), /25% or more/);
 assert.match(paper.sizingWarning({ min: 25, max: 50 }), /few losses in a row/i);
 assert.match(paper.sizingWarning({ min: 25, max: 50 }), /Paper only/);
 assert.equal(paper.sizingWarning({ min: 25, max: 50 }).includes('1–2%'), false);
-assert.deepEqual(paper.paperRiskBand(ledger.rules), { min: 25, max: 50 });
+assert.match(paper.sizingWarning({ min: 0.5, max: 0.5 }), /0\.5% of equity/);
+assert.match(paper.sizingWarning({ min: 0.5, max: 0.5 }), /Cash only/);
+assert.equal(/few losses/i.test(paper.sizingWarning({ min: 0.5, max: 0.5 })), false);
+assert.deepEqual(paper.paperRiskBand(ledger.rules), { min: 0.5, max: 0.5 });
+assert.deepEqual(paper.paperRiskBand(ledger.rules, '2026-12-10'), { min: 25, max: 50 });
+assert.deepEqual(paper.paperRiskBand(ledger.rules, '2026-12-11'), { min: 0.5, max: 0.5 });
+const priorJs = paper.sizePaperOrder({ equity: 10000, cash: 10000, entry: 20, stop: 10, strength: 0, session: '2026-12-10' });
+assert.equal(priorJs.shares, 250);
+assert.equal(priorJs.riskTargetPct, 25);
 
 const closedRisk = paper.tradeLogRows({
   closedTrades: [{

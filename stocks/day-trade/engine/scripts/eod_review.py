@@ -115,7 +115,8 @@ def main():
     rs = [t["r"] for t in trades]
     bal = L["balances"]
     bal["equity"] = bal["cash"]
-    bal["openNotional"] = 0.0; bal["buyingPower"] = round(bal["equity"] * R["bp_multiple"], 2)
+    bal["openNotional"] = 0.0
+    D.stamp_buying_power(bal, L)
     bal["versusStartUsd"] = round(bal["equity"] - L["account"]["startingEquity"], 2)
     bal["versusStartPct"] = round(100 * bal["versusStartUsd"] / L["account"]["startingEquity"], 2)
     bal["asOf"] = now.isoformat(timespec="seconds"); bal["asOfEt"] = now.strftime("%Y-%m-%d %-I:%M %p ET")
@@ -143,7 +144,8 @@ def main():
             lines.append(f"| {t['symbol']} | {t['side']} | {t['setup']} | {t['qty']} | {t['entry']:.2f} ({t['openedEt'][11:]}) | {t['exit']:.2f} ({t['exitEt'][11:]}) | {t['exitReason']} | {D.money(t['pnl'])} | {t['r']:+.2f} |")
         lines.append("")
     lines += ["## Process (graded separately from P&L)", "",
-              f"**Process score: {score}/10** (10 minus 2 per violation). Checks: followed written triggers, 2% sizing, stops never widened and honored, "
+              f"**Process score: {score}/10** (10 minus 2 per violation). Checks: followed written triggers, "
+              f"{D.pct_label(D.sizing_policy(L, today)['risk_pct'])} sizing, stops never widened and honored, "
               "3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.", ""]
     lines += [f"- Violation: {x}" for x in viol] or ["- No violations."]
     if day.get("blocked"):

@@ -676,9 +676,6 @@
     return name.charAt(0).toUpperCase() + name.slice(1) + '.';
   }
 
-  var MIN_RISK_PCT = 25;
-  var MAX_RISK_PCT = 50;
-
   function centsOf(value) {
     var number = Number(value);
     if (!isFinite(number)) return 0;
@@ -696,11 +693,27 @@
     return number;
   }
 
-  function paperRiskBand(rules) {
+  function sessionDay(session) {
+    if (session == null || session === '') return null;
+    return String(session).slice(0, 10);
+  }
+
+  function usePriorRisk(rules, session) {
+    var day = sessionDay(session);
+    var start = rules && rules.sizingEffectiveFrom ? String(rules.sizingEffectiveFrom).slice(0, 10) : '';
+    return !!(day && start && day < start);
+  }
+
+  function paperRiskBand(rules, session) {
     rules = rules && typeof rules === 'object' ? rules : {};
-    var minimum = rules.minRiskPerTradePct != null ? bandNumber(rules.minRiskPerTradePct, null) : null;
-    if (minimum == null) minimum = bandNumber(rules.riskPerTradePct, MIN_RISK_PCT);
-    var maximum = bandNumber(rules.maxRiskPerTradePct, MAX_RISK_PCT);
+    var prior = usePriorRisk(rules, session);
+    var minimum = prior
+      ? (rules.priorMinRiskPerTradePct != null ? bandNumber(rules.priorMinRiskPerTradePct, null) : null)
+      : (rules.minRiskPerTradePct != null ? bandNumber(rules.minRiskPerTradePct, null) : null);
+    if (minimum == null) minimum = bandNumber(prior ? rules.priorRiskPerTradePct : rules.riskPerTradePct, null);
+    var maximum = bandNumber(prior ? rules.priorMaxRiskPerTradePct : rules.maxRiskPerTradePct, minimum);
+    if (minimum == null) minimum = 0;
+    if (maximum == null) maximum = minimum;
     if (maximum < minimum) maximum = minimum;
     if (minimum > 100) minimum = 100;
     if (maximum > 100) maximum = 100;
@@ -721,7 +734,10 @@
 
   function sizeReason(sized) {
     if (!sized.shares) {
-      return 'No shares. One share would use more risk budget or more cash than this paper book allows.';
+      if (sized.cappedByCash) {
+        return 'No shares. One share would cost more than the available cash. Cash only, no leverage.';
+      }
+      return 'No shares. The risk budget does not buy one share at this stop distance.';
     }
     var text = 'Paper size. Target risk '
       + Number(sized.riskTargetPct).toFixed(2) + '% of equity, '
@@ -735,19 +751,21 @@
 
   function sizePaperOrder(options) {
     options = options || {};
-    var band = paperRiskBand({
-      minRiskPerTradePct: options.minPct,
-      maxRiskPerTradePct: options.maxPct,
-      riskPerTradePct: options.minPct
-    });
-    if (options.minPct == null && options.maxPct == null && root.PAPER_LEDGER && root.PAPER_LEDGER.riskBand) {
-      band = root.PAPER_LEDGER.riskBand;
-    }
+    var rules = options.rules;
+    if (!rules && root.PAPER_LEDGER && root.PAPER_LEDGER.rules) rules = root.PAPER_LEDGER.rules;
+    var band;
     if (options.minPct != null || options.maxPct != null) {
       band = paperRiskBand({
-        minRiskPerTradePct: options.minPct == null ? band.min : options.minPct,
-        maxRiskPerTradePct: options.maxPct == null ? band.max : options.maxPct
+        minRiskPerTradePct: options.minPct,
+        maxRiskPerTradePct: options.maxPct,
+        riskPerTradePct: options.minPct
       });
+    } else if (rules) {
+      band = paperRiskBand(rules, options.session);
+    } else if (!options.session && root.PAPER_LEDGER && root.PAPER_LEDGER.riskBand) {
+      band = root.PAPER_LEDGER.riskBand;
+    } else {
+      band = paperRiskBand({});
     }
     var strength = options.strength;
     if (strength == null && options.score != null) strength = swingStrength(options.score);
@@ -885,7 +903,12 @@
   }
 
   function sizingWarning(band) {
-    band = band || { min: MIN_RISK_PCT, max: MAX_RISK_PCT };
+    if (!band || band.min == null || band.max == null) {
+      return 'Each new paper trade risks the percent stored on the paper book, sized by the stop distance and capped by available cash. Cash only. Paper only. Informational, not financial advice.';
+    }
+    if (Number(band.min) === Number(band.max)) {
+      return 'Each new paper trade risks ' + Number(band.min) + '% of equity, sized by the stop distance and capped by available cash. Cash only. No leverage. Paper only. Informational, not financial advice.';
+    }
     var minText = Number(band.min).toString();
     var maxText = Number(band.max).toString();
     return 'Each new trade risks ' + minText + '% or more of the paper book, sized by the stop distance and capped by cash. Stronger setups may risk up to '
@@ -2023,20 +2046,31 @@
   }
 
   function paintRiskCopy(book) {
-    var band = paperRiskBand(book && book.rules);
+    var rules = book && book.rules;
+    var band = paperRiskBand(rules);
+    var fixed = Number(band.min) === Number(band.max);
+    var start = rules && rules.sizingEffectiveFrom ? String(rules.sizingEffectiveFrom) : '';
+    var when = start ? 'From the ' + start + ' open, ' : '';
     var rule = document.getElementById('rule-6');
     if (rule) {
-      rule.textContent = 'Each paper trade risks ' + Number(band.min) + '% or more of the paper book, sized by the stop distance and capped by cash.';
+      rule.textContent = fixed
+        ? when + 'each new paper trade risks ' + Number(band.min) + '% of equity, sized by the stop distance and capped by available cash. Cash only.'
+        : 'Each paper trade risks ' + Number(band.min) + '% or more of the paper book, sized by the stop distance and capped by cash.';
     }
     var riskLine = document.getElementById('paperRisk');
     if (riskLine) {
-      riskLine.textContent = 'Each trade risks ' + Number(band.min) + '% or more of the book. Very aggressive. A few losses can cut it sharply.';
+      riskLine.textContent = fixed
+        ? when + 'each new paper trade risks ' + Number(band.min) + '% of equity. Cash only. Notional cannot exceed available cash.'
+        : 'Each trade risks ' + Number(band.min) + '% or more of the book, capped by available cash.';
     }
     var help = document.getElementById('sizeHelp');
     if (help) {
-      help.textContent = 'Share count from the planned entry to the stop. Each trade risks '
-        + Number(band.min) + '% or more of this paper equity, up to ' + Number(band.max)
-        + '% for the strongest setup, then capped by cash. A sketch, not a recommendation.';
+      help.textContent = fixed
+        ? 'Share count from the planned entry to the stop. ' + when + 'each trade risks '
+          + Number(band.min) + '% of this paper equity, then capped by available cash. Cash only. A sketch, not a recommendation.'
+        : 'Share count from the planned entry to the stop. Each trade risks '
+          + Number(band.min) + '% or more of this paper equity, up to ' + Number(band.max)
+          + '% for the strongest setup, then capped by cash. A sketch, not a recommendation.';
     }
   }
 
@@ -2088,6 +2122,7 @@
       if (!response.ok) throw new Error('status ' + response.status);
       return response.json();
     }).then(function (book) {
+      root.PAPER_LEDGER.rules = book && book.rules;
       root.PAPER_LEDGER.riskBand = paperRiskBand(book && book.rules);
       paintRiskCopy(book);
       if (strip) paintStrip(summarize(book), book);

@@ -98,13 +98,15 @@ Marks and accounting
     percent when it was recorded, and always records exitAt, realized P&L,
     equityAfter (the book balance after the exit), and a one-line reason.
     Older records that lack the newer fields still settle.
-    New paper orders are sized by size_paper_order. The aim is at least 25%
-    of equity at risk, up to the configured maximum (50% unless the book says
-    otherwise), scaled by swing-score strength. Share count is
-    floor(risk dollars / (entry - stop)), then the lesser of that count, the
-    shares available cash can buy, and the shares that would use 100% of the
-    book. There is no margin. Settlement does not resize an order that is
-    already on the ledger.
+    New paper orders are sized by size_paper_order. From the book's
+    sizingEffectiveFrom date, the risk percent is the fixed fraction on the
+    ledger (riskPerTradePct, with min and max equal unless the book says
+    otherwise). Share count is floor(that percent of equity / (entry - stop)),
+    then the lesser of that count, the shares available cash can buy, and the
+    shares that would use 100% of the book. Cash only. There is no margin.
+    A session before sizingEffectiveFrom reads the prior percent fields, so
+    a replay does not resize trades already on the ledger. Settlement does
+    not resize an order that is already on the ledger.
     Events, the original order records, and closed trades are append-only.
     Balances are the current snapshot. An open position's mark is current
     state; each session's mark event is the history. A closed position leaves
@@ -800,8 +802,6 @@ def apply_expiry(book, order, day, stamp, window):
     })
 
 
-MIN_RISK_PCT = Decimal("25")
-MAX_RISK_PCT = Decimal("50")
 SCORE_FLOOR = Decimal("36")
 SCORE_CEILING = Decimal("100")
 
@@ -818,17 +818,64 @@ def _pct_decimal(value, default):
     return number
 
 
-def paper_risk_band(rules=None):
+def _stored_rules():
+    """Rules object on the swing ledger. The risk percent is read from here."""
+    try:
+        book = json.loads(DEFAULT_LEDGER.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    rules = book.get("rules")
+    return rules if isinstance(rules, dict) else {}
+
+
+def _session_day(session):
+    if session is None:
+        return None
+    if isinstance(session, datetime):
+        return session.date()
+    if isinstance(session, date):
+        return session
+    return date.fromisoformat(str(session)[:10])
+
+
+def _before_sizing(rules, session):
+    """True when this session still uses the prior risk fields."""
+    day = _session_day(session)
+    if day is None or not isinstance(rules, dict):
+        return False
+    raw = rules.get("sizingEffectiveFrom")
+    if not raw:
+        return False
+    try:
+        return day < date.fromisoformat(str(raw)[:10])
+    except ValueError:
+        return False
+
+
+def paper_risk_band(rules=None, session=None):
     """Minimum and maximum risk percent for a new paper order.
 
-    The minimum defaults to 25% of equity. The maximum defaults to 50%.
-    A single riskPerTradePct is the minimum when the explicit minimum is absent.
+    The percent is read from the ledger rules. From sizingEffectiveFrom, that
+    is minRiskPerTradePct / maxRiskPerTradePct (or riskPerTradePct when the
+    minimum is absent). An earlier session reads the prior fields. A missing
+    percent is 0, so the order sizes to no shares instead of a hardcoded band.
     """
-    rules = rules if isinstance(rules, dict) else {}
-    minimum = _pct_decimal(rules.get("minRiskPerTradePct"), None)
+    if not isinstance(rules, dict):
+        rules = _stored_rules()
+    if _before_sizing(rules, session):
+        minimum = _pct_decimal(rules.get("priorMinRiskPerTradePct"), None)
+        if minimum is None:
+            minimum = _pct_decimal(rules.get("priorRiskPerTradePct"), None)
+        maximum = _pct_decimal(rules.get("priorMaxRiskPerTradePct"), None)
+    else:
+        minimum = _pct_decimal(rules.get("minRiskPerTradePct"), None)
+        if minimum is None:
+            minimum = _pct_decimal(rules.get("riskPerTradePct"), None)
+        maximum = _pct_decimal(rules.get("maxRiskPerTradePct"), None)
     if minimum is None:
-        minimum = _pct_decimal(rules.get("riskPerTradePct"), MIN_RISK_PCT)
-    maximum = _pct_decimal(rules.get("maxRiskPerTradePct"), MAX_RISK_PCT)
+        minimum = Decimal(0)
+    if maximum is None:
+        maximum = minimum
     if maximum < minimum:
         maximum = minimum
     if minimum > 100:
@@ -853,16 +900,18 @@ def swing_strength(score):
     return (value - SCORE_FLOOR) / (SCORE_CEILING - SCORE_FLOOR)
 
 
-def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=None, max_pct=None):
-    """Share count for a new paper order. Does not read or write the ledger.
+def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=None, max_pct=None, rules=None, session=None):
+    """Share count for a new paper order. Does not write the ledger.
 
-    Risk dollars are equity times a percent between the minimum and the maximum.
-    strength 0 uses the minimum and strength 1 uses the maximum. Shares are
-    floor(risk dollars / (entry - stop)). Available cash and 100% of equity
-    then cap the count. Cash above equity cannot lever the book.
+    Risk dollars are equity times the percent on the ledger rules. When the
+    minimum and maximum are equal, strength does not change the size. Shares
+    are floor(risk dollars / (entry - stop)). Available cash and 100% of
+    equity then cap the count. Cash above equity cannot lever the book.
+    Pass session to use the prior percent on dates before sizingEffectiveFrom.
     """
-    minimum = MIN_RISK_PCT if min_pct is None else _pct_decimal(min_pct, MIN_RISK_PCT)
-    maximum = MAX_RISK_PCT if max_pct is None else _pct_decimal(max_pct, MAX_RISK_PCT)
+    stored_min, stored_max = paper_risk_band(rules, session)
+    minimum = stored_min if min_pct is None else _pct_decimal(min_pct, stored_min)
+    maximum = stored_max if max_pct is None else _pct_decimal(max_pct, stored_max)
     if maximum < minimum:
         maximum = minimum
     if minimum > 100:
@@ -928,7 +977,9 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
 def size_reason(sized):
     """One line for a newly sized paper order."""
     if not sized.get("shares"):
-        return "No shares. One share would use more risk budget or more cash than this paper book allows."
+        if sized.get("cappedByCash"):
+            return "No shares. One share would cost more than the available cash. Cash only, no leverage."
+        return "No shares. The risk budget does not buy one share at this stop distance."
     text = (
         "Paper size. Target risk "
         + _plain_pct(sized.get("riskTargetPct"))

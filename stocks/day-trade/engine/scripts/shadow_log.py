@@ -8,7 +8,7 @@ the live book's per-side rate. A reclaim is settled on bars after the signal
 bar, because the stop is that bar's own extreme. This file does not place
 orders, does not change a live threshold, and does not promote a variant.
 """
-import json, math, os, sys
+import json, os, sys
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -233,7 +233,7 @@ def _regime_block(side, trigger, bar_index, bars, spy_bars, spy, name):
     return None
 
 
-def _risk_block(side, entry, stop, equity):
+def _risk_block(side, entry, stop, equity, policy):
     risk = (entry - stop) if side == "long" else (stop - entry)
     if risk <= 0:
         return "gap through stop at entry"
@@ -241,12 +241,9 @@ def _risk_block(side, entry, stop, equity):
         return "gap through stop at entry"
     if risk / entry > R["max_stop_pct"]:
         return "skipped: too wide (stop %.2f%% of price > 2.50%%)" % (100 * risk / entry)
-    qty = math.floor(equity * R["risk_pct"] / risk)
-    bp = equity * R["bp_multiple"]
-    if entry > 0:
-        qty = min(qty, math.floor(bp / entry))
+    qty, why = D.size_position(equity, entry, risk, equity, 0, policy)
     if qty < 1:
-        return "skipped: size rounds to 0 shares"
+        return why or "skipped: size rounds to 0 shares"
     return None
 
 
@@ -266,7 +263,7 @@ def _setup(bars):
     return None
 
 
-def _classify(signal, bars, spy_bars, spy, name, equity, open_count, trade_count, halted, when):
+def _classify(signal, bars, spy_bars, spy, name, equity, open_count, trade_count, halted, when, policy):
     side, _setup_name, index, trigger, stop, early = signal
     if early:
         return early
@@ -281,7 +278,7 @@ def _classify(signal, bars, spy_bars, spy, name, equity, open_count, trade_count
     if regime:
         return "regime", regime
     entry = _entry_price(side, trigger, bars[index])
-    risk = _risk_block(side, entry, stop, equity)
+    risk = _risk_block(side, entry, stop, equity, policy)
     if risk:
         kind = "risk_cap" if risk.startswith("skipped:") else "risk_cap"
         return kind, risk
@@ -293,6 +290,7 @@ def measure_day(day, bars_by_symbol, names, screened, trades, spy, equity, halt_
     rows = []
     spy_bars = bars_by_symbol.get("SPY") or []
     equity = equity if isinstance(equity, (int, float)) and equity > 0 else 1000.0
+    policy = D.sizing_policy(D.load_json(D.LEDGER) or {}, str(day)[:10])
     seen = set()
 
     def add(symbol, side, variant, reason, entry, stop, bars, index):
@@ -340,7 +338,7 @@ def measure_day(day, bars_by_symbol, names, screened, trades, spy, equity, halt_
         side, _setup_name, index, trigger, stop, _early = signal
         open_until = [moment for moment in open_until if moment > when]
         variant, reason = _classify(
-            signal, bars, spy_bars, spy, name, equity, len(open_until), trade_count, bool(halt_at), halt_at,
+            signal, bars, spy_bars, spy, name, equity, len(open_until), trade_count, bool(halt_at), halt_at, policy,
         )
         entry = _entry_price(side, trigger, bars[index])
         if variant:

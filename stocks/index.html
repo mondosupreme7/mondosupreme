@@ -98,7 +98,7 @@
    <li id="rule-3">Avoid holding through earnings.</li>
    <li id="rule-4">Plan your entry, stop, and target before you buy.</li>
    <li id="rule-5">Take only trades with at least 2:1 reward-to-risk.</li>
-   <li id="rule-6">Each paper trade risks 25% or more of the paper book, sized by the stop distance and capped by cash.</li>
+   <li id="rule-6">From the 2026-12-11 open, each new paper trade risks 0.5% of equity, sized by the stop distance and capped by available cash. Cash only.</li>
    <li id="rule-7">Always use a stop and never lower it.</li>
    <li id="rule-8">Take partial profits and trail the rest.</li>
    <li id="rule-9">Exit if the trade stalls for 5–10 days.</li>
@@ -150,7 +150,7 @@
   <div id="sizeHelper" class="size-helper" hidden>
    <label for="accountSize">Paper equity (USD)</label>
    <input id="accountSize" name="accountSize" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="sizeHelp">
-   <p id="sizeHelp" class="size-help">Share count from the planned entry to the stop. Each trade risks 25% or more of this paper equity, up to 50% for the strongest setup, then capped by cash. A sketch, not a recommendation.</p>
+   <p id="sizeHelp" class="size-help">Share count from the planned entry to the stop. From the 2026-12-11 open, each trade risks 0.5% of this paper equity, then capped by available cash. Cash only. A sketch, not a recommendation.</p>
    <p id="sizeOut" class="size-out" aria-live="polite"></p>
   </div>
   <div id="detailFacts" class="detail-facts"></div>
@@ -190,7 +190,7 @@
 <script src="/board/config.js"></script>
 <script src="swot.js?v=4"></script>
 <script src="stocks.js?v=32"></script>
-<script src="paper/paper.js?v=23"></script>
+<script src="paper/paper.js?v=24"></script>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
