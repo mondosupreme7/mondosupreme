@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-08T23:31:45Z",
+ "fetchedAt": "2026-12-10T02:59:15Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,62 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "uGHH5HK4Qe0",
+   "title": "‘Avengers: Doomsday’ Co-Stars Anthony Mackie and Simu Liu: The Pizza Interview | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-09",
+   "thumbnail": "https://i.ytimg.com/vi/uGHH5HK4Qe0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=uGHH5HK4Qe0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Want to make your own pizza at home? Here’s a free recipe:  Anthony Mackie and Simu Liu came by the New York Times kitchen studio to take on the Pizza Interview. Watch the co-stars go head-to-head for the better pie, while chatting about superhero diets, muscle suits and “Avengers: Doomsday.” ------------------------------------------ Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBO"
+  },
+  {
+   "videoId": "iKHJleDiVd0",
+   "title": "Two French Hens | Holiday Game Hens for 2 | Food Wishes",
+   "channel": "Food Wishes",
+   "handle": "foodwishes",
+   "published": "2026-12-09",
+   "thumbnail": "https://i.ytimg.com/vi/iKHJleDiVd0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=iKHJleDiVd0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "This gorgeous Two French Hens recipe is perfect for a holiday celebration, yet the method is simple enough to work just as well for a casual weeknight dinner. Besides learning how to roast Cornish game hens, you’ll see how to make one of my favorite pan sauces of all time. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about Two French Hens, follow this link:  You can also find more of Chef John’s content on Allrecipes:"
+  },
+  {
+   "videoId": "8tcr54wRACQ",
+   "title": "This Crispy Beef Is a Take-Out Killer",
+   "channel": "NOT ANOTHER COOKING SHOW",
+   "handle": "notanothercookingshow",
+   "published": "2026-12-09",
+   "thumbnail": "https://i.ytimg.com/vi/8tcr54wRACQ/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=8tcr54wRACQ",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download Cash App Today:  #CashAppPartner #ad Szechuan crispy shredded beef, double-fried until golden and crunchy, then tossed in a sticky, sweet, tangy, and spicy Chinese takeout-style sauce. There's one dish my family orders every time we get takeout from Haiku, and it's this crispy shredded beef. The interesting thing? It breaks one of the most fundamental rules of cooking beef. Instead of cutting against the grain, we're cutting with it to create a completely different texture. We're using a Chinese velveting technique to tenderize the beef, double-frying it until incredibly crispy, then "
+  },
+  {
+   "videoId": "-3fsWrqPd_E",
+   "title": "The Most Useful Kitchen Equipment That’s Under $15 | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-09",
+   "thumbnail": "https://i.ytimg.com/vi/-3fsWrqPd_E/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=-3fsWrqPd_E",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "If you're ready to upgrade your kitchen without breaking the bank, Lisa McManus and Hannah Crowley have four items to share that will make a big impact on a small budget. They share how the Amco Swing-A-Way Jar Opener effortlessly grips stubborn lids, how the commercial-grade Nordic Ware Quarter Sheet Pan maximizes toaster oven cooking, why the $7 Victorinox Paring Knife outperforms $100 blades, and how the $11 Ozeri Digital Kitchen Scale delivers pinpoint baking accuracy. The ATK Reviews Guide to the Best Kitchen Gear Under $15: Discover more recipes through the America’s Test Kitchen App:  G"
+  },
   {
    "videoId": "UVX0xIEk0Fs",
    "title": "The Cookie My Family Has Made Every Christmas for Decades",
@@ -266,7 +322,7 @@
   },
   {
    "videoId": "vpiTrsUOXfM",
-   "title": "Why I Cook My Whole Chicken Under a Heavy Pan",
+   "title": "The Whole Chicken for People Who Love Rotisserie Chicken",
    "channel": "Sip and Feast",
    "handle": "sipandfeast",
    "published": "2026-12-03",
@@ -1759,74 +1815,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Texas-style smoked turkey breast, cooked like a brisket for juicy, tender meat, a smoky crust, and rich homemade turkey gravy. Every Thanksgiving, it's the same problem. Dry turkey. The trouble with cooking a whole bird is that the white meat and dark meat need completely different treatment. So this year, we're borrowing a technique straight from Texas barbecue and giving turkey breast the brisket treatment. We're starting with a simple brine, building a peppery, smoky crust, then wrapping the turkey with butter and honey to keep it juicy and tender. And we're not wasting the skin. Instead, w"
-  },
-  {
-   "videoId": "7rUMbOTh10g",
-   "title": "Butter Pecan Cake!",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-11",
-   "thumbnail": "https://i.ytimg.com/vi/7rUMbOTh10g/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=7rUMbOTh10g",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
-  },
-  {
-   "videoId": "20u-eQneOjo",
-   "title": "Want More Beans in Your Diet? Try this Bean Bourguignon | America’s Test Kitchen",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-11",
-   "thumbnail": "https://i.ytimg.com/vi/20u-eQneOjo/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=20u-eQneOjo",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "If you're looking to incorporate more beans into your meals, you must try this hearty bean bourguignon. Lawman Johnson shows Julia Collin Davison how to transform the iconic French stew into an umami-packed vegetarian bean bourguignon. Simmered in red wine with aromatics, this rich, velvety stew is served over warm, buttery polenta for an unforgettable holiday or weeknight meal. Bean Bourguignon Recipe:  Discover more recipes through the America’s Test Kitchen App:  Get exclusive access to every recipe, review, and more via our homepage:  Buy The Complete Cook's Country TV Show Cookbook, Seaso"
-  },
-  {
-   "videoId": "vQsoKPowRFY",
-   "title": "How to Cook a Turkey",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-10",
-   "thumbnail": "https://i.ytimg.com/vi/vQsoKPowRFY/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=vQsoKPowRFY",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "My easy guide walks you through how to cook a turkey that’s golden, juicy, and ready in just a few hours. Roasting a whole turkey on Thanksgiving for the past 20+ years has taught me valuable lessons about how to roast the most flavorful, juiciest turkey. It all comes down to one very simple technique— rubbing seasoned butter all over the turkey and under the skin. It will produce the most golden, crispy skin and the juiciest meat that is packed with flavor. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
-  },
-  {
-   "videoId": "uUBl2BWHrrY",
-   "title": "This One-Pan Spinach Mushroom Chicken Was Made For Busy Weeknights",
-   "channel": "Sip and Feast",
-   "handle": "sipandfeast",
-   "published": "2026-11-10",
-   "thumbnail": "https://i.ytimg.com/vi/uUBl2BWHrrY/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=uUBl2BWHrrY",
-   "ingredients": [
-    "2 pounds (454g) thin sliced chicken cutlets pounded flat",
-    "1/2 cup (65g) flour for dredging only",
-    "1/4 cup (60ml) olive oil",
-    "1 pound (454g) cremini mushrooms sliced",
-    "5 cloves garlic sliced",
-    "3/4 pound (340g) baby spinach",
-    "1 cup (240ml) low sodium chicken stock",
-    "3/4 cup (180ml) dry white wine",
-    "3 tablespoons (42g) cubed butter",
-    "1 tablespoon (8g) cornstarch",
-    "1 tablespoon (15ml) water"
-   ],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making One Pan Spinach Garlic Mushroom Chicken. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  Winco 14” stainless steel fry pan:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS 2 pounds (454g) thin sliced chicken cutlets poun"
   }
  ]
 }
