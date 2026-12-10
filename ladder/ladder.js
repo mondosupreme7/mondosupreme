@@ -132,7 +132,8 @@
     if (state.last !== today) state.streak = state.last === prev ? state.streak + 1 : 1;
     state.last = today;
     day().status = 'solved';
-    say(steps() === par ? 'On par.' : 'Solved in ' + steps() + ' steps. Par is ' + par + '.');
+    var h = day().hints ? ' ' + day().hints + (day().hints === 1 ? ' hint' : ' hints') + ' used.' : '';
+    say((steps() === par ? 'On par.' : 'Solved in ' + steps() + ' steps. Par is ' + par + '.') + h);
   }
   function playLetter(ch) {
     if (done()) return;
