@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:32:06Z",
+ "updated": "2026-12-10T10:50:23Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 7
+   "count": 6
   },
   {
    "name": "City of Titusville",
@@ -53,13 +53,13 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 15
+   "count": 19
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 31
+   "count": 34
   },
   {
    "name": "Launch Library 2",
@@ -126,34 +126,6 @@
    "kind": "event"
   },
   {
-   "id": "8b0e8a9cc02909ed",
-   "title": "Odyssey of the Seas in port",
-   "start": "2026-12-08T18:00:00Z",
-   "end": "2026-12-09T01:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "ef731064a1b1c038",
-   "title": "Disney Fantasy in port",
-   "start": "2026-12-09T11:00:00Z",
-   "end": "2026-12-09T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
    "id": "e25f9e208f6b2938",
    "title": "Norwegian Getaway in port",
    "start": "2026-12-09T22:00:00Z",
@@ -166,20 +138,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "0fac2c96a453bf69",
-   "title": "Titusville Environmental Commission (Cancelled)",
-   "start": "2026-12-09T22:30:00Z",
-   "end": "2026-12-10T04:59:59Z",
-   "town": "Titusville",
-   "venue": "- 555 South Washington Avenue 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=3123",
-   "description": "https://www.titusville.com/calendar.aspx?EID=3123",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "bedcd94c7cb9f2b2",
@@ -950,6 +908,132 @@
    "source": "Launch Library 2",
    "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
    "kind": "launch"
+  },
+  {
+   "id": "91f661b2830f9fbb",
+   "title": "Disney Treasure in port",
+   "start": "2026-12-19T11:00:00Z",
+   "end": "2026-12-19T22:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "d79aa26edc2df434",
+   "title": "Harmony of the Seas in port",
+   "start": "2026-12-19T11:00:00Z",
+   "end": "2026-12-19T21:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "4f6d03a23e960e64",
+   "title": "Carnival Mardi Gras in port",
+   "start": "2026-12-19T11:00:00Z",
+   "end": "2026-12-19T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT3",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "d3fb60fa060fe03a",
+   "title": "Carnival Freedom in port",
+   "start": "2026-12-19T12:00:00Z",
+   "end": "2026-12-19T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "8adc3db23790cbbc",
+   "title": "Celebrity Apex in port",
+   "start": "2026-12-19T12:00:00Z",
+   "end": "2026-12-19T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "26f088832c93cf1a",
+   "title": "Run Run Santa 1 Mile",
+   "start": "2026-12-19T12:30:00Z",
+   "end": "2026-12-19T14:00:00Z",
+   "town": "Melbourne",
+   "venue": "CALVARY CHAPEL MELBOURNE \u2013 VIERA CAMPUS, 2852 Fellowship Pl, Melbourne, FL, 32940",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/run-run-santa-1-mile-2/",
+   "description": "Be a part of the Space Coast\u2019s Merriest One Mile Race on Sunday, December 20, 2026 in Viera! Run Run Santa 1 Mile is an all-Santa event with participants racing in our Florida-style Santa suit which is included with every registration. The race features a fast, festive 1 mile course that is perfect for everyone- from elite runners to families looking to celebrate the holidays together. Run Run San",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
+  },
+  {
+   "id": "90e97277a326f91e",
+   "title": "Jolly Days at Brevard Zoo",
+   "start": "2026-12-19T15:00:00Z",
+   "end": "2026-12-23T20:00:00Z",
+   "town": "Melbourne",
+   "venue": "BREVARD ZOO, 8225 N. Wickham Rd, Melbourne, FL, 32935, United States",
+   "category": "Family",
+   "url": "https://www.visitspacecoast.com/event/jolly-days-brevard-zoo/",
+   "description": "Put on your jingle bells and head to the Zoo for a flurry of festive fun! Meet Santa & Mrs. Claus, enjoy a blizzard of activities and music, and watch the animals \u201cunwrap\u201d holiday treats! Jolly Days activities are included with daytime Zoo admission.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
+  },
+  {
+   "id": "fb904f4ecbd672e7",
+   "title": "Cocoa Village Saturday Art Market",
+   "start": "2026-12-19T16:00:00Z",
+   "end": "2026-12-19T22:00:00Z",
+   "town": "Cocoa",
+   "venue": "MYRT THARPE SQUARE, 12 Stone St, Cocoa, FL, 32922",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/cocoa-village-saturday-art-market-2/2026-12-19/",
+   "description": "Enjoy this weekly Saturday Cocoa Village Art Market in the heart of Cocoa Village with an array of artisans. Come browse and shop original local artwork by area artists! Spend the day in Cocoa Village also visiting the many shops and eateries.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
+  },
+  {
+   "id": "53fac73602e49ca2",
+   "title": "Downtown Melbourne Holiday Art & Wine Walk",
+   "start": "2026-12-19T21:00:00Z",
+   "end": "2026-12-20T01:00:00Z",
+   "town": "Melbourne",
+   "venue": "Downtown Melbourne, E New Haven Avenue, Melbourne, FL, 32901, United States",
+   "category": "Arts",
+   "url": "https://www.visitspacecoast.com/event/downtown-melbourne-holiday-art-wine-walk/",
+   "description": "Sip, shop & discover local art! Enjoy complimentary wine and light bites as you browse participating shops and galleries, meet local artists, watch live painting, and find one-of-a-kind gifts. Candlelight shopping until 8pm. 21+ to sip.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
   }
  ]
 }
