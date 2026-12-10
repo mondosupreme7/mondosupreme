@@ -1,0 +1,605 @@
+{
+ "window": "dev",
+ "sessions": 269,
+ "quarters": [
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2"
+ ],
+ "preregSha256": "85668736f5d17835e40a2ac7fba8a59004c20ed92c52f419221d832769ff86a0",
+ "simSha256": "b2bea97e8ee1fa2461e8dc32ea265f797c7ae2cb6055d74949b368b5a81c7c35",
+ "variants": {
+  "G1_gap_up_fade_short": {
+   "cost5bp": {
+    "n": 8870,
+    "winPct": 49.4,
+    "avgWinR": 0.936,
+    "avgLossR": -0.697,
+    "expR": 0.1416,
+    "ci95": [
+     -0.0312,
+     0.3828
+    ],
+    "tradeDays": 269,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 249,
+      "expR": 0.1147
+     },
+     "2024Q3": {
+      "n": 1423,
+      "expR": 0.0115
+     },
+     "2024Q4": {
+      "n": 1726,
+      "expR": -0.0571
+     },
+     "2025Q1": {
+      "n": 1898,
+      "expR": 0.0679
+     },
+     "2025Q2": {
+      "n": 3574,
+      "expR": 0.3305
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 6724,
+      "expR": 0.51
+     },
+     "stop": {
+      "n": 2146,
+      "expR": -1.013
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 8870,
+    "winPct": 48.2,
+    "avgWinR": 0.923,
+    "avgLossR": -0.701,
+    "expR": 0.1156,
+    "ci95": [
+     -0.0564,
+     0.3554
+    ],
+    "tradeDays": 269,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 249,
+      "expR": 0.089
+     },
+     "2024Q3": {
+      "n": 1423,
+      "expR": -0.013
+     },
+     "2024Q4": {
+      "n": 1726,
+      "expR": -0.0808
+     },
+     "2025Q1": {
+      "n": 1898,
+      "expR": 0.0427
+     },
+     "2025Q2": {
+      "n": 3574,
+      "expR": 0.3022
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 6724,
+      "expR": 0.48
+     },
+     "stop": {
+      "n": 2146,
+      "expR": -1.025
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "True",
+     "positive quarters 4/5 (most)": true
+    },
+    "positiveQuarters": "4/5",
+    "PASS": false
+   }
+  },
+  "G2_gap_down_fade_long": {
+   "cost5bp": {
+    "n": 8964,
+    "winPct": 45.2,
+    "avgWinR": 0.954,
+    "avgLossR": -0.788,
+    "expR": 0.0284,
+    "ci95": [
+     -0.2102,
+     0.2816
+    ],
+    "tradeDays": 265,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 154,
+      "expR": -0.3191
+     },
+     "2024Q3": {
+      "n": 1572,
+      "expR": 0.2577
+     },
+     "2024Q4": {
+      "n": 1132,
+      "expR": -0.0142
+     },
+     "2025Q1": {
+      "n": 2053,
+      "expR": -0.0219
+     },
+     "2025Q2": {
+      "n": 4053,
+      "expR": -0.01
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 6035,
+      "expR": 0.533
+     },
+     "stop": {
+      "n": 2929,
+      "expR": -1.012
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 8964,
+    "winPct": 44.4,
+    "avgWinR": 0.934,
+    "avgLossR": -0.792,
+    "expR": 0.0036,
+    "ci95": [
+     -0.2378,
+     0.2481
+    ],
+    "tradeDays": 265,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 154,
+      "expR": -0.3394
+     },
+     "2024Q3": {
+      "n": 1572,
+      "expR": 0.23
+     },
+     "2024Q4": {
+      "n": 1132,
+      "expR": -0.0384
+     },
+     "2025Q1": {
+      "n": 2053,
+      "expR": -0.046
+     },
+     "2025Q2": {
+      "n": 4053,
+      "expR": -0.0343
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 6035,
+      "expR": 0.502
+     },
+     "stop": {
+      "n": 2929,
+      "expR": -1.023
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "True",
+     "positive quarters 1/5 (most)": false
+    },
+    "positiveQuarters": "1/5",
+    "PASS": false
+   }
+  },
+  "G3_gap_continuation": {
+   "cost5bp": {
+    "n": 17834,
+    "winPct": 38.3,
+    "avgWinR": 0.897,
+    "avgLossR": -0.749,
+    "expR": -0.0864,
+    "ci95": [
+     -0.231,
+     0.0566
+    ],
+    "tradeDays": 269,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 403,
+      "expR": -0.0533
+     },
+     "2024Q3": {
+      "n": 2995,
+      "expR": -0.1451
+     },
+     "2024Q4": {
+      "n": 2858,
+      "expR": -0.0043
+     },
+     "2025Q1": {
+      "n": 3951,
+      "expR": -0.0288
+     },
+     "2025Q2": {
+      "n": 7627,
+      "expR": -0.1257
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 11812,
+      "expR": 0.386
+     },
+     "stop": {
+      "n": 6022,
+      "expR": -1.012
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 17834,
+    "winPct": 37.2,
+    "avgWinR": 0.886,
+    "avgLossR": -0.752,
+    "expR": -0.1097,
+    "ci95": [
+     -0.256,
+     0.0333
+    ],
+    "tradeDays": 269,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 403,
+      "expR": -0.077
+     },
+     "2024Q3": {
+      "n": 2995,
+      "expR": -0.1678
+     },
+     "2024Q4": {
+      "n": 2858,
+      "expR": -0.0286
+     },
+     "2025Q1": {
+      "n": 3951,
+      "expR": -0.0528
+     },
+     "2025Q2": {
+      "n": 7627,
+      "expR": -0.1485
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 11812,
+      "expR": 0.357
+     },
+     "stop": {
+      "n": 6022,
+      "expR": -1.024
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 0/5 (most)": false
+    },
+    "positiveQuarters": "0/5",
+    "PASS": false
+   }
+  },
+  "G4_gap_up_fade_short_riskoff": {
+   "cost5bp": {
+    "n": 3218,
+    "winPct": 59.7,
+    "avgWinR": 0.963,
+    "avgLossR": -0.633,
+    "expR": 0.3496,
+    "ci95": [
+     -0.0968,
+     0.8861
+    ],
+    "tradeDays": 42,
+    "byQuarter": {
+     "2025Q1": {
+      "n": 394,
+      "expR": -0.1623
+     },
+     "2025Q2": {
+      "n": 2824,
+      "expR": 0.421
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 2689,
+      "expR": 0.618
+     },
+     "stop": {
+      "n": 529,
+      "expR": -1.013
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 3218,
+    "winPct": 58.2,
+    "avgWinR": 0.95,
+    "avgLossR": -0.636,
+    "expR": 0.3211,
+    "ci95": [
+     -0.1195,
+     0.8433
+    ],
+    "tradeDays": 42,
+    "byQuarter": {
+     "2025Q1": {
+      "n": 394,
+      "expR": -0.1848
+     },
+     "2025Q2": {
+      "n": 2824,
+      "expR": 0.3917
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 2689,
+      "expR": 0.586
+     },
+     "stop": {
+      "n": 529,
+      "expR": -1.025
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "True",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "True",
+     "positive quarters 1/5 (most)": false
+    },
+    "positiveQuarters": "1/5",
+    "PASS": false
+   }
+  },
+  "G5_gap_up_fade_short_riskon": {
+   "cost5bp": {
+    "n": 5652,
+    "winPct": 43.5,
+    "avgWinR": 0.915,
+    "avgLossR": -0.722,
+    "expR": 0.0232,
+    "ci95": [
+     -0.0544,
+     0.1117
+    ],
+    "tradeDays": 227,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 249,
+      "expR": 0.1147
+     },
+     "2024Q3": {
+      "n": 1423,
+      "expR": 0.0115
+     },
+     "2024Q4": {
+      "n": 1726,
+      "expR": -0.0571
+     },
+     "2025Q1": {
+      "n": 1504,
+      "expR": 0.1282
+     },
+     "2025Q2": {
+      "n": 750,
+      "expR": -0.0104
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 4035,
+      "expR": 0.438
+     },
+     "stop": {
+      "n": 1617,
+      "expR": -1.013
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 5652,
+    "winPct": 42.5,
+    "avgWinR": 0.901,
+    "avgLossR": -0.727,
+    "expR": -0.0014,
+    "ci95": [
+     -0.0773,
+     0.0859
+    ],
+    "tradeDays": 227,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 249,
+      "expR": 0.089
+     },
+     "2024Q3": {
+      "n": 1423,
+      "expR": -0.013
+     },
+     "2024Q4": {
+      "n": 1726,
+      "expR": -0.0808
+     },
+     "2025Q1": {
+      "n": 1504,
+      "expR": 0.1023
+     },
+     "2025Q2": {
+      "n": 750,
+      "expR": -0.0347
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 4035,
+      "expR": 0.409
+     },
+     "stop": {
+      "n": 1617,
+      "expR": -1.025
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "False",
+     "positive quarters 3/5 (most)": true
+    },
+    "positiveQuarters": "3/5",
+    "PASS": false
+   }
+  },
+  "G6_gap_down_long_5session": {
+   "cost5bp": {
+    "n": 8964,
+    "winPct": 34.4,
+    "avgWinR": 2.105,
+    "avgLossR": -1.061,
+    "expR": 0.0356,
+    "ci95": [
+     -0.4165,
+     0.52
+    ],
+    "tradeDays": 265,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 154,
+      "expR": -0.2437
+     },
+     "2024Q3": {
+      "n": 1572,
+      "expR": 0.4714
+     },
+     "2024Q4": {
+      "n": 1132,
+      "expR": -0.1703
+     },
+     "2025Q1": {
+      "n": 2053,
+      "expR": -0.1142
+     },
+     "2025Q2": {
+      "n": 4053,
+      "expR": 0.0106
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 3566,
+      "expR": 1.776
+     },
+     "stop": {
+      "n": 4464,
+      "expR": -1.012
+     },
+     "stop gap-through": {
+      "n": 934,
+      "expR": -1.601
+     }
+    }
+   },
+   "cost10bp": {
+    "n": 8964,
+    "winPct": 34.2,
+    "avgWinR": 2.061,
+    "avgLossR": -1.07,
+    "expR": 0.0108,
+    "ci95": [
+     -0.4437,
+     0.4919
+    ],
+    "tradeDays": 265,
+    "byQuarter": {
+     "2024Q2": {
+      "n": 154,
+      "expR": -0.2651
+     },
+     "2024Q3": {
+      "n": 1572,
+      "expR": 0.441
+     },
+     "2024Q4": {
+      "n": 1132,
+      "expR": -0.1925
+     },
+     "2025Q1": {
+      "n": 2053,
+      "expR": -0.1371
+     },
+     "2025Q2": {
+      "n": 4053,
+      "expR": -0.0139
+     }
+    },
+    "byExit": {
+     "close": {
+      "n": 3566,
+      "expR": 1.729
+     },
+     "stop": {
+      "n": 4464,
+      "expR": -1.023
+     },
+     "stop gap-through": {
+      "n": 934,
+      "expR": -1.606
+     }
+    }
+   },
+   "passBar": {
+    "checks": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": "False",
+     "CI low>0 @0.05%": false,
+     "expR>0 @0.10%": "True",
+     "positive quarters 2/5 (most)": false
+    },
+    "positiveQuarters": "2/5",
+    "PASS": false
+   }
+  }
+ }
+}
