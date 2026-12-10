@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-10T10:50:37-05:00",
+ "generatedAt": "2026-12-10T12:30:31-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
  "rulesVersion": "1.1",
  "rulesSummary": [
@@ -18,25 +18,25 @@
   "currency": "USD"
  },
  "balances": {
-  "cash": 946.23,
-  "equity": 946.23,
+  "cash": 926.56,
+  "equity": 926.56,
   "openNotional": 0,
   "buyingPowerMultiple": 4.0,
-  "buyingPower": 3784.92,
-  "versusStartUsd": -53.77,
-  "versusStartPct": -5.38,
-  "asOf": "2026-12-10T10:50:37-05:00",
-  "asOfEt": "2026-12-10 10:50 AM ET"
+  "buyingPower": 3706.24,
+  "versusStartUsd": -73.44,
+  "versusStartPct": -7.34,
+  "asOf": "2026-12-10T12:30:31-05:00",
+  "asOfEt": "2026-12-10 12:30 PM ET"
  },
  "today": {
   "date": "2026-12-10",
-  "trades": 0,
+  "trades": 1,
   "wins": 0,
-  "losses": 0,
-  "realizedPnl": 0.0,
+  "losses": 1,
+  "realizedPnl": -19.67,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-10 10:49 AM ET",
+  "lastProcessedBarEt": "2026-12-10 12:29 PM ET",
   "blocked": [
    {
     "key": "BIRK:ORB:skipped: OR width 5.23% outside 0.30-2.50%",
@@ -105,6 +105,34 @@
     "key": "ADBE:VWAP reclaim:longs blocked: SPY prior-day trend down",
     "at": "2026-12-10T10:45:00-05:00",
     "symbol": "ADBE",
+    "setup": "VWAP reclaim",
+    "reason": "longs blocked: SPY prior-day trend down"
+   },
+   {
+    "key": "XPEV:VWAP rejection:shorts blocked: under $10",
+    "at": "2026-12-10T10:50:00-05:00",
+    "symbol": "XPEV",
+    "setup": "VWAP rejection",
+    "reason": "shorts blocked: under $10"
+   },
+   {
+    "key": "UEC:VWAP reclaim:longs blocked: SPY prior-day trend down",
+    "at": "2026-12-10T11:35:00-05:00",
+    "symbol": "UEC",
+    "setup": "VWAP reclaim",
+    "reason": "longs blocked: SPY prior-day trend down"
+   },
+   {
+    "key": "SYM:VWAP reclaim:longs blocked: SPY prior-day trend down",
+    "at": "2026-12-10T11:55:00-05:00",
+    "symbol": "SYM",
+    "setup": "VWAP reclaim",
+    "reason": "longs blocked: SPY prior-day trend down"
+   },
+   {
+    "key": "FIG:VWAP reclaim:longs blocked: SPY prior-day trend down",
+    "at": "2026-12-10T11:56:00-05:00",
+    "symbol": "FIG",
     "setup": "VWAP reclaim",
     "reason": "longs blocked: SPY prior-day trend down"
    }
@@ -403,6 +431,35 @@
    "pnl": -20.82,
    "r": -1.08,
    "date": "2026-12-09"
+  },
+  {
+   "id": "dt-2026-12-10-ADBE-11",
+   "symbol": "ADBE",
+   "side": "short",
+   "setup": "VWAP rejection",
+   "qty": 17,
+   "trigger": 201.9,
+   "entry": 201.6741,
+   "stop": 202.73,
+   "plannedStop": 202.73,
+   "target": 199.5623,
+   "initialRiskPerShare": 1.0559,
+   "riskUsd": 17.95,
+   "plannedRiskUsd": 18.92,
+   "notional": 3428.46,
+   "entryTs": 1796919900,
+   "openedAt": "2026-12-10T11:25:00-05:00",
+   "openedEt": "2026-12-10 11:25 AM ET",
+   "beMoved": false,
+   "planned": true,
+   "spyVsVwap": -6.08,
+   "exit": 202.8314,
+   "exitAt": "2026-12-10T11:35:00-05:00",
+   "exitEt": "2026-12-10 11:35 AM ET",
+   "exitReason": "stop",
+   "pnl": -19.67,
+   "r": -1.1,
+   "date": "2026-12-10"
   }
  ],
  "dailyLog": [

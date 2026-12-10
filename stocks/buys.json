@@ -1,17 +1,29 @@
 {
-  "latestId": "dt-2026-12-09-SAIL-1",
+  "latestId": "dt-2026-12-10-ADBE-1",
   "latest": {
     "book": "day-trade",
-    "symbol": "SAIL",
+    "symbol": "ADBE",
     "side": "short",
-    "qty": 123,
-    "entry": 24.2529,
-    "stop": 24.41,
-    "target": 23.9386,
-    "at": "2026-12-09T17:21:00Z",
-    "atEt": "2026-12-09 12:21 ET"
+    "qty": 17,
+    "entry": 201.6741,
+    "stop": 202.73,
+    "target": 199.5623,
+    "at": "2026-12-10T16:25:00Z",
+    "atEt": "2026-12-10 11:25 ET"
   },
   "recent": [
+    {
+      "book": "day-trade",
+      "symbol": "ADBE",
+      "side": "short",
+      "qty": 17,
+      "entry": 201.6741,
+      "stop": 202.73,
+      "target": 199.5623,
+      "at": "2026-12-10T16:25:00Z",
+      "atEt": "2026-12-10 11:25 ET",
+      "id": "dt-2026-12-10-ADBE-1"
+    },
     {
       "book": "day-trade",
       "symbol": "SAIL",
