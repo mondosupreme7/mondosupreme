@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:24:44Z",
+ "updated": "2026-12-11T21:29:32Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,7 +53,7 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 18
+   "count": 19
   },
   {
    "name": "Canaveral Port Authority",
@@ -414,7 +414,7 @@
    "venue": "BREVARD ZOO, 8225 N. Wickham Rd, Melbourne, FL, 32935, United States",
    "category": "Family",
    "url": "https://www.visitspacecoast.com/event/kids-holiday-hangout/",
-   "description": "It\u2019s the most wonderful time of the year\u2026 to have a night off! While you enjoy a night out, drop your kids off at Brevard Zoo for an evening of up-close animal encounters, holiday-themed games, crafts, and a pizza dinner. Members: $34 Nonmembers: $40",
+   "description": "It\u2019s the most wonderful time of the year\u2026 to have a night off! While you enjoy a night out, drop your kids off at the Zoo for an evening of up-close animal encounters, holiday-themed games, crafts, and a pizza dinner.",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
@@ -933,6 +933,20 @@
    "category": "Family",
    "url": "https://www.visitspacecoast.com/event/jolly-days-brevard-zoo/",
    "description": "Put on your jingle bells and head to the Zoo for a flurry of festive fun! Meet Santa & Mrs. Claus, enjoy a blizzard of activities and music, and watch the animals \u201cunwrap\u201d holiday treats! Jolly Days activities are included with daytime Zoo admission.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
+  },
+  {
+   "id": "46730acaf67002e5",
+   "title": "Holiday Vintage Market At Lakeside Social",
+   "start": "2026-12-19T20:00:00Z",
+   "end": "2026-12-20T01:00:00Z",
+   "town": "Melbourne",
+   "venue": "Lakeside Social, 2431 Town Center Ave Building #2, Melbourne, FL, 32940, United States",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/holiday-vintage-market-at-lakeside-social/",
+   "description": "Shop vintage and Y2K clothing, jewelry, and more from local vendors at The Brevard Collective Holiday Market on Saturday, December 19, at Lakeside Social in Viera. Enjoy live music, food, and drinks. Free entry and Free Parking!",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
