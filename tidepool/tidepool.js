@@ -664,8 +664,10 @@
       nextBtn.textContent = run.level.id < LEVELS.length ? 'Next' : 'Levels';
       nextBtn.focus();
     } else {
-      setNote('Out of moves. Try another pool.');
-      say('Out of moves. Level ' + run.level.id + ' is still open.');
+      var short = run.level.target - metric();
+      var loss = 'Out of moves, ' + short + ' short. Try again.';
+      setNote(loss);
+      say(loss + ' Level ' + run.level.id + ' is still open.');
       retryBtn.focus();
     }
     updateHud();
