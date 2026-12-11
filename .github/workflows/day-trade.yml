@@ -1,5 +1,9 @@
 name: Paper day-trade book
 
+# Started on time by the Cloudflare Worker in workers/cron-dispatch/ (workflow_dispatch,
+# step auto). GitHub's own schedule below is only a late backup for the close review.
+# The older note about many UTC minutes no longer applies: those crons were removed.
+
 # Paper only. No broker and no orders. The paper step may read market-data
 # keys; it never places an order. The job simulates the $1,000
 # day-trade book and republishes stocks/day-trade/book.json.
@@ -40,29 +44,11 @@ on:
     paths:
       - stocks/.rerun/day-trade
   schedule:
-    # Premarket, before the 9:55 a.m. ET plan window closes.
-    - cron: '11 13 * * 1-5'
-    - cron: '41 13 * * 1-5'
-    - cron: '53 13 * * 1-5'
-    - cron: '17 14 * * 1-5'
-    - cron: '47 14 * * 1-5'
-    # Open and the 5-minute opening range, through 11:00 a.m. ET.
-    - cron: '53 14 * * 1-5'
-    - cron: '23 15 * * 1-5'
-    - cron: '53 15 * * 1-5'
-    # Later replay. 17:17 UTC is the early-close review in summer; 18:17 is that review in winter.
-    - cron: '17 17 * * 1-5'
-    - cron: '17 18 * * 1-5'
-    - cron: '19 19 * * 1-5'
-    # After the 4:00 p.m. close, inside the 4:05-4:45 p.m. ET review. Hour 20 is EDT; hour 21 is EST.
-    # 21:07 and 21:22 stay so the winter close that was already registered is still requested.
-    - cron: '11 20 * * 1-5'
+    # Backup only. The Cloudflare Worker in workers/cron-dispatch/ dispatches this
+    # workflow at exact New York times. These two stay as a late, idempotent safety
+    # net for the 4:05-4:45 p.m. ET review (20:29 UTC is EDT, 21:29 UTC is EST).
     - cron: '29 20 * * 1-5'
-    - cron: '43 20 * * 1-5'
-    - cron: '7,22 21 * * 1-5'
-    - cron: '11 21 * * 1-5'
     - cron: '29 21 * * 1-5'
-    - cron: '43 21 * * 1-5'
   workflow_dispatch:
     inputs:
       step:

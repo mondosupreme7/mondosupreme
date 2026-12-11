@@ -28,8 +28,10 @@ on:
       - scripts/test_swot.py
       - stocks/swot/**
   schedule:
-    - cron: '30 20 * * 1-5'
-    - cron: '30 21 * * 1-5'
+    # Backup only, 4:45 p.m. EST / 5:45 p.m. EDT, after the 4:30 p.m. ET settle time in
+    # both seasons. The Cloudflare Worker (workers/cron-dispatch/) dispatches at 4:35 p.m. ET;
+    # a second same-day run finds the mark already posted and adds nothing.
+    - cron: '45 21 * * 1-5'
   workflow_dispatch:
 
 permissions:
