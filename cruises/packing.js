@@ -68,8 +68,14 @@ function show(which) {
   const packing = which === 'pack';
   if (fleet) fleet.hidden = packing;
   if (pack) pack.hidden = !packing;
-  if (tabFleet) tabFleet.setAttribute('aria-selected', packing ? 'false' : 'true');
-  if (tabPack) tabPack.setAttribute('aria-selected', packing ? 'true' : 'false');
+  if (tabFleet) {
+    tabFleet.setAttribute('aria-selected', packing ? 'false' : 'true');
+    tabFleet.tabIndex = packing ? -1 : 0;
+  }
+  if (tabPack) {
+    tabPack.setAttribute('aria-selected', packing ? 'true' : 'false');
+    tabPack.tabIndex = packing ? 0 : -1;
+  }
   if (!packing) window.dispatchEvent(new Event('mondo-fleet-show'));
 }
 function init() {
@@ -78,6 +84,16 @@ function init() {
   if (!tabFleet || !tabPack) return;
   tabFleet.addEventListener('click', () => show('fleet'));
   tabPack.addEventListener('click', () => show('pack'));
+  const tabs = [tabFleet, tabPack];
+  tabs.forEach(tab => tab.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const index = tabs.indexOf(document.activeElement);
+    if (index < 0) return;
+    event.preventDefault();
+    const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus();
+    show(next === tabPack ? 'pack' : 'fleet');
+  }));
   const reset = document.getElementById('packReset');
   if (reset) reset.addEventListener('click', () => { save({ checks: {} }); paint(); });
   if (location.hash === '#packing') show('pack');
