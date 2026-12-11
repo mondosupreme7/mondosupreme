@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "timezone": "America/New_York",
-  "generatedAt": "2026-12-11T00:48:11-05:00",
+  "generatedAt": "2026-12-11T16:35:35-05:00",
   "disclaimer": "Paper only. Simulated money. Informational only, not financial advice.",
   "books": {
     "swing": {
@@ -20,7 +20,7 @@
         "profitFactor": null,
         "sharpe": null,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 21,
+        "sharpeSessions": 22,
         "status": "unproven",
         "maxDrawdownUsd": 0.0,
         "maxDrawdownPct": 0.0,
@@ -36,54 +36,10 @@
     "day-trade": {
       "reviewed": true,
       "equity": 926.56,
-      "dayPnlUsd": -19.67,
-      "tradesClosed": [
-        {
-          "symbol": "ADBE",
-          "side": "short",
-          "setup": "VWAP rejection",
-          "entry": 201.6741,
-          "exit": 202.8314,
-          "rMultiple": -1.1,
-          "pnlUsd": -19.67,
-          "exitReason": "stop"
-        }
-      ],
-      "ideas": [
-        {
-          "symbol": "SMDS",
-          "triggered": false
-        },
-        {
-          "symbol": "ADBE",
-          "triggered": true
-        },
-        {
-          "symbol": "SBSW",
-          "triggered": false
-        },
-        {
-          "symbol": "LIFE",
-          "triggered": false
-        },
-        {
-          "symbol": "HMY",
-          "triggered": false
-        },
-        {
-          "symbol": "WULF",
-          "triggered": false
-        },
-        {
-          "symbol": "IBIT",
-          "triggered": false
-        },
-        {
-          "symbol": "FIG",
-          "triggered": false
-        }
-      ],
-      "ideasSource": "stocks/day-trade/engine/plans/2026-12-10-preopen.md",
+      "dayPnlUsd": 0.0,
+      "tradesClosed": [],
+      "ideas": null,
+      "ideasSource": null,
       "processScore": 10,
       "riskMetrics": {
         "tradeCount": 11,
@@ -95,9 +51,9 @@
         "ciMethod": "day-clustered bootstrap, 2000 draws, seed 20261130; whole days redrawn",
         "clusterDays": 7,
         "profitFactor": 0.469,
-        "sharpe": -4.242,
+        "sharpe": -4.013,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 8,
+        "sharpeSessions": 9,
         "status": "unproven",
         "maxDrawdownUsd": 83.58,
         "maxDrawdownPct": 8.27,
@@ -135,11 +91,24 @@
       "dayPnlUsd": null,
       "tradesClosed": [],
       "openPositions": 0,
-      "asOf": "2026-12-10T21:15:59-05:00",
+      "asOf": "2026-12-11T09:58:11-05:00",
       "note": "The crypto sleeve records no trade or equity history, so day P&L is null."
     }
   },
   "recent": [
+    {
+      "date": "2026-12-11",
+      "swing": {
+        "equity": 1000.0,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      },
+      "day-trade": {
+        "equity": 926.56,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      }
+    },
     {
       "date": "2026-12-10",
       "swing": {
@@ -376,19 +345,6 @@
     },
     {
       "date": "2026-11-13",
-      "swing": {
-        "equity": 1000.0,
-        "dayPnlUsd": 0.0,
-        "trades": 0
-      },
-      "day-trade": {
-        "equity": null,
-        "dayPnlUsd": null,
-        "trades": 0
-      }
-    },
-    {
-      "date": "2026-11-12",
       "swing": {
         "equity": 1000.0,
         "dayPnlUsd": 0.0,
