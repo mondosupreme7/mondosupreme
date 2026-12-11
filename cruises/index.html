@@ -42,10 +42,10 @@
   <p>Last-known position of every Royal Caribbean International ship in service.</p>
  </div>
  <div class="cruise-tabs" role="tablist" aria-label="Cruise pages">
-  <button id="tabFleet" class="btn" type="button" aria-selected="true">Fleet &amp; Deals</button>
-  <button id="tabPack" class="btn" type="button" aria-selected="false">Port Canaveral Guide &amp; Packing</button>
+  <button id="tabFleet" class="btn" type="button" role="tab" aria-selected="true" aria-controls="fleetPane" tabindex="0">Fleet &amp; Deals</button>
+  <button id="tabPack" class="btn" type="button" role="tab" aria-selected="false" aria-controls="packPane" tabindex="-1">Port Canaveral Guide &amp; Packing</button>
  </div>
- <div id="fleetPane">
+ <div id="fleetPane" role="tabpanel" aria-labelledby="tabFleet">
  <div class="fleet-status">
   <p id="livePill" class="live-pill"><span class="live-dot" aria-hidden="true"></span><span id="liveStatus">Loading ship positions…</span></p>
   <button id="refresh" class="btn refresh-icon" type="button" aria-label="Refresh now"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
@@ -135,7 +135,7 @@
  <p id="none" class="empty" hidden>No ships match that search.</p>
  <section id="credits" class="credits"></section>
  </div>
- <section id="packPane" class="pack-pane" hidden>
+ <section id="packPane" class="pack-pane" role="tabpanel" aria-labelledby="tabPack" hidden>
   <p class="deals-kicker">Terminal 1 · Jetty Park · Packing</p>
   <h2>Port Canaveral Insider Guide &amp; Packing Checklist</h2>
   <div class="pack-guide">
@@ -152,7 +152,7 @@
 <footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme.com · Ship positions are not for navigation. · <a href="/privacy/">Privacy</a></div></footer>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="cruises.js?v=3"></script>
-<script src="packing.js"></script>
+<script src="packing.js?v=1"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/board/vendor/firebase/firebase-app-compat.js"></script>
