@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-11T10:30:36-05:00",
-    "asOfEt": "2026-12-11 10:30 AM ET"
+    "asOf": "2026-12-11T11:00:41-05:00",
+    "asOfEt": "2026-12-11 11:00 AM ET"
   },
   "day": {
     "date": "2026-12-11",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797002940,
-    "lastProcessedBarEt": "2026-12-11 10:29 AM ET",
+    "lastProcessedTs": 1797004744,
+    "lastProcessedBarEt": "2026-12-11 10:59 AM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -99,6 +99,20 @@
         "at": "2026-12-11T09:48:00-05:00",
         "symbol": "MGY",
         "setup": "ORB",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "PFG:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-11T10:41:00-05:00",
+        "symbol": "PFG",
+        "setup": "VWAP reclaim",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "MGY:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-11T10:45:00-05:00",
+        "symbol": "MGY",
+        "setup": "VWAP reclaim",
         "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
       }
     ]
