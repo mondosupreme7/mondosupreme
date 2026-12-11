@@ -120,6 +120,7 @@ def main():
     bal["versusStartUsd"] = round(bal["equity"] - L["account"]["startingEquity"], 2)
     bal["versusStartPct"] = round(100 * bal["versusStartUsd"] / L["account"]["startingEquity"], 2)
     bal["asOf"] = now.isoformat(timespec="seconds"); bal["asOfEt"] = now.strftime("%Y-%m-%d %-I:%M %p ET")
+    D.note_equity(L, bal["equity"], bal["asOf"])
     entry = dict(date=today.isoformat(), trades=len(trades), wins=wins, losses=losses, pnl=pnl,
                  pnlPct=round(100 * pnl / day["startEquity"], 2) if day["startEquity"] else 0, totalR=round(sum(rs), 2),
                  avgR=round(sum(rs) / len(rs), 2) if rs else None, equityStart=day["startEquity"], equityEnd=bal["equity"],
