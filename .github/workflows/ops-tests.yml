@@ -1,0 +1,35 @@
+name: Ops tests
+
+# Unit tests for the automation scripts under .github/scripts, plus a check that
+# the ops state files are valid JSON. Runs on pull requests that touch them.
+
+on:
+  pull_request:
+    paths:
+      - .github/scripts/**
+      - .github/workflows/auto-merge.yml
+      - .github/workflows/backyard-chef-detect.yml
+      - .github/workflows/ops-tests.yml
+      - ops/**
+      - recipes/collections/backyard-chef-index.json
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: |
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+
+      - name: State files are valid JSON
+        run: |
+          for f in ops/state/*.json; do python3 -m json.tool "$f" > /dev/null; done
