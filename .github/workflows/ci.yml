@@ -1,0 +1,39 @@
+name: CI gate
+
+# One required check for every pull request into main. The job name "ci-gate" is
+# the check name a ruleset or auto-merge looks for, so it never changes.
+# No path filters: a required check that never starts would block the PR forever.
+# Uses pull_request (not pull_request_target), so it runs the PR's own code with
+# a read-only token and no secrets.
+# The checks live in .github/scripts/ci_gate.py, which also runs locally:
+#   python3 .github/scripts/ci_gate.py
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-gate:
+    name: ci-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history so the PR base is available for the changed-path note.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run ci-gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/ci_gate.py
