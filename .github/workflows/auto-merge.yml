@@ -1,0 +1,76 @@
+name: Auto-merge team PRs
+
+# Squash-merges a non-draft PR from the owner account into main once every check
+# on its head commit has passed and GitHub says it is mergeable. A person still
+# merges anything that touches a guarded path; those PRs get the needs-director
+# label (see .github/scripts/auto_merge.py for the full list: swing-params.json,
+# any rules.md, .github/, ops/, workers/, stocks/.rerun/, and the game folders).
+#
+# Triggers
+#   pull_request_target  Runs the workflow file from main, so a PR cannot change
+#                        the guards that judge it. It never checks out or runs PR
+#                        code: it reads the PR through the API only. Fork PRs are
+#                        ignored by the script.
+#   workflow_run         Re-checks the PR when one of the PR-triggered workflows
+#                        finishes, in case the first job stopped waiting.
+#
+# A merge made with GITHUB_TOKEN does not start other workflows, so after each
+# merge the script dispatches pages.yml itself. Other push-path workflows (for
+# example a marker under stocks/.rerun/) are guarded for that reason.
+# The job name below is what the script ignores when it counts checks.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_run:
+    workflows:
+      - Paper day-trade book
+      - Settle paper book
+      - Refresh crypto watchlist
+      - Update oversold stock screener
+      - Validate plants.json
+      - Ops tests
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+
+jobs:
+  merge:
+    name: auto-merge
+    if: github.event_name == 'pull_request_target' || github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    # contents: merge and delete nothing else. pull-requests and issues: merge,
+    # label, comment. actions: dispatch pages.yml. checks and statuses: read results.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+      checks: read
+      statuses: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Checkout the guard script from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Decide and merge
+        run: |
+          if [ -n "$PR_NUMBER" ]; then
+            python3 .github/scripts/auto_merge.py --pr "$PR_NUMBER"
+          else
+            python3 .github/scripts/auto_merge.py --sha "$HEAD_SHA"
+          fi

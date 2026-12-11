@@ -1,0 +1,64 @@
+name: Detect new Backyard Chef uploads
+
+# Daily, about 8:30 a.m. New York time. Reads the channel's public RSS feed and
+# lists videos that are not in recipes/collections/backyard-chef-index.json yet.
+# The result is ops/state/backyard-chef-pending.json. It is rewritten only when
+# the list changes. Writing a recipe needs judgment and stays a Grok Bot routine
+# that watches that file. No key and no secret. Add a video id to
+# ops/state/backyard-chef-ignore.json to drop it from the list.
+# 12:37 UTC is 8:37 a.m. EDT. 13:37 UTC is 8:37 a.m. EST. Both are idempotent, so
+# the one that is an hour off just finds nothing new. A GITHUB_TOKEN push does not
+# start the Pages workflow, so this job dispatches pages.yml after a change.
+
+on:
+  schedule:
+    - cron: '37 12 * * *'
+    - cron: '37 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: backyard-chef-detect
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Test
+        run: python3 -m unittest discover -s .github/scripts -p 'test_backyard_chef_detect.py'
+
+      - name: List new uploads
+        run: python3 .github/scripts/backyard_chef_detect.py
+
+      - name: Commit when the list changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/state/backyard-chef-pending.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Pending list unchanged."
+            exit 0
+          fi
+          git commit -m "Update Backyard Chef pending uploads"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
