@@ -27,6 +27,8 @@ on:
       - stocks/paper/ledger.json
       - scripts/test_swot.py
       - stocks/swot/**
+      - scripts/scorecard.py
+      - scripts/test_scorecard.py
   schedule:
     # Backup only, 4:45 p.m. EST / 5:45 p.m. EDT, after the 4:30 p.m. ET settle time in
     # both seasons. The Cloudflare Worker (workers/cron-dispatch/) dispatches at 4:35 p.m. ET;
@@ -52,6 +54,9 @@ jobs:
 
       - name: Test the buy feed
         run: python3 -m unittest scripts/test_buys_feed.py
+
+      - name: Test the daily paper scorecard
+        run: python3 -m unittest scripts/test_scorecard.py
 
       - name: Test paper pace
         run: node scripts/test_paper_pace.mjs
@@ -83,12 +88,21 @@ jobs:
       - name: Settle the paper book
         run: python3 scripts/paper_settlement.py
 
+      - name: Write the daily paper scorecard
+        # Read-only over the books. Writes stocks/scorecard.json only when it changed.
+        # A scorecard error must not block the ledger commit.
+        continue-on-error: true
+        run: python3 scripts/scorecard.py
+
       - name: Commit ledger
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stocks/paper/ledger.json stocks/buys.json
+          if [ -f stocks/scorecard.json ]; then
+            git add stocks/scorecard.json
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Paper book unchanged."

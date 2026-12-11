@@ -18,6 +18,8 @@ runs it. It records the final state after each migration PR.
 | --- | --- | --- |
 | Auto-merge team PRs | `.github/workflows/auto-merge.yml`, logic in `.github/scripts/auto_merge.py` | On PR open, push, ready for review, and when the PR's other workflows finish |
 | Backyard Chef upload detection | `.github/workflows/backyard-chef-detect.yml`, logic in `.github/scripts/backyard_chef_detect.py` | Daily at 12:37 and 13:37 UTC (about 8:37 a.m. New York) |
+| Monthly seed-link check | `.github/workflows/planting-link-check.yml`, logic in `.github/scripts/planting_link_check.py` | 13:07 UTC on the 1st of each month, and on demand |
+| Daily paper P&L scorecard | `scripts/scorecard.py`, run by `.github/workflows/paper-settlement.yml` after settlement | Weekdays after the 4:35 p.m. New York settlement |
 
 ### Auto-merge rules
 
@@ -31,6 +33,14 @@ runs it. It records the final state after each migration PR.
 ### Backyard Chef pending file
 
 `https://mondosupreme.com/ops/state/backyard-chef-pending.json` (fields: `schemaVersion`, `channelId`, `channelUrl`, `latestId`, `pendingCount`, `pending[]` with `id`, `title`, `publishedAt`, `url`). It lists channel uploads that are not in `recipes/collections/backyard-chef-index.json`, newest first. It is rewritten only when that list changes. Add a video id to `ops/state/backyard-chef-ignore.json` to drop a video that is not a recipe.
+
+### Planting seed-link file
+
+`https://mondosupreme.com/ops/state/planting-links.json` (fields: `schemaVersion`, `checkedAt`, `total`, `brokenCount`, `broken[]` with `plant`, `variety`, `url`, `status`, `reason`, and `unverified[]` with `plant`, `url`, `status`). It covers every `crops[].seed.url`. Broken means 404, 410, a DNS failure, or a redirect to the homepage or a search page. Out-of-stock pages are listed in `broken[]` with a reason that starts `out of stock:`, and count in `brokenCount`. 403, 429, timeouts and other errors are `unverified`, because seed shops often block bots. `checkedAt` changes only when the result changes. Gardener only needs to look when `brokenCount` is above 0.
+
+### Paper scorecard file
+
+`https://mondosupreme.com/stocks/scorecard.json` (fields: `schemaVersion`, `date`, `timezone`, `generatedAt`, `disclaimer`, `books` with `swing`, `day-trade` and `crypto`, and `recent[]`). Each book has `equity`, `dayPnlUsd` and `tradesClosed[]` (`symbol`, `side`, `entry`, `exit`, `rMultiple`, `pnlUsd`, `exitReason`). `day-trade` also has `ideas[]` (`symbol`, `triggered`) from that morning's pre-open plan. `recent[]` keeps the last 20 sessions. It only reads files the books already publish. A missing number is `null`. Paper only, simulated money.
 
 ## Pattern
 
@@ -52,7 +62,7 @@ runs it. It records the final state after each migration PR.
 
 ## Still routines, on purpose
 
-The bot-briefing routines (nightly prep, scorecard, weekly review, earnings calendar, Strategy Tester studies, designer and game fixes, the planting refresh) exist to wake a teammate bot. They stay. The buy-alert routine stays because only a bot can message the user. It should run on a change of `latestId` in `stocks/buys.json`, not on a timer.
+The bot-briefing routines (nightly prep, weekly review, earnings calendar, Strategy Tester studies, designer and game fixes, the planting refresh) exist to wake a teammate bot. They stay. The buy-alert routine stays because only a bot can message the user. It should run on a change of `latestId` in `stocks/buys.json`, not on a timer.
 
 ## Keeping it in sync
 

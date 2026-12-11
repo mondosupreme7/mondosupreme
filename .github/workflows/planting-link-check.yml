@@ -1,0 +1,65 @@
+name: Check planting seed links
+
+# Monthly seed-link check for the planting page. Reads crops[].seed.url in
+# planting/plants.json and writes ops/state/planting-links.json (public at
+# https://mondosupreme.com/ops/state/planting-links.json). Gardener only needs to
+# look when brokenCount is above 0.
+#
+# 13:07 UTC on the 1st is 8:07 a.m. EST and 9:07 a.m. EDT. Off the hour on purpose.
+# The older planting-links.yml still checks source and seed URLs and manages the
+# planting-links issue. This job adds the public state file, homepage and search
+# redirects, and out-of-stock flags.
+# A GITHUB_TOKEN push does not start the Pages workflow, so this job dispatches
+# pages.yml after a change.
+
+on:
+  schedule:
+    - cron: '7 13 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: planting-link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Test
+        run: python3 -m unittest discover -s .github/scripts -p 'test_planting_link_check.py'
+
+      - name: Check seed links
+        run: python3 .github/scripts/planting_link_check.py
+
+      - name: Commit the result
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/state/planting-links.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Seed-link result unchanged."
+            exit 0
+          fi
+          git commit -m "Update planting seed-link check"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
