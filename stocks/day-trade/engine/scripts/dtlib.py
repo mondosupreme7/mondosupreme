@@ -612,31 +612,119 @@ def money(x):
     return f"-${abs(x):,.2f}" if x < 0 else f"${x:,.2f}"
 
 
+def safe_note_text(message):
+    """Short text safe to print or store. Never a key, header, or blocked name."""
+    raw = str(message or "")
+    try:
+        import alpaca_data
+        raw = alpaca_data.redact(raw)
+    except Exception:
+        pass
+    if public_blocked(raw):
+        return "quote source unavailable"
+    lowered = raw.lower()
+    if any(mark in lowered for mark in ("authorization", "apca-api", "api-key", "api_key", "bearer ", "cookie:")):
+        return "quote source unavailable"
+    return " ".join(raw.split())[:240] or "quote source unavailable"
+
+
+def _log_entry(ledger, day):
+    """Today's daily-log row, creating a stub so a note has a place to land."""
+    today = day.isoformat() if hasattr(day, "isoformat") else str(day)[:10]
+    log = ledger.setdefault("dailyLog", [])
+    entry = next((e for e in log if isinstance(e, dict) and e.get("date") == today), None)
+    if entry is None:
+        equity = (ledger.get("balances") or {}).get("equity", (ledger.get("account") or {}).get("startingEquity", 0))
+        entry = dict(date=today, trades=0, wins=0, losses=0, pnl=0, pnlPct=0.0, totalR=0, avgR=None,
+                     equityStart=equity, equityEnd=equity, processScore=None, violations=[], dataNotes=[],
+                     blockedSignals=0, halted=False, partialSession=False)
+        log.append(entry)
+    return entry
+
+
+def _cap_notes(notes):
+    """Keep the latest outage lines and the latest structured symbol notes."""
+    text = [n for n in notes if isinstance(n, str)]
+    structured = [n for n in notes if not isinstance(n, str)]
+    return text[-5:] + structured[-50:]
+
+
 def note_data_failure(message):
     """Record a quote outage on today's daily log and leave the prior as-of stamp alone."""
-    text = public_blocked(message) and "quote source unavailable" or str(message)[:240]
+    text = safe_note_text(message)
     L = load_json(LEDGER)
     if not L:
         print(f"DATA_UNAVAILABLE {text}")
         return
     now = now_et()
-    today = now.date().isoformat()
     note = f"{now.isoformat(timespec='seconds')} data unavailable: {text}"
-    log = L.setdefault("dailyLog", [])
-    entry = next((e for e in log if e.get("date") == today), None)
-    if entry is None:
-        equity = (L.get("balances") or {}).get("equity", L.get("account", {}).get("startingEquity", 0))
-        entry = dict(date=today, trades=0, wins=0, losses=0, pnl=0, pnlPct=0.0, totalR=0, avgR=None,
-                     equityStart=equity, equityEnd=equity, processScore=None, violations=[], dataNotes=[],
-                     blockedSignals=0, halted=False, partialSession=False)
-        log.append(entry)
-    notes = entry.setdefault("dataNotes", [])
+    entry = _log_entry(L, now.date())
+    notes = list(entry.get("dataNotes") or [])
     if note not in notes:
         notes.append(note)
-    entry["dataNotes"] = notes[-5:]
+    entry["dataNotes"] = _cap_notes(notes)
     L.setdefault("events", []).append(dict(at=now.isoformat(timespec="seconds"), type="data_error", note=text))
     save_json(LEDGER, L)
     write_ledger_md(L)
+
+
+def public_symbol(symbol):
+    """Ticker safe to store. A blocked name is not written into the book."""
+    text = str(symbol or "").strip()
+    if not text or public_blocked(text):
+        return "redacted"
+    return text
+
+
+def record_symbol_fetch_failure(ledger, day, symbol, start_ts, end_ts, open_position, at):
+    """One symbol's bar fetch failed. Structured so a scorecard can flag it.
+
+    The note is the symbol, the unprocessed window, and whether a position was
+    open. It does not include the error text, so a key or header cannot land here.
+    The same symbol and window start updates in place while the cursor is held.
+    """
+    start = datetime.fromtimestamp(int(start_ts), ET).isoformat(timespec="seconds")
+    end = datetime.fromtimestamp(int(end_ts), ET).isoformat(timespec="seconds")
+    note = {
+        "kind": "symbol_bar_fetch_failed",
+        "symbol": public_symbol(symbol),
+        "windowStart": start,
+        "windowEnd": end,
+        "openPosition": bool(open_position),
+        "at": at.isoformat(timespec="seconds"),
+    }
+    entry = _log_entry(ledger, day)
+    day_state = ledger.get("day") or {}
+    if day_state.get("date") == entry.get("date") and entry.get("processScore") is None:
+        entry["trades"] = day_state.get("trades", 0)
+        entry["wins"] = day_state.get("wins", 0)
+        entry["losses"] = day_state.get("losses", 0)
+        entry["pnl"] = day_state.get("realizedPnl", 0.0)
+        entry["halted"] = bool(day_state.get("halted"))
+    notes = list(entry.get("dataNotes") or [])
+    for index, existing in enumerate(notes):
+        if (isinstance(existing, dict)
+                and existing.get("kind") == note["kind"]
+                and existing.get("symbol") == note["symbol"]
+                and existing.get("windowStart") == note["windowStart"]
+                and existing.get("openPosition") == note["openPosition"]):
+            notes[index] = note
+            break
+    else:
+        notes.append(note)
+    entry["dataNotes"] = _cap_notes(notes)
+    return note
+
+
+def format_data_note(note):
+    """One ledger.md cell. Structured notes stay free of request text."""
+    if isinstance(note, str):
+        return note.replace("|", "/")
+    if isinstance(note, dict) and note.get("kind") == "symbol_bar_fetch_failed":
+        state = "open position" if note.get("openPosition") else "no open position"
+        return (f"{note.get('symbol')} 1-minute bars failed "
+                f"{note.get('windowStart')} to {note.get('windowEnd')} ({state})")
+    return "data note"
 
 
 def _buying_power_line(ledger):
@@ -701,7 +789,7 @@ def write_ledger_md(L):
             roll = f"{sum(scored)/len(scored):.1f}" if scored else "—"
             lines.append(f"| {e['date']} | {e['trades']} | {e['wins']}/{e['losses']} | {money(e['pnl'])} | {money(e['equityEnd'])} | {score_s} | {roll} |")
             for note in (e.get("dataNotes") or [])[-1:]:
-                lines.append(f"| {e['date']} data | | | | | | {note} |")
+                lines.append(f"| {e['date']} data | | | | | | {format_data_note(note)} |")
     else:
         lines.append("No completed sessions yet.")
     with open(os.path.join(BOOK, "ledger.md"), "w") as f:

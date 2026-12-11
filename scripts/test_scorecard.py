@@ -121,6 +121,25 @@ class Scorecard(unittest.TestCase):
         self.assertFalse(scorecard.write_if_changed(later, out))
         self.assertEqual(json.loads(out.read_text())["generatedAt"], card["generatedAt"])
 
+    def test_symbol_fetch_failure_is_flagged(self):
+        book = json.loads((self.root / "stocks/day-trade/book.json").read_text())
+        book["dailyLog"][1]["dataNotes"] = [{
+            "kind": "symbol_bar_fetch_failed",
+            "symbol": "ADBE",
+            "windowStart": "2026-12-10T11:00:00-05:00",
+            "windowEnd": "2026-12-10T11:14:00-05:00",
+            "openPosition": True,
+        }, "2026-12-10T11:16:00-05:00 data unavailable: quote source unavailable"]
+        write(self.root, "stocks/day-trade/book.json", book)
+        dt = scorecard.build(self.root)["books"]["day-trade"]
+        self.assertEqual(dt["symbolFetchFailures"], [{
+            "symbol": "ADBE",
+            "windowStart": "2026-12-10T11:00:00-05:00",
+            "windowEnd": "2026-12-10T11:14:00-05:00",
+            "openPosition": True,
+        }])
+        self.assertNotIn("symbolFetchFailures", scorecard.build(ROOT)["books"]["day-trade"])
+
     def test_real_repo_builds(self):
         card = scorecard.build(ROOT)
         self.assertIn("swing", card["books"])

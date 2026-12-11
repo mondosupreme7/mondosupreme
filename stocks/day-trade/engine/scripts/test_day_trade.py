@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Clock gates, the public-word block, and the book.json shape. No network."""
-import datetime, json, os, sys, tempfile, unittest
+import datetime, io, json, os, sys, tempfile, unittest
+from contextlib import redirect_stdout
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1176,6 +1177,187 @@ class EntryGateTests(unittest.TestCase):
         self.assertIn("no claim these setups make money", book["disclaimer"])
         self.assertIsNone(D.public_blocked(json.dumps(book)))
         self.assertIsNone(D.public_blocked(rules))
+
+
+
+class FetchGapReplayTest(unittest.TestCase):
+    """A stop inside a one-symbol fetch gap is filled when the bars return."""
+
+    def _bars(self, day):
+        aaa, zzz, spy = [], [], []
+        for offset in range(121):
+            hour, minute = divmod(9 * 60 + 30 + offset, 60)
+            if hour == 10 and minute == 22:
+                aaa.append(minute_bar(day, hour, minute, 99.5, 99.6, 98.7, 99.0))
+            else:
+                aaa.append(minute_bar(day, hour, minute, 100.2, 100.4, 100.0, 100.2))
+            if offset == 0:
+                zzz.append(minute_bar(day, hour, minute, 50.0, 51.6, 49.9, 50.2))
+            elif offset < 5:
+                zzz.append(minute_bar(day, hour, minute, 50.2, 50.4, 50.0, 50.3))
+            else:
+                price = 51.0 + offset * 0.01
+                zzz.append(minute_bar(day, hour, minute, price, price + 0.05, price - 0.02, price + 0.03))
+            base = 500 + offset * 0.02
+            spy.append(minute_bar(day, hour, minute, base, base + 0.05, base - 0.02, base + 0.03))
+        return {"AAA": aaa, "ZZZ": zzz, "SPY": spy}
+
+    def _run(self, tmp, bars, fail_at):
+        os.environ["BUYS_FEED_PATH"] = os.path.join(tmp, "buys.json")
+        os.environ["DT_SHADOW"] = os.path.join(tmp, "shadow.json")
+        fail = {"symbols": set(), "when": None}
+        secret = "SHOULD-NOT-LEAK"
+
+        def chart(sym, interval="1m", rng="5d", prepost=False):
+            if sym in fail["symbols"]:
+                if sym == "AAA":
+                    raise D.DataError("Authorization: Bearer " + secret)
+                raise D.DataError("no chart for " + sym)
+            return {}, bars[sym]
+
+        day = datetime.date(2026, 12, 4)
+        opened = minute_bar(day, 9, 40, 100.2, 100.4, 100.0, 100.2)
+        ledger = {
+            "account": {
+                "startingEquity": 1000.0, "openedOn": "2026-11-30", "currency": "USD",
+                "createdAt": "2026-12-04T08:00:00-05:00",
+            },
+            "balances": {
+                "cash": 1000.0, "equity": 1000.0, "openNotional": 1000.0, "buyingPower": 4000.0,
+                "versusStartUsd": 0.0, "versusStartPct": 0.0,
+                "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
+            },
+            "day": {
+                "date": "2026-12-04", "startEquity": 1000.0, "realizedPnl": 0.0, "trades": 1,
+                "wins": 0, "losses": 0, "halted": False, "haltReason": None, "lastProcessedTs": None,
+                "lastProcessedBarEt": None, "tradedSymbols": ["AAA"], "maxConcurrent": 1, "blocked": [],
+            },
+            "openPositions": [{
+                "id": "dt-2026-12-04-AAA-1", "symbol": "AAA", "side": "long", "setup": "ORB", "qty": 10,
+                "trigger": 100.0, "entry": 100.0, "stop": 99.0, "plannedStop": 99.0, "target": 102.0,
+                "initialRiskPerShare": 1.0, "riskUsd": 10.0, "plannedRiskUsd": 10.0, "notional": 1000.0,
+                "entryTs": opened["t"], "openedAt": "2026-12-04T09:40:00-05:00",
+                "openedEt": "2026-12-04 9:40 AM ET", "beMoved": False, "planned": True,
+            }],
+            "closedTrades": [], "events": [], "dailyLog": [],
+        }
+        watch = {
+            "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True},
+            "names": [
+                {"symbol": "AAA", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False},
+                {"symbol": "ZZZ", "gapPct": 4.0, "rvol": 3.0, "prevClose": 48.0, "rule201PrevDay": False},
+            ],
+        }
+        D.LEDGER = os.path.join(tmp, "ledger.json")
+        D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+        D.BOOK = tmp
+        D.chart = chart
+        shadow.SHADOW = os.environ["DT_SHADOW"]
+        D.save_json(D.LEDGER, ledger)
+        D.save_json(D.WATCHLIST, watch)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            step_mod.step(at("2026-12-04T10:15:00-05:00"))
+        after_open = D.load_json(D.LEDGER)
+        self.assertEqual(len(after_open["openPositions"]), 1)
+        self.assertEqual(after_open["closedTrades"], [])
+        held_ts = after_open["day"]["lastProcessedTs"]
+        stop_bar = next(bar for bar in bars["AAA"] if bar["dt"].hour == 10 and bar["dt"].minute == 22)
+        self.assertLess(held_ts, stop_bar["t"])
+        if fail_at:
+            fail["symbols"] = set(fail_at)
+            with redirect_stdout(out):
+                step_mod.step(at("2026-12-04T10:45:00-05:00"))
+                step_mod.step(at("2026-12-04T10:45:00-05:00"))
+            during = D.load_json(D.LEDGER)
+            self.assertEqual(during["day"]["lastProcessedTs"], held_ts)
+            self.assertEqual(during["openPositions"][0]["symbol"], "AAA")
+            self.assertEqual(during["closedTrades"], [])
+            notes = during["dailyLog"][0]["dataNotes"]
+            aaa = [note for note in notes if note.get("symbol") == "AAA"]
+            zzz = [note for note in notes if note.get("symbol") == "ZZZ"]
+            self.assertEqual(len(aaa), 1)
+            self.assertEqual(aaa[0]["kind"], "symbol_bar_fetch_failed")
+            self.assertTrue(aaa[0]["openPosition"])
+            self.assertEqual(during["dailyLog"][0]["trades"], 1)
+            self.assertEqual(len(zzz), 1)
+            self.assertFalse(zzz[0]["openPosition"])
+            window_start = datetime.datetime.fromisoformat(aaa[0]["windowStart"]).timestamp()
+            window_end = datetime.datetime.fromisoformat(aaa[0]["windowEnd"]).timestamp()
+            self.assertLessEqual(window_start, stop_bar["t"])
+            self.assertGreaterEqual(window_end, stop_bar["t"])
+            self.assertNotIn(secret, out.getvalue())
+            self.assertNotIn(secret, json.dumps(during))
+            self.assertIn("HOLD AAA", out.getvalue())
+            fail["symbols"] = set()
+        with redirect_stdout(out):
+            step_mod.step(at("2026-12-04T11:00:00-05:00"))
+            step_mod.step(at("2026-12-04T11:00:00-05:00"))
+        saved = D.load_json(D.LEDGER)
+        self.assertEqual(len(saved["closedTrades"]), 1)
+        closed = saved["closedTrades"][0]
+        self.assertEqual(closed["exitReason"], "stop")
+        self.assertEqual(closed["exitAt"], stop_bar["dt"].isoformat(timespec="seconds"))
+        self.assertEqual(closed["exit"], round(99.0 * (1 - D.R["slippage"]), 4))
+        self.assertEqual(saved["openPositions"], [])
+        self.assertEqual([event["type"] for event in saved["events"] if event["type"] == "exit"], ["exit"])
+        self.assertFalse(any(event["type"] == "entry" for event in saved["events"]))
+        self.assertEqual(saved["day"]["tradedSymbols"], ["AAA"])
+        if fail_at:
+            fail["symbols"] = {"ZZZ"}
+            cursor = saved["day"]["lastProcessedTs"]
+            with redirect_stdout(out):
+                step_mod.step(at("2026-12-04T11:20:00-05:00"))
+            saved = D.load_json(D.LEDGER)
+            self.assertGreater(saved["day"]["lastProcessedTs"], cursor)
+            flat = [note for note in saved["dailyLog"][0]["dataNotes"] if note.get("symbol") == "ZZZ"]
+            self.assertTrue(flat)
+            self.assertFalse(flat[-1]["openPosition"])
+            self.assertEqual(len(saved["closedTrades"]), 1)
+            fail["symbols"] = set()
+            os.environ["DT_NOW"] = "2026-12-04T16:10:00-05:00"
+            with redirect_stdout(out):
+                review.main()
+            saved = D.load_json(D.LEDGER)
+            kept = [note for note in saved["dailyLog"][0]["dataNotes"] if note.get("kind") == "symbol_bar_fetch_failed"]
+            symbols = {note["symbol"] for note in kept}
+            self.assertIn("AAA", symbols)
+            self.assertTrue(any(note["symbol"] == "AAA" and note["openPosition"] for note in kept))
+        self.assertNotIn(secret, out.getvalue())
+        self.assertNotIn(secret, json.dumps(D.load_json(D.LEDGER)))
+        return saved["closedTrades"][0]
+
+    def test_fetch_note_omits_a_blocked_symbol(self):
+        ledger = {
+            "balances": {"equity": 1}, "account": {"startingEquity": 1}, "dailyLog": [],
+            "day": {"date": "2026-12-04", "trades": 1, "wins": 0, "losses": 0, "realizedPnl": -1.0, "halted": False},
+        }
+        D.record_symbol_fetch_failure(
+            ledger, datetime.date(2026, 12, 4), "RCL", 100, 160, True, at("2026-12-04T10:45:00-05:00"),
+        )
+        self.assertNotIn("RCL", json.dumps(ledger))
+        note = ledger["dailyLog"][0]["dataNotes"][0]
+        self.assertEqual(note["symbol"], "redacted")
+        self.assertTrue(note["openPosition"])
+        self.assertEqual(note["kind"], "symbol_bar_fetch_failed")
+
+    def test_stop_inside_a_fetch_gap_fills_when_bars_return(self):
+        day = datetime.date(2026, 12, 4)
+        bars = self._bars(day)
+        previous = (D.LEDGER, D.WATCHLIST, D.BOOK, D.chart, shadow.SHADOW)
+        try:
+            with tempfile.TemporaryDirectory() as gap_dir, tempfile.TemporaryDirectory() as clean_dir:
+                gapped = self._run(gap_dir, bars, ("AAA", "ZZZ"))
+                clean = self._run(clean_dir, bars, ())
+            self.assertEqual(gapped["exitAt"], clean["exitAt"])
+            self.assertEqual(gapped["exit"], clean["exit"])
+            self.assertEqual(gapped["exitReason"], clean["exitReason"])
+            self.assertEqual(gapped["pnl"], clean["pnl"])
+        finally:
+            D.LEDGER, D.WATCHLIST, D.BOOK, D.chart, shadow.SHADOW = previous
+            os.environ.pop("BUYS_FEED_PATH", None)
+            os.environ.pop("DT_SHADOW", None)
+            os.environ.pop("DT_NOW", None)
 
 
 if __name__ == "__main__":
