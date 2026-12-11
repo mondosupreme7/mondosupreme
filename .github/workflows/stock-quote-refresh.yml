@@ -1,6 +1,7 @@
 name: Refresh stock quotes
 
 # Light price refresh for the published swing list during the US cash session.
+# Started by the Cloudflare Worker (workers/cron-dispatch/), not by a GitHub schedule.
 # Crons are UTC so they cover 9:30am–4:00pm Eastern in both EST and EDT:
 # 13:30 UTC is the EDT open, and 21:00 UTC is the EST close. The script skips a
 # scheduled run that falls outside 9:30–16:00 America/New_York. A push or a
@@ -15,11 +16,15 @@ on:
       - scripts/update-oversold-stocks.py
       - scripts/swing-params.json
       - .github/workflows/stock-quote-refresh.yml
-  schedule:
-    - cron: '30 13 * * 1-5'
-    - cron: '0,30 14-20 * * 1-5'
-    - cron: '0 21 * * 1-5'
+  # No schedule: the Cloudflare Worker in workers/cron-dispatch/ dispatches this at
+  # 9:35 a.m. and every half hour to 4:00 p.m. ET with respect_hours=true, which keeps the
+  # script's own market-hours check. A manual run without it still refreshes anyway.
   workflow_dispatch:
+    inputs:
+      respect_hours:
+        description: 'true keeps the 9:30-16:05 ET market-hours skip; empty or false refreshes anyway'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -48,7 +53,7 @@ jobs:
       - name: Refresh quotes
         env:
           STOCKS_QUOTES: "1"
-          STOCKS_FORCE: ${{ github.event_name != 'schedule' && '1' || '0' }}
+          STOCKS_FORCE: ${{ github.event_name != 'schedule' && github.event.inputs.respect_hours != 'true' && '1' || '0' }}
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}

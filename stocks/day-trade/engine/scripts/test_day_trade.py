@@ -759,24 +759,8 @@ class DayTradeWorkflowTest(unittest.TestCase):
         self.assertEqual(
             crons,
             [
-                "- cron: '11 13 * * 1-5'",
-                "- cron: '41 13 * * 1-5'",
-                "- cron: '53 13 * * 1-5'",
-                "- cron: '17 14 * * 1-5'",
-                "- cron: '47 14 * * 1-5'",
-                "- cron: '53 14 * * 1-5'",
-                "- cron: '23 15 * * 1-5'",
-                "- cron: '53 15 * * 1-5'",
-                "- cron: '17 17 * * 1-5'",
-                "- cron: '17 18 * * 1-5'",
-                "- cron: '19 19 * * 1-5'",
-                "- cron: '11 20 * * 1-5'",
                 "- cron: '29 20 * * 1-5'",
-                "- cron: '43 20 * * 1-5'",
-                "- cron: '7,22 21 * * 1-5'",
-                "- cron: '11 21 * * 1-5'",
                 "- cron: '29 21 * * 1-5'",
-                "- cron: '43 21 * * 1-5'",
             ],
         )
         self.assertIn("\n  workflow_dispatch:\n", text)
