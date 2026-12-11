@@ -1,0 +1,34 @@
+{
+ "sessions": 479,
+ "observed": {
+  "sharpeStrategy": 0.7583,
+  "sharpeSPY": 0.7892,
+  "mddStrategy": 0.1077,
+  "mddSPY": 0.1875,
+  "totalReturnStrategy": 0.1613,
+  "totalReturnSPY": 0.2659
+ },
+ "dSharpe": {
+  "obs": -0.0309,
+  "p5": -0.9505,
+  "pGt0": 0.4586
+ },
+ "dMDD": {
+  "obs": 0.0798,
+  "p5": -0.0121,
+  "pGt0": 0.9
+ },
+ "checks": {
+  "dSharpe 5th pct > 0": false,
+  "dMDD 5th pct > 0": false
+ },
+ "PASS": false,
+ "label": "SANITY CHECK ONLY - NOT EVIDENCE. Past window, used to check the code runs.",
+ "window": [
+  "2025-01-02",
+  "2026-11-30"
+ ],
+ "trades": 92,
+ "costPaid": 0.008323,
+ "preregSha256": "14e68235342c9b9047519438bb7f470f45cff524c40dc85d8746a26117ee5322"
+}
