@@ -22,7 +22,18 @@ Paper only. Measurement only. No gate, entry rule, sizing, stop or target change
 | Closed trades with R | 28 | pending |
 | Mean R (bootstrap 95% CI) | −0.110 (−0.534, +0.323) | pending |
 
-**After numbers are pending.** The 120-session re-run is still running. If it finishes, its before and after numbers go in below. The 250-session "before" cannot be compared with a 120-session "after".
+**After numbers are pending.**
+
+## Swing replay, 120 sessions to 2026-12-03 (re-run)
+| | Before (adjustment=all) | After (adjustment=split) |
+|---|---:|---:|
+| Symbols priced | 5,044 | not run |
+| Official picks | 28 | not run |
+| Filled | 18 | not run |
+| Closed trades with R | 18 | not run |
+| Mean R (bootstrap 95% CI) | −0.179 (−0.716, +0.386) | not run |
+
+**Open blocker:** the "after" run on 120 sessions had not finished by the 3:45 AM ET cutoff, so it was stopped. Whether the split-only change moves swing picks, fills or mean R is still unmeasured. The price-basis table above is the only before/after evidence so far.
 
 ## Price basis, full 2-year series (today's universe, 5,044 symbols with Yahoo bars)
 | | adjustment=all (before) | adjustment=split (after) |
