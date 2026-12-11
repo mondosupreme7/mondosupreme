@@ -20,8 +20,8 @@ name: Paper day-trade book
 # and the NYSE calendar and exits 0 outside the window. A second start inside
 # the window is a no-op and does not open a second paper entry. The job if:
 # lines do run a schedule event; they are not what kept a morning from starting.
-# A GITHUB_TOKEN push does not start the Pages workflow, so this job deploys
-# the site itself when the book changes, the same way the swing settlement does.
+# The commit message has [skip ci], so the push does not start pages.yml.
+# This job deploys the site itself when the book changes.
 # Upload and deploy are separate. Deploy runs only after the upload step
 # succeeds, and it waits on the same pages queue as Deploy GitHub Pages. A
 # merge starts both workflows; deploying in the upload's own job then sees
