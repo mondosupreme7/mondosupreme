@@ -1,0 +1,4 @@
+{
+  "note": "Video ids the pending list should never show, for example uploads that are not recipes. Add an id here; the next run drops it.",
+  "ids": []
+}
