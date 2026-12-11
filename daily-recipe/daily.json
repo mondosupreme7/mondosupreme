@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-10T02:59:15Z",
+ "fetchedAt": "2026-12-11T05:51:19Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,63 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "x9Bk3sGNmZc",
+   "title": "How a Cheap Pork Tenderloin Becomes an Easy Delicious Dinner",
+   "channel": "Sip and Feast",
+   "handle": "sipandfeast",
+   "published": "2026-12-10",
+   "thumbnail": "https://i.ytimg.com/vi/x9Bk3sGNmZc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=x9Bk3sGNmZc",
+   "ingredients": [
+    "1 1/2 pounds (680g) pork tenderloin - silverskin removed, cut into 1/2\" thick medallions then pounded to 1/4\" thick",
+    "1 pound (454g) cremini mushrooms - sliced",
+    "2 tablespoons (30ml) olive oil",
+    "4 tablespoons (56g) butter - divided",
+    "2 large shallots - minced",
+    "6 cloves garlic - sliced",
+    "2 tablespoons (17g) flour",
+    "1/2 cup (120ml) brandy",
+    "1 cup (240ml) low-sodium chicken stock",
+    "1/2 cup (120ml) heavy cream",
+    "1/4 teaspoon allspice",
+    "1 tablespoon (15g) Dijon mustard",
+    "2 teaspoons (10ml) Worcestershire sauce",
+    "1/4 cup minced flat-leaf Italian parsley"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Creamy Pork Tenderloin with Mushrooms, a creamy stroganoff-style dinner for a lot less than beef. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  Meat Pounder Tenderizer:  Winco 14” stainless steel fry pan:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Dexter-Russell 7” Narrow Fillet Knife:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate li"
+  },
+  {
+   "videoId": "ZMnHTFrDhUM",
+   "title": "These amazing Sparkly Thumbprint Cookies are pure holiday magic.",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-10",
+   "thumbnail": "https://i.ytimg.com/vi/ZMnHTFrDhUM/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=ZMnHTFrDhUM",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": ""
+  },
+  {
+   "videoId": "OZXnvobby78",
+   "title": "Amazing Red Velvet Cookies Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-10",
+   "thumbnail": "https://i.ytimg.com/vi/OZXnvobby78/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=OZXnvobby78",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "My recipe for Red Velvet Cookies makes soft, chocolate-flecked cookies that can be eaten plain or sandwiched with tangy cream cheese frosting! The cookie dough is easy to make and needs a short 30-minute chill time before baking. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
   {
    "videoId": "uGHH5HK4Qe0",
    "title": "‘Avengers: Doomsday’ Co-Stars Anthony Mackie and Simu Liu: The Pizza Interview | NYT Cooking",
@@ -1773,48 +1830,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "We’re taking a culinary time machine “back to the future” with this easy, moist, and very delicious mid-century turkey meatloaf. This amazing loaf is baked in a Bundt pan and finished with a homemade cranberry-cayenne glaze. The recipe is wonderfully savory and beautifully tender, and works equally well as a budget-friendly holiday dish or anytime world-class comfort food. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about Time Machine Turkey Loaf, follow this link:  You can also find more of Chef Joh"
-  },
-  {
-   "videoId": "bqITa08ZcnE",
-   "title": "Everyone at friendsgiving will love you for these. #thanksgiving #dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-11",
-   "thumbnail": "https://i.ytimg.com/vi/bqITa08ZcnE/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=bqITa08ZcnE",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "VVcuTh-I6Ns",
-   "title": "I Tried to Make the Ultimate Vegetarian Thanksgiving Main | The Veggie | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-11",
-   "thumbnail": "https://i.ytimg.com/vi/VVcuTh-I6Ns/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=VVcuTh-I6Ns",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get the FREE recipe:  What is it, exactly, that effectively separates a vegetarian centerpiece from any other vegetable dish on the Thanksgiving table? That’s the question Tanya Sichynsky has labored over, for years. And folks, she has the answer, and a recipe to prove it. Tasked this year with creating the final boss of vegetarian Thanksgiving mains, Tanya turned to a number of people, places and things for inspiration. Among them: the New York Knicks. The country of Armenia. The Bloomin’ Onion. The result is this video documenting her quest and the eventual development of her stuffed pumpkin"
-  },
-  {
-   "videoId": "Ex9k8L3lH3w",
-   "title": "The Secret To Impossibly Juicy Turkey Is From Texas",
-   "channel": "NOT ANOTHER COOKING SHOW",
-   "handle": "notanothercookingshow",
-   "published": "2026-11-11",
-   "thumbnail": "https://i.ytimg.com/vi/Ex9k8L3lH3w/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=Ex9k8L3lH3w",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Texas-style smoked turkey breast, cooked like a brisket for juicy, tender meat, a smoky crust, and rich homemade turkey gravy. Every Thanksgiving, it's the same problem. Dry turkey. The trouble with cooking a whole bird is that the white meat and dark meat need completely different treatment. So this year, we're borrowing a technique straight from Texas barbecue and giving turkey breast the brisket treatment. We're starting with a simple brine, building a peppery, smoky crust, then wrapping the turkey with butter and honey to keep it juicy and tender. And we're not wasting the skin. Instead, w"
   }
  ]
 }
