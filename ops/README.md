@@ -23,7 +23,7 @@ runs it. It records the final state after each migration PR.
 
 ### Auto-merge rules
 
-- Merges a non-draft PR from the owner account, from this repo, into `main`, once every check on its head commit has passed and GitHub says it is mergeable. The merge is a squash at that exact commit.
+- Merges a non-draft PR from the owner account, from this repo, into `main`, once every check on its head commit has passed, the `ci-gate` check has concluded success on that head, and GitHub says it is mergeable. If `ci-gate` has not reported or is still running, it waits for a later run. If `ci-gate` finished with anything other than success, the PR gets `needs-director`. The merge is a squash at that exact commit.
 - Never merges a PR that touches any `swing-params.json`, any `rules.md`, `.github/`, `ops/`, `workers/`, `stocks/.rerun/`, or a game folder. Those PRs get the `needs-director` label and one comment, and Director merges them.
 - A failed check, a merge conflict, or a `do-not-merge` or `hold` label also leaves the PR for Director with `needs-director`.
 - It uses `pull_request_target` so the rules come from `main` and a PR cannot change the rules that judge it. It never checks out or runs PR code.
@@ -41,6 +41,29 @@ runs it. It records the final state after each migration PR.
 ### Paper scorecard file
 
 `https://mondosupreme.com/stocks/scorecard.json` (fields: `schemaVersion`, `date`, `timezone`, `generatedAt`, `disclaimer`, `books` with `swing`, `day-trade` and `crypto`, and `recent[]`). Each book has `equity`, `dayPnlUsd` and `tradesClosed[]` (`symbol`, `side`, `entry`, `exit`, `rMultiple`, `pnlUsd`, `exitReason`). `day-trade` also has `ideas[]` (`symbol`, `triggered`) from that morning's pre-open plan. `recent[]` keeps the last 20 sessions. It only reads files the books already publish. A missing number is `null`. Paper only, simulated money.
+
+### CI gate
+
+`.github/workflows/ci.yml` runs on every pull request into `main` (no path filters) and on demand. Its single job is named `ci-gate`. It has read-only permissions, uses `pull_request`, and needs no secrets. The checks are in `.github/scripts/ci_gate.py`, which also runs locally with `python3 .github/scripts/ci_gate.py`:
+
+- the ops tests (`python3 -m unittest discover -s .github/scripts -p 'test_*.py'`)
+- every `scripts/test_*.py`, `scripts/test_*.mjs`, the day-trade engine tests, and `workers/cron-dispatch/test.mjs`
+- `planting/plants.json` schema, when that file or its validator changed
+- every tracked `*.json` file parses
+- every tracked `*.html` file has a doctype, `<html>` and `</body>`, and balanced tags
+- every tracked `*.js` and `*.mjs` file passes `node --check`
+
+Every step runs and reports, so one failure does not hide another. The whole gate takes a few seconds.
+
+### Rollback
+
+Actions tab → **Rollback** → **Run workflow**.
+
+- `sha`: the commit to undo. Leave it empty to undo the newest commit on `main` that was not made by `github-actions[bot]`, which is the newest merged change. After a rollback that commit is already reverted, so running it again with an empty `sha` stops and says so. Give the earlier commit's `sha` to undo that one.
+- `to_before`: off undoes only `sha`. On undoes `sha` and every commit after it, so `main` returns to the state just before `sha`.
+- `reason`: optional note, added to the revert commit message.
+
+The job runs `git revert --no-edit`, commits as `github-actions[bot]`, pushes to `main`, and dispatches `pages.yml`. It never force-pushes. A revert conflict, a merge commit, or an already reverted commit stops the job with an error and pushes nothing. Data commits made after the bad change are reverted too when `to_before` is on; the next scheduled data run writes fresh data.
 
 ## Pattern
 

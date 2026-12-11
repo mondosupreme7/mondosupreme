@@ -1,0 +1,144 @@
+name: Rollback
+
+# One-click rollback of main. Reverts a commit (or everything after a commit)
+# with git revert, pushes the revert to main as github-actions[bot], then
+# dispatches pages.yml, because a GITHUB_TOKEN push does not start Pages.
+# History is never rewritten: no reset, no force-push.
+#
+# Run it: Actions tab -> Rollback -> Run workflow.
+#   sha        commit to undo. Empty = the newest commit on main not made by
+#              github-actions[bot] (the newest merged change). After a rollback
+#              that commit is already reverted, so a second run stops and says
+#              so; give the sha of the earlier change to undo that one.
+#   to_before  false (default): undo only that commit.
+#              true: undo that commit and every commit after it, so main goes
+#              back to the state just before it (reverts sha^..HEAD).
+#   reason     optional note added to the revert commit message.
+#
+# A revert conflict stops the job with a clear error and pushes nothing.
+# Trading rules are not special-cased: reverting a commit that changed them
+# puts the earlier rules back, so check the log after a rollback.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit to undo (SHA or ref). Empty = newest commit on main not by github-actions[bot]."
+        required: false
+        default: ""
+        type: string
+      to_before:
+        description: "Also undo every commit after sha (back to the state just before sha)."
+        required: false
+        default: false
+        type: boolean
+      reason:
+        description: "Why (added to the revert commit message)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rollback
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: revert and redeploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Pick the commit and revert it
+        id: revert
+        env:
+          IN_SHA: ${{ inputs.sha }}
+          IN_TO_BEFORE: ${{ inputs.to_before }}
+          IN_REASON: ${{ inputs.reason }}
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before="$(git rev-parse HEAD)"
+
+          fail() { echo "::error::$*"; exit 1; }
+
+          target="$(printf '%s' "$IN_SHA" | tr -d '[:space:]')"
+          if [ -z "$target" ]; then
+            target="$(git log HEAD --format='%H|%an' | awk -F'|' '$2 != "github-actions[bot]" { print $1; exit }')"
+            [ -n "$target" ] || fail "Every commit on main is by github-actions[bot]. Give a sha."
+            echo "No sha given; using the newest non-bot commit ${target:0:7}."
+          fi
+          sha="$(git rev-parse --verify --quiet "${target}^{commit}")" || fail "'$target' is not a commit in this repository."
+          git merge-base --is-ancestor "$sha" HEAD || fail "${sha:0:7} is not on main."
+
+          if [ "$IN_TO_BEFORE" = "true" ]; then
+            git rev-parse --verify --quiet "${sha}^" > /dev/null || fail "${sha:0:7} is the first commit; nothing before it."
+            range="${sha}^..HEAD"
+            merges="$(git rev-list --min-parents=2 "$range")"
+            what="${sha:0:7} and every commit after it"
+          else
+            range="$sha"
+            merges="$([ "$(git rev-list --parents -n1 "$sha" | wc -w)" -gt 2 ] && echo merge)"
+            what="${sha:0:7}"
+          fi
+          if [ -n "$merges" ]; then
+            fail "The selection contains a merge commit, which git revert cannot undo safely. Pick single commits instead."
+          fi
+          echo "Reverting $what:"
+          git log --oneline --no-decorate ${range/#$sha/-1 $sha}
+
+          if [ "$IN_TO_BEFORE" = "true" ]; then
+            git revert --no-edit "$range" || conflict=1
+          else
+            git revert --no-edit "$sha" || conflict=1
+          fi
+          if [ "${conflict:-0}" = "1" ] && [ "$(git rev-parse HEAD)" = "$before" ] && [ ! -f "$(git rev-parse --git-dir)/REVERT_HEAD" ] && git diff --quiet; then
+            fail "$what is already reverted on main (the revert would change nothing). Nothing was pushed."
+          fi
+          if [ "${conflict:-0}" = "1" ]; then
+            echo "Conflicting files:"
+            git diff --name-only --diff-filter=U || true
+            git revert --abort || git reset --hard "$before"
+            fail "Revert conflict while reverting $what. Nothing was pushed. Revert single commits one at a time, newest first."
+          fi
+
+          if git diff --quiet "$before" HEAD; then
+            fail "The revert changed nothing on main (already reverted?). Nothing was pushed."
+          fi
+
+          reverted="$(git rev-parse HEAD)"
+
+          # Optional reason: appended to the message of each revert commit just made.
+          reason="$(printf '%s' "$IN_REASON" | tr '\n\r' '  ')"
+          if [ -n "$reason" ]; then
+            export ROLLBACK_REASON="$reason"
+            if ! git rebase --quiet --exec 'git commit --amend --no-edit -m "$(git log -1 --format=%B)" -m "Rollback reason: $ROLLBACK_REASON"' "$before"; then
+              git rebase --abort || true
+              git reset --hard "$reverted"
+              fail "Could not add the reason to the revert commit. Nothing was pushed."
+            fi
+          fi
+
+          git push origin HEAD:main || fail "Push to main was rejected (main may have moved, or a branch rule refused it). Nothing was force-pushed. Re-run the rollback."
+          echo "Pushed the revert of $what. main is now $(git rev-parse --short HEAD)."
+          {
+            echo "### Rollback"
+            echo "Reverted $what. main is now $(git rev-parse --short HEAD)."
+            [ -n "$reason" ] && echo "Reason: $reason"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: Deploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

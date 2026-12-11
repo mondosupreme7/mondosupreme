@@ -69,6 +69,40 @@ class Checks(unittest.TestCase):
         self.assertEqual(am.checks_state([], [{"context": "ci", "state": "error"}])[0], "failed")
 
 
+class Gate(unittest.TestCase):
+    def run_(self, name, status="completed", conclusion="success", started="2026-12-10T00:00:00Z", id_=1):
+        return {"name": name, "status": status, "conclusion": conclusion, "started_at": started, "id": id_}
+
+    def test_success_passes(self):
+        self.assertEqual(am.gate_state([self.run_("ci-gate"), self.run_("other", conclusion="skipped")], [])[0], "passed")
+
+    def test_missing_is_pending(self):
+        self.assertEqual(am.gate_state([], [])[0], "pending")
+        self.assertEqual(am.gate_state([self.run_("other")], [])[0], "pending")
+
+    def test_running_is_pending(self):
+        self.assertEqual(am.gate_state([self.run_("ci-gate", "in_progress", None)], [])[0], "pending")
+
+    def test_only_success_passes(self):
+        for c in ("failure", "cancelled", "timed_out", "skipped", "neutral", "action_required", "stale"):
+            self.assertEqual(am.gate_state([self.run_("ci-gate", conclusion=c)], [])[0], "failed", c)
+
+    def test_latest_run_decides(self):
+        runs = [
+            self.run_("ci-gate", conclusion="failure", started="2026-12-10T00:00:00Z", id_=1),
+            self.run_("ci-gate", conclusion="success", started="2026-12-10T01:00:00Z", id_=2),
+        ]
+        self.assertEqual(am.gate_state(runs, [])[0], "passed")
+        runs[1]["conclusion"] = "failure"
+        runs[0]["conclusion"] = "success"
+        self.assertEqual(am.gate_state(runs, [])[0], "failed")
+
+    def test_legacy_status(self):
+        self.assertEqual(am.gate_state([], [{"context": "ci-gate", "state": "success"}])[0], "passed")
+        self.assertEqual(am.gate_state([], [{"context": "ci-gate", "state": "pending"}])[0], "pending")
+        self.assertEqual(am.gate_state([], [{"context": "ci-gate", "state": "failure"}])[0], "failed")
+
+
 class Eligibility(unittest.TestCase):
     base = {
         "state": "OPEN", "isDraft": False, "isCrossRepository": False,
