@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-11T15:55:34-05:00",
+ "generatedAt": "2026-12-11T16:10:34-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
  "rulesVersion": "1.3",
  "rulesSummary": [
@@ -21,13 +21,13 @@
  "balances": {
   "cash": 926.56,
   "equity": 926.56,
-  "openNotional": 0,
+  "openNotional": 0.0,
   "buyingPowerMultiple": 1.0,
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-11T15:55:34-05:00",
-  "asOfEt": "2026-12-11 3:55 PM ET"
+  "asOf": "2026-12-11T16:10:34-05:00",
+  "asOfEt": "2026-12-11 4:10 PM ET"
  },
  "today": {
   "date": "2026-12-11",
@@ -37,7 +37,7 @@
   "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-11 3:54 PM ET",
+  "lastProcessedBarEt": "2026-12-11 3:59 PM ET",
   "blocked": [
    {
     "key": "GME:ORB:skipped: OR width 3.39% outside 0.30-2.50%",
@@ -561,6 +561,23 @@
    "blockedSignals": 16,
    "halted": false,
    "partialSession": false
+  },
+  {
+   "date": "2026-12-11",
+   "trades": 0,
+   "wins": 0,
+   "losses": 0,
+   "pnl": 0,
+   "pnlPct": 0.0,
+   "totalR": 0,
+   "avgR": null,
+   "equityStart": 926.56,
+   "equityEnd": 926.56,
+   "processScore": 10,
+   "violations": [],
+   "blockedSignals": 11,
+   "halted": false,
+   "partialSession": false
   }
  ],
  "entryGate": {
@@ -961,7 +978,7 @@
   "markdown": "# Day-trade plan 2026-12-11 (post-OR, written 2026-12-11T10:30:36-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 703.47 vs 20-day avg 727.94: trend down (prior close below 20-day avg).\n- SPY now 705.41 vs session VWAP 703.5: above.\n- Longs: BLOCKED all day (prior-day trend down). Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 227 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| GME | -13.6% | n/a/13.83 | 25.23 | $217M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| CORT | +10.9% | n/a/33.17 | 69.045 | $89M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| PL | -10.6% | n/a/8.22 | 12.405 | $114M | earnings (recent) | yes |\n| CPA | +5.4% | n/a/8.55 | 147.15 | $52M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| MGY | -3.6% | n/a/23.68 | 22.45 | $84M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| PTEN | -6.1% | n/a/5.39 | 10.31 | $76M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n| PFG | -3.1% | n/a/9.18 | 98.095 | $125M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| APA | -5.8% | n/a/4.81 | 43.57 | $245M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **GME** OR 21.75-22.5 (3.39% wide): ORB skipped: OR width 3.39% outside 0.30-2.50%. VWAP setup only.\n- **CORT** OR 76.56-79.2 (3.39% wide): ORB skipped: OR width 3.39% outside 0.30-2.50%. VWAP setup only.\n- **PL** OR 10.72-11.29 (5.18% wide): ORB skipped: OR width 5.18% outside 0.30-2.50%. VWAP setup only.\n- **CPA** OR 155.135-155.135 (0.0% wide): ORB skipped: OR width 0.00% outside 0.30-2.50%. VWAP setup only.\n- **MGY** OR 21.46-21.705 (1.14% wide). ORB long: buy-stop 21.71, stop 21.45, target 22.26, ~17 sh, risk $4.60 (blocked: trend). ORB short: sell-stop 21.45, stop 21.71, target 20.9, ~17 sh, risk $4.60.\n- **PTEN** OR 9.41-9.68 (2.83% wide): ORB skipped: OR width 2.83% outside 0.30-2.50%. VWAP setup only.\n- **PFG** OR 93.39-95.52 (2.26% wide). ORB long: buy-stop 95.53, stop 93.38, target 99.97, ~2 sh, risk $4.40 (blocked: trend). ORB short: sell-stop 93.38, stop 95.53, target 88.94, ~2 sh, risk $4.39.\n- **APA** OR 40.01-41.055 (2.58% wide): ORB skipped: OR width 2.58% outside 0.30-2.50%. VWAP setup only.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
-  "date": "2026-12-10",
-  "markdown": "# Day-trade review 2026-12-10\n\nPaper only. Informational only, not financial advice.\n\n## Results (P&L)\n\n- Trades 1 (W 0 / L 1); win rate 0%.\n- Day P&L -$19.67 (-2.08% of start-of-day equity $946.23); total R -1.10, avg R -1.10.\n- Equity end $926.56 (-7.34% vs $1,000 start). Flat: yes.\n\n| Symbol | Side | Setup | Qty | Entry | Exit | Reason | P&L | R |\n|---|---|---|---:|---:|---:|---|---:|---:|\n| ADBE | short | VWAP rejection | 17 | 201.67 (11:25 AM ET) | 202.83 (11:35 AM ET) | stop | -$19.67 | -1.10 |\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10** (10 minus 2 per violation). Checks: followed written triggers, 2% sizing, stops never widened and honored, 3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.\n\n- No violations.\n\nSignals the rules blocked (stood aside correctly):\n\n- 09:35 BIRK ORB: skipped: OR width 5.23% outside 0.30-2.50%\n- 09:35 ADBE ORB: skipped: OR width 3.47% outside 0.30-2.50%\n- 09:35 SYM ORB: skipped: OR width 2.98% outside 0.30-2.50%\n- 09:35 CIEN ORB: skipped: OR width 3.28% outside 0.30-2.50%\n- 09:35 UEC ORB: skipped: OR width 6.87% outside 0.30-2.50%\n- 09:35 FIG ORB: skipped: OR width 3.16% outside 0.30-2.50%\n- 09:35 XPEV ORB: longs blocked: SPY prior-day trend down\n- 09:38 GKOS ORB: skipped: OR width 2.57% outside 0.30-2.50%\n- 10:09 SARO ORB: longs blocked: SPY prior-day trend down\n- 10:45 ADBE VWAP reclaim: longs blocked: SPY prior-day trend down\n- 10:50 XPEV VWAP rejection: shorts blocked: under $10\n- 11:35 UEC VWAP reclaim: longs blocked: SPY prior-day trend down\n- 11:55 SYM VWAP reclaim: longs blocked: SPY prior-day trend down\n- 11:56 FIG VWAP reclaim: longs blocked: SPY prior-day trend down\n- 13:46 XPEV VWAP reclaim: longs blocked: SPY prior-day trend down\n- 15:25 UEC VWAP rejection: shorts blocked: under $10\n\nNote: entries and exits are simulated mechanically by `intraday_step.py`, so a perfect score mostly shows the engine obeyed the rules. Any manually logged trade is graded by the same checks.\n\n"
+  "date": "2026-12-11",
+  "markdown": "# Day-trade review 2026-12-11\n\nPaper only. Informational only, not financial advice.\n\n## Results (P&L)\n\n- Trades 0 (W 0 / L 0); win rate n/a.\n- Day P&L $0.00 (+0.00% of start-of-day equity $926.56); total R +0.00.\n- Equity end $926.56 (-7.34% vs $1,000 start). Flat: yes.\n\n## Process (graded separately from P&L)\n\n**Process score: 10/10** (10 minus 2 per violation). Checks: followed written triggers, 0.5% sizing, stops never widened and honored, 3 trades / 2 open / -4% daily stop, entry windows and blackouts, flat by flatten time, no unplanned trades.\n\n- No violations.\n\nSignals the rules blocked (stood aside correctly):\n\n- 09:35 GME ORB: skipped: OR width 3.39% outside 0.30-2.50%\n- 09:35 CORT ORB: skipped: OR width 3.39% outside 0.30-2.50%\n- 09:35 PL ORB: skipped: OR width 5.18% outside 0.30-2.50%\n- 09:35 CPA ORB: entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.\n- 09:35 PTEN ORB: skipped: OR width 2.83% outside 0.30-2.50%\n- 09:35 APA ORB: skipped: OR width 2.58% outside 0.30-2.50%\n- 09:37 PFG ORB: entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.\n- 09:48 MGY ORB: entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.\n- 10:41 PFG VWAP reclaim: entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.\n- 10:45 MGY VWAP reclaim: entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.\n- 13:20 PFG VWAP rejection: entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.\n\nNote: entries and exits are simulated mechanically by `intraday_step.py`, so a perfect score mostly shows the engine obeyed the rules. Any manually logged trade is graded by the same checks.\n\n"
  }
 }
