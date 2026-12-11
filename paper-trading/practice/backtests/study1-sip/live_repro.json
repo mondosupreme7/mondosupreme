@@ -1,0 +1,2233 @@
+{
+ "res": {
+  "iex": [
+   {
+    "date": "2026-12-01",
+    "symbol": "CPRT",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "10:05",
+    "entry": 30.3048,
+    "exitEt": "11:11",
+    "exit": 30.8354,
+    "exitReason": "stop",
+    "r": -1.03,
+    "qty": 38
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "IBIT",
+    "side": "long",
+    "setup": "ORB",
+    "entryEt": "09:35",
+    "entry": 30.3151,
+    "exitEt": "09:44",
+    "exit": 29.7951,
+    "exitReason": "stop",
+    "r": -1.03,
+    "qty": 38
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "DXCM",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "10:35",
+    "entry": 71.936,
+    "exitEt": "11:22",
+    "exit": 73.8279,
+    "exitReason": "target 2R",
+    "r": 2.0,
+    "qty": 20
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "HRL",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "12:16",
+    "entry": 19.1996,
+    "exitEt": "15:55",
+    "exit": 19.4902,
+    "exitReason": "flatten",
+    "r": 0.97,
+    "qty": 66
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "DOCU",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "10:59",
+    "entry": 90.005,
+    "exitEt": "11:06",
+    "exit": 90.6553,
+    "exitReason": "stop",
+    "r": -1.075,
+    "qty": 32
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "HRB",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "11:42",
+    "entry": 50.3101,
+    "exitEt": "12:18",
+    "exit": 49.8351,
+    "exitReason": "stop",
+    "r": -1.055,
+    "qty": 42
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "S",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "11:40",
+    "entry": 30.7504,
+    "exitEt": "13:23",
+    "exit": 31.4311,
+    "exitReason": "target 2R",
+    "r": 2.0,
+    "qty": 57
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "COLD",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "09:40",
+    "entry": 16.3218,
+    "exitEt": "15:55",
+    "exit": 15.998,
+    "exitReason": "flatten",
+    "r": 1.419,
+    "qty": 83
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "BBWI",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "12:00",
+    "entry": 16.9215,
+    "exitEt": "12:13",
+    "exit": 17.0335,
+    "exitReason": "stop",
+    "r": -1.427,
+    "qty": 145
+   },
+   {
+    "date": "2026-12-08",
+    "symbol": "AGCO",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "10:09",
+    "entry": 97.941,
+    "exitEt": "10:33",
+    "exit": 98.7694,
+    "exitReason": "stop",
+    "r": -1.185,
+    "qty": 28
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "SAIL",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "10:23",
+    "entry": 24.2379,
+    "exitEt": "10:51",
+    "exit": 24.25,
+    "exitReason": "breakeven stop",
+    "r": -0.031,
+    "qty": 50
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "NAVN",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:30",
+    "entry": 34.063,
+    "exitEt": "11:34",
+    "exit": 34.087,
+    "exitReason": "breakeven stop",
+    "r": -0.176,
+    "qty": 115
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "MOD",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:37",
+    "entry": 252.0039,
+    "exitEt": "15:55",
+    "exit": 251.8158,
+    "exitReason": "flatten",
+    "r": 0.475,
+    "qty": 15
+   },
+   {
+    "date": "2026-12-10",
+    "symbol": "ADBE",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:25",
+    "entry": 201.6741,
+    "exitEt": "11:35",
+    "exit": 202.8314,
+    "exitReason": "stop",
+    "r": -1.096,
+    "qty": 17
+   }
+  ],
+  "sip": [
+   {
+    "date": "2026-12-01",
+    "symbol": "CPRT",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "10:06",
+    "entry": 30.2449,
+    "exitEt": "11:11",
+    "exit": 30.8354,
+    "exitReason": "stop",
+    "r": -1.027,
+    "qty": 34
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "IBIT",
+    "side": "long",
+    "setup": "ORB",
+    "entryEt": "09:35",
+    "entry": 30.3252,
+    "exitEt": "09:44",
+    "exit": 29.7851,
+    "exitReason": "stop",
+    "r": -1.028,
+    "qty": 37
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "DXCM",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "10:35",
+    "entry": 71.986,
+    "exitEt": "14:26",
+    "exit": 71.95,
+    "exitReason": "breakeven stop",
+    "r": -0.035,
+    "qty": 18
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "HRL",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "12:17",
+    "entry": 19.2096,
+    "exitEt": "15:55",
+    "exit": 19.4902,
+    "exitReason": "flatten",
+    "r": 0.906,
+    "qty": 61
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "DOCU",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:10",
+    "entry": 90.1949,
+    "exitEt": "11:44",
+    "exit": 89.2246,
+    "exitReason": "target 2R",
+    "r": 2.0,
+    "qty": 41
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "HRB",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "11:38",
+    "entry": 50.1851,
+    "exitEt": "12:33",
+    "exit": 49.7251,
+    "exitReason": "stop",
+    "r": -1.057,
+    "qty": 5
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "TTAN",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "13:17",
+    "entry": 78.5307,
+    "exitEt": "13:28",
+    "exit": 79.0495,
+    "exitReason": "stop",
+    "r": -1.082,
+    "qty": 43
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "BBWI",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "12:00",
+    "entry": 16.9215,
+    "exitEt": "12:12",
+    "exit": 17.0085,
+    "exitReason": "stop",
+    "r": -1.108,
+    "qty": 225
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "NVDA",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "13:59",
+    "entry": 129.5852,
+    "exitEt": "14:09",
+    "exit": 130.055,
+    "exitReason": "stop",
+    "r": -1.161,
+    "qty": 28
+   },
+   {
+    "date": "2026-12-08",
+    "symbol": "AGCO",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "10:30",
+    "entry": 98.2309,
+    "exitEt": "10:33",
+    "exit": 98.6093,
+    "exitReason": "stop",
+    "r": -1.15,
+    "qty": 41
+   },
+   {
+    "date": "2026-12-08",
+    "symbol": "TOL",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:47",
+    "entry": 137.931,
+    "exitEt": "12:45",
+    "exit": 138.0,
+    "exitReason": "breakeven stop",
+    "r": -0.102,
+    "qty": 28
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "SAIL",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "10:24",
+    "entry": 24.1879,
+    "exitEt": "10:46",
+    "exit": 24.2,
+    "exitReason": "breakeven stop",
+    "r": -0.025,
+    "qty": 40
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "NAVN",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:55",
+    "entry": 34.003,
+    "exitEt": "12:10",
+    "exit": 34.02,
+    "exitReason": "breakeven stop",
+    "r": -0.108,
+    "qty": 5
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "MOD",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:37",
+    "entry": 251.974,
+    "exitEt": "15:30",
+    "exit": 252.0999,
+    "exitReason": "breakeven stop",
+    "r": -0.27,
+    "qty": 15
+   },
+   {
+    "date": "2026-12-10",
+    "symbol": "ADBE",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:40",
+    "entry": 201.7891,
+    "exitEt": "13:12",
+    "exit": 199.7272,
+    "exitReason": "target 2R",
+    "r": 2.0,
+    "qty": 18
+   }
+  ],
+  "hybrid": [
+   {
+    "date": "2026-12-03",
+    "symbol": "IBIT",
+    "side": "long",
+    "setup": "ORB",
+    "entryEt": "09:35",
+    "entry": 30.3151,
+    "exitEt": "09:44",
+    "exit": 29.7951,
+    "exitReason": "stop",
+    "r": -1.03,
+    "qty": 38
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "DXCM",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "10:40",
+    "entry": 72.046,
+    "exitEt": "14:26",
+    "exit": 71.999,
+    "exitReason": "breakeven stop",
+    "r": -0.048,
+    "qty": 19
+   },
+   {
+    "date": "2026-12-03",
+    "symbol": "HRL",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "12:16",
+    "entry": 19.1996,
+    "exitEt": "15:55",
+    "exit": 19.4902,
+    "exitReason": "flatten",
+    "r": 0.97,
+    "qty": 64
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "DOCU",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "10:59",
+    "entry": 90.005,
+    "exitEt": "11:06",
+    "exit": 90.6553,
+    "exitReason": "stop",
+    "r": -1.075,
+    "qty": 32
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "S",
+    "side": "long",
+    "setup": "VWAP reclaim",
+    "entryEt": "11:40",
+    "entry": 30.7504,
+    "exitEt": "13:23",
+    "exit": 31.4311,
+    "exitReason": "target 2R",
+    "r": 2.0,
+    "qty": 57
+   },
+   {
+    "date": "2026-12-04",
+    "symbol": "HRB",
+    "side": "long",
+    "setup": "ORB",
+    "entryEt": "09:35",
+    "entry": 49.2646,
+    "exitEt": "13:33",
+    "exit": 49.24,
+    "exitReason": "breakeven stop",
+    "r": -0.021,
+    "qty": 17
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "TDS",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "09:41",
+    "entry": 36.1219,
+    "exitEt": "10:01",
+    "exit": 36.14,
+    "exitReason": "breakeven stop",
+    "r": -0.034,
+    "qty": 35
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "COLD",
+    "side": "short",
+    "setup": "ORB",
+    "entryEt": "09:40",
+    "entry": 16.3218,
+    "exitEt": "15:55",
+    "exit": 15.998,
+    "exitReason": "flatten",
+    "r": 1.419,
+    "qty": 83
+   },
+   {
+    "date": "2026-12-07",
+    "symbol": "BBWI",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "12:00",
+    "entry": 16.9215,
+    "exitEt": "12:13",
+    "exit": 17.0335,
+    "exitReason": "stop",
+    "r": -1.427,
+    "qty": 145
+   },
+   {
+    "date": "2026-12-08",
+    "symbol": "AGCO",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "10:30",
+    "entry": 98.2309,
+    "exitEt": "10:33",
+    "exit": 98.7694,
+    "exitReason": "stop",
+    "r": -1.8,
+    "qty": 41
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "NAVN",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:16",
+    "entry": 33.8631,
+    "exitEt": "11:24",
+    "exit": 34.1471,
+    "exitReason": "stop",
+    "r": -1.064,
+    "qty": 74
+   },
+   {
+    "date": "2026-12-09",
+    "symbol": "SAIL",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "12:21",
+    "entry": 24.2529,
+    "exitEt": "12:27",
+    "exit": 24.4222,
+    "exitReason": "stop",
+    "r": -1.078,
+    "qty": 123
+   },
+   {
+    "date": "2026-12-10",
+    "symbol": "ADBE",
+    "side": "short",
+    "setup": "VWAP rejection",
+    "entryEt": "11:25",
+    "entry": 201.6741,
+    "exitEt": "11:35",
+    "exit": 202.8314,
+    "exitReason": "stop",
+    "r": -1.096,
+    "qty": 17
+   }
+  ]
+ },
+ "liveTrades": [
+  {
+   "date": "2026-12-01",
+   "symbol": "CPRT",
+   "side": "short",
+   "setup": "ORB",
+   "openedEt": "2026-12-01 10:06 AM ET",
+   "entry": 30.2549,
+   "exitEt": "2026-12-01 11:11 AM ET",
+   "exit": 30.8354,
+   "exitReason": "stop",
+   "r": -1.03,
+   "qty": 35
+  },
+  {
+   "date": "2026-12-03",
+   "symbol": "DXCM",
+   "side": "long",
+   "setup": "VWAP reclaim",
+   "openedEt": "2026-12-03 10:40 AM ET",
+   "entry": 72.076,
+   "exitEt": "2026-12-03 2:25 PM ET",
+   "exit": 72.04,
+   "exitReason": "breakeven stop",
+   "r": -0.04,
+   "qty": 19
+  },
+  {
+   "date": "2026-12-03",
+   "symbol": "HRL",
+   "side": "long",
+   "setup": "VWAP reclaim",
+   "openedEt": "2026-12-03 12:17 PM ET",
+   "entry": 19.2096,
+   "exitEt": "2026-12-03 3:55 PM ET",
+   "exit": 19.5002,
+   "exitReason": "flatten",
+   "r": 0.97,
+   "qty": 65
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "DOCU",
+   "side": "short",
+   "setup": "VWAP rejection",
+   "openedEt": "2026-12-04 11:01 AM ET",
+   "entry": 89.955,
+   "exitEt": "2026-12-04 11:03 AM ET",
+   "exit": 90.4852,
+   "exitReason": "stop",
+   "r": -1.09,
+   "qty": 41
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "HRB",
+   "side": "long",
+   "setup": "VWAP reclaim",
+   "openedEt": "2026-12-04 11:40 AM ET",
+   "entry": 50.1951,
+   "exitEt": "2026-12-04 12:18 PM ET",
+   "exit": 49.8351,
+   "exitReason": "stop",
+   "r": -1.07,
+   "qty": 58
+  },
+  {
+   "date": "2026-12-07",
+   "symbol": "COLD",
+   "side": "short",
+   "setup": "ORB",
+   "openedEt": "2026-12-07 9:40 AM ET",
+   "entry": 16.3218,
+   "exitEt": "2026-12-07 3:55 PM ET",
+   "exit": 15.998,
+   "exitReason": "flatten",
+   "r": 1.42,
+   "qty": 83
+  },
+  {
+   "date": "2026-12-07",
+   "symbol": "TDS",
+   "side": "short",
+   "setup": "ORB",
+   "openedEt": "2026-12-07 9:41 AM ET",
+   "entry": 35.907,
+   "exitEt": "2026-12-07 3:55 PM ET",
+   "exit": 34.7874,
+   "exitReason": "flatten",
+   "r": 1.49,
+   "qty": 25
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "AGCO",
+   "side": "short",
+   "setup": "VWAP rejection",
+   "openedEt": "2026-12-08 10:30 AM ET",
+   "entry": 98.2309,
+   "exitEt": "2026-12-08 10:33 AM ET",
+   "exit": 98.7694,
+   "exitReason": "stop",
+   "r": -1.8,
+   "qty": 41
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "NAVN",
+   "side": "short",
+   "setup": "VWAP rejection",
+   "openedEt": "2026-12-09 11:16 AM ET",
+   "entry": 33.8631,
+   "exitEt": "2026-12-09 11:24 AM ET",
+   "exit": 34.1471,
+   "exitReason": "stop",
+   "r": -1.06,
+   "qty": 74
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "SAIL",
+   "side": "short",
+   "setup": "VWAP rejection",
+   "openedEt": "2026-12-09 12:21 PM ET",
+   "entry": 24.2529,
+   "exitEt": "2026-12-09 12:27 PM ET",
+   "exit": 24.4222,
+   "exitReason": "stop",
+   "r": -1.08,
+   "qty": 123
+  },
+  {
+   "date": "2026-12-10",
+   "symbol": "ADBE",
+   "side": "short",
+   "setup": "VWAP rejection",
+   "openedEt": "2026-12-10 11:25 AM ET",
+   "entry": 201.6741,
+   "exitEt": "2026-12-10 11:35 AM ET",
+   "exit": 202.8314,
+   "exitReason": "stop",
+   "r": -1.1,
+   "qty": 17
+  }
+ ],
+ "blocked": {
+  "2026-12-01|iex|20:07": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 5,
+   "shorts: not below own VWAP": 1,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-01|sip|20:07": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 4,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-01|hybrid|20:07": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 5,
+   "shorts: not below own VWAP": 1,
+   "shorts: SPY above VWAP": 1,
+   "shorts: Rule 201": 1
+  },
+  "2026-12-03|iex|15:58": {
+   "skipped: OR width": 7
+  },
+  "2026-12-03|sip|15:58": {
+   "skipped: OR width": 7
+  },
+  "2026-12-03|hybrid|15:58": {
+   "skipped: OR width": 7
+  },
+  "2026-12-04|iex|14:16": {
+   "skipped: OR width": 6,
+   "skipped: too wide": 2,
+   "longs: SPY below VWAP": 3
+  },
+  "2026-12-04|sip|14:16": {
+   "skipped: OR width": 8,
+   "shorts: Rule 201": 1,
+   "longs: SPY below VWAP": 2
+  },
+  "2026-12-04|hybrid|14:16": {
+   "skipped: OR width": 7,
+   "shorts: Rule 201": 1,
+   "longs: SPY below VWAP": 1
+  },
+  "2026-12-07|iex|09:37": {
+   "skipped: OR width": 5,
+   "shorts: SPY above VWAP": 1,
+   "shorts: not below own VWAP": 1,
+   "longs: SPY prior trend down": 3
+  },
+  "2026-12-07|iex|09:50": {
+   "skipped: OR width": 5,
+   "shorts: SPY above VWAP": 2,
+   "shorts: not below own VWAP": 1,
+   "longs: SPY prior trend down": 3
+  },
+  "2026-12-07|sip|09:37": {
+   "skipped: OR width": 7,
+   "shorts: SPY above VWAP": 1,
+   "longs: SPY prior trend down": 3
+  },
+  "2026-12-07|sip|09:50": {
+   "skipped: OR width": 7,
+   "shorts: SPY above VWAP": 1,
+   "longs: SPY prior trend down": 4
+  },
+  "2026-12-07|hybrid|09:37": {
+   "skipped: OR width": 5,
+   "shorts: SPY above VWAP": 1,
+   "longs: SPY prior trend down": 2,
+   "shorts: Rule 201": 1
+  },
+  "2026-12-07|hybrid|09:50": {
+   "skipped: OR width": 5,
+   "shorts: SPY above VWAP": 1,
+   "longs: SPY prior trend down": 1
+  },
+  "2026-12-08|iex|09:37": {
+   "skipped: OR width": 6,
+   "shorts: SPY above VWAP": 2,
+   "longs: SPY prior trend down": 4,
+   "shorts: Rule 201": 1
+  },
+  "2026-12-08|iex|09:50": {
+   "skipped: OR width": 5,
+   "shorts: SPY above VWAP": 2,
+   "longs: SPY prior trend down": 5,
+   "shorts: Rule 201": 1
+  },
+  "2026-12-08|sip|09:37": {
+   "skipped: OR width": 8,
+   "shorts: Rule 201": 1,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-08|sip|09:50": {
+   "skipped: OR width": 7,
+   "longs: SPY prior trend down": 1,
+   "shorts: Rule 201": 1,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-08|hybrid|09:37": {
+   "skipped: OR width": 7,
+   "shorts: SPY above VWAP": 3,
+   "longs: SPY prior trend down": 2
+  },
+  "2026-12-08|hybrid|09:50": {
+   "skipped: OR width": 6,
+   "shorts: SPY above VWAP": 3,
+   "longs: SPY prior trend down": 3
+  },
+  "2026-12-09|iex|09:37": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 3,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-09|iex|09:50": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 3,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-09|sip|09:37": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 3,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-09|sip|09:50": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 3,
+   "shorts: SPY above VWAP": 1
+  },
+  "2026-12-09|hybrid|09:37": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 3,
+   "shorts: SPY above VWAP": 2
+  },
+  "2026-12-09|hybrid|09:50": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 3,
+   "shorts: SPY above VWAP": 2
+  },
+  "2026-12-10|iex|09:37": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 6,
+   "shorts: Rule 201": 1,
+   "shorts: under $10": 2
+  },
+  "2026-12-10|iex|09:50": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 6,
+   "shorts: Rule 201": 1,
+   "shorts: under $10": 2
+  },
+  "2026-12-10|sip|09:37": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 6,
+   "shorts: under $10": 2,
+   "shorts: Rule 201": 1
+  },
+  "2026-12-10|sip|09:50": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 6,
+   "shorts: under $10": 2,
+   "shorts: Rule 201": 1
+  },
+  "2026-12-10|hybrid|09:37": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 7,
+   "shorts: under $10": 2
+  },
+  "2026-12-10|hybrid|09:50": {
+   "skipped: OR width": 6,
+   "longs: SPY prior trend down": 7,
+   "shorts: under $10": 2
+  }
+ },
+ "orLevels": {
+  "2026-12-01|iex": {
+   "PCVX": [
+    57,
+    53.73,
+    57.88,
+    53.72
+   ],
+   "RBRK": [
+    103.16,
+    103.06,
+    103.16,
+    98.0
+   ],
+   "CBRS": [
+    118.98,
+    112.4,
+    119.2,
+    112.21
+   ],
+   "HUT": [
+    62.8,
+    60.725,
+    63.0,
+    60.52
+   ],
+   "BE": [
+    221.71,
+    209.63,
+    221.99,
+    208.68
+   ],
+   "CPRT": [
+    30.81,
+    30.33,
+    30.81,
+    30.2762
+   ],
+   "NTSK": [
+    27.63,
+    26.665,
+    27.75,
+    26.6
+   ],
+   "FPS": [
+    21.66,
+    21.51,
+    21.74,
+    21.41
+   ]
+  },
+  "2026-12-01|sip": {
+   "PCVX": [
+    57.88,
+    53.72,
+    57.88,
+    53.72
+   ],
+   "RBRK": [
+    103.16,
+    98,
+    103.16,
+    98.0
+   ],
+   "CBRS": [
+    119.2,
+    112.21,
+    119.2,
+    112.21
+   ],
+   "HUT": [
+    63.05,
+    60.52,
+    63.0,
+    60.52
+   ],
+   "BE": [
+    221.99,
+    208.68,
+    221.99,
+    208.68
+   ],
+   "CPRT": [
+    30.81,
+    30.27,
+    30.81,
+    30.2762
+   ],
+   "NTSK": [
+    27.75,
+    26.6,
+    27.75,
+    26.6
+   ],
+   "FPS": [
+    21.74,
+    21.41,
+    21.74,
+    21.41
+   ]
+  },
+  "2026-12-01|hybrid": {
+   "PCVX": [
+    57,
+    53.73,
+    57.88,
+    53.72
+   ],
+   "RBRK": [
+    103.16,
+    103.06,
+    103.16,
+    98.0
+   ],
+   "CBRS": [
+    118.98,
+    112.4,
+    119.2,
+    112.21
+   ],
+   "HUT": [
+    62.8,
+    60.725,
+    63.0,
+    60.52
+   ],
+   "BE": [
+    221.71,
+    209.63,
+    221.99,
+    208.68
+   ],
+   "CPRT": [
+    30.81,
+    30.33,
+    30.81,
+    30.2762
+   ],
+   "NTSK": [
+    27.63,
+    26.665,
+    27.75,
+    26.6
+   ],
+   "FPS": [
+    21.66,
+    21.51,
+    21.74,
+    21.41
+   ]
+  },
+  "2026-12-03|iex": {
+   "VSXY": [
+    80.855,
+    77.78,
+    81.0,
+    77.26
+   ],
+   "DXCM": [
+    73.58,
+    71.25,
+    73.9334,
+    71.1288
+   ],
+   "LSCC": [
+    145.81,
+    138.25,
+    146.18,
+    138.0
+   ],
+   "IBIT": [
+    30.29,
+    29.82,
+    30.3,
+    29.81
+   ],
+   "MSTR": [
+    73.64,
+    71.285,
+    73.84,
+    71.2
+   ],
+   "RMBS": [
+    90.12,
+    85.77,
+    90.4999,
+    85.82
+   ],
+   "QNT": [
+    51.435,
+    48.795,
+    51.49,
+    48.22
+   ],
+   "HRL": [
+    19.99,
+    19.26,
+    20.0,
+    19.2501
+   ]
+  },
+  "2026-12-03|sip": {
+   "VSXY": [
+    81,
+    77.26,
+    81.0,
+    77.26
+   ],
+   "DXCM": [
+    73.933,
+    71.129,
+    73.9334,
+    71.1288
+   ],
+   "LSCC": [
+    146.18,
+    138,
+    146.18,
+    138.0
+   ],
+   "IBIT": [
+    30.3,
+    29.81,
+    30.3,
+    29.81
+   ],
+   "MSTR": [
+    73.84,
+    71.2,
+    73.84,
+    71.2
+   ],
+   "RMBS": [
+    90.5,
+    85.77,
+    90.4999,
+    85.82
+   ],
+   "QNT": [
+    51.49,
+    48.1,
+    51.49,
+    48.22
+   ],
+   "HRL": [
+    20,
+    19.25,
+    20.0,
+    19.2501
+   ]
+  },
+  "2026-12-03|hybrid": {
+   "VSXY": [
+    80.855,
+    77.78,
+    81.0,
+    77.26
+   ],
+   "DXCM": [
+    73.58,
+    71.25,
+    73.9334,
+    71.1288
+   ],
+   "LSCC": [
+    145.81,
+    138.25,
+    146.18,
+    138.0
+   ],
+   "IBIT": [
+    30.29,
+    29.82,
+    30.3,
+    29.81
+   ],
+   "MSTR": [
+    73.64,
+    71.285,
+    73.84,
+    71.2
+   ],
+   "RMBS": [
+    90.12,
+    85.77,
+    90.4999,
+    85.82
+   ],
+   "QNT": [
+    51.435,
+    48.795,
+    51.49,
+    48.22
+   ],
+   "HRL": [
+    19.99,
+    19.26,
+    20.0,
+    19.2501
+   ]
+  },
+  "2026-12-04|iex": {
+   "DOCU": [
+    91.95,
+    86.955,
+    92.0,
+    86.21
+   ],
+   "S": [
+    31.745,
+    29.52,
+    31.79,
+    28.65
+   ],
+   "TTD": [
+    16.24,
+    15.69,
+    16.28,
+    15.68
+   ],
+   "PATH": [
+    11.26,
+    10.54,
+    11.27,
+    10.52
+   ],
+   "ATRC": [
+    61.58,
+    55.99,
+    62.34,
+    55.35
+   ],
+   "GWRE": [
+    148.2,
+    141.51,
+    148.2,
+    140.76
+   ],
+   "TTAN": [
+    79.26,
+    77.31,
+    80.96,
+    74.666
+   ],
+   "HRB": [
+    49.23,
+    48.11,
+    49.275,
+    47.7
+   ]
+  },
+  "2026-12-04|sip": {
+   "DOCU": [
+    92.01,
+    86.21,
+    92.0,
+    86.21
+   ],
+   "S": [
+    31.79,
+    28.65,
+    31.79,
+    28.65
+   ],
+   "TTD": [
+    16.28,
+    15.68,
+    16.28,
+    15.68
+   ],
+   "PATH": [
+    11.27,
+    10.52,
+    11.27,
+    10.52
+   ],
+   "ATRC": [
+    62.34,
+    55.35,
+    62.34,
+    55.35
+   ],
+   "GWRE": [
+    148.2,
+    140.76,
+    148.2,
+    140.76
+   ],
+   "TTAN": [
+    80.96,
+    74.666,
+    80.96,
+    74.666
+   ],
+   "HRB": [
+    49.275,
+    47.7,
+    49.275,
+    47.7
+   ]
+  },
+  "2026-12-04|hybrid": {
+   "DOCU": [
+    91.95,
+    86.955,
+    92.0,
+    86.21
+   ],
+   "S": [
+    31.745,
+    29.52,
+    31.79,
+    28.65
+   ],
+   "TTD": [
+    16.24,
+    15.69,
+    16.28,
+    15.68
+   ],
+   "PATH": [
+    11.26,
+    10.54,
+    11.27,
+    10.52
+   ],
+   "ATRC": [
+    61.58,
+    55.99,
+    62.34,
+    55.35
+   ],
+   "GWRE": [
+    148.2,
+    141.51,
+    148.2,
+    140.76
+   ],
+   "TTAN": [
+    80.96,
+    74.666,
+    80.96,
+    74.666
+   ],
+   "HRB": [
+    49.23,
+    48.11,
+    49.275,
+    47.7
+   ]
+  },
+  "2026-12-07|iex": {
+   "MOD": [
+    208.88,
+    196.01,
+    208.88,
+    196.01
+   ],
+   "RBLX": [
+    67.19,
+    65.35,
+    67.19,
+    65.35
+   ],
+   "TDS": [
+    36.645,
+    36.22,
+    36.645,
+    36.22
+   ],
+   "TSLA": [
+    371.16,
+    359.005,
+    371.16,
+    359.005
+   ],
+   "FFIV": [
+    426.45,
+    407.06,
+    426.45,
+    407.06
+   ],
+   "COLD": [
+    16.54,
+    16.34,
+    16.54,
+    16.34
+   ],
+   "NVDA": [
+    130.29,
+    127.43,
+    130.29,
+    127.43
+   ],
+   "SHOP": [
+    152.85,
+    148.91,
+    152.85,
+    148.91
+   ],
+   "BBWI": [
+    17.66,
+    17.2,
+    17.66,
+    17.2
+   ]
+  },
+  "2026-12-07|sip": {
+   "MOD": [
+    209.51,
+    195.92,
+    208.88,
+    196.01
+   ],
+   "RBLX": [
+    67.25,
+    65,
+    67.19,
+    65.35
+   ],
+   "TDS": [
+    36.86,
+    35.6,
+    36.645,
+    36.22
+   ],
+   "TSLA": [
+    371.6,
+    358.995,
+    371.16,
+    359.005
+   ],
+   "FFIV": [
+    429.16,
+    405.01,
+    426.45,
+    407.06
+   ],
+   "COLD": [
+    16.585,
+    16.12,
+    16.54,
+    16.34
+   ],
+   "NVDA": [
+    130.325,
+    127.3,
+    130.29,
+    127.43
+   ],
+   "SHOP": [
+    153.347,
+    148.48,
+    152.85,
+    148.91
+   ],
+   "BBWI": [
+    17.66,
+    17.101,
+    17.66,
+    17.2
+   ]
+  },
+  "2026-12-07|hybrid": {
+   "MOD": [
+    208.88,
+    196.01,
+    208.88,
+    196.01
+   ],
+   "RBLX": [
+    67.19,
+    65.35,
+    67.19,
+    65.35
+   ],
+   "TDS": [
+    36.645,
+    36.22,
+    36.645,
+    36.22
+   ],
+   "TSLA": [
+    371.16,
+    359.005,
+    371.16,
+    359.005
+   ],
+   "FFIV": [
+    426.45,
+    407.06,
+    426.45,
+    407.06
+   ],
+   "COLD": [
+    16.54,
+    16.34,
+    16.54,
+    16.34
+   ],
+   "NVDA": [
+    130.29,
+    127.43,
+    130.29,
+    127.43
+   ],
+   "SHOP": [
+    152.85,
+    148.91,
+    152.85,
+    148.91
+   ],
+   "BBWI": [
+    17.66,
+    17.2,
+    17.66,
+    17.2
+   ]
+  },
+  "2026-12-08|iex": {
+   "COGT": [
+    26.91,
+    25.675,
+    26.91,
+    25.675
+   ],
+   "LTH": [
+    46.55,
+    45.96,
+    46.55,
+    45.96
+   ],
+   "ASO": [
+    58.54,
+    56.895,
+    58.54,
+    56.895
+   ],
+   "THO": [
+    69.55,
+    67.85,
+    69.55,
+    67.85
+   ],
+   "SAIL": [
+    26.09,
+    24.925,
+    26.09,
+    24.925
+   ],
+   "OLLI": [
+    89.115,
+    86.46,
+    89.115,
+    86.46
+   ],
+   "TOL": [
+    141.335,
+    137.28,
+    141.335,
+    137.28
+   ],
+   "CYTK": [
+    57.57,
+    55.42,
+    57.57,
+    55.42
+   ],
+   "AGCO": [
+    98.63,
+    98.06,
+    98.63,
+    98.06
+   ]
+  },
+  "2026-12-08|sip": {
+   "COGT": [
+    26.99,
+    25.6,
+    26.91,
+    25.675
+   ],
+   "LTH": [
+    46.76,
+    45.603,
+    46.55,
+    45.96
+   ],
+   "ASO": [
+    59.2,
+    56.65,
+    58.54,
+    56.895
+   ],
+   "THO": [
+    70.31,
+    67,
+    69.55,
+    67.85
+   ],
+   "SAIL": [
+    26.14,
+    24.86,
+    26.09,
+    24.925
+   ],
+   "OLLI": [
+    89.44,
+    86.0,
+    89.115,
+    86.46
+   ],
+   "TOL": [
+    141.57,
+    136.99,
+    141.335,
+    137.28
+   ],
+   "CYTK": [
+    58.79,
+    55.04,
+    57.57,
+    55.42
+   ],
+   "AGCO": [
+    99.03,
+    97.05,
+    98.63,
+    98.06
+   ]
+  },
+  "2026-12-08|hybrid": {
+   "COGT": [
+    26.91,
+    25.675,
+    26.91,
+    25.675
+   ],
+   "LTH": [
+    46.55,
+    45.96,
+    46.55,
+    45.96
+   ],
+   "ASO": [
+    58.54,
+    56.895,
+    58.54,
+    56.895
+   ],
+   "THO": [
+    70.31,
+    67.0,
+    69.55,
+    67.85
+   ],
+   "SAIL": [
+    26.09,
+    24.925,
+    26.09,
+    24.925
+   ],
+   "OLLI": [
+    89.115,
+    86.46,
+    89.115,
+    86.46
+   ],
+   "TOL": [
+    141.335,
+    137.28,
+    141.335,
+    137.28
+   ],
+   "CYTK": [
+    57.57,
+    55.42,
+    57.57,
+    55.42
+   ],
+   "AGCO": [
+    99.03,
+    97.05,
+    98.63,
+    98.06
+   ]
+  },
+  "2026-12-09|iex": {
+   "MOD": [
+    253.22,
+    252.78,
+    253.22,
+    252.78
+   ],
+   "CHWY": [
+    25.32,
+    24.41,
+    25.32,
+    24.41
+   ],
+   "AVAV": [
+    131.56,
+    121.58,
+    131.56,
+    121.58
+   ],
+   "DNTH": [
+    95.91,
+    92.46,
+    95.91,
+    92.46
+   ],
+   "NAVN": [
+    34.8,
+    32.385,
+    34.8,
+    32.385
+   ],
+   "MDGL": [
+    468.985,
+    457.23,
+    468.985,
+    457.23
+   ],
+   "ORA": [
+    84.76,
+    84.01,
+    84.76,
+    84.01
+   ],
+   "SAIL": [
+    24.62,
+    24.26,
+    24.62,
+    24.26
+   ]
+  },
+  "2026-12-09|sip": {
+   "MOD": [
+    253.22,
+    252.5,
+    253.22,
+    252.78
+   ],
+   "CHWY": [
+    25.34,
+    24.4,
+    25.32,
+    24.41
+   ],
+   "AVAV": [
+    132.63,
+    121.05,
+    131.56,
+    121.58
+   ],
+   "DNTH": [
+    96.98,
+    92.33,
+    95.91,
+    92.46
+   ],
+   "NAVN": [
+    34.93,
+    32.17,
+    34.8,
+    32.385
+   ],
+   "MDGL": [
+    469.55,
+    457,
+    468.985,
+    457.23
+   ],
+   "ORA": [
+    84.81,
+    83.77,
+    84.76,
+    84.01
+   ],
+   "SAIL": [
+    24.66,
+    24.212,
+    24.62,
+    24.26
+   ]
+  },
+  "2026-12-09|hybrid": {
+   "MOD": [
+    253.22,
+    252.78,
+    253.22,
+    252.78
+   ],
+   "CHWY": [
+    25.32,
+    24.41,
+    25.32,
+    24.41
+   ],
+   "AVAV": [
+    131.56,
+    121.58,
+    131.56,
+    121.58
+   ],
+   "DNTH": [
+    95.91,
+    92.46,
+    95.91,
+    92.46
+   ],
+   "NAVN": [
+    34.8,
+    32.385,
+    34.8,
+    32.385
+   ],
+   "MDGL": [
+    468.985,
+    457.23,
+    468.985,
+    457.23
+   ],
+   "ORA": [
+    84.76,
+    84.01,
+    84.76,
+    84.01
+   ],
+   "SAIL": [
+    24.62,
+    24.26,
+    24.62,
+    24.26
+   ]
+  },
+  "2026-12-10|iex": {
+   "BIRK": [
+    27.64,
+    26.23,
+    27.64,
+    26.23
+   ],
+   "SARO": [
+    28.38,
+    27.96,
+    28.38,
+    27.96
+   ],
+   "ADBE": [
+    204.75,
+    197.76,
+    204.75,
+    197.76
+   ],
+   "SYM": [
+    33.4,
+    32.42,
+    33.4,
+    32.42
+   ],
+   "CIEN": [
+    257.52,
+    249.21,
+    257.52,
+    249.21
+   ],
+   "UEC": [
+    5.72,
+    5.34,
+    5.72,
+    5.34
+   ],
+   "FIG": [
+    16.395,
+    15.885,
+    16.395,
+    15.885
+   ],
+   "XPEV": [
+    8.52,
+    8.435,
+    8.52,
+    8.435
+   ],
+   "GKOS": [
+    266.785,
+    260.01,
+    266.785,
+    260.01
+   ]
+  },
+  "2026-12-10|sip": {
+   "BIRK": [
+    27.75,
+    26.1,
+    27.64,
+    26.23
+   ],
+   "SARO": [
+    28.45,
+    27.94,
+    28.38,
+    27.96
+   ],
+   "ADBE": [
+    205.01,
+    197.42,
+    204.75,
+    197.76
+   ],
+   "SYM": [
+    33.5,
+    32.3,
+    33.4,
+    32.42
+   ],
+   "CIEN": [
+    258.93,
+    247,
+    257.52,
+    249.21
+   ],
+   "UEC": [
+    5.77,
+    5.321,
+    5.72,
+    5.34
+   ],
+   "FIG": [
+    16.415,
+    15.865,
+    16.395,
+    15.885
+   ],
+   "XPEV": [
+    8.55,
+    8.43,
+    8.52,
+    8.435
+   ],
+   "GKOS": [
+    266.785,
+    260,
+    266.785,
+    260.01
+   ]
+  },
+  "2026-12-10|hybrid": {
+   "BIRK": [
+    27.64,
+    26.23,
+    27.64,
+    26.23
+   ],
+   "SARO": [
+    28.38,
+    27.96,
+    28.38,
+    27.96
+   ],
+   "ADBE": [
+    204.75,
+    197.76,
+    204.75,
+    197.76
+   ],
+   "SYM": [
+    33.4,
+    32.42,
+    33.4,
+    32.42
+   ],
+   "CIEN": [
+    257.52,
+    249.21,
+    257.52,
+    249.21
+   ],
+   "UEC": [
+    5.72,
+    5.34,
+    5.72,
+    5.34
+   ],
+   "FIG": [
+    16.395,
+    15.885,
+    16.395,
+    15.885
+   ],
+   "XPEV": [
+    8.52,
+    8.435,
+    8.52,
+    8.435
+   ],
+   "GKOS": [
+    266.785,
+    260.01,
+    266.785,
+    260.01
+   ]
+  }
+ },
+ "minuteCounts": {
+  "2026-12-01|iex": {
+   "RBRK": 364,
+   "SPY": 390,
+   "CBRS": 362,
+   "CPRT": 387,
+   "FPS": 353,
+   "PCVX": 345,
+   "BE": 390,
+   "HUT": 348,
+   "NTSK": 369
+  },
+  "2026-12-01|sip": {
+   "BE": 391,
+   "CBRS": 391,
+   "FPS": 391,
+   "HUT": 391,
+   "NTSK": 391,
+   "PCVX": 391,
+   "RBRK": 387,
+   "SPY": 391,
+   "CPRT": 391
+  },
+  "2026-12-01|hybrid": {
+   "PCVX": 390,
+   "RBRK": 386,
+   "CBRS": 390,
+   "HUT": 390,
+   "BE": 390,
+   "CPRT": 390,
+   "NTSK": 390,
+   "FPS": 390,
+   "SPY": 390
+  },
+  "2026-12-03|iex": {
+   "VSXY": 368,
+   "DXCM": 389,
+   "MSTR": 389,
+   "QNT": 328,
+   "SPY": 390,
+   "HRL": 386,
+   "IBIT": 390,
+   "LSCC": 380,
+   "RMBS": 267
+  },
+  "2026-12-03|sip": {
+   "QNT": 391,
+   "VSXY": 391,
+   "DXCM": 391,
+   "HRL": 391,
+   "IBIT": 391,
+   "LSCC": 391,
+   "RMBS": 391,
+   "SPY": 391,
+   "MSTR": 391
+  },
+  "2026-12-03|hybrid": {
+   "VSXY": 390,
+   "DXCM": 390,
+   "LSCC": 390,
+   "IBIT": 390,
+   "MSTR": 390,
+   "RMBS": 387,
+   "QNT": 390,
+   "HRL": 390,
+   "SPY": 390
+  },
+  "2026-12-04|iex": {
+   "HRB": 283,
+   "PATH": 387,
+   "S": 387,
+   "DOCU": 326,
+   "SPY": 390,
+   "TTAN": 200,
+   "TTD": 381,
+   "ATRC": 196,
+   "GWRE": 269
+  },
+  "2026-12-04|sip": {
+   "TTAN": 378,
+   "ATRC": 379,
+   "DOCU": 391,
+   "GWRE": 385,
+   "PATH": 391,
+   "SPY": 391,
+   "S": 391,
+   "TTD": 391,
+   "HRB": 388
+  },
+  "2026-12-04|hybrid": {
+   "DOCU": 389,
+   "S": 390,
+   "TTD": 390,
+   "PATH": 390,
+   "ATRC": 373,
+   "GWRE": 384,
+   "TTAN": 371,
+   "HRB": 387,
+   "SPY": 390
+  },
+  "2026-12-07|iex": {
+   "BBWI": 377,
+   "COLD": 369,
+   "MOD": 352,
+   "RBLX": 373,
+   "TDS": 140,
+   "TSLA": 390,
+   "FFIV": 316,
+   "NVDA": 391,
+   "SHOP": 386,
+   "SPY": 390
+  },
+  "2026-12-07|sip": {
+   "BBWI": 391,
+   "MOD": 390,
+   "RBLX": 391,
+   "SHOP": 391,
+   "TSLA": 391,
+   "COLD": 391,
+   "FFIV": 391,
+   "NVDA": 391,
+   "SPY": 391,
+   "TDS": 355
+  },
+  "2026-12-07|hybrid": {
+   "MOD": 389,
+   "RBLX": 390,
+   "TDS": 354,
+   "TSLA": 390,
+   "FFIV": 390,
+   "COLD": 390,
+   "NVDA": 390,
+   "SHOP": 390,
+   "BBWI": 390,
+   "SPY": 390
+  },
+  "2026-12-08|iex": {
+   "ASO": 284,
+   "COGT": 384,
+   "CYTK": 292,
+   "LTH": 368,
+   "OLLI": 297,
+   "SPY": 387,
+   "THO": 179,
+   "TOL": 216,
+   "AGCO": 141,
+   "SAIL": 391
+  },
+  "2026-12-08|sip": {
+   "LTH": 391,
+   "SAIL": 391,
+   "OLLI": 388,
+   "SPY": 391,
+   "THO": 379,
+   "TOL": 372,
+   "AGCO": 346,
+   "ASO": 391,
+   "COGT": 391,
+   "CYTK": 388
+  },
+  "2026-12-08|hybrid": {
+   "COGT": 390,
+   "LTH": 390,
+   "ASO": 388,
+   "THO": 378,
+   "SAIL": 390,
+   "OLLI": 384,
+   "TOL": 372,
+   "CYTK": 387,
+   "AGCO": 345,
+   "SPY": 390
+  },
+  "2026-12-09|iex": {
+   "AVAV": 306,
+   "DNTH": 293,
+   "MDGL": 225,
+   "MOD": 383,
+   "NAVN": 383,
+   "ORA": 321,
+   "CHWY": 390,
+   "SAIL": 388,
+   "SPY": 388
+  },
+  "2026-12-09|sip": {
+   "DNTH": 388,
+   "NAVN": 391,
+   "SAIL": 391,
+   "SPY": 391,
+   "AVAV": 391,
+   "CHWY": 391,
+   "MDGL": 372,
+   "MOD": 391,
+   "ORA": 388
+  },
+  "2026-12-09|hybrid": {
+   "MOD": 390,
+   "CHWY": 390,
+   "AVAV": 390,
+   "DNTH": 385,
+   "NAVN": 390,
+   "MDGL": 349,
+   "ORA": 387,
+   "SAIL": 390,
+   "SPY": 390
+  },
+  "2026-12-10|iex": {
+   "SPY": 390,
+   "UEC": 367,
+   "XPEV": 285,
+   "FIG": 377,
+   "GKOS": 144,
+   "SYM": 279,
+   "ADBE": 390,
+   "BIRK": 387,
+   "CIEN": 386,
+   "SARO": 378
+  },
+  "2026-12-10|sip": {
+   "ADBE": 391,
+   "FIG": 391,
+   "SARO": 391,
+   "SYM": 391,
+   "UEC": 391,
+   "XPEV": 391,
+   "BIRK": 391,
+   "CIEN": 391,
+   "GKOS": 332,
+   "SPY": 391
+  },
+  "2026-12-10|hybrid": {
+   "BIRK": 390,
+   "SARO": 390,
+   "ADBE": 390,
+   "SYM": 388,
+   "CIEN": 390,
+   "UEC": 390,
+   "FIG": 390,
+   "XPEV": 390,
+   "GKOS": 331,
+   "SPY": 390
+  }
+ },
+ "startEquity": {
+  "2026-12-01": 1000.0,
+  "2026-12-03": 979.68,
+  "2026-12-04": 997.89,
+  "2026-12-07": 955.27,
+  "2026-12-08": 1010.14,
+  "2026-12-09": 988.06,
+  "2026-12-10": 946.23,
+  "2026-11-30": 1000.0
+ }
+}
