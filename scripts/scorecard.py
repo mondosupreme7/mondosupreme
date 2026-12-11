@@ -7,6 +7,8 @@ books already publish and never changes them:
   swing      stocks/paper/ledger.json        closedTrades, and the equity in
                                              each session's mark event
   day-trade  stocks/day-trade/book.json      closedTrades and dailyLog
+                                             (symbol bar-fetch notes on
+                                             dailyLog.dataNotes are flagged)
              stocks/day-trade/engine/plans/  the pre-open plan (morning ideas)
              paper-trading/watchlists/       the archived pre-open watchlist
   crypto     stocks/crypto.json              sleeve equity (no trade history
@@ -140,6 +142,23 @@ def day_trade_ideas(root: Path, day: str) -> tuple[list[str] | None, str | None]
     return None, None
 
 
+def symbol_fetch_failures(log) -> list:
+    """Structured one-symbol bar gaps. Empty when the log has none."""
+    found = []
+    if not isinstance(log, dict):
+        return found
+    for note in log.get("dataNotes") or []:
+        if not isinstance(note, dict) or note.get("kind") != "symbol_bar_fetch_failed":
+            continue
+        found.append({
+            "symbol": note.get("symbol"),
+            "windowStart": note.get("windowStart"),
+            "windowEnd": note.get("windowEnd"),
+            "openPosition": bool(note.get("openPosition")),
+        })
+    return found
+
+
 def day_trade_day(book: dict, root: Path, day: str) -> dict:
     log = next((r for r in book.get("dailyLog") or [] if isinstance(r, dict) and r.get("date") == day), None)
     closed = [t for t in book.get("closedTrades") or [] if isinstance(t, dict)]
@@ -167,6 +186,9 @@ def day_trade_day(book: dict, root: Path, day: str) -> dict:
     }
     if log is not None and log.get("processScore") is not None:
         out["processScore"] = log.get("processScore")
+    failures = symbol_fetch_failures(log)
+    if failures:
+        out["symbolFetchFailures"] = failures
     return out
 
 

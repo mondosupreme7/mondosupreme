@@ -57,7 +57,7 @@ def step(now=None):
             _, b = D.chart(s, "1m", "5d")
         except Exception as e:
             failed.append(s)
-            print(f"WARN no 1m data for {s}: {e}")
+            print(f"WARN no 1m data for {D.public_symbol(s)}: {D.safe_note_text(e)}")
             continue
         bars[s] = [x for x in D.session_bars(b, today) if x["t"] + 60 <= now.timestamp()]
     if not bars:
@@ -68,6 +68,19 @@ def step(now=None):
     idx = {s: {x["t"]: i for i, x in enumerate(b)} for s, b in bars.items()}
     start_ts = max(int(created.timestamp()), (day["lastProcessedTs"] or 0) + 60)
     minutes = sorted({x["t"] for b in bars.values() for x in b if x["t"] >= start_ts})
+    # A failed fetch has no bars, so every minute from start_ts on was not read
+    # for that symbol. Hold the shared cursor when one of those symbols is open.
+    # The next run walks the same minutes in order. A flat name is only noted.
+    open_symbols = {p["symbol"] for p in L["openPositions"]}
+    latest_complete = (int(now.timestamp()) // 60) * 60 - 60
+    window_end_ts = latest_complete if latest_complete >= start_ts else start_ts
+    for s in failed:
+        D.record_symbol_fetch_failure(L, today, s, start_ts, window_end_ts, s in open_symbols, now)
+    held = [s for s in failed if s in open_symbols]
+    if held and minutes:
+        stayed = day.get("lastProcessedBarEt") or "unset"
+        print(f"HOLD {','.join(D.public_symbol(s) for s in held)} bars missing for an open position; processed-through stays {stayed}")
+        minutes = []
     events = []
 
     def ev(kind, **kw):

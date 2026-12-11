@@ -72,6 +72,19 @@ def grade(L, day, trades, wl, st, created):
     return max(0, 10 - 2 * len(v)), v
 
 
+def carry_data_notes(ledger, entry):
+    """Keep fetch-failure notes when the close review rewrites today's row."""
+    notes = []
+    for source in ledger.get("dailyLog") or []:
+        if isinstance(source, dict) and source.get("date") == entry.get("date"):
+            for note in source.get("dataNotes") or []:
+                if note not in notes:
+                    notes.append(note)
+    if notes:
+        entry["dataNotes"] = notes
+    return entry
+
+
 def main():
     now = D.now_et(); today = now.date()
     if not D.is_session(today):
@@ -125,6 +138,7 @@ def main():
                  avgR=round(sum(rs) / len(rs), 2) if rs else None, equityStart=day["startEquity"], equityEnd=bal["equity"],
                  processScore=score, violations=viol, blockedSignals=len(day.get("blocked", [])), halted=day.get("halted", False),
                  partialSession=created.date() == today and created > st["open"])
+    carry_data_notes(L, entry)
     L["dailyLog"] = [e for e in L["dailyLog"] if e["date"] != entry["date"]] + [entry]
     if not _reviewed(entry["date"], L):
         L["events"].append(dict(at=now.isoformat(timespec="seconds"), type="eod_review", date=entry["date"], pnl=pnl, processScore=score))
@@ -221,6 +235,7 @@ def review_recorded(day_text):
                  avgR=round(sum(rs) / len(rs), 2) if rs else None, equityStart=start, equityEnd=round(start + pnl, 2),
                  processScore=score, violations=viol, blockedSignals=len(day.get("blocked") or []), halted=day.get("halted", False),
                  partialSession=created.date() == today and created > st["open"])
+    carry_data_notes(L, entry)
     L["dailyLog"] = [e for e in (L.get("dailyLog") or []) if e.get("date") != entry["date"]] + [entry]
     if not _reviewed(entry["date"], L):
         L.setdefault("events", []).append(dict(at=now.isoformat(timespec="seconds"), type="eod_review", date=entry["date"], pnl=pnl, processScore=score, recordedOnly=True))
