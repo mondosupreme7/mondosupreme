@@ -8,32 +8,38 @@ Paper only. Measurement only. No gate, entry rule, sizing, stop or target change
 - `stocks/day-trade/engine/scripts/dtlib.py` archives the 1-minute bars each run read. This is for reproduction only and the engine never reads it back.
 
 ## Replay setup
-- Script: `/workspace/datafix-work/datafix_replay.py` (not committed). It builds the live merge with `alpaca_data.combine_daily`, using Yahoo quote bars plus Alpaca IEX daily bars, then runs `replay-swing-scan.py` `replay_sessions`, which uses the live gate functions.
+- Window: **250 sessions, 2025-12-05 to 2026-12-03**, the same for before and after, with the same code.
+- Before = live merge (`alpaca_data.combine_daily`) of Yahoo quote bars with Alpaca IEX daily bars at `adjustment=all`. After = the same merge with `adjustment=split`. Both run `replay-swing-scan.py` `replay_sessions`, which uses the live gate functions.
 - Earnings: the Nasdaq calendar plus Yahoo chart events, the same in both runs. Sectors are unknown in both runs.
-- **Before** = Alpaca `adjustment=all`. **After** = Alpaca `adjustment=split`.
-- The planned window was 250 sessions to 2026-12-03. The "before" run finished on that window. The 250-session run was stopped at about 2:50 AM ET, before "after" finished, and was restarted on **120 sessions to 2026-12-03**.
+- Speed: the earlier runs were slow, not stalled. The earnings calendar took about 20 minutes over the network, and each 250-session pass took about 25–50 minutes of single-core CPU in `analyze`. `fast_replay.py` caches the merged bars and the earnings data once and runs the independent sessions in 6 parallel processes. It matched the serial script exactly on a 3-session check (funnel, picks, trades, mixed counts), and its before result matches the earlier serial 250-session before result (48 / 28 / −0.1097).
 
-## Swing replay, 250 sessions to 2026-12-03 (before only)
+## Swing replay, 250 sessions to 2026-12-03
 | | Before (adjustment=all) | After (adjustment=split) |
 |---|---:|---:|
-| Symbols priced | 5,044 | pending |
-| Official picks | 48 | pending |
-| Filled | 28 | pending |
-| Closed trades with R | 28 | pending |
-| Mean R (bootstrap 95% CI) | −0.110 (−0.534, +0.323) | pending |
+| Symbols priced | 5,044 | 5,044 |
+| Official picks | 48 | 51 |
+| Filled, closed trades with R | 28 | 32 |
+| Fill rate | 0.583 | 0.628 |
+| Mean R (bootstrap 95% CI) | −0.110 (−0.534, +0.323) | −0.138 (−0.523, +0.275) |
 
-**After numbers are pending.**
+### Official picks that changed: 9 (3 dropped, 6 added)
+| Change | Symbol | Picked on | Outcome after |
+|---|---|---|---|
+| dropped | AMGN | 2026-09-18 | never filled / not closed |
+| dropped | KRG | 2026-08-13 | never filled / not closed |
+| dropped | UNP | 2026-09-22 | never filled / not closed |
+| added | CSX | 2026-09-22 | never filled / not closed |
+| added | E | 2026-06-29 | filled, time stop, +1.66R |
+| added | FDX | 2026-06-11 | never filled / not closed |
+| added | RHI | 2026-09-18 | filled, stopped out, −1.00R |
+| added | SBCF | 2025-12-31 | filled, stopped out, −1.00R |
+| added | TTE | 2026-06-16 | filled, stopped out, −0.999R |
 
-## Swing replay, 120 sessions to 2026-12-03 (re-run)
-| | Before (adjustment=all) | After (adjustment=split) |
-|---|---:|---:|
-| Symbols priced | 5,044 | not run |
-| Official picks | 28 | not run |
-| Filled | 18 | not run |
-| Closed trades with R | 18 | not run |
-| Mean R (bootstrap 95% CI) | −0.179 (−0.716, +0.386) | not run |
+### Trades that changed
+- **Added:** 4 filled trades, E 2026-06-29, RHI 2026-09-18, SBCF 2025-12-31 and TTE 2026-06-16. **Dropped:** none.
+- **Same trade, slightly different R:** 16 trades that appear in both runs have the same outcome but an R that differs by at most 0.010, because split-adjusted prices move entries, stops and exits slightly. For example, LOGI 2025-12-19 goes from −0.9989 to −0.9996, and PAG 2026-10-08 from +2.7681 to +2.7643.
 
-**Open blocker:** the "after" run on 120 sessions had not finished by the 3:45 AM ET cutoff, so it was stopped. Whether the split-only change moves swing picks, fills or mean R is still unmeasured. The price-basis table above is the only before/after evidence so far.
+Reading: the split-only basis changes 9 of about 50 official picks and adds 4 filled trades, 3 of them losers. Mean R moves from −0.110 to −0.138, and both CIs span zero. The fix is about data consistency, not performance, and these samples are far too small to judge performance.
 
 ## Price basis, full 2-year series (today's universe, 5,044 symbols with Yahoo bars)
 | | adjustment=all (before) | adjustment=split (after) |
