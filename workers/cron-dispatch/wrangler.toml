@@ -1,0 +1,16 @@
+name = "mondosupreme-cron-dispatch"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# One trigger, every 5 minutes from 13:00 to 21:55 UTC on weekdays. That window holds
+# the whole New York cash session in both seasons (9:00 a.m. EST = 14:00 UTC,
+# 9:00 a.m. EDT = 13:00 UTC; 4:35 p.m. EST = 21:35 UTC). The code converts the
+# scheduled time to America/New_York and fires only the slots in src/index.js, so
+# daylight saving needs no second set of crons and nothing can run twice.
+# Free plan allows 5 cron triggers per account; this uses 1.
+[triggers]
+crons = ["*/5 13-21 * * 1-5"]
+
+# GH_DISPATCH_TOKEN is a Worker secret (fine-grained GitHub token, Actions
+# read/write on mondosupreme7/mondosupreme only). Never put it in this file.
+# Set it with: wrangler secret put GH_DISPATCH_TOKEN
