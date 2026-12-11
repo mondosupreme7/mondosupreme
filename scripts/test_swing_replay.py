@@ -169,6 +169,33 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(report["promotion"]["promoted"], [])
         self.assertIn("not a performance claim", report["disclaimer"].lower())
 
+    def test_trade_r_is_net_of_per_side_costs(self):
+        """Worked example. Fill 46.65, stop 42.75, target hit at 55.81 (+19.64%).
+        Gross R = 2.3492 (returnPct is rounded to 19.64, so the exit prints 55.8103).
+        Net at 0.05% per side: entry 46.6733, exit 55.7821, risk 3.9233,
+        R = (55.7821 - 46.6733) / 3.9233 = 2.322."""
+        pick = {"status": "closed", "fillPrice": 46.65, "stop": 42.75, "returnPct": 19.64, "outcome": "target hit"}
+        self.assertAlmostEqual(replay._trade_r(pick, 0.0), 2.3492, places=3)
+        self.assertAlmostEqual(replay._trade_r(pick, 0.0005), 2.3222, places=3)
+        self.assertAlmostEqual(replay.COST_PER_SIDE, 0.0005)
+        loss = dict(pick, returnPct=-8.37, outcome="stop")
+        self.assertLess(replay._trade_r(loss, 0.0005), replay._trade_r(loss, 0.0))
+
+    def test_simulated_trades_carry_net_and_gross_r(self):
+        picked = datetime(2026, 11, 10, 16, 0, tzinfo=EASTERN).date()
+        fill_day = datetime(2026, 11, 11, 16, 0, tzinfo=EASTERN)
+        exit_day = datetime(2026, 11, 12, 16, 0, tzinfo=EASTERN)
+        bars = [stamp(picked, 50),
+                {"time": int(fill_day.timestamp()), "open": 48.0, "high": 49.0, "low": 46.1, "close": 47.5, "volume": 1_000_000},
+                {"time": int(exit_day.timestamp()), "open": 47.5, "high": 56.2, "low": 47.0, "close": 55.9, "volume": 1_000_000}]
+        pick = {"symbol": "AAA", "status": "open", "pickedOn": "2026-11-10", "priceAtPick": 50.0, "entryLow": 46.09,
+                "entryHigh": 46.65, "entryStyle": "limit", "stop": 42.75, "target": 55.81}
+        sim = replay.simulate_picks([pick], {"AAA": bars})
+        trade = sim["trades"][0]
+        self.assertLess(trade["r"], trade["rGross"])
+        gross_only = replay.simulate_picks([pick], {"AAA": bars}, cost=0.0)["trades"][0]
+        self.assertEqual(gross_only["r"], trade["rGross"])
+
     def test_earnings_calendar_keeps_symbols_and_drops_removed_names(self):
         def fake(day):
             if day.isoformat() == "2026-11-13":

@@ -32,6 +32,10 @@ import paper_settlement as settle
 EASTERN = ZoneInfo("America/New_York")
 SCREENER_PATH = ROOT / "scripts" / "update-oversold-stocks.py"
 OUT_DIR = ROOT / "paper-trading" / "replay"
+# 0.05% per side, the same cost the day-trade book applies as slippage and the
+# settlement script now applies to the swing book. Measurement only: it changes
+# the R this replay reports, not a gate, an entry, a stop, a target or a size.
+COST_PER_SIDE = float(settle.DEFAULT_COST_PER_SIDE_PCT) / 100.0
 
 
 def load_scan():
@@ -137,7 +141,14 @@ def _pick_from(row, session):
     }
 
 
-def _trade_r(pick):
+def _trade_r(pick, cost=0.0):
+    """R of one closed pick. cost is the fraction paid on each side.
+
+    The buy fills at fill * (1 + cost) and the exit is exit * (1 - cost), the
+    way the day-trade book applies slippage. R divides by the risk from the
+    slipped fill to the stop, as the day-trade harness does. cost=0 is the
+    gross R the replay reported before costs.
+    """
     fill = pick.get("fillPrice")
     stop = pick.get("stop")
     ret = pick.get("returnPct")
@@ -145,14 +156,15 @@ def _trade_r(pick):
         return None
     if pick.get("outcome") == "never filled":
         return None
-    exit_px = fill * (1.0 + ret / 100.0)
-    risk = fill - stop
+    exit_px = fill * (1.0 + ret / 100.0) * (1.0 - cost)
+    entry_px = fill * (1.0 + cost)
+    risk = entry_px - stop
     if risk <= 0:
         return None
-    return round((exit_px - fill) / risk, 4)
+    return round((exit_px - entry_px) / risk, 4)
 
 
-def simulate_picks(picks, bars_by_symbol):
+def simulate_picks(picks, bars_by_symbol, cost=COST_PER_SIDE):
     """Forward fills and exits through the live pick evaluator. save stays off."""
     document = {"picks": [dict(pick) for pick in picks]}
     scan.evaluate_picks(bars_by_symbol, document, save=False)
@@ -168,7 +180,7 @@ def simulate_picks(picks, bars_by_symbol):
             never += 1
         elif pick.get("status") == "open" and not pick.get("filledOn"):
             pending += 1
-        multiple = _trade_r(pick)
+        multiple = _trade_r(pick, cost)
         if multiple is None:
             continue
         trades.append({
@@ -178,6 +190,7 @@ def simulate_picks(picks, bars_by_symbol):
             "closedOn": pick.get("closedOn"),
             "outcome": outcome,
             "r": multiple,
+            "rGross": _trade_r(pick, 0.0),
         })
     return {
         "filled": filled,
@@ -187,7 +200,7 @@ def simulate_picks(picks, bars_by_symbol):
     }
 
 
-def replay_sessions(sessions, bars_by_symbol, earnings, sectors, spy_bars):
+def replay_sessions(sessions, bars_by_symbol, earnings, sectors, spy_bars, cost=COST_PER_SIDE):
     """Rebuild each session from bars dated on or before that close."""
     per_session = []
     closed_days = []
@@ -221,7 +234,7 @@ def replay_sessions(sessions, bars_by_symbol, earnings, sectors, spy_bars):
         official = scan.official_picks(rows, market or None)
         picks = [_pick_from(row, session) for row in official]
         forward = {symbol: bars_by_symbol.get(symbol) or [] for symbol in {pick["symbol"] for pick in picks}}
-        sim = simulate_picks(picks, forward) if picks else {"filled": 0, "neverFilled": 0, "pendingWindow": 0, "trades": []}
+        sim = simulate_picks(picks, forward, cost) if picks else {"filled": 0, "neverFilled": 0, "pendingWindow": 0, "trades": []}
         decided = sim["filled"] + sim["neverFilled"]
         per_session.append({
             "date": session.isoformat(),
@@ -237,6 +250,7 @@ def replay_sessions(sessions, bars_by_symbol, earnings, sectors, spy_bars):
         })
         all_trades.extend(sim["trades"])
     stats = measure.bootstrap_mean_ci([trade["r"] for trade in all_trades])
+    gross_stats = measure.bootstrap_mean_ci([trade["rGross"] for trade in all_trades])
     official_total = sum(item["official"] for item in per_session)
     filled_total = sum(item["filled"] for item in per_session)
     decided_total = filled_total + sum(item["neverFilled"] for item in per_session)
@@ -260,7 +274,9 @@ def replay_sessions(sessions, bars_by_symbol, earnings, sectors, spy_bars):
         "fillRate": round(filled_total / decided_total, 4) if decided_total else None,
         "perSession": per_session,
         "trades": all_trades,
+        "costPerSidePct": round(cost * 100, 4),
         "r": stats,
+        "rGross": gross_stats,
         "promotion": measure.promotion_bar(),
     }
 
@@ -458,7 +474,9 @@ def write_report(report, as_of):
         lines.append(f"  {key}: {value}")
     lines += [
         f"Official picks: {report.get('official')}. Filled: {report.get('filled')}. Fill rate: {report.get('fillRate')}.",
+        f"Costs: {report.get('costPerSidePct')}% per side on the fill and the exit (the day-trade book's slippage). R below is net of costs.",
         f"Closed trades with an R: {stats.get('count')}. Mean R: {stats.get('meanR')}. Bootstrap 95% CI: {ci_text}.",
+        f"Gross of costs: mean R {(report.get('rGross') or {}).get('meanR')}.",
         report.get("promotion", {}).get("rule", ""),
         "Earnings skips use the Nasdaq earnings calendar the live scan uses. A report date inside the live window blocks the name. Dates that calendar does not list are not invented.",
     ]
@@ -471,6 +489,7 @@ def main(argv=None):
     parser.add_argument("--sessions", type=int, default=60)
     parser.add_argument("--as-of", default="", help="YYYY-MM-DD. Defaults to the last closed NYSE session.")
     parser.add_argument("--cache", default="/tmp/swing-replay-cache.json")
+    parser.add_argument("--cost-pct", type=float, default=COST_PER_SIDE * 100, help="Cost per side in percent. 0 is gross.")
     parser.add_argument("--max-symbols", type=int, default=0, help="Debug cap. 0 uses the full universe.")
     args = parser.parse_args(argv)
     as_of = date.fromisoformat(args.as_of) if args.as_of else None
@@ -512,7 +531,7 @@ def main(argv=None):
     except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as err:
         print("Sector lookup failed (" + str(err).splitlines()[0][:160] + "). Unknown sectors stay on the live cap.")
     print(f"Replaying {len(sessions)} sessions on {len(bars)} names. Sectors known: {len(sectors)}.", flush=True)
-    report = replay_sessions(sessions, bars, earnings, sectors, spy)
+    report = replay_sessions(sessions, bars, earnings, sectors, spy, args.cost_pct / 100.0)
     report["pricedSymbols"] = len(bars)
     report["sectorsKnown"] = len(sectors)
     json_path, text_path = write_report(report, sessions[-1])

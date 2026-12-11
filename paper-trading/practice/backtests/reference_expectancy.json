@@ -1,0 +1,10 @@
+{
+  "note": "Backtest expectancy per trade, in R, that scripts/scorecard.py compares the live paper books against. Measurement only. Paper only, simulated money.",
+  "day-trade": {
+    "expR": -0.056,
+    "n": 650,
+    "source": "Study 1 baseline v1.1 re-run on SIP 1-minute bars, engine RVOL (max of premarket and opening-range ratio), test window Jul 2025-Nov 2026, 0.05% per side (study1-sip/REPORT-sip.md). Chosen as primary because it is the closest feed and RVOL rule to what the live engine uses. Alternates: IEX 1-minute +0.039R (n=640); SIP opening-range RVOL only -0.071R (n=636).",
+    "alternates": {"iex_or_rvol": 0.039, "sip_or_rvol": -0.071, "sip_engine_rvol": -0.056}
+  },
+  "swing": null
+}

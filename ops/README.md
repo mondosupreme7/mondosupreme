@@ -40,7 +40,7 @@ runs it. It records the final state after each migration PR.
 
 ### Paper scorecard file
 
-`https://mondosupreme.com/stocks/scorecard.json` (fields: `schemaVersion`, `date`, `timezone`, `generatedAt`, `disclaimer`, `books` with `swing`, `day-trade` and `crypto`, and `recent[]`). Each book has `equity`, `dayPnlUsd` and `tradesClosed[]` (`symbol`, `side`, `entry`, `exit`, `rMultiple`, `pnlUsd`, `exitReason`). `day-trade` also has `ideas[]` (`symbol`, `triggered`) from that morning's pre-open plan. `recent[]` keeps the last 20 sessions. It only reads files the books already publish. A missing number is `null`. Paper only, simulated money.
+`https://mondosupreme.com/stocks/scorecard.json` (fields: `schemaVersion`, `date`, `timezone`, `generatedAt`, `disclaimer`, `books` with `swing`, `day-trade` and `crypto`, and `recent[]`). Each book has `equity`, `dayPnlUsd` and `tradesClosed[]` (`symbol`, `side`, `entry`, `exit`, `rMultiple`, `pnlUsd`, `exitReason`). `day-trade` also has `ideas[]` (`symbol`, `triggered`) from that morning's pre-open plan. `swing` and `day-trade` also carry `riskMetrics` over all closed trades to date: `tradeCount`, `meanR` with a day-clustered `ci95R`, `profitFactor`, `sharpe`, `maxDrawdownUsd` / `maxDrawdownPct`, `backtestExpectancyR`, `liveMinusBacktestR` and `status` (`unproven` under 150 trades; `day-trade` also has `bySetup`). The backtest figure comes from `paper-trading/practice/backtests/reference_expectancy.json`. `recent[]` keeps the last 20 sessions. It only reads files the books already publish. A missing number is `null`. Paper only, simulated money.
 
 ### CI gate
 

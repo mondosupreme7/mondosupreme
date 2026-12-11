@@ -140,6 +140,69 @@ class Scorecard(unittest.TestCase):
         }])
         self.assertNotIn("symbolFetchFailures", scorecard.build(ROOT)["books"]["day-trade"])
 
+    def test_risk_metrics_are_added_and_old_fields_kept(self):
+        card = scorecard.build(self.root)
+        dt = card["books"]["day-trade"]
+        self.assertEqual(dt["equity"], 926.56)  # existing fields untouched
+        m = dt["riskMetrics"]
+        self.assertEqual(m["tradeCount"], 1)
+        self.assertEqual(m["meanR"], -1.1)
+        self.assertIsNone(m["ci95R"])  # one day: no interval
+        self.assertIsNone(m["liveMinusBacktestR"])  # no reference file in the fixture
+        self.assertFalse(m["enoughTrades"])
+        self.assertIn("note", m)
+        self.assertEqual(card["books"]["swing"]["riskMetrics"]["meanR"], 2.0)
+
+    def test_gap_to_backtest_uses_the_reference_file(self):
+        write(self.root, "paper-trading/practice/backtests/reference_expectancy.json",
+              {"day-trade": {"expR": 0.04, "source": "fixture"}})
+        m = scorecard.build(self.root)["books"]["day-trade"]["riskMetrics"]
+        self.assertEqual(m["backtestExpectancyR"], 0.04)
+        self.assertEqual(m["liveMinusBacktestR"], round(-1.1 - 0.04, 4))
+        self.assertEqual(m["backtestRef"], "fixture")
+
+    def test_profit_factor_sharpe_and_unproven(self):
+        self.assertEqual(scorecard.profit_factor([2.0, -1.0, 1.0, -1.0]), 1.5)  # 3 won / 2 lost
+        self.assertIsNone(scorecard.profit_factor([1.0, 2.0]))  # no loser: undefined, not infinity
+        self.assertIsNone(scorecard.sharpe([0.01]))
+        self.assertIsNone(scorecard.sharpe([0.01, 0.01]))  # zero variance
+        # mean 0.01, sample stdev 0.01 -> 1.0 * sqrt(252)
+        self.assertEqual(scorecard.sharpe([0.0, 0.01, 0.02]), round(252 ** 0.5, 3))
+        self.assertEqual(scorecard.proof_status(149), "unproven")
+        self.assertEqual(scorecard.proof_status(150), "evaluated")
+        card = scorecard.build(self.root)
+        for name in ("swing", "day-trade"):
+            m = card["books"][name]["riskMetrics"]
+            self.assertEqual(m["status"], "unproven")
+            self.assertIn("profitFactor", m)
+            self.assertIn("sharpe", m)
+        self.assertEqual(card["books"]["day-trade"]["riskMetrics"]["bySetup"]["VWAP rejection"]["status"], "unproven")
+
+    def test_max_drawdown_worked_example(self):
+        # 1000 -> 1100 (peak) -> 990 -> 1050 -> 940: worst fall is 1100 -> 940 = 160 = 14.55% of the peak.
+        self.assertEqual(scorecard.max_drawdown([1000, 1100, 990, 1050, 940]), (160.0, 14.55))
+        self.assertEqual(scorecard.max_drawdown([1000, 1010, 1020]), (0.0, 0.0))
+        self.assertEqual(scorecard.max_drawdown([]), (0.0, 0.0))
+
+    def test_day_trade_drawdown_follows_closed_trade_equity(self):
+        book = {"account": {"startingEquity": 1000.0}, "closedTrades": [
+            {"date": "2026-12-01", "exitAt": "2026-12-01T11:00:00-05:00", "pnl": -20.0, "r": -1.0},
+            {"date": "2026-12-02", "exitAt": "2026-12-02T11:00:00-05:00", "pnl": 30.0, "r": 1.5},
+            {"date": "2026-12-03", "exitAt": "2026-12-03T11:00:00-05:00", "pnl": -50.0, "r": -2.0}]}
+        m = scorecard.day_trade_risk(book, self.root)
+        self.assertEqual(m["maxDrawdownUsd"], 50.0)  # peak 1010, trough 960
+        self.assertEqual(m["maxDrawdownPct"], round(100 * 50 / 1010, 2))
+
+    def test_clustered_ci_is_by_day_and_repeatable(self):
+        rows = [("d1", 1.0), ("d1", 1.0), ("d2", -1.0), ("d3", 2.0), ("d4", 0.5), ("d5", -0.5)]
+        a = scorecard.clustered_mean_ci(rows)
+        self.assertEqual(a, scorecard.clustered_mean_ci(rows))
+        self.assertEqual(a["days"], 5)
+        self.assertEqual(a["meanR"], round(3.0 / 6, 4))
+        self.assertLessEqual(a["ci95"][0], a["meanR"])
+        self.assertGreaterEqual(a["ci95"][1], a["meanR"])
+        self.assertEqual(scorecard.clustered_mean_ci([]), {"meanR": None, "ci95": None, "days": 0})
+
     def test_real_repo_builds(self):
         card = scorecard.build(ROOT)
         self.assertIn("swing", card["books"])
