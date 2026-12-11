@@ -1183,11 +1183,8 @@ class WorkflowTest(Isolated):
     def test_crons_are_unchanged_and_secrets_are_on_the_fetch_step_only(self):
         expected = {
             "crypto-refresh.yml": ["- cron: '15 0 * * *'"],
-            "stock-quote-refresh.yml": [
-                "- cron: '30 13 * * 1-5'",
-                "- cron: '0,30 14-20 * * 1-5'",
-                "- cron: '0 21 * * 1-5'",
-            ],
+            # No schedule: the Cloudflare Worker in workers/cron-dispatch/ dispatches it.
+            "stock-quote-refresh.yml": [],
             "stock-screener.yml": [
                 "- cron: '30 20 * * 1-5'",
                 "- cron: '30 21 * * 1-5'",
@@ -1196,25 +1193,10 @@ class WorkflowTest(Isolated):
                 "- cron: '43 1 * * 2-6'",
                 "- cron: '15 12 * * 0'",
             ],
+            # The Worker starts the book; these two are only a late backup for the close review.
             "day-trade.yml": [
-                "- cron: '11 13 * * 1-5'",
-                "- cron: '41 13 * * 1-5'",
-                "- cron: '53 13 * * 1-5'",
-                "- cron: '17 14 * * 1-5'",
-                "- cron: '47 14 * * 1-5'",
-                "- cron: '53 14 * * 1-5'",
-                "- cron: '23 15 * * 1-5'",
-                "- cron: '53 15 * * 1-5'",
-                "- cron: '17 17 * * 1-5'",
-                "- cron: '17 18 * * 1-5'",
-                "- cron: '19 19 * * 1-5'",
-                "- cron: '11 20 * * 1-5'",
                 "- cron: '29 20 * * 1-5'",
-                "- cron: '43 20 * * 1-5'",
-                "- cron: '7,22 21 * * 1-5'",
-                "- cron: '11 21 * * 1-5'",
                 "- cron: '29 21 * * 1-5'",
-                "- cron: '43 21 * * 1-5'",
             ],
         }
         for name, crons in expected.items():
