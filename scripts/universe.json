@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T21:35:32Z",
+  "updated": "2026-12-11T03:15:42Z",
   "sources": [
     "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
@@ -8,10 +8,10 @@
     "RCL"
   ],
   "counts": {
-    "nasdaq": 3045,
+    "nasdaq": 3044,
     "nyse": 1811,
-    "amex": 236,
-    "union": 5092
+    "amex": 235,
+    "union": 5090
   },
   "symbols": [
     "A",
@@ -805,7 +805,6 @@
     "BULL",
     "BUR",
     "BURL",
-    "BURU",
     "BUSE",
     "BUUU",
     "BV",
@@ -2106,6 +2105,7 @@
     "GUT",
     "GUTS",
     "GVA",
+    "GVAI",
     "GVH",
     "GWAV",
     "GWRE",
@@ -2405,7 +2405,6 @@
     "INTU",
     "INTZ",
     "INUV",
-    "INV",
     "INVA",
     "INVE",
     "INVH",
@@ -3851,7 +3850,6 @@
     "REED",
     "REF",
     "REFI",
-    "REFR",
     "REG",
     "REGN",
     "REI",
