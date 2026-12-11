@@ -107,6 +107,19 @@ Marks and accounting
     A session before sizingEffectiveFrom reads the prior percent fields, so
     a replay does not resize trades already on the ledger. Settlement does
     not resize an order that is already on the ledger.
+    Costs (measurement only). From COST_EFFECTIVE_FROM (rules.costEffectiveFrom
+    overrides it), a fill and an exit each pay rules.slippagePerSidePct
+    (default 0.05) percent of that leg's notional, the same 0.05% per side the
+    day-trade book applies as slippage. The cost is a separate cash debit in
+    whole cents, round half up, so a $6 stock is not rounded to a zero cost.
+    entryPrice, stop, target, the exit price and every gate stay the raw
+    prices. Sizing is not changed. The fill cost is stamped on the position
+    (entryCostUsd, costPerSidePct) so its exit pays the same rate. If notional
+    plus the fill cost is more than cash, the fill is trimmed by the fewest
+    shares that fit (costTrimmedFromShares records the order's share count);
+    cash never goes negative. The closed trade keeps grossPnlUsd, costUsd and
+    a net realizedPnlUsd. A session before costEffectiveFrom pays no cost, so a
+    replay of an older session matches the recorded ledger.
     Events, the original order records, and closed trades are append-only.
     Balances are the current snapshot. An open position's mark is current
     state; each session's mark event is the history. A closed position leaves
@@ -145,6 +158,9 @@ CLOSE_MINUTES = 16 * 60 + 30
 TERMINAL = {"filled", "partial", "canceled", "cancelled", "expired", "rejected", "closed"}
 CENT = Decimal("0.01")
 PENNY = Decimal("1")
+# 0.05% per side, the cost the day-trade book applies as slippage. Percent units.
+DEFAULT_COST_PER_SIDE_PCT = Decimal("0.05")
+COST_EFFECTIVE_FROM = date(2026, 12, 14)
 
 
 class SettlementError(RuntimeError):
@@ -215,6 +231,45 @@ def shares_of(record):
 
 def cash_for(shares, price_cents):
     return int((shares * Decimal(int(price_cents))).quantize(PENNY, rounding=ROUND_HALF_UP))
+
+
+def cost_rate(book, day):
+    """Per-side cost as a fraction for a fill on this session. 0 before the effective date."""
+    rules = book.get("rules") if isinstance(book, dict) and isinstance(book.get("rules"), dict) else {}
+    start = COST_EFFECTIVE_FROM
+    raw = rules.get("costEffectiveFrom")
+    if raw:
+        try:
+            start = date.fromisoformat(str(raw)[:10])
+        except ValueError:
+            pass
+    if day < start:
+        return Decimal(0)
+    pct = rules.get("slippagePerSidePct", DEFAULT_COST_PER_SIDE_PCT)
+    try:
+        pct = Decimal(str(pct))
+    except (ArithmeticError, ValueError):
+        pct = DEFAULT_COST_PER_SIDE_PCT
+    if isinstance(rules.get("slippagePerSidePct"), bool) or pct < 0:
+        pct = DEFAULT_COST_PER_SIDE_PCT
+    return pct / Decimal(100)
+
+
+def leg_cost_cents(notional_cents, rate):
+    """Cost of one leg in whole cents, round half up."""
+    if not rate:
+        return 0
+    return int((Decimal(int(notional_cents)) * rate).quantize(PENNY, rounding=ROUND_HALF_UP))
+
+
+def fit_shares_to_cash(shares, price_cents, rate, cash_cents):
+    """Most shares up to `shares` whose notional plus fill cost fits in cash. Costs cannot make cash negative."""
+    count = int(shares) if Decimal(shares) == Decimal(shares).to_integral_value() else shares
+    if not rate or not isinstance(count, int):
+        return count
+    while count > 0 and cash_for(count, price_cents) + leg_cost_cents(cash_for(count, price_cents), rate) > cash_cents:
+        count -= 1
+    return count
 
 
 def fmt_money(cents):
@@ -706,7 +761,7 @@ def position_from_fill(order, price, day, stamp, hold_days):
     return position
 
 
-def apply_fill(book, order, bar, day, stamp, price):
+def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0)):
     record = copy.deepcopy(order)
     record["status"] = "filled"
     record["at"] = stamp
@@ -720,8 +775,13 @@ def apply_fill(book, order, bar, day, stamp, price):
     book.setdefault("workingOrders", []).append(record)
     hold_days = rule_int(order, book, "timeStopTradingDaysAfterFill", "timeStopTradingDays", 8)
     position = position_from_fill(order, price, day, stamp, hold_days)
-    book.setdefault("openPositions", []).append(position)
     shares = share_count(order)
+    entry_cost = leg_cost_cents(cash_for(shares_of(order), price), rate)
+    if rate:
+        position["costPerSidePct"] = float(rate * 100)
+        position["entryCostUsd"] = from_cents(entry_cost)
+        record["entryCostUsd"] = from_cents(entry_cost)
+    book.setdefault("openPositions", []).append(position)
     append_event(book, {
         "at": stamp,
         "session": day.isoformat(),
@@ -747,7 +807,9 @@ def apply_fill(book, order, bar, day, stamp, price):
             + fmt_price(bar["close"])
             + ". The low was at or below the "
             + fmt_price(to_cents(order["limitPrice"]))
-            + " limit, so the fill is the lesser of the open and the limit. Paper fill only."
+            + " limit, so the fill is the lesser of the open and the limit."
+            + (" Entry cost " + fmt_money(entry_cost) + " (" + f"{float(rate * 100):g}" + "% per side), paid in cash." if rate else "")
+            + " Paper fill only."
         ),
     })
     publish_fill(order, price, stamp, shares)
@@ -1028,9 +1090,18 @@ def exit_reason_line(reason, from_above):
 def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash):
     entry = to_cents(position["entryPrice"])
     shares = shares_of(position)
-    proceeds = cash_for(shares, price)
-    realized = proceeds - cash_for(shares, entry)
-    percent, _percent_text = fmt_pct(realized, cash_for(shares, entry))
+    gross_proceeds = cash_for(shares, price)
+    # Costs: the rate stamped at fill pays again on the way out. No stamp, no cost.
+    try:
+        rate = Decimal(str(position.get("costPerSidePct") or 0)) / Decimal(100)
+    except (ArithmeticError, ValueError):
+        rate = Decimal(0)
+    exit_cost = leg_cost_cents(gross_proceeds, rate)
+    entry_cost = to_cents(position.get("entryCostUsd") or 0)
+    proceeds = gross_proceeds - exit_cost
+    gross = gross_proceeds - cash_for(shares, entry)
+    realized = gross - entry_cost - exit_cost
+    percent, _percent_text = fmt_pct(realized, cash_for(shares, entry) + entry_cost)
     book["openPositions"] = [item for item in book.get("openPositions") or [] if item is not position]
     cash += proceeds
     equity = cash + market_cents(book)
@@ -1064,6 +1135,10 @@ def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash
         "equityAfter": from_cents(equity),
         "reason": exit_reason_line(reason, from_above),
     }
+    if rate:
+        trade["grossPnlUsd"] = from_cents(gross)
+        trade["costUsd"] = from_cents(entry_cost + exit_cost)
+        trade["costPerSidePct"] = float(rate * 100)
     if position.get("bookPctAtEntry") is not None:
         trade["bookPctAtEntry"] = position["bookPctAtEntry"]
     if position.get("riskPctAtLimit") is not None:
@@ -1098,7 +1173,9 @@ def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash
             + fmt_price(bar["close"])
             + "; "
             + how
-            + ". Paper exit only."
+            + "."
+            + (" Exit cost " + fmt_money(exit_cost) + " (" + f"{float(rate * 100):g}" + "% per side), taken from proceeds." if rate else "")
+            + " Paper exit only."
         ),
     })
     return cash
@@ -1107,8 +1184,9 @@ def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash
 def mark_position(position, close, stamp):
     entry = to_cents(position["entryPrice"])
     shares = shares_of(position)
-    change = cash_for(shares, close) - cash_for(shares, entry)
-    percent, _text = fmt_pct(change, cash_for(shares, entry))
+    entry_cost = to_cents(position.get("entryCostUsd") or 0)
+    change = cash_for(shares, close) - cash_for(shares, entry) - entry_cost
+    percent, _text = fmt_pct(change, cash_for(shares, entry) + entry_cost)
     position["mark"] = from_cents(close)
     position["markedAt"] = stamp
     position["unrealizedPnlUsd"] = from_cents(change)
@@ -1220,13 +1298,21 @@ def apply_session(book, day, bars):
         window = rule_int(order, book, "fillWindowTradingDays", "fillWindowTradingDays", 5)
         if bar["low"] <= limit:
             price = min(bar["open"], limit)
+            rate = cost_rate(book, day)
+            fill_order = order
+            if rate:
+                fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
+                if fits < 1:
+                    continue  # one share plus its cost is more than cash: no fill this session
+                if fits != share_count(order):
+                    fill_order = dict(order, shares=fits, costTrimmedFromShares=share_count(order))
             equity_before = cash + market_cents(book)
             prior_fills = sum(
                 1 for event in book.get("events") or []
                 if isinstance(event, dict) and event.get("type") == "fill"
             )
-            spent, position = apply_fill(book, order, bar, day, stamp, price)
-            cash -= spent
+            spent, position = apply_fill(book, fill_order, bar, day, stamp, price, rate)
+            cash -= spent + leg_cost_cents(spent, rate)
             if prior_fills == 0:
                 maybe_start_stretch(book, day, stamp, equity_before)
             if equity_before > 0:

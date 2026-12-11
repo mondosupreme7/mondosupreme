@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
@@ -1098,6 +1099,106 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(applied, ["2026-11-11"])
         self.assertEqual(book["openPositions"][0]["entryPrice"], 46.65)
         return book
+
+
+
+
+# ---- 0.05% per side swing costs (measurement only). Worked example (also asserted below): buy 20 shares of XYZ, limit 46.65, stop
+# 42.75, target 55.81. A session opens 48.20 and trades down to 46.10, so the
+# limit fills at min(open, limit) = 46.65. Notional $933.00, entry cost 0.05% =
+# $0.47 (46.65 cents rounded half up). Next session the high reaches 56.40 and
+# the target exits at max(open, target) = 55.81. Proceeds $1,116.20, exit cost
+# $0.56. Gross P&L $183.20, costs $1.03, net $182.17. The gates, the fill rule,
+# the exit rule and the share count are the same as with no costs.
+# 
+def cost_book(shares=20, first="2026-12-14", cash=1000):
+    return {
+        "account": {"startingCash": 1000, "openedOn": "2026-12-09", "goalEquity": 1000000},
+        "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
+        "balances": {"cash": cash},
+        "workingOrders": [{
+            "id": "paper-test-XYZ", "status": "working", "side": "buy", "symbol": "XYZ", "name": "XYZ Corp",
+            "orderType": "limit", "limitPrice": 46.65, "stop": 42.75, "target": 55.81, "shares": shares,
+            "reservedCash": round(shares * 46.65, 2), "riskUsdAtLimit": round(shares * 3.9, 2),
+            "firstEligibleSession": first, "fillWindowTradingDays": 5, "timeStopTradingDaysAfterFill": 8,
+        }],
+        "openPositions": [],
+        "closedTrades": [],
+        "events": [{"at": "2026-12-10T16:05:00-05:00", "session": "2026-12-10", "type": "mark", "detail": "Marked 2026-12-10."}],
+    }
+
+
+def run_cost_sessions(book, sessions):
+    out = copy.deepcopy(book)
+    for day, quote in sessions:
+        out, _ = settle.settle_book(out, {"XYZ": {day: quote}}, at(day + "T16:30:00-05:00"))
+    return out
+
+
+class SwingCostsTest(unittest.TestCase):
+    def test_worked_example_net_of_costs(self):
+        book = run_cost_sessions(cost_book(), [("2026-12-14", bar(48.20, 49, 46.10, 47.55)), ("2026-12-15", bar(52, 56.40, 51.5, 55.9))])
+        trade = book["closedTrades"][0]
+        self.assertEqual(trade["entryPrice"], 46.65)       # raw price, gates untouched
+        self.assertEqual(trade["exitPrice"], 55.81)
+        self.assertEqual(trade["shares"], 20)
+        self.assertEqual(trade["grossPnlUsd"], 183.2)
+        self.assertEqual(trade["costUsd"], 1.03)            # 0.47 in, 0.56 out
+        self.assertEqual(trade["realizedPnlUsd"], 182.17)
+        self.assertEqual(trade["costPerSidePct"], 0.05)
+        self.assertEqual(book["balances"]["cash"], 1182.17)
+        self.assertEqual(book["balances"]["equity"], 1182.17)
+
+    def test_cost_is_cash_so_a_cheap_stock_is_not_rounded_to_zero(self):
+        self.assertEqual(settle.leg_cost_cents(10000, settle.Decimal("0.0005")), 5)    # $100 notional -> $0.05
+        self.assertEqual(settle.leg_cost_cents(600, settle.Decimal("0.0005")), 0)      # $6 notional is under half a cent
+        self.assertEqual(settle.leg_cost_cents(60000, settle.Decimal("0.0005")), 30)   # $600 -> $0.30
+
+    def test_fill_and_open_mark_carry_the_entry_cost(self):
+        book = run_cost_sessions(cost_book(), [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
+        pos = book["openPositions"][0]
+        self.assertEqual(pos["entryPrice"], 46.65)
+        self.assertEqual(pos["entryCostUsd"], 0.47)
+        self.assertEqual(book["balances"]["cash"], round(1000 - 933.00 - 0.47, 2))
+        self.assertEqual(pos["unrealizedPnlUsd"], round((47.55 - 46.65) * 20 - 0.47, 2))
+        self.assertEqual(book["balances"]["equity"], round(1000 - 0.47 + (47.55 - 46.65) * 20, 2))
+
+    def test_stop_and_time_stop_also_pay_the_exit_cost(self):
+        book = run_cost_sessions(cost_book(), [("2026-12-14", bar(48.20, 49, 46.10, 47.55)), ("2026-12-15", bar(46, 46.5, 42, 43))])
+        trade = book["closedTrades"][0]
+        self.assertEqual(trade["exitReason"], "stop")
+        self.assertEqual(trade["exitPrice"], 42.75)  # min(open 46, stop 42.75); raw price
+        gross = (42.75 - 46.65) * 20
+        self.assertEqual(trade["grossPnlUsd"], round(gross, 2))
+        self.assertEqual(trade["costUsd"], round(0.47 + 0.43, 2))   # 855.00 * 0.0005 = 0.4275 -> 0.43
+        self.assertEqual(trade["realizedPnlUsd"], round(gross - 0.90, 2))
+
+    def test_sessions_before_the_effective_date_pay_nothing(self):
+        book = cost_book(first="2026-12-11")
+        book["events"][0].update(session="2026-12-09", at="2026-12-09T16:05:00-05:00")
+        book = run_cost_sessions(book, [("2026-12-11", bar(48.20, 49, 46.10, 47.55))])
+        pos = book["openPositions"][0]
+        self.assertNotIn("entryCostUsd", pos)
+        self.assertEqual(book["balances"]["cash"], 67.0)  # 1000 - 933.00, no cost
+
+    def test_cost_can_never_push_cash_negative_it_trims_the_fill(self):
+        # 21 shares x 46.65 = 979.65 fits 1000 cash but with cost 0.49 still fits; use a tight cash balance.
+        book = cost_book(shares=21, cash=980)
+        book = run_cost_sessions(book, [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
+        pos = book["openPositions"][0]
+        self.assertEqual(pos["shares"], 20)
+        self.assertGreaterEqual(book["balances"]["cash"], 0)
+        filled = [o for o in book["workingOrders"] if o.get("status") == "filled"][0]
+        self.assertEqual(filled["costTrimmedFromShares"], 21)
+
+    def test_fills_that_fit_are_not_trimmed(self):
+        book = run_cost_sessions(cost_book(shares=21, cash=1000), [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
+        self.assertEqual(book["openPositions"][0]["shares"], 21)
+
+    def test_rules_can_override_the_rate(self):
+        book = cost_book(); book["rules"]["slippagePerSidePct"] = 0.10
+        book = run_cost_sessions(book, [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
+        self.assertEqual(book["openPositions"][0]["entryCostUsd"], 0.93)  # 933.00 * 0.001
 
 
 if __name__ == "__main__":
