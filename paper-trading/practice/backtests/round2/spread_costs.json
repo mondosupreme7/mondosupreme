@@ -1,0 +1,339 @@
+{
+ "window": [
+  "2025-07-01",
+  "2026-11-30"
+ ],
+ "method": "Corwin-Schultz (2012) two-day high/low estimator with overnight adjustment, negative pairs set to 0, rolling mean of 21 pairs ending the session before entry (min 10), SIP daily bars adjustment=all. Extra cost per trade = spread/2 x (entry + exit) / |entry - stop| in R, on top of the 0.05% per side already in r.",
+ "studies": {
+  "study1": {
+   "V0_baseline_v1.1": {
+    "n": 640,
+    "nWithSpread": 640,
+    "medianSpreadPct": 0.9022,
+    "medianExtraR": 0.7318,
+    "meanExtraR": 1.0028,
+    "expR_0.05pct": 0.0394,
+    "ci95_0.05pct": [
+     -0.0627,
+     0.1417
+    ],
+    "expR_0.05pct_plus_spread": -0.9634,
+    "ci95_plus_spread": [
+     -1.0887,
+     -0.8431
+    ],
+    "deltaExpR": -1.0028
+   },
+   "V1_orb_first_candle_no_cap": {
+    "n": 581,
+    "nWithSpread": 581,
+    "medianSpreadPct": 0.9042,
+    "medianExtraR": 0.8374,
+    "meanExtraR": 1.0981,
+    "expR_0.05pct": -0.0082,
+    "ci95_0.05pct": [
+     -0.1173,
+     0.1027
+    ],
+    "expR_0.05pct_plus_spread": -1.1063,
+    "ci95_plus_spread": [
+     -1.2424,
+     -0.973
+    ],
+    "deltaExpR": -1.0981
+   },
+   "V2_min_stop_0.8pct": {
+    "n": 522,
+    "nWithSpread": 522,
+    "medianSpreadPct": 0.9193,
+    "medianExtraR": 0.6226,
+    "meanExtraR": 0.7507,
+    "expR_0.05pct": 0.0234,
+    "ci95_0.05pct": [
+     -0.0807,
+     0.1302
+    ],
+    "expR_0.05pct_plus_spread": -0.7272,
+    "ci95_plus_spread": [
+     -0.8415,
+     -0.6113
+    ],
+    "deltaExpR": -0.7506
+   },
+   "V3_no_vwap_rejection_short": {
+    "n": 536,
+    "nWithSpread": 536,
+    "medianSpreadPct": 0.8736,
+    "medianExtraR": 0.6243,
+    "meanExtraR": 0.8018,
+    "expR_0.05pct": 0.0315,
+    "ci95_0.05pct": [
+     -0.0737,
+     0.1386
+    ],
+    "expR_0.05pct_plus_spread": -0.7703,
+    "ci95_plus_spread": [
+     -0.8902,
+     -0.6471
+    ],
+    "deltaExpR": -0.8018
+   },
+   "V4_risk_1pct": {
+    "n": 651,
+    "nWithSpread": 651,
+    "medianSpreadPct": 0.9087,
+    "medianExtraR": 0.7474,
+    "meanExtraR": 1.0279,
+    "expR_0.05pct": 0.0315,
+    "ci95_0.05pct": [
+     -0.069,
+     0.1336
+    ],
+    "expR_0.05pct_plus_spread": -0.9964,
+    "ci95_plus_spread": [
+     -1.1239,
+     -0.8762
+    ],
+    "deltaExpR": -1.0279
+   },
+   "V5_combo_V1_V2_V3": {
+    "n": 402,
+    "nWithSpread": 402,
+    "medianSpreadPct": 0.9123,
+    "medianExtraR": 0.6266,
+    "meanExtraR": 0.7463,
+    "expR_0.05pct": 0.0127,
+    "ci95_0.05pct": [
+     -0.1117,
+     0.1426
+    ],
+    "expR_0.05pct_plus_spread": -0.7336,
+    "ci95_plus_spread": [
+     -0.8741,
+     -0.5926
+    ],
+    "deltaExpR": -0.7463
+   }
+  },
+  "study2": {
+   "G1_gap_up_fade_short": {
+    "n": 17581,
+    "nWithSpread": 17581,
+    "medianSpreadPct": 1.1394,
+    "medianExtraR": 0.281,
+    "meanExtraR": 0.3313,
+    "expR_0.05pct": 0.0142,
+    "ci95_0.05pct": [
+     -0.0472,
+     0.076
+    ],
+    "expR_0.05pct_plus_spread": -0.3171,
+    "ci95_plus_spread": [
+     -0.381,
+     -0.2536
+    ],
+    "deltaExpR": -0.3313
+   },
+   "G2_gap_down_fade_long": {
+    "n": 15387,
+    "nWithSpread": 15387,
+    "medianSpreadPct": 1.1761,
+    "medianExtraR": 0.2907,
+    "meanExtraR": 0.3432,
+    "expR_0.05pct": -0.008,
+    "ci95_0.05pct": [
+     -0.1057,
+     0.092
+    ],
+    "expR_0.05pct_plus_spread": -0.3512,
+    "ci95_plus_spread": [
+     -0.4501,
+     -0.2514
+    ],
+    "deltaExpR": -0.3432
+   },
+   "G3_gap_continuation": {
+    "n": 32968,
+    "nWithSpread": 32968,
+    "medianSpreadPct": 1.1571,
+    "medianExtraR": 0.2856,
+    "meanExtraR": 0.3369,
+    "expR_0.05pct": -0.0525,
+    "ci95_0.05pct": [
+     -0.1104,
+     0.0087
+    ],
+    "expR_0.05pct_plus_spread": -0.3894,
+    "ci95_plus_spread": [
+     -0.4477,
+     -0.3282
+    ],
+    "deltaExpR": -0.3369
+   },
+   "G4_gap_up_fade_short_riskoff": {
+    "n": 2488,
+    "nWithSpread": 2488,
+    "medianSpreadPct": 1.026,
+    "medianExtraR": 0.2535,
+    "meanExtraR": 0.2867,
+    "expR_0.05pct": 0.0995,
+    "ci95_0.05pct": [
+     -0.1452,
+     0.1883
+    ],
+    "expR_0.05pct_plus_spread": -0.1872,
+    "ci95_plus_spread": [
+     -0.4959,
+     -0.0813
+    ],
+    "deltaExpR": -0.2867
+   },
+   "G5_gap_up_fade_short_riskon": {
+    "n": 15093,
+    "nWithSpread": 15093,
+    "medianSpreadPct": 1.1628,
+    "medianExtraR": 0.2869,
+    "meanExtraR": 0.3387,
+    "expR_0.05pct": 0.0001,
+    "ci95_0.05pct": [
+     -0.0609,
+     0.0674
+    ],
+    "expR_0.05pct_plus_spread": -0.3386,
+    "ci95_plus_spread": [
+     -0.3977,
+     -0.2721
+    ],
+    "deltaExpR": -0.3387
+   },
+   "G6_gap_down_long_5session": {
+    "n": 15387,
+    "nWithSpread": 15387,
+    "medianSpreadPct": 1.1761,
+    "medianExtraR": 0.2913,
+    "meanExtraR": 0.3431,
+    "expR_0.05pct": 0.0092,
+    "ci95_0.05pct": [
+     -0.1748,
+     0.2262
+    ],
+    "expR_0.05pct_plus_spread": -0.3339,
+    "ci95_plus_spread": [
+     -0.5187,
+     -0.1172
+    ],
+    "deltaExpR": -0.3431
+   }
+  },
+  "study4": {
+   "V1_rsi2_stock_pullback": {
+    "n": 517,
+    "nWithSpread": 517,
+    "medianSpreadPct": 0.6501,
+    "medianExtraR": 0.0788,
+    "meanExtraR": 0.0807,
+    "expR_0.05pct": -0.0294,
+    "ci95_0.05pct": [
+     -0.0756,
+     0.0163
+    ],
+    "expR_0.05pct_plus_spread": -0.1101,
+    "ci95_plus_spread": [
+     -0.1564,
+     -0.0645
+    ],
+    "deltaExpR": -0.0807
+   },
+   "V2_etf_3day_pullback": {
+    "n": 346,
+    "nWithSpread": 346,
+    "medianSpreadPct": 0.3695,
+    "medianExtraR": 0.0777,
+    "meanExtraR": 0.0788,
+    "expR_0.05pct": 0.0294,
+    "ci95_0.05pct": [
+     -0.0285,
+     0.0855
+    ],
+    "expR_0.05pct_plus_spread": -0.0494,
+    "ci95_plus_spread": [
+     -0.1071,
+     0.0064
+    ],
+    "deltaExpR": -0.0788
+   },
+   "V3_etf_donchian_trend": {
+    "n": 94,
+    "nWithSpread": 94,
+    "medianSpreadPct": 0.3904,
+    "medianExtraR": 0.0749,
+    "meanExtraR": 0.0727,
+    "expR_0.05pct": 0.3801,
+    "ci95_0.05pct": [
+     -0.086,
+     0.987
+    ],
+    "expR_0.05pct_plus_spread": 0.3074,
+    "ci95_plus_spread": [
+     -0.1599,
+     0.915
+    ],
+    "deltaExpR": -0.0727
+   },
+   "V4_stock_52wk_high": {
+    "n": 137,
+    "nWithSpread": 137,
+    "medianSpreadPct": 1.1672,
+    "medianExtraR": 0.0812,
+    "meanExtraR": 0.0845,
+    "expR_0.05pct": 0.1829,
+    "ci95_0.05pct": [
+     -0.0903,
+     0.5016
+    ],
+    "expR_0.05pct_plus_spread": 0.0983,
+    "ci95_plus_spread": [
+     -0.1741,
+     0.4164
+    ],
+    "deltaExpR": -0.0846
+   },
+   "V5_event_gap_drift": {
+    "n": 205,
+    "nWithSpread": 205,
+    "medianSpreadPct": 1.0714,
+    "medianExtraR": 0.0697,
+    "meanExtraR": 0.0728,
+    "expR_0.05pct": -0.0287,
+    "ci95_0.05pct": [
+     -0.1808,
+     0.127
+    ],
+    "expR_0.05pct_plus_spread": -0.1015,
+    "ci95_plus_spread": [
+     -0.2536,
+     0.0533
+    ],
+    "deltaExpR": -0.0728
+   },
+   "V6_last_half_hour_momentum": {
+    "n": 1058,
+    "nWithSpread": 1058,
+    "medianSpreadPct": 0.2813,
+    "medianExtraR": 0.8041,
+    "meanExtraR": 0.8477,
+    "expR_0.05pct": -0.2873,
+    "ci95_0.05pct": [
+     -0.3319,
+     -0.2405
+    ],
+    "expR_0.05pct_plus_spread": -1.135,
+    "ci95_plus_spread": [
+     -1.1878,
+     -1.0797
+    ],
+    "deltaExpR": -0.8477
+   }
+  }
+ }
+}
