@@ -1,0 +1,1023 @@
+{
+ "window": [
+  "2025-07-01",
+  "2026-11-30"
+ ],
+ "cost": "0.05% per side",
+ "volTercileCutsAnnualized": [
+  0.1036,
+  0.1319
+ ],
+ "sessionsByTrend": {
+  "above200": 339,
+  "below200": 18
+ },
+ "note": "Descriptive only. Buckets were not used to pick or tune anything.",
+ "studies": {
+  "study1": {
+   "V0_baseline_v1.1": {
+    "all": {
+     "n": 640,
+     "days": 297,
+     "meanR": 0.0394,
+     "ci95": [
+      -0.0627,
+      0.1417
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 617,
+     "days": 283,
+     "meanR": 0.0345,
+     "ci95": [
+      -0.0679,
+      0.1384
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 23,
+     "days": 14,
+     "meanR": 0.1712,
+     "ci95": [
+      -0.4045,
+      0.6895
+     ]
+    },
+    "volTercile=high": {
+     "n": 215,
+     "days": 97,
+     "meanR": 0.0779,
+     "ci95": [
+      -0.0887,
+      0.2441
+     ]
+    },
+    "volTercile=low": {
+     "n": 220,
+     "days": 101,
+     "meanR": -0.0109,
+     "ci95": [
+      -0.1906,
+      0.177
+     ]
+    },
+    "volTercile=mid": {
+     "n": 205,
+     "days": 99,
+     "meanR": 0.0531,
+     "ci95": [
+      -0.1172,
+      0.2274
+     ]
+    },
+    "untagged": 0
+   },
+   "V1_orb_first_candle_no_cap": {
+    "all": {
+     "n": 581,
+     "days": 283,
+     "meanR": -0.0082,
+     "ci95": [
+      -0.1173,
+      0.1027
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 562,
+     "days": 272,
+     "meanR": -0.0107,
+     "ci95": [
+      -0.1199,
+      0.1053
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 19,
+     "days": 11,
+     "meanR": 0.0656,
+     "ci95": [
+      -0.4821,
+      0.6295
+     ]
+    },
+    "volTercile=high": {
+     "n": 189,
+     "days": 92,
+     "meanR": 0.0415,
+     "ci95": [
+      -0.1371,
+      0.2178
+     ]
+    },
+    "volTercile=low": {
+     "n": 204,
+     "days": 98,
+     "meanR": -0.0163,
+     "ci95": [
+      -0.2177,
+      0.2032
+     ]
+    },
+    "volTercile=mid": {
+     "n": 188,
+     "days": 93,
+     "meanR": -0.0494,
+     "ci95": [
+      -0.2259,
+      0.1394
+     ]
+    },
+    "untagged": 0
+   },
+   "V2_min_stop_0.8pct": {
+    "all": {
+     "n": 522,
+     "days": 269,
+     "meanR": 0.0234,
+     "ci95": [
+      -0.0807,
+      0.1302
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 505,
+     "days": 257,
+     "meanR": 0.0155,
+     "ci95": [
+      -0.0913,
+      0.1251
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 17,
+     "days": 12,
+     "meanR": 0.2595,
+     "ci95": [
+      -0.2618,
+      0.7036
+     ]
+    },
+    "volTercile=high": {
+     "n": 178,
+     "days": 90,
+     "meanR": 0.0379,
+     "ci95": [
+      -0.1411,
+      0.2175
+     ]
+    },
+    "volTercile=low": {
+     "n": 180,
+     "days": 92,
+     "meanR": 0.0239,
+     "ci95": [
+      -0.1721,
+      0.2265
+     ]
+    },
+    "volTercile=mid": {
+     "n": 164,
+     "days": 87,
+     "meanR": 0.0072,
+     "ci95": [
+      -0.1613,
+      0.1794
+     ]
+    },
+    "untagged": 0
+   },
+   "V3_no_vwap_rejection_short": {
+    "all": {
+     "n": 536,
+     "days": 260,
+     "meanR": 0.0315,
+     "ci95": [
+      -0.0737,
+      0.1386
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 522,
+     "days": 250,
+     "meanR": 0.0258,
+     "ci95": [
+      -0.0801,
+      0.1338
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 14,
+     "days": 10,
+     "meanR": 0.2459,
+     "ci95": [
+      -0.3004,
+      0.7394
+     ]
+    },
+    "volTercile=high": {
+     "n": 185,
+     "days": 87,
+     "meanR": 0.056,
+     "ci95": [
+      -0.1138,
+      0.2285
+     ]
+    },
+    "volTercile=low": {
+     "n": 187,
+     "days": 89,
+     "meanR": 0.0134,
+     "ci95": [
+      -0.178,
+      0.2083
+     ]
+    },
+    "volTercile=mid": {
+     "n": 164,
+     "days": 84,
+     "meanR": 0.0246,
+     "ci95": [
+      -0.1618,
+      0.2106
+     ]
+    },
+    "untagged": 0
+   },
+   "V4_risk_1pct": {
+    "all": {
+     "n": 651,
+     "days": 297,
+     "meanR": 0.0315,
+     "ci95": [
+      -0.069,
+      0.1336
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 628,
+     "days": 283,
+     "meanR": 0.0264,
+     "ci95": [
+      -0.0769,
+      0.132
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 23,
+     "days": 14,
+     "meanR": 0.1712,
+     "ci95": [
+      -0.4045,
+      0.6895
+     ]
+    },
+    "volTercile=high": {
+     "n": 215,
+     "days": 97,
+     "meanR": 0.0619,
+     "ci95": [
+      -0.1082,
+      0.2306
+     ]
+    },
+    "volTercile=low": {
+     "n": 226,
+     "days": 101,
+     "meanR": 0.0061,
+     "ci95": [
+      -0.1666,
+      0.1879
+     ]
+    },
+    "volTercile=mid": {
+     "n": 210,
+     "days": 99,
+     "meanR": 0.0278,
+     "ci95": [
+      -0.1519,
+      0.212
+     ]
+    },
+    "untagged": 0
+   },
+   "V5_combo_V1_V2_V3": {
+    "all": {
+     "n": 402,
+     "days": 227,
+     "meanR": 0.0127,
+     "ci95": [
+      -0.1117,
+      0.1426
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 393,
+     "days": 221,
+     "meanR": 0.0106,
+     "ci95": [
+      -0.1166,
+      0.1439
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 9,
+     "days": 6,
+     "meanR": 0.1051,
+     "ci95": [
+      -0.4865,
+      0.6848
+     ]
+    },
+    "volTercile=high": {
+     "n": 134,
+     "days": 77,
+     "meanR": 0.0492,
+     "ci95": [
+      -0.1439,
+      0.2466
+     ]
+    },
+    "volTercile=low": {
+     "n": 147,
+     "days": 82,
+     "meanR": 0.0181,
+     "ci95": [
+      -0.2059,
+      0.2607
+     ]
+    },
+    "volTercile=mid": {
+     "n": 121,
+     "days": 68,
+     "meanR": -0.0344,
+     "ci95": [
+      -0.2408,
+      0.1954
+     ]
+    },
+    "untagged": 0
+   }
+  },
+  "study2": {
+   "G1_gap_up_fade_short": {
+    "all": {
+     "n": 17581,
+     "days": 357,
+     "meanR": 0.0142,
+     "ci95": [
+      -0.0472,
+      0.076
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 15093,
+     "days": 339,
+     "meanR": 0.0001,
+     "ci95": [
+      -0.0609,
+      0.0674
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 2488,
+     "days": 18,
+     "meanR": 0.0995,
+     "ci95": [
+      -0.1452,
+      0.1883
+     ]
+    },
+    "volTercile=high": {
+     "n": 8106,
+     "days": 119,
+     "meanR": 0.0737,
+     "ci95": [
+      -0.0276,
+      0.173
+     ]
+    },
+    "volTercile=low": {
+     "n": 3930,
+     "days": 119,
+     "meanR": -0.0521,
+     "ci95": [
+      -0.1096,
+      0.0052
+     ]
+    },
+    "volTercile=mid": {
+     "n": 5545,
+     "days": 119,
+     "meanR": -0.0258,
+     "ci95": [
+      -0.1318,
+      0.0946
+     ]
+    },
+    "untagged": 0
+   },
+   "G2_gap_down_fade_long": {
+    "all": {
+     "n": 15387,
+     "days": 353,
+     "meanR": -0.008,
+     "ci95": [
+      -0.1057,
+      0.092
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 14187,
+     "days": 335,
+     "meanR": -0.0456,
+     "ci95": [
+      -0.1255,
+      0.0373
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 1200,
+     "days": 18,
+     "meanR": 0.4372,
+     "ci95": [
+      -0.4295,
+      0.8559
+     ]
+    },
+    "volTercile=high": {
+     "n": 6019,
+     "days": 118,
+     "meanR": 0.096,
+     "ci95": [
+      -0.0816,
+      0.2844
+     ]
+    },
+    "volTercile=low": {
+     "n": 4267,
+     "days": 117,
+     "meanR": -0.0967,
+     "ci95": [
+      -0.2204,
+      0.035
+     ]
+    },
+    "volTercile=mid": {
+     "n": 5101,
+     "days": 118,
+     "meanR": -0.0566,
+     "ci95": [
+      -0.2144,
+      0.0898
+     ]
+    },
+    "untagged": 0
+   },
+   "G3_gap_continuation": {
+    "all": {
+     "n": 32968,
+     "days": 357,
+     "meanR": -0.0525,
+     "ci95": [
+      -0.1104,
+      0.0087
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 29280,
+     "days": 339,
+     "meanR": -0.0306,
+     "ci95": [
+      -0.0857,
+      0.0274
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 3688,
+     "days": 18,
+     "meanR": -0.226,
+     "ci95": [
+      -0.4353,
+      0.1061
+     ]
+    },
+    "volTercile=high": {
+     "n": 14125,
+     "days": 119,
+     "meanR": -0.1428,
+     "ci95": [
+      -0.2272,
+      -0.0524
+     ]
+    },
+    "volTercile=low": {
+     "n": 8197,
+     "days": 119,
+     "meanR": 0.0281,
+     "ci95": [
+      -0.0656,
+      0.1328
+     ]
+    },
+    "volTercile=mid": {
+     "n": 10646,
+     "days": 119,
+     "meanR": 0.0054,
+     "ci95": [
+      -0.0989,
+      0.1062
+     ]
+    },
+    "untagged": 0
+   },
+   "G4_gap_up_fade_short_riskoff": {
+    "all": {
+     "n": 2488,
+     "days": 18,
+     "meanR": 0.0995,
+     "ci95": [
+      -0.1452,
+      0.1883
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 2488,
+     "days": 18,
+     "meanR": 0.0995,
+     "ci95": [
+      -0.1452,
+      0.1883
+     ]
+    },
+    "volTercile=high": {
+     "n": 2484,
+     "days": 17,
+     "meanR": 0.1003,
+     "ci95": [
+      -0.1502,
+      0.1902
+     ]
+    },
+    "volTercile=mid": {
+     "n": 4,
+     "days": 1,
+     "meanR": -0.4363,
+     "ci95": [
+      -0.4363,
+      -0.4363
+     ]
+    },
+    "untagged": 0
+   },
+   "G5_gap_up_fade_short_riskon": {
+    "all": {
+     "n": 15093,
+     "days": 339,
+     "meanR": 0.0001,
+     "ci95": [
+      -0.0609,
+      0.0674
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 15093,
+     "days": 339,
+     "meanR": 0.0001,
+     "ci95": [
+      -0.0609,
+      0.0674
+     ]
+    },
+    "volTercile=high": {
+     "n": 5622,
+     "days": 102,
+     "meanR": 0.0619,
+     "ci95": [
+      -0.0517,
+      0.193
+     ]
+    },
+    "volTercile=low": {
+     "n": 3930,
+     "days": 119,
+     "meanR": -0.0521,
+     "ci95": [
+      -0.1096,
+      0.0052
+     ]
+    },
+    "volTercile=mid": {
+     "n": 5541,
+     "days": 118,
+     "meanR": -0.0255,
+     "ci95": [
+      -0.1311,
+      0.0973
+     ]
+    },
+    "untagged": 0
+   },
+   "G6_gap_down_long_5session": {
+    "all": {
+     "n": 15387,
+     "days": 353,
+     "meanR": 0.0092,
+     "ci95": [
+      -0.1748,
+      0.2262
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 14187,
+     "days": 335,
+     "meanR": -0.1235,
+     "ci95": [
+      -0.234,
+      -0.0035
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 1200,
+     "days": 18,
+     "meanR": 1.5788,
+     "ci95": [
+      -0.1455,
+      2.3741
+     ]
+    },
+    "volTercile=high": {
+     "n": 6019,
+     "days": 118,
+     "meanR": 0.1683,
+     "ci95": [
+      -0.2327,
+      0.6251
+     ]
+    },
+    "volTercile=low": {
+     "n": 4267,
+     "days": 117,
+     "meanR": -0.1836,
+     "ci95": [
+      -0.3491,
+      0.0016
+     ]
+    },
+    "volTercile=mid": {
+     "n": 5101,
+     "days": 118,
+     "meanR": -0.0171,
+     "ci95": [
+      -0.2272,
+      0.2236
+     ]
+    },
+    "untagged": 0
+   }
+  },
+  "study4": {
+   "V1_rsi2_stock_pullback": {
+    "all": {
+     "n": 517,
+     "days": 289,
+     "meanR": -0.0294,
+     "ci95": [
+      -0.0756,
+      0.0163
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 484,
+     "days": 274,
+     "meanR": -0.0421,
+     "ci95": [
+      -0.09,
+      0.0041
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 33,
+     "days": 15,
+     "meanR": 0.1567,
+     "ci95": [
+      -0.0364,
+      0.3203
+     ]
+    },
+    "volTercile=high": {
+     "n": 170,
+     "days": 93,
+     "meanR": 0.0269,
+     "ci95": [
+      -0.0601,
+      0.1108
+     ]
+    },
+    "volTercile=low": {
+     "n": 170,
+     "days": 99,
+     "meanR": -0.0821,
+     "ci95": [
+      -0.1613,
+      -0.0045
+     ]
+    },
+    "volTercile=mid": {
+     "n": 177,
+     "days": 97,
+     "meanR": -0.0329,
+     "ci95": [
+      -0.1041,
+      0.0363
+     ]
+    },
+    "untagged": 0
+   },
+   "V2_etf_3day_pullback": {
+    "all": {
+     "n": 346,
+     "days": 191,
+     "meanR": 0.0294,
+     "ci95": [
+      -0.0285,
+      0.0855
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 333,
+     "days": 184,
+     "meanR": 0.0287,
+     "ci95": [
+      -0.03,
+      0.0874
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 13,
+     "days": 7,
+     "meanR": 0.0479,
+     "ci95": [
+      -0.4507,
+      0.4279
+     ]
+    },
+    "volTercile=high": {
+     "n": 102,
+     "days": 59,
+     "meanR": 0.0107,
+     "ci95": [
+      -0.1046,
+      0.1188
+     ]
+    },
+    "volTercile=low": {
+     "n": 130,
+     "days": 73,
+     "meanR": 0.0514,
+     "ci95": [
+      -0.0376,
+      0.1401
+     ]
+    },
+    "volTercile=mid": {
+     "n": 114,
+     "days": 59,
+     "meanR": 0.0211,
+     "ci95": [
+      -0.0883,
+      0.1249
+     ]
+    },
+    "untagged": 0
+   },
+   "V3_etf_donchian_trend": {
+    "all": {
+     "n": 94,
+     "days": 66,
+     "meanR": 0.3801,
+     "ci95": [
+      -0.086,
+      0.987
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 93,
+     "days": 65,
+     "meanR": 0.387,
+     "ci95": [
+      -0.0846,
+      1.01
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 1,
+     "days": 1,
+     "meanR": -0.2598,
+     "ci95": [
+      -0.2598,
+      -0.2598
+     ]
+    },
+    "volTercile=high": {
+     "n": 27,
+     "days": 19,
+     "meanR": 0.6051,
+     "ci95": [
+      0.1994,
+      1.095
+     ]
+    },
+    "volTercile=low": {
+     "n": 28,
+     "days": 18,
+     "meanR": 1.1648,
+     "ci95": [
+      -0.0596,
+      2.7374
+     ]
+    },
+    "volTercile=mid": {
+     "n": 39,
+     "days": 29,
+     "meanR": -0.339,
+     "ci95": [
+      -0.7158,
+      0.1404
+     ]
+    },
+    "untagged": 0
+   },
+   "V4_stock_52wk_high": {
+    "all": {
+     "n": 137,
+     "days": 105,
+     "meanR": 0.1829,
+     "ci95": [
+      -0.0903,
+      0.5016
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 132,
+     "days": 101,
+     "meanR": 0.2,
+     "ci95": [
+      -0.0892,
+      0.5168
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 5,
+     "days": 4,
+     "meanR": -0.2688,
+     "ci95": [
+      -0.7304,
+      0.4236
+     ]
+    },
+    "volTercile=high": {
+     "n": 42,
+     "days": 34,
+     "meanR": 0.0149,
+     "ci95": [
+      -0.3074,
+      0.3826
+     ]
+    },
+    "volTercile=low": {
+     "n": 47,
+     "days": 33,
+     "meanR": -0.0092,
+     "ci95": [
+      -0.3837,
+      0.4149
+     ]
+    },
+    "volTercile=mid": {
+     "n": 48,
+     "days": 38,
+     "meanR": 0.5179,
+     "ci95": [
+      -0.0835,
+      1.2241
+     ]
+    },
+    "untagged": 0
+   },
+   "V5_event_gap_drift": {
+    "all": {
+     "n": 205,
+     "days": 148,
+     "meanR": -0.0287,
+     "ci95": [
+      -0.1808,
+      0.127
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 194,
+     "days": 140,
+     "meanR": -0.0245,
+     "ci95": [
+      -0.1867,
+      0.1377
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 11,
+     "days": 8,
+     "meanR": -0.1038,
+     "ci95": [
+      -0.5449,
+      0.3505
+     ]
+    },
+    "volTercile=high": {
+     "n": 62,
+     "days": 46,
+     "meanR": -0.02,
+     "ci95": [
+      -0.232,
+      0.2161
+     ]
+    },
+    "volTercile=low": {
+     "n": 82,
+     "days": 57,
+     "meanR": 0.011,
+     "ci95": [
+      -0.2187,
+      0.2554
+     ]
+    },
+    "volTercile=mid": {
+     "n": 61,
+     "days": 45,
+     "meanR": -0.091,
+     "ci95": [
+      -0.4343,
+      0.2417
+     ]
+    },
+    "untagged": 0
+   },
+   "V6_last_half_hour_momentum": {
+    "all": {
+     "n": 1058,
+     "days": 353,
+     "meanR": -0.2873,
+     "ci95": [
+      -0.3319,
+      -0.2405
+     ]
+    },
+    "spyTrend=above200": {
+     "n": 1007,
+     "days": 336,
+     "meanR": -0.2812,
+     "ci95": [
+      -0.3256,
+      -0.2342
+     ]
+    },
+    "spyTrend=below200": {
+     "n": 51,
+     "days": 17,
+     "meanR": -0.4064,
+     "ci95": [
+      -0.6831,
+      -0.1079
+     ]
+    },
+    "volTercile=high": {
+     "n": 351,
+     "days": 117,
+     "meanR": -0.3545,
+     "ci95": [
+      -0.4364,
+      -0.2708
+     ]
+    },
+    "volTercile=low": {
+     "n": 350,
+     "days": 117,
+     "meanR": -0.2078,
+     "ci95": [
+      -0.2847,
+      -0.1239
+     ]
+    },
+    "volTercile=mid": {
+     "n": 357,
+     "days": 119,
+     "meanR": -0.2991,
+     "ci95": [
+      -0.3695,
+      -0.2278
+     ]
+    },
+    "untagged": 0
+   }
+  }
+ }
+}
