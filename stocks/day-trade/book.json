@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-10T16:10:30-05:00",
+ "generatedAt": "2026-12-11T10:30:36-05:00",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
  "rulesVersion": "1.3",
  "rulesSummary": [
@@ -21,135 +21,79 @@
  "balances": {
   "cash": 926.56,
   "equity": 926.56,
-  "openNotional": 0.0,
+  "openNotional": 0,
   "buyingPowerMultiple": 1.0,
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-10T16:10:30-05:00",
-  "asOfEt": "2026-12-10 4:10 PM ET"
+  "asOf": "2026-12-11T10:30:36-05:00",
+  "asOfEt": "2026-12-11 10:30 AM ET"
  },
  "today": {
-  "date": "2026-12-10",
-  "trades": 1,
+  "date": "2026-12-11",
+  "trades": 0,
   "wins": 0,
-  "losses": 1,
-  "realizedPnl": -19.67,
+  "losses": 0,
+  "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-10 3:59 PM ET",
+  "lastProcessedBarEt": "2026-12-11 10:29 AM ET",
   "blocked": [
    {
-    "key": "BIRK:ORB:skipped: OR width 5.23% outside 0.30-2.50%",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "BIRK",
+    "key": "GME:ORB:skipped: OR width 3.39% outside 0.30-2.50%",
+    "at": "2026-12-11T09:35:00-05:00",
+    "symbol": "GME",
     "setup": "ORB",
-    "reason": "skipped: OR width 5.23% outside 0.30-2.50%"
+    "reason": "skipped: OR width 3.39% outside 0.30-2.50%"
    },
    {
-    "key": "ADBE:ORB:skipped: OR width 3.47% outside 0.30-2.50%",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "ADBE",
+    "key": "CORT:ORB:skipped: OR width 3.39% outside 0.30-2.50%",
+    "at": "2026-12-11T09:35:00-05:00",
+    "symbol": "CORT",
     "setup": "ORB",
-    "reason": "skipped: OR width 3.47% outside 0.30-2.50%"
+    "reason": "skipped: OR width 3.39% outside 0.30-2.50%"
    },
    {
-    "key": "SYM:ORB:skipped: OR width 2.98% outside 0.30-2.50%",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "SYM",
+    "key": "PL:ORB:skipped: OR width 5.18% outside 0.30-2.50%",
+    "at": "2026-12-11T09:35:00-05:00",
+    "symbol": "PL",
     "setup": "ORB",
-    "reason": "skipped: OR width 2.98% outside 0.30-2.50%"
+    "reason": "skipped: OR width 5.18% outside 0.30-2.50%"
    },
    {
-    "key": "CIEN:ORB:skipped: OR width 3.28% outside 0.30-2.50%",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "CIEN",
+    "key": "CPA:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-11T09:35:00-05:00",
+    "symbol": "CPA",
     "setup": "ORB",
-    "reason": "skipped: OR width 3.28% outside 0.30-2.50%"
+    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    },
    {
-    "key": "UEC:ORB:skipped: OR width 6.87% outside 0.30-2.50%",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "UEC",
+    "key": "PTEN:ORB:skipped: OR width 2.83% outside 0.30-2.50%",
+    "at": "2026-12-11T09:35:00-05:00",
+    "symbol": "PTEN",
     "setup": "ORB",
-    "reason": "skipped: OR width 6.87% outside 0.30-2.50%"
+    "reason": "skipped: OR width 2.83% outside 0.30-2.50%"
    },
    {
-    "key": "FIG:ORB:skipped: OR width 3.16% outside 0.30-2.50%",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "FIG",
+    "key": "APA:ORB:skipped: OR width 2.58% outside 0.30-2.50%",
+    "at": "2026-12-11T09:35:00-05:00",
+    "symbol": "APA",
     "setup": "ORB",
-    "reason": "skipped: OR width 3.16% outside 0.30-2.50%"
+    "reason": "skipped: OR width 2.58% outside 0.30-2.50%"
    },
    {
-    "key": "XPEV:ORB:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T09:35:00-05:00",
-    "symbol": "XPEV",
+    "key": "PFG:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-11T09:37:00-05:00",
+    "symbol": "PFG",
     "setup": "ORB",
-    "reason": "longs blocked: SPY prior-day trend down"
+    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    },
    {
-    "key": "GKOS:ORB:skipped: OR width 2.57% outside 0.30-2.50%",
-    "at": "2026-12-10T09:38:00-05:00",
-    "symbol": "GKOS",
+    "key": "MGY:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-11T09:48:00-05:00",
+    "symbol": "MGY",
     "setup": "ORB",
-    "reason": "skipped: OR width 2.57% outside 0.30-2.50%"
-   },
-   {
-    "key": "SARO:ORB:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T10:09:00-05:00",
-    "symbol": "SARO",
-    "setup": "ORB",
-    "reason": "longs blocked: SPY prior-day trend down"
-   },
-   {
-    "key": "ADBE:VWAP reclaim:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T10:45:00-05:00",
-    "symbol": "ADBE",
-    "setup": "VWAP reclaim",
-    "reason": "longs blocked: SPY prior-day trend down"
-   },
-   {
-    "key": "XPEV:VWAP rejection:shorts blocked: under $10",
-    "at": "2026-12-10T10:50:00-05:00",
-    "symbol": "XPEV",
-    "setup": "VWAP rejection",
-    "reason": "shorts blocked: under $10"
-   },
-   {
-    "key": "UEC:VWAP reclaim:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T11:35:00-05:00",
-    "symbol": "UEC",
-    "setup": "VWAP reclaim",
-    "reason": "longs blocked: SPY prior-day trend down"
-   },
-   {
-    "key": "SYM:VWAP reclaim:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T11:55:00-05:00",
-    "symbol": "SYM",
-    "setup": "VWAP reclaim",
-    "reason": "longs blocked: SPY prior-day trend down"
-   },
-   {
-    "key": "FIG:VWAP reclaim:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T11:56:00-05:00",
-    "symbol": "FIG",
-    "setup": "VWAP reclaim",
-    "reason": "longs blocked: SPY prior-day trend down"
-   },
-   {
-    "key": "XPEV:VWAP reclaim:longs blocked: SPY prior-day trend down",
-    "at": "2026-12-10T13:46:00-05:00",
-    "symbol": "XPEV",
-    "setup": "VWAP reclaim",
-    "reason": "longs blocked: SPY prior-day trend down"
-   },
-   {
-    "key": "UEC:VWAP rejection:shorts blocked: under $10",
-    "at": "2026-12-10T15:25:00-05:00",
-    "symbol": "UEC",
-    "setup": "VWAP rejection",
-    "reason": "shorts blocked: under $10"
+    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    }
   ]
  },
@@ -622,369 +566,369 @@
   }
  },
  "watchlist": {
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-10T09:50:31-05:00",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T10:30:36-05:00",
   "phase": "post-OR",
   "spy": {
-   "prevClose": 724.61,
-   "sma20": 730.76,
+   "prevClose": 703.47,
+   "sma20": 727.94,
    "priorTrendUp": false,
-   "last": 722.24,
-   "vwap": 721.1,
+   "last": 705.41,
+   "vwap": 703.5,
    "aboveVwap": true
   },
-  "scanned": 156,
-  "analyzed": 155,
+  "scanned": 228,
+  "analyzed": 227,
   "names": [
    {
-    "symbol": "SARO",
-    "name": "StandardAero, Inc.",
-    "prevClose": 29.62,
-    "ref": 28.08,
+    "symbol": "GME",
+    "name": "GameStop Corporation",
+    "prevClose": 25.23,
+    "ref": 21.79,
     "refBasis": "open",
-    "gapPct": -5.2,
-    "price": 28.11,
+    "gapPct": -13.63,
+    "price": 22.665,
     "pmRvol": null,
-    "orRvol": 13.57,
-    "advUsd": 119350858,
-    "orHigh": 28.38,
-    "orLow": 27.96,
+    "orRvol": 13.83,
+    "advUsd": 216766825,
+    "orHigh": 22.5,
+    "orLow": 21.75,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": 13.57,
+    "rvol": 13.83,
     "provisional": false,
     "shortEligible": true,
     "triggers": {
-     "orWidthPct": 1.49,
+     "orWidthPct": 3.39,
+     "orbSkip": "skipped: OR width 3.39% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 3.47% of price)",
+      "trigger": 22.51,
+      "stop": 21.74,
+      "target": 24.08,
+      "riskPerShare": 0.781,
+      "qty": 5,
+      "riskUsd": 3.91,
+      "notional": 112.61
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 3.59% of price)",
+      "trigger": 21.74,
+      "stop": 22.51,
+      "target": 20.17,
+      "riskPerShare": 0.781,
+      "qty": 5,
+      "riskUsd": 3.9,
+      "notional": 108.65
+     }
+    }
+   },
+   {
+    "symbol": "CORT",
+    "name": "Corcept Therapeutics Incorporat",
+    "prevClose": 69.045,
+    "ref": 76.56,
+    "refBasis": "open",
+    "gapPct": 10.88,
+    "price": 74.11,
+    "pmRvol": null,
+    "orRvol": 33.17,
+    "advUsd": 88986784,
+    "orHigh": 79.2,
+    "orLow": 76.56,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 33.17,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 3.39,
+     "orbSkip": "skipped: OR width 3.39% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 3.41% of price)",
+      "trigger": 79.21,
+      "stop": 76.55,
+      "target": 84.65,
+      "riskPerShare": 2.7,
+      "qty": 1,
+      "riskUsd": 2.7,
+      "notional": 79.25
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 3.53% of price)",
+      "trigger": 76.55,
+      "stop": 79.21,
+      "target": 71.12,
+      "riskPerShare": 2.698,
+      "qty": 1,
+      "riskUsd": 2.7,
+      "notional": 76.51
+     }
+    }
+   },
+   {
+    "symbol": "PL",
+    "name": "Planet Labs PBC",
+    "prevClose": 12.405,
+    "ref": 11.09,
+    "refBasis": "open",
+    "gapPct": -10.6,
+    "price": 11.275,
+    "pmRvol": null,
+    "orRvol": 8.22,
+    "advUsd": 113897450,
+    "orHigh": 11.29,
+    "orLow": 10.72,
+    "rule201PrevDay": false,
+    "earningsRecent": true,
+    "quoteType": "EQUITY",
+    "rvol": 8.22,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 5.18,
+     "orbSkip": "skipped: OR width 5.18% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 5.27% of price)",
+      "trigger": 11.3,
+      "stop": 10.71,
+      "target": 12.5,
+      "riskPerShare": 0.596,
+      "qty": 7,
+      "riskUsd": 4.17,
+      "notional": 79.14
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 5.56% of price)",
+      "trigger": 10.71,
+      "stop": 11.3,
+      "target": 9.51,
+      "riskPerShare": 0.595,
+      "qty": 7,
+      "riskUsd": 4.17,
+      "notional": 74.93
+     }
+    }
+   },
+   {
+    "symbol": "CPA",
+    "name": "Copa Holdings, S.A.",
+    "prevClose": 147.15,
+    "ref": 155.135,
+    "refBasis": "open",
+    "gapPct": 5.43,
+    "price": 159.54,
+    "pmRvol": null,
+    "orRvol": 8.55,
+    "advUsd": 52467804,
+    "orHigh": 155.135,
+    "orLow": 155.135,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 8.55,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 0.0,
+     "orbSkip": "skipped: OR width 0.00% outside 0.30-2.50%",
+     "long": {
+      "skip": null,
+      "trigger": 155.14,
+      "stop": 155.12,
+      "target": 155.41,
+      "riskPerShare": 0.098,
+      "qty": 5,
+      "riskUsd": 0.49,
+      "notional": 776.09
+     },
+     "short": {
+      "skip": null,
+      "trigger": 155.12,
+      "stop": 155.14,
+      "target": 154.85,
+      "riskPerShare": 0.098,
+      "qty": 5,
+      "riskUsd": 0.49,
+      "notional": 775.21
+     }
+    }
+   },
+   {
+    "symbol": "MGY",
+    "name": "Magnolia Oil & Gas Corporation",
+    "prevClose": 22.45,
+    "ref": 21.63,
+    "refBasis": "open",
+    "gapPct": -3.65,
+    "price": 21.57,
+    "pmRvol": null,
+    "orRvol": 23.68,
+    "advUsd": 83567409,
+    "orHigh": 21.705,
+    "orLow": 21.46,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 23.68,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 1.14,
      "orbSkip": null,
      "long": {
       "skip": null,
-      "trigger": 28.39,
-      "stop": 27.95,
-      "target": 29.31,
-      "riskPerShare": 0.454,
-      "qty": 41,
-      "riskUsd": 18.62,
-      "notional": 1164.57
+      "trigger": 21.71,
+      "stop": 21.45,
+      "target": 22.26,
+      "riskPerShare": 0.271,
+      "qty": 17,
+      "riskUsd": 4.6,
+      "notional": 369.25
      },
      "short": {
       "skip": null,
-      "trigger": 27.95,
-      "stop": 28.39,
-      "target": 27.03,
-      "riskPerShare": 0.454,
-      "qty": 41,
-      "riskUsd": 18.61,
-      "notional": 1145.38
+      "trigger": 21.45,
+      "stop": 21.71,
+      "target": 20.9,
+      "riskPerShare": 0.271,
+      "qty": 17,
+      "riskUsd": 4.6,
+      "notional": 364.47
      }
     }
    },
    {
-    "symbol": "ADBE",
-    "name": "Adobe Inc.",
-    "prevClose": 208.19,
-    "ref": 197.76,
+    "symbol": "PTEN",
+    "name": "Patterson-UTI Energy, Inc.",
+    "prevClose": 10.31,
+    "ref": 9.68,
     "refBasis": "open",
-    "gapPct": -5.01,
-    "price": 203.225,
+    "gapPct": -6.11,
+    "price": 9.49,
     "pmRvol": null,
-    "orRvol": 12.95,
-    "advUsd": 699742319,
-    "orHigh": 204.75,
-    "orLow": 197.76,
+    "orRvol": 5.39,
+    "advUsd": 75840453,
+    "orHigh": 9.68,
+    "orLow": 9.41,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": 12.95,
+    "rvol": 5.39,
     "provisional": false,
-    "shortEligible": true,
+    "shortEligible": false,
     "triggers": {
-     "orWidthPct": 3.47,
-     "orbSkip": "skipped: OR width 3.47% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 3.47% of price)",
-      "trigger": 204.76,
-      "stop": 197.75,
-      "target": 219.09,
-      "riskPerShare": 7.112,
-      "qty": 2,
-      "riskUsd": 14.22,
-      "notional": 409.72
-     },
-     "short": {
-      "skip": "skipped: too wide (stop 3.60% of price)",
-      "trigger": 197.75,
-      "stop": 204.76,
-      "target": 183.43,
-      "riskPerShare": 7.109,
-      "qty": 2,
-      "riskUsd": 14.22,
-      "notional": 395.3
-     }
-    }
-   },
-   {
-    "symbol": "SYM",
-    "name": "Symbotic Inc.",
-    "prevClose": 35.6,
-    "ref": 33.04,
-    "refBasis": "open",
-    "gapPct": -7.19,
-    "price": 33.12,
-    "pmRvol": null,
-    "orRvol": 6.96,
-    "advUsd": 65018736,
-    "orHigh": 33.4,
-    "orLow": 32.42,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": 6.96,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 2.98,
-     "orbSkip": "skipped: OR width 2.98% outside 0.30-2.50%",
+     "orWidthPct": 2.83,
+     "orbSkip": "skipped: OR width 2.83% outside 0.30-2.50%",
      "long": {
       "skip": "skipped: too wide (stop 3.04% of price)",
-      "trigger": 33.41,
-      "stop": 32.41,
-      "target": 35.46,
-      "riskPerShare": 1.017,
-      "qty": 18,
-      "riskUsd": 18.3,
-      "notional": 601.68
+      "trigger": 9.69,
+      "stop": 9.4,
+      "target": 10.28,
+      "riskPerShare": 0.295,
+      "qty": 15,
+      "riskUsd": 4.42,
+      "notional": 145.42
      },
      "short": {
       "skip": "skipped: too wide (stop 3.14% of price)",
-      "trigger": 32.41,
-      "stop": 33.41,
-      "target": 30.36,
-      "riskPerShare": 1.016,
-      "qty": 18,
-      "riskUsd": 18.29,
-      "notional": 583.09
+      "trigger": 9.4,
+      "stop": 9.69,
+      "target": 8.81,
+      "riskPerShare": 0.295,
+      "qty": 15,
+      "riskUsd": 4.42,
+      "notional": 140.93
      }
     }
    },
    {
-    "symbol": "CIEN",
-    "name": "Ciena Corporation",
-    "prevClose": 264.34,
-    "ref": 250.79,
+    "symbol": "PFG",
+    "name": "Principal Financial Group Inc",
+    "prevClose": 98.095,
+    "ref": 95.045,
     "refBasis": "open",
-    "gapPct": -5.13,
-    "price": 250.34,
+    "gapPct": -3.11,
+    "price": 92.365,
     "pmRvol": null,
-    "orRvol": 7.81,
-    "advUsd": 793656002,
-    "orHigh": 257.52,
-    "orLow": 249.21,
-    "rule201PrevDay": false,
-    "earningsRecent": true,
-    "quoteType": "EQUITY",
-    "rvol": 7.81,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 3.28,
-     "orbSkip": "skipped: OR width 3.28% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 3.28% of price)",
-      "trigger": 257.53,
-      "stop": 249.2,
-      "target": 274.58,
-      "riskPerShare": 8.459,
-      "qty": 2,
-      "riskUsd": 16.92,
-      "notional": 515.32
-     },
-     "short": {
-      "skip": "skipped: too wide (stop 3.39% of price)",
-      "trigger": 249.2,
-      "stop": 257.53,
-      "target": 232.17,
-      "riskPerShare": 8.455,
-      "qty": 2,
-      "riskUsd": 16.91,
-      "notional": 498.15
-     }
-    }
-   },
-   {
-    "symbol": "GKOS",
-    "name": "Glaukos Corporation",
-    "prevClose": 250.82,
-    "ref": 266.49,
-    "refBasis": "open",
-    "gapPct": 6.25,
-    "price": 263.52,
-    "pmRvol": null,
-    "orRvol": 3.44,
-    "advUsd": 312129939,
-    "orHigh": 266.785,
-    "orLow": 260.01,
+    "orRvol": 9.18,
+    "advUsd": 125362565,
+    "orHigh": 95.52,
+    "orLow": 93.39,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": 3.44,
+    "rvol": 9.18,
     "provisional": false,
     "shortEligible": true,
     "triggers": {
-     "orWidthPct": 2.57,
-     "orbSkip": "skipped: OR width 2.57% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 2.60% of price)",
-      "trigger": 266.8,
-      "stop": 260.0,
-      "target": 280.8,
-      "riskPerShare": 6.933,
-      "qty": 2,
-      "riskUsd": 13.87,
-      "notional": 533.87
-     },
-     "short": {
-      "skip": "skipped: too wide (stop 2.67% of price)",
-      "trigger": 260.0,
-      "stop": 266.8,
-      "target": 246.01,
-      "riskPerShare": 6.93,
-      "qty": 2,
-      "riskUsd": 13.86,
-      "notional": 519.74
-     }
-    }
-   },
-   {
-    "symbol": "UEC",
-    "name": "Uranium Energy Corp.",
-    "prevClose": 6.02,
-    "ref": 5.72,
-    "refBasis": "open",
-    "gapPct": -4.98,
-    "price": 5.11,
-    "pmRvol": null,
-    "orRvol": 3.83,
-    "advUsd": 62784115,
-    "orHigh": 5.72,
-    "orLow": 5.34,
-    "rule201PrevDay": false,
-    "earningsRecent": true,
-    "quoteType": "EQUITY",
-    "rvol": 3.83,
-    "provisional": false,
-    "shortEligible": false,
-    "triggers": {
-     "orWidthPct": 6.87,
-     "orbSkip": "skipped: OR width 6.87% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 7.03% of price)",
-      "trigger": 5.73,
-      "stop": 5.33,
-      "target": 6.54,
-      "riskPerShare": 0.403,
-      "qty": 46,
-      "riskUsd": 18.53,
-      "notional": 263.71
-     },
-     "short": {
-      "skip": "skipped: too wide (stop 7.56% of price)",
-      "trigger": 5.33,
-      "stop": 5.73,
-      "target": 4.52,
-      "riskPerShare": 0.403,
-      "qty": 46,
-      "riskUsd": 18.52,
-      "notional": 245.06
-     }
-    }
-   },
-   {
-    "symbol": "FIG",
-    "name": "Figma, Inc.",
-    "prevClose": 17.07,
-    "ref": 16.14,
-    "refBasis": "open",
-    "gapPct": -5.45,
-    "price": 16.125,
-    "pmRvol": null,
-    "orRvol": 3.36,
-    "advUsd": 195996545,
-    "orHigh": 16.395,
-    "orLow": 15.885,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": 3.36,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 3.16,
-     "orbSkip": "skipped: OR width 3.16% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 3.28% of price)",
-      "trigger": 16.41,
-      "stop": 15.88,
-      "target": 17.49,
-      "riskPerShare": 0.538,
-      "qty": 35,
-      "riskUsd": 18.84,
-      "notional": 574.64
-     },
-     "short": {
-      "skip": "skipped: too wide (stop 3.39% of price)",
-      "trigger": 15.88,
-      "stop": 16.41,
-      "target": 14.8,
-      "riskPerShare": 0.538,
-      "qty": 35,
-      "riskUsd": 18.83,
-      "notional": 555.52
-     }
-    }
-   },
-   {
-    "symbol": "XPEV",
-    "name": "XPeng Inc.",
-    "prevClose": 7.955,
-    "ref": 8.45,
-    "refBasis": "open",
-    "gapPct": 6.22,
-    "price": 8.605,
-    "pmRvol": null,
-    "orRvol": 2.78,
-    "advUsd": 61239022,
-    "orHigh": 8.52,
-    "orLow": 8.435,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": 2.78,
-    "provisional": false,
-    "shortEligible": false,
-    "triggers": {
-     "orWidthPct": 1.0,
+     "orWidthPct": 2.26,
      "orbSkip": null,
      "long": {
       "skip": null,
-      "trigger": 8.53,
-      "stop": 8.43,
-      "target": 8.74,
-      "riskPerShare": 0.104,
-      "qty": 181,
-      "riskUsd": 18.87,
-      "notional": 1544.7
+      "trigger": 95.53,
+      "stop": 93.38,
+      "target": 99.97,
+      "riskPerShare": 2.198,
+      "qty": 2,
+      "riskUsd": 4.4,
+      "notional": 191.16
      },
      "short": {
       "skip": null,
-      "trigger": 8.43,
-      "stop": 8.53,
-      "target": 8.22,
-      "riskPerShare": 0.104,
-      "qty": 181,
-      "riskUsd": 18.86,
-      "notional": 1525.07
+      "trigger": 93.38,
+      "stop": 95.53,
+      "target": 88.94,
+      "riskPerShare": 2.197,
+      "qty": 2,
+      "riskUsd": 4.39,
+      "notional": 186.67
+     }
+    }
+   },
+   {
+    "symbol": "APA",
+    "name": "APA Corporation",
+    "prevClose": 43.57,
+    "ref": 41.055,
+    "refBasis": "open",
+    "gapPct": -5.77,
+    "price": 40.025,
+    "pmRvol": null,
+    "orRvol": 4.81,
+    "advUsd": 245450898,
+    "orHigh": 41.055,
+    "orLow": 40.01,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 4.81,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 2.58,
+     "orbSkip": "skipped: OR width 2.58% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 2.63% of price)",
+      "trigger": 41.06,
+      "stop": 40.0,
+      "target": 43.24,
+      "riskPerShare": 1.081,
+      "qty": 4,
+      "riskUsd": 4.32,
+      "notional": 164.32
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 2.70% of price)",
+      "trigger": 40.0,
+      "stop": 41.06,
+      "target": 37.82,
+      "riskPerShare": 1.08,
+      "qty": 4,
+      "riskUsd": 4.32,
+      "notional": 159.92
      }
     }
    }
@@ -992,8 +936,8 @@
   "earlyClose": false
  },
  "latestPlan": {
-  "date": "2026-12-10",
-  "markdown": "# Day-trade plan 2026-12-10 (post-OR, written 2026-12-10T09:50:31-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 724.61 vs 20-day avg 730.76: trend down (prior close below 20-day avg).\n- SPY now 722.24 vs session VWAP 721.1: above.\n- Longs: BLOCKED all day (prior-day trend down). Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $946.23; risk per trade $18.92 (2%); max 3 trades, max 2 open; daily stop -$37.85.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 155 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| SARO | -5.2% | n/a/13.57 | 29.62 | $119M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| ADBE | -5.0% | n/a/12.95 | 208.19 | $700M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| SYM | -7.2% | n/a/6.96 | 35.6 | $65M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| CIEN | -5.1% | n/a/7.81 | 264.34 | $794M | earnings (recent) | yes |\n| GKOS | +6.2% | n/a/3.44 | 250.82 | $312M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| UEC | -5.0% | n/a/3.83 | 6.02 | $63M | earnings (recent) | no |\n| FIG | -5.5% | n/a/3.36 | 17.07 | $196M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| XPEV | +6.2% | n/a/2.78 | 7.955 | $61M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n\n## Exact triggers\n\n- **SARO** OR 27.96-28.38 (1.49% wide). ORB long: buy-stop 28.39, stop 27.95, target 29.31, ~41 sh, risk $18.62 (blocked: trend). ORB short: sell-stop 27.95, stop 28.39, target 27.03, ~41 sh, risk $18.61.\n- **ADBE** OR 197.76-204.75 (3.47% wide): ORB skipped: OR width 3.47% outside 0.30-2.50%. VWAP setup only.\n- **SYM** OR 32.42-33.4 (2.98% wide): ORB skipped: OR width 2.98% outside 0.30-2.50%. VWAP setup only.\n- **CIEN** OR 249.21-257.52 (3.28% wide): ORB skipped: OR width 3.28% outside 0.30-2.50%. VWAP setup only.\n- **GKOS** OR 260.01-266.785 (2.57% wide): ORB skipped: OR width 2.57% outside 0.30-2.50%. VWAP setup only.\n- **UEC** OR 5.34-5.72 (6.87% wide): ORB skipped: OR width 6.87% outside 0.30-2.50%. VWAP setup only.\n- **FIG** OR 15.885-16.395 (3.16% wide): ORB skipped: OR width 3.16% outside 0.30-2.50%. VWAP setup only.\n- **XPEV** OR 8.435-8.52 (1.0% wide). ORB long: buy-stop 8.53, stop 8.43, target 8.74, ~181 sh, risk $18.87 (blocked: trend). ORB short: not eligible.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
+  "date": "2026-12-11",
+  "markdown": "# Day-trade plan 2026-12-11 (post-OR, written 2026-12-11T10:30:36-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 703.47 vs 20-day avg 727.94: trend down (prior close below 20-day avg).\n- SPY now 705.41 vs session VWAP 703.5: above.\n- Longs: BLOCKED all day (prior-day trend down). Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 227 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| GME | -13.6% | n/a/13.83 | 25.23 | $217M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| CORT | +10.9% | n/a/33.17 | 69.045 | $89M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| PL | -10.6% | n/a/8.22 | 12.405 | $114M | earnings (recent) | yes |\n| CPA | +5.4% | n/a/8.55 | 147.15 | $52M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| MGY | -3.6% | n/a/23.68 | 22.45 | $84M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| PTEN | -6.1% | n/a/5.39 | 10.31 | $76M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n| PFG | -3.1% | n/a/9.18 | 98.095 | $125M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| APA | -5.8% | n/a/4.81 | 43.57 | $245M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **GME** OR 21.75-22.5 (3.39% wide): ORB skipped: OR width 3.39% outside 0.30-2.50%. VWAP setup only.\n- **CORT** OR 76.56-79.2 (3.39% wide): ORB skipped: OR width 3.39% outside 0.30-2.50%. VWAP setup only.\n- **PL** OR 10.72-11.29 (5.18% wide): ORB skipped: OR width 5.18% outside 0.30-2.50%. VWAP setup only.\n- **CPA** OR 155.135-155.135 (0.0% wide): ORB skipped: OR width 0.00% outside 0.30-2.50%. VWAP setup only.\n- **MGY** OR 21.46-21.705 (1.14% wide). ORB long: buy-stop 21.71, stop 21.45, target 22.26, ~17 sh, risk $4.60 (blocked: trend). ORB short: sell-stop 21.45, stop 21.71, target 20.9, ~17 sh, risk $4.60.\n- **PTEN** OR 9.41-9.68 (2.83% wide): ORB skipped: OR width 2.83% outside 0.30-2.50%. VWAP setup only.\n- **PFG** OR 93.39-95.52 (2.26% wide). ORB long: buy-stop 95.53, stop 93.38, target 99.97, ~2 sh, risk $4.40 (blocked: trend). ORB short: sell-stop 93.38, stop 95.53, target 88.94, ~2 sh, risk $4.39.\n- **APA** OR 40.01-41.055 (2.58% wide): ORB skipped: OR width 2.58% outside 0.30-2.50%. VWAP setup only.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
   "date": "2026-12-10",
