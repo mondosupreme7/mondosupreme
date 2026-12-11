@@ -551,7 +551,81 @@ def chart(sym, interval="1m", rng="1d", prepost=False, *, yahoo_fetch=None, open
         raise
     if alpaca_bars:
         bars = alpaca_data.overlay_trade_bars(bars, alpaca_bars, daily=(interval == "1d"))
+    if interval == "1m":
+        _archive_bars(sym, interval, rng, prepost, bars, "alpaca-ohlc+yahoo-volume" if alpaca_bars else "yahoo")
     return meta, bars
+
+
+# ---- Archive of the 1-minute bars each run read (reproduction only; never read back by the engine) ----
+ARCHIVE = os.environ.get("DT_BAR_ARCHIVE") or os.path.join(BOOK, "data", "archive")
+ARCHIVE_KEEP_DAYS = 45
+ARCHIVE_MAX_BYTES = 60 * 1024 * 1024
+_archive_run = None
+
+
+def _archive_bars(sym, interval, rng, prepost, bars, source):
+    """Append one symbol's 1-minute bars, as returned to the engine, to this run's compact gzip file.
+
+    One file per run per session day: data/archive/YYYY-MM-DD/HHMMSS.json.gz, a JSON object
+    keyed by "SYM|interval|range|prepost". Only the latest session's bars are kept: the
+    engine uses 1-minute bars only through session_bars(..., today). Each bar is
+    [minute offset from the first bar, open, high, low, close, volume], prices rounded to
+    4 decimals, with the first timestamp stored as "t0". Any failure is swallowed so
+    archiving can never change a run.
+    """
+    global _archive_run
+    if os.environ.get("DT_BAR_ARCHIVE_OFF") == "1":
+        return
+    try:
+        import gzip
+        now = now_et()
+        if _archive_run is None:
+            _archive_run = (now.date().isoformat(), now.strftime("%H%M%S"))
+            _prune_archive(now.date())
+        day, stamp = _archive_run
+        folder = os.path.join(ARCHIVE, day)
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, stamp + ".json.gz")
+        doc = {}
+        if os.path.exists(path):
+            with gzip.open(path, "rt", encoding="utf-8") as fh:
+                doc = json.load(fh)
+        kept = list(bars)
+        if kept:
+            last_day = kept[-1]["dt"].date() if "dt" in kept[-1] else datetime.fromtimestamp(kept[-1]["t"], ET).date()
+            kept = [b for b in kept if (b["dt"].date() if "dt" in b else datetime.fromtimestamp(b["t"], ET).date()) == last_day]
+        t0 = int(kept[0]["t"]) if kept else None
+        doc[f"{sym}|{interval}|{rng}|{int(bool(prepost))}"] = {
+            "source": source,
+            "t0": t0,
+            "bars": [[int((int(b["t"]) - t0) // 60), round(b["o"], 4), round(b["h"], 4), round(b["l"], 4), round(b["c"], 4),
+                      int(b["v"] or 0)] for b in kept],
+        }
+        tmp = path + ".tmp"
+        with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9) as fh:
+            json.dump(doc, fh, separators=(",", ":"))
+        os.replace(tmp, path)
+    except Exception:
+        pass
+
+
+def _prune_archive(today):
+    """Drop session folders older than ARCHIVE_KEEP_DAYS, then the oldest folders while over ARCHIVE_MAX_BYTES."""
+    import shutil
+    if not os.path.isdir(ARCHIVE):
+        return
+    days = sorted(d for d in os.listdir(ARCHIVE) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+    for d in days:
+        try:
+            if (today - date.fromisoformat(d)).days > ARCHIVE_KEEP_DAYS:
+                shutil.rmtree(os.path.join(ARCHIVE, d), ignore_errors=True)
+        except ValueError:
+            continue
+    days = sorted(d for d in os.listdir(ARCHIVE) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+    def size():
+        return sum(os.path.getsize(os.path.join(r, f)) for r, _ds, fs in os.walk(ARCHIVE) for f in fs)
+    while len(days) > 1 and size() > ARCHIVE_MAX_BYTES:
+        shutil.rmtree(os.path.join(ARCHIVE, days.pop(0)), ignore_errors=True)
 
 
 def screener(scr, count=100):

@@ -281,6 +281,8 @@ class Isolated(unittest.TestCase):
     def setUp(self):
         self._saved = {name: os.environ.pop(name, None) for name in ENV_NAMES}
         alpaca_data.reset()
+        self._archive_off = os.environ.get("DT_BAR_ARCHIVE_OFF")
+        os.environ["DT_BAR_ARCHIVE_OFF"] = "1"
 
     def tearDown(self):
         for name, value in self._saved.items():
@@ -289,6 +291,10 @@ class Isolated(unittest.TestCase):
             else:
                 os.environ[name] = value
         alpaca_data.reset()
+        if self._archive_off is None:
+            os.environ.pop("DT_BAR_ARCHIVE_OFF", None)
+        else:
+            os.environ["DT_BAR_ARCHIVE_OFF"] = self._archive_off
 
     def use_keys(self):
         os.environ["ALPACA_API_KEY_ID"] = KEY
@@ -327,7 +333,7 @@ class Isolated(unittest.TestCase):
         self.assert_data_url(url)
         self.assertIn("/v2/stocks/bars", url)
         self.assertIn("feed=iex", url)
-        self.assertIn("adjustment=all", url)
+        self.assertIn("adjustment=split", url)
         self.assertIn("timeframe=1Day", url)
         self.assertIn("limit=10000", url)
         self.assertIn("start=", url)
@@ -737,26 +743,81 @@ class StockPriceTest(Isolated):
         self.assertEqual(alpaca_data.stock_bars("BRK-B", "5d"), [])
         self.assert_clean(buf.getvalue())
 
-    def test_429_does_not_split_a_stock_batch(self):
-        self.use_keys()
-
-        def handler(request, _count):
-            return http_error(request, 429, reason=SECRET)
-
+    def prefetch(self, symbols, handler):
         opener = Opener(handler)
+        sleeps = []
         buf = StringIO()
         with redirect_stdout(buf):
             alpaca_data.prefetch_stock_daily(
-                ["AAPL", "MSFT"],
+                symbols,
                 "5d",
                 opener=opener,
-                pause=lambda _seconds: None,
+                pause=lambda seconds: sleeps.append(seconds),
                 rng=MidRng(),
                 now=NOW,
             )
+        return opener, sleeps, buf.getvalue()
+
+    def test_stock_bars_request_split_only_adjustment(self):
+        self.use_keys()
+        opener, _sleeps, output = self.prefetch(["AAPL"], lambda request, _count: json.dumps({"bars": {}}).encode())
+        self.assertEqual(alpaca_data.STOCK_ADJUSTMENT, "split")
+        self.assertIn("adjustment=split", opener.urls[0])
+        self.assertNotIn("adjustment=all", opener.urls[0])
+        self.assert_clean(output)
+
+    def test_429_retries_each_symbol_and_skips_only_the_one_still_limited(self):
+        self.use_keys()
+        day = datetime(2026, 11, 20, 5, 0, tzinfo=timezone.utc)
+
+        def handler(request, _count):
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(request.full_url).query)
+            asked = query["symbols"][0].split(",")
+            if len(asked) > 1 or asked == ["MSFT"]:
+                return http_error(request, 429, reason=SECRET)
+            return json.dumps({"bars": {asked[0]: [stock_ohlc(day, 10)]}}).encode()
+
+        opener, sleeps, output = self.prefetch(["AAPL", "MSFT", "NVDA"], handler)
+        asked = [urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["symbols"][0] for url in opener.urls]
+        self.assertEqual(asked[:alpaca_data.ATTEMPTS], ["AAPL,MSFT,NVDA"] * alpaca_data.ATTEMPTS)
+        self.assertEqual(asked.count("AAPL"), 1)
+        self.assertEqual(asked.count("MSFT"), alpaca_data.ATTEMPTS)
+        self.assertEqual(asked.count("NVDA"), 1)
+        self.assertEqual([bar["close"] for bar in alpaca_data.stock_bars("AAPL", "5d")], [10.0])
+        self.assertEqual([bar["close"] for bar in alpaca_data.stock_bars("NVDA", "5d")], [10.0])
+        self.assertEqual(alpaca_data.stock_bars("MSFT", "5d"), [])
+        self.assertEqual(sleeps[:2], [nominal(0), nominal(1)])
+        self.assertIn("Alpaca rate limit: skipped 1 symbol(s) after retries: MSFT", output)
+        self.assert_clean(output)
+
+    def test_429_on_one_batch_no_longer_drops_later_batches(self):
+        self.use_keys()
+        day = datetime(2026, 11, 20, 5, 0, tzinfo=timezone.utc)
+        symbols = ["S" + str(index) for index in range(alpaca_data.CHUNK + 2)]
+        first_batch = set(symbols[:alpaca_data.CHUNK])
+
+        def handler(request, _count):
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(request.full_url).query)
+            asked = query["symbols"][0].split(",")
+            if set(asked) & first_batch:
+                return http_error(request, 429, reason=SECRET)
+            return json.dumps({"bars": {symbol: [stock_ohlc(day, 7)] for symbol in asked}}).encode()
+
+        _opener, _sleeps, output = self.prefetch(symbols, handler)
+        for symbol in symbols[:alpaca_data.CHUNK]:
+            self.assertEqual(alpaca_data.stock_bars(symbol, "5d"), [])
+        for symbol in symbols[alpaca_data.CHUNK:]:
+            self.assertEqual([bar["close"] for bar in alpaca_data.stock_bars(symbol, "5d")], [7.0])
+        self.assertIn("Alpaca rate limit: skipped " + str(alpaca_data.CHUNK) + " symbol(s)", output)
+        self.assert_clean(output)
+
+    def test_429_on_a_single_symbol_skips_only_it(self):
+        self.use_keys()
+        opener, _sleeps, output = self.prefetch(["AAPL"], lambda request, _count: http_error(request, 429, reason=SECRET))
         self.assertEqual(len(opener.urls), alpaca_data.ATTEMPTS)
-        self.assertIn("AAPL,MSFT", opener.urls[0])
-        self.assert_clean(buf.getvalue())
+        self.assertEqual(alpaca_data.stock_bars("AAPL", "5d"), [])
+        self.assertIn("Alpaca rate limit: skipped AAPL after retries", output)
+        self.assert_clean(output)
 
     def test_pages_follow_the_token_without_logging_it(self):
         self.use_keys()
@@ -1010,6 +1071,60 @@ class StockPriceTest(Isolated):
 
 
 class DayTradePriceTest(Isolated):
+    def test_minute_overlay_lines_up_by_minute_after_split_only_change(self):
+        """The overlay matches bars by minute (session for daily), never by price, so the
+        split-only request changes price levels only where a dividend was paid, not alignment."""
+        self.use_keys()
+        base = datetime(2026, 11, 20, 14, 30, tzinfo=timezone.utc)
+        yahoo = [self.bar(base + timedelta(minutes=i), 100 + i, 1000 + i) for i in range(5)]
+        alpaca = []
+        for i in (1, 2, 4):
+            b = alpaca_data.trade_bar({"t": (base + timedelta(minutes=i)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                       "o": 50.1, "h": 50.6, "l": 49.9, "c": 50.5, "v": 7})
+            alpaca.append(b)
+        merged = alpaca_data.overlay_trade_bars([dict(b) for b in yahoo], alpaca, daily=False)
+        self.assertEqual([b["t"] for b in merged], [b["t"] for b in yahoo])
+        self.assertEqual([b["c"] for b in merged], [100, 50.5, 50.5, 103, 50.5])
+        self.assertEqual([b["v"] for b in merged], [b["v"] for b in yahoo])
+        seen = []
+
+        def handler(request, _count):
+            seen.append(request.full_url)
+            return json.dumps({"bars": {}}).encode()
+
+        alpaca_data.trade_bars("AAPL", "1m", "1d", opener=Opener(handler), pause=lambda _s: None, rng=MidRng(), now=NOW)
+        self.assertTrue(seen and all("adjustment=split" in url for url in seen), seen)
+
+    def test_minute_bars_are_archived_per_run_and_pruned(self):
+        import gzip
+        import tempfile
+        self.use_keys()
+        base = datetime(2026, 11, 20, 14, 30, tzinfo=timezone.utc)
+        yahoo = [self.bar(base + timedelta(minutes=i), 100 + i, 1000 + i) for i in range(3)]
+        with tempfile.TemporaryDirectory() as tmp:
+            old_archive, old_run = dtlib.ARCHIVE, dtlib._archive_run
+            dtlib.ARCHIVE, dtlib._archive_run = os.path.join(tmp, "archive"), None
+            try:
+                os.environ.pop("DT_BAR_ARCHIVE_OFF", None)
+                os.makedirs(os.path.join(dtlib.ARCHIVE, "2020-01-02"))
+                open(os.path.join(dtlib.ARCHIVE, "2020-01-02", "093000.json.gz"), "wb").close()
+                meta = {"shortName": "Apple"}
+                dtlib.chart("AAPL", "1m", "5d", yahoo_fetch=lambda *a: (meta, [dict(b) for b in yahoo]))
+                dtlib.chart("MSFT", "1m", "5d", yahoo_fetch=lambda *a: (meta, [dict(b) for b in yahoo]))
+                dtlib.chart("AAPL", "1d", "3mo", yahoo_fetch=lambda *a: (meta, [dict(b) for b in yahoo]))
+                days = sorted(os.listdir(dtlib.ARCHIVE))
+                self.assertNotIn("2020-01-02", days)
+                self.assertEqual(len(days), 1)
+                files = os.listdir(os.path.join(dtlib.ARCHIVE, days[0]))
+                self.assertEqual(len(files), 1)
+                with gzip.open(os.path.join(dtlib.ARCHIVE, days[0], files[0]), "rt", encoding="utf-8") as fh:
+                    doc = json.load(fh)
+                self.assertEqual(sorted(doc), ["AAPL|1m|5d|0", "MSFT|1m|5d|0"])
+                self.assertEqual(doc["AAPL|1m|5d|0"]["t0"], yahoo[0]["t"])
+                self.assertEqual(doc["AAPL|1m|5d|0"]["bars"], [[i, b["o"], b["h"], b["l"], b["c"], b["v"]] for i, b in enumerate(yahoo)])
+            finally:
+                dtlib.ARCHIVE, dtlib._archive_run = old_archive, old_run
+
     def bar(self, moment, close, volume):
         return {
             "t": int(moment.timestamp()),
@@ -1066,7 +1181,7 @@ class DayTradePriceTest(Isolated):
             self.assert_data_url(request.full_url)
             self.assertIn("feed=iex", request.full_url)
             self.assertIn("timeframe=1Min", request.full_url)
-            self.assertIn("adjustment=all", request.full_url)
+            self.assertIn("adjustment=split", request.full_url)
             self.assertIn("start=", request.full_url)
             start, end = window_of(request.full_url)
             self.assertEqual((end - start).days, alpaca_data.history_days("1d", "1Min"))

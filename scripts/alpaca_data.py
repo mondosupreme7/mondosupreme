@@ -2,7 +2,9 @@
 """Read-only Alpaca market data for the paper price refresh.
 
 Stocks use https://data.alpaca.markets/v2/stocks/bars with feed=iex and
-adjustment=all. Crypto uses https://data.alpaca.markets/v1beta3/crypto/us/bars.
+adjustment=split, the same split-only basis as Yahoo's chart quote closes, so a
+Yahoo session that Alpaca did not return is not on a different dividend basis.
+Crypto uses https://data.alpaca.markets/v1beta3/crypto/us/bars.
 Daily reads pass an explicit start, end, timeframe=1Day, and limit=10000, then
 follow next_page_token until it is gone. The paper trading host is not read
 and no order is sent.
@@ -34,6 +36,8 @@ STOCK_BARS = "/v2/stocks/bars"
 CRYPTO_BARS = "/v1beta3/crypto/us/bars"
 ATTEMPTS = 3
 CHUNK = 40
+# Split-adjusted only, to match Yahoo quote.close (split-adjusted, not dividend-adjusted).
+STOCK_ADJUSTMENT = "split"
 PAGE_LIMIT = 10000
 # Safety stop only. A token still outstanding after this many pages means the
 # series was cut off, so the read fails instead of returning a short history.
@@ -447,7 +451,7 @@ def _stock_query(symbols, timeframe, start, end):
         ("start", _rfc3339(start)),
         ("end", _rfc3339(end)),
         ("limit", PAGE_LIMIT),
-        ("adjustment", "all"),
+        ("adjustment", STOCK_ADJUSTMENT),
         ("feed", "iex"),
         ("sort", "asc"),
     ]
@@ -707,6 +711,45 @@ def crypto_missing(symbol):
         return symbol in _crypto and not _crypto[symbol]
 
 
+def _rate_limited(error):
+    return str(error).startswith("429")
+
+
+def _store_stock(mapping, chunk, rows):
+    for symbol in chunk:
+        raw = rows.get(to_alpaca_equity(symbol)) or []
+        normalized = []
+        for item in raw:
+            bar = stock_bar(item)
+            if bar:
+                normalized.append(bar)
+        mapping[symbol] = normalized
+
+
+def _retry_symbols_after_429(mapping, chunk, start, end, opener, pause, rng):
+    """A batch still rate limited after its retries is read one symbol at a time.
+
+    Each symbol gets the same retry budget with backoff (_request). A symbol
+    that still fails is skipped and logged; it keeps no Alpaca bars, so the
+    caller falls back to Yahoo for it. The other symbols are unaffected.
+    """
+    skipped = []
+    for symbol in chunk:
+        try:
+            rows = _stock_pages([to_alpaca_equity(symbol)], "1Day", start, end, opener, pause, rng)
+        except AlpacaError:
+            skipped.append(symbol)
+            continue
+        _store_stock(mapping, [symbol], rows)
+    if skipped:
+        shown = ", ".join(skipped[:20]) + (" ..." if len(skipped) > 20 else "")
+        print(
+            "Alpaca rate limit: skipped " + str(len(skipped)) + " symbol(s) after retries: " + shown
+            + ". Using Yahoo for them.",
+            flush=True,
+        )
+
+
 def _fill_stock(mapping, span, opener, pause, rng, now):
     start, end = _window(now, history_days(span, "1Day"))
     aborted = False
@@ -718,21 +761,20 @@ def _fill_stock(mapping, span, opener, pause, rng, now):
             rows = _stock_pages(alpaca_symbols, "1Day", start, end, opener, pause, rng)
         except AlpacaError as error:
             _log_failure(error)
+            if _rate_limited(error):
+                if len(chunk) > 1:
+                    _retry_symbols_after_429(mapping, chunk, start, end, opener, pause, rng)
+                else:
+                    print("Alpaca rate limit: skipped " + chunk[0] + " after retries. Using Yahoo for it.", flush=True)
+                continue
             if _stop_prefetch(error):
                 aborted = True
             continue
-        for symbol in chunk:
-            raw = rows.get(to_alpaca_equity(symbol)) or []
-            normalized = []
-            for item in raw:
-                bar = stock_bar(item)
-                if bar:
-                    normalized.append(bar)
-            mapping[symbol] = normalized
+        _store_stock(mapping, chunk, rows)
 
 
 def prefetch_stock_daily(symbols, span, opener=None, pause=None, rng=None, now=None):
-    """Batch regular-session daily bars. A 429 stops the rest of the batches."""
+    """Batch regular-session daily bars. A 429 retries symbol by symbol and skips only the symbols that still fail."""
     symbols = _unique(symbols)
     if not symbols or not enabled():
         return
