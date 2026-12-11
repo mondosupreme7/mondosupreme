@@ -9,8 +9,7 @@ name: Check planting seed links
 # The older planting-links.yml still checks source and seed URLs and manages the
 # planting-links issue. This job adds the public state file, homepage and search
 # redirects, and out-of-stock flags.
-# A GITHUB_TOKEN push does not start the Pages workflow, so this job dispatches
-# pages.yml after a change.
+# Pushes as the mondosupreme-data-bot App, which starts pages.yml and deploys the site.
 
 on:
   schedule:
@@ -19,7 +18,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: planting-link-check
@@ -37,7 +35,6 @@ jobs:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
-          permission-actions: write
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -67,9 +64,3 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: Deploy the site
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: gh workflow run pages.yml --ref main

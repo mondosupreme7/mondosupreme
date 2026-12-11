@@ -7,8 +7,8 @@ name: Detect new Backyard Chef uploads
 # that watches that file. No key and no secret. Add a video id to
 # ops/state/backyard-chef-ignore.json to drop it from the list.
 # 12:37 UTC is 8:37 a.m. EDT. 13:37 UTC is 8:37 a.m. EST. Both are idempotent, so
-# the one that is an hour off just finds nothing new. A GITHUB_TOKEN push does not
-# start the Pages workflow, so this job dispatches pages.yml after a change.
+# the one that is an hour off just finds nothing new.
+# Pushes as the mondosupreme-data-bot App, which starts pages.yml and deploys the site.
 
 on:
   schedule:
@@ -18,7 +18,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: backyard-chef-detect
@@ -36,7 +35,6 @@ jobs:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
-          permission-actions: write
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,9 +64,3 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: Deploy the site
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: gh workflow run pages.yml --ref main

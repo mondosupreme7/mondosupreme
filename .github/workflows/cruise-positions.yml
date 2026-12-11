@@ -8,8 +8,9 @@ name: Update cruise positions
 # Waters about every 30 seconds and re-reads this snapshot every 60 seconds
 # while the tab is visible. Set the AISSTREAM_API_KEY
 # repository secret from an aisstream.io account key. The job never prints
-# the key. A push made with GITHUB_TOKEN does not start the Pages workflow,
-# so this job deploys the site itself when the snapshot changes.
+# the key.
+# Pushes as the mondosupreme-data-bot App, which starts pages.yml, so that
+# workflow deploys the site when the data changes.
 
 on:
   schedule:
@@ -18,8 +19,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: cruise-positions
@@ -29,9 +28,6 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 6
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Create the App token
         id: app-token
@@ -87,21 +83,3 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: Configure Pages
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        with:
-          enablement: true
-
-      - name: Upload Pages artifact
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: .
-          include-hidden-files: true
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

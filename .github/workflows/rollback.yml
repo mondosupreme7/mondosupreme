@@ -2,7 +2,7 @@ name: Rollback
 
 # One-click rollback of main. Reverts a commit (or everything after a commit)
 # with git revert, pushes the revert to main as the mondosupreme-data-bot App
-# (the only actor a branch rule lets bypass ci-gate), then dispatches pages.yml.
+# (the only actor a branch rule lets bypass ci-gate). The push starts pages.yml.
 # History is never rewritten: no reset, no force-push.
 #
 # Run it: Actions tab -> Rollback -> Run workflow.
@@ -41,7 +41,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: rollback
@@ -60,7 +59,6 @@ jobs:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
-          permission-actions: write
 
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -148,8 +146,3 @@ jobs:
             [ -n "$reason" ] && echo "Reason: $reason"
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0
-
-      - name: Deploy the site
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: gh workflow run pages.yml --ref main
