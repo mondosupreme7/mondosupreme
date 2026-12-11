@@ -21,10 +21,19 @@ late start is harmless) and `crypto-refresh.yml` (a 00:15 UTC mark, not clock-cr
 
 ## Daylight saving
 
-One trigger: `*/5 13-21 * * 1-5` (UTC). It wakes every 5 minutes over a window that holds
+One trigger: `*/5 13-21 * * MON-FRI` (UTC). It wakes every 5 minutes over a window that holds
 the whole session in both EST and EDT. The code converts the scheduled time to
 `America/New_York` and fires only the slots above, so there is never a second set of
-crons and never a double run. `node test.mjs` checks both seasons.
+crons and never a double run. `node test.mjs` checks both seasons, and it checks that a
+Friday clock still dispatches.
+
+Cloudflare numbers the weekday field `1` = Sunday through `7` = Saturday, so Friday is `6`
+and `1-5` is Sunday through Thursday. GitHub Actions uses POSIX numbering, `0` = Sunday
+through `6` = Saturday, and its schedule docs use `1-5` for Monday through Friday. The same
+characters mean different days on the two systems. This Worker writes `MON-FRI`. The backup
+crons in the GitHub workflows stay numeric `1-5`, which is Monday through Friday on GitHub.
+`node test.mjs` reads every `crons` array in `wrangler.toml` and fails if a weekday field
+contains a digit. CI runs that file from the `ci-gate` job.
 
 ## Backups left on GitHub
 
@@ -45,3 +54,4 @@ settlement. Everything else has no GitHub schedule now.
 ## Changing a time
 
 Edit `slots` in `src/index.js` (ET, `HHMM`, on a 5-minute mark), update `test.mjs`, redeploy.
+Keep the cron weekday as names (`MON-FRI`). A numeric weekday fails `test.mjs`.

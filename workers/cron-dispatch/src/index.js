@@ -54,6 +54,7 @@ export function newYorkClock(ms) {
 // Which jobs are due at this scheduled time. Pure, so it is testable.
 export function dueJobs(ms, jobs = JOBS) {
   const { day, hhmm } = newYorkClock(ms);
+  // Trading week is Monday through Friday. Saturday and Sunday dispatch nothing.
   if (day === "Sat" || day === "Sun") return [];
   return jobs.filter((job) => job.slots.includes(hhmm));
 }
