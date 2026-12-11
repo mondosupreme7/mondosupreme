@@ -1,0 +1,153 @@
+{
+ "note": "Paper only. Same SIP daily data and the live gate functions in both runs; only the universe differs. Not a performance claim.",
+ "asOf": "2026-12-03",
+ "inactiveAdded": [
+  "AMID",
+  "ATC",
+  "AVGG",
+  "BITA",
+  "BKCH",
+  "CCSB",
+  "CPAI",
+  "DIVY",
+  "EMAG",
+  "ETEC",
+  "FIYY",
+  "GPT",
+  "HECO",
+  "HF",
+  "INFO",
+  "ISRL",
+  "LEND",
+  "LOGO",
+  "SCA",
+  "SWP",
+  "TCAI",
+  "TDI",
+  "ULTI",
+  "VOLT",
+  "WSML"
+ ],
+ "inactiveCandidatesInAssets": 887,
+ "earningsSymbols": 4684,
+ "runs": {
+  "A_todays_listings": {
+   "sessions": 60,
+   "sessionStart": "2026-09-10",
+   "sessionEnd": "2026-12-03",
+   "regimeClosedDays": [
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27"
+   ],
+   "funnelTotals": {
+    "analyzed": 298572,
+    "noShock": 242146,
+    "earningsClear": 221178,
+    "liquidity": 97371,
+    "trend": 33506,
+    "pullback": 32691,
+    "volumeReversal": 6244,
+    "confirming": 2958,
+    "score": 162,
+    "rewardRisk": 10,
+    "plannedEntry": 10,
+    "swingEligible": 10
+   },
+   "official": 8,
+   "filled": 2,
+   "fillRate": 0.25,
+   "trades": [
+    {
+     "symbol": "HRB",
+     "pickedOn": "2026-09-14",
+     "filledOn": "2026-09-17",
+     "closedOn": "2026-09-25",
+     "outcome": "stopped out",
+     "r": -1.0008
+    },
+    {
+     "symbol": "UBS",
+     "pickedOn": "2026-09-25",
+     "filledOn": "2026-10-01",
+     "closedOn": "2026-10-12",
+     "outcome": "time stop",
+     "r": 0.199
+    }
+   ],
+   "r": {
+    "count": 2,
+    "meanR": -0.4009,
+    "ci95": [
+     -1.0008,
+     0.199
+    ],
+    "ciLow": -1.0008
+   },
+   "symbols": 5062
+  },
+  "B_point_in_time": {
+   "sessions": 60,
+   "sessionStart": "2026-09-10",
+   "sessionEnd": "2026-12-03",
+   "regimeClosedDays": [
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27"
+   ],
+   "funnelTotals": {
+    "analyzed": 299994,
+    "noShock": 243447,
+    "earningsClear": 222479,
+    "liquidity": 97371,
+    "trend": 33506,
+    "pullback": 32691,
+    "volumeReversal": 6244,
+    "confirming": 2958,
+    "score": 162,
+    "rewardRisk": 10,
+    "plannedEntry": 10,
+    "swingEligible": 10
+   },
+   "official": 8,
+   "filled": 2,
+   "fillRate": 0.25,
+   "trades": [
+    {
+     "symbol": "HRB",
+     "pickedOn": "2026-09-14",
+     "filledOn": "2026-09-17",
+     "closedOn": "2026-09-25",
+     "outcome": "stopped out",
+     "r": -1.0008
+    },
+    {
+     "symbol": "UBS",
+     "pickedOn": "2026-09-25",
+     "filledOn": "2026-10-01",
+     "closedOn": "2026-10-12",
+     "outcome": "time stop",
+     "r": 0.199
+    }
+   ],
+   "r": {
+    "count": 2,
+    "meanR": -0.4009,
+    "ci95": [
+     -1.0008,
+     0.199
+    ],
+    "ciLow": -1.0008
+   },
+   "symbols": 5087
+  }
+ },
+ "tradesOnlyInB": [],
+ "tradesOnlyInA": []
+}
