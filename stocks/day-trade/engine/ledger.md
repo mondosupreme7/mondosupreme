@@ -8,6 +8,9 @@ Paper only: no broker, no live orders, no money. Informational only, not financi
 - Starting equity **$1,000.00**. Equity **$926.56** (-7.34% vs start). Cash $926.56.
 - Paper buying power is cash only ($926.56). Notional cannot exceed cash. No leverage.
 - As of 2026-12-10 4:10 PM ET.
+- New entries are paused since 2026-12-11. No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.
+- Peak equity (high-water mark) $1,010.14.
+- Live mean R flag: -0.3991R over 11 trades is below -0.062R (v1.1 baseline backtest, 640 trades, Alpaca IEX 1-minute bars, 2024-2026, 0.05% per side. Day-clustered 95% CI lower bound (-0.062 to +0.142)). 11 closed trades is under the 30-trade note. This flag does not block entries.
 
 ## Today
 

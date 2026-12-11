@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "generatedAt": "2026-12-10T16:10:30-05:00",
- "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
- "rulesVersion": "1.2",
+ "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
+ "rulesVersion": "1.3",
  "rulesSummary": [
   "Intraday only; flat by 3:55 PM ET (12:55 PM on early closes).",
   "Two setups: 5-minute opening-range breakout (9:35-11:00 AM) and VWAP reclaim/rejection (10:30 AM-3:30 PM).",
@@ -10,7 +10,8 @@
   "Longs only when SPY's prior close is above its 20-day average and SPY is above VWAP; shorts only when SPY is below VWAP.",
   "From the 2026-12-11 open, each new paper trade risks 0.5% of equity, cash only. Notional cannot exceed available cash. Target stays 2:1, breakeven at +1R. Skip a stop wider than 2.5% or a size that rounds to 0 shares.",
   "Max 3 trades a day, 2 open at once, stop for the day at -4%.",
-  "0.05% slippage on entries and stops; stop assumed first if a bar hits both."
+  "0.05% slippage on entries and stops; stop assumed first if a bar hits both.",
+  "New entries are paused from 2026-12-11 until a variant passes the pre-registered backtest bar and fresh forward paper testing. A separate gate blocks new entries when equity is 10% or more below its peak."
  ],
  "account": {
   "startingEquity": 1000.0,
@@ -597,6 +598,29 @@
    "partialSession": false
   }
  ],
+ "entryGate": {
+  "entriesPaused": true,
+  "pauseSince": "2026-12-11",
+  "pauseReason": "No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+  "peakEquity": 1010.14,
+  "peakEquityAsOf": "2026-12-07",
+  "equity": 926.56,
+  "drawdownPct": 8.27,
+  "drawdownBlockPct": 0.1,
+  "drawdownBlocked": false,
+  "drawdownReason": null,
+  "liveMeanR": {
+   "meanR": -0.3991,
+   "trades": 11,
+   "ciLow": -0.062,
+   "ciLowSource": "v1.1 baseline backtest, 640 trades, Alpaca IEX 1-minute bars, 2024-2026, 0.05% per side. Day-clustered 95% CI lower bound (-0.062 to +0.142)",
+   "belowBound": true,
+   "blocksEntries": false,
+   "minSample": 30,
+   "belowMinSample": true,
+   "note": "11 closed trades is under the 30-trade note. This flag does not block entries."
+  }
+ },
  "watchlist": {
   "date": "2026-12-10",
   "generatedAt": "2026-12-10T09:50:31-05:00",

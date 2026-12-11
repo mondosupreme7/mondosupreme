@@ -1,6 +1,6 @@
-# Paper day-trade book — draft rules (v1.2)
+# Paper day-trade book — draft rules (v1.3)
 
-**Paper only.** No broker, no live orders, no funded account, no spending. Informational only, not financial advice. No backtest has been run and nothing here is a claim that these setups make money. Kept completely apart from the $1,000 swing-stock book and the $1,000 crypto sleeve: no shared cash, risk, or results.
+**Paper only.** No broker, no live orders, no funded account, no spending. Informational only, not financial advice. No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Nothing here is a claim that these setups make money. Kept completely apart from the $1,000 swing-stock book and the $1,000 crypto sleeve: no shared cash, risk, or results.
 
 - Starting equity **$1,000** (paper). Opened **Mon 2026-11-30**; created at the `createdAt` time in `ledger.json` (1:03 PM ET). The first session is the rest of Nov 30 after that time; Tue Dec 1 is the first full session. **No trade is simulated from any bar that starts before `createdAt`.**
 - The swing book's SPY-200-day entry gate does **not** apply here. This book has its own intraday regime filter (below).
@@ -40,6 +40,18 @@
 - Sessions before Dec 11, 2026 keep the share counts already recorded. Those trades and the equity history are not resized. The prior fraction and buying-power multiple stay on `sizing` for a replay of those sessions only.
 - **Max 3 trades/day, max 2 open at once.** **Daily loss stop −4%** of start-of-day equity (realized): no new entries for the rest of the day.
 
+## Entry pause
+
+- From the **2026-12-11** session, `entriesPaused.entries_paused` in `ledger.json` is **true** (`since` **2026-12-11**). While it is true, and the session date is on or after `since`, the engine opens no new paper position. The 9:15 watchlist build, the `paper-trading/watchlists` archive, the shadow log and its settlement, process scoring, `book.json`, and equity updates all keep running. A position that is still open is managed and closed under the same stop, target, breakeven, and flatten rules.
+- **Resume:** entries resume only after a variant passes the pre-registered bar (at least 150 trades, net at least +0.2R, day-clustered 95% lower bound above 0, still positive at 0.10% per-side costs, positive in most quarters) AND holds on fresh forward paper data, confirmed by the independent strategy tester. Set `entries_paused` back to false only after that confirmation. Clearing the pause does not remove the drawdown gate.
+
+## Book-level gates
+
+These stay in place after entries resume. They do not place an order.
+
+- **High-water mark.** `riskState.peakEquity` is the highest equity recorded (the start, each session equity, and each later mark). It never moves down. New entries are blocked when equity is 10% or more below that peak. The reason is logged on the day's blocked list (`drawdown block: ...`) and shown on the book. An open position is still managed and closed.
+- **Live mean R flag (does not block).** The mean R of closed live trades is compared with **-0.062R**, the v1.1 baseline backtest's day-clustered 95% CI lower bound (640 trades, Alpaca IEX 1-minute bars, 2024-2026, 0.05% per side; the interval was -0.062 to +0.142). When the live mean is below -0.062R, the book sets `liveMeanR.belowBound` and the page shows it. `liveMeanR.blocksEntries` stays false. Below 30 closed trades, the flag includes a note that the sample is under that minimum. The 30-trade note is not a pass or fail line.
+
 ## Fill model (simulated from 1-minute Yahoo bars)
 
 - Entry: trigger (or the bar's open if it opened through the trigger) **+ 0.05% slippage** against us. Commissions $0.
@@ -59,10 +71,11 @@
 
 ## Shadow log (not a live rule)
 
-`stocks/day-trade/engine/scripts/shadow_log.py` runs after the end-of-day review and appends to `stocks/day-trade/shadow.json`. It records signals the live rules blocked, a no-cap exit of each taken trade (same entry and stop, no 2R target, out at the close), and a shadow-only 5-minute VWAP reclaim. Measurement uses 5-minute bars and 0.05% slippage per side. A variant is not a candidate for the live rules until it has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. Nothing in the log is promoted automatically. v1.2 changes only the risk percent and the cash cap. The shadow log is still not a live rule.
+`stocks/day-trade/engine/scripts/shadow_log.py` runs after the end-of-day review and appends to `stocks/day-trade/shadow.json`. It records signals the live rules blocked, a no-cap exit of each taken trade (same entry and stop, no 2R target, out at the close), and a shadow-only 5-minute VWAP reclaim. Measurement uses 5-minute bars and 0.05% slippage per side. A variant is not a candidate for the live rules until it has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. Nothing in the log is promoted automatically. v1.2 changes only the risk percent and the cash cap. v1.3 pauses new entries and adds the drawdown gate and the live mean-R flag. Neither change promotes a shadow variant. The shadow log is still not a live rule.
 
 ## Changelog
 
+- **v1.3 (2026-12-11).** New entries are paused (`entries_paused` in `ledger.json`, since 2026-12-11) because the v1.1 baseline backtest found no edge. The watchlist, its archive, the shadow log, scoring, and equity updates keep running. An open position is still closed by its stop, target, or flatten. A drawdown gate blocks new entries at 10% below peak equity and stays on after a resume. A live mean-R flag, which does not block, uses the v1.1 95% CI lower bound of -0.062R. Entries resume only after the pre-registered bar and fresh forward paper data, confirmed by the independent strategy tester.
 - **v1.2 (effective at the 2026-12-11 open).** New trades risk 0.5% of equity, read from `ledger.json`, then capped so notional does not exceed available cash. The 4x paper buying power is removed. Setups, stops, the 2R target, flatten time, and the −4% daily loss stop are unchanged. Trades already on the book keep their recorded size.
 - **v1.1 (2026-11-30, from the replay drill `practice/drills/2026-11-30.md`).** Tightened only; nothing loosened. (1) Stated the news proxy explicitly: |gap| ≥ 3% and RVOL ≥ 2x. (2) Skip when 2%-risk size rounds to 0 shares or the stop is > 2.5% of price (`skipped: too wide`). (3) Skip ORB when the opening range is > 2.5% or < 0.3% of price. (4) One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day. (5) VWAP setup needs 3+ consecutive 5-min closes on the wrong side before the signal bar, and a close exactly at VWAP is not a reclaim. (6) Same-bar stop and target stays stop-first. The review also grades the stop-width and one-per-ticker rules.
 - **v1 (2026-11-30).** Initial draft.

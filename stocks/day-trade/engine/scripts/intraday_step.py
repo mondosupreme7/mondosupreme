@@ -2,7 +2,9 @@
 """PAPER-ONLY day-trade book: idempotent intraday step. Run every 15 min during the session.
 Replays completed 1-minute bars since the last run: entries (ORB after 9:35, VWAP after 10:30), stops,
 targets, breakeven trail, limits, flatten at 3:55 (12:55 on early closes). Never trades bars that start
-before the book's createdAt. Prints EVENTS lines or NO_CHANGE. Informational only, not advice."""
+before the book's createdAt. While entriesPaused.entries_paused is set for this session, or equity is
+10% or more below the peak, no new paper position is opened. An open position is still managed.
+Prints EVENTS lines or NO_CHANGE. Informational only, not advice."""
 import os, sys
 from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +26,25 @@ def new_day(L, today):
     return dict(date=today.isoformat(), startEquity=L["balances"]["equity"], realizedPnl=0.0, trades=0, wins=0,
                 losses=0, halted=False, haltReason=None, lastProcessedTs=None, lastProcessedBarEt=None,
                 tradedSymbols=[], maxConcurrent=0, blocked=[])
+
+
+def _marked_equity(L, bars, idx, T):
+    """Cash plus unrealized on the completed bar at T. Does not change the book."""
+    cash = float(L["balances"].get("cash") or 0)
+    unreal = 0.0
+    for p in L["openPositions"]:
+        series = bars.get(p["symbol"]) or []
+        i = idx.get(p["symbol"], {}).get(T)
+        if i is None:
+            prior = [x for x in series if x["t"] <= T]
+            if not prior:
+                continue
+            last = prior[-1]["c"]
+        else:
+            last = series[i]["c"]
+        sign = 1 if p["side"] == "long" else -1
+        unreal += sign * (last - p["entry"]) * p["qty"]
+    return round(cash + unreal, 2)
 
 
 def ensure_watchlist(now):
@@ -93,6 +114,7 @@ def step(now=None):
             day["blocked"].append(dict(key=key, at=iso(dt), symbol=sym, setup=setup, reason=why))
 
     spy_trend = bool((wl.get("spy") or {}).get("priorTrendUp"))
+    gate_logged = False
     for T in minutes:
         dt = datetime.fromtimestamp(T, D.ET)
         for p in list(L["openPositions"]):
@@ -123,6 +145,8 @@ def step(now=None):
             if not p["beMoved"] and ((b["h"] >= one_r) if lng else (b["l"] <= one_r)):
                 p["beMoved"] = True; p["stop"] = p["entry"]
                 ev("stop_to_breakeven", dt=dt, symbol=p["symbol"], stop=p["stop"])
+        marked = _marked_equity(L, bars, idx, T)
+        D.note_equity(L, marked, iso(dt))
         if not (st["open"] + timedelta(minutes=5) <= dt < st["last_entry"]) or day["halted"] or dt < created:
             continue
         spy_i = idx.get("SPY", {}).get(T)
@@ -174,6 +198,13 @@ def step(now=None):
             if sig is None:
                 continue
             side, setup, trig, stop = sig
+            book_why = D.entry_block_reason(L, dt, marked)
+            if book_why:
+                block(s, setup, dt, book_why)
+                if not gate_logged:
+                    print("ENTRY_BLOCK " + book_why)
+                    gate_logged = True
+                continue
             if D.in_blackout(dt):
                 block(s, setup, dt, "data-release blackout"); continue
             if side == "long":
@@ -234,6 +265,7 @@ def step(now=None):
     bal["versusStartUsd"] = round(bal["equity"] - L["account"]["startingEquity"], 2)
     bal["versusStartPct"] = round(100 * bal["versusStartUsd"] / L["account"]["startingEquity"], 2)
     bal["asOf"] = iso(now); bal["asOfEt"] = et_str(now)
+    D.note_equity(L, bal["equity"], bal["asOf"])
     D.save_json(D.LEDGER, L); D.write_ledger_md(L)
     if events:
         for e in events:
