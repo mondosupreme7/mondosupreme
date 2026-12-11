@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - main
-  # Jobs that merge or commit with GITHUB_TOKEN do not start the push trigger
-  # above, so they dispatch this workflow instead.
+  # Merges made with GITHUB_TOKEN do not start the push trigger above, so
+  # auto-merge dispatches this workflow instead. Data jobs push as the
+  # mondosupreme-data-bot App, whose pushes do start it; the deploy job skips
+  # those pushes because each data job already deploys itself or dispatches this.
   workflow_dispatch:
 
 permissions:
@@ -19,6 +21,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'push' || github.actor != 'mondosupreme-data-bot[bot]'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

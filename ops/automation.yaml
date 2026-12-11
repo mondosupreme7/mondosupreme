@@ -339,7 +339,7 @@ existing_workflows:
   - {file: ops-tests.yml, name: Ops tests, schedule: "pull_request on .github/scripts, ops/", does: "unit tests for the automation scripts under .github/scripts", secrets: []}
   - {file: pages.yml, name: Deploy GitHub Pages, schedule: "push to main and workflow_dispatch", does: "uploads the repo root and deploys", secrets: []}
   - {file: ci.yml, name: CI gate, schedule: "every pull_request to main, and workflow_dispatch", does: "one check named ci-gate; runs the ops tests, scripts/test_*.py, scripts/test_*.mjs, the day-trade engine tests and workers/cron-dispatch/test.mjs, validates every tracked JSON file, and checks HTML structure and JS syntax", secrets: []}
-  - {file: rollback.yml, name: Rollback, schedule: "workflow_dispatch only", does: "git revert of a commit on main (default: newest commit not by github-actions[bot]), or of that commit and everything after it when to_before is true; pushes as github-actions[bot]; dispatches pages.yml; never force-pushes", secrets: []}
+  - {file: rollback.yml, name: Rollback, schedule: "workflow_dispatch only", does: "git revert of a commit on main (default: newest commit not by github-actions[bot] or mondosupreme-data-bot[bot]), or of that commit and everything after it when to_before is true; pushes as mondosupreme-data-bot[bot]; dispatches pages.yml; never force-pushes", secrets: []}
 
 # --------------------------------------------------------------------------
 # Secrets: names only. Values live in GitHub Actions secrets and nowhere else.
