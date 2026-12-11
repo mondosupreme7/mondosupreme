@@ -1,7 +1,8 @@
 name: Auto-merge team PRs
 
 # Squash-merges a non-draft PR from the owner account into main once every check
-# on its head commit has passed and GitHub says it is mergeable. A person still
+# on its head commit has passed, the ci-gate check has concluded success on that
+# head, and GitHub says it is mergeable. A person still
 # merges anything that touches a guarded path; those PRs get the needs-director
 # label (see .github/scripts/auto_merge.py for the full list: swing-params.json,
 # any rules.md, .github/, ops/, workers/, stocks/.rerun/, and the game folders).
@@ -31,6 +32,7 @@ on:
       - Update oversold stock screener
       - Validate plants.json
       - Ops tests
+      - CI gate
     types: [completed]
 
 permissions: {}

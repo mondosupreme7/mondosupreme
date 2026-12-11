@@ -10,7 +10,10 @@ Decision order for one pull request:
      needs-director label and stop. Director merges these by hand.
   3. Checks still running: wait (pull_request mode) or stop (workflow_run mode).
   4. Checks failed: add needs-director and say why, once.
-  5. Mergeable and green: squash-merge at the exact head SHA, then dispatch
+  5. The ci-gate check has not concluded success on the head commit: do not
+     merge. Missing or still running counts as pending; any other conclusion
+     (or a legacy status that is not success) adds needs-director.
+  6. Mergeable and green: squash-merge at the exact head SHA, then dispatch
      pages.yml, because a merge made with GITHUB_TOKEN does not start it.
 """
 import argparse
@@ -39,6 +42,7 @@ GAME_DIRS = (
 GAME_FILES = {"mondo-juice.js"}
 
 OK_CONCLUSIONS = {"success", "neutral", "skipped"}
+GATE_CHECK = "ci-gate"  # job name in .github/workflows/ci.yml; must conclude success
 
 
 def protected_reason(path):
@@ -89,6 +93,26 @@ def checks_state(check_runs, statuses):
     if pending:
         return "pending", sorted(pending)
     return "passed", []
+
+
+def gate_state(check_runs, statuses):
+    """('passed'|'pending'|'failed', detail) for the required ci-gate check on the head."""
+    gates = [r for r in check_runs if r.get("name") == GATE_CHECK]
+    legacy = [s for s in statuses if s.get("context") == GATE_CHECK]
+    if not gates and not legacy:
+        return "pending", "ci-gate has not reported yet"
+    if gates:
+        latest = max(gates, key=lambda r: (r.get("started_at") or "", r.get("id") or 0))
+        if latest.get("status") != "completed":
+            return "pending", "ci-gate is still running"
+        if latest.get("conclusion") != "success":
+            return "failed", f"ci-gate concluded {latest.get('conclusion')}"
+    for st in legacy:
+        if st.get("state") == "pending":
+            return "pending", "ci-gate is still running"
+        if st.get("state") != "success":
+            return "failed", f"ci-gate status is {st.get('state')}"
+    return "passed", ""
 
 
 def pr_skip_reason(pr):
@@ -229,6 +253,13 @@ def handle(number, wait_seconds, grace):
         return 0
     if state == "failed":
         flag(number, "checks failed: " + ", ".join(names))
+        return 0
+    gate, detail = gate_state(*head_checks(sha))
+    if gate == "pending":
+        print(f"PR #{number}: not merged ({detail}); a later run will retry")
+        return 0
+    if gate == "failed":
+        flag(number, detail)
         return 0
     if pr.get("mergeable") == "UNKNOWN":
         time.sleep(10)
