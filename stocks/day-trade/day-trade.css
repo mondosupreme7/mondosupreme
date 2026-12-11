@@ -2,7 +2,8 @@
 .day-book{max-width:100%;min-width:0}
 #status:empty{display:none}
 .day-book h1{text-wrap:balance}
-.dt-disclaimer{margin:0 0 6px;font-weight:650;line-height:1.4;text-wrap:pretty;overflow-wrap:anywhere}
+.dt-disclaimer,.dt-note{margin:0 0 6px;max-width:100%;min-width:0;font-weight:650;line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere}
+.dt-note:empty{display:none}
 .dt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px;color:var(--ink-muted,#334155);font-weight:600}
 .dt-chip{
   display:inline-flex;align-items:center;min-height:28px;padding:2px 8px;border-radius:999px;
@@ -56,7 +57,7 @@
 .dt-table .is-down{color:var(--stk-loss,var(--danger,#b91c1c))}
 .dt-align-right{text-align:right}
 .dt-align-center{text-align:center}
-html[data-theme] .dt-disclaimer,html[data-theme] .dt-meta,html[data-theme] .dt-fold summary{color:var(--ink) !important;background:transparent !important}
+html[data-theme] .dt-disclaimer,html[data-theme] .dt-note,html[data-theme] .dt-meta,html[data-theme] .dt-fold summary{color:var(--ink) !important;background:transparent !important}
 html[data-theme] .dt-meta{color:var(--ink-muted) !important}
 html[data-theme] .dt-chip{background:var(--warning-bg) !important;color:var(--warning-ink) !important}
 html[data-theme] .dt-scroll,html[data-theme] .dt-table,html[data-theme] .dt-table td{background:var(--surface) !important;color:var(--ink) !important;border-color:var(--line) !important}

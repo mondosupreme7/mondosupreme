@@ -4,8 +4,11 @@ on:
   push:
     branches:
       - main
-  # Jobs that merge or commit with GITHUB_TOKEN do not start the push trigger
-  # above, so they dispatch this workflow instead.
+  # Merges made with GITHUB_TOKEN do not start the push trigger above, so
+  # auto-merge dispatches this workflow instead. Data jobs push as the
+  # mondosupreme-data-bot App, and those pushes start this workflow, which is
+  # how every data change reaches the site (except day-trade, whose commit
+  # message has [skip ci] and which deploys itself).
   workflow_dispatch:
 
 permissions:
@@ -18,11 +21,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Upload and deploy are separate jobs. deploy-pages lists the run's artifacts
+  # as soon as it starts, and right after an upload in the same job that list
+  # can still be empty (actions/deploy-pages#451). The next job sees it.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,6 +43,13 @@ jobs:
           path: .
           include-hidden-files: true
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

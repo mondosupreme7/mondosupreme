@@ -59,11 +59,11 @@ Every step runs and reports, so one failure does not hide another. The whole gat
 
 Actions tab → **Rollback** → **Run workflow**.
 
-- `sha`: the commit to undo. Leave it empty to undo the newest commit on `main` that was not made by `github-actions[bot]`, which is the newest merged change. After a rollback that commit is already reverted, so running it again with an empty `sha` stops and says so. Give the earlier commit's `sha` to undo that one.
+- `sha`: the commit to undo. Leave it empty to undo the newest commit on `main` that was not made by `github-actions[bot]` or `mondosupreme-data-bot[bot]`, which is the newest merged change. After a rollback that commit is already reverted, so running it again with an empty `sha` stops and says so. Give the earlier commit's `sha` to undo that one.
 - `to_before`: off undoes only `sha`. On undoes `sha` and every commit after it, so `main` returns to the state just before `sha`.
 - `reason`: optional note, added to the revert commit message.
 
-The job runs `git revert --no-edit`, commits as `github-actions[bot]`, pushes to `main`, and dispatches `pages.yml`. It never force-pushes. A revert conflict, a merge commit, or an already reverted commit stops the job with an error and pushes nothing. Data commits made after the bad change are reverted too when `to_before` is on; the next scheduled data run writes fresh data.
+The job runs `git revert --no-edit`, commits as `mondosupreme-data-bot[bot]`, pushes to `main`, and that push starts `pages.yml`. It never force-pushes. A revert conflict, a merge commit, or an already reverted commit stops the job with an error and pushes nothing. Data commits made after the bad change are reverted too when `to_before` is on; the next scheduled data run writes fresh data.
 
 ## Pattern
 
@@ -78,7 +78,8 @@ The job runs `git revert --no-edit`, commits as `github-actions[bot]`, pushes to
 - Never loosen the swing gates. Auto-merge refuses PRs that touch `swing-params.json` or any `rules.md`.
 - No owner name or email on the site.
 - Do not commit a report every day. Each commit to `main` redeploys Pages. Commit data only when it changes.
-- A push or merge made with `GITHUB_TOKEN` does not start other workflows. Jobs that change the site dispatch `pages.yml` themselves.
+- A push or merge made with `GITHUB_TOKEN` does not start other workflows, so auto-merge dispatches `pages.yml` after each merge.
+- Every job that pushes to `main` pushes as the `mondosupreme-data-bot` GitHub App (token from `actions/create-github-app-token`, repo variable `APP_CLIENT_ID`, secret `APP_PRIVATE_KEY`). The App is the only actor a branch rule lets bypass the required `ci-gate` check. App pushes do start push-triggered workflows, so `crypto-refresh.yml` and `paper-settlement.yml` skip pushes whose actor is `mondosupreme-data-bot[bot]`. No data job deploys the site or dispatches `pages.yml`: the App push starts `pages.yml`, which deploys it. The exception is day-trade, whose commit message has `[skip ci]`, so it still deploys itself in a separate deploy job. `pages.yml` uploads in a `build` job and deploys in a `deploy` job, because `deploy-pages` can miss an artifact uploaded moments earlier in the same job.
 - Scheduled minutes stay off the quarter hour. GitHub starts crowded minutes late.
 - `pages.yml` uploads the whole repo root, so `ops/` is public on the site. Keep only names, plans and state here.
 - `workers/cron-dispatch/` (a Cloudflare Worker that dispatches the time-sensitive paper-trading workflows) is a separate change. These jobs do not edit it or those workflows.

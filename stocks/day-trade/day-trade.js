@@ -817,10 +817,58 @@
     });
   }
 
+  function sentence(text) {
+    var value = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!value) return '';
+    return /[.!?]$/.test(value) ? value : value + '.';
+  }
+
+  function rExact(value) {
+    var n = finite(value);
+    if (n == null) return '';
+    var body = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+    var mark = n > 0 ? '+' : n < 0 ? '\u2212' : '';
+    return mark + body + 'R';
+  }
+
+  function renderEntryNote(book) {
+    var node = document.getElementById('entryNote');
+    if (!node) return;
+    clear(node);
+    var gate = book && book.entryGate;
+    if (!gate || typeof gate !== 'object') return;
+    var parts = [];
+    if (gate.entriesPaused === true) {
+      parts.push('New entries are paused pending a strategy that passes backtest and forward testing.');
+    }
+    if (gate.drawdownBlocked === true && gate.drawdownReason) {
+      parts.push(sentence(gate.drawdownReason));
+    }
+    var live = gate.liveMeanR;
+    if (live && live.belowBound === true) {
+      var bound = rExact(live.ciLow);
+      var lead = 'Live mean R';
+      if (finite(live.meanR) != null) lead += ' is ' + rExact(live.meanR);
+      if (finite(live.trades) != null) {
+        var count = Number(live.trades);
+        lead += ' over ' + String(count) + (count === 1 ? ' trade' : ' trades');
+      }
+      lead += bound
+        ? ', below the v1.1 backtest 95% CI lower bound of ' + bound + '.'
+        : ', below the v1.1 backtest 95% CI lower bound.';
+      parts.push(lead);
+      if (live.note) parts.push(sentence(live.note));
+    }
+    if (!parts.length) return;
+    parts.push('Informational only.');
+    node.textContent = parts.join(' ');
+  }
+
   function render(book) {
     if (!book || typeof book !== 'object') { fail(); return; }
     var status = document.getElementById('status');
     if (status) status.textContent = '';
+    renderEntryNote(book);
     renderBalances(book);
     renderPlan(book.latestPlan || {});
     renderWatch(book.watchlist || {});

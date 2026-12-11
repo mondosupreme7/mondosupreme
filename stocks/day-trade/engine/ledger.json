@@ -10,7 +10,7 @@
     "notes": "Paper only. No broker, no live orders, no funded account, no spending. Kept apart from the swing-stock book and the crypto sleeve. Informational only, not financial advice. Trades are simulated only from 1-minute bars that start at or after createdAt."
   },
   "rulesRef": "day-trade-book/rules.md",
-  "rulesLabel": "draft v1.2",
+  "rulesLabel": "draft v1.3",
   "sizing": {
     "riskPct": 0.005,
     "buyingPowerMultiple": 1,
@@ -971,5 +971,28 @@
       "pnl": -19.67,
       "processScore": 10
     }
-  ]
+  ],
+  "entriesPaused": {
+    "entries_paused": true,
+    "since": "2026-12-11",
+    "reason": "No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+  },
+  "riskState": {
+    "peakEquity": 1010.14,
+    "peakEquityAsOf": "2026-12-07",
+    "drawdownBlockPct": 0.1,
+    "drawdownBlocked": false,
+    "drawdownReason": null,
+    "liveMeanR": {
+      "meanR": -0.3991,
+      "trades": 11,
+      "ciLow": -0.062,
+      "ciLowSource": "v1.1 baseline backtest, 640 trades, Alpaca IEX 1-minute bars, 2024-2026, 0.05% per side. Day-clustered 95% CI lower bound (-0.062 to +0.142)",
+      "belowBound": true,
+      "blocksEntries": false,
+      "minSample": 30,
+      "belowMinSample": true,
+      "note": "11 closed trades is under the 30-trade note. This flag does not block entries."
+    }
+  }
 }

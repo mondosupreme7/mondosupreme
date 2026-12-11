@@ -227,8 +227,10 @@ class WorkflowScheduleTest(unittest.TestCase):
         )
         self.assertTrue(set(added).isdisjoint(paths_under(text, "  push:")))
         self.assertNotIn(".rerun", SCREENER_PATH.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(text.count("steps.commit.outputs.changed == 'true'"), 3)
-        self.assertIn("actions/deploy-pages@", text)
+        # The screener does not deploy. Its App push starts pages.yml, which does.
+        self.assertNotIn("actions/deploy-pages@", text)
+        pages = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn("actions/deploy-pages@", pages)
         readme = (ROOT / "stocks" / ".rerun" / "README.md").read_text(encoding="utf-8")
         self.assertIn("stocks/.rerun/screener", readme)
         self.assertIn("stocks/.rerun/day-trade", readme)

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:27:02Z",
+ "updated": "2026-12-11T05:24:44Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "City of Titusville",
@@ -53,19 +53,19 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 16
+   "count": 18
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 34
+   "count": 35
   },
   {
    "name": "Launch Library 2",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?location__ids=12,27&limit=20",
    "ok": true,
-   "count": 1
+   "count": 3
   }
  ],
  "events": [
@@ -123,48 +123,6 @@
    "description": "See beautiful architecture and gorgeous holiday decorations! This unique event is a wonderful way to celebrate the holiday season and makes a great gift idea for the person who has everything. For the seventh year, the Museums of Brevard(MOB) is offering holiday tours of 8 Brevard County historic homes. Tours are available throughout December. Check with each home to verify their hours during this",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "e25f9e208f6b2938",
-   "title": "Norwegian Getaway in port",
-   "start": "2026-12-09T22:00:00Z",
-   "end": "2026-12-10T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "7234a45f25c27710",
-   "title": "Carnival Freedom in port",
-   "start": "2026-12-10T12:00:00Z",
-   "end": "2026-12-10T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "2223d4d5a0a64af7",
-   "title": "Special City Council (CDBG)",
-   "start": "2026-12-10T22:00:00Z",
-   "end": "2026-12-11T04:59:00Z",
-   "town": "Titusville",
-   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2831",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2831",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
    "kind": "event"
   },
   {
@@ -992,6 +950,104 @@
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
+  },
+  {
+   "id": "5149487b03d88c93",
+   "title": "Star of the Seas in port",
+   "start": "2026-12-20T11:00:00Z",
+   "end": "2026-12-20T21:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "2f440a316a713aa1",
+   "title": "Carnival Venezia in port",
+   "start": "2026-12-20T11:00:00Z",
+   "end": "2026-12-20T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT3",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "695316c8c1c4516c",
+   "title": "Norwegian Epic in port",
+   "start": "2026-12-20T12:00:00Z",
+   "end": "2026-12-20T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "c6880f169aaf74f1",
+   "title": "Holidays in Space",
+   "start": "2026-12-20T14:00:00Z",
+   "end": "2026-12-31T00:00:00Z",
+   "town": "Merritt Island",
+   "venue": "Kennedy Space Center Visitor Complex, Space Commerce Way, Merritt Island, FL, 32953, United States",
+   "category": "Launches",
+   "url": "https://www.visitspacecoast.com/event/holidays-in-space/",
+   "description": "The Holidays in Space Drone Show Spectacular! will start at 6:50 PM every night (except Christmas Day*) and is included with admission. Holidays in Space 2026 features festive decor throughout the visitor complex all December, as well as a Rocket Tree Trail Scavenger Hunt. Learn more about what you can see and do during your holiday visit, including tips for visiting during this busy time of year.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
+  },
+  {
+   "id": "7060b85aad025b36",
+   "title": "Holy Jolly Brunch",
+   "start": "2026-12-20T14:30:00Z",
+   "end": "2026-12-20T19:45:00Z",
+   "town": "Melbourne",
+   "venue": "BREVARD ZOO, 8225 N. Wickham Rd, Melbourne, FL, 32935, United States",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/holy-jolly-brunch/",
+   "description": "Bundle up in your holiday pajamas and join Brevard Zoo for a Holly Jolly Brunch at our Nyami Nyami River Lodge! Enjoy a cozy morning filled with delicious food, holiday activities, and special experiences for the whole family. Your party will enjoy a private, reserved table for a more intimate dining experience as you savor a delicious brunch with seasonal offerings. Of course, it wouldn\u2019t be a ho",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
+   "kind": "event"
+  },
+  {
+   "id": "f594fd1ab69869e3",
+   "title": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+   "start": "2026-12-31T00:00:00Z",
+   "end": "2026-12-31T01:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Space Launch Complex 40",
+   "category": "Launches",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/e61d353c-db55-4a57-8184-0fab187231e6/",
+   "description": "To Be Determined \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
+   "source": "Launch Library 2",
+   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+   "kind": "launch"
+  },
+  {
+   "id": "c08ec02d2568db0e",
+   "title": "Falcon 9 Block 5 | USSF-31",
+   "start": "2026-12-31T00:00:00Z",
+   "end": "2026-12-31T01:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Unknown Pad",
+   "category": "Launches",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/4c78e865-8f03-4f47-a081-b507da270d19/",
+   "description": "To Be Determined \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Unknown Pad",
+   "source": "Launch Library 2",
+   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+   "kind": "launch"
   }
  ]
 }

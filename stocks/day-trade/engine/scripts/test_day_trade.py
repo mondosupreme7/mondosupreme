@@ -90,6 +90,16 @@ class DayTradeTests(unittest.TestCase):
         self.assertIn("0.5% of equity", " ".join(book["rulesSummary"]))
         self.assertIn("cash only", " ".join(book["rulesSummary"]).lower())
         self.assertNotIn("4x", " ".join(book["rulesSummary"]).lower())
+        self.assertIn("entryGate", book)
+        gate = book["entryGate"]
+        self.assertFalse(gate["entriesPaused"])
+        self.assertFalse(gate["drawdownBlocked"])
+        self.assertEqual(gate["peakEquity"], 1000.0)
+        self.assertEqual(gate["liveMeanR"]["ciLow"], -0.062)
+        self.assertIn("v1.1", gate["liveMeanR"]["ciLowSource"])
+        self.assertFalse(gate["liveMeanR"]["belowBound"])
+        self.assertFalse(gate["liveMeanR"]["blocksEntries"])
+        self.assertIn("no edge found", book["disclaimer"].lower())
 
     def test_half_percent_cash_sizing_reads_the_ledger(self):
         ledger = D.load_json(D.LEDGER)
@@ -896,6 +906,278 @@ class MorningWatchlistArchiveTest(unittest.TestCase):
             finally:
                 plan.build = old_build
                 D.WATCHLIST, plan.WATCH_ARCHIVE, sys.argv = previous
+
+
+def minute_series(day, build):
+    bars = []
+    for offset in range(40):
+        hour, minute = divmod(9 * 60 + 30 + offset, 60)
+        bars.append(build(day, hour, minute, offset))
+    return bars
+
+
+def breakout_minutes(day):
+    def build(_day, hour, minute, offset):
+        if offset < 5:
+            return minute_bar(_day, hour, minute, 100.10, 100.40, 100.00, 100.20)
+        if offset == 5:
+            return minute_bar(_day, hour, minute, 100.30, 100.70, 100.25, 100.55)
+        return minute_bar(_day, hour, minute, 100.50, 100.80, 100.30, 100.60)
+    return minute_series(day, build)
+
+
+def rising_spy(day):
+    def build(_day, hour, minute, offset):
+        base = 500 + offset * 0.15
+        return minute_bar(_day, hour, minute, base, base + 0.10, base - 0.05, base + 0.08)
+    return minute_series(day, build)
+
+
+def dip_minutes(day):
+    def build(_day, hour, minute, offset):
+        if offset == 2:
+            return minute_bar(_day, hour, minute, 100.2, 100.3, 97.2, 97.4)
+        return minute_bar(_day, hour, minute, 100.2, 100.4, 100.0, 100.2)
+    return minute_series(day, build)
+
+
+class EntryGateTests(unittest.TestCase):
+    def _book(self, tmp, chart, ledger, watch):
+        os.environ["BUYS_FEED_PATH"] = os.path.join(tmp, "buys.json")
+        D.LEDGER = os.path.join(tmp, "ledger.json")
+        D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+        D.BOOK = tmp
+        D.chart = chart
+        D.save_json(D.LEDGER, ledger)
+        D.save_json(D.WATCHLIST, watch)
+
+    def _ledger(self, equity=1000.0, paused=False, since="2026-12-04", trades=None, positions=None):
+        ledger = {
+            "account": {
+                "startingEquity": 1000.0, "openedOn": "2026-11-30", "currency": "USD",
+                "createdAt": "2026-12-04T08:00:00-05:00",
+            },
+            "balances": {
+                "cash": equity, "equity": equity, "openNotional": 0, "buyingPower": equity,
+                "versusStartUsd": round(equity - 1000, 2), "versusStartPct": round((equity - 1000) / 10, 2),
+                "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
+            },
+            "openPositions": positions or [],
+            "closedTrades": trades or [],
+            "events": [],
+            "dailyLog": [],
+        }
+        if paused:
+            ledger["entriesPaused"] = {
+                "entries_paused": True,
+                "since": since,
+                "reason": "paused for the test",
+            }
+        return ledger
+
+    def _watch(self, symbol="AAA"):
+        return {
+            "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True},
+            "names": [{"symbol": symbol, "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False}],
+            "screenedOut": [{"symbol": "GAP", "gapPct": 1.0, "rvol": 1.1, "prevClose": 99.0, "rule201PrevDay": False}],
+        }
+
+    def _run(self, ledger, bars, watch=None):
+        day = datetime.date(2026, 12, 4)
+        names = {}
+        for symbol, series in bars.items():
+            names[symbol] = series
+
+        def chart(sym, interval="1m", rng="5d", prepost=False):
+            return {}, names[sym]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = (D.LEDGER, D.WATCHLIST, D.BOOK, D.chart)
+            self._book(tmp, chart, ledger, watch or self._watch())
+            try:
+                events = step_mod.step(at("2026-12-04T10:15:00-05:00"))
+                saved = D.load_json(D.LEDGER)
+                shadow_path = os.path.join(tmp, "shadow.json")
+                document = shadow.record_session(
+                    "2026-12-04",
+                    {"AAA": breakout_minutes(day), "SPY": rising_spy(day), "GAP": session_orb()},
+                    path=shadow_path,
+                )
+                return events, saved, document
+            finally:
+                D.LEDGER, D.WATCHLIST, D.BOOK, D.chart = previous
+                os.environ.pop("BUYS_FEED_PATH", None)
+
+    def test_pause_blocks_entries_and_shadow_still_records(self):
+        day = datetime.date(2026, 12, 4)
+        bars = {"AAA": breakout_minutes(day), "SPY": rising_spy(day)}
+        open_events, _, _ = self._run(self._ledger(paused=False), bars)
+        self.assertEqual([event["type"] for event in open_events], ["entry"])
+        events, saved, document = self._run(
+            self._ledger(paused=True, since="2026-12-04"), bars,
+        )
+        self.assertFalse(any(event["type"] == "entry" for event in events))
+        self.assertEqual(saved["openPositions"], [])
+        self.assertTrue(any("entries paused" in row["reason"] for row in saved["day"]["blocked"]))
+        self.assertTrue(document["signals"])
+        self.assertTrue(any(row["variant"] == "gap_rvol" for row in document["signals"]))
+        self.assertTrue(saved["entriesPaused"]["entries_paused"])
+
+    def test_pause_still_closes_an_open_position(self):
+        day = datetime.date(2026, 12, 4)
+        opened = datetime.datetime(2026, 12, 4, 9, 30, tzinfo=ET)
+        position = {
+            "id": "dt-2026-12-04-AAA-1", "symbol": "AAA", "side": "long", "setup": "ORB", "qty": 1,
+            "trigger": 100.2, "entry": 100.0, "stop": 98.0, "plannedStop": 98.0, "target": 104.0,
+            "initialRiskPerShare": 2.0, "riskUsd": 2.0, "plannedRiskUsd": 20.0, "notional": 100.0,
+            "entryTs": int(opened.timestamp()), "openedAt": "2026-12-04T09:30:00-05:00",
+            "openedEt": "2026-12-04 9:30 AM ET", "beMoved": False, "planned": True,
+        }
+        bars = {"AAA": dip_minutes(day), "CCC": breakout_minutes(day), "SPY": rising_spy(day)}
+        events, saved, _document = self._run(
+            self._ledger(paused=True, since="2026-12-04", positions=[position]),
+            bars,
+            self._watch("CCC"),
+        )
+        self.assertEqual([event["type"] for event in events if event["type"] == "exit"], ["exit"])
+        self.assertEqual(events[0]["symbol"], "AAA")
+        self.assertFalse(any(event["type"] == "entry" for event in events))
+        self.assertEqual(saved["openPositions"], [])
+        self.assertEqual(saved["closedTrades"][0]["symbol"], "AAA")
+        self.assertEqual(saved["closedTrades"][0]["exitReason"], "stop")
+
+    def test_pause_starts_on_its_since_date(self):
+        day = datetime.date(2026, 12, 4)
+        bars = {"AAA": breakout_minutes(day), "SPY": rising_spy(day)}
+        events, saved, _document = self._run(
+            self._ledger(paused=True, since="2026-12-11"), bars,
+        )
+        self.assertEqual([event["type"] for event in events], ["entry"])
+        self.assertEqual(len(saved["openPositions"]), 1)
+        paused, why = D.entries_paused(saved, datetime.date(2026, 12, 11))
+        self.assertTrue(paused)
+        self.assertIn("2026-12-11", why)
+
+    def test_drawdown_blocks_without_the_pause_flag_and_peak_holds(self):
+        ledger = {
+            "account": {"startingEquity": 1000.0, "openedOn": "2026-11-30"},
+            "balances": {"equity": 1000.0, "cash": 1000.0},
+            "closedTrades": [],
+            "dailyLog": [{"date": "2026-12-07", "equityStart": 955.27, "equityEnd": 1010.14}],
+        }
+        D.note_equity(ledger, 926.56, "2026-12-10T16:00:00-05:00")
+        self.assertEqual(ledger["riskState"]["peakEquity"], 1010.14)
+        self.assertEqual(ledger["riskState"]["peakEquityAsOf"], "2026-12-07")
+        self.assertFalse(ledger["riskState"]["drawdownBlocked"])
+        D.note_equity(ledger, 1100, "2026-12-11T10:00:00-05:00")
+        self.assertEqual(ledger["riskState"]["peakEquity"], 1100.0)
+        self.assertEqual(ledger["riskState"]["peakEquityAsOf"], "2026-12-11T10:00:00-05:00")
+        D.note_equity(ledger, 1000, "2026-12-11T16:00:00-05:00")
+        self.assertEqual(ledger["riskState"]["peakEquity"], 1100.0)
+        self.assertEqual(ledger["riskState"]["peakEquityAsOf"], "2026-12-11T10:00:00-05:00")
+        self.assertIsNone(D.drawdown_reason(1100, 990.01))
+        self.assertIn("drawdown block", D.drawdown_reason(1100, 990))
+        self.assertIn("10.00%", D.drawdown_reason(1000, 900))
+        self.assertIsNone(D.drawdown_reason(1000, 900.01))
+        both = self._ledger(equity=800, paused=True, since="2026-12-04")
+        reason = D.entry_block_reason(both, datetime.date(2026, 12, 4), 800)
+        self.assertIn("entries paused", reason)
+        self.assertIn("drawdown block", reason)
+        only_drawdown = self._ledger(equity=800, paused=False)
+        drawdown = D.entry_block_reason(only_drawdown, datetime.date(2026, 12, 4), 800)
+        self.assertNotIn("entries paused", drawdown)
+        self.assertIn("drawdown block", drawdown)
+        only_pause = self._ledger(equity=1000, paused=True, since="2026-12-04")
+        pause = D.entry_block_reason(only_pause, datetime.date(2026, 12, 4), 1000)
+        self.assertIn("entries paused", pause)
+        self.assertNotIn("drawdown block", pause)
+
+        day = datetime.date(2026, 12, 4)
+        bars = {"AAA": breakout_minutes(day), "SPY": rising_spy(day)}
+        events, saved, _document = self._run(self._ledger(equity=800, paused=False), bars)
+        self.assertFalse(any(event["type"] == "entry" for event in events))
+        self.assertEqual(saved["openPositions"], [])
+        self.assertTrue(any("drawdown block" in row["reason"] for row in saved["day"]["blocked"]))
+        self.assertGreaterEqual(saved["riskState"]["peakEquity"], 1000)
+        self.assertFalse(saved.get("entriesPaused", {}).get("entries_paused") is True)
+
+    def test_mean_r_flag_does_not_block_entries(self):
+        self.assertEqual(D.LIVE_MEAN_R_CI_LOW, -0.062)
+        self.assertIn("v1.1", D.LIVE_MEAN_R_CI_SOURCE)
+        self.assertIn("640", D.LIVE_MEAN_R_CI_SOURCE)
+        low = D.live_mean_r({"closedTrades": [{"r": -0.4}] * 11})
+        self.assertEqual(low["meanR"], -0.4)
+        self.assertEqual(low["trades"], 11)
+        self.assertTrue(low["belowBound"])
+        self.assertFalse(low["blocksEntries"])
+        self.assertTrue(low["belowMinSample"])
+        self.assertEqual(low["minSample"], 30)
+        self.assertIn("30", low["note"])
+        self.assertIn("does not block", low["note"])
+        self.assertFalse(D.live_mean_r({"closedTrades": [{"r": -0.062}]})["belowBound"])
+        self.assertTrue(D.live_mean_r({"closedTrades": [{"r": -0.063}]})["belowBound"])
+        wide = D.live_mean_r({"closedTrades": [{"r": -0.1}] * 30})
+        self.assertTrue(wide["belowBound"])
+        self.assertFalse(wide["belowMinSample"])
+        self.assertFalse(wide["blocksEntries"])
+        self.assertNotIn("under the", wide["note"])
+
+        day = datetime.date(2026, 12, 4)
+        bars = {"AAA": breakout_minutes(day), "SPY": rising_spy(day)}
+        trades = [{
+            "date": "2026-12-01", "symbol": "ZZZ", "side": "long", "setup": "ORB", "qty": 1,
+            "entry": 10.0, "exit": 9.0, "exitReason": "stop", "pnl": -1.0, "r": -1.0,
+        }]
+        events, saved, _document = self._run(self._ledger(paused=False, trades=trades), bars)
+        self.assertEqual([event["type"] for event in events], ["entry"])
+        self.assertTrue(saved["riskState"]["liveMeanR"]["belowBound"])
+        self.assertFalse(saved["riskState"]["liveMeanR"]["blocksEntries"])
+        self.assertEqual(saved["riskState"]["liveMeanR"]["ciLow"], -0.062)
+
+    def test_published_book_is_paused_on_v1_3(self):
+        rules_path = os.path.join(ROOT, "stocks", "day-trade", "engine", "rules.md")
+        ledger_path = os.path.join(ROOT, "stocks", "day-trade", "engine", "ledger.json")
+        book_path = os.path.join(ROOT, "stocks", "day-trade", "book.json")
+        with open(rules_path, encoding="utf-8") as handle:
+            rules = handle.read()
+        rules_lines = rules.splitlines()
+        self.assertIn("v1.3", rules_lines[0])
+        self.assertNotIn("No backtest has been run", rules_lines[2])
+        self.assertIn("+0.039R", rules_lines[2])
+        self.assertIn("-0.062", rules_lines[2])
+        self.assertIn("+0.142", rules_lines[2])
+        self.assertIn("0.10%", rules_lines[2])
+        self.assertIn("every pre-registered variant failed", rules_lines[2])
+        self.assertIn("at least 150 trades", rules)
+        self.assertIn("+0.2R", rules)
+        self.assertIn("independent strategy tester", rules)
+        self.assertIn("entries_paused", rules)
+        with open(ledger_path, encoding="utf-8") as handle:
+            ledger = json.load(handle)
+        self.assertTrue(ledger["entriesPaused"]["entries_paused"])
+        self.assertEqual(ledger["entriesPaused"]["since"], "2026-12-11")
+        self.assertIn("independent strategy tester", ledger["entriesPaused"]["reason"])
+        gate = D.public_entry_gate(json.loads(json.dumps(ledger)))
+        self.assertTrue(gate["entriesPaused"])
+        self.assertEqual(gate["pauseSince"], "2026-12-11")
+        self.assertEqual(gate["peakEquity"], 1010.14)
+        self.assertFalse(gate["drawdownBlocked"])
+        self.assertEqual(gate["liveMeanR"]["trades"], 11)
+        self.assertEqual(gate["liveMeanR"]["meanR"], -0.3991)
+        self.assertTrue(gate["liveMeanR"]["belowBound"])
+        self.assertFalse(gate["liveMeanR"]["blocksEntries"])
+        self.assertTrue(gate["liveMeanR"]["belowMinSample"])
+        with open(book_path, encoding="utf-8") as handle:
+            book = json.load(handle)
+        self.assertEqual(book["rulesVersion"], "1.3")
+        self.assertTrue(book["entryGate"]["entriesPaused"])
+        self.assertEqual(book["entryGate"]["liveMeanR"]["ciLow"], -0.062)
+        self.assertTrue(book["entryGate"]["liveMeanR"]["belowBound"])
+        self.assertFalse(book["entryGate"]["liveMeanR"]["blocksEntries"])
+        self.assertIn("no claim these setups make money", book["disclaimer"])
+        self.assertIsNone(D.public_blocked(json.dumps(book)))
+        self.assertIsNone(D.public_blocked(rules))
+
 
 
 class FetchGapReplayTest(unittest.TestCase):

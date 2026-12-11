@@ -32,6 +32,24 @@ R = dict(
 # Extra one-off blackout windows (date -> list of (start,end)), e.g. FOMC 2:00 PM.
 EXTRA_BLACKOUTS = {"2026-12-09": [(dtime(13, 58), dtime(14, 2))], "2027-01-27": [(dtime(13, 58), dtime(14, 2))]}
 
+# Book-level gates. Paper only: these do not place an order.
+# LIVE_MEAN_R_CI_LOW is the v1.1 baseline backtest's day-clustered 95% CI
+# lower bound. That run was 640 trades on Alpaca IEX 1-minute bars, 2024-2026,
+# with 0.05% slippage per side. The mean was +0.039R and the interval was
+# -0.062 to +0.142. The result was negative at 0.10% per-side costs, and every
+# pre-registered variant failed. The live flag compares mean R with this bound.
+# It never blocks a new entry.
+LIVE_MEAN_R_CI_LOW = -0.062
+LIVE_MEAN_R_CI_SOURCE = (
+    "v1.1 baseline backtest, 640 trades, Alpaca IEX 1-minute bars, 2024-2026, "
+    "0.05% per side. Day-clustered 95% CI lower bound (-0.062 to +0.142)"
+)
+# Below this many closed live trades the flag still shows, with a note that
+# the sample is small. The note is not a second pass or fail line.
+LIVE_MEAN_R_MIN_SAMPLE = 30
+# New entries stop when equity is this far under the high-water mark, or more.
+DRAWDOWN_BLOCK_PCT = 0.10
+
 # ---- NYSE calendar 2026-2027 (full closures and 1:00 PM early closes) ----
 HOLIDAYS = {
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
@@ -236,6 +254,232 @@ def stamp_buying_power(balances, ledger):
         balances["buyingPower"] = round(max(0.0, cash - open_notional), 2)
     else:
         balances["buyingPower"] = round(equity * multiple - open_notional, 2)
+
+
+def _num(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
+def _pause_record(ledger):
+    flag = ledger.get("entriesPaused") if isinstance(ledger, dict) else None
+    return flag if isinstance(flag, dict) else {}
+
+
+def entries_paused(ledger, when=None):
+    """True when new paper entries are paused for this session.
+
+    The flag is entriesPaused.entries_paused. A session before `since` is not
+    paused, so a replay of an earlier day is unchanged. This does not close an
+    open position and it does not look at the drawdown gate.
+    """
+    flag = _pause_record(ledger)
+    if flag.get("entries_paused") is not True:
+        return False, None
+    since = flag.get("since")
+    day = _as_date(when) if when is not None else None
+    if since and day is not None:
+        try:
+            if day < date.fromisoformat(str(since)[:10]):
+                return False, None
+        except ValueError:
+            pass
+    reason = str(flag.get("reason") or "new entries are paused").strip()
+    if since:
+        return True, "entries paused since %s: %s" % (since, reason)
+    return True, "entries paused: %s" % reason
+
+
+def _peak_observations(ledger, equity=None, as_of=None):
+    found = []
+    state = ledger.get("riskState") if isinstance(ledger.get("riskState"), dict) else {}
+    stored = _num(state.get("peakEquity"))
+    if stored is not None:
+        found.append((stored, state.get("peakEquityAsOf")))
+    account = ledger.get("account") if isinstance(ledger.get("account"), dict) else {}
+    start = _num(account.get("startingEquity"))
+    if start is not None:
+        found.append((start, account.get("openedOn")))
+    for row in ledger.get("dailyLog") or []:
+        if not isinstance(row, dict):
+            continue
+        for key in ("equityEnd", "equityStart"):
+            value = _num(row.get(key))
+            if value is not None:
+                found.append((value, row.get("date")))
+    balances = ledger.get("balances") if isinstance(ledger.get("balances"), dict) else {}
+    current = _num(balances.get("equity"))
+    if current is not None:
+        found.append((current, balances.get("asOf") or balances.get("asOfEt")))
+    extra = _num(equity)
+    if extra is not None:
+        found.append((extra, as_of))
+    return found
+
+
+def drawdown_reason(peak, equity):
+    """Why new entries are blocked, or None when equity is inside the band.
+
+    Blocked when equity is 10% or more below the peak: equity <= 90% of peak.
+    """
+    peak = _num(peak)
+    equity = _num(equity)
+    if peak is None or peak <= 0 or equity is None:
+        return None
+    floor = peak * (1.0 - DRAWDOWN_BLOCK_PCT)
+    if equity > floor + 1e-6:
+        return None
+    drop = (peak - equity) / peak * 100
+    return "drawdown block: equity %.2f is %.2f%% below peak %.2f (limit %.0f%%)" % (
+        equity, drop, peak, DRAWDOWN_BLOCK_PCT * 100,
+    )
+
+
+def live_mean_r(ledger):
+    """Mean R of closed live trades against the v1.1 baseline CI lower bound.
+
+    belowBound is informational. blocksEntries is always false.
+    """
+    values = []
+    trades = ledger.get("closedTrades") if isinstance(ledger, dict) else None
+    for trade in trades or []:
+        if not isinstance(trade, dict):
+            continue
+        result = _num(trade.get("r"))
+        if result is not None:
+            values.append(result)
+    count = len(values)
+    mean = round(sum(values) / count, 4) if count else None
+    below = mean is not None and mean < LIVE_MEAN_R_CI_LOW
+    small = count < LIVE_MEAN_R_MIN_SAMPLE
+    if below and small:
+        note = (
+            "%d closed trades is under the %d-trade note. This flag does not block entries."
+            % (count, LIVE_MEAN_R_MIN_SAMPLE)
+        )
+    elif below:
+        note = "This flag does not block entries."
+    elif small:
+        note = "%d closed trades is under the %d-trade note." % (count, LIVE_MEAN_R_MIN_SAMPLE)
+    else:
+        note = None
+    return {
+        "meanR": mean,
+        "trades": count,
+        "ciLow": LIVE_MEAN_R_CI_LOW,
+        "ciLowSource": LIVE_MEAN_R_CI_SOURCE,
+        "belowBound": below,
+        "blocksEntries": False,
+        "minSample": LIVE_MEAN_R_MIN_SAMPLE,
+        "belowMinSample": small,
+        "note": note,
+    }
+
+
+def note_equity(ledger, equity, as_of=None):
+    """Raise the high-water mark and refresh the drawdown and mean-R flags.
+
+    The peak never falls. equity is one observation (cash plus unrealized, or
+    the flat close). This does not open or close a position.
+    """
+    if not isinstance(ledger, dict):
+        return {}
+    state = ledger.setdefault("riskState", {})
+    best = None
+    best_at = None
+    for value, when in _peak_observations(ledger, equity, as_of):
+        if best is None or value > best:
+            best = value
+            best_at = when
+    if best is not None:
+        previous = _num(state.get("peakEquity"))
+        state["peakEquity"] = round(best, 2)
+        if (previous is None or best > previous + 0.001) and best_at:
+            state["peakEquityAsOf"] = best_at
+    state["drawdownBlockPct"] = DRAWDOWN_BLOCK_PCT
+    observed = _num(equity)
+    if observed is None:
+        balances = ledger.get("balances") if isinstance(ledger.get("balances"), dict) else {}
+        observed = _num(balances.get("equity"))
+    reason = drawdown_reason(state.get("peakEquity"), observed)
+    state["drawdownBlocked"] = reason is not None
+    state["drawdownReason"] = reason
+    state["liveMeanR"] = live_mean_r(ledger)
+    return state
+
+
+def entry_block_reason(ledger, when, equity):
+    """Why this session cannot open a new paper position, or None.
+
+    The pause flag and the drawdown gate are independent. Either one blocks.
+    The live mean-R flag never blocks.
+    """
+    state = note_equity(ledger, equity, None)
+    reasons = []
+    paused, why = entries_paused(ledger, when)
+    if paused and why:
+        reasons.append(why)
+    if state.get("drawdownReason"):
+        reasons.append(state["drawdownReason"])
+    return "; ".join(reasons) if reasons else None
+
+
+def public_entry_gate(ledger):
+    """Snapshot for book.json. Does not place a trade.
+
+    entriesPaused mirrors the config flag, including on a snapshot whose as-of
+    is still the session before `since`. The engine applies `since` itself.
+    """
+    if not isinstance(ledger, dict):
+        ledger = {}
+    balances = ledger.get("balances") if isinstance(ledger.get("balances"), dict) else {}
+    equity = _num(balances.get("equity"))
+    state = note_equity(ledger, equity, balances.get("asOf"))
+    flag = _pause_record(ledger)
+    paused_flag = flag.get("entries_paused") is True
+    peak = _num(state.get("peakEquity"))
+    drop = None
+    if peak and equity is not None and peak > 0:
+        drop = round((peak - equity) / peak * 100, 2)
+    return {
+        "entriesPaused": paused_flag,
+        "pauseSince": flag.get("since") if paused_flag else None,
+        "pauseReason": flag.get("reason") if paused_flag else None,
+        "peakEquity": state.get("peakEquity"),
+        "peakEquityAsOf": state.get("peakEquityAsOf"),
+        "equity": None if equity is None else round(equity, 2),
+        "drawdownPct": drop,
+        "drawdownBlockPct": DRAWDOWN_BLOCK_PCT,
+        "drawdownBlocked": bool(state.get("drawdownBlocked")),
+        "drawdownReason": state.get("drawdownReason"),
+        "liveMeanR": state.get("liveMeanR") or live_mean_r(ledger),
+    }
+
+
+def _gate_lines(ledger):
+    """Private ledger lines. Empty when the book has no gate state yet."""
+    lines = []
+    flag = _pause_record(ledger)
+    if flag.get("entries_paused") is True:
+        since = flag.get("since") or ""
+        reason = flag.get("reason") or "New entries are paused."
+        when = " since %s" % since if since else ""
+        lines.append("- New entries are paused%s. %s" % (when, reason))
+    state = ledger.get("riskState") if isinstance(ledger.get("riskState"), dict) else {}
+    peak = _num(state.get("peakEquity"))
+    if peak is not None:
+        lines.append("- Peak equity (high-water mark) %s." % money(peak))
+    if state.get("drawdownBlocked") and state.get("drawdownReason"):
+        lines.append("- %s." % state["drawdownReason"])
+    live = state.get("liveMeanR") if isinstance(state.get("liveMeanR"), dict) else {}
+    if live.get("belowBound"):
+        note = live.get("note") or "This flag does not block entries."
+        lines.append(
+            "- Live mean R flag: %sR over %s trades is below %sR (%s). %s"
+            % (live.get("meanR"), live.get("trades"), live.get("ciLow"), live.get("ciLowSource"), note)
+        )
+    return lines
 
 
 def is_leveraged(sym, name):
@@ -513,7 +757,10 @@ def write_ledger_md(L):
              f"- Starting equity **{money(L['account']['startingEquity'])}**. Equity **{money(b['equity'])}** "
              f"({b['versusStartPct']:+.2f}% vs start). Cash {money(b['cash'])}.",
              _buying_power_line(L),
-             f"- As of {b['asOfEt']}.", "",
+             f"- As of {b['asOfEt']}.",
+             ]
+    lines.extend(_gate_lines(L))
+    lines += ["",
              "## Today", "",
              f"- Session {d.get('date', '-')}: trades {d.get('trades', 0)}/{R['max_trades']}, realized {money(d.get('realizedPnl', 0))}, "
              f"halted: {'yes' if d.get('halted') else 'no'}. Last bar processed: {d.get('lastProcessedBarEt') or '-'}.", ""]

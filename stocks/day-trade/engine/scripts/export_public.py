@@ -35,7 +35,7 @@ def build():
     return {
         "schemaVersion": 1,
         "generatedAt": balances.get("asOf") or D.now_et().isoformat(timespec="seconds"),
-        "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No backtest; no claim these setups make money.",
+        "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
         "rulesVersion": ver.group(1) if ver else None,
         "rulesSummary": [
             "Intraday only; flat by 3:55 PM ET (12:55 PM on early closes).",
@@ -44,7 +44,8 @@ def build():
             "Longs only when SPY's prior close is above its 20-day average and SPY is above VWAP; shorts only when SPY is below VWAP.",
             "From the 2026-12-11 open, each new paper trade risks 0.5% of equity, cash only. Notional cannot exceed available cash. Target stays 2:1, breakeven at +1R. Skip a stop wider than 2.5% or a size that rounds to 0 shares.",
             "Max 3 trades a day, 2 open at once, stop for the day at -4%.",
-            "0.05% slippage on entries and stops; stop assumed first if a bar hits both."
+            "0.05% slippage on entries and stops; stop assumed first if a bar hits both.",
+            "New entries are paused from 2026-12-11 until a variant passes the pre-registered backtest bar and fresh forward paper testing. A separate gate blocks new entries when equity is 10% or more below its peak.",
         ],
         "account": {k: led.get("account", {}).get(k) for k in ("startingEquity", "openedOn", "currency")},
         "balances": balances,
@@ -52,6 +53,7 @@ def build():
         "openPositions": led.get("openPositions", []),
         "closedTrades": led.get("closedTrades", []),
         "dailyLog": led.get("dailyLog", []),
+        "entryGate": D.public_entry_gate(led),
         "watchlist": {key: value for key, value in watch.items() if key != "screenedOut"} if isinstance(watch, dict) else watch,
         "latestPlan": {"date": plan_date, "markdown": plan_md},
         "latestReview": {"date": review_date, "markdown": review_md},

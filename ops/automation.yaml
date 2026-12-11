@@ -335,11 +335,11 @@ existing_workflows:
   - {file: planting-validate.yml, name: Validate plants.json, schedule: "pull_request on plants.json", does: "schema check", secrets: []}
   - {file: auto-merge.yml, name: Auto-merge team PRs, schedule: "pull_request_target and workflow_run", does: "squash-merges green owner PRs into main unless guarded, and only when ci-gate concluded success on the head; labels needs-director; dispatches pages.yml", secrets: []}
   - {file: backyard-chef-detect.yml, name: Detect new Backyard Chef uploads, schedule: "12:37 and 13:37 UTC daily", does: "writes ops/state/backyard-chef-pending.json", secrets: []}
-  - {file: planting-link-check.yml, name: Check planting seed links, schedule: "13:07 UTC on the 1st of the month", also: "workflow_dispatch", does: "checks crops[].seed.url; writes ops/state/planting-links.json; dispatches pages.yml after a change", secrets: []}
+  - {file: planting-link-check.yml, name: Check planting seed links, schedule: "13:07 UTC on the 1st of the month", also: "workflow_dispatch", does: "checks crops[].seed.url; writes ops/state/planting-links.json; its App push starts pages.yml", secrets: []}
   - {file: ops-tests.yml, name: Ops tests, schedule: "pull_request on .github/scripts, ops/", does: "unit tests for the automation scripts under .github/scripts", secrets: []}
-  - {file: pages.yml, name: Deploy GitHub Pages, schedule: "push to main and workflow_dispatch", does: "uploads the repo root and deploys", secrets: []}
+  - {file: pages.yml, name: Deploy GitHub Pages, schedule: "push to main and workflow_dispatch", does: "uploads the repo root in a build job and deploys in a separate deploy job; runs on every push to main, including App data pushes, and on dispatch", secrets: []}
   - {file: ci.yml, name: CI gate, schedule: "every pull_request to main, and workflow_dispatch", does: "one check named ci-gate; runs the ops tests, scripts/test_*.py, scripts/test_*.mjs, the day-trade engine tests and workers/cron-dispatch/test.mjs, validates every tracked JSON file, and checks HTML structure and JS syntax", secrets: []}
-  - {file: rollback.yml, name: Rollback, schedule: "workflow_dispatch only", does: "git revert of a commit on main (default: newest commit not by github-actions[bot]), or of that commit and everything after it when to_before is true; pushes as github-actions[bot]; dispatches pages.yml; never force-pushes", secrets: []}
+  - {file: rollback.yml, name: Rollback, schedule: "workflow_dispatch only", does: "git revert of a commit on main (default: newest commit not by github-actions[bot] or mondosupreme-data-bot[bot]), or of that commit and everything after it when to_before is true; pushes as mondosupreme-data-bot[bot]; the push starts pages.yml; never force-pushes", secrets: []}
 
 # --------------------------------------------------------------------------
 # Secrets: names only. Values live in GitHub Actions secrets and nowhere else.

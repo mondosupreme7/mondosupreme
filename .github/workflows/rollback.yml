@@ -1,13 +1,14 @@
 name: Rollback
 
 # One-click rollback of main. Reverts a commit (or everything after a commit)
-# with git revert, pushes the revert to main as github-actions[bot], then
-# dispatches pages.yml, because a GITHUB_TOKEN push does not start Pages.
+# with git revert, pushes the revert to main as the mondosupreme-data-bot App
+# (the only actor a branch rule lets bypass ci-gate). The push starts pages.yml.
 # History is never rewritten: no reset, no force-push.
 #
 # Run it: Actions tab -> Rollback -> Run workflow.
 #   sha        commit to undo. Empty = the newest commit on main not made by
-#              github-actions[bot] (the newest merged change). After a rollback
+#              a bot (github-actions[bot] or mondosupreme-data-bot[bot]), which
+#              is the newest merged change. After a rollback
 #              that commit is already reverted, so a second run stops and says
 #              so; give the sha of the earlier change to undo that one.
 #   to_before  false (default): undo only that commit.
@@ -23,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       sha:
-        description: "Commit to undo (SHA or ref). Empty = newest commit on main not by github-actions[bot]."
+        description: "Commit to undo (SHA or ref). Empty = newest commit on main not by a bot (github-actions[bot] or mondosupreme-data-bot[bot])."
         required: false
         default: ""
         type: string
@@ -40,7 +41,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: rollback
@@ -52,11 +52,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Create the App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Pick the commit and revert it
         id: revert
@@ -66,16 +75,16 @@ jobs:
           IN_REASON: ${{ inputs.reason }}
         run: |
           set -uo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "mondosupreme-data-bot[bot]"
+          git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
           before="$(git rev-parse HEAD)"
 
           fail() { echo "::error::$*"; exit 1; }
 
           target="$(printf '%s' "$IN_SHA" | tr -d '[:space:]')"
           if [ -z "$target" ]; then
-            target="$(git log HEAD --format='%H|%an' | awk -F'|' '$2 != "github-actions[bot]" { print $1; exit }')"
-            [ -n "$target" ] || fail "Every commit on main is by github-actions[bot]. Give a sha."
+            target="$(git log HEAD --format='%H|%an' | awk -F'|' '$2 != "github-actions[bot]" && $2 != "mondosupreme-data-bot[bot]" { print $1; exit }')"
+            [ -n "$target" ] || fail "Every commit on main is by a bot (github-actions[bot] or mondosupreme-data-bot[bot]). Give a sha."
             echo "No sha given; using the newest non-bot commit ${target:0:7}."
           fi
           sha="$(git rev-parse --verify --quiet "${target}^{commit}")" || fail "'$target' is not a commit in this repository."
@@ -137,8 +146,3 @@ jobs:
             [ -n "$reason" ] && echo "Reason: $reason"
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0
-
-      - name: Deploy the site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
