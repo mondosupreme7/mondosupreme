@@ -28,7 +28,7 @@
 
 version: 1
 updated: "2026-12-10"
-final_state_for: first migration PR (auto-merge and Backyard Chef detection)
+final_state_for: second migration PR (monthly seed-link check and daily paper scorecard)
 repo: mondosupreme7/mondosupreme
 site: https://mondosupreme.com
 credit_weight_scale: {low: 1, med: 2, high: 4}   # relative cost of one bot run
@@ -137,16 +137,16 @@ jobs:
     routine: {kind: schedule, schedule: "weekdays 4:30 PM ET"}
     type: A
     rank: 5
-    status: keep_routine
-    workflow: .github/workflows/day-trade.yml (extend) plus paper-settlement.yml
+    status: moved_to_actions
+    workflow: .github/workflows/paper-settlement.yml (runs scripts/scorecard.py after settlement)
     approach: >
-      The math already exists: eod_review.py computes P&L, win rate, R and the 0-10
-      process score, writes reviews/YYYY-MM-DD.md, and updates ledger.md and
-      book.json; paper_settlement.py settles the swing book. Add a small
-      scorecard.py that joins the day-trade, swing, and crypto equity into
-      stocks/scorecard.json (committed only when it changes). A bot wakes only on
-      a flag: daily stop hit, process score under 8, losing streak, or a new
-      high or low.
+      Moved (2026-12-10). After settlement, scripts/scorecard.py reads the swing
+      ledger, the day-trade book and pre-open plan, and the crypto sleeve, and
+      writes stocks/scorecard.json: per book, the trades closed that day, day
+      P&L and equity, whether each morning day-trade idea triggered, and the
+      last 20 sessions. It is committed only when it changes. The numbers are
+      no longer computed by a bot; trade lessons stay with the Strategy Tester
+      review.
     wakes_per_week: {now: 5, after: "~1 (est, flagged days)"}
     credit_weight: med
     secrets_needed: []
@@ -283,12 +283,14 @@ jobs:
     routine: {kind: schedule, schedule: "1st of the month"}
     type: B
     rank: 10
-    status: keep
-    workflow: .github/workflows/planting-links.yml (already exists, monthly on the 1st) and planting-validate.yml
+    status: seed_link_check_moved_to_actions
+    workflow: .github/workflows/planting-link-check.yml (monthly on the 1st), plus planting-links.yml and planting-validate.yml
     approach: >
-      The link check and plants.json validation already run in Actions and open or
-      update one labeled issue. Make the Gardener routine wake only when that issue
-      is open. Updating plant data stays judgment.
+      Moved (2026-12-10). planting-link-check.yml checks every seed purchase link
+      in plants.json on the 1st of the month and writes
+      ops/state/planting-links.json (broken, out of stock, unverified). Gardener
+      is pinged only when brokenCount is above 0. Updating plant data and
+      planting guidance stays judgment.
     wakes_per_week: {now: 0.23, after: 0.1}
     credit_weight: med
 
@@ -322,7 +324,7 @@ jobs:
 # --------------------------------------------------------------------------
 existing_workflows:
   - {file: day-trade.yml, name: Paper day-trade book, schedule: "18 crons Mon-Fri, UTC, covering 9:11 AM to 4:43 PM ET in EST and EDT", also: "pull_request and push on stocks/.rerun/day-trade, workflow_dispatch", does: "premarket_plan, intraday_step, eod_review, shadow_log, export_public; commits book.json, ledger, plans, reviews, watchlist archive, buys.json; deploys Pages", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
-  - {file: paper-settlement.yml, name: Settle paper book, schedule: "30 20 and 30 21 UTC weekdays (4:30 PM ET)", also: "pull_request and push tests", does: "settles stocks/paper/ledger.json from daily OHLC; writes buys.json", secrets: []}
+  - {file: paper-settlement.yml, name: Settle paper book, schedule: "30 20 and 30 21 UTC weekdays (4:30 PM ET)", also: "pull_request and push tests", does: "settles stocks/paper/ledger.json from daily OHLC; writes buys.json; writes stocks/scorecard.json (scripts/scorecard.py)", secrets: []}
   - {file: stock-screener.yml, name: Update oversold stock screener, schedule: "weekday close scans plus Sunday universe refresh", also: "push on stocks/.rerun/screener", does: "scripts/update-oversold-stocks.py -> stocks/oversold.json, picks-history.json", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
   - {file: stock-quote-refresh.yml, name: Refresh stock quotes, schedule: "13:30 UTC; every 30 min 14:00-20:30 UTC; 21:00 UTC, weekdays", does: "light price refresh of the swing list and SPY regime block", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
   - {file: crypto-refresh.yml, name: Refresh crypto watchlist, schedule: "00:15 UTC daily", also: "tests on pull_request and push", does: "marks stocks/crypto.json; writes buys.json", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
@@ -333,7 +335,8 @@ existing_workflows:
   - {file: planting-validate.yml, name: Validate plants.json, schedule: "pull_request on plants.json", does: "schema check", secrets: []}
   - {file: auto-merge.yml, name: Auto-merge team PRs, schedule: "pull_request_target and workflow_run", does: "squash-merges green owner PRs into main unless guarded; labels needs-director; dispatches pages.yml", secrets: []}
   - {file: backyard-chef-detect.yml, name: Detect new Backyard Chef uploads, schedule: "12:37 and 13:37 UTC daily", does: "writes ops/state/backyard-chef-pending.json", secrets: []}
-  - {file: ops-tests.yml, name: Ops tests, schedule: "pull_request on .github/scripts, ops/", does: "unit tests for the two scripts above", secrets: []}
+  - {file: planting-link-check.yml, name: Check planting seed links, schedule: "13:07 UTC on the 1st of the month", also: "workflow_dispatch", does: "checks crops[].seed.url; writes ops/state/planting-links.json; dispatches pages.yml after a change", secrets: []}
+  - {file: ops-tests.yml, name: Ops tests, schedule: "pull_request on .github/scripts, ops/", does: "unit tests for the automation scripts under .github/scripts", secrets: []}
   - {file: pages.yml, name: Deploy GitHub Pages, schedule: "push to main and workflow_dispatch", does: "uploads the repo root and deploys", secrets: []}
 
 # --------------------------------------------------------------------------
