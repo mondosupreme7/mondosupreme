@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:50:23Z",
+ "updated": "2026-12-11T04:27:02Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,7 +53,7 @@
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
    "ok": true,
-   "count": 19
+   "count": 16
   },
   {
    "name": "Canaveral Port Authority",
@@ -138,20 +138,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "bedcd94c7cb9f2b2",
-   "title": "Melbourne BandWorks presents Soundtracks of the Season with Signature Winds",
-   "start": "2026-12-10T00:00:00Z",
-   "end": "2026-12-11T02:00:00Z",
-   "town": "Melbourne",
-   "venue": "MELBOURNE AUDITORIUM, 625 E Hibiscus Blvd 32901, Melbourne, FL, 32901",
-   "category": "Music",
-   "url": "https://www.visitspacecoast.com/event/melbourne-bandworks-presents-soundtracks-of-the-season-with-signature-winds/",
-   "description": "Nothing captures the magic of the holidays quite like the glow of a classic film and a familiar melody. This year, the Signature Winds (formerly known as the MMB Concert Band) invite you to step out of the \u201ccold\u201d and into the cinema for Soundtracks of the Season. We\u2019re bringing your favorite holiday movie moments to life, from the whimsical spirit of The Polar Express to the timeless charm of Meet",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
   },
   {
    "id": "7234a45f25c27710",
@@ -434,20 +420,6 @@
    "kind": "event"
   },
   {
-   "id": "3804239f5486bd6c",
-   "title": "Cocoa Village Saturday Art Market",
-   "start": "2026-12-12T16:00:00Z",
-   "end": "2026-12-12T22:00:00Z",
-   "town": "Cocoa",
-   "venue": "MYRT THARPE SQUARE, 12 Stone St, Cocoa, FL, 32922",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/cocoa-village-saturday-art-market-2/2026-12-12/",
-   "description": "Enjoy this weekly Saturday Cocoa Village Art Market in the heart of Cocoa Village with an array of artisans. Come browse and shop original local artwork by area artists! Spend the day in Cocoa Village also visiting the many shops and eateries.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
    "id": "b68610d6634c8c67",
    "title": "12th Annual Santa Stumble Pub Crawl Cocoa Village",
    "start": "2026-12-12T18:00:00Z",
@@ -609,7 +581,7 @@
    "town": "Titusville",
    "venue": "The Space Bar, 6245 Riverfront Center Blvd, Titusville, FL, 32780, United States",
    "category": "Sports",
-   "url": "https://www.visitspacecoast.com/event/breakfast-with-santa-at-the-space-bar/2026-12-13/",
+   "url": "https://www.visitspacecoast.com/event/breakfast-with-santa-at-the-space-bar/",
    "description": "Capture the magic of the season! Join us on Dec 13 for pictures with Santa, a holiday-themed breakfast buffet, and ornament crafting. Embrace the holiday spirit on Sunday, December 13 or Sunday, December 20 from 9-11 AM at The Space Bar with a chef-curated breakfast buffet, ornament crafting station and pictures with Santa himself! Enjoy Breakfast Favorites: Breakfast Buffet with bacon, scrambled ",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
@@ -1003,20 +975,6 @@
    "category": "Family",
    "url": "https://www.visitspacecoast.com/event/jolly-days-brevard-zoo/",
    "description": "Put on your jingle bells and head to the Zoo for a flurry of festive fun! Meet Santa & Mrs. Claus, enjoy a blizzard of activities and music, and watch the animals \u201cunwrap\u201d holiday treats! Jolly Days activities are included with daytime Zoo admission.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
-   "kind": "event"
-  },
-  {
-   "id": "fb904f4ecbd672e7",
-   "title": "Cocoa Village Saturday Art Market",
-   "start": "2026-12-19T16:00:00Z",
-   "end": "2026-12-19T22:00:00Z",
-   "town": "Cocoa",
-   "venue": "MYRT THARPE SQUARE, 12 Stone St, Cocoa, FL, 32922",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/cocoa-village-saturday-art-market-2/2026-12-19/",
-   "description": "Enjoy this weekly Saturday Cocoa Village Art Market in the heart of Cocoa Village with an array of artisans. Come browse and shop original local artwork by area artists! Spend the day in Cocoa Village also visiting the many shops and eateries.",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events-calendar/",
    "kind": "event"
