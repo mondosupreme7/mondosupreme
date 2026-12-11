@@ -18,12 +18,19 @@ The scorecard date is the latest session that has a swing mark or a day-trade
 daily log entry. A missing number is written as null, never guessed. The file
 is rewritten only when something other than generatedAt changed, so a rerun
 does not commit. Paper only, simulated money. Standard library only.
+
+Each of the swing and day-trade books also carries a riskMetrics object over
+all closed trades to date: trade count, mean R with a day-clustered 95% CI,
+max drawdown, and the live-minus-backtest expectancy gap (the backtest figure
+is paper-trading/practice/backtests/reference_expectancy.json). The existing
+fields are unchanged. riskMetrics is measurement only; no gate or size reads it.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 from datetime import datetime
 from pathlib import Path
@@ -35,6 +42,11 @@ RECENT_DAYS = 20
 DISCLAIMER = "Paper only. Simulated money. Informational only, not financial advice."
 
 SWING_MARK = re.compile(r"Equity \$([0-9,]+(?:\.[0-9]+)?)")
+BOOTSTRAP_DRAWS = 2000
+BOOTSTRAP_SEED = 20261130
+MIN_TRADES = 150
+REFERENCE_PATH = Path("paper-trading") / "practice" / "backtests" / "reference_expectancy.json"
+
 PLAN_ROW = re.compile(r"^\|\s*([A-Z][A-Z.\-]{0,6})\s*\|")
 
 
@@ -208,6 +220,194 @@ def crypto_book(crypto: dict | None) -> dict | None:
     }
 
 
+
+# ---------------------------------------------------------------- risk metrics
+
+def clustered_mean_ci(rows, draws=BOOTSTRAP_DRAWS, seed=BOOTSTRAP_SEED):
+    """Mean R and a day-clustered percentile bootstrap 95% CI.
+
+    rows is [(day, r)]. Whole days are redrawn with replacement, so trades on
+    the same day (which share one market) are not treated as independent. Same
+    method the backtest harness uses. Fewer than two days has no interval.
+    """
+    by_day: dict[str, list[float]] = {}
+    for day, r in rows:
+        by_day.setdefault(day, []).append(float(r))
+    n = sum(len(v) for v in by_day.values())
+    if n == 0:
+        return {"meanR": None, "ci95": None, "days": 0}
+    all_r = [x for v in by_day.values() for x in v]
+    mean = sum(all_r) / n
+    clusters = list(by_day.values())
+    if len(clusters) < 2:
+        return {"meanR": round(mean, 4), "ci95": None, "days": len(clusters)}
+    rng = random.Random(seed)
+    sums = [sum(c) for c in clusters]
+    counts = [len(c) for c in clusters]
+    k = len(clusters)
+    means = []
+    for _ in range(draws):
+        total = cnt = 0
+        for _i in range(k):
+            j = rng.randrange(k)
+            total += sums[j]
+            cnt += counts[j]
+        means.append(total / cnt)
+    means.sort()
+    lo = means[int(round(0.025 * (draws - 1)))]
+    hi = means[int(round(0.975 * (draws - 1)))]
+    return {"meanR": round(mean, 4), "ci95": [round(lo, 4), round(hi, 4)], "days": k}
+
+
+def max_drawdown(series):
+    """Largest peak-to-trough fall of an equity series (list of floats, in order).
+
+    Returns (usd, pct of the peak). The first value counts as a peak.
+    """
+    peak = None
+    worst_usd = worst_pct = 0.0
+    for value in series:
+        if value is None:
+            continue
+        peak = value if peak is None or value > peak else peak
+        fall = peak - value
+        if fall > worst_usd:
+            worst_usd = fall
+        if peak > 0 and fall / peak > worst_pct:
+            worst_pct = fall / peak
+    return round(worst_usd, 2), round(100 * worst_pct, 2)
+
+
+def profit_factor(values):
+    """Sum of winning R over the absolute sum of losing R. None with no losing trade (undefined) or no trades."""
+    wins = sum(v for v in values if v > 0)
+    losses = -sum(v for v in values if v < 0)
+    if losses <= 0:
+        return None
+    return round(wins / losses, 3)
+
+
+def sharpe(day_returns, periods=252):
+    """Annualised Sharpe of per-session returns, risk-free 0. None under 2 sessions or zero variance."""
+    xs = [float(x) for x in day_returns if x is not None]
+    if len(xs) < 2:
+        return None
+    mean = sum(xs) / len(xs)
+    var = sum((x - mean) ** 2 for x in xs) / (len(xs) - 1)
+    if var <= 0:
+        return None
+    return round(mean / var ** 0.5 * periods ** 0.5, 3)
+
+
+def proof_status(n: int) -> str:
+    return "unproven" if n < MIN_TRADES else "evaluated"
+
+
+def load_reference(root: Path, book: str):
+    ref = load(root / REFERENCE_PATH) or {}
+    row = ref.get(book)
+    return row if isinstance(row, dict) else None
+
+
+def risk_metrics(root: Path, book: str, rows, equity_series, basis: str, day_returns=None) -> dict:
+    """Risk-adjusted view of one book, all closed trades to date. Additive; no gate reads it.
+
+    rows: [(day, R)]. equity_series: equity in order, starting equity first.
+    liveMinusBacktestR is live mean R minus the backtest expectancy in
+    reference_expectancy.json, or null when no reference is recorded.
+    """
+    stats = clustered_mean_ci(rows)
+    dd_usd, dd_pct = max_drawdown(equity_series)
+    ref = load_reference(root, book)
+    ref_r = ref.get("expR") if ref else None
+    live = stats["meanR"]
+    gap = round(live - float(ref_r), 4) if live is not None and isinstance(ref_r, (int, float)) else None
+    out = {
+        "tradeCount": len(rows),
+        "meanR": live,
+        "ci95R": stats["ci95"],
+        "ciMethod": f"day-clustered bootstrap, {BOOTSTRAP_DRAWS} draws, seed {BOOTSTRAP_SEED}; whole days redrawn",
+        "clusterDays": stats["days"],
+        "profitFactor": profit_factor([r for _d, r in rows]),
+        "sharpe": sharpe(day_returns or []),
+        "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
+        "sharpeSessions": len([x for x in (day_returns or []) if x is not None]),
+        "status": proof_status(len(rows)),
+        "maxDrawdownUsd": dd_usd,
+        "maxDrawdownPct": dd_pct,
+        "drawdownBasis": basis,
+        "backtestExpectancyR": ref_r,
+        "liveMinusBacktestR": gap,
+        "backtestRef": ref.get("source") if ref else None,
+        "minTradesToJudge": MIN_TRADES,
+        "enoughTrades": len(rows) >= MIN_TRADES,
+    }
+    if len(rows) < MIN_TRADES:
+        out["note"] = f"Only {len(rows)} closed trades. Under {MIN_TRADES}, a mean R and its gap to the backtest are not evidence either way."
+    return out
+
+
+def swing_risk(ledger: dict, root: Path) -> dict:
+    rows = []
+    for t in ledger.get("closedTrades") or []:
+        if isinstance(t, dict):
+            r = swing_r(t)
+            day = day_of(t.get("exitAt"))
+            if r is not None and day:
+                rows.append((day, r))
+    start = (ledger.get("account") or {}).get("startingCash")
+    marks = swing_marks(ledger)
+    series = ([float(start)] if isinstance(start, (int, float)) else []) + [marks[d] for d in sorted(marks)]
+    days = sorted(marks)
+    rets = []
+    prev = float(start) if isinstance(start, (int, float)) else None
+    for d in days:
+        if prev:
+            rets.append(marks[d] / prev - 1)
+        prev = marks[d]
+    return risk_metrics(root, "swing", rows, series, "daily session-mark equity (includes open positions at the close)", rets)
+
+
+def day_trade_risk(book: dict, root: Path) -> dict:
+    closed = [t for t in book.get("closedTrades") or [] if isinstance(t, dict)]
+    closed.sort(key=lambda t: str(t.get("exitAt") or t.get("date") or ""))
+    rows = [(t.get("date"), t["r"]) for t in closed
+            if day_of(t.get("date")) and isinstance(t.get("r"), (int, float)) and not isinstance(t.get("r"), bool)]
+    account = book.get("account") if isinstance(book.get("account"), dict) else {}
+    start = account.get("startingEquity")
+    series = []
+    equity = float(start) if isinstance(start, (int, float)) else None
+    if equity is not None:
+        series.append(equity)
+        for t in closed:
+            if isinstance(t.get("pnl"), (int, float)):
+                equity += float(t["pnl"])
+                series.append(equity)
+    pnl_by_day: dict[str, float] = {}
+    for t in closed:
+        if day_of(t.get("date")) and isinstance(t.get("pnl"), (int, float)):
+            pnl_by_day[t["date"]] = pnl_by_day.get(t["date"], 0.0) + float(t["pnl"])
+    for r in book.get("dailyLog") or []:
+        if isinstance(r, dict) and day_of(r.get("date")):
+            pnl_by_day.setdefault(r["date"], float(r.get("pnl") or 0))
+    rets = []
+    eq = float(start) if isinstance(start, (int, float)) else None
+    for d in sorted(pnl_by_day):
+        if eq:
+            rets.append(pnl_by_day[d] / eq)
+            eq += pnl_by_day[d]
+    out = risk_metrics(root, "day-trade", rows, series, "equity after each closed trade (realized, intraday excursions not captured)", rets)
+    by_setup = {}
+    for t in closed:
+        if t.get("setup") and isinstance(t.get("r"), (int, float)):
+            by_setup.setdefault(t["setup"], []).append((t.get("date"), t["r"]))
+    out["bySetup"] = {
+        name: {"tradeCount": len(v), "meanR": round(sum(r for _d, r in v) / len(v), 4),
+               "profitFactor": profit_factor([r for _d, r in v]), "status": proof_status(len(v))}
+        for name, v in sorted(by_setup.items())
+    }
+    return out
+
 # ---------------------------------------------------------------- scorecard
 
 def build(root: Path, now: datetime | None = None) -> dict:
@@ -226,6 +426,8 @@ def build(root: Path, now: datetime | None = None) -> dict:
         return out
 
     books = books_for(latest)
+    books["swing"]["riskMetrics"] = swing_risk(swing, root)
+    books["day-trade"]["riskMetrics"] = day_trade_risk(dt, root)
     cb = crypto_book(crypto)
     if cb is not None:
         books["crypto"] = cb

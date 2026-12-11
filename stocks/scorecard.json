@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-10",
   "timezone": "America/New_York",
-  "generatedAt": "2026-12-10T23:14:31-05:00",
+  "generatedAt": "2026-12-11T00:48:11-05:00",
   "disclaimer": "Paper only. Simulated money. Informational only, not financial advice.",
   "books": {
     "swing": {
@@ -10,7 +10,28 @@
       "equity": 1000.0,
       "dayPnlUsd": 0.0,
       "tradesClosed": [],
-      "openPositions": 0
+      "openPositions": 0,
+      "riskMetrics": {
+        "tradeCount": 0,
+        "meanR": null,
+        "ci95R": null,
+        "ciMethod": "day-clustered bootstrap, 2000 draws, seed 20261130; whole days redrawn",
+        "clusterDays": 0,
+        "profitFactor": null,
+        "sharpe": null,
+        "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
+        "sharpeSessions": 21,
+        "status": "unproven",
+        "maxDrawdownUsd": 0.0,
+        "maxDrawdownPct": 0.0,
+        "drawdownBasis": "daily session-mark equity (includes open positions at the close)",
+        "backtestExpectancyR": null,
+        "liveMinusBacktestR": null,
+        "backtestRef": null,
+        "minTradesToJudge": 150,
+        "enoughTrades": false,
+        "note": "Only 0 closed trades. Under 150, a mean R and its gap to the backtest are not evidence either way."
+      }
     },
     "day-trade": {
       "reviewed": true,
@@ -63,7 +84,51 @@
         }
       ],
       "ideasSource": "stocks/day-trade/engine/plans/2026-12-10-preopen.md",
-      "processScore": 10
+      "processScore": 10,
+      "riskMetrics": {
+        "tradeCount": 11,
+        "meanR": -0.3991,
+        "ci95R": [
+          -1.2367,
+          0.4492
+        ],
+        "ciMethod": "day-clustered bootstrap, 2000 draws, seed 20261130; whole days redrawn",
+        "clusterDays": 7,
+        "profitFactor": 0.469,
+        "sharpe": -4.242,
+        "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
+        "sharpeSessions": 8,
+        "status": "unproven",
+        "maxDrawdownUsd": 83.58,
+        "maxDrawdownPct": 8.27,
+        "drawdownBasis": "equity after each closed trade (realized, intraday excursions not captured)",
+        "backtestExpectancyR": -0.056,
+        "liveMinusBacktestR": -0.3431,
+        "backtestRef": "Study 1 baseline v1.1 re-run on SIP 1-minute bars, engine RVOL (max of premarket and opening-range ratio), test window Jul 2025-Nov 2026, 0.05% per side (study1-sip/REPORT-sip.md). Chosen as primary because it is the closest feed and RVOL rule to what the live engine uses. Alternates: IEX 1-minute +0.039R (n=640); SIP opening-range RVOL only -0.071R (n=636).",
+        "minTradesToJudge": 150,
+        "enoughTrades": false,
+        "note": "Only 11 closed trades. Under 150, a mean R and its gap to the backtest are not evidence either way.",
+        "bySetup": {
+          "ORB": {
+            "tradeCount": 3,
+            "meanR": 0.6267,
+            "profitFactor": 2.825,
+            "status": "unproven"
+          },
+          "VWAP reclaim": {
+            "tradeCount": 3,
+            "meanR": -0.0467,
+            "profitFactor": 0.874,
+            "status": "unproven"
+          },
+          "VWAP rejection": {
+            "tradeCount": 5,
+            "meanR": -1.226,
+            "profitFactor": 0.0,
+            "status": "unproven"
+          }
+        }
+      }
     },
     "crypto": {
       "equity": 1000.0,
