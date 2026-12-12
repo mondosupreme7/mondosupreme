@@ -47,3 +47,7 @@ n >= 150; mean >= +0.20R; day-clustered 95% CI (10,000 resamples of sessions, se
 - The 5-minute VWAP here is computed on 5-minute bars as the shadow log does; the live VWAP uses 1-minute bars.
 - IEX prints are a partial view of the tape; VWAP and highs/lows differ from consolidated data. The SIP sensitivity is reported.
 - Sizing does not matter for R; no position limits or daily caps are applied (the shadow log applies none), so trades can overlap.
+
+## Frozen code (sha256, committed before the dev run)
+- `recl_sim.py` d0612eb065c9e412bdd1661cf49a507cf0a7bf3404cc8a67425a162f1ab2be4c
+- `recl_analyze.py` 4f51e7e41a5d68fc6f61252f277d1ce7f9d3a27df7c75ceb3bcff316bcb05081
