@@ -234,6 +234,29 @@
     paintCustoms();
     paintLog();
   }
+  var RECENT_KEY = 'mondosupreme.8ball.recent.v1';
+  function saveRecent(question, answer) {
+    var box = $('recentBox');
+    var ul = $('recentList');
+    if (!box || !ul) return;
+    var list = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      if (Array.isArray(saved)) list = saved;
+    } catch (e) { list = []; }
+    if (arguments.length > 1) {
+      list.unshift({ q: String(question || ''), a: String(answer || '') });
+      if (list.length > 5) list.length = 5;
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e2) { /* private mode */ }
+    }
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    list.forEach(function (row) {
+      var li = document.createElement('li');
+      li.textContent = row.q ? row.q + ' — ' + row.a : row.a;
+      ul.appendChild(li);
+    });
+    box.hidden = !list.length;
+  }
   function showLast() {
     var last = oracle.load().last;
     if (!last || !last.text) return;
@@ -523,6 +546,7 @@
     armCaption(result.text);
     sphere.classList.add('is-revealed');
     rememberLast(result, question);
+    saveRecent(question, result.text);
     var entry = {
       id: uid(),
       question: question,
@@ -802,6 +826,12 @@
     if (year) year.textContent = String(new Date().getFullYear());
     paintModes();
     showLast();
+    saveRecent();
+    var recentClear = $('recentClear');
+    if (recentClear) recentClear.addEventListener('click', function () {
+      try { localStorage.removeItem(RECENT_KEY); } catch (e) { /* private mode */ }
+      saveRecent();
+    });
     paintOdds();
     paintCustoms();
     paintLog();
