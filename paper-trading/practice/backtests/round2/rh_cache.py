@@ -37,3 +37,24 @@ def load_day(symbol, day, root=RH_CACHE, min_bars=300):
     if len(bars) < min_bars: return None
     for b in bars: b['dt'] = datetime.fromtimestamp(b['t'], ET)
     return bars
+
+# ---- daily bars (added for the time-of-day study) ----
+def parse_daily(raw_bars):
+    """Connector daily 'bars' -> [{d, o, h, l, c, v}], real bars only (drops interpolated filler and zero volume)."""
+    return [dict(d=b['begins_at'][:10], o=float(b['open_price']), h=float(b['high_price']), l=float(b['low_price']),
+                 c=float(b['close_price']), v=int(b['volume'])) for b in raw_bars if not b.get('interpolated') and b.get('volume')]
+
+def save_daily(symbol, raw_bars, root=RH_CACHE):
+    """Merge parsed daily bars into <root>/daily/<SYM>.json.gz (keyed by date, so several windowed calls can be saved in turn)."""
+    p = os.path.join(root, 'daily', f'{symbol}.json.gz'); os.makedirs(os.path.dirname(p), exist_ok=True)
+    have = {}
+    if os.path.exists(p):
+        with gzip.open(p, 'rt') as f: have = {x['d']: x for x in json.load(f)}
+    have.update({x['d']: x for x in parse_daily(raw_bars)})
+    with gzip.open(p, 'wt') as f: json.dump([have[k] for k in sorted(have)], f)
+    return p
+
+def load_daily(symbol, root=RH_CACHE):
+    p = os.path.join(root, 'daily', f'{symbol}.json.gz')
+    if not os.path.exists(p): return None
+    with gzip.open(p, 'rt') as f: return json.load(f)
