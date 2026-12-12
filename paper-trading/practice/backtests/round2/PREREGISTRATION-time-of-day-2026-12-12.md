@@ -58,3 +58,8 @@ The run and analysis scripts are committed in a second commit, with their sha256
 - `tod_sim.py` 8361195a1235e911d78da63c150a8b6618cdcf3aae9995ff33d938196811d2cb
 - `tod_analyze.py` 0626c482e1c476672efe578d104e80191457072764ed17aaa7352b446e49076e
 - `rh_cache.py` d2519ae13455b04a618b9dcb1b9ee4107e704483d1974f241f0fc15845355477
+
+## Amendment 2 (Dec 12, 2026, before any variant result existed)
+- **Data:** Alpaca's data API was unreachable from the box (and in maintenance 2-8 PM ET on Dec 12), so the 61 symbols' IEX 1-minute bars (adjustment=all, regular session, Apr 1, 2024 to Dec 2, 2026) were fetched by the GitHub Actions workflow `tod-fetch.yml` (`tod_fetch_actions.py`, same session filter as `tod_fetch.py`) and downloaded as a 3-day artifact. For the 16 symbols already cached on the box the artifact was identical (same timestamps and closes). No data is committed.
+- **Code:** `tod_sim.py` `load_min` re-read the compressed arrays once per day (6.7 GB peak for one symbol, OOM-killed). It now reads each array once. Output is unchanged (AAPL dev: 5,464 rows before and after). New sha256: `tod_sim.py` c633daf2258feef6a569dce17153333d870a37b82402aefb3b6ebe5fb166ef09. Other frozen hashes unchanged.
+- No variant definition, parameter, window, cost or pass-bar item changed.

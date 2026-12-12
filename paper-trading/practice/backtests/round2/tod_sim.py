@@ -30,12 +30,12 @@ def daily_feats(sym):
 def load_min(sym):
     z = np.load(f'{CACHE}/min/{sym}.npz')
     if len(z['t']) == 0: return {}
-    t = z['t']; et = pd.to_datetime(t, unit='s', utc=True).tz_convert('America/New_York')
+    t = z['t']; zo, zh, zl, zc, zv = z['o'], z['h'], z['l'], z['c'], z['v']; et = pd.to_datetime(t, unit='s', utc=True).tz_convert('America/New_York')
     dint = (et.year * 10000 + et.month * 100 + et.day).values; mod = (et.hour * 60 + et.minute).values
     cuts = np.r_[0, np.flatnonzero(np.diff(dint)) + 1, len(t)]; days = {}
     for a, b in zip(cuts[:-1], cuts[1:]):
         d = int(dint[a]); k = f'{d // 10000:04d}-{d // 100 % 100:02d}-{d % 100:02d}'
-        days[k] = dict(m=mod[a:b], o=z['o'][a:b], h=z['h'][a:b], l=z['l'][a:b], c=z['c'][a:b], v=z['v'][a:b])
+        days[k] = dict(m=mod[a:b], o=zo[a:b], h=zh[a:b], l=zl[a:b], c=zc[a:b], v=zv[a:b])
     return days
 
 def at(D, T):
