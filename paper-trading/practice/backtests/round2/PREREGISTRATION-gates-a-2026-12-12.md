@@ -54,3 +54,9 @@ A PASS would mean only "worth a Director-reviewed proposal", never a rule change
 
 ## Processing limits
 At most 3 worker processes. Test window guarded by a marker file; it refuses a second run.
+
+## Frozen code (sha256, committed before the dev run)
+- `gates_sim.py` 5499a81eecbb7bb2f4aaafdb885fe52f5f2b200498c8f01f8032fcc2c411ede2
+- `gates_run.py` a073c0fb3cb422d5f5c9e6c95eceb989a273a6c86516130c4e80d272c43bdc6a
+- `gates_analyze.py` da1bf15e07c1729286db8c050aceae904f2f3e56dfb8532c1ca6c909af47c12e
+Any change after the dev run is listed as a dated amendment in the report.
