@@ -1,0 +1,745 @@
+{
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V0_baseline": {
+    "book5": {
+     "n": 504,
+     "expR": -0.051,
+     "sumR": -25.65,
+     "win": 30.2,
+     "ci95": [
+      -0.151,
+      0.051
+     ]
+    },
+    "book10": {
+     "n": 497,
+     "expR": -0.095,
+     "sumR": -47.05,
+     "win": 30.8,
+     "ci95": [
+      -0.198,
+      0.014
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   },
+   "V1_orb_shorts_only": {
+    "book5": {
+     "n": 122,
+     "expR": -0.131,
+     "sumR": -15.96,
+     "win": 29.5,
+     "ci95": [
+      -0.308,
+      0.059
+     ]
+    },
+    "book10": {
+     "n": 118,
+     "expR": -0.173,
+     "sumR": -20.46,
+     "win": 30.5,
+     "ci95": [
+      -0.363,
+      0.027
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 1/5 (most)": false
+    }
+   },
+   "V2_orb_shorts_only_no_target": {
+    "book5": {
+     "n": 122,
+     "expR": -0.111,
+     "sumR": -13.53,
+     "win": 28.7,
+     "ci95": [
+      -0.304,
+      0.088
+     ]
+    },
+    "book10": {
+     "n": 118,
+     "expR": -0.169,
+     "sumR": -19.89,
+     "win": 29.7,
+     "ci95": [
+      -0.364,
+      0.036
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   },
+   "V3_orb_shorts_only_cap5": {
+    "book5": {
+     "n": 129,
+     "expR": -0.111,
+     "sumR": -14.27,
+     "win": 30.2,
+     "ci95": [
+      -0.293,
+      0.083
+     ]
+    },
+    "book10": {
+     "n": 126,
+     "expR": -0.169,
+     "sumR": -21.27,
+     "win": 31.0,
+     "ci95": [
+      -0.361,
+      0.029
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   }
+  },
+  "baselineOrbShortSubgroup": {
+   "n": 110,
+   "expR": -0.09,
+   "sumR": -9.94,
+   "win": 31.8,
+   "ci95": [
+    -0.288,
+    0.116
+   ]
+  }
+ },
+ "test": {
+  "sessions": 357,
+  "variants": {
+   "V0_baseline": {
+    "book5": {
+     "n": 636,
+     "expR": -0.071,
+     "sumR": -44.97,
+     "win": 29.6,
+     "ci95": [
+      -0.162,
+      0.02
+     ]
+    },
+    "book10": {
+     "n": 622,
+     "expR": -0.173,
+     "sumR": -107.44,
+     "win": 27.3,
+     "ci95": [
+      -0.262,
+      -0.082
+     ]
+    },
+    "quartersPositive": "3/6",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 3/6 (most)": false
+    }
+   },
+   "V1_orb_shorts_only": {
+    "book5": {
+     "n": 131,
+     "expR": -0.011,
+     "sumR": -1.49,
+     "win": 36.6,
+     "ci95": [
+      -0.198,
+      0.184
+     ]
+    },
+    "book10": {
+     "n": 123,
+     "expR": -0.102,
+     "sumR": -12.56,
+     "win": 32.5,
+     "ci95": [
+      -0.299,
+      0.103
+     ]
+    },
+    "quartersPositive": "3/6",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 3/6 (most)": false
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-01",
+        "2025-02-28"
+       ],
+       "params": {
+        "target": "1.5",
+        "cap": 4
+       },
+       "trainExpR": -0.1823,
+       "n": 25,
+       "expR": -0.1265
+      },
+      {
+       "test": [
+        "2025-03-01",
+        "2025-05-31"
+       ],
+       "params": {
+        "target": "1.5",
+        "cap": 4
+       },
+       "trainExpR": -0.1635,
+       "n": 33,
+       "expR": 0.0218
+      },
+      {
+       "test": [
+        "2025-06-01",
+        "2025-08-31"
+       ],
+       "params": {
+        "target": "2.5",
+        "cap": 3
+       },
+       "trainExpR": -0.0158,
+       "n": 19,
+       "expR": 0.3828
+      },
+      {
+       "test": [
+        "2025-09-01",
+        "2025-11-30"
+       ],
+       "params": {
+        "target": "2.5",
+        "cap": 3
+       },
+       "trainExpR": 0.1864,
+       "n": 20,
+       "expR": -0.0773
+      },
+      {
+       "test": [
+        "2025-12-01",
+        "2026-02-28"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": 0.2679,
+       "n": 23,
+       "expR": -0.068
+      },
+      {
+       "test": [
+        "2026-03-01",
+        "2026-05-31"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": 0.0155,
+       "n": 27,
+       "expR": 0.0539
+      },
+      {
+       "test": [
+        "2026-06-01",
+        "2026-08-31"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": -0.0022,
+       "n": 19,
+       "expR": -0.4539
+      },
+      {
+       "test": [
+        "2026-09-01",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": -0.1559,
+       "n": 30,
+       "expR": 0.0174
+      }
+     ],
+     "pooled": {
+      "n": 196,
+      "days": 147,
+      "meanR": -0.0251,
+      "ci95": [
+       -0.1768,
+       0.1277
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 4/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2",
+      "cap": 3
+     },
+     "centerN": 131,
+     "centerExpR": -0.0113,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 131,
+       "expR": -0.0401,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 131,
+       "expR": -0.098,
+       "ok": false
+      },
+      {
+       "param": "cap",
+       "value": 4,
+       "n": 135,
+       "expR": -0.031,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V2_orb_shorts_only_no_target": {
+    "book5": {
+     "n": 131,
+     "expR": -0.064,
+     "sumR": -8.34,
+     "win": 31.3,
+     "ci95": [
+      -0.269,
+      0.156
+     ]
+    },
+    "book10": {
+     "n": 123,
+     "expR": -0.176,
+     "sumR": -21.64,
+     "win": 27.6,
+     "ci95": [
+      -0.378,
+      0.041
+     ]
+    },
+    "quartersPositive": "2/6",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/6 (most)": false
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-01",
+        "2025-02-28"
+       ],
+       "params": {
+        "target": "1.5",
+        "cap": 4
+       },
+       "trainExpR": -0.1823,
+       "n": 25,
+       "expR": -0.1265
+      },
+      {
+       "test": [
+        "2025-03-01",
+        "2025-05-31"
+       ],
+       "params": {
+        "target": "1.5",
+        "cap": 4
+       },
+       "trainExpR": -0.1635,
+       "n": 33,
+       "expR": 0.0218
+      },
+      {
+       "test": [
+        "2025-06-01",
+        "2025-08-31"
+       ],
+       "params": {
+        "target": "2.5",
+        "cap": 3
+       },
+       "trainExpR": -0.0158,
+       "n": 19,
+       "expR": 0.3828
+      },
+      {
+       "test": [
+        "2025-09-01",
+        "2025-11-30"
+       ],
+       "params": {
+        "target": "2.5",
+        "cap": 3
+       },
+       "trainExpR": 0.1864,
+       "n": 20,
+       "expR": -0.0773
+      },
+      {
+       "test": [
+        "2025-12-01",
+        "2026-02-28"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": 0.2679,
+       "n": 23,
+       "expR": -0.068
+      },
+      {
+       "test": [
+        "2026-03-01",
+        "2026-05-31"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": 0.0155,
+       "n": 27,
+       "expR": 0.0539
+      },
+      {
+       "test": [
+        "2026-06-01",
+        "2026-08-31"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": -0.0022,
+       "n": 19,
+       "expR": -0.4539
+      },
+      {
+       "test": [
+        "2026-09-01",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": -0.1559,
+       "n": 30,
+       "expR": 0.0174
+      }
+     ],
+     "pooled": {
+      "n": 196,
+      "days": 147,
+      "meanR": -0.0251,
+      "ci95": [
+       -0.1768,
+       0.1277
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 4/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "none",
+      "cap": 3
+     },
+     "centerN": 131,
+     "centerExpR": -0.0637,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 131,
+       "expR": -0.0401,
+       "ok": false
+      },
+      {
+       "param": "cap",
+       "value": 4,
+       "n": 135,
+       "expR": -0.0818,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 2 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V3_orb_shorts_only_cap5": {
+    "book5": {
+     "n": 135,
+     "expR": -0.031,
+     "sumR": -4.19,
+     "win": 35.6,
+     "ci95": [
+      -0.207,
+      0.158
+     ]
+    },
+    "book10": {
+     "n": 127,
+     "expR": -0.121,
+     "sumR": -15.38,
+     "win": 31.5,
+     "ci95": [
+      -0.308,
+      0.077
+     ]
+    },
+    "quartersPositive": "3/6",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 3/6 (most)": false
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-01",
+        "2025-02-28"
+       ],
+       "params": {
+        "target": "1.5",
+        "cap": 4
+       },
+       "trainExpR": -0.1823,
+       "n": 25,
+       "expR": -0.1265
+      },
+      {
+       "test": [
+        "2025-03-01",
+        "2025-05-31"
+       ],
+       "params": {
+        "target": "1.5",
+        "cap": 4
+       },
+       "trainExpR": -0.1635,
+       "n": 33,
+       "expR": 0.0218
+      },
+      {
+       "test": [
+        "2025-06-01",
+        "2025-08-31"
+       ],
+       "params": {
+        "target": "2.5",
+        "cap": 3
+       },
+       "trainExpR": -0.0158,
+       "n": 19,
+       "expR": 0.3828
+      },
+      {
+       "test": [
+        "2025-09-01",
+        "2025-11-30"
+       ],
+       "params": {
+        "target": "2.5",
+        "cap": 3
+       },
+       "trainExpR": 0.1864,
+       "n": 20,
+       "expR": -0.0773
+      },
+      {
+       "test": [
+        "2025-12-01",
+        "2026-02-28"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": 0.2679,
+       "n": 23,
+       "expR": -0.068
+      },
+      {
+       "test": [
+        "2026-03-01",
+        "2026-05-31"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": 0.0155,
+       "n": 27,
+       "expR": 0.0539
+      },
+      {
+       "test": [
+        "2026-06-01",
+        "2026-08-31"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": -0.0022,
+       "n": 19,
+       "expR": -0.4539
+      },
+      {
+       "test": [
+        "2026-09-01",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "2",
+        "cap": 3
+       },
+       "trainExpR": -0.1559,
+       "n": 30,
+       "expR": 0.0174
+      }
+     ],
+     "pooled": {
+      "n": 196,
+      "days": 147,
+      "meanR": -0.0251,
+      "ci95": [
+       -0.1768,
+       0.1277
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 4/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2",
+      "cap": 5
+     },
+     "centerN": 135,
+     "centerExpR": -0.031,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 135,
+       "expR": -0.0589,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 135,
+       "expR": -0.1151,
+       "ok": false
+      },
+      {
+       "param": "cap",
+       "value": 4,
+       "n": 135,
+       "expR": -0.031,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   }
+  },
+  "baselineOrbShortSubgroup": {
+   "n": 119,
+   "expR": -0.052,
+   "sumR": -6.19,
+   "win": 35.3,
+   "ci95": [
+    -0.256,
+    0.158
+   ]
+  }
+ }
+}
