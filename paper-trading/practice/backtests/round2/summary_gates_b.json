@@ -1,0 +1,584 @@
+{
+ "dev": {
+  "sessions": 269,
+  "gates": {
+   "G6_blackout": {
+    "book5": {
+     "n": 439,
+     "expR": -0.057,
+     "sumR": -25.17,
+     "win": 32.6,
+     "ci95": [
+      -0.163,
+      0.053
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": 0.57,
+     "ci95": [
+      -4.28,
+      6.23
+     ]
+    },
+    "displacedBaselineTrades": 1,
+    "cohort5": {
+     "n": 7,
+     "expR": -0.067,
+     "sumR": -0.47,
+     "win": 28.6,
+     "ci95": [
+      -0.863,
+      0.895
+     ]
+    },
+    "cohort10": {
+     "n": 5,
+     "expR": -0.091,
+     "sumR": -0.45,
+     "win": 20.0,
+     "ci95": [
+      -1.062,
+      1.241
+     ]
+    },
+    "levels": {
+     "L1": {
+      "n": 2,
+      "expR": -0.085,
+      "sumR": -0.17,
+      "win": 50.0,
+      "ci95": [
+       -1.024,
+       0.855
+      ]
+     }
+    },
+    "quartersPositive": "1/5",
+    "bySetupSide": {
+     "ORB long": {
+      "n": 4,
+      "expR": -0.101
+     },
+     "ORB short": {
+      "n": 2,
+      "expR": 0.488
+     },
+     "VWAP reclaim long": {
+      "n": 1,
+      "expR": -1.04
+     }
+    },
+    "gateSupported": false,
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "cohort expR>0 @0.10%": false,
+     "positive quarters 1/5 (most)": false
+    }
+   },
+   "G7_day_stop": {
+    "book5": {
+     "n": 438,
+     "expR": -0.062,
+     "sumR": -27.08,
+     "win": 32.4,
+     "ci95": [
+      -0.169,
+      0.051
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": -1.35,
+     "ci95": [
+      -6.62,
+      4.75
+     ]
+    },
+    "displacedBaselineTrades": 0,
+    "cohort5": {
+     "n": 5,
+     "expR": -0.269,
+     "sumR": -1.35,
+     "win": 20.0,
+     "ci95": [
+      -1.126,
+      0.987
+     ]
+    },
+    "cohort10": {
+     "n": 8,
+     "expR": -0.63,
+     "sumR": -5.04,
+     "win": 12.5,
+     "ci95": [
+      -1.155,
+      0.228
+     ]
+    },
+    "levels": {
+     "L1": {
+      "n": 5,
+      "expR": -0.269,
+      "sumR": -1.35,
+      "win": 20.0,
+      "ci95": [
+       -1.126,
+       0.987
+      ]
+     },
+     "L2": {
+      "n": 5,
+      "expR": -0.269,
+      "sumR": -1.35,
+      "win": 20.0,
+      "ci95": [
+       -1.126,
+       0.987
+      ]
+     }
+    },
+    "quartersPositive": "1/5",
+    "bySetupSide": {
+     "VWAP reclaim long": {
+      "n": 3,
+      "expR": 0.269
+     },
+     "VWAP rejection short": {
+      "n": 2,
+      "expR": -1.077
+     }
+    },
+    "gateSupported": false,
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "cohort expR>0 @0.10%": false,
+     "positive quarters 1/5 (most)": false
+    }
+   }
+  },
+  "baseline5": {
+   "n": 433,
+   "expR": -0.059,
+   "sumR": -25.73,
+   "win": 32.6,
+   "ci95": [
+    -0.17,
+    0.053
+   ]
+  },
+  "baseline10": {
+   "n": 421,
+   "expR": -0.156,
+   "sumR": -65.73,
+   "win": 30.2,
+   "ci95": [
+    -0.264,
+    -0.047
+   ]
+  }
+ },
+ "test": {
+  "sessions": 357,
+  "gates": {
+   "G6_blackout": {
+    "book5": {
+     "n": 645,
+     "expR": 0.041,
+     "sumR": 26.35,
+     "win": 34.4,
+     "ci95": [
+      -0.061,
+      0.144
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": 1.11,
+     "ci95": [
+      -10.47,
+      11.48
+     ]
+    },
+    "displacedBaselineTrades": 5,
+    "cohort5": {
+     "n": 10,
+     "expR": 0.278,
+     "sumR": 2.78,
+     "win": 60.0,
+     "ci95": [
+      -0.435,
+      1.097
+     ]
+    },
+    "cohort10": {
+     "n": 11,
+     "expR": 0.204,
+     "sumR": 2.24,
+     "win": 63.6,
+     "ci95": [
+      -0.46,
+      0.98
+     ]
+    },
+    "levels": {
+     "L1": {
+      "n": 3,
+      "expR": 0.674,
+      "sumR": 2.02,
+      "win": 100.0,
+      "ci95": [
+       0.328,
+       0.848
+      ]
+     }
+    },
+    "quartersPositive": "3/6",
+    "bySetupSide": {
+     "ORB short": {
+      "n": 9,
+      "expR": 0.429
+     },
+     "VWAP rejection short": {
+      "n": 1,
+      "expR": -1.083
+     }
+    },
+    "gateSupported": false,
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": true,
+     "CI low>0": false,
+     "cohort expR>0 @0.10%": true,
+     "positive quarters 3/6 (most)": false
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-01",
+        "2025-02-28"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-03-01",
+        "2025-05-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-06-01",
+        "2025-08-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-09-01",
+        "2025-11-30"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-12-01",
+        "2026-02-28"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-03-01",
+        "2026-05-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-06-01",
+        "2026-08-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-09-01",
+        "2026-11-30"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      }
+     ],
+     "pooled": {
+      "n": 0,
+      "days": 0,
+      "meanR": null,
+      "ci95": null
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 0/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "level": 2
+     },
+     "centerN": 10,
+     "centerExpR": 0.2779,
+     "neighbors": [
+      {
+       "param": "level",
+       "value": 1,
+       "n": 3,
+       "expR": 0.6742,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": true,
+      "all 1 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "G7_day_stop": {
+    "book5": {
+     "n": 651,
+     "expR": 0.038,
+     "sumR": 24.53,
+     "win": 34.3,
+     "ci95": [
+      -0.062,
+      0.139
+     ]
+    },
+    "deltaVsBaseline5": {
+     "dSumR": -0.7,
+     "ci95": [
+      -10.17,
+      9.08
+     ]
+    },
+    "displacedBaselineTrades": 0,
+    "cohort5": {
+     "n": 11,
+     "expR": -0.064,
+     "sumR": -0.7,
+     "win": 45.5,
+     "ci95": [
+      -0.967,
+      0.868
+     ]
+    },
+    "cohort10": {
+     "n": 20,
+     "expR": -0.552,
+     "sumR": -11.04,
+     "win": 30.0,
+     "ci95": [
+      -0.988,
+      -0.043
+     ]
+    },
+    "levels": {
+     "L1": {
+      "n": 11,
+      "expR": -0.064,
+      "sumR": -0.7,
+      "win": 45.5,
+      "ci95": [
+       -0.925,
+       0.884
+      ]
+     },
+     "L2": {
+      "n": 11,
+      "expR": -0.064,
+      "sumR": -0.7,
+      "win": 45.5,
+      "ci95": [
+       -0.968,
+       0.889
+      ]
+     }
+    },
+    "quartersPositive": "3/6",
+    "bySetupSide": {
+     "ORB short": {
+      "n": 1,
+      "expR": -1.025
+     },
+     "VWAP reclaim long": {
+      "n": 7,
+      "expR": -0.223
+     },
+     "VWAP rejection short": {
+      "n": 3,
+      "expR": 0.629
+     }
+    },
+    "gateSupported": false,
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "cohort expR>0 @0.10%": false,
+     "positive quarters 3/6 (most)": false
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-01",
+        "2025-02-28"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-03-01",
+        "2025-05-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-06-01",
+        "2025-08-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-09-01",
+        "2025-11-30"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-12-01",
+        "2026-02-28"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-03-01",
+        "2026-05-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-06-01",
+        "2026-08-31"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-09-01",
+        "2026-11-30"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      }
+     ],
+     "pooled": {
+      "n": 0,
+      "days": 0,
+      "meanR": null,
+      "ci95": null
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 0/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "level": 3
+     },
+     "centerN": 11,
+     "centerExpR": -0.0636,
+     "neighbors": [
+      {
+       "param": "level",
+       "value": 2,
+       "n": 11,
+       "expR": -0.0636,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 1 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   }
+  },
+  "baseline5": {
+   "n": 640,
+   "expR": 0.039,
+   "sumR": 25.23,
+   "win": 34.1,
+   "ci95": [
+    -0.062,
+    0.143
+   ]
+  },
+  "baseline10": {
+   "n": 627,
+   "expR": -0.043,
+   "sumR": -26.77,
+   "win": 33.3,
+   "ci95": [
+    -0.142,
+    0.058
+   ]
+  }
+ }
+}
