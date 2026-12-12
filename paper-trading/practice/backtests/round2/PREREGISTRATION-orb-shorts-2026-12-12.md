@@ -29,3 +29,9 @@ n >= 150; mean >= +0.20R; day-clustered 95% CI (10,000 resamples of sessions, se
 
 ## Caveats
 The ORB short subgroup of the baseline is not identical to an ORB-shorts-only book: dropping the other setups frees trade slots and changes which ORB shorts are taken. Both are reported.
+
+## Frozen code (sha256, committed before the dev run)
+- `orb_sim.py` c6837cc313ff8dfd207a9682fec90acdefbe4942872cb61fade3e2d298ff5f1e
+- `orb_run.py` 2112a66a90001c8d0944e5d088fa53d16fa961be83ee08117463b89f8fbde41a
+- `orb_analyze.py` 8f2114e5398201a725cf4c9ab80ba5e12045882e263376ea8f4a4259a5fbc665
+With every switch off, `orb_sim.py` reproduces `study1-sip/sim.py` (checked on 8 March 2025 sessions, no mismatch).
