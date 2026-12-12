@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
- "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-11T05:51:19Z",
+ "source": "YouTube channel RSS (feeds/videos.xml), with the public channel page when a feed did not answer",
+ "fetchedAt": "2026-12-12T05:52:23Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,34 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "yHbcy0ZrY7M",
+   "title": "How to Roast Anything: Kenji’s Guide to Roasting Beef, Pork, Lamb, and More",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-11",
+   "thumbnail": "https://i.ytimg.com/vi/yHbcy0ZrY7M/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=yHbcy0ZrY7M",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Class is in session, welcome to Roasting 101. Get the written guide over on my free Patreon including my eight essential rules for roasting meat: / how-to-roast-to-177956678 Videos for each cut of meat coming in the next week. Stay tuned! A good thermometer is essential for a good roast. I prefer the Combustion Inc. Predictive Thermometer, which you can grab here:  By joining my free Patreon, you can also find the written recipes and guides to buying and roasting prime rib, pork loin, and lamb legs. 👇 🐄 Recipe, Reverse-Seared Prime Rib: / how-to-roast-rib-177358916 🐄 Prime Rib Guide, Part 1: /"
+  },
+  {
+   "videoId": "uda1RDeMwoM",
+   "title": "A Quicker Way to Make Risotto? | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-11",
+   "thumbnail": "https://i.ytimg.com/vi/uda1RDeMwoM/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=uda1RDeMwoM",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Make restaurant-quality seafood risotto at home without the time-intensive process. Bryan Roof shows Toni Tipton-Martin how to make a rich, creamy seafood risotto packed with tender squid, sweet shrimp, and briny mussels. Bryan explains how to build a deeply flavorful homemade seafood stock in just 10 minutes, which starts with browning shrimp shells in butter. He then reveals the secret of a velvety risotto: adding the majority of the broth at the start of the cook, instead of adding a ladle at a time. The result: a creamy risotto full of seafood flavor with an ideal al dente bite. Seafood Ri"
+  },
   {
    "videoId": "x9Bk3sGNmZc",
    "title": "How a Cheap Pork Tenderloin Becomes an Easy Delicious Dinner",
@@ -230,7 +258,7 @@
   },
   {
    "videoId": "XeBt_nfGCZ0",
-   "title": "The Final Boss of Italian Cooking",
+   "title": "The Pasta Dish So Good It Got Its Own Day",
    "channel": "Brian Lagerstrom",
    "handle": "brianlagerstrom",
    "published": "2026-12-06",
@@ -1802,34 +1830,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Creamy Pumpkin Pasta. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  T-fal Jumbo Cooker 5 Quart:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS 1 pound (454g) tortiglioni - can sub ziti, penne, or rigatoni 4 tablespoon"
-  },
-  {
-   "videoId": "02JykyxH0Cg",
-   "title": "The BEST Cornbread Recipe",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-12",
-   "thumbnail": "https://i.ytimg.com/vi/02JykyxH0Cg/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=02JykyxH0Cg",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "My delicious Cornbread recipe is light and fluffy with a marvelously moist crumb and a lacy, crispy crust. Despite being nearly as easy to make as a boxed mix, it tastes so much better! It takes just 10 minutes of prep and a handful of ingredients to stir together. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
-  },
-  {
-   "videoId": "sWRSL_BfvnI",
-   "title": "Time Machine Turkey Loaf with Cranberry Cayenne Glaze | Food Wishes",
-   "channel": "Food Wishes",
-   "handle": "foodwishes",
-   "published": "2026-11-11",
-   "thumbnail": "https://i.ytimg.com/vi/sWRSL_BfvnI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=sWRSL_BfvnI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We’re taking a culinary time machine “back to the future” with this easy, moist, and very delicious mid-century turkey meatloaf. This amazing loaf is baked in a Bundt pan and finished with a homemade cranberry-cayenne glaze. The recipe is wonderfully savory and beautifully tender, and works equally well as a budget-friendly holiday dish or anytime world-class comfort food. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about Time Machine Turkey Loaf, follow this link:  You can also find more of Chef Joh"
   }
  ]
 }
