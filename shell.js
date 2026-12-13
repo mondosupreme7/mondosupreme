@@ -1117,7 +1117,7 @@
     var moreLabel = document.createElement('span');
     moreLabel.textContent = 'More';
     more.appendChild(moreLabel);
-    more.setAttribute('aria-label', 'All apps');
+    more.setAttribute('aria-label', 'More apps');
     more.addEventListener('click', function (event) {
       event.stopPropagation();
       setMenu(!menuOpen());
