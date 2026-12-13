@@ -1,0 +1,137 @@
+{
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V0_baseline": {
+    "book5": {
+     "n": 504,
+     "expR": -0.051,
+     "sumR": -25.65,
+     "win": 30.2,
+     "ci95": [
+      -0.151,
+      0.051
+     ]
+    },
+    "book10": {
+     "n": 497,
+     "expR": -0.095,
+     "sumR": -47.05,
+     "win": 30.8,
+     "ci95": [
+      -0.198,
+      0.014
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   },
+   "V1_orb_shorts_only": {
+    "book5": {
+     "n": 122,
+     "expR": -0.131,
+     "sumR": -15.96,
+     "win": 29.5,
+     "ci95": [
+      -0.308,
+      0.059
+     ]
+    },
+    "book10": {
+     "n": 118,
+     "expR": -0.173,
+     "sumR": -20.46,
+     "win": 30.5,
+     "ci95": [
+      -0.363,
+      0.027
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 1/5 (most)": false
+    }
+   },
+   "V2_orb_shorts_only_no_target": {
+    "book5": {
+     "n": 122,
+     "expR": -0.111,
+     "sumR": -13.53,
+     "win": 28.7,
+     "ci95": [
+      -0.304,
+      0.088
+     ]
+    },
+    "book10": {
+     "n": 118,
+     "expR": -0.169,
+     "sumR": -19.89,
+     "win": 29.7,
+     "ci95": [
+      -0.364,
+      0.036
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   },
+   "V3_orb_shorts_only_cap5": {
+    "book5": {
+     "n": 129,
+     "expR": -0.111,
+     "sumR": -14.27,
+     "win": 30.2,
+     "ci95": [
+      -0.293,
+      0.083
+     ]
+    },
+    "book10": {
+     "n": 126,
+     "expR": -0.169,
+     "sumR": -21.27,
+     "win": 31.0,
+     "ci95": [
+      -0.361,
+      0.029
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   }
+  },
+  "baselineOrbShortSubgroup": {
+   "n": 110,
+   "expR": -0.09,
+   "sumR": -9.94,
+   "win": 31.8,
+   "ci95": [
+    -0.288,
+    0.116
+   ]
+  }
+ }
+}
