@@ -1,0 +1,221 @@
+{
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V0_baseline": {
+    "book5": {
+     "n": 504,
+     "expR": -0.051,
+     "sumR": -25.65,
+     "win": 30.2,
+     "ci95": [
+      -0.153,
+      0.049
+     ]
+    },
+    "book10": {
+     "n": 497,
+     "expR": -0.095,
+     "sumR": -47.05,
+     "win": 30.8,
+     "ci95": [
+      -0.199,
+      0.011
+     ]
+    }
+   },
+   "V1_reclaim_both": {
+    "book5": {
+     "n": 18279,
+     "expR": -0.089,
+     "sumR": -1621.28,
+     "win": 26.0,
+     "ci95": [
+      -0.178,
+      0.022
+     ]
+    },
+    "book10": {
+     "n": 18279,
+     "expR": -0.202,
+     "sumR": -3689.66,
+     "win": 25.5,
+     "ci95": [
+      -0.286,
+      -0.098
+     ]
+    },
+    "bySide": {
+     "long": {
+      "n": 9144,
+      "expR": -0.147
+     },
+     "short": {
+      "n": 9135,
+      "expR": -0.03
+     }
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 1/5 (most)": false
+    }
+   },
+   "V2_reclaim_long": {
+    "book5": {
+     "n": 9144,
+     "expR": -0.147,
+     "sumR": -1345.1,
+     "win": 25.7,
+     "ci95": [
+      -0.341,
+      0.071
+     ]
+    },
+    "book10": {
+     "n": 9144,
+     "expR": -0.249,
+     "sumR": -2273.23,
+     "win": 25.2,
+     "ci95": [
+      -0.432,
+      -0.043
+     ]
+    },
+    "bySide": {
+     "long": {
+      "n": 9144,
+      "expR": -0.147
+     }
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 1/5 (most)": false
+    }
+   },
+   "V3_reclaim_short": {
+    "book5": {
+     "n": 9135,
+     "expR": -0.03,
+     "sumR": -276.18,
+     "win": 26.3,
+     "ci95": [
+      -0.283,
+      0.284
+     ]
+    },
+    "book10": {
+     "n": 9135,
+     "expR": -0.155,
+     "sumR": -1416.43,
+     "win": 25.7,
+     "ci95": [
+      -0.394,
+      0.131
+     ]
+    },
+    "bySide": {
+     "short": {
+      "n": 9135,
+      "expR": -0.03
+     }
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 2/5 (most)": false
+    }
+   },
+   "V4_reclaim_from_1030": {
+    "book5": {
+     "n": 2087,
+     "expR": -0.274,
+     "sumR": -571.43,
+     "win": 19.6,
+     "ci95": [
+      -0.417,
+      -0.079
+     ]
+    },
+    "book10": {
+     "n": 2087,
+     "expR": -0.428,
+     "sumR": -893.0,
+     "win": 18.9,
+     "ci95": [
+      -0.561,
+      -0.252
+     ]
+    },
+    "bySide": {
+     "long": {
+      "n": 1194,
+      "expR": -0.4
+     },
+     "short": {
+      "n": 893,
+      "expR": -0.105
+     }
+    },
+    "quartersPositive": "0/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 0/5 (most)": false
+    }
+   },
+   "V5_reclaim_live_exit": {
+    "book5": {
+     "n": 18279,
+     "expR": -0.087,
+     "sumR": -1587.75,
+     "win": 27.3,
+     "ci95": [
+      -0.151,
+      -0.016
+     ]
+    },
+    "book10": {
+     "n": 18279,
+     "expR": -0.186,
+     "sumR": -3395.06,
+     "win": 25.9,
+     "ci95": [
+      -0.254,
+      -0.111
+     ]
+    },
+    "bySide": {
+     "long": {
+      "n": 9144,
+      "expR": -0.108
+     },
+     "short": {
+      "n": 9135,
+      "expR": -0.066
+     }
+    },
+    "quartersPositive": "0/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "positive quarters 0/5 (most)": false
+    }
+   }
+  }
+ }
+}
