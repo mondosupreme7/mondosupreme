@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
- "source": "YouTube channel RSS (feeds/videos.xml), with the public channel page when a feed did not answer",
- "fetchedAt": "2026-12-12T05:52:23Z",
+ "source": "YouTube channel RSS (feeds/videos.xml)",
+ "fetchedAt": "2026-12-13T04:23:50Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -15,6 +15,20 @@
  "count": 120,
  "videos": [
   {
+   "videoId": "N6kulmLtRvk",
+   "title": "5 Holiday Cookies You Need to Bake This Year | America's Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-12",
+   "thumbnail": "https://i.ytimg.com/vi/N6kulmLtRvk/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=N6kulmLtRvk",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Fill your holiday cookie tins with five of our show-stopping recipes! Dan Souza shows Julia Collin Davison how to make easy holiday sugar cookies using a technique for croissant-making to ensure a perfect blend of butter and sugar, resulting in a flat, crisp-tender cookie ready for royal icing. Bridget Lancaster shares our foolproof Millionaire's Shortbread with a creamy caramel layer and tempered bittersweet chocolate. Elle Simone Scott bakes chewy, intensely peanut-flavored cookies with roasted peanuts. Erin McMurrer shows Bridget Lancaster how to make a European favorite, Belgian spice cook"
+  },
+  {
    "videoId": "yHbcy0ZrY7M",
    "title": "How to Roast Anything: Kenji’s Guide to Roasting Beef, Pork, Lamb, and More",
    "channel": "J. Kenji López-Alt",
@@ -26,7 +40,7 @@
    "steps": [
     "Watch the full method in the video."
    ],
-   "blurb": "Class is in session, welcome to Roasting 101. Get the written guide over on my free Patreon including my eight essential rules for roasting meat: / how-to-roast-to-177956678 Videos for each cut of meat coming in the next week. Stay tuned! A good thermometer is essential for a good roast. I prefer the Combustion Inc. Predictive Thermometer, which you can grab here:  By joining my free Patreon, you can also find the written recipes and guides to buying and roasting prime rib, pork loin, and lamb legs. 👇 🐄 Recipe, Reverse-Seared Prime Rib: / how-to-roast-rib-177358916 🐄 Prime Rib Guide, Part 1: /"
+   "blurb": "Class is in session, welcome to Roasting 101. Get the written guide over on my free Patreon including my eight essential rules for roasting meat:  Videos for each cut of meat coming in the next week. Stay tuned! A good thermometer is essential for a good roast. I prefer the Combustion Inc. Predictive Thermometer, which you can grab here:  By joining my free Patreon, you can also find the written recipes and guides to buying and roasting prime rib, pork loin, and lamb legs. 👇 🐄 Recipe, Reverse-Seared Prime Rib:  🐄 Prime Rib Guide, Part 1:  🐄 Prime Rib Guide, Part 2:  🐖 Recipe, Reverse-Seared Po"
   },
   {
    "videoId": "uda1RDeMwoM",
@@ -258,7 +272,7 @@
   },
   {
    "videoId": "XeBt_nfGCZ0",
-   "title": "The Pasta Dish So Good It Got Its Own Day",
+   "title": "The Final Boss of Italian Cooking",
    "channel": "Brian Lagerstrom",
    "handle": "brianlagerstrom",
    "published": "2026-12-06",
@@ -1805,31 +1819,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "5vt-X3lbBgc",
-   "title": "1 Can of Pumpkin Makes My Cheapest and Best Pasta",
-   "channel": "Sip and Feast",
-   "handle": "sipandfeast",
-   "published": "2026-11-12",
-   "thumbnail": "https://i.ytimg.com/vi/5vt-X3lbBgc/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=5vt-X3lbBgc",
-   "ingredients": [
-    "1 pound (454g) tortiglioni - can sub ziti, penne, or rigatoni",
-    "4 tablespoons (56g) unsalted butter",
-    "1 medium onion - finely diced",
-    "1 15-ounce can pumpkin puree",
-    "1 cup (240ml) heavy cream",
-    "1 tablespoon minced fresh sage - plus whole leaves for garnish",
-    "1/2 teaspoon ground nutmeg",
-    "3/4 cup (75g) grated Parmigiano Reggiano - plus more for serving",
-    "2 cups (480ml) reserved pasta water - for thinning, will most likely not need all of it",
-    "1 cup (100g) chopped pecans"
-   ],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Creamy Pumpkin Pasta. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  T-fal Jumbo Cooker 5 Quart:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS 1 pound (454g) tortiglioni - can sub ziti, penne, or rigatoni 4 tablespoon"
   }
  ]
 }
