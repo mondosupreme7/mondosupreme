@@ -24,6 +24,7 @@
   var playing = false;
   var sheetOpen = false;
   var endShown = false;
+  var gaveUp = false;
   var acc = 0;
   var lastT = 0;
   var saveT = 0;
@@ -659,7 +660,7 @@
     if (match.over && !endShown) {
       endShown = true;
       var won = match.winner === 0;
-      $('endTitle').textContent = won ? SIM.FACTIONS[match.faction[0]].name + ' holds the basin' : (match.winner === 1 ? 'Your hearth fell' : 'Both hearths fell');
+      $('endTitle').textContent = won ? SIM.FACTIONS[match.faction[0]].name + ' holds the basin' : (match.winner === 1 ? (gaveUp ? 'You gave up' : 'Your hearth fell') : 'Both hearths fell');
       $('end').hidden = false;
       play(won ? 'win' : 'hurt');
       var kit = juice();
@@ -816,6 +817,7 @@
     attackArm = false;
     sheetOpen = false;
     endShown = false;
+    gaveUp = false;
     sel = new Set();
     cardSig = '';
     acc = 0;
@@ -1113,6 +1115,7 @@
     $('sheetClose').addEventListener('click', toggleSheet);
     $('giveUp').addEventListener('click', function () {
       if (!match || match.over) return;
+      gaveUp = true;
       SIM.abandon(match, 0);
       sheetOpen = false;
       $('sheet').hidden = true;
