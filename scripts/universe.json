@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T05:10:22Z",
+  "updated": "2026-12-14T03:45:36Z",
   "sources": [
     "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
@@ -480,6 +480,7 @@
     "AVO",
     "AVPT",
     "AVR",
+    "AVRX",
     "AVT",
     "AVTR",
     "AVTX",
@@ -1799,6 +1800,7 @@
     "FMC",
     "FMFC",
     "FMNB",
+    "FMND",
     "FMST",
     "FMX",
     "FN",
@@ -3323,7 +3325,6 @@
     "NXRT",
     "NXST",
     "NXT",
-    "NXTC",
     "NXTS",
     "NXTT",
     "NYAX",
@@ -3988,7 +3989,6 @@
     "RYAM",
     "RYAN",
     "RYDE",
-    "RYET",
     "RYM",
     "RYN",
     "RYOJ",
