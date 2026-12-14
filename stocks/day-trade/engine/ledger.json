@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-14T15:30:43-05:00",
-    "asOfEt": "2026-12-14 3:30 PM ET"
+    "asOf": "2026-12-14T15:55:38-05:00",
+    "asOfEt": "2026-12-14 3:55 PM ET"
   },
   "day": {
     "date": "2026-12-14",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797280140,
-    "lastProcessedBarEt": "2026-12-14 3:29 PM ET",
+    "lastProcessedTs": 1797281640,
+    "lastProcessedBarEt": "2026-12-14 3:54 PM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
