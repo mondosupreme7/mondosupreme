@@ -435,13 +435,21 @@
     }).catch(function () { fail('homeRecipeLine', 'Recipe didn’t load.', loadRecipe); });
   }
   document.addEventListener('DOMContentLoaded', parkCounter);
+  function whenIdle(fn) {
+    function start() {
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 2000 });
+      else setTimeout(fn, 0);
+    }
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+  }
   fillIcons();
   greet();
   loadWeather();
   loadLaunch();
   loadShips();
-  loadStock();
+  whenIdle(loadStock);
   loadTides();
   loadTropics();
-  loadRecipe();
+  whenIdle(loadRecipe);
 })();
