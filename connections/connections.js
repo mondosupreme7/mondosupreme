@@ -230,36 +230,115 @@
         else removed += 1;
       });
     } else {
-      for (var r3 = 0; r3 < n; r3++) for (var c3 = 0; c3 < n; c3++) if (rand() < 0.58) grid[r3][c3] = 0;
+      var cells9 = [];
+      var r9, c9, i9, cell9, prev9;
+      for (r9 = 0; r9 < n; r9++) for (c9 = 0; c9 < n; c9++) cells9.push([r9, c9]);
+      cells9 = shuffle(cells9, rand);
+      var target9 = Math.round(n * n * 0.58);
+      var removed9 = 0;
+      var started9 = Date.now();
+      for (i9 = 0; i9 < cells9.length; i9++) {
+        if (removed9 >= target9 || Date.now() - started9 > 70) break;
+        cell9 = cells9[i9];
+        prev9 = grid[cell9[0]][cell9[1]];
+        grid[cell9[0]][cell9[1]] = 0;
+        if (countSolutions(grid, boxR, boxC, 2048) > 1) grid[cell9[0]][cell9[1]] = prev9;
+        else removed9 += 1;
+      }
     }
     return { given: grid, solved: solved, values: grid.map(function (row) { return row.slice(); }), notes: {} };
   }
-  function countSolutions(source, boxR, boxC) {
+  function countSolutions(source, boxR, boxC, nodeCap) {
     var n = source.length;
-    var grid = source.map(function (row) { return row.slice(); });
-    var found = 0;
-    function ok(r, c, v) {
-      for (var i = 0; i < n; i++) if (grid[r][i] === v || grid[i][c] === v) return false;
-      var br = Math.floor(r / boxR) * boxR;
-      var bc = Math.floor(c / boxC) * boxC;
-      for (var rr = 0; rr < boxR; rr++) for (var cc = 0; cc < boxC; cc++) if (grid[br + rr][bc + cc] === v) return false;
-      return true;
-    }
-    function walk(pos) {
-      if (found > 1) return;
-      if (pos >= n * n) { found += 1; return; }
-      var r = Math.floor(pos / n);
-      var c = pos % n;
-      if (grid[r][c]) { walk(pos + 1); return; }
-      for (var v = 1; v <= n; v++) {
-        if (!ok(r, c, v)) continue;
-        grid[r][c] = v;
-        walk(pos + 1);
-        grid[r][c] = 0;
-        if (found > 1) return;
+    var boxCols = (n / boxC) | 0;
+    var boxes = ((n / boxR) | 0) * boxCols;
+    var rowMask = [];
+    var colMask = [];
+    var boxMask = [];
+    var empty = [];
+    var boxAt = [];
+    var r, c, v, pos, bi, bit;
+    for (r = 0; r < n; r++) { rowMask.push(0); colMask.push(0); }
+    for (bi = 0; bi < boxes; bi++) boxMask.push(0);
+    for (r = 0; r < n; r++) {
+      for (c = 0; c < n; c++) {
+        pos = r * n + c;
+        bi = ((r / boxR) | 0) * boxCols + ((c / boxC) | 0);
+        boxAt[pos] = bi;
+        v = source[r][c];
+        if (!v) { empty.push(pos); continue; }
+        bit = 1 << v;
+        rowMask[r] |= bit;
+        colMask[c] |= bit;
+        boxMask[bi] |= bit;
       }
     }
-    walk(0);
+    var full = (1 << (n + 1)) - 2;
+    var found = 0;
+    var nodes = 0;
+    var cap = nodeCap || 100000;
+    var deadline = nodeCap ? Date.now() + 40 : 0;
+    function bitCount(mask) {
+      var count = 0;
+      while (mask) { mask &= mask - 1; count += 1; }
+      return count;
+    }
+    function search() {
+      if (found > 1) return;
+      nodes += 1;
+      if (nodes > cap || (deadline && (nodes & 63) === 0 && Date.now() > deadline)) { found = 2; return; }
+      var bestI = -1;
+      var bestMask = 0;
+      var bestCount = n + 1;
+      var len = empty.length;
+      var ei, p, rr, cc, avail, count;
+      for (ei = 0; ei < len; ei++) {
+        p = empty[ei];
+        rr = (p / n) | 0;
+        cc = p - rr * n;
+        avail = full & ~(rowMask[rr] | colMask[cc] | boxMask[boxAt[p]]);
+        count = bitCount(avail);
+        if (count === 0) return;
+        if (count < bestCount) {
+          bestCount = count;
+          bestI = ei;
+          bestMask = avail;
+          if (count === 1) break;
+        }
+      }
+      if (bestI < 0) { found += 1; return; }
+      var chosen = empty[bestI];
+      var last = empty[len - 1];
+      empty[bestI] = last;
+      empty.pop();
+      var cr = (chosen / n) | 0;
+      var cc2 = chosen - cr * n;
+      var cbox = boxAt[chosen];
+      var mask = bestMask;
+      var digit = 1;
+      var place;
+      while (mask) {
+        place = 1 << digit;
+        if (mask & place) {
+          rowMask[cr] |= place;
+          colMask[cc2] |= place;
+          boxMask[cbox] |= place;
+          search();
+          rowMask[cr] ^= place;
+          colMask[cc2] ^= place;
+          boxMask[cbox] ^= place;
+          if (found > 1) break;
+          mask ^= place;
+        }
+        digit += 1;
+      }
+      empty.push(chosen);
+      if (bestI !== empty.length - 1) {
+        empty[empty.length - 1] = last;
+        empty[bestI] = chosen;
+      }
+    }
+    search();
     return found;
   }
   function ensureSudo() {
