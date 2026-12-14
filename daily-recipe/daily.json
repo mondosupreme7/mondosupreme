@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-13T04:23:50Z",
+ "fetchedAt": "2026-12-14T03:46:05Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,52 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "cTjR6Ih3EGs",
+   "title": "The Holiday Roast That Beats Prime Rib",
+   "channel": "Brian Lagerstrom",
+   "handle": "brianlagerstrom",
+   "published": "2026-12-13",
+   "thumbnail": "https://i.ytimg.com/vi/cTjR6Ih3EGs/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=cTjR6Ih3EGs",
+   "ingredients": [
+    "*As an Amazon Associate I earn from qualifying purchases**",
+    "1 whole beef tenderloin (about 6lb peeled extreme)",
+    "30g (2 Tbsp) coarse kosher salt, for dry brine",
+    "15g (3 tsp) coarse kosher salt, for mustard coating",
+    "15g (2 Tbsp + ½ tsp) coarsely ground black pepper",
+    "3-5 Tbsp neutral oil",
+    "40g (2 Tbsp) Dijon mustard",
+    "20g (1½ Tbsp) olive oil",
+    "2 Tbsp neutral oil",
+    "500g (1lb 2oz) beef trim",
+    "75g (½ cup) shallot, roughly chopped",
+    "20g (1 Tbsp + ½ tsp) tomato paste",
+    "500g (2 cups + 2 Tbsp) dry red wine",
+    "20g (5–6 cloves) garlic, minced",
+    "2g (5–6 sprigs) fresh thyme",
+    "1000g (4¼ cups) low-sodium beef stock, cold",
+    "14g (2 packets) unflavored gelatin",
+    "20g (1 heaping Tbsp) Better Than Bouillon Roasted Beef Base",
+    "15g (1 Tbsp) Worcestershire sauce",
+    "160g (11 Tbsp + 1 tsp) unsalted butter, cold and cubed",
+    "Salt to taste"
+   ],
+   "steps": [
+    "Separate the side muscles along the natural seams. Remove silverskin, excess fat, and tapered ends, leaving a 14-16” roast. Reserve 500g meat trim for the sauce and cut into chunks.",
+    "Cut the roast in half crosswise. Tie each roast with 5 evenly spaced loops of butcher’s twine.",
+    "Mix salt and pepper and season both roasts on all sides. Refrigerate uncovered on a wire rack over a sheet tray for 2-24hrs.",
+    "Preheat oven to 225°F/110°C. Heat 12” stainless steel pan over high heat with neutral oil until just smoking. Sear for 90 sec-2 min per side, rotating until all 4 sides are well browned.",
+    "Transfer roasts to clean wire rack over sheet tray. Whisk Dijon, olive oil, and salt. Brush over roasts and coat with cracked black pepper.",
+    "Insert probe thermometer into the thickest roast. Roast for 45-60 min and pulling at 126-127°F/52-53°C. Rest on the rack with the probe in for about 20 min.",
+    "While beef roasts, heat a 3qt saucepan over med-high. Add oil, beef trim, and shallots. Sear for 2 min until deep brown, stir and repeat 2-3 more times",
+    "Add tomato paste, stir for 20 sec. Add wine, scrape up fond, and boil until reduced by half.",
+    "Whisk gelatin into cold stock. Add to wine reduction along with Worcestershire, BTB, thyme, garlic. Simmer, med-low for 20 min.",
+    "Strain well. Return liquid to a clean pan and reduce until glossy and thick enough to coat the back of a spoon.",
+    "Reduce heat to low and gradually whisk in cold butter. Taste and adjust salt."
+   ],
+   "blurb": "Demonstrating how to perfectly cook your Beef Tenderloin on the first try. Get an extra 10% OFF the Typhur Sync Gold holiday gift box with my exclusive discount code: BRIAN10 at  or on amazon  #typhur #typhursyncgold. ▶️WATCH NEXT: PERFECT PRIME RIB:  MY BEST POTATO DISHES:  BRUSSEL SPROUTS 3 WAYS:  📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: PROBE THERMOMETER:  LAGERSTROM HOME GOODS GARLIC PRESS:  BOUILLON STRAINER:  QUARTER SHEET PAN:  WIRE RACK:  MEAT WEIGHT:  PEPPER MILL:  PORTABLE BURNER:  3qt SAUCIER:  CUTTING BOARD:  AMAZON STORE:  **As an Amazon Associate I earn from qualifying purchases"
+  },
   {
    "videoId": "N6kulmLtRvk",
    "title": "5 Holiday Cookies You Need to Bake This Year | America's Test Kitchen",
@@ -1805,20 +1851,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "It's the final episode of Cooking on the River, a three-part series documenting our trip down the Colorado River where we cooked for 25 guests over 4 days—with no refrigeration. It was the challenge of a lifetime, and we're bringing you along for the ride! All the recipes from the event are available over on my free Patreon. Check out the dishes—along with these episodes ad-free—here:  As we wrap up the series, I want to thank the people that made this possible! Thank you to Lena, my head of operations and chef extraordinaire, for joining me and making the chaos of running mobile, campsite kit"
-  },
-  {
-   "videoId": "SR48GKcOuYE",
-   "title": "Three words: Buttered. Corn. Flan. Get Nicola Lamb’s recipe on NYT Cooking! #thanksgiving #dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-12",
-   "thumbnail": "https://i.ytimg.com/vi/SR48GKcOuYE/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=SR48GKcOuYE",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
   }
  ]
 }
