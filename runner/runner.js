@@ -34,6 +34,7 @@
   var seed = 0;
   var run = null;
   var holding = false;
+  var tapLatch = false;
   var keyHold = false;
   var pointers = {};
   var last = 0;
@@ -449,6 +450,7 @@
     run = R.createRun(seed);
     previousBest = store[bestKey()];
     holding = false;
+    tapLatch = false;
     keyHold = false;
     pointers = {};
     last = 0;
@@ -464,6 +466,7 @@
   function pauseGame() {
     if (phase !== 'play') return;
     holding = false;
+    tapLatch = false;
     keyHold = false;
     pointers = {};
     show('paused');
@@ -511,7 +514,8 @@
       var hadGate = run.checkpoint;
       var coins = run.coins;
       var jumps = run.jumped || 0;
-      R.step(run, dt, holding);
+      R.step(run, dt, holding || tapLatch);
+      tapLatch = false;
       if ((run.jumped || 0) > jumps) blip('launch', { pitch: 520, dur: 0.05 });
       if (run.coins > coins) blip('coin', { pitch: 880, dur: 0.05 });
       if (!hadGate && run.checkpoint) onCheckpoint();
@@ -538,6 +542,7 @@
   document.addEventListener('pointerdown', function (e) {
     if (controlTarget(e.target)) return;
     if (phase !== 'play') return;
+    tapLatch = true;
     pointers[e.pointerId] = true;
     syncHold();
     var kit = juice();
@@ -567,6 +572,7 @@
     if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'k' || e.key === 'K') {
       e.preventDefault();
       if (!e.repeat) {
+        tapLatch = true;
         keyHold = true;
         syncHold();
       }
@@ -582,6 +588,7 @@
     keyHold = false;
     pointers = {};
     holding = false;
+    tapLatch = false;
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && phase === 'play') pauseGame();
