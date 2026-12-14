@@ -23,13 +23,13 @@
   "balances": {
     "cash": 926.56,
     "equity": 926.56,
-    "openNotional": 0,
+    "openNotional": 0.0,
     "buyingPowerMultiple": 1.0,
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-14T15:55:38-05:00",
-    "asOfEt": "2026-12-14 3:55 PM ET"
+    "asOf": "2026-12-14T16:10:43-05:00",
+    "asOfEt": "2026-12-14 4:10 PM ET"
   },
   "day": {
     "date": "2026-12-14",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797281640,
-    "lastProcessedBarEt": "2026-12-14 3:54 PM ET",
+    "lastProcessedTs": 1797281940,
+    "lastProcessedBarEt": "2026-12-14 3:59 PM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -599,6 +599,23 @@
       "blockedSignals": 11,
       "halted": false,
       "partialSession": false
+    },
+    {
+      "date": "2026-12-14",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0,
+      "pnlPct": 0.0,
+      "totalR": 0,
+      "avgR": null,
+      "equityStart": 926.56,
+      "equityEnd": 926.56,
+      "processScore": 10,
+      "violations": [],
+      "blockedSignals": 13,
+      "halted": false,
+      "partialSession": false
     }
   ],
   "events": [
@@ -969,6 +986,13 @@
       "at": "2026-12-11T16:10:34-05:00",
       "type": "eod_review",
       "date": "2026-12-11",
+      "pnl": 0,
+      "processScore": 10
+    },
+    {
+      "at": "2026-12-14T16:10:43-05:00",
+      "type": "eod_review",
+      "date": "2026-12-14",
       "pnl": 0,
       "processScore": 10
     }
