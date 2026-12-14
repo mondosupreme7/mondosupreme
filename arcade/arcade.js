@@ -22,6 +22,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let canvas, ctx, current = 'seas', phase = 'attract', run = null, finalScore = 0;
 let raf = 0, last = 0;
 const input = { left: false, right: false, up: false, down: false, fire: false, px: null, py: null, touch: false };
+let fireBuf = 0;
 let audioCtx = null, soundOn = false;
 let serverLive = false, rulesBlocked = false, isOwner = false, myUid = '';
 let quota = { n: 0, day: 0 }, quotaLoaded = false, lastPost = 0, listening = false;
@@ -313,7 +314,7 @@ function stepKitchen(dt) {
 function layoutBricks(level) {
   const bricks = [];
   const cols = 8;
-  const rows = Math.min(6, 3 + level);
+  const rows = Math.min(6, 2 + level);
   const gap = 4;
   const w = (W - 16 - gap * (cols - 1)) / cols;
   const h = 14;
@@ -352,15 +353,18 @@ function stepBreaker(dt) {
   }
   p.x = clamp(p.x, 4, W - p.w - 4);
   const stuck = run.balls.some(b => b.stuck);
-  if (input.fire && stuck) {
+  const armed = input.fire || fireBuf > 0;
+  if (armed && stuck) {
     run.balls.forEach(b => {
       if (!b.stuck) return;
       b.stuck = false;
       b.vx = 90;
       b.vy = -(210 + run.level * 12);
     });
+    fireBuf = 0;
     beep(440, 0.06);
-  } else if (input.fire && p.laser > 0 && run.cool <= 0) {
+  } else if (armed && p.laser > 0 && run.cool <= 0) {
+    fireBuf = 0;
     run.cool = 0.28;
     run.shots.push({ x: p.x + p.w / 2, y: p.y, vy: 360 });
     beep(980, 0.04);
@@ -981,6 +985,7 @@ function beginnerRuns(runs, delayMs) {
     phase = saved.phase;
     run = saved.run;
     input.left = input.right = input.up = input.down = input.fire = false;
+    fireBuf = 0;
     input.px = input.py = null;
     const paused = $('#paused');
     if (paused) paused.hidden = true;
@@ -1050,6 +1055,7 @@ function sampleRun(delayMs, limit) {
     phase = saved.phase;
     run = saved.run;
     input.left = input.right = input.up = input.down = input.fire = false;
+    fireBuf = 0;
     input.px = input.py = null;
   }
   return summary;
@@ -1236,6 +1242,7 @@ function resumeCoil() {
   if (!coilHold) return;
   setCoilPause(false);
   input.left = input.right = input.up = input.down = input.fire = false;
+  fireBuf = 0;
   input.px = input.py = null;
 }
 function syncPlayViewport() {
@@ -1502,6 +1509,7 @@ function frame(ts) {
     else if (current === 'breaker') stepBreaker(dt);
     else stepCoil(dt);
   }
+  fireBuf = Math.max(0, fireBuf - dt);
   if (kit) kit.stepParticles(raw);
   draw();
   raf = requestAnimationFrame(frame);
@@ -1751,7 +1759,7 @@ function init() {
   document.querySelectorAll('[data-cart]').forEach(b => b.addEventListener('click', () => selectCart(b.dataset.cart)));
   document.querySelectorAll('[data-hold]').forEach(bindHold);
   const fire = $('#btnFire');
-  fire.addEventListener('pointerdown', e => { e.preventDefault(); try { fire.setPointerCapture(e.pointerId); } catch { /* ignore */ } input.fire = true; });
+  fire.addEventListener('pointerdown', e => { e.preventDefault(); try { fire.setPointerCapture(e.pointerId); } catch { /* ignore */ } input.fire = true; fireBuf = 0.1; });
   fire.addEventListener('pointerup', () => { input.fire = false; });
   fire.addEventListener('pointercancel', () => { input.fire = false; });
   canvas.addEventListener('pointerdown', e => {
@@ -1776,7 +1784,7 @@ function init() {
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') input.right = true;
     if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') input.up = true;
     if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') input.down = true;
-    if (e.key === ' ' || e.key === 'Enter') input.fire = true;
+    if (e.key === ' ' || e.key === 'Enter') { input.fire = true; fireBuf = 0.1; }
   });
   window.addEventListener('keyup', e => {
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') input.left = false;
@@ -1838,6 +1846,7 @@ function init() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       input.left = input.right = input.up = input.down = input.fire = false;
+      fireBuf = 0;
       input.px = input.py = null;
       if (phase === 'play' && current === 'coil') setCoilPause(true);
       startArcade();
