@@ -19,7 +19,7 @@
   var LEVELS = [
     { id: 1, kind: 'score', target: 480, moves: 12, types: 4, star2: 3, star3: 6 },
     { id: 2, kind: 'clear', creature: 'star', target: 10, moves: 12, types: 4, star2: 3, star3: 6 },
-    { id: 3, kind: 'score', target: 650, moves: 14, types: 4, star2: 3, star3: 6 },
+    { id: 3, kind: 'score', target: 650, moves: 15, types: 4, star2: 3, star3: 6 },
     { id: 4, kind: 'clear', creature: 'crab', target: 14, moves: 14, types: 4, star2: 3, star3: 6 },
     { id: 5, kind: 'score', target: 560, moves: 14, types: 5, star2: 3, star3: 5 },
     { id: 6, kind: 'clear', creature: 'shell', target: 10, moves: 14, types: 5, star2: 2, star3: 5 },
