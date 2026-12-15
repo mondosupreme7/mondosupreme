@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/retro-theme.css">
 <link rel="stylesheet" href="/shell.css?v=23">
 <link rel="stylesheet" href="/readable.css?v=22">
-<link rel="stylesheet" href="solitaire.css?v=8">
+<link rel="stylesheet" href="solitaire.css?v=9">
 </head>
 <body class="sol-page">
 <div class="ticker"><div class="ticker-track">
@@ -52,6 +52,13 @@
   <button type="button" id="howBtn">How</button>
  </div>
  <p class="status" id="status"></p>
+ <div id="stuck" class="stuck" hidden>
+  <p id="stuckText">No moves left</p>
+  <div class="stuck-actions">
+   <button type="button" id="stuckUndo" aria-describedby="stuckText">Undo</button>
+   <button type="button" id="stuckNew" aria-describedby="stuckText">New deal</button>
+  </div>
+ </div>
  <div class="table" id="table">
   <div class="top" id="top"></div>
   <div class="tableau" id="tableau" role="group" aria-label="Tableau"></div>
@@ -79,7 +86,7 @@
 <script src="/era.js"></script>
 <script src="/members.js?v=5"></script>
 <script src="/shell.js?v=27"></script>
-<script src="engine.js?v=1"></script>
-<script src="solitaire.js?v=4"></script>
+<script src="engine.js?v=2"></script>
+<script src="solitaire.js?v=5"></script>
 </body>
 </html>
