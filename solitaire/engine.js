@@ -324,11 +324,21 @@
     return false;
   }
 
+  /* A move that turns a card, frees a column for a king, builds a foundation, or plays the waste. */
+  function isProductive(state, move) {
+    var pile;
+    if (move.t === 'wf' || move.t === 'tf' || move.t === 'wt') return true;
+    if (move.t !== 'tt') return false;
+    pile = state.t[move.from];
+    if (move.index > 0 && !isUp(pile[move.index - 1])) return true;
+    return move.index === 0 && state.t[move.to].length > 0;
+  }
+
   function hasProductiveMove(state) {
     var moves = legalMoves(state, false);
     var i;
     for (i = 0; i < moves.length; i++) {
-      if (moves[i].t !== 'draw' && moves[i].t !== 'recycle') return true;
+      if (isProductive(state, moves[i])) return true;
     }
     var tops = cycleTops(state);
     for (i = 0; i < tops.length; i++) if (cardCanLand(state, tops[i])) return true;

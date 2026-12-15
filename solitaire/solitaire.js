@@ -702,11 +702,16 @@
   if (asked === (asked | 0) && E.SEEDS.indexOf(asked) >= 0) forceSeed(asked);
   else if (!board) begin(randomSeed(), 1, false);
   else {
+    var stuckOnLoad = !meta.won && !E.hasProductiveMove(board);
+    setStuck(stuckOnLoad);
     render();
     if (meta.won) {
       winText.textContent = 'This deal is already cleared. Streak ' + (stats.streak || 0) + '.';
       if (!winDlg.open) winDlg.showModal();
-    } else armClock();
+    } else {
+      armClock();
+      if (stuckOnLoad) say('No moves left');
+    }
   }
   window.addEventListener('resize', placeFans);
   document.addEventListener('visibilitychange', function () {
