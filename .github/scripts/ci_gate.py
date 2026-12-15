@@ -111,6 +111,38 @@ def check_html():
     return not bad, f"{len(files)} tracked HTML files checked" + ("".join("\n" + b for b in bad))
 
 
+def check_head_tags():
+    """Top-level */index.html must link the touch icon and manifest and set a theme color.
+
+    404/index.html is skipped. Any theme-color counts, including escape's #100c09.
+    """
+    bad = []
+    count = 0
+    for name in sorted(os.listdir(ROOT)):
+        if name == "404" or not os.path.isdir(os.path.join(ROOT, name)):
+            continue
+        rel = name + "/index.html"
+        full = os.path.join(ROOT, rel)
+        if not os.path.isfile(full):
+            continue
+        count += 1
+        with open(full, encoding="utf-8") as fh:
+            head = fh.read().split("</head>", 1)[0].lower()
+        missing = []
+        if "apple-touch-icon" not in head:
+            missing.append("apple-touch-icon")
+        if 'rel="manifest"' not in head and "rel='manifest'" not in head:
+            missing.append('rel="manifest"')
+        if 'name="theme-color"' not in head and "name='theme-color'" not in head:
+            missing.append('<meta name="theme-color">')
+        if missing:
+            bad.append(f"{rel}: missing {', '.join(missing)}")
+    detail = f"{count} top-level index.html files checked"
+    if bad:
+        detail += "".join("\n" + line for line in bad)
+    return not bad, detail
+
+
 def check_js_syntax():
     bad = []
     files = tracked("*.js", "*.mjs")
@@ -145,6 +177,7 @@ def main():
 
     steps.append(("JSON validity (every tracked *.json)", check_json))
     steps.append(("HTML sanity (every tracked *.html)", check_html))
+    steps.append(("Head tags (top-level */index.html)", check_head_tags))
     steps.append(("JS syntax (every tracked *.js, *.mjs)", check_js_syntax))
 
     failed = []
@@ -154,7 +187,7 @@ def main():
         if not ok:
             failed.append(name)
             print("\n".join("      " + line for line in out.splitlines()[-40:]))
-        elif name.startswith("JSON") or name.startswith("HTML") or name.startswith("JS"):
+        elif name.startswith(("JSON", "HTML", "JS", "Head")):
             print("      " + out.splitlines()[0])
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
