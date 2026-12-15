@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-15T09:41:24-05:00",
-    "asOfEt": "2026-12-15 9:41 AM ET"
+    "asOf": "2026-12-15T09:51:18-05:00",
+    "asOfEt": "2026-12-15 9:51 AM ET"
   },
   "day": {
     "date": "2026-12-15",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797345600,
-    "lastProcessedBarEt": "2026-12-15 9:40 AM ET",
+    "lastProcessedTs": 1797346200,
+    "lastProcessedBarEt": "2026-12-15 9:50 AM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -100,6 +100,13 @@
         "symbol": "SOLS",
         "setup": "ORB",
         "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "NET:ORB:skipped: OR width 5.08% outside 0.30-2.50%",
+        "at": "2026-12-15T09:41:00-05:00",
+        "symbol": "NET",
+        "setup": "ORB",
+        "reason": "skipped: OR width 5.08% outside 0.30-2.50%"
       }
     ]
   },
