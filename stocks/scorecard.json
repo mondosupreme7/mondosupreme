@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "timezone": "America/New_York",
-  "generatedAt": "2026-12-14T16:35:50-05:00",
+  "generatedAt": "2026-12-15T16:35:36-05:00",
   "disclaimer": "Paper only. Simulated money. Informational only, not financial advice.",
   "books": {
     "swing": {
@@ -20,7 +20,7 @@
         "profitFactor": null,
         "sharpe": null,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 23,
+        "sharpeSessions": 24,
         "status": "unproven",
         "maxDrawdownUsd": 0.0,
         "maxDrawdownPct": 0.0,
@@ -40,39 +40,19 @@
       "tradesClosed": [],
       "ideas": [
         {
-          "symbol": "LNC",
+          "symbol": "ORCL",
           "triggered": false
         },
         {
-          "symbol": "MGY",
+          "symbol": "ROAD",
           "triggered": false
         },
         {
-          "symbol": "SKYD",
-          "triggered": false
-        },
-        {
-          "symbol": "BA",
-          "triggered": false
-        },
-        {
-          "symbol": "WULF",
-          "triggered": false
-        },
-        {
-          "symbol": "ANT",
-          "triggered": false
-        },
-        {
-          "symbol": "PFG",
-          "triggered": false
-        },
-        {
-          "symbol": "OVV",
+          "symbol": "FORM",
           "triggered": false
         }
       ],
-      "ideasSource": "stocks/day-trade/engine/plans/2026-12-14-preopen.md",
+      "ideasSource": "stocks/day-trade/engine/plans/2026-12-15-preopen.md",
       "processScore": 10,
       "riskMetrics": {
         "tradeCount": 11,
@@ -84,9 +64,9 @@
         "ciMethod": "day-clustered bootstrap, 2000 draws, seed 20261130; whole days redrawn",
         "clusterDays": 7,
         "profitFactor": 0.469,
-        "sharpe": -3.817,
+        "sharpe": -3.647,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 10,
+        "sharpeSessions": 11,
         "status": "unproven",
         "maxDrawdownUsd": 83.58,
         "maxDrawdownPct": 8.27,
@@ -124,11 +104,24 @@
       "dayPnlUsd": null,
       "tradesClosed": [],
       "openPositions": 0,
-      "asOf": "2026-12-14T08:57:30-05:00",
+      "asOf": "2026-12-15T14:30:04-05:00",
       "note": "The crypto sleeve records no trade or equity history, so day P&L is null."
     }
   },
   "recent": [
+    {
+      "date": "2026-12-15",
+      "swing": {
+        "equity": 1000.0,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      },
+      "day-trade": {
+        "equity": 926.56,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      }
+    },
     {
       "date": "2026-12-14",
       "swing": {
@@ -365,19 +358,6 @@
     },
     {
       "date": "2026-11-17",
-      "swing": {
-        "equity": 1000.0,
-        "dayPnlUsd": 0.0,
-        "trades": 0
-      },
-      "day-trade": {
-        "equity": null,
-        "dayPnlUsd": null,
-        "trades": 0
-      }
-    },
-    {
-      "date": "2026-11-16",
       "swing": {
         "equity": 1000.0,
         "dayPnlUsd": 0.0,
