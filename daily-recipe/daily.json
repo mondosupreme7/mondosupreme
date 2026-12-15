@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-14T03:46:05Z",
+ "fetchedAt": "2026-12-15T10:04:00Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,76 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "yglUKhiOdz0",
+   "title": "Just 44 seconds of pure chaos with Anthony Mackie and Simu Liu #avengers #doomsday #pizzainterview",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-14",
+   "thumbnail": "https://i.ytimg.com/vi/yglUKhiOdz0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=yglUKhiOdz0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "kX81iqueAPw",
+   "title": "Rum Raisin Cinnamon Rolls",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-14",
+   "thumbnail": "https://i.ytimg.com/vi/kX81iqueAPw/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=kX81iqueAPw",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": ""
+  },
+  {
+   "videoId": "_sbYHuGNo4w",
+   "title": "Anthony Mackie and Simu Liu are here to dispel the superhero diet rumors #pizzainterview #avengers",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-14",
+   "thumbnail": "https://i.ytimg.com/vi/_sbYHuGNo4w/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=_sbYHuGNo4w",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "JSnD-GVJzF4",
+   "title": "Anthony Mackie and Simu Liu take on the Pizza Interview. #avengers #avengersdoomsday #marvel #pizza",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-14",
+   "thumbnail": "https://i.ytimg.com/vi/JSnD-GVJzF4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=JSnD-GVJzF4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "CkfV7WXOYn0",
+   "title": "Expert lip readers … this is your time. #avengers #doomsday #pizzainterview #sourdough",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-14",
+   "thumbnail": "https://i.ytimg.com/vi/CkfV7WXOYn0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=CkfV7WXOYn0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
   {
    "videoId": "cTjR6Ih3EGs",
    "title": "The Holiday Roast That Beats Prime Rib",
@@ -1781,76 +1851,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "AsVNW9i7HDQ",
-   "title": "34 seconds of chaos in the kitchen with “All’s Fair” stars #kimkardashian #pizzainterview",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/AsVNW9i7HDQ/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=AsVNW9i7HDQ",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "9KywwCBiH0U",
-   "title": "Kim Kardashian and her \"All's Fair\" co-stars feed the World’s Most Famous Sourdough Starter",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/9KywwCBiH0U/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=9KywwCBiH0U",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "3szuDCHEXsM",
-   "title": "Kim Kardashian, Sarah Paulson, Niecy Nash-Betts and Naomi Watts: The Pizza Interview | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/3szuDCHEXsM/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=3szuDCHEXsM",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Want to make your own pizza at home? Here’s a free recipe:  Kim Kardashian, Sarah Paulson, Niecy Nash-Betts and Naomi Watts stopped by the New York Times kitchen studio to take on the Pizza Interview. Watch the “All’s Fair” co-stars cook together for the very first time while chatting about their go-to girl dinners, favorite restaurants and so much more. ------------------------------------------ Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily ins"
-  },
-  {
-   "videoId": "mxocOlvEvIs",
-   "title": "Meet Sue Li's Dark Chocolate Mousse With Orange Whipped Cream #thanksgiving #dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-12",
-   "thumbnail": "https://i.ytimg.com/vi/mxocOlvEvIs/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=mxocOlvEvIs",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "hS275H0wUSQ",
-   "title": "Cooking on the River: Episode 3",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-12",
-   "thumbnail": "https://i.ytimg.com/vi/hS275H0wUSQ/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=hS275H0wUSQ",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "It's the final episode of Cooking on the River, a three-part series documenting our trip down the Colorado River where we cooked for 25 guests over 4 days—with no refrigeration. It was the challenge of a lifetime, and we're bringing you along for the ride! All the recipes from the event are available over on my free Patreon. Check out the dishes—along with these episodes ad-free—here:  As we wrap up the series, I want to thank the people that made this possible! Thank you to Lena, my head of operations and chef extraordinaire, for joining me and making the chaos of running mobile, campsite kit"
   }
  ]
 }
