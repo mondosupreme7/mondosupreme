@@ -33,6 +33,7 @@
   var howDlg = document.getElementById('howDlg');
   var winDlg = document.getElementById('winDlg');
   var winText = document.getElementById('winText');
+  var stuckEl = document.getElementById('stuck');
 
   function $(id) { return document.getElementById(id); }
   function fmt(sec) {
@@ -99,6 +100,7 @@
     $('draw3').setAttribute('aria-pressed', prefs.draw === 3 ? 'true' : 'false');
     $('winnable').setAttribute('aria-pressed', prefs.winnable ? 'true' : 'false');
     undoBtn.disabled = !undo.length;
+    $('stuckUndo').disabled = !undo.length;
   }
   function paintStatus() {
     var drawLabel = board.draw === 3 ? 'Draw 3' : 'Draw 1';
@@ -352,10 +354,12 @@
       }, 180);
     });
   }
+  function setStuck(on) {
+    stuckEl.hidden = !on;
+  }
   function commit(move, auto) {
     var label = E.moveLabel(board, move);
     var ids = idsFor(move);
-    var before = capture(ids);
     undo.push((auto ? '*' : '') + E.pack(board) + '@' + meta.moves);
     if (undo.length > 400) undo = undo.slice(-400);
     E.apply(board, move);
@@ -365,18 +369,23 @@
       meta.t0 = Date.now();
       armClock();
     }
+    var plan = null;
+    var stuck = false;
+    if (!auto && !E.won(board)) {
+      if (E.allFaceUp(board)) plan = E.planAuto(board);
+      if (!(plan && plan.length)) stuck = !E.hasProductiveMove(board);
+    }
+    setStuck(stuck);
+    var before = capture(ids);
     render();
     fly(before);
-    if (!auto) say(label);
+    if (!auto) say(stuck ? 'No moves left' : label);
     save();
     if (E.won(board)) {
       onWon();
       return;
     }
-    if (!auto && E.allFaceUp(board)) {
-      var plan = E.planAuto(board);
-      if (plan && plan.length) beginAuto(plan);
-    }
+    if (plan && plan.length) beginAuto(plan);
   }
   function beginAuto(plan) {
     busy = true;
@@ -415,6 +424,7 @@
       statsAtWin = null;
     }
     if (winDlg.open) winDlg.close();
+    setStuck(false);
     render();
     save();
     say('Undid the last move');
@@ -444,6 +454,7 @@
     undo = [];
     statsAtWin = null;
     if (winDlg.open) winDlg.close();
+    setStuck(false);
     render();
     save();
     say(winnable ? 'Winnable deal' : (draw === 3 ? 'Draw 3 deal' : 'Draw 1 deal'));
@@ -733,6 +744,8 @@
   tableEl.addEventListener('touchmove', function (event) {
     if (drag && drag.moved) event.preventDefault();
   }, { passive: false });
+  $('stuckUndo').addEventListener('click', undoMove);
+  $('stuckNew').addEventListener('click', newGame);
   $('newDeal').addEventListener('click', newGame);
   $('draw1').addEventListener('click', function () { setDraw(1); });
   $('draw3').addEventListener('click', function () { setDraw(3); });

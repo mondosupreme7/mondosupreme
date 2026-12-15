@@ -293,6 +293,48 @@
     return moves;
   }
 
+  /* Waste tops you can turn up by drawing and recycling, without playing a card. */
+  function cycleTops(state) {
+    var cards = [];
+    var i;
+    if (!state.stock.length && !state.waste.length) return cards;
+    if (state.draw !== 3) {
+      for (i = 0; i < state.waste.length; i++) cards.push(idOf(state.waste[i]));
+      for (i = 0; i < state.stock.length; i++) cards.push(idOf(state.stock[i]));
+      return cards;
+    }
+    var sim = clone(state);
+    var seen = {};
+    var guard = 0;
+    while (guard++ < 512) {
+      var key = sim.stock.join('.') + '/' + sim.waste.join('.');
+      if (seen[key]) break;
+      seen[key] = 1;
+      if (sim.waste.length) cards.push(idOf(top(sim.waste)));
+      if (sim.stock.length) apply(sim, { t: 'draw' });
+      else if (sim.waste.length) apply(sim, { t: 'recycle' });
+      else break;
+    }
+    return cards;
+  }
+
+  function cardCanLand(state, card) {
+    if (canFoundation(state, card)) return true;
+    for (var c = 0; c < 7; c++) if (canTableau(state, card, c)) return true;
+    return false;
+  }
+
+  function hasProductiveMove(state) {
+    var moves = legalMoves(state, false);
+    var i;
+    for (i = 0; i < moves.length; i++) {
+      if (moves[i].t !== 'draw' && moves[i].t !== 'recycle') return true;
+    }
+    var tops = cycleTops(state);
+    for (i = 0; i < tops.length; i++) if (cardCanLand(state, tops[i])) return true;
+    return false;
+  }
+
   function scoreMove(state, move) {
     var card;
     var reveal;
@@ -557,6 +599,7 @@
     apply: apply,
     revert: revert,
     legalMoves: legalMoves,
+    hasProductiveMove: hasProductiveMove,
     movesFrom: movesFrom,
     bestMove: bestMove,
     scoreMove: scoreMove,
