@@ -334,6 +334,40 @@
     return move.index === 0 && state.t[move.to].length > 0;
   }
 
+  function sameMove(a, b) {
+    if (!a || !b || a.t !== b.t) return false;
+    if (a.t === 'tt') return a.from === b.from && a.index === b.index && a.to === b.to;
+    if (a.t === 'tf' || a.t === 'wt') return a.col === b.col;
+    if (a.t === 'ft') return a.suit === b.suit && a.col === b.col;
+    return a.t === 'wf';
+  }
+
+  /* The move that puts the same card straight back where it just came from. */
+  function straightBack(state, move) {
+    if (move.t === 'ft') return { t: 'tf', col: move.col };
+    if (move.t === 'tt') return { t: 'tt', from: move.to, index: state.t[move.to].length, to: move.from };
+    return null;
+  }
+
+  function turnsCard(state, move) {
+    return move.t === 'tt' && move.index > 0 && !isUp(state.t[move.from][move.index - 1]);
+  }
+
+  /* A wf, tf, wt, or reveal in this position, or a stock/waste card the cycle can land. Skips one undo. */
+  function hasDirect(state, back) {
+    var moves = legalMoves(state, false);
+    var i;
+    for (i = 0; i < moves.length; i++) {
+      var move = moves[i];
+      if (sameMove(move, back)) continue;
+      if (move.t === 'wf' || move.t === 'tf' || move.t === 'wt') return true;
+      if (turnsCard(state, move)) return true;
+    }
+    var tops = cycleTops(state);
+    for (i = 0; i < tops.length; i++) if (cardCanLand(state, tops[i])) return true;
+    return false;
+  }
+
   function hasProductiveMove(state) {
     var moves = legalMoves(state, false);
     var i;
@@ -342,6 +376,14 @@
     }
     var tops = cycleTops(state);
     for (i = 0; i < tops.length; i++) if (cardCanLand(state, tops[i])) return true;
+    for (i = 0; i < moves.length; i++) {
+      var move = moves[i];
+      if (move.t !== 'tt' && move.t !== 'ft') continue;
+      if (isProductive(state, move)) continue;
+      var next = clone(state);
+      apply(next, move);
+      if (hasDirect(next, straightBack(state, move))) return true;
+    }
     return false;
   }
 
