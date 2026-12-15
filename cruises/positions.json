@@ -6,7 +6,7 @@
     "aisstream.io": "Live AIS sampled from aisstream.io (https://aisstream.io/).",
     "openwaters.io": "Open Waters AIS (https://openwaters.io/ais/)."
   },
-  "heard": 2,
+  "heard": 1,
   "ships": {
     "210563000": {
       "aisName": "SPECTRUM OF THE SEAS",
@@ -30,26 +30,26 @@
     },
     "210662000": {
       "aisName": "NAVIGATOR OF THE SEA",
-      "cog": 295.0,
+      "cog": 309.6,
       "destination": "SG SIN> MY PEN",
       "eta": "12-15 05:15",
-      "heading": 295,
-      "lat": 1.25204,
-      "lon": 103.40329,
+      "heading": 311,
+      "lat": 2.17761,
+      "lon": 102.00264,
       "navStatus": 0,
-      "seen": "2026-12-14T09:53:38Z",
-      "sog": 20.5,
+      "seen": "2026-12-14T15:11:15Z",
+      "sog": 16.7,
       "source": "aishub",
       "trail": [
-        {
-          "lat": 1.26453,
-          "lon": 103.86074,
-          "seen": "2026-12-13T22:42:28Z"
-        },
         {
           "lat": 1.25204,
           "lon": 103.40329,
           "seen": "2026-12-14T09:53:38Z"
+        },
+        {
+          "lat": 2.17761,
+          "lon": 102.00264,
+          "seen": "2026-12-14T15:11:15Z"
         }
       ]
     },
@@ -67,39 +67,34 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 25.82571,
-          "lon": -79.97889,
-          "seen": "2026-12-13T22:40:33Z"
-        },
-        {
           "lat": 25.92536,
           "lon": -79.76962,
-          "seen": "2026-12-13T23:57:22Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
     "309436000": {
       "aisName": "LIBERTY OF THE SEAS",
-      "cog": 191.9,
+      "cog": 187.0,
       "destination": "MXCMM",
       "eta": "12-14 16:00",
-      "heading": 189,
-      "lat": 20.2952,
-      "lon": -87.13183,
+      "heading": 184,
+      "lat": 20.27395,
+      "lon": -87.13588,
       "navStatus": 0,
-      "seen": "2026-12-14T10:14:28Z",
+      "seen": "2026-12-14T10:18:52Z",
       "sog": 17.6,
-      "source": "aisstream",
+      "source": "aishub",
       "trail": [
-        {
-          "lat": 29.34012,
-          "lon": -94.76967,
-          "seen": "2026-12-13T22:44:44Z"
-        },
         {
           "lat": 20.2952,
           "lon": -87.13183,
           "seen": "2026-12-14T10:14:28Z"
+        },
+        {
+          "lat": 20.27395,
+          "lon": -87.13588,
+          "seen": "2026-12-14T10:18:52Z"
         }
       ]
     },
@@ -139,7 +134,7 @@
         {
           "lat": -26.53672,
           "lon": 153.87524,
-          "seen": "2026-12-13T22:44:44Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
@@ -157,14 +152,9 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": -22.26489,
-          "lon": 166.43612,
-          "seen": "2026-12-13T22:37:57Z"
-        },
-        {
           "lat": -22.35028,
           "lon": 167.03409,
-          "seen": "2026-12-14T06:07:03Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
@@ -184,32 +174,32 @@
         {
           "lat": 28.36482,
           "lon": -80.52498,
-          "seen": "2026-12-13T22:44:44Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
     "311000397": {
       "aisName": "OVATION OF THE SEAS",
-      "cog": 335.6,
+      "cog": 165.2,
       "destination": "US LAX",
       "eta": "12-14 13:30",
-      "heading": 335,
-      "lat": 33.12717,
-      "lon": -117.9552,
+      "heading": 165,
+      "lat": 32.64104,
+      "lon": -117.7671,
       "navStatus": 0,
-      "seen": "2026-12-14T10:14:16Z",
-      "sog": 10.7,
-      "source": "aisstream",
+      "seen": "2026-12-15T07:42:57Z",
+      "sog": 9.8,
+      "source": "aisstream.io",
       "trail": [
-        {
-          "lat": 32.34442,
-          "lon": -117.63082,
-          "seen": "2026-12-13T22:44:44Z"
-        },
         {
           "lat": 33.12717,
           "lon": -117.9552,
           "seen": "2026-12-14T10:14:16Z"
+        },
+        {
+          "lat": 32.64104,
+          "lon": -117.7671,
+          "seen": "2026-12-15T07:42:57Z"
         }
       ]
     },
@@ -229,7 +219,7 @@
         {
           "lat": 29.27845,
           "lon": -94.61967,
-          "seen": "2026-12-13T22:44:17Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
@@ -247,11 +237,6 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 40.51758,
-          "lon": -73.98861,
-          "seen": "2026-12-13T22:44:07Z"
-        },
-        {
           "lat": 39.16367,
           "lon": -74.01896,
           "seen": "2026-12-14T08:51:17Z"
@@ -260,21 +245,26 @@
     },
     "311001033": {
       "aisName": "WONDER OF THE SEAS",
-      "cog": 293.5,
-      "destination": "BSNAS>USMIA",
-      "eta": "12-14 10:00",
-      "heading": 293,
-      "lat": 25.76009,
-      "lon": -80.12458,
+      "cog": 184.7,
+      "destination": "USMIA>BSCOC",
+      "eta": "12-16 11:45",
+      "heading": 185,
+      "lat": 25.14894,
+      "lon": -79.64074,
       "navStatus": 0,
-      "seen": "2026-12-14T10:15:42Z",
-      "sog": 11.5,
-      "source": "openwaters.io",
+      "seen": "2026-12-15T06:23:07Z",
+      "sog": 7.9,
+      "source": "aishub",
       "trail": [
         {
           "lat": 25.76009,
           "lon": -80.12458,
           "seen": "2026-12-14T10:15:42Z"
+        },
+        {
+          "lat": 25.14894,
+          "lon": -79.64074,
+          "seen": "2026-12-15T06:23:07Z"
         }
       ]
     },
@@ -300,21 +290,26 @@
     },
     "311001259": {
       "aisName": "UTOPIA OF THE SEAS",
-      "cog": 321.9,
-      "destination": "US PCV",
+      "cog": 127.6,
+      "destination": "BSNAS",
       "eta": "12-14 10:00",
-      "heading": 321,
-      "lat": 28.36539,
-      "lon": -80.50422,
+      "heading": 130,
+      "lat": 26.38254,
+      "lon": -78.74373,
       "navStatus": 0,
-      "seen": "2026-12-14T10:10:42Z",
-      "sog": 9.7,
-      "source": "aisstream",
+      "seen": "2026-12-15T06:46:45Z",
+      "sog": 20.2,
+      "source": "openwaters.io",
       "trail": [
         {
           "lat": 28.36539,
           "lon": -80.50422,
           "seen": "2026-12-14T10:10:42Z"
+        },
+        {
+          "lat": 26.38254,
+          "lon": -78.74373,
+          "seen": "2026-12-15T06:46:45Z"
         }
       ]
     },
@@ -331,11 +326,6 @@
       "sog": 16.9,
       "source": "openwaters.io",
       "trail": [
-        {
-          "lat": 28.36573,
-          "lon": -80.53265,
-          "seen": "2026-12-13T22:34:43Z"
-        },
         {
           "lat": 26.30969,
           "lon": -78.67301,
@@ -365,21 +355,26 @@
     },
     "311020600": {
       "aisName": "OASIS OF THE SEAS",
-      "cog": 270.0,
-      "destination": "US PEF",
-      "eta": "12-14 10:00",
-      "heading": 268,
-      "lat": 26.0935,
-      "lon": -80.1094,
+      "cog": 200.9,
+      "destination": "BS NAS",
+      "eta": "12-16 11:15",
+      "heading": 192,
+      "lat": 25.48901,
+      "lon": -79.64424,
       "navStatus": 0,
-      "seen": "2026-12-14T10:16:07Z",
-      "sog": 7.7,
-      "source": "openwaters.io",
+      "seen": "2026-12-15T07:27:50Z",
+      "sog": 5.0,
+      "source": "aishub",
       "trail": [
         {
           "lat": 26.0935,
           "lon": -80.1094,
           "seen": "2026-12-14T10:16:07Z"
+        },
+        {
+          "lat": 25.48901,
+          "lon": -79.64424,
+          "seen": "2026-12-15T07:27:50Z"
         }
       ]
     },
@@ -397,14 +392,9 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 25.78473,
-          "lon": -80.18163,
-          "seen": "2026-12-13T22:44:41Z"
-        },
-        {
           "lat": 25.96457,
           "lon": -79.63857,
-          "seen": "2026-12-14T01:18:57Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
@@ -422,34 +412,29 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 25.99426,
-          "lon": -79.86718,
-          "seen": "2026-12-13T22:44:32Z"
-        },
-        {
           "lat": 24.83488,
           "lon": -80.4021,
-          "seen": "2026-12-14T04:42:00Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
     "311315000": {
       "aisName": "GRANDEUR OF THE SEAS",
-      "cog": 120.7,
+      "cog": 94.6,
       "destination": "BSFPO",
       "eta": "11-27 14:00",
       "heading": 268,
-      "lat": 26.52904,
-      "lon": -78.75768,
+      "lat": 26.52903,
+      "lon": -78.75767,
       "navStatus": 5,
-      "seen": "2026-12-14T10:16:09Z",
+      "seen": "2026-12-15T04:01:02Z",
       "sog": 0.0,
       "source": "openwaters.io",
       "trail": [
         {
-          "lat": 26.52904,
-          "lon": -78.75768,
-          "seen": "2026-12-14T10:16:09Z"
+          "lat": 26.52903,
+          "lon": -78.75767,
+          "seen": "2026-12-15T04:01:02Z"
         }
       ]
     },
@@ -469,7 +454,7 @@
         {
           "lat": 14.40433,
           "lon": -61.11496,
-          "seen": "2026-12-13T22:44:44Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
@@ -489,117 +474,127 @@
         {
           "lat": 22.79325,
           "lon": -109.56933,
-          "seen": "2026-12-14T02:00:49Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
     "311319000": {
       "aisName": "RADIANCE OF THE SEAS",
-      "cog": 217.1,
-      "destination": "MX CZM",
-      "eta": "12-14 11:15",
-      "heading": 215,
-      "lat": 20.66697,
-      "lon": -86.87664,
+      "cog": 188.4,
+      "destination": "HN RTB",
+      "eta": "12-15 13:15",
+      "heading": 188,
+      "lat": 20.37401,
+      "lon": -87.06684,
       "navStatus": 0,
-      "seen": "2026-12-14T10:12:22Z",
-      "sog": 11.8,
+      "seen": "2026-12-14T22:50:24Z",
+      "sog": 17.6,
       "source": "aishub",
       "trail": [
         {
           "lat": 20.66697,
           "lon": -86.87664,
           "seen": "2026-12-14T10:12:22Z"
+        },
+        {
+          "lat": 20.37401,
+          "lon": -87.06684,
+          "seen": "2026-12-14T22:50:24Z"
         }
       ]
     },
     "311321000": {
       "aisName": "VISION OF THE SEAS",
-      "cog": 270.0,
+      "cog": 198.0,
       "destination": "PR SJU",
       "eta": "12-10 11:15",
-      "heading": 270,
-      "lat": 18.14781,
-      "lon": -64.93129,
+      "heading": 185,
+      "lat": 17.98584,
+      "lon": -65.03769,
       "navStatus": 0,
-      "seen": "2026-12-12T19:12:33Z",
-      "sog": 8.3,
+      "seen": "2026-12-15T00:32:36Z",
+      "sog": 7.1,
       "source": "openwaters.io",
       "trail": [
         {
-          "lat": 18.14781,
-          "lon": -64.93129,
-          "seen": "2026-12-13T22:44:44Z"
+          "lat": 17.98584,
+          "lon": -65.03769,
+          "seen": "2026-12-15T00:32:36Z"
         }
       ]
     },
     "311361000": {
       "aisName": "BRILLIANCE OF SEAS",
-      "cog": 168.6,
-      "destination": "USFLL",
-      "eta": "12-14 09:30",
-      "heading": 90,
-      "lat": 26.08629,
-      "lon": -80.11681,
+      "cog": 83.4,
+      "destination": "BSNAS",
+      "eta": "12-15 11:30",
+      "heading": 103,
+      "lat": 26.14108,
+      "lon": -79.61387,
       "navStatus": 0,
-      "seen": "2026-12-14T10:16:12Z",
-      "sog": 0.2,
-      "source": "openwaters.io",
+      "seen": "2026-12-15T00:31:36Z",
+      "sog": 12.3,
+      "source": "aishub",
       "trail": [
-        {
-          "lat": 26.36825,
-          "lon": -78.65924,
-          "seen": "2026-12-13T22:44:44Z"
-        },
         {
           "lat": 26.08629,
           "lon": -80.11681,
           "seen": "2026-12-14T10:16:12Z"
+        },
+        {
+          "lat": 26.14108,
+          "lon": -79.61387,
+          "seen": "2026-12-15T00:31:36Z"
         }
       ]
     },
     "311492000": {
       "aisName": "SERENADE OF THE SEAS",
-      "cog": 319.3,
-      "destination": "US CAT",
-      "eta": "12-14 14:30",
-      "heading": 317,
-      "lat": 33.05965,
-      "lon": -117.72392,
+      "cog": 153.4,
+      "destination": "MX ESE",
+      "eta": "12-15 14:50",
+      "heading": 153,
+      "lat": 32.59579,
+      "lon": -117.62183,
       "navStatus": 0,
-      "seen": "2026-12-14T10:15:21Z",
-      "sog": 8.2,
-      "source": "aisstream.io",
+      "seen": "2026-12-15T07:41:00Z",
+      "sog": 8.1,
+      "source": "aishub",
       "trail": [
-        {
-          "lat": 32.71668,
-          "lon": -117.17431,
-          "seen": "2026-12-13T22:33:36Z"
-        },
         {
           "lat": 33.05965,
           "lon": -117.72392,
           "seen": "2026-12-14T10:15:21Z"
+        },
+        {
+          "lat": 32.59579,
+          "lon": -117.62183,
+          "seen": "2026-12-15T07:41:00Z"
         }
       ]
     },
     "311493000": {
       "aisName": "MARINER OF THE SEAS",
-      "cog": 157.0,
-      "destination": "CZM",
-      "eta": "12-14 12:15",
-      "heading": 155,
-      "lat": 29.7056,
-      "lon": -89.98002,
+      "cog": 41.8,
+      "destination": "KYGEC",
+      "eta": "12-15 15:00",
+      "heading": 42,
+      "lat": 20.76448,
+      "lon": -86.7781,
       "navStatus": 0,
-      "seen": "2026-12-13T00:55:21Z",
-      "sog": 12.7,
-      "source": "openwaters.io",
+      "seen": "2026-12-14T23:09:34Z",
+      "sog": 23.6,
+      "source": "aishub",
       "trail": [
         {
           "lat": 29.7056,
           "lon": -89.98002,
           "seen": "2026-12-14T10:16:18Z"
+        },
+        {
+          "lat": 20.76448,
+          "lon": -86.7781,
+          "seen": "2026-12-14T23:09:34Z"
         }
       ]
     },
@@ -637,44 +632,39 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 27.86583,
-          "lon": -82.44256,
-          "seen": "2026-12-13T22:40:15Z"
-        },
-        {
           "lat": 27.39176,
           "lon": -83.10091,
-          "seen": "2026-12-14T02:06:22Z"
+          "seen": "2026-12-15T07:44:10Z"
         }
       ]
     },
     "311805000": {
       "aisName": "M/V RHAPSODY OTS",
-      "cog": 97.5,
-      "destination": "SX PHI",
-      "eta": "12-09 11:00",
-      "heading": 98,
-      "lat": 18.00923,
-      "lon": -63.15658,
+      "cog": 118.6,
+      "destination": "AG SJO",
+      "eta": "12-15 11:00",
+      "heading": 115,
+      "lat": 17.81244,
+      "lon": -62.97806,
       "navStatus": 0,
-      "seen": "2026-12-14T10:15:37Z",
-      "sog": 7.1,
-      "source": "aisstream.io",
+      "seen": "2026-12-15T00:39:39Z",
+      "sog": 9.2,
+      "source": "aishub",
       "trail": [
-        {
-          "lat": 18.2654,
-          "lon": -64.49192,
-          "seen": "2026-12-13T22:40:40Z"
-        },
         {
           "lat": 18.00923,
           "lon": -63.15658,
           "seen": "2026-12-14T10:15:37Z"
+        },
+        {
+          "lat": 17.81244,
+          "lon": -62.97806,
+          "seen": "2026-12-15T00:39:39Z"
         }
       ]
     }
   },
   "source": "aisstream.io",
   "sourceUrl": "https://aisstream.io/",
-  "updated": "2026-12-14T10:16:18Z"
+  "updated": "2026-12-15T07:44:10Z"
 }
