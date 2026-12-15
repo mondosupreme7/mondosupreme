@@ -144,7 +144,8 @@ body.chat-page .era-top,body.board-page .era-top{padding:4px 6px}
 body.is-playing .era-top,body.is-playing .era-foot{display:none!important}
 body.is-playing main.wrap{border:0;background:transparent;margin:0;padding:0}
 body.chat-page .chat-compose{background:#c0c0c0;border-top:2px solid #808080}
-body.chat-page .chat-status,body.chat-page .chat-rules,body.chat-page .chat-empty,body.chat-page .chat-bans{color:#111827}
+body.chat-page .chat-status,body.chat-page .chat-rules,body.chat-page .chat-bans{color:#111827}
+html[data-theme="retro"] body.chat-page .chat-empty{color:#fff}
 body.night{background:#008080;color:#111827}
 body.night .night-main{background:#000;color:#86efac;border:3px ridge #dfdfdf}
 body.night .site-header{background:#c0c0c0;border-bottom:2px solid #404040;box-shadow:none}
