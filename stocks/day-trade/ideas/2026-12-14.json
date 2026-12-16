@@ -1,0 +1,32 @@
+{
+  "session": "2026-12-14",
+  "candidates": [
+    {
+      "ticker": "PFG",
+      "side": "short",
+      "catalyst": "401(k) cyber outage -8.6% Fri, then 8-K said contained; AH +5-6% recovery",
+      "setup": "conditional gap-up fade: Setup B VWAP rejection 10:30+, ORB short only if OR width 0.3-2.5%",
+      "trigger": {
+        "price": null,
+        "condition": "break_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "open_at_or_above": 92.33
+      },
+      "notes": "Only if it opens >= +3% (>= ~92.33). Dynamic levels; no stop/target price written."
+    }
+  ]
+}

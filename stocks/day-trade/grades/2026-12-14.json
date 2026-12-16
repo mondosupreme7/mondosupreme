@@ -1,0 +1,33 @@
+{
+  "session": "2026-12-14",
+  "graded_at": "2026-12-16T07:52:23-05:00",
+  "ideas_file": "2026-12-14.json",
+  "source": "alpaca_iex_1m",
+  "results": [
+    {
+      "ticker": "PFG",
+      "side": "short",
+      "setup": "conditional gap-up fade: Setup B VWAP rejection 10:30+, ORB short only if OR width 0.3-2.5%",
+      "pick": true,
+      "setup_family": "orb_then_vwap",
+      "triggered": false,
+      "status": "not_triggered",
+      "trigger_time": null,
+      "minutes_to_trigger": null,
+      "entry": null,
+      "stop": null,
+      "target": null,
+      "exit": null,
+      "exit_time": null,
+      "r": null,
+      "r_net": null,
+      "mfe_r": null,
+      "mae_r": null,
+      "reason": "open 90.82 failed open_at_or_above 92.33",
+      "open": 90.82,
+      "mode": "derived",
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m"
+    }
+  ]
+}

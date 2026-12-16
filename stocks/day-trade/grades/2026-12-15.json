@@ -1,0 +1,79 @@
+{
+  "session": "2026-12-15",
+  "graded_at": "2026-12-16T07:52:24-05:00",
+  "ideas_file": "2026-12-15.json",
+  "source": "alpaca_iex_1m",
+  "results": [
+    {
+      "ticker": "NET",
+      "side": "short",
+      "setup": "conditional gap-up fade: ORB short 9:35-11:00, else Setup B VWAP rejection 10:30+",
+      "pick": true,
+      "setup_family": "orb_then_vwap",
+      "triggered": false,
+      "status": "not_triggered",
+      "trigger_time": null,
+      "minutes_to_trigger": null,
+      "entry": null,
+      "stop": null,
+      "target": null,
+      "exit": null,
+      "exit_time": null,
+      "r": null,
+      "r_net": null,
+      "mfe_r": null,
+      "mae_r": null,
+      "reason": "no valid ORB/VWAP signal in the window",
+      "open": 330.03,
+      "mode": "derived",
+      "opening_range": {
+        "low": 313.685,
+        "high": 330.03,
+        "width_pct": 5.08,
+        "orb_valid": false
+      },
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m"
+    },
+    {
+      "ticker": "RLAY",
+      "side": "short",
+      "setup": "conditional gap-up fade: ORB short, otherwise VWAP rejection after 10:30",
+      "pick": true,
+      "setup_family": "orb_then_vwap",
+      "triggered": true,
+      "mode": "derived",
+      "setup_fired": "VWAP rejection",
+      "trigger_price": 22.54,
+      "trigger_time": "13:45",
+      "minutes_to_trigger": 250,
+      "open": 21.5,
+      "opening_range": {
+        "low": 21.43,
+        "high": 22.745,
+        "width_pct": 5.95,
+        "orb_valid": false
+      },
+      "entry": 22.495,
+      "stop": 22.68,
+      "target": 22.125,
+      "exit": 22.68,
+      "exit_time": "14:30",
+      "status": "stop",
+      "r": -1.0,
+      "r_net": -1.122,
+      "mfe_r": 0.892,
+      "mae_r": 1.027,
+      "book_rules": {
+        "status": "stop",
+        "exit": 22.68,
+        "exit_time": "14:30",
+        "r": -1.0,
+        "r_net": -1.122,
+        "note": "same trade with stop moved to breakeven at +1.0R (playbook scoring rule)"
+      },
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m"
+    }
+  ]
+}

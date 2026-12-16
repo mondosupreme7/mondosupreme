@@ -1,0 +1,87 @@
+{
+  "session": "2026-12-16",
+  "candidates": [
+    {
+      "ticker": "HEI",
+      "side": "short",
+      "catalyst": "Q4 FY26 beat but shares fell AH (-3.7%), slower organic growth in airline-parts unit",
+      "setup": "earnings gap-down: ORB short, else VWAP rejection after 10:30; only if open <= 346.55",
+      "trigger": {
+        "price": 346.55,
+        "condition": "open_at_or_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 321.54
+      },
+      "notes": "Open condition is a qualifier; entry is the ORB/VWAP setup. Stop/target dynamic (null)."
+    },
+    {
+      "ticker": "PRAX",
+      "side": "short",
+      "catalyst": "FDA complete response letter on relutrigine",
+      "setup": "FDA CRL gap-down short; only if open between 349.80 and 377.00 and stays above Rule 201 line 349.79",
+      "trigger": {
+        "price": 349.8,
+        "price_max": 377.0,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 349.79
+      },
+      "notes": "Likely blocked: AH 333.00 is past the Rule 201 line. Entry via ORB/VWAP setup; stop/target dynamic (null)."
+    },
+    {
+      "ticker": "AXSM",
+      "side": "short",
+      "catalyst": "8-K: chief commercial officer resigning (weak catalyst); AH -3.5%",
+      "setup": "marginal gap-down short: ORB short, else VWAP rejection; only if open <= 145.82",
+      "trigger": {
+        "price": 145.82,
+        "condition": "open_at_or_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 135.3
+      },
+      "notes": "Open condition is a qualifier; entry is the ORB/VWAP setup. Stop/target dynamic (null)."
+    }
+  ]
+}
