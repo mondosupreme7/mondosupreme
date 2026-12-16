@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-15T10:04:00Z",
+ "fetchedAt": "2026-12-16T21:02:50Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,96 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "y4NgMVI0CLo",
+   "title": "For an Easy, Showstopping Appetizer, Make Clams Casino | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-16",
+   "thumbnail": "https://i.ytimg.com/vi/y4NgMVI0CLo/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=y4NgMVI0CLo",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Looking for an easy dish that will wow guests? Try our recipe for clams casino! Ashley Moore shows Julia Collin Davison how to master this classic New England seafood appetizer by cooking each component individually for optimal flavor and texture. Ashley demonstrates how to toast panko breadcrumbs with garlic, fresh thyme, and parsley so they stay crisp; then she steams littleneck clams in dry white wine to capture their briny clam broth. Last, Ashley whips up a smoky bacon, bell pepper, and shallot compound butter that melts right into each shell under a hot oven. Clams Casino Recipe:  Discov"
+  },
+  {
+   "videoId": "sS8pS3MG3mc",
+   "title": "Three Cheese Balls That Will Make You Famous | Food Wishes",
+   "channel": "Food Wishes",
+   "handle": "foodwishes",
+   "published": "2026-12-16",
+   "thumbnail": "https://i.ytimg.com/vi/sS8pS3MG3mc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=sS8pS3MG3mc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "I’m very excited to share my three favorite cheese balls, which I think will make you famous, or at the very least, very well known at parties in your area. You’ll learn how to make an Italian deli cheese ball, a jalapeño popper cheese ball, as well as the classic fig, gorgonzola, and toasted pecan cheese ball – all of which can all be done ahead of time. Enjoy! For the fully formatted, printable, written recipe, follow these links:    To become a Member of Food Wishes, and read Chef John’s post about Three Cheese Balls That Will Make You Famous, follow this link:  You can also find more of Ch"
+  },
+  {
+   "videoId": "q8-0OQZ9GcU",
+   "title": "Roasting 101: Reverse-Sear Prime Rib",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-16",
+   "thumbnail": "https://i.ytimg.com/vi/q8-0OQZ9GcU/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=q8-0OQZ9GcU",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "We're back with another lesson from Roasting 101! For today's class, we're going over how to roast the perfect prime rib–reverse-sear style. Everything from this series is available for free on my Patreon. Sign up to unlock the written recipes, guides, and more, including my ultimate guide to roasting anything:  ROASTING 101 SYLLABUS 📝 🐄 Recipe, Reverse-Seared Prime Rib:  🐄 Prime Rib Guide, Part 1:  🐄 Prime Rib Guide, Part 2:  🐖 Recipe, Reverse-Seared Pork Loin with Apple Cider Gastrique:  🐖 Pork Loin Guide:  🐑 Recipe, Perfectly Roasted Leg of Lamb:  🐑 Leg of Lamb Guide:  A good thermometer is"
+  },
+  {
+   "videoId": "DoAlt6-nI6U",
+   "title": "My Grandma Discovered The Best Cannoli Shell",
+   "channel": "NOT ANOTHER COOKING SHOW",
+   "handle": "notanothercookingshow",
+   "published": "2026-12-16",
+   "thumbnail": "https://i.ytimg.com/vi/DoAlt6-nI6U/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=DoAlt6-nI6U",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "👉Sign up here:  Get a welcome bonus after completing your first offer. 💸Get rewarded with Freecash. Play games, complete offers, and earn rewards along the way. Brands pay Freecash to connect with people who engage with their games and apps, and Freecash shares part of that value with you. Homemade pizzelle cannoli turn classic Italian Christmas cookies into crispy, chocolate-lined cannoli shells filled with sweet ricotta and mascarpone cream. It's been 25 years since I've had one of my grandma's secret snacks: pizzelle. These thin, crispy Italian cookies were traditionally made using ornate c"
+  },
+  {
+   "videoId": "9wvgvnz4g-I",
+   "title": "Easy Crème Brûlée Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-16",
+   "thumbnail": "https://i.ytimg.com/vi/9wvgvnz4g-I/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=9wvgvnz4g-I",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "A silky Crème Brûlée is quite easy to make at home with just cream, eggs, sugar, and vanilla. It whisks together without tempering, and bakes in under 45 minutes! Get my tips for a custard that’s baked perfectly, and how to avoid one that’s too soft or overbaked. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
+  {
+   "videoId": "lcVlYWycR0A",
+   "title": "The $50-a-Pound Bakery Cookie I Make for $11",
+   "channel": "Sip and Feast",
+   "handle": "sipandfeast",
+   "published": "2026-12-15",
+   "thumbnail": "https://i.ytimg.com/vi/lcVlYWycR0A/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=lcVlYWycR0A",
+   "ingredients": [
+    "1 pound (454g) almond paste - sliced",
+    "1 cup (200g) granulated sugar",
+    "2 large egg whites",
+    "1 1/2 cups (200g) pignoli nuts",
+    "1/4 cup (25g) confectioner's sugar - optional, for decorating"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making EASY Italian Pignoli Cookies. These are expensive cookies in bakeries, but I'll show you how to make them for a fraction of the cost. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  OXO Digital Scale:  Odense Almond Paste:  Solo Almond Paste:  Kitchen Cordless Hand Mixer:  OXO Tablespoon cookie scooper:  Cookie Scoop Set:  Nordic Ware Baking Sheet and Wire Rack:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate"
+  },
   {
    "videoId": "yglUKhiOdz0",
    "title": "Just 44 seconds of pure chaos with Anthony Mackie and Simu Liu #avengers #doomsday #pizzainterview",
@@ -142,7 +232,7 @@
    "steps": [
     "Watch the full method in the video."
    ],
-   "blurb": "Fill your holiday cookie tins with five of our show-stopping recipes! Dan Souza shows Julia Collin Davison how to make easy holiday sugar cookies using a technique for croissant-making to ensure a perfect blend of butter and sugar, resulting in a flat, crisp-tender cookie ready for royal icing. Bridget Lancaster shares our foolproof Millionaire's Shortbread with a creamy caramel layer and tempered bittersweet chocolate. Elle Simone Scott bakes chewy, intensely peanut-flavored cookies with roasted peanuts. Erin McMurrer shows Bridget Lancaster how to make a European favorite, Belgian spice cook"
+   "blurb": "Fill your holiday cookie tins with five of our show-stopping recipes! Dan Souza shows Julia Collin Davison how to make easy holiday sugar cookies using a technique for croissant-making to ensure a perfect blend of butter and sugar, resulting in a flat, crisp-tender cookie ready for royal icing. Bridget Lancaster shares our foolproof Millionaire's Shortbread with a creamy caramel layer and tempered bittersweet chocolate. Erin McMurrer bakes chewy, intensely peanut-flavored cookies with roasted peanuts. Erin McMurrer shows Bridget Lancaster how to make a European favorite, Belgian spice cookies "
   },
   {
    "videoId": "yHbcy0ZrY7M",
@@ -1767,90 +1857,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Your cutting board is just as important as your chef’s knife, and choosing the wrong one can ruin a sharp edge in seconds. Lisa McManus and Hannah Crowley break down our rigorous testing across glass, titanium, steel, plastic, bamboo, and wood cutting boards. Find out why glass and metal boards wreck knife blades after just a few cuts, see our robot-arm sharpness tests on bamboo versus hardwood cutting boards, and see why edge-grain teak is our ultimate choice for durability and blade protection. Plus, learn the lab-proven rules for cutting board hygiene and care. Heavy Duty Cutting Boards:  L"
-  },
-  {
-   "videoId": "QnzXTunK_Qk",
-   "title": "Carolina Gelen celebrates Thanksgiving with a pecan pie twist on this traditional Romanian dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-14",
-   "thumbnail": "https://i.ytimg.com/vi/QnzXTunK_Qk/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=QnzXTunK_Qk",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get the recipe for Salted Caramel and Pecan Cream Slice on NYT Cooking! ------------------------------------------ Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "LiAcmnGGeI4",
-   "title": "Pumpkin Cinnamon Rolls",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-14",
-   "thumbnail": "https://i.ytimg.com/vi/LiAcmnGGeI4/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=LiAcmnGGeI4",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
-  },
-  {
-   "videoId": "w7y5MnAmriw",
-   "title": "Would you frequent Kim Kardashian and Sarah Paulson’s kid food restaurant? #allsfair #pizzainterview",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/w7y5MnAmriw/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=w7y5MnAmriw",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "sOl4R3iTesA",
-   "title": "Exploring the Grotto 🏜️",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/sOl4R3iTesA/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=sOl4R3iTesA",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "From my new series, Cooking on the River"
-  },
-  {
-   "videoId": "efRxUBcrii4",
-   "title": "We Used Science to Cook the Ultimate Thanksgiving Recipes | America’s Test Kitchen",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/efRxUBcrii4/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=efRxUBcrii4",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Master culinary science for an unforgettable Thanksgiving feast! In this deep dive, Dan Souza breaks down the food science of four essential holiday dishes. First, learn why cooking turkey confit--in fat--is gentler than water and better at locking in flavor. Explore cranberry science and learn how pectin, acidity, and precise sugar concentrations can produce a luscious cranberry tart and tangy shrub syrup. Dan also explains potato starch and breaks down which potatoes are best to use to achieve the ultimate fluffy mashed potatoes. Finally, Dan explains the Asian tangzhong (water roux) techniq"
-  },
-  {
-   "videoId": "Hn-OdzjaznA",
-   "title": "Kim Kardashian, Sarah Paulson, Niecy Nash-Betts and Naomi Watts take on the #PizzaInterview",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-13",
-   "thumbnail": "https://i.ytimg.com/vi/Hn-OdzjaznA/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=Hn-OdzjaznA",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
   }
  ]
 }
