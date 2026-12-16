@@ -1989,7 +1989,7 @@
     var ledger = el('details', 'paper-ledger');
     ledger.appendChild(el('summary', '', parts ? ledgerHeading(book.events) : 'Ledger'));
     var list = el('ol', 'paper-events');
-    (parts ? parts.main : []).forEach(function (event) {
+    (parts ? parts.main.slice().reverse() : []).forEach(function (event) {
       list.appendChild(renderEventItem(event));
     });
     if (!list.childNodes.length) {
@@ -2002,7 +2002,7 @@
       var expired = el('details', 'paper-ledger');
       expired.appendChild(el('summary', '', expiredLabel));
       var expiredList = el('ol', 'paper-events');
-      parts.expired.forEach(function (event) {
+      parts.expired.slice().reverse().forEach(function (event) {
         expiredList.appendChild(renderEventItem(event));
       });
       expired.appendChild(expiredList);
