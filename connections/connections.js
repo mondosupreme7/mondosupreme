@@ -85,7 +85,8 @@
   var data = load();
   data.connections = data.connections || {};
   data.sudoku = data.sudoku || {};
-  var conn = data.connections[today] || { solved: [], mistakes: 0, selected: [], done: false, streak: data.connStreak || 0 };
+  var conn = data.connections[today] || { solved: [], mistakes: 0, selected: [], done: false, streak: data.connStreak || 0, guesses: [] };
+  if (!Array.isArray(conn.guesses)) conn.guesses = [];
   var size = 6;
   var sudo = null;
   var timerId = 0;
@@ -166,17 +167,23 @@
         $('connMsg').textContent = 'Solved. Share the color grid, not the words.';
       } else $('connMsg').textContent = hit.name + '.';
     } else {
-      conn.mistakes += 1;
-      var one = bank.groups.some(function (group) {
-        var n = group.words.filter(function (word) { return conn.selected.indexOf(word) >= 0; }).length;
-        return n === 3;
-      });
-      $('connMsg').textContent = one ? 'One away.' : 'Those four are not a group.';
-      if (conn.mistakes >= 4) {
-        conn.done = true;
-        data.connStreak = 0;
-        $('connMsg').textContent = 'Out of mistakes. The groups are saved on this device.';
-        bank.groups.forEach(function (group) { if (conn.solved.indexOf(group.name) < 0) conn.solved.push(group.name); });
+      var key = conn.selected.slice().sort().join();
+      if (conn.guesses.indexOf(key) >= 0) {
+        $('connMsg').textContent = 'Already guessed.';
+      } else {
+        conn.guesses.push(key);
+        conn.mistakes += 1;
+        var one = bank.groups.some(function (group) {
+          var n = group.words.filter(function (word) { return conn.selected.indexOf(word) >= 0; }).length;
+          return n === 3;
+        });
+        $('connMsg').textContent = one ? 'One away.' : 'Those four are not a group.';
+        if (conn.mistakes >= 4) {
+          conn.done = true;
+          data.connStreak = 0;
+          $('connMsg').textContent = 'Out of mistakes. The groups are saved on this device.';
+          bank.groups.forEach(function (group) { if (conn.solved.indexOf(group.name) < 0) conn.solved.push(group.name); });
+        }
       }
     }
     persistConn();
