@@ -486,3 +486,9 @@ html body.mmo-page.is-playing #questDialog[hidden]{display:none !important}
   .hud-top .frames{flex-wrap:wrap}
   .hud-top .frame{flex:1 1 100%}
 }
+/* 320px action bar. Talk was minmax(72px,1.1fr), so each ability had ~38px of text and overflow:hidden clipped Whirlwind. Give the names that width back. */
+@media (max-width:360px){
+  html body.mmo-page.is-playing .slots{grid-template-columns:minmax(44px,0.7fr) repeat(4,minmax(0,1fr))}
+  html body.mmo-page.is-playing .slot{padding-left:2px;padding-right:2px}
+  html body.mmo-page.is-playing .slot .nm{font-size:11px;overflow-wrap:anywhere}
+}
