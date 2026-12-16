@@ -266,6 +266,9 @@ class BackfillFiles(unittest.TestCase):
         self.assertIn("ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}", text)
         self.assertIn("plan_grade", text)
         self.assertIn("dtlib.is_session", text)
+        self.assertIn("permissions:\n  contents: read\n", text)
+        self.assertNotIn("\n  contents: write\n", text)
+        self.assertIn("permission-contents: write", text)
 
 
 if __name__ == "__main__":

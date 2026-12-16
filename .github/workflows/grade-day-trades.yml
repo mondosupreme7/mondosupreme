@@ -16,6 +16,10 @@ name: Grade day-trade shadows
 # race the paper day-trade engine. The commit identity matches the other
 # data jobs. Grades that had to use the Yahoo fallback are tagged by the
 # script (source yahoo_1m or yahoo_5m).
+#
+# contents stays read. The test job runs pull_request code, so the default
+# token must not be able to push. The grade job checks out with the App
+# token and pushes with that token.
 
 on:
   pull_request:
@@ -37,7 +41,7 @@ on:
         default: ''
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   test:
