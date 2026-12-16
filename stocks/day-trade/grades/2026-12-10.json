@@ -1,0 +1,73 @@
+{
+  "session": "2026-12-10",
+  "graded_at": "2026-12-16T07:52:23-05:00",
+  "ideas_file": "2026-12-10.json",
+  "source": "alpaca_iex_1m",
+  "results": [
+    {
+      "ticker": "ADBE",
+      "side": "short",
+      "setup": "gap-down continuation: ORB short, else VWAP rejection after 10:30",
+      "pick": true,
+      "setup_family": "orb_then_vwap",
+      "triggered": true,
+      "mode": "derived",
+      "setup_fired": "VWAP rejection",
+      "trigger_price": 201.9,
+      "trigger_time": "11:25",
+      "minutes_to_trigger": 110,
+      "open": 197.76,
+      "opening_range": {
+        "low": 197.76,
+        "high": 204.75,
+        "width_pct": 3.47,
+        "orb_valid": false
+      },
+      "entry": 201.775,
+      "stop": 202.73,
+      "target": 199.865,
+      "exit": 202.73,
+      "exit_time": "11:35",
+      "status": "stop",
+      "r": -1.0,
+      "r_net": -1.1,
+      "mfe_r": 0.283,
+      "mae_r": 1.0,
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m",
+      "raw": {
+        "status": "stop",
+        "exit": 202.73,
+        "exit_time": "11:35",
+        "r": -1.0,
+        "r_net": -1.1,
+        "note": "no breakeven move; the stop stays at the initial stop"
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "side": "short",
+      "setup": "conditional gap-up fade: ORB short, else VWAP rejection after 10:30; only if gap >= 3%",
+      "pick": true,
+      "setup_family": "orb_then_vwap",
+      "triggered": false,
+      "status": "not_triggered",
+      "trigger_time": null,
+      "minutes_to_trigger": null,
+      "entry": null,
+      "stop": null,
+      "target": null,
+      "exit": null,
+      "exit_time": null,
+      "r": null,
+      "r_net": null,
+      "mfe_r": null,
+      "mae_r": null,
+      "reason": "open gap +2.25% under the 3.0% bar",
+      "open": 323.525,
+      "mode": "derived",
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m"
+    }
+  ]
+}

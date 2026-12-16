@@ -1,0 +1,111 @@
+{
+  "session": "2026-12-09",
+  "candidates": [
+    {
+      "ticker": "LULU",
+      "side": "short",
+      "catalyst": "Q3 after close 12/8: comps -13%, FY revenue guide cut; AH about -7%",
+      "setup": "gap-down continuation: ORB short, else VWAP rejection after 10:30",
+      "trigger": {
+        "price": null,
+        "condition": "break_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true
+      },
+      "notes": "Trigger/stop are dynamic (OR low-0.01 / OR high+0.01, or signal-bar low-0.01 / high+0.01), so price/stop/target are null; grader derives them from bars. Shares given only as a 10-21 range."
+    },
+    {
+      "ticker": "AVAV",
+      "side": "short",
+      "catalyst": "FQ2 beat and raised FY27 guidance; AH about +17%",
+      "setup": "conditional gap-up fade: ORB short, else VWAP rejection after 10:30, only below own VWAP and SPY below VWAP",
+      "trigger": {
+        "price": null,
+        "condition": "break_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true
+      },
+      "notes": "Dynamic ORB/VWAP levels; no numeric trigger written."
+    },
+    {
+      "ticker": "SAIL",
+      "side": "short",
+      "catalyst": "Reported 12/8 before open, in line; AH slid to 24.60 (-6.1%)",
+      "setup": "VWAP rejection short from 10:30 only (ORB likely skipped on width)",
+      "trigger": {
+        "price": null,
+        "condition": "break_below",
+        "not_before": "10:30"
+      },
+      "setup_rule": "vwap_rejection",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "10:30",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true
+      },
+      "notes": "Dynamic signal-bar levels. Post-session score recorded trigger 24.29, stop 24.41, target 23.94 (not used as inputs)."
+    },
+    {
+      "ticker": "NAVN",
+      "side": "short",
+      "catalyst": "+13% AH (revenue beat, raised outlook)",
+      "setup": "watch-only last night; engine took a VWAP-rejection short",
+      "trigger": {
+        "price": null,
+        "condition": "break_below",
+        "not_before": "10:30"
+      },
+      "setup_rule": "vwap_rejection",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "10:30",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true
+      },
+      "notes": "Listed under 'Watch only (not picks)' in the ideas file, but scored in the playbook, so included with pick=false. Post-session score recorded trigger 33.88, stop 34.13, target 33.33."
+    }
+  ]
+}

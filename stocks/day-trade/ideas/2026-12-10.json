@@ -1,0 +1,60 @@
+{
+  "session": "2026-12-10",
+  "candidates": [
+    {
+      "ticker": "ADBE",
+      "side": "short",
+      "catalyst": "FQ4 after close 12/9: FY27 revenue guide below consensus; AH about -3.9%",
+      "setup": "gap-down continuation: ORB short, else VWAP rejection after 10:30",
+      "trigger": {
+        "price": null,
+        "condition": "break_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 187.29
+      },
+      "notes": "Dynamic levels. Post-session score recorded trigger 201.90, stop 202.73, target 199.56."
+    },
+    {
+      "ticker": "AVGO",
+      "side": "short",
+      "catalyst": "FQ4 beat and raise; AH about +2.8% (borderline vs 3% gap bar)",
+      "setup": "conditional gap-up fade: ORB short, else VWAP rejection after 10:30; only if gap >= 3%",
+      "trigger": {
+        "price": null,
+        "condition": "break_below"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "open_gap_pct_min": 3.0,
+        "prev_close": 316.4
+      },
+      "notes": "Gap >= 3% vs prior close 316.40 (IEX) written as a condition; no trigger price written."
+    }
+  ]
+}
