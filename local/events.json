@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T01:37:15Z",
+ "updated": "2026-12-16T12:54:06Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "City of Titusville",
@@ -60,7 +60,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 31
+   "count": 30
   },
   {
    "name": "Launch Library 2",
@@ -70,20 +70,6 @@
   }
  ],
  "events": [
-  {
-   "id": "9bfbabd56e6541bd",
-   "title": "Norwegian Getaway in port",
-   "start": "2026-12-14T22:00:00Z",
-   "end": "2026-12-15T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
   {
    "id": "6934d1eead4ec784",
    "title": "Odyssey of the Seas in port",
@@ -97,20 +83,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "6d140705d9fe49ca",
-   "title": "Development Review Committee",
-   "start": "2026-12-15T19:00:00Z",
-   "end": "2026-12-16T04:59:00Z",
-   "town": "Titusville",
-   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=3125",
-   "description": "https://www.titusville.com/calendar.aspx?EID=3125",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "b8f5265d72d3cee0",
