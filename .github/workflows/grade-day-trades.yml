@@ -17,6 +17,14 @@ name: Grade day-trade shadows
 # data jobs. Grades that had to use the Yahoo fallback are tagged by the
 # script (source yahoo_1m or yahoo_5m).
 #
+# Nightly ideas land on the data-only branch day-trade-ideas, at
+# stocks/day-trade/ideas/YYYY-MM-DD.json, after 8 p.m. ET. That branch is
+# never written by this workflow. The grade job fetches it and, when that
+# date's file is there, copies the file onto main, grades it, and commits
+# the ideas file and the grades together. A missing branch leaves the ideas
+# already on main in place. No ideas file, or a day that is not an NYSE
+# session, exits 0.
+#
 # contents stays read. The test job runs pull_request code, so the default
 # token must not be able to push. The grade job checks out with the App
 # token and pushes with that token.
@@ -88,6 +96,34 @@ jobs:
           INPUT_DATE: ${{ github.event.inputs.date }}
         run: |
           python3 - <<'PY'
+          import os, re
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          event = os.environ.get("EVENT_NAME", "")
+          raw = (os.environ.get("INPUT_DATE") or "").strip()
+          now = datetime.now(ZoneInfo("America/New_York"))
+          session = raw if event == "workflow_dispatch" and raw else now.date().isoformat()
+          path = os.environ["RUNNER_TEMP"] + "/grade-date"
+          # Only a real session date is used as a git path. plan_grade rejects the rest.
+          open(path, "w", encoding="utf-8").write(session if re.fullmatch(r"\d{4}-\d{2}-\d{2}", session) else "")
+          PY
+          DATE="$(cat "$RUNNER_TEMP/grade-date")"
+          if [ -n "$DATE" ]; then
+            # Read the nightly feed. Do not create day-trade-ideas and do not push it.
+            if git ls-remote --exit-code --heads origin day-trade-ideas >/dev/null 2>&1; then
+              git fetch origin day-trade-ideas
+              path="stocks/day-trade/ideas/${DATE}.json"
+              if git cat-file -e "FETCH_HEAD:${path}" 2>/dev/null; then
+                git checkout FETCH_HEAD -- "$path"
+                echo "copied ${path} from origin/day-trade-ideas"
+              else
+                echo "origin/day-trade-ideas has no ${DATE} ideas file; using main"
+              fi
+            else
+              echo "origin/day-trade-ideas is absent; using stocks/day-trade/ideas on main"
+            fi
+          fi
+          python3 - <<'PY'
           import os, sys
           from datetime import datetime
           from zoneinfo import ZoneInfo
@@ -134,7 +170,7 @@ jobs:
         run: |
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
-          git add stocks/day-trade/grades
+          git add stocks/day-trade/ideas stocks/day-trade/grades
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Day-trade grades unchanged."

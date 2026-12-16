@@ -92,19 +92,19 @@
       "exit_time": "12:27",
       "status": "stop",
       "r": -1.0,
-      "r_net": -1.168,
+      "r_net": -1.08,
       "mfe_r": 0.069,
       "mae_r": 1.241,
-      "book_rules": {
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m",
+      "raw": {
         "status": "stop",
         "exit": 24.41,
         "exit_time": "12:27",
         "r": -1.0,
-        "r_net": -1.168,
-        "note": "same trade with stop moved to breakeven at +1.0R (playbook scoring rule)"
-      },
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+        "r_net": -1.08,
+        "note": "no breakeven move; the stop stays at the initial stop"
+      }
     },
     {
       "ticker": "NAVN",
@@ -132,19 +132,19 @@
       "exit_time": "11:24",
       "status": "stop",
       "r": -1.0,
-      "r_net": -1.136,
+      "r_net": -1.06,
       "mfe_r": 0.0,
       "mae_r": 1.08,
-      "book_rules": {
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m",
+      "raw": {
         "status": "stop",
         "exit": 34.13,
         "exit_time": "11:24",
         "r": -1.0,
-        "r_net": -1.136,
-        "note": "same trade with stop moved to breakeven at +1.0R (playbook scoring rule)"
-      },
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+        "r_net": -1.06,
+        "note": "no breakeven move; the stop stays at the initial stop"
+      }
     }
   ]
 }

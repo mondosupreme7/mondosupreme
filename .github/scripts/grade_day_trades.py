@@ -21,6 +21,10 @@ Candidate modes:
   * derived setup: setup_rule in {orb, vwap_rejection, orb_then_vwap} (nightly ideas whose levels are
     dynamic: OR low-0.01, signal-bar low-0.01, ...). Replays the book's rules v1.1 signal logic.
     An open_* trigger or filters.open_* then acts as an opening qualifier, not as the entry.
+
+Headline R is the managed result when breakeven_at_r is set (stop to breakeven at
++1R). The raw no-breakeven result is the secondary `raw` field. Net R follows the
+paper engine fill in intraday_step.py: 0.05% slippage and the risk locked at entry.
 """
 import argparse, glob, json, math, os, re, sys, time
 from datetime import datetime, timedelta, date as ddate, time as dtime
@@ -359,21 +363,53 @@ def r_of(entry, exit_px, risk, side, slip=0.0):
     return g / risk
 
 
-def finish(res, bars, i_entry, entry, stop, target, side, end_t, cand):
+def engine_net_r(side, entry, stop, exit_px, status):
+    """Net R from the paper engine's fill, measured against the risk locked at entry.
+
+    Mirrors stocks/day-trade/engine/scripts/intraday_step.py: the entry is slipped
+    0.05% (worse), initialRiskPerShare is that fill versus the planned stop, and
+    close_pos divides by that risk even after a breakeven move. A stop, breakeven
+    stop, or time exit is slipped 0.05%. A target fill is the target price itself.
+    Stored entry and risk are rounded to 4 decimals; the trade R is rounded to 2,
+    the same rounding close_pos writes onto the ledger.
+    """
+    if entry is None or stop is None or exit_px is None or side not in ("long", "short"):
+        return None
     short = side == "short"
-    w = walk_exit(bars, i_entry, entry, stop, target, side, end_t)
-    risk = w["risk"]
-    res.update(entry=round(entry, 4), stop=round(stop, 4), target=round(target, 4) if target is not None else None,
-               exit=round(w["exit"], 4), exit_time=w["exit_time"], status=w["status"],
-               r=round(r_of(entry, w["exit"], risk, side), 3),
-               r_net=round(r_of(entry, w["exit"], risk, side, SLIP), 3),
-               mfe_r=round(w["mfe"] / risk, 3), mae_r=round(w["mae"] / risk, 3))
+    entry_raw = entry * ((1 - SLIP) if short else (1 + SLIP))
+    stored_entry = round(entry_raw, 4)
+    rps = round((stop - entry_raw) if short else (entry_raw - stop), 4)
+    if rps <= 0 or stored_entry <= 0:
+        return None
+    px = exit_px
+    if status != "target":
+        px = exit_px * ((1 + SLIP) if short else (1 - SLIP))
+    sign = -1 if short else 1
+    return round(sign * (px - stored_entry) / rps, 2)
+
+
+def _scored(entry, stop, walked, side):
+    risk = walked["risk"]
+    gross = round(r_of(entry, walked["exit"], risk, side), 3)
+    net = engine_net_r(side, entry, stop, walked["exit"], walked["status"])
+    return gross, net
+
+
+def finish(res, bars, i_entry, entry, stop, target, side, end_t, cand):
+    raw = walk_exit(bars, i_entry, entry, stop, target, side, end_t)
+    managed = raw
     if cand.get("breakeven_at_r"):
-        wb = walk_exit(bars, i_entry, entry, stop, target, side, end_t, be_at_r=cand["breakeven_at_r"])
-        res["book_rules"] = dict(status=wb["status"], exit=round(wb["exit"], 4), exit_time=wb["exit_time"],
-                                 r=round(r_of(entry, wb["exit"], risk, side), 3),
-                                 r_net=round(r_of(entry, wb["exit"], risk, side, SLIP), 3),
-                                 note=f"same trade with stop moved to breakeven at +{cand['breakeven_at_r']}R (playbook scoring rule)")
+        managed = walk_exit(bars, i_entry, entry, stop, target, side, end_t, be_at_r=cand["breakeven_at_r"])
+    gross, net = _scored(entry, stop, managed, side)
+    res.update(entry=round(entry, 4), stop=round(stop, 4), target=round(target, 4) if target is not None else None,
+               exit=round(managed["exit"], 4), exit_time=managed["exit_time"], status=managed["status"],
+               r=gross, r_net=net,
+               mfe_r=round(managed["mfe"] / managed["risk"], 3), mae_r=round(managed["mae"] / managed["risk"], 3))
+    if cand.get("breakeven_at_r"):
+        raw_gross, raw_net = _scored(entry, stop, raw, side)
+        res["raw"] = dict(status=raw["status"], exit=round(raw["exit"], 4), exit_time=raw["exit_time"],
+                          r=raw_gross, r_net=raw_net,
+                          note="no breakeven move; the stop stays at the initial stop")
     return res
 
 
@@ -630,9 +666,14 @@ def agg(rows):
                total_r_net=round(sum(r["r_net"] for r in trig), 3),
                avg_mfe_r=round(sum(r["mfe_r"] for r in trig) / len(trig), 3) if trig else None,
                avg_mae_r=round(sum(r["mae_r"] for r in trig) / len(trig), 3) if trig else None)
-    bk = [r["book_rules"]["r"] for r in trig if r.get("book_rules")]
-    if bk:
-        out["total_r_book_rules"] = round(sum(bk), 3)
+    # Headline r / r_net are the managed path when breakeven_at_r was set.
+    # raw is the same trade with the stop left at the initial stop.
+    raw_r = [r["raw"]["r"] for r in trig if isinstance(r.get("raw"), dict) and r["raw"].get("r") is not None]
+    raw_net = [r["raw"]["r_net"] for r in trig if isinstance(r.get("raw"), dict) and r["raw"].get("r_net") is not None]
+    if raw_r:
+        out["total_r_raw"] = round(sum(raw_r), 3)
+    if raw_net:
+        out["total_r_raw_net"] = round(sum(raw_net), 3)
     return out
 
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T07:52:24-05:00",
+  "updated_at": "2026-12-16T08:10:24-05:00",
   "sessions": [
     "2026-12-09",
     "2026-12-10",
@@ -17,10 +17,11 @@
     "scratches": 0,
     "total_r": -4.0,
     "avg_r": -1.0,
-    "total_r_net": -4.638,
+    "total_r_net": -4.3,
     "avg_mfe_r": 0.311,
     "avg_mae_r": 1.087,
-    "total_r_book_rules": -4.0
+    "total_r_raw": -4.0,
+    "total_r_raw_net": -4.3
   },
   "picks": {
     "count": 8,
@@ -32,10 +33,11 @@
     "scratches": 0,
     "total_r": -3.0,
     "avg_r": -1.0,
-    "total_r_net": -3.502,
+    "total_r_net": -3.24,
     "avg_mfe_r": 0.415,
     "avg_mae_r": 1.089,
-    "total_r_book_rules": -3.0
+    "total_r_raw": -3.0,
+    "total_r_raw_net": -3.24
   },
   "non_picks": {
     "count": 1,
@@ -47,10 +49,11 @@
     "scratches": 0,
     "total_r": -1.0,
     "avg_r": -1.0,
-    "total_r_net": -1.136,
+    "total_r_net": -1.06,
     "avg_mfe_r": 0.0,
     "avg_mae_r": 1.08,
-    "total_r_book_rules": -1.0
+    "total_r_raw": -1.0,
+    "total_r_raw_net": -1.06
   },
   "by_setup": {
     "orb_then_vwap": {
@@ -63,10 +66,11 @@
       "scratches": 0,
       "total_r": -2.0,
       "avg_r": -1.0,
-      "total_r_net": -2.334,
+      "total_r_net": -2.16,
       "avg_mfe_r": 0.588,
       "avg_mae_r": 1.014,
-      "total_r_book_rules": -2.0
+      "total_r_raw": -2.0,
+      "total_r_raw_net": -2.16
     },
     "vwap_rejection": {
       "count": 2,
@@ -78,10 +82,11 @@
       "scratches": 0,
       "total_r": -2.0,
       "avg_r": -1.0,
-      "total_r_net": -2.304,
+      "total_r_net": -2.14,
       "avg_mfe_r": 0.035,
       "avg_mae_r": 1.161,
-      "total_r_book_rules": -2.0
+      "total_r_raw": -2.0,
+      "total_r_raw_net": -2.14
     }
   },
   "by_side": {
@@ -95,10 +100,11 @@
       "scratches": 0,
       "total_r": -4.0,
       "avg_r": -1.0,
-      "total_r_net": -4.638,
+      "total_r_net": -4.3,
       "avg_mfe_r": 0.311,
       "avg_mae_r": 1.087,
-      "total_r_book_rules": -4.0
+      "total_r_raw": -4.0,
+      "total_r_raw_net": -4.3
     }
   },
   "per_session": {
@@ -112,10 +118,11 @@
       "scratches": 0,
       "total_r": -2.0,
       "avg_r": -1.0,
-      "total_r_net": -2.304,
+      "total_r_net": -2.14,
       "avg_mfe_r": 0.035,
       "avg_mae_r": 1.161,
-      "total_r_book_rules": -2.0
+      "total_r_raw": -2.0,
+      "total_r_raw_net": -2.14
     },
     "2026-12-10": {
       "count": 2,
@@ -127,10 +134,11 @@
       "scratches": 0,
       "total_r": -1.0,
       "avg_r": -1.0,
-      "total_r_net": -1.212,
+      "total_r_net": -1.1,
       "avg_mfe_r": 0.283,
       "avg_mae_r": 1.0,
-      "total_r_book_rules": -1.0
+      "total_r_raw": -1.0,
+      "total_r_raw_net": -1.1
     },
     "2026-12-11": {
       "count": 0,
@@ -170,10 +178,11 @@
       "scratches": 0,
       "total_r": -1.0,
       "avg_r": -1.0,
-      "total_r_net": -1.122,
+      "total_r_net": -1.06,
       "avg_mfe_r": 0.892,
       "avg_mae_r": 1.027,
-      "total_r_book_rules": -1.0
+      "total_r_raw": -1.0,
+      "total_r_raw_net": -1.06
     }
   }
 }

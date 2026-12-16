@@ -30,19 +30,19 @@
       "exit_time": "11:35",
       "status": "stop",
       "r": -1.0,
-      "r_net": -1.212,
+      "r_net": -1.1,
       "mfe_r": 0.283,
       "mae_r": 1.0,
-      "book_rules": {
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m",
+      "raw": {
         "status": "stop",
         "exit": 202.73,
         "exit_time": "11:35",
         "r": -1.0,
-        "r_net": -1.212,
-        "note": "same trade with stop moved to breakeven at +1.0R (playbook scoring rule)"
-      },
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+        "r_net": -1.1,
+        "note": "no breakeven move; the stop stays at the initial stop"
+      }
     },
     {
       "ticker": "AVGO",

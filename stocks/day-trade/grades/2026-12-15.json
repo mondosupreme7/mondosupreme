@@ -61,19 +61,19 @@
       "exit_time": "14:30",
       "status": "stop",
       "r": -1.0,
-      "r_net": -1.122,
+      "r_net": -1.06,
       "mfe_r": 0.892,
       "mae_r": 1.027,
-      "book_rules": {
+      "vwap_volume": "yahoo",
+      "source": "alpaca_iex_1m",
+      "raw": {
         "status": "stop",
         "exit": 22.68,
         "exit_time": "14:30",
         "r": -1.0,
-        "r_net": -1.122,
-        "note": "same trade with stop moved to breakeven at +1.0R (playbook scoring rule)"
-      },
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+        "r_net": -1.06,
+        "note": "no breakeven move; the stop stays at the initial stop"
+      }
     }
   ]
 }

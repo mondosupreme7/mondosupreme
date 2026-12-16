@@ -54,15 +54,13 @@ class GradeMath(unittest.TestCase):
         self.assertEqual(res["stop"], 101.0)
         self.assertEqual(res["exit"], 98.0)
         self.assertEqual(res["exit_time"], "09:33")
-        # R = (entry - exit) / (stop - entry) for a short.
+        # Gross R = (entry - exit) / (stop - entry) for a short. Net uses the engine fill.
         self.assertEqual(res["r"], 2.0)
         self.assertEqual(res["mfe_r"], 2.1)
         self.assertEqual(res["mae_r"], 0.3)
-        slip = g.SLIP
-        entry, exit_px, risk = 100.0, 98.0, 1.0
-        net = ((entry * (1 - slip)) - (exit_px * (1 + slip))) / risk
-        self.assertEqual(res["r_net"], round(net, 3))
-        self.assertEqual(res["r_net"], 1.901)
+        self.assertEqual(res["r_net"], g.engine_net_r("short", 100.0, 101.0, 98.0, "target"))
+        self.assertEqual(res["r_net"], 1.86)
+        self.assertNotIn("raw", res)
 
     def test_stop_first_when_stop_and_target_share_a_bar(self):
         bars = [
@@ -79,11 +77,8 @@ class GradeMath(unittest.TestCase):
         # Favorable excursion on the stop bar is not credited.
         self.assertEqual(res["mfe_r"], 0.1)
         self.assertEqual(res["mae_r"], 1.4)
-        slip = g.SLIP
-        entry, exit_px, risk = 100.0, 101.0, 1.0
-        net = ((entry * (1 - slip)) - (exit_px * (1 + slip))) / risk
-        self.assertEqual(res["r_net"], round(net, 3))
-        self.assertLess(res["r_net"], -1.0)
+        self.assertEqual(res["r_net"], g.engine_net_r("short", 100.0, 101.0, 101.0, "stop"))
+        self.assertEqual(res["r_net"], -1.05)
 
     def test_time_exit_uses_the_window_open_and_not_that_bar(self):
         bars = [
@@ -101,6 +96,8 @@ class GradeMath(unittest.TestCase):
         self.assertEqual(res["r"], 1.0)
         self.assertEqual(res["mfe_r"], 0.75)
         self.assertEqual(res["mae_r"], 0.2)
+        self.assertEqual(res["r_net"], g.engine_net_r("short", 100.0, 102.0, 98.0, "time_exit"))
+        self.assertEqual(res["r_net"], 0.93)
 
     def test_not_triggered(self):
         bars = [
@@ -117,6 +114,30 @@ class GradeMath(unittest.TestCase):
         self.assertIsNone(res["mfe_r"])
         self.assertIsNone(res["mae_r"])
         self.assertIsNone(res["trigger_time"])
+
+    def test_managed_breakeven_is_the_headline_and_raw_keeps_the_stop(self):
+        bars = [
+            bar("09:31", 100.1, 100.2, 99.9, 100.0),
+            bar("09:32", 99.4, 99.5, 98.8, 99.2),
+            bar("09:50", 99.8, 101.2, 99.7, 100.5),
+        ]
+        cand = short_cand(breakeven_at_r=1.0, target=90.0)
+        res = g.grade_fixed(cand, bars, DAY)
+        self.assertEqual(res["status"], "breakeven")
+        self.assertEqual(res["exit"], 100.0)
+        self.assertEqual(res["r"], 0.0)
+        self.assertEqual(res["raw"]["status"], "stop")
+        self.assertEqual(res["raw"]["exit"], 101.0)
+        self.assertEqual(res["raw"]["r"], -1.0)
+        self.assertEqual(res["r_net"], g.engine_net_r("short", 100.0, 101.0, 100.0, "breakeven"))
+        self.assertEqual(res["raw"]["r_net"], g.engine_net_r("short", 100.0, 101.0, 101.0, "stop"))
+
+    def test_engine_net_matches_the_hand_stops(self):
+        # SAIL, NAVN, and ADBE were full stops. The hand scores are the engine's 2-decimal R.
+        self.assertEqual(g.engine_net_r("short", 24.265, 24.41, 24.41, "stop"), -1.08)
+        self.assertEqual(g.engine_net_r("short", 33.88, 34.13, 34.13, "stop"), -1.06)
+        self.assertEqual(g.engine_net_r("short", 201.775, 202.73, 202.73, "stop"), -1.10)
+        self.assertEqual(g.engine_net_r("short", 22.495, 22.68, 22.68, "stop"), -1.06)
 
     def test_r_of_signs_the_side_and_slippage(self):
         self.assertEqual(g.r_of(100, 98, 1, "short"), 2.0)
@@ -237,7 +258,23 @@ class BackfillFiles(unittest.TestCase):
         self.assertEqual(overall["wins"], 0)
         self.assertEqual(overall["losses"], 4)
         self.assertEqual(overall["total_r"], -4.0)
-        self.assertEqual(overall["total_r_net"], -4.638)
+        self.assertEqual(overall["total_r_net"], -4.3)
+        found = {}
+        for name in os.listdir(grades):
+            if not name[:4].isdigit():
+                continue
+            with open(os.path.join(grades, name), encoding="utf-8") as fh:
+                day = json.load(fh)
+            for row in day["results"]:
+                if row.get("ticker"):
+                    found[row["ticker"]] = row
+        self.assertEqual(found["SAIL"]["r_net"], -1.08)
+        self.assertEqual(found["NAVN"]["r_net"], -1.06)
+        self.assertEqual(found["ADBE"]["r_net"], -1.10)
+        self.assertEqual(found["RLAY"]["r"], -1.0)
+        self.assertEqual(found["RLAY"]["r_net"], -1.06)
+        self.assertEqual(found["RLAY"]["status"], "stop")
+        self.assertIn("raw", found["SAIL"])
         for folder in (ideas, grades):
             for name in os.listdir(folder):
                 with open(os.path.join(folder, name), encoding="utf-8") as fh:
@@ -255,9 +292,13 @@ class BackfillFiles(unittest.TestCase):
         self.assertIn("cancel-in-progress: false", text)
         self.assertIn('git config user.name "mondosupreme-data-bot[bot]"', text)
         self.assertIn('git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"', text)
-        self.assertIn("git add stocks/day-trade/grades", text)
+        self.assertIn("git add stocks/day-trade/ideas stocks/day-trade/grades", text)
         self.assertIn("git pull --rebase origin main", text)
         self.assertIn("git push origin HEAD:main", text)
+        self.assertIn("git ls-remote --exit-code --heads origin day-trade-ideas", text)
+        self.assertIn('git checkout FETCH_HEAD -- "$path"', text)
+        self.assertNotIn("git push origin day-trade-ideas", text)
+        self.assertNotIn("checkout -b", text)
         self.assertNotIn("git add -A", text)
         self.assertNotIn("git add .", text)
         self.assertNotIn("book.json", text)
