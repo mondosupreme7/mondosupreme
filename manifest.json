@@ -1,7 +1,7 @@
 {
   "name": "Mondosupreme",
   "short_name": "Mondosupreme",
-  "description": "A personal iPhone home screen for recipes, the Space Coast, and small games.",
+  "description": "Mondosupreme — recipes, weather, cruises, stocks, and games.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
