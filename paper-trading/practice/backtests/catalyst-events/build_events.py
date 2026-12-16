@@ -94,9 +94,11 @@ for r in cands:
                      shares_out_pit_sec=shares_pit(s, d) or '', float_rh_current=fr.get('float') or '', float_rh_asof=fr.get('market_date') or '',
                      label_source='+'.join(src) or 'none'))
 cols = list(rows[0])
-w = csv.DictWriter(open(OUT + '/events_all.csv', 'w'), fieldnames=cols); w.writeheader(); w.writerows(rows)
+with open(OUT + '/events_all.csv', 'w') as fh:
+    w = csv.DictWriter(fh, fieldnames=cols, lineterminator='\n'); w.writeheader(); w.writerows(rows)
 ev = [x for x in rows if x['catalyst_type'] != 'none']
-w = csv.DictWriter(open(OUT + '/events.csv', 'w'), fieldnames=cols); w.writeheader(); w.writerows(ev)
+with open(OUT + '/events.csv', 'w') as fh:
+    w = csv.DictWriter(fh, fieldnames=cols, lineterminator='\n'); w.writeheader(); w.writerows(ev)
 from collections import Counter
 c = Counter((x['window'], x['catalyst_type'], x['direction']) for x in rows)
 summ = {f'{a}|{b}|{dd}': n for (a, b, dd), n in sorted(c.items())}
