@@ -73,10 +73,16 @@ IEX agrees: no variant is positive by more than noise, and none reaches +0.20R.
 - events_all.csv (all 26,400 candidates, 3.4 MB) is **on the box only** (/workspace/catalyst-study/repo/paper-trading/practice/backtests/catalyst-events/);
   it is not committed. build_events.py rebuilds it.
 - Catalyst labels other than earnings are undercounted (METHOD.md). Six variants were tested, so any single pass would have been weak evidence.
-- Stock Trader's daily auto-grader output (paper-trading/practice/day-trade-grades/) is not in the repo on any branch yet, so there is no live check yet.
+- Live check against Stock Trader's auto-grader: the grades are in stocks/day-trade/grades/ on main (#240), not paper-trading/practice/day-trade-grades/.
+  As of 08:10 ET Dec 16 they cover 5 sessions (Dec 9-15): 9 graded ideas, 4 triggered, all 4 shorts and all 4 lost (-1.0R each, -4.3R net).
+  That is far too few to confirm or contradict the backtest, but it points the same way (negative).
 
 ## Files
-results/trades_{sip,iex}_test.csv, results/sessions_{sip,iex}_test.json, summary_sip_both.json, summary_iex_both.json.
+results/trades_iex_test.csv, results/sessions_{sip,iex}_test.json, summary_sip_both.json, summary_iex_both.json.
+results/trades_sip_test.csv (2.37 MB, 19,732 rows) is committed split in two parts, results/trades_sip_test.part1.csv and
+results/trades_sip_test.part2.csv (each keeps the header row). To rejoin: `cat results/trades_sip_test.part1.csv <(tail -n +2 results/trades_sip_test.part2.csv) > results/trades_sip_test.csv`;
+the rejoined file must have SHA-256 9e7e5e2e26663668....
+events_all.csv is also on the box only.
 SHA-256: trades_sip_test.csv 9e7e5e2e26663668..., trades_iex_test.csv 2ce74dac60f75543..., sessions_sip_test.json 4b6372dba803cdd7...,
 sessions_iex_test.json 0e24f21c9033cf8e..., summary_sip_both.json 796f92f7866b1715..., summary_iex_both.json 3bc34e1c0840db71....
 
