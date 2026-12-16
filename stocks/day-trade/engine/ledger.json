@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-16T10:31:03-05:00",
-    "asOfEt": "2026-12-16 10:31 AM ET"
+    "asOf": "2026-12-16T11:00:40-05:00",
+    "asOfEt": "2026-12-16 11:00 AM ET"
   },
   "day": {
     "date": "2026-12-16",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797435000,
-    "lastProcessedBarEt": "2026-12-16 10:30 AM ET",
+    "lastProcessedTs": 1797436740,
+    "lastProcessedBarEt": "2026-12-16 10:59 AM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -99,6 +99,27 @@
         "at": "2026-12-16T09:36:00-05:00",
         "symbol": "FLEX",
         "setup": "ORB",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "GRAL:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-16T10:45:00-05:00",
+        "symbol": "GRAL",
+        "setup": "VWAP reclaim",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "FRVO:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-16T10:56:00-05:00",
+        "symbol": "FRVO",
+        "setup": "VWAP rejection",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "AG:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-16T10:56:00-05:00",
+        "symbol": "AG",
+        "setup": "VWAP rejection",
         "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
       }
     ]
