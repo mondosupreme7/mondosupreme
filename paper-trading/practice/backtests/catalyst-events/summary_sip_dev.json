@@ -1,0 +1,593 @@
+{
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V1_gapdown_shorts": {
+    "c05": {
+     "n": 148,
+     "expR": -0.036,
+     "sumR": -5.32,
+     "win": 32.4,
+     "ci95": [
+      -0.217,
+      0.143
+     ]
+    },
+    "c10": {
+     "n": 146,
+     "expR": -0.13,
+     "sumR": -18.97,
+     "win": 31.5,
+     "ci95": [
+      -0.322,
+      0.064
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      1.21,
+      4
+     ],
+     "2024Q3": [
+      -0.238,
+      29
+     ],
+     "2024Q4": [
+      0.247,
+      38
+     ],
+     "2025Q1": [
+      -0.026,
+      45
+     ],
+     "2025Q2": [
+      -0.358,
+      32
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 2/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB short": {
+      "n": 71,
+      "expR": 0.015,
+      "sumR": 1.05,
+      "win": 35.2,
+      "ci95": [
+       -0.218,
+       0.247
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 77,
+      "expR": -0.083,
+      "sumR": -6.37,
+      "win": 29.9,
+      "ci95": [
+       -0.379,
+       0.215
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 135,
+      "expR": -0.049
+     },
+     "exec_departure": {
+      "n": 7,
+      "expR": 0.148
+     },
+     "fda_biotech": {
+      "n": 5,
+      "expR": 0.298
+     },
+     "guidance": {
+      "n": 1,
+      "expR": -1.167
+     }
+    }
+   },
+   "V2_vwap_rejection_shorts": {
+    "c05": {
+     "n": 215,
+     "expR": -0.154,
+     "sumR": -33.18,
+     "win": 25.1,
+     "ci95": [
+      -0.327,
+      0.03
+     ]
+    },
+    "c10": {
+     "n": 215,
+     "expR": -0.256,
+     "sumR": -55.14,
+     "win": 25.1,
+     "ci95": [
+      -0.448,
+      -0.063
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.318,
+      5
+     ],
+     "2024Q3": [
+      -0.178,
+      56
+     ],
+     "2024Q4": [
+      0.049,
+      40
+     ],
+     "2025Q1": [
+      -0.207,
+      53
+     ],
+     "2025Q2": [
+      -0.259,
+      61
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 2/5 (most)": false
+    },
+    "bySetupSide": {
+     "VWAP rejection short": {
+      "n": 215,
+      "expR": -0.154,
+      "sumR": -33.18,
+      "win": 25.1,
+      "ci95": [
+       -0.328,
+       0.028
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 205,
+      "expR": -0.132
+     },
+     "exec_departure": {
+      "n": 4,
+      "expR": -0.84
+     },
+     "fda_biotech": {
+      "n": 5,
+      "expR": -0.324
+     },
+     "guidance": {
+      "n": 1,
+      "expR": -1.167
+     }
+    }
+   },
+   "V3_orb": {
+    "c05": {
+     "n": 228,
+     "expR": 0.036,
+     "sumR": 8.3,
+     "win": 36.8,
+     "ci95": [
+      -0.094,
+      0.167
+     ]
+    },
+    "c10": {
+     "n": 222,
+     "expR": 0.003,
+     "sumR": 0.74,
+     "win": 36.9,
+     "ci95": [
+      -0.127,
+      0.134
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      -0.014,
+      7
+     ],
+     "2024Q3": [
+      0.055,
+      45
+     ],
+     "2024Q4": [
+      0.155,
+      52
+     ],
+     "2025Q1": [
+      0.052,
+      66
+     ],
+     "2025Q2": [
+      -0.096,
+      58
+     ]
+    },
+    "quartersPositive": "3/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": true,
+     "quarters positive 3/5 (most)": true
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 85,
+      "expR": -0.083,
+      "sumR": -7.07,
+      "win": 34.1,
+      "ci95": [
+       -0.281,
+       0.121
+      ]
+     },
+     "ORB short": {
+      "n": 143,
+      "expR": 0.108,
+      "sumR": 15.38,
+      "win": 38.5,
+      "ci95": [
+       -0.061,
+       0.284
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 214,
+      "expR": 0.009
+     },
+     "exec_departure": {
+      "n": 7,
+      "expR": 0.16
+     },
+     "fda_biotech": {
+      "n": 6,
+      "expR": 0.553
+     },
+     "guidance": {
+      "n": 1,
+      "expR": 2.0
+     }
+    }
+   },
+   "V4_all_setups": {
+    "c05": {
+     "n": 767,
+     "expR": -0.064,
+     "sumR": -49.03,
+     "win": 30.1,
+     "ci95": [
+      -0.156,
+      0.031
+     ]
+    },
+    "c10": {
+     "n": 759,
+     "expR": -0.131,
+     "sumR": -99.38,
+     "win": 30.4,
+     "ci95": [
+      -0.23,
+      -0.032
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.573,
+      20
+     ],
+     "2024Q3": [
+      -0.1,
+      115
+     ],
+     "2024Q4": [
+      -0.102,
+      178
+     ],
+     "2025Q1": [
+      -0.048,
+      223
+     ],
+     "2025Q2": [
+      -0.087,
+      231
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 84,
+      "expR": -0.101,
+      "sumR": -8.52,
+      "win": 33.3,
+      "ci95": [
+       -0.308,
+       0.106
+      ]
+     },
+     "ORB short": {
+      "n": 143,
+      "expR": 0.108,
+      "sumR": 15.38,
+      "win": 38.5,
+      "ci95": [
+       -0.059,
+       0.286
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 367,
+      "expR": -0.083,
+      "sumR": -30.43,
+      "win": 28.9,
+      "ci95": [
+       -0.229,
+       0.068
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 173,
+      "expR": -0.147,
+      "sumR": -25.47,
+      "win": 24.3,
+      "ci95": [
+       -0.35,
+       0.064
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 738,
+      "expR": -0.064
+     },
+     "exec_departure": {
+      "n": 17,
+      "expR": -0.22
+     },
+     "fda_biotech": {
+      "n": 10,
+      "expR": 0.101
+     },
+     "guidance": {
+      "n": 2,
+      "expR": 0.416
+     }
+    }
+   },
+   "V5_all_setups_earnings": {
+    "c05": {
+     "n": 738,
+     "expR": -0.064,
+     "sumR": -47.14,
+     "win": 30.2,
+     "ci95": [
+      -0.159,
+      0.03
+     ]
+    },
+    "c10": {
+     "n": 731,
+     "expR": -0.132,
+     "sumR": -96.85,
+     "win": 30.5,
+     "ci95": [
+      -0.234,
+      -0.031
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.498,
+      19
+     ],
+     "2024Q3": [
+      -0.064,
+      109
+     ],
+     "2024Q4": [
+      -0.116,
+      174
+     ],
+     "2025Q1": [
+      -0.043,
+      218
+     ],
+     "2025Q2": [
+      -0.092,
+      218
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 81,
+      "expR": -0.104,
+      "sumR": -8.41,
+      "win": 33.3,
+      "ci95": [
+       -0.312,
+       0.1
+      ]
+     },
+     "ORB short": {
+      "n": 132,
+      "expR": 0.067,
+      "sumR": 8.84,
+      "win": 37.1,
+      "ci95": [
+       -0.102,
+       0.24
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 358,
+      "expR": -0.075,
+      "sumR": -26.83,
+      "win": 29.3,
+      "ci95": [
+       -0.227,
+       0.081
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 167,
+      "expR": -0.124,
+      "sumR": -20.73,
+      "win": 25.1,
+      "ci95": [
+       -0.332,
+       0.08
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 738,
+      "expR": -0.064
+     }
+    }
+   },
+   "V6_all_setups_non_earnings": {
+    "c05": {
+     "n": 29,
+     "expR": -0.065,
+     "sumR": -1.9,
+     "win": 27.6,
+     "ci95": [
+      -0.501,
+      0.379
+     ]
+    },
+    "c10": {
+     "n": 28,
+     "expR": -0.091,
+     "sumR": -2.54,
+     "win": 28.6,
+     "ci95": [
+      -0.535,
+      0.363
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      2.0,
+      1
+     ],
+     "2024Q3": [
+      -0.761,
+      6
+     ],
+     "2024Q4": [
+      0.481,
+      4
+     ],
+     "2025Q1": [
+      -0.256,
+      5
+     ],
+     "2025Q2": [
+      0.002,
+      13
+     ]
+    },
+    "quartersPositive": "3/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 3/5 (most)": true
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 3,
+      "expR": -0.034,
+      "sumR": -0.1,
+      "win": 33.3,
+      "ci95": [
+       -1.077,
+       2.0
+      ]
+     },
+     "ORB short": {
+      "n": 11,
+      "expR": 0.594,
+      "sumR": 6.54,
+      "win": 54.5,
+      "ci95": [
+       -0.304,
+       1.41
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 9,
+      "expR": -0.4,
+      "sumR": -3.6,
+      "win": 11.1,
+      "ci95": [
+       -1.072,
+       0.082
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 6,
+      "expR": -0.789,
+      "sumR": -4.73,
+      "win": 0.0,
+      "ci95": [
+       -1.138,
+       -0.332
+      ]
+     }
+    },
+    "byCatalyst": {
+     "exec_departure": {
+      "n": 17,
+      "expR": -0.22
+     },
+     "fda_biotech": {
+      "n": 10,
+      "expR": 0.101
+     },
+     "guidance": {
+      "n": 2,
+      "expR": 0.416
+     }
+    }
+   }
+  }
+ }
+}

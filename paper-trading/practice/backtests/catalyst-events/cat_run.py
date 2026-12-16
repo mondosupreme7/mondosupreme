@@ -52,10 +52,14 @@ def main():
     jobs = [(f, ev.get(os.path.basename(f)[:10], []), src) for f in files if ev.get(os.path.basename(f)[:10])]
     allrows, allskip = [], []
     t0 = time.time()
+    P = f'{OUT}/parts_{src}_{w}'; os.makedirs(P, exist_ok=True)   # per-day checkpoints; a restart skips finished days
+    todo = [j for j in jobs if not os.path.exists(f'{P}/{os.path.basename(j[0])[:10]}.json')]
     with ProcessPoolExecutor(procs) as ex:
-        for k, (d, rows, sk) in enumerate(ex.map(work, jobs, chunksize=2)):
-            allrows += rows; allskip += sk
-            if k % 25 == 0: print(k, len(jobs), d, round(time.time() - t0), flush=True)
+        for k, (d, rows, sk) in enumerate(ex.map(work, todo, chunksize=2)):
+            json.dump(dict(rows=rows, skipped=sk), open(f'{P}/{d}.json.tmp', 'w')); os.replace(f'{P}/{d}.json.tmp', f'{P}/{d}.json')
+            if k % 25 == 0: print(k, len(todo), d, round(time.time() - t0), flush=True)
+    for j in jobs:
+        x = json.load(open(f'{P}/{os.path.basename(j[0])[:10]}.json')); allrows += x['rows']; allskip += [tuple(v) for v in x['skipped']]
     cols = ['date', 'ticker', 'catalyst_type', 'direction', 'gap_pct', 'filt', 'target', 'cost', 'side', 'setup', 'entry_et', 'entry', 'stop', 'exit', 'exit_reason', 'stop_pct', 'r']
     with open(f'{OUT}/trades_{src}_{w}.csv', 'w') as fh:
         wr = csv.DictWriter(fh, fieldnames=cols); wr.writeheader(); wr.writerows(allrows)
