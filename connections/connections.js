@@ -190,7 +190,14 @@
     paintConn();
   }
   function shareConn() {
-    var rows = conn.solved.map(function (_, i) { return ['🟨', '🟩', '🟦', '🟪'][i % 4].repeat(4); });
+    var bank = puzzle();
+    var marks = ['🟨', '🟩', '🟦', '🟪'];
+    var rows = [];
+    conn.solved.forEach(function (name) {
+      var group = bank.groups.filter(function (g) { return g.name === name; })[0];
+      if (!group) return;
+      rows.push(marks[bank.groups.indexOf(group)].repeat(4));
+    });
     var text = 'Mondosupreme Connections ' + today + '\n' + (rows.join('\n') || 'In progress');
     copy(text);
   }
