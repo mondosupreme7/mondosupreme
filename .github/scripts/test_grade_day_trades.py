@@ -247,11 +247,19 @@ class BackfillFiles(unittest.TestCase):
 
         ideas = os.path.join(ROOT, "stocks", "day-trade", "ideas")
         grades = os.path.join(ROOT, "stocks", "day-trade", "grades")
-        self.assertTrue(os.path.isfile(os.path.join(ideas, "2026-12-16.json")))
-        self.assertFalse(os.path.isfile(os.path.join(grades, "2026-12-16.json")))
-        with open(os.path.join(grades, "summary.json"), encoding="utf-8") as fh:
-            summary = json.load(fh)
-        self.assertNotIn("2026-12-16", summary["sessions"])
+        # Backfill sessions from #240. The live grader keeps adding dated files and
+        # rewrites summary.json, so check only these sessions, copied to a temp dir.
+        backfill = ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]
+        tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmpdir.cleanup)
+        tmp_grades = tmpdir.name
+        for day in backfill:
+            src = os.path.join(grades, day + ".json")
+            self.assertTrue(os.path.isfile(src), day)
+            with open(src, "rb") as fin, open(os.path.join(tmp_grades, day + ".json"), "wb") as fout:
+                fout.write(fin.read())
+        summary = g.build_summary(tmp_grades)
+        self.assertEqual(summary["sessions"], backfill)
         overall = summary["overall"]
         self.assertEqual(overall["count"], 9)
         self.assertEqual(overall["triggered"], 4)
@@ -260,10 +268,8 @@ class BackfillFiles(unittest.TestCase):
         self.assertEqual(overall["total_r"], -4.0)
         self.assertEqual(overall["total_r_net"], -4.3)
         found = {}
-        for name in os.listdir(grades):
-            if not name[:4].isdigit():
-                continue
-            with open(os.path.join(grades, name), encoding="utf-8") as fh:
+        for name in sorted(os.listdir(tmp_grades)):
+            with open(os.path.join(tmp_grades, name), encoding="utf-8") as fh:
                 day = json.load(fh)
             for row in day["results"]:
                 if row.get("ticker"):
