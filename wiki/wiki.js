@@ -1399,7 +1399,7 @@ function showHome() {
   $('#pageView').hidden = true;
   $('#homeView').hidden = false;
   document.body.classList.remove('show-page');
-  document.title = 'Mondosupreme Wiki';
+  document.title = 'Wiki — Mondosupreme';
   renderHome();
   window.scrollTo(0, 0);
 }
@@ -1642,7 +1642,7 @@ function showPage(id, keepScroll) {
   const suggest = $('#wikiSuggest');
   if (suggest) suggest.hidden = true;
   if (!p) {
-    document.title = 'Wiki';
+    document.title = 'Wiki — Mondosupreme';
     const missing = document.createElement('p');
     missing.className = 'empty';
     missing.append('That page is not here. ');
@@ -1654,7 +1654,7 @@ function showPage(id, keepScroll) {
     if (!keepScroll) window.scrollTo(0, 0);
     return;
   }
-  document.title = p.title + ' · Wiki';
+  document.title = p.title + ' · Wiki — Mondosupreme';
   pushHistory(p);
   const own = canMutate();
   const article = document.createElement('article');
@@ -1869,7 +1869,7 @@ function showEditor(id, prefill) {
   $('#pageView').hidden = true;
   $('#editorView').hidden = false;
   document.body.classList.remove('show-page');
-  document.title = (p ? 'Edit ' + p.title : 'New page') + ' · Mondosupreme Wiki';
+  document.title = (p ? 'Edit ' + p.title : 'New page') + ' · Wiki — Mondosupreme';
   takeSnap();
   setPreview(previewOn);
   window.scrollTo(0, 0);
