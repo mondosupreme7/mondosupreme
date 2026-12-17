@@ -2,12 +2,18 @@
   "schemaVersion": 1,
   "channelId": "UCnnpsKRy_EpMU7s-GRHOdYg",
   "channelUrl": "https://www.youtube.com/@BackyardChef",
-  "latestId": "WRGzqg-lBPc",
-  "pendingCount": 1,
+  "latestId": "R0GkfoHr3nM",
+  "pendingCount": 2,
   "pending": [
     {
+      "id": "R0GkfoHr3nM",
+      "title": "Crack Chicken and Dumpling Soup",
+      "publishedAt": "2026-12-17T16:45:12+00:00",
+      "url": "https://www.youtube.com/watch?v=R0GkfoHr3nM"
+    },
+    {
       "id": "WRGzqg-lBPc",
-      "title": "Turkey, Brie & Cranberry Puff Pastry Rolls",
+      "title": "Christmas Turkey & Stuffing Sausage Rolls",
       "publishedAt": "2026-12-16T16:45:20+00:00",
       "url": "https://www.youtube.com/watch?v=WRGzqg-lBPc"
     }
