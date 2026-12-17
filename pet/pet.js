@@ -146,7 +146,37 @@ function toast(m) {
   clearTimeout(t._h);
   t._h = setTimeout(() => t.classList.remove('show'), 2200);
 }
-function say(text) { note = text; noteUntil = performance.now() + 1500; }
+function spoken(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return '';
+  const key = raw.toUpperCase();
+  if (key === 'STILL AN EGG') {
+    const started = pet && pet.eggStarted ? pet.eggStarted : Date.now();
+    const left = Math.max(0, Math.ceil((HATCH_MS - (Date.now() - started)) / 1000));
+    if (left <= 0) return 'Still an egg — about to hatch';
+    return 'Still an egg — hatches in about ' + left + (left === 1 ? ' second' : ' seconds');
+  }
+  if (key === 'YUCK') return 'Yuck! ' + ((pet && pet.name) || 'Pip') + " isn't sick";
+  if (key === 'PICK A GAME') return 'Pick a game';
+  if (key === 'FULL') return 'Full';
+  const fromFriend = raw.match(/^(.*?)\s+(TREAT|WAVED)$/);
+  if (fromFriend && fromFriend[1]) {
+    return fromFriend[2] === 'TREAT' ? fromFriend[1] + ' sent a treat' : fromFriend[1] + ' waved';
+  }
+  const score = raw.match(/^SCORE (\d+)$/);
+  if (score) return 'Score ' + score[1];
+  const notNum = raw.match(/^NOT (\d+)$/);
+  if (notNum) return 'Not ' + notNum[1];
+  if (raw !== key) return raw;
+  const lower = key.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+function say(text) {
+  note = text;
+  noteUntil = performance.now() + 1500;
+  const line = spoken(text);
+  if (line) toast(line);
+}
 function speciesFor(p) {
   if (p.stage === 'egg') return 'egg';
   if (p.stage === 'baby') return 'blob';
@@ -1289,6 +1319,22 @@ function paintBars() {
     if (num) num.textContent = value + '%';
   });
 }
+function moodPhrase(mood) {
+  return ({
+    joy: 'happy',
+    nap: 'napping',
+    shiver: 'shivering',
+    hungry: 'hungry',
+    chase: 'chasing',
+    wander: 'wandering',
+    sitter: 'with the sitter',
+    catch: 'catching snacks',
+    jump: 'jumping',
+    mind: 'guessing',
+    egg: 'an egg',
+    gone: 'gone'
+  })[mood] || mood;
+}
 function paintStatus() {
   const el = $('#status');
   if (canvas) {
@@ -1315,7 +1361,7 @@ function paintStatus() {
     el.textContent = 'An egg is warming up. About ' + left + ' seconds. Rub the egg to cheer it on.';
     return;
   }
-  el.textContent = pet.name + ' the ' + (LABELS[pet.species] || pet.stage) + ' is ' + moodName() + '. Hunger ' + pet.hunger + '%. Happiness ' + pet.happy + '%. Clean ' + pet.clean + '%. ' + ageText(pet) + '.' + (pet.sick ? ' Sick.' : '') + (pet.vacation ? ' With the sitter.' : '');
+  el.textContent = pet.name + ' the ' + (LABELS[pet.species] || pet.stage) + ' is ' + moodPhrase(moodName()) + '. Hunger ' + pet.hunger + '%. Happiness ' + pet.happy + '%. Clean ' + pet.clean + '%. ' + ageText(pet) + '.' + (pet.sick ? ' Sick.' : '') + (pet.vacation ? ' With the sitter.' : '');
 }
 let petTimer = 0, petDrawing = false, lastFrame = 0;
 function frame(ts) {
