@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-16T21:02:50Z",
+ "fetchedAt": "2026-12-17T17:55:06Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,69 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "wj0fBgyFYh4",
+   "title": "Free Patreon Subscriptions!",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-17",
+   "thumbnail": "https://i.ytimg.com/vi/wj0fBgyFYh4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=wj0fBgyFYh4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Today through December 24, as part of Patreon's GiftCoal campaign, I'm gifting 6 months of Super Frienji membership over on my Patreon page—available for free for the first 500 people who redeem! Join us:"
+  },
+  {
+   "videoId": "THXVxniPRdE",
+   "title": "Christmas Roast Beef - The Foolproof Method",
+   "channel": "Sip and Feast",
+   "handle": "sipandfeast",
+   "published": "2026-12-17",
+   "thumbnail": "https://i.ytimg.com/vi/THXVxniPRdE/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=THXVxniPRdE",
+   "ingredients": [
+    "1 4-pound (1.8kg) top round roast or eye round or rump roast",
+    "2 tablespoons (30ml) neutral oil",
+    "1 1/2 tablespoons (15g) Diamond Crystal Kosher salt",
+    "1 teaspoon (3g) garlic powder",
+    "1 teaspoon (3g) onion powder",
+    "1 teaspoon (3g) black pepper",
+    "1 cup (240g) sour cream",
+    "5 tablespoons (75g) prepared horseradish",
+    "2 tablespoons (30g) mayonnaise",
+    "1 tablespoon (15g) Dijon mustard",
+    "2 teaspoons (10ml) Worcestershire sauce",
+    "1 tablespoon minced chives",
+    "2 pounds (908g) baby spinach or 2 10 ounce blocks of frozen spinach",
+    "1 tablespoon (10g) Diamond Crystal kosher salt for boiling the spinach only, ****do not use for frozen spinach****",
+    "3 tablespoons (42g) butter",
+    "1 large shallot minced",
+    "5 teaspoons (14g) all-purpose flour",
+    "1 cup (240ml) heavy cream",
+    "1/4 teaspoon nutmeg plus more to taste",
+    "1/4 teaspoon white pepper plus more to taste"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making a cheap and easy Holiday Roast Beef, with Horseradish Sauce and Creamed Spinach. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  Nordic Ware Baking Sheet and Wire Rack:  Victorinox 12-inch slicing knife:  Tramontina Stainless Steel 12\" Fry Pan:  Thermopro Ovensafe meat thermometer:  ThermoPro Instant Read Thermometer:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RE"
+  },
+  {
+   "videoId": "LHn1rXMya7Q",
+   "title": "Roasting 101 Is In Session 🤓",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-17",
+   "thumbnail": "https://i.ytimg.com/vi/LHn1rXMya7Q/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=LHn1rXMya7Q",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Get my ultimate guide for roasting any meat for free on my Patreon!"
+  },
   {
    "videoId": "y4NgMVI0CLo",
    "title": "For an Easy, Showstopping Appetizer, Make Clams Casino | America’s Test Kitchen",
@@ -58,7 +121,7 @@
   },
   {
    "videoId": "DoAlt6-nI6U",
-   "title": "My Grandma Discovered The Best Cannoli Shell",
+   "title": "I Turned The Oldest Cookie In Italy Into a Cannoli",
    "channel": "NOT ANOTHER COOKING SHOW",
    "handle": "notanothercookingshow",
    "published": "2026-12-16",
@@ -1815,48 +1878,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "nv5g1Oeu7VM",
-   "title": "Why You Should Never Use Glass or Metal Cutting Boards",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-14",
-   "thumbnail": "https://i.ytimg.com/vi/nv5g1Oeu7VM/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=nv5g1Oeu7VM",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Think twice before buying a glass, steel, or titanium cutting board! Lisa McManus and Hannah Crowley reveal why hard cutting boards ruin your sharp knives in just a few cuts. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment"
-  },
-  {
-   "videoId": "fUVZj32xyEk",
-   "title": "Showing the \"Leapfrog\" Onion Dicing Method to WICKED Cast Members",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-14",
-   "thumbnail": "https://i.ytimg.com/vi/fUVZj32xyEk/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=fUVZj32xyEk",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "In partnership with Broadway.com and WICKED The Musical, ATK is here to teach the beginner-friendly \"leapfrog\" method for dicing an onion efficiently - just in time for Thanksgiving! Afterwards, stars Aline Mayagoitia and Cristina Sastre share what it's like performing in a beloved legacy show on tour and show off a special WICKED-inspired cooking trick. For more exclusive content and tickets to WICKED, visit Broadway.com. See it live. Remember it forever. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channe"
-  },
-  {
-   "videoId": "Yt4vKpQbVdk",
-   "title": "The Worst Product We’ve Tested This Year? | Gear Heads",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-14",
-   "thumbnail": "https://i.ytimg.com/vi/Yt4vKpQbVdk/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=Yt4vKpQbVdk",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Your cutting board is just as important as your chef’s knife, and choosing the wrong one can ruin a sharp edge in seconds. Lisa McManus and Hannah Crowley break down our rigorous testing across glass, titanium, steel, plastic, bamboo, and wood cutting boards. Find out why glass and metal boards wreck knife blades after just a few cuts, see our robot-arm sharpness tests on bamboo versus hardwood cutting boards, and see why edge-grain teak is our ultimate choice for durability and blade protection. Plus, learn the lab-proven rules for cutting board hygiene and care. Heavy Duty Cutting Boards:  L"
   }
  ]
 }
