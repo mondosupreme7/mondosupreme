@@ -1,0 +1,234 @@
+{
+  "session": "2026-12-17",
+  "candidates": [
+    {
+      "ticker": "LEN",
+      "side": "short",
+      "catalyst": "Q4 FY26 adj EPS $0.79 vs ~$1.43, revenue $7.65B vs ~$8.7B, orders -20%, Q1 guide 11% gross margin; AH -7.2% (64.90) on heavy volume",
+      "setup": "earnings gap-down: ORB short, else VWAP rejection after 10:30; only if open between 62.94 and 67.83 (3% gap line; above Rule 201 line 62.94)",
+      "trigger": {
+        "price": 62.94,
+        "price_max": 67.83,
+        "condition": "open_between",
+        "not_before": "09:35"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 62.94
+      },
+      "notes": "Prior close 69.93 (official). Rule 201 triggers at <=62.937. Pending home sales 10:00 AM (blackout 9:58-10:02). Size floor(4.63/|entry-stop|), skip if stop >2.5% or 0 shares; stop/target dynamic (null)."
+    },
+    {
+      "ticker": "STLD",
+      "side": "short",
+      "catalyst": "Q4 2026 EPS guide $5.51-5.55 vs ~$5.84-5.98 consensus (soft outlook); AH ~-3% (203 on volume, 199.94 on 4K shares)",
+      "setup": "guidance gap-down: ORB short, else VWAP rejection after 10:30; only if open <= 202.91",
+      "trigger": {
+        "price": 202.91,
+        "condition": "open_at_or_below",
+        "not_before": "09:35"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 188.27
+      },
+      "notes": "Prior close 209.19 (official). Marginal gap: real AH trades ~203 (-3.0%). Open condition is a qualifier; stop/target dynamic (null). Size floor(4.63/|entry-stop|)."
+    },
+    {
+      "ticker": "ACN",
+      "side": "short",
+      "catalyst": "FQ1 2027 earnings before the open 12/17; fell ~3% on 12/16 (220.90) on 2.7x volume in pre-report de-risking",
+      "setup": "conditional earnings gap-down: ORB short, else VWAP rejection; only if open between 198.82 and 214.27",
+      "trigger": {
+        "price": 198.82,
+        "price_max": 214.27,
+        "condition": "open_between",
+        "not_before": "09:35"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 198.81
+      },
+      "notes": "Report not out at prep time; only valid if the open gaps >=3% down and stays above the Rule 201 line 198.81. Stop/target dynamic (null). Size floor(4.63/|entry-stop|)."
+    },
+    {
+      "ticker": "ZETA",
+      "side": "short",
+      "catalyst": "FY2027 EPS guide $1.37 vs ~$1.35 consensus, $400M buyback, Tealium deal closed; AH +3.6% (35.55, ~114K sh). 424B7 resale prospectus filed 12/11",
+      "setup": "gap-up fade (counter-catalyst test): VWAP rejection short after 10:30 only if open >= 35.35",
+      "trigger": {
+        "price": 35.35,
+        "condition": "open_at_or_above",
+        "not_before": "10:30"
+      },
+      "setup_rule": "vwap_rejection",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "10:30",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 30.89
+      },
+      "notes": "Shadow only. Playbook 12/15: catalyst gap-ups trended rather than faded; logs whether a buyback/guidance gap fades."
+    },
+    {
+      "ticker": "SSNC",
+      "side": "short",
+      "catalyst": "To join S&P MidCap 400 (replacing KBR) before the open Dec 22; AH +3.6% (77.42, thin)",
+      "setup": "index-add gap-up fade: VWAP rejection short after 10:30 only if open >= 76.97",
+      "trigger": {
+        "price": 76.97,
+        "condition": "open_at_or_above",
+        "not_before": "10:30"
+      },
+      "setup_rule": "vwap_rejection",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "10:30",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 67.25
+      },
+      "notes": "Shadow only. Index-add demand lands at the Dec 21 close, so a fade fights flows; AH prints thin (79.07 on ~14K sh)."
+    },
+    {
+      "ticker": "KMX",
+      "side": "short",
+      "catalyst": "FQ3 2027 earnings before the open 12/17 (EPS est $0.40); +2.9% on 12/16 on 2.4x volume",
+      "setup": "conditional earnings gap-down: ORB short, else VWAP rejection; only if open between 44.48 and 47.93",
+      "trigger": {
+        "price": 44.48,
+        "price_max": 47.93,
+        "condition": "open_between",
+        "not_before": "09:35"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 44.48
+      },
+      "notes": "Prior close 49.42. Report not out at prep time. Stop/target dynamic (null)."
+    },
+    {
+      "ticker": "FDS",
+      "side": "short",
+      "catalyst": "FQ1 2027 earnings before the open 12/17 (EPS est $5.01); +3.8% on 12/16 on 2.2x volume",
+      "setup": "conditional earnings gap-down: ORB short, else VWAP rejection; only if open between 272.26 and 293.43",
+      "trigger": {
+        "price": 272.26,
+        "price_max": 293.43,
+        "condition": "open_between",
+        "not_before": "09:35"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 272.26
+      },
+      "notes": "Prior close 302.51. Report not out at prep time. Wide stops likely; 2.5% cap may skip it."
+    },
+    {
+      "ticker": "XENE",
+      "side": "short",
+      "catalyst": "Day 2 after +24.9% on positive Phase 3 X-NOVA2 (MDD) data; 20% AE dropout; FDA meeting Q1 2027. No 424B/S-3 found through 12/16 (EDGAR)",
+      "setup": "offering watch: if a same-week offering gaps it down, ORB short, else VWAP rejection; only if open between 47.58 and 51.27",
+      "trigger": {
+        "price": 47.58,
+        "price_max": 51.27,
+        "condition": "open_between",
+        "not_before": "09:35"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2.0,
+      "breakeven_at_r": 1.0,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 47.57
+      },
+      "notes": "Prior close 52.86. Tests the 12/16 dilution lesson (biotech data gap-ups often bring same-week offerings). Not valid without a >=3% gap-down open."
+    }
+  ]
+}
