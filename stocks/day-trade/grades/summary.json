@@ -1,43 +1,44 @@
 {
-  "updated_at": "2026-12-16T08:10:24-05:00",
+  "updated_at": "2026-12-16T20:32:08-05:00",
   "sessions": [
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "overall": {
-    "count": 9,
-    "triggered": 4,
-    "graded": 4,
-    "trigger_rate": 0.444,
-    "wins": 0,
+    "count": 12,
+    "triggered": 6,
+    "graded": 6,
+    "trigger_rate": 0.5,
+    "wins": 2,
     "losses": 4,
     "scratches": 0,
-    "total_r": -4.0,
-    "avg_r": -1.0,
-    "total_r_net": -4.3,
-    "avg_mfe_r": 0.311,
-    "avg_mae_r": 1.087,
-    "total_r_raw": -4.0,
-    "total_r_raw_net": -4.3
+    "total_r": -1.646,
+    "avg_r": -0.274,
+    "total_r_net": -2.09,
+    "avg_mfe_r": 0.879,
+    "avg_mae_r": 0.805,
+    "total_r_raw": -1.646,
+    "total_r_raw_net": -2.09
   },
   "picks": {
-    "count": 8,
-    "triggered": 3,
-    "graded": 3,
-    "trigger_rate": 0.375,
-    "wins": 0,
+    "count": 11,
+    "triggered": 5,
+    "graded": 5,
+    "trigger_rate": 0.455,
+    "wins": 2,
     "losses": 3,
     "scratches": 0,
-    "total_r": -3.0,
-    "avg_r": -1.0,
-    "total_r_net": -3.24,
-    "avg_mfe_r": 0.415,
-    "avg_mae_r": 1.089,
-    "total_r_raw": -3.0,
-    "total_r_raw_net": -3.24
+    "total_r": -0.646,
+    "avg_r": -0.129,
+    "total_r_net": -1.03,
+    "avg_mfe_r": 1.055,
+    "avg_mae_r": 0.75,
+    "total_r_raw": -0.646,
+    "total_r_raw_net": -1.03
   },
   "non_picks": {
     "count": 1,
@@ -57,20 +58,20 @@
   },
   "by_setup": {
     "orb_then_vwap": {
-      "count": 7,
-      "triggered": 2,
-      "graded": 2,
-      "trigger_rate": 0.286,
-      "wins": 0,
+      "count": 10,
+      "triggered": 4,
+      "graded": 4,
+      "trigger_rate": 0.4,
+      "wins": 2,
       "losses": 2,
       "scratches": 0,
-      "total_r": -2.0,
-      "avg_r": -1.0,
-      "total_r_net": -2.16,
-      "avg_mfe_r": 0.588,
-      "avg_mae_r": 1.014,
-      "total_r_raw": -2.0,
-      "total_r_raw_net": -2.16
+      "total_r": 0.354,
+      "avg_r": 0.088,
+      "total_r_net": 0.05,
+      "avg_mfe_r": 1.302,
+      "avg_mae_r": 0.627,
+      "total_r_raw": 0.354,
+      "total_r_raw_net": 0.05
     },
     "vwap_rejection": {
       "count": 2,
@@ -91,20 +92,20 @@
   },
   "by_side": {
     "short": {
-      "count": 9,
-      "triggered": 4,
-      "graded": 4,
-      "trigger_rate": 0.444,
-      "wins": 0,
+      "count": 12,
+      "triggered": 6,
+      "graded": 6,
+      "trigger_rate": 0.5,
+      "wins": 2,
       "losses": 4,
       "scratches": 0,
-      "total_r": -4.0,
-      "avg_r": -1.0,
-      "total_r_net": -4.3,
-      "avg_mfe_r": 0.311,
-      "avg_mae_r": 1.087,
-      "total_r_raw": -4.0,
-      "total_r_raw_net": -4.3
+      "total_r": -1.646,
+      "avg_r": -0.274,
+      "total_r_net": -2.09,
+      "avg_mfe_r": 0.879,
+      "avg_mae_r": 0.805,
+      "total_r_raw": -1.646,
+      "total_r_raw_net": -2.09
     }
   },
   "per_session": {
@@ -183,6 +184,22 @@
       "avg_mae_r": 1.027,
       "total_r_raw": -1.0,
       "total_r_raw_net": -1.06
+    },
+    "2026-12-16": {
+      "count": 3,
+      "triggered": 2,
+      "graded": 2,
+      "trigger_rate": 0.667,
+      "wins": 2,
+      "losses": 0,
+      "scratches": 0,
+      "total_r": 2.354,
+      "avg_r": 1.177,
+      "total_r_net": 2.21,
+      "avg_mfe_r": 2.016,
+      "avg_mae_r": 0.241,
+      "total_r_raw": 2.354,
+      "total_r_raw_net": 2.21
     }
   }
 }
