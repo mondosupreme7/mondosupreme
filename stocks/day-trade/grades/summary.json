@@ -1,18 +1,19 @@
 {
-  "updated_at": "2026-12-16T20:32:08-05:00",
+  "updated_at": "2026-12-17T18:46:53-05:00",
   "sessions": [
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "overall": {
-    "count": 12,
+    "count": 20,
     "triggered": 6,
     "graded": 6,
-    "trigger_rate": 0.5,
+    "trigger_rate": 0.3,
     "wins": 2,
     "losses": 4,
     "scratches": 0,
@@ -25,10 +26,10 @@
     "total_r_raw_net": -2.09
   },
   "picks": {
-    "count": 11,
+    "count": 14,
     "triggered": 5,
     "graded": 5,
-    "trigger_rate": 0.455,
+    "trigger_rate": 0.357,
     "wins": 2,
     "losses": 3,
     "scratches": 0,
@@ -41,10 +42,10 @@
     "total_r_raw_net": -1.03
   },
   "non_picks": {
-    "count": 1,
+    "count": 6,
     "triggered": 1,
     "graded": 1,
-    "trigger_rate": 1.0,
+    "trigger_rate": 0.167,
     "wins": 0,
     "losses": 1,
     "scratches": 0,
@@ -58,10 +59,10 @@
   },
   "by_setup": {
     "orb_then_vwap": {
-      "count": 10,
+      "count": 16,
       "triggered": 4,
       "graded": 4,
-      "trigger_rate": 0.4,
+      "trigger_rate": 0.25,
       "wins": 2,
       "losses": 2,
       "scratches": 0,
@@ -74,10 +75,10 @@
       "total_r_raw_net": 0.05
     },
     "vwap_rejection": {
-      "count": 2,
+      "count": 4,
       "triggered": 2,
       "graded": 2,
-      "trigger_rate": 1.0,
+      "trigger_rate": 0.5,
       "wins": 0,
       "losses": 2,
       "scratches": 0,
@@ -92,10 +93,10 @@
   },
   "by_side": {
     "short": {
-      "count": 12,
+      "count": 20,
       "triggered": 6,
       "graded": 6,
-      "trigger_rate": 0.5,
+      "trigger_rate": 0.3,
       "wins": 2,
       "losses": 4,
       "scratches": 0,
@@ -200,6 +201,20 @@
       "avg_mae_r": 0.241,
       "total_r_raw": 2.354,
       "total_r_raw_net": 2.21
+    },
+    "2026-12-17": {
+      "count": 8,
+      "triggered": 0,
+      "graded": 0,
+      "trigger_rate": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "scratches": 0,
+      "total_r": 0,
+      "avg_r": null,
+      "total_r_net": 0,
+      "avg_mfe_r": null,
+      "avg_mae_r": null
     }
   }
 }
