@@ -6,8 +6,8 @@ const STATIONS = [
   { id: 'dronezone', name: 'SomaFM Drone Zone', genre: 'Ambient', url: 'https://ice1.somafm.com/dronezone-128-mp3' },
   { id: 'secretagent', name: 'SomaFM Secret Agent', genre: 'Spy', url: 'https://ice1.somafm.com/secretagent-128-mp3' },
   { id: 'poptron', name: 'SomaFM PopTron', genre: 'Indie pop', url: 'https://ice1.somafm.com/poptron-128-mp3' },
-  { id: 'nightride', name: 'Nightride FM', genre: 'Synthwave', url: 'https://stream.nightride.fm/nightride.m4a' },
-  { id: 'chillsynth', name: 'Nightride ChillSynth', genre: 'Chillwave', url: 'https://stream.nightride.fm/chillsynth.m4a' }
+  { id: 'nightride', name: 'Nightride FM', genre: 'Synthwave', url: 'https://stream.nightride.fm/nightride.mp3' },
+  { id: 'chillsynth', name: 'Nightride ChillSynth', genre: 'Chillwave', url: 'https://stream.nightride.fm/chillsynth.mp3' }
 ];
 const PADS = [
   ['modem', '56k Modem'], ['mail', "You've Got Mail"], ['icq', 'ICQ Uh-Oh'], ['fanfare', 'Win95 Fanfare'],
