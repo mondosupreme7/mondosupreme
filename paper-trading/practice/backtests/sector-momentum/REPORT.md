@@ -79,6 +79,8 @@ At 0.10%/side, U11 windows beating SPY: A 44.1%, B 35.2%, C 35.2%. No variant be
 
 ## 2. Why B differs: Stock Trader 8.88% / -17.1% vs study 9.23% / -14.6%
 
+All checks in this section are reproduced by gap_check.py.
+
 The rebuild reproduces Stock Trader's B: 8.86% / -17.1% on Jul 2001..Dec 2026 (306 months), and **8.88% / -17.1%** on Aug 2001..Dec 2026 (305 months). The study's SPY figure (9.18%) and ungated figure (9.25%) match Aug 2001..Dec 2026 exactly in this rebuild (SPY 9.18%, A 9.25%), while Jul 2001..Dec 2026 gives SPY 9.11% and A 9.17%. So the study's window starts one month later. That accounts for the 8.86 vs 8.88 difference, but not for the gap to 9.23 / -14.6.
 
 Each cause was changed on its own, U10 B, measured Aug 2001..Dec 2026 unless noted:
@@ -145,6 +147,8 @@ On U10 the verdicts are the same: A 2014+ 12.23% at 0.05% but 11.94% at 0.10%, w
 - sm_lib.py: data loading and the monthly simulator (own implementation).
 - run_all.py: results table (results_table.csv), monthly returns (monthly_returns.csv), decisions_*.csv.
 - rolling_dsr_pbo.py: rolling windows, DSR, PBO (rolling5y.json, dsr_pbo.json).
-- gap.py .. gap7.py: one-at-a-time gap diagnostics.
+- gap_check.py (output gap_check.json): reproduces the B-mismatch checks in section 2, including the Aug 2001 start, the unadjusted-SPY gate (9.15% / -14.7%) and the ruled-out causes.
 - rh_splice.py, robinhood_overlap_check.json, rh_splice_check.json: Robinhood cross-check.
 - Raw Yahoo and Robinhood pulls stay on the box under /workspace/sector-momentum/data and are not committed. Rebuild them with the Yahoo v8 chart endpoint (adjusted close) and Robinhood daily historicals.
+
+Decision: rejected by Director 2026-12-18; no shadow log.

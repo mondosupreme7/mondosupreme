@@ -67,7 +67,7 @@ def tbill_daily(px_index, irx, bil, proxy='irx'):
 
 def simulate(px, cash_d, universe, variant, cost=0.0005, top=3, look=(12, 1),
              band=0.02, band_def='hysteresis', exec_mode='close', opens=None,
-             gate_lag=0, start_offset=0, tbill_in_gate_cost=False):
+             gate_lag=0, start_offset=0, tbill_in_gate_cost=False, gate_signal=None):
     """Monthly simulation on daily bars.
 
     Decision at month-end close t (last trading day of month). Holdings run from close t to close t+1.
@@ -78,6 +78,7 @@ def simulate(px, cash_d, universe, variant, cost=0.0005, top=3, look=(12, 1),
         otherwise keep prior state.
     band_def 'asym': invested while SPY >= SMA; once out, re-enter only when SPY >= SMA*(1+band).
     gate_lag: evaluate gate on the close gate_lag trading days before t.
+    gate_signal: optional boolean Series (diagnostic only); for B, invested when gate_signal is True.
     Returns daily equity-return series and monthly records.
     """
     idx = px.index
@@ -115,7 +116,7 @@ def simulate(px, cash_d, universe, variant, cost=0.0005, top=3, look=(12, 1),
         if variant == 'A':
             on = True
         elif variant == 'B':
-            on = bool(c > m)
+            on = bool(gate_signal.loc[gt]) if gate_signal is not None else bool(c > m)
         elif variant == 'C':
             if band_def == 'hysteresis':
                 if state_on is None:

@@ -1,0 +1,471 @@
+{
+ "start": [
+  {
+   "label": "SPY buy & hold",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 9.11,
+   "maxdd": -50.8,
+   "dd_peak": "2007-10-31",
+   "dd_trough": "2009-02-27"
+  },
+  {
+   "label": "U10 A, adjusted-SPY gate",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 9.17,
+   "maxdd": -43.9,
+   "dd_peak": "2007-10-31",
+   "dd_trough": "2009-02-27",
+   "months_off": 0
+  },
+  {
+   "label": "U10 B, adjusted-SPY gate",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.86,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "SPY buy & hold",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.18,
+   "maxdd": -50.8,
+   "dd_peak": "2007-10-31",
+   "dd_trough": "2009-02-27"
+  },
+  {
+   "label": "U10 A, adjusted-SPY gate",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.25,
+   "maxdd": -43.9,
+   "dd_peak": "2007-10-31",
+   "dd_trough": "2009-02-27",
+   "months_off": 0
+  },
+  {
+   "label": "U10 B, adjusted-SPY gate",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.88,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  }
+ ],
+ "gate": [
+  {
+   "label": "B, gate = adjusted SPY > SMA200(adjusted) [baseline]",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.88,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "B, gate = unadjusted SPY > SMA200(unadjusted)",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.15,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "B, gate = adjusted SPY > SMA200(unadjusted)",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 2.42,
+   "maxdd": -8.8,
+   "dd_peak": "2025-10-31",
+   "dd_trough": "2026-03-31",
+   "months_off": 273
+  },
+  {
+   "label": "B, gate = unadjusted SPY > SMA200(adjusted)",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 7.58,
+   "maxdd": -43.9,
+   "dd_peak": "2007-10-31",
+   "dd_trough": "2009-03-31",
+   "months_off": 11
+  },
+  {
+   "label": "B, gate = adjusted SPY >= SMA200(adjusted)",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.88,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  }
+ ],
+ "gate_flips_raw_vs_adj": [
+  "2002-03-28",
+  "2004-07-30",
+  "2004-08-31",
+  "2004-09-30",
+  "2005-04-29",
+  "2009-05-29",
+  "2011-12-30",
+  "2018-11-30",
+  "2026-11-30"
+ ],
+ "ruled_out": [
+  {
+   "label": "baseline U10 B",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.86,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "next-open execution",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.36,
+   "maxdd": -21.2,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-07-31",
+   "months_off": 80
+  },
+  {
+   "label": "gate read 1 trading day earlier",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.72,
+   "maxdd": -16.8,
+   "dd_peak": "2015-07-31",
+   "dd_trough": "2016-04-29",
+   "months_off": 83
+  },
+  {
+   "label": "momentum 12-0 (no skip month)",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 9.27,
+   "maxdd": -19.3,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "momentum 11-1",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 10.12,
+   "maxdd": -16.9,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2018-12-31",
+   "months_off": 80
+  },
+  {
+   "label": "momentum 13-1",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 9.19,
+   "maxdd": -16.6,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "momentum 6-1",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.79,
+   "maxdd": -17.3,
+   "dd_peak": "2021-12-31",
+   "dd_trough": "2023-03-31",
+   "months_off": 81
+  },
+  {
+   "label": "cost 0",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 9.16,
+   "maxdd": -16.8,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "cost 0.10%/side",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.57,
+   "maxdd": -17.3,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "drop partial Dec 2026",
+   "window": "Jul 2001",
+   "n": 305,
+   "cagr": 8.99,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "universe U11 (adds XLB)",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.86,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "BIL total return as cash from 2007 (IRX before)",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.85,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 80
+  },
+  {
+   "label": "zero cash yield",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.49,
+   "maxdd": -17.6,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-06-28",
+   "months_off": 80
+  },
+  {
+   "label": "unadjusted prices for everything (no dividends)",
+   "window": "Jul 2001",
+   "n": 306,
+   "cagr": 8.03,
+   "maxdd": -16.0,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-10-31",
+   "months_off": 89
+  }
+ ],
+ "cash_cost": [
+  {
+   "label": "unadjusted gate, cash IRX/252, cost 0.050%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.15,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/252, cost 0.025%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.3,
+   "maxdd": -14.6,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/252, cost 0.000%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.45,
+   "maxdd": -14.5,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/365, cost 0.050%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.02,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/365, cost 0.025%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.17,
+   "maxdd": -14.6,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/365, cost 0.000%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.32,
+   "maxdd": -14.5,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/360, cost 0.050%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.03,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/360, cost 0.025%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.18,
+   "maxdd": -14.6,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, cash IRX/360, cost 0.000%/side",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.32,
+   "maxdd": -14.5,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  }
+ ],
+ "sma_len": [
+  {
+   "label": "unadjusted gate, SMA150",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.74,
+   "maxdd": -13.4,
+   "dd_peak": "2022-02-28",
+   "dd_trough": "2023-02-28",
+   "months_off": 96
+  },
+  {
+   "label": "unadjusted gate, SMA180",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.99,
+   "maxdd": -13.4,
+   "dd_peak": "2022-02-28",
+   "dd_trough": "2023-02-28",
+   "months_off": 92
+  },
+  {
+   "label": "unadjusted gate, SMA190",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.88,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 90
+  },
+  {
+   "label": "unadjusted gate, SMA195",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.1,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 88
+  },
+  {
+   "label": "unadjusted gate, SMA200",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.15,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 89
+  },
+  {
+   "label": "unadjusted gate, SMA205",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.13,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 87
+  },
+  {
+   "label": "unadjusted gate, SMA210",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.7,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 85
+  },
+  {
+   "label": "unadjusted gate, SMA220",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.15,
+   "maxdd": -14.7,
+   "dd_peak": "2011-04-29",
+   "dd_trough": "2012-05-31",
+   "months_off": 86
+  },
+  {
+   "label": "unadjusted gate, SMA250",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 9.02,
+   "maxdd": -21.2,
+   "dd_peak": "2010-04-30",
+   "dd_trough": "2010-09-30",
+   "months_off": 81
+  },
+  {
+   "label": "10-month SMA gate on month-end raw SPY",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 8.31,
+   "maxdd": -17.1,
+   "dd_peak": "2018-09-28",
+   "dd_trough": "2019-05-31",
+   "months_off": 85
+  },
+  {
+   "label": "10-month SMA gate on month-end adjusted SPY",
+   "window": "Aug 2001",
+   "n": 305,
+   "cagr": 7.83,
+   "maxdd": -21.2,
+   "dd_peak": "2010-04-30",
+   "dd_trough": "2010-09-30",
+   "months_off": 80
+  }
+ ]
+}
