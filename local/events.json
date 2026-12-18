@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T23:54:47Z",
+ "updated": "2026-12-18T05:28:15Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -60,7 +60,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 32
+   "count": 37
   },
   {
    "name": "Launch Library 2",
@@ -593,6 +593,76 @@
    "title": "Celebrity Apex in port",
    "start": "2026-12-26T12:00:00Z",
    "end": "2026-12-26T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "2acdc3eacf90f2d1",
+   "title": "Disney Fantasy in port",
+   "start": "2026-12-27T11:00:00Z",
+   "end": "2026-12-27T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "4889cfa526296846",
+   "title": "Star of the Seas in port",
+   "start": "2026-12-27T11:00:00Z",
+   "end": "2026-12-27T21:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "dee6eb4379afdcb3",
+   "title": "Carnival Venezia in port",
+   "start": "2026-12-27T11:00:00Z",
+   "end": "2026-12-27T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT3",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "c12ed99f131c3329",
+   "title": "Sky Princess in port",
+   "start": "2026-12-27T12:00:00Z",
+   "end": "2026-12-27T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "3241530bcdff4528",
+   "title": "Norwegian Epic in port",
+   "start": "2026-12-27T12:00:00Z",
+   "end": "2026-12-27T21:00:00Z",
    "town": "Port Canaveral",
    "venue": "Cruise Terminal CT5",
    "category": "Cruise",
