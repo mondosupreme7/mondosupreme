@@ -1118,7 +1118,11 @@
     moreLabel.textContent = 'More';
     more.appendChild(moreLabel);
     more.setAttribute('aria-label', 'More apps');
-    more.addEventListener('click', function (event) {
+    more.setAttribute('aria-controls', 'shellMenu');
+    more.setAttribute('aria-haspopup', 'true');
+    more.setAttribute('aria-expanded', 'false');
+    if (popoverOk) more.setAttribute('popovertarget', 'shellMenu');
+    else more.addEventListener('click', function (event) {
       event.stopPropagation();
       setMenu(!menuOpen());
     });
@@ -1162,11 +1166,14 @@
       } else {
         menu.hidden = !open;
         start.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
     }
     if (popoverOk) {
       menu.addEventListener('toggle', function (event) {
-        start.setAttribute('aria-expanded', event.newState === 'open' ? 'true' : 'false');
+        var expanded = event.newState === 'open' ? 'true' : 'false';
+        start.setAttribute('aria-expanded', expanded);
+        more.setAttribute('aria-expanded', expanded);
       });
     } else {
       start.addEventListener('click', function (event) {
@@ -1174,7 +1181,7 @@
         setMenu(menu.hidden);
       });
       document.addEventListener('click', function (event) {
-        if (!menu.hidden && !menu.contains(event.target) && event.target !== start) setMenu(false);
+        if (!menu.hidden && !menu.contains(event.target) && event.target !== start && event.target !== more) setMenu(false);
       });
     }
     menu.addEventListener('click', function (event) {

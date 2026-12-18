@@ -233,6 +233,8 @@ body.is-playing .crt{height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h) 
   .studio-dock svg{width:24px;height:24px;display:block}
   .studio-dock [aria-current="page"]{color:var(--link,#1d4ed8);background:none}
   .studio-dock [aria-current="page"] .dock-glyph{color:var(--link,#1d4ed8)}
+  .studio-dock button[aria-expanded="true"]{color:var(--link,#1d4ed8);background:none;min-height:44px}
+  .studio-dock button[aria-expanded="true"] .dock-glyph{color:var(--link,#1d4ed8)}
   body.is-playing .studio-dock,body.wordle-page .studio-dock{display:none}
   body.is-playing,body.wordle-page{padding-bottom:0 !important;--dock-h:0px}
   .studio-drawer{
