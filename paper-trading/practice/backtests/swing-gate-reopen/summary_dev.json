@@ -1,0 +1,369 @@
+{
+ "window": "dev",
+ "start": "2024-06-03",
+ "end": "2025-06-30",
+ "sessions": 269,
+ "variants": {
+  "V0_baseline": {
+   "n": 22,
+   "expR_005": 0.3667,
+   "expR_010": 0.3373,
+   "ci95_day_clustered": [
+    -0.0201,
+    0.8516
+   ],
+   "winRate": 0.6364,
+   "quartersPositive": "5/5",
+   "quarters": {
+    "2024Q2": [
+     1,
+     0.4565
+    ],
+    "2024Q3": [
+     2,
+     1.9004
+    ],
+    "2024Q4": [
+     15,
+     0.1668
+    ],
+    "2025Q1": [
+     2,
+     0.5354
+    ],
+    "2025Q2": [
+     2,
+     0.1184
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     11,
+     0.7064
+    ],
+    "secondHalf": [
+     11,
+     0.027
+    ]
+   },
+   "totalR_005": 8.068,
+   "officialPicks": 49,
+   "gateOpenSessions": 227,
+   "outcomes": {
+    "time stop": 14,
+    "never filled": 27,
+    "target hit": 2,
+    "stopped out": 6
+   }
+  },
+  "V1_A_2pct": {
+   "n": 22,
+   "expR_005": 0.3667,
+   "expR_010": 0.3373,
+   "ci95_day_clustered": [
+    -0.0201,
+    0.8516
+   ],
+   "winRate": 0.6364,
+   "quartersPositive": "5/5",
+   "quarters": {
+    "2024Q2": [
+     1,
+     0.4565
+    ],
+    "2024Q3": [
+     2,
+     1.9004
+    ],
+    "2024Q4": [
+     15,
+     0.1668
+    ],
+    "2025Q1": [
+     2,
+     0.5354
+    ],
+    "2025Q2": [
+     2,
+     0.1184
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     11,
+     0.7064
+    ],
+    "secondHalf": [
+     11,
+     0.027
+    ]
+   },
+   "totalR_005": 8.068,
+   "officialPicks": 49,
+   "gateOpenSessions": 224,
+   "outcomes": {
+    "time stop": 14,
+    "never filled": 27,
+    "target hit": 2,
+    "stopped out": 6
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V2_B_2closes": {
+   "n": 22,
+   "expR_005": 0.3667,
+   "expR_010": 0.3373,
+   "ci95_day_clustered": [
+    -0.0201,
+    0.8516
+   ],
+   "winRate": 0.6364,
+   "quartersPositive": "5/5",
+   "quarters": {
+    "2024Q2": [
+     1,
+     0.4565
+    ],
+    "2024Q3": [
+     2,
+     1.9004
+    ],
+    "2024Q4": [
+     15,
+     0.1668
+    ],
+    "2025Q1": [
+     2,
+     0.5354
+    ],
+    "2025Q2": [
+     2,
+     0.1184
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     11,
+     0.7064
+    ],
+    "secondHalf": [
+     11,
+     0.027
+    ]
+   },
+   "totalR_005": 8.068,
+   "officialPicks": 49,
+   "gateOpenSessions": 225,
+   "outcomes": {
+    "time stop": 14,
+    "never filled": 27,
+    "target hit": 2,
+    "stopped out": 6
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V3_AorB": {
+   "n": 22,
+   "expR_005": 0.3667,
+   "expR_010": 0.3373,
+   "ci95_day_clustered": [
+    -0.0201,
+    0.8516
+   ],
+   "winRate": 0.6364,
+   "quartersPositive": "5/5",
+   "quarters": {
+    "2024Q2": [
+     1,
+     0.4565
+    ],
+    "2024Q3": [
+     2,
+     1.9004
+    ],
+    "2024Q4": [
+     15,
+     0.1668
+    ],
+    "2025Q1": [
+     2,
+     0.5354
+    ],
+    "2025Q2": [
+     2,
+     0.1184
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     11,
+     0.7064
+    ],
+    "secondHalf": [
+     11,
+     0.027
+    ]
+   },
+   "totalR_005": 8.068,
+   "officialPicks": 49,
+   "gateOpenSessions": 225,
+   "outcomes": {
+    "time stop": 14,
+    "never filled": 27,
+    "target hit": 2,
+    "stopped out": 6
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V4_A_1.5pct": {
+   "n": 22,
+   "expR_005": 0.3667,
+   "expR_010": 0.3373,
+   "ci95_day_clustered": [
+    -0.0201,
+    0.8516
+   ],
+   "winRate": 0.6364,
+   "quartersPositive": "5/5",
+   "quarters": {
+    "2024Q2": [
+     1,
+     0.4565
+    ],
+    "2024Q3": [
+     2,
+     1.9004
+    ],
+    "2024Q4": [
+     15,
+     0.1668
+    ],
+    "2025Q1": [
+     2,
+     0.5354
+    ],
+    "2025Q2": [
+     2,
+     0.1184
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     11,
+     0.7064
+    ],
+    "secondHalf": [
+     11,
+     0.027
+    ]
+   },
+   "totalR_005": 8.068,
+   "officialPicks": 49,
+   "gateOpenSessions": 225,
+   "outcomes": {
+    "time stop": 14,
+    "never filled": 27,
+    "target hit": 2,
+    "stopped out": 6
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V5_A_2.5pct": {
+   "n": 22,
+   "expR_005": 0.3667,
+   "expR_010": 0.3373,
+   "ci95_day_clustered": [
+    -0.0201,
+    0.8516
+   ],
+   "winRate": 0.6364,
+   "quartersPositive": "5/5",
+   "quarters": {
+    "2024Q2": [
+     1,
+     0.4565
+    ],
+    "2024Q3": [
+     2,
+     1.9004
+    ],
+    "2024Q4": [
+     15,
+     0.1668
+    ],
+    "2025Q1": [
+     2,
+     0.5354
+    ],
+    "2025Q2": [
+     2,
+     0.1184
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     11,
+     0.7064
+    ],
+    "secondHalf": [
+     11,
+     0.027
+    ]
+   },
+   "totalR_005": 8.068,
+   "officialPicks": 49,
+   "gateOpenSessions": 222,
+   "outcomes": {
+    "time stop": 14,
+    "never filled": 27,
+    "target hit": 2,
+    "stopped out": 6
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  }
+ },
+ "eligibleAfterEarnings": 86,
+ "gateOpenSessionsByVariant": {
+  "V0_baseline": 227,
+  "V1_A_2pct": 224,
+  "V2_B_2closes": 225,
+  "V3_AorB": 225,
+  "V4_A_1.5pct": 225,
+  "V5_A_2.5pct": 222
+ }
+}
