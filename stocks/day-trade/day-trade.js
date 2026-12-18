@@ -27,6 +27,7 @@
     { label: 'Date', pick: ['date', 'closedAt', 'exitAt', 'closed'], when: true, keep: true },
     { label: 'Symbol', pick: ['symbol', 'ticker'], keep: true },
     { label: 'Side', pick: ['side'] },
+    { label: 'Setup', pick: ['setup'] },
     { label: 'Qty', pick: ['qty', 'shares', 'quantity'] },
     { label: 'Entry', pick: ['entry', 'entryPrice'], price: true },
     { label: 'Exit', pick: ['exit', 'exitPrice'], price: true },
@@ -864,6 +865,37 @@
     node.textContent = parts.join(' ');
   }
 
+  function closedOrderMs(row) {
+    if (!row || typeof row !== 'object') return null;
+    var stamp = row.exitAt || row.closedAt;
+    if (stamp) {
+      var parsed = new Date(stamp);
+      if (!isNaN(parsed.getTime())) return parsed.getTime();
+    }
+    var day = row.date ? String(row.date).slice(0, 10) : '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+      var close = etStamp(day, 16, 0);
+      if (close && !isNaN(close.getTime())) return close.getTime();
+    }
+    var ts = finite(row.entryTs);
+    if (ts == null) return null;
+    return ts < 1e12 ? ts * 1000 : ts;
+  }
+
+  function closedNewestFirst(rows) {
+    if (!Array.isArray(rows)) return rows;
+    var list = rows.slice();
+    list.sort(function (a, b) {
+      var left = closedOrderMs(a);
+      var right = closedOrderMs(b);
+      if (left === right) return 0;
+      if (left == null) return 1;
+      if (right == null) return -1;
+      return left < right ? 1 : -1;
+    });
+    return list;
+  }
+
   function render(book) {
     if (!book || typeof book !== 'object') { fail(); return; }
     var status = document.getElementById('status');
@@ -873,7 +905,7 @@
     renderPlan(book.latestPlan || {});
     renderWatch(book.watchlist || {});
     tradeTable('Open positions', OPEN_COLS, book.openPositions, document.getElementById('openPositions'));
-    tradeTable('Closed trades', CLOSED_COLS, book.closedTrades, document.getElementById('closedTrades'));
+    tradeTable('Closed trades', CLOSED_COLS, closedNewestFirst(book.closedTrades), document.getElementById('closedTrades'));
     renderLog(book.dailyLog);
     renderReview(book.latestReview || {});
     renderRules(book);
