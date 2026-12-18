@@ -1,0 +1,279 @@
+{
+  "session": "2026-12-18",
+  "candidates": [
+    {
+      "ticker": "SNDK",
+      "side": "short",
+      "catalyst": "Sympathy selloff (-5.48% AH) after Micron (MU) beat Q1 FY27 EPS/rev but dropped -6.73% AH on outlook/valuation",
+      "setup": "MU sympathy gap-down short: ORB short, else VWAP rejection after 10:30; only if open between 86.93 and 93.68 (3% gap line; above Rule 201 line 86.92)",
+      "trigger": {
+        "price": 86.93,
+        "price_max": 93.68,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 86.92
+      },
+      "notes": "Open condition is a qualifier; entry is ORB/VWAP setup. Stop/target dynamic (null). At ~$91.29, 1.5% stop ($1.37) sizes 3 shares ($4.11 risk <= $4.63, $274 notional)."
+    },
+    {
+      "ticker": "WOLF",
+      "side": "short",
+      "catalyst": "Surged ~37% RTH on $600M SiC collaboration with Micron (6.89x RVOL), now pulling back -6.33% AH alongside MU's post-earnings drop",
+      "setup": "exhaustion / MU sympathy gap-down short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 26.60 and 28.66",
+      "trigger": {
+        "price": 26.6,
+        "price_max": 28.66,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 26.6
+      },
+      "notes": "ADV ~$59.3M/d passes $50M floor. High vol may push OR > 2.5% (leaving Setup B VWAP rejection). At ~$27.68, 1.5% stop ($0.42) sizes 11 shares ($4.62 risk, $304 notional)."
+    },
+    {
+      "ticker": "NKE",
+      "side": "short",
+      "catalyst": "Q2 earnings miss after close (EPS $0.37 vs $0.39 est, rev $11.02B vs $11.11B est, Greater China -29%); AH -1.70% (traded -2% to -3% earlier)",
+      "setup": "conditional earnings gap-down short: ORB short, else VWAP rejection after 10:30; only if premarket extends to open between 30.65 and 33.03 (3% gap line)",
+      "trigger": {
+        "price": 30.65,
+        "price_max": 33.03,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 30.65
+      },
+      "notes": "Needs premarket follow-through to hit 3% gap line (33.03). At ~$33.00, 1.5% stop ($0.50) sizes 9 shares ($4.50 risk, $297 notional)."
+    },
+    {
+      "ticker": "MU",
+      "side": "short",
+      "catalyst": "Q1 FY27 EPS beat ($39.93 vs $38.50) & $63.61B rev + $36B buyback, but sell-the-news -6.73% AH on outlook/valuation after +7.5% RTH rally",
+      "setup": "earnings sell-the-news gap-down short: ORB short, else VWAP rejection; only if open between 776.24 and 836.61",
+      "trigger": {
+        "price": 776.24,
+        "price_max": 836.61,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 776.23
+      },
+      "notes": "Shadow only (pick: false): at ~$804, 0.5% risk ($4.63) only allows 1 share if stop <= $4.63 (0.58%), so live sizing likely rounds to 0 shares on $926.56 equity."
+    },
+    {
+      "ticker": "DELL",
+      "side": "short",
+      "catalyst": "Sympathy selloff (-3.37% AH) alongside Micron's post-earnings drop",
+      "setup": "MU sympathy gap-down short: ORB short, else VWAP rejection; only if open between 314.68 and 339.15",
+      "trigger": {
+        "price": 314.68,
+        "price_max": 339.15,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 314.68
+      },
+      "notes": "Shadow only: at ~$338, 1 share requires stop <= $4.63 (1.37%), tight for $926.56 equity."
+    },
+    {
+      "ticker": "CCL",
+      "side": "long",
+      "catalyst": "Q4 earnings Fri 12/18 before open (est EPS $0.22-$0.25); longs newly permitted with SPY prior close (719.09) above 20-day SMA (717.51)",
+      "setup": "conditional AM earnings gap-up long: ORB long, else VWAP reclaim after 10:30; only if open >= 30.22 (+3% gap)",
+      "trigger": {
+        "price": 30.22,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow only (direction unknown before AM print). Carnival Corp (not RCL). ADV ~$511M/d."
+    },
+    {
+      "ticker": "DRI",
+      "side": "long",
+      "catalyst": "Q2 earnings Fri 12/18 before open (est EPS $2.25-$2.26); AH +1.79% to 236.01",
+      "setup": "conditional AM earnings gap-up long: ORB long, else VWAP reclaim after 10:30; only if open >= 238.83 (+3% gap)",
+      "trigger": {
+        "price": 238.83,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow only (AM print pending). At ~$239, 1 share requires stop <= $4.63 (1.94%)."
+    },
+    {
+      "ticker": "ARM",
+      "side": "short",
+      "catalyst": "Rallied +12.7% RTH (2.07x RVOL) in AI chip surge, pulling back -2.41% AH on Micron sympathy",
+      "setup": "conditional semi sympathy gap-down short: ORB short, else VWAP rejection; only if open between 173.38 and 186.86 (-3% gap)",
+      "trigger": {
+        "price": 173.38,
+        "price_max": 186.86,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 173.38
+      },
+      "notes": "Shadow only; needs premarket follow-through to -3% gap line (186.86)."
+    },
+    {
+      "ticker": "BB",
+      "side": "short",
+      "catalyst": "Beat Q3 EPS ($0.09 vs $0.05 est) and raised FY27 guidance, yet slipped -1.54% AH (sell-the-news)",
+      "setup": "conditional sell-the-news gap-down short: ORB short, else VWAP rejection; only if open between 10.52 and 11.33 (-3% gap)",
+      "trigger": {
+        "price": 10.52,
+        "price_max": 11.33,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 10.51
+      },
+      "notes": "Shadow only; ADV ~$155M/d, needs premarket follow-through to 11.33."
+    },
+    {
+      "ticker": "MRNA",
+      "side": "long",
+      "catalyst": "Day-2 momentum after +19-27% RTH surge on bladder cancer trial data (5.76x RVOL, 37.9M sh); AH +1.58% to 245.88",
+      "setup": "conditional day-2 gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 249.32 (+3% gap)",
+      "trigger": {
+        "price": 249.32,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow only; high vol (5.75% OR on 12/17) may skip ORB and leave VWAP reclaim only."
+    }
+  ]
+}
