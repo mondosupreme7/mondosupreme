@@ -1,0 +1,128 @@
+{
+ "window": "dev",
+ "start": "2005-01-01",
+ "end": "2015-12-31",
+ "coverage": {
+  "SPY": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "QQQ": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLK": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLF": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLE": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLV": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLI": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLY": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLP": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  },
+  "XLU": {
+   "first": "2003-01-02",
+   "last": "2016-01-29",
+   "sessions": 3292
+  }
+ },
+ "missing_vs_spy": {
+  "SPY": 0,
+  "QQQ": 0,
+  "XLK": 0,
+  "XLF": 0,
+  "XLE": 0,
+  "XLV": 0,
+  "XLI": 0,
+  "XLY": 0,
+  "XLP": 0,
+  "XLU": 0
+ },
+ "verdicts": {
+  "V1": {
+   "checks": {
+    "n>=150": true,
+    "exp>=0.20R": false,
+    "ci_lo>0": true,
+    "exp>0@0.10%": true,
+    "most_quarters": true,
+    "neighbors>0": true
+   },
+   "verdict": "FAIL",
+   "failed": [
+    "exp>=0.20R"
+   ]
+  },
+  "V2": {
+   "checks": {
+    "n>=150": true,
+    "exp>=0.20R": false,
+    "ci_lo>0": false,
+    "exp>0@0.10%": true,
+    "most_quarters": true,
+    "neighbors>0": true
+   },
+   "verdict": "FAIL",
+   "failed": [
+    "exp>=0.20R",
+    "ci_lo>0"
+   ]
+  },
+  "V3": {
+   "checks": {
+    "n>=150": true,
+    "exp>=0.20R": false,
+    "ci_lo>0": true,
+    "exp>0@0.10%": true,
+    "most_quarters": true,
+    "neighbors>0": true
+   },
+   "verdict": "FAIL",
+   "failed": [
+    "exp>=0.20R"
+   ]
+  },
+  "V4": {
+   "checks": {
+    "n>=150": true,
+    "exp>=0.20R": false,
+    "ci_lo>0": true,
+    "exp>0@0.10%": true,
+    "most_quarters": true,
+    "neighbors>0": true
+   },
+   "verdict": "FAIL",
+   "failed": [
+    "exp>=0.20R"
+   ]
+  }
+ }
+}
