@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:38:36Z",
+ "updated": "2026-12-18T16:56:40Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -66,7 +66,7 @@
    "name": "Launch Library 2",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?location__ids=12,27&limit=20",
    "ok": true,
-   "count": 3
+   "count": 1
   }
  ],
  "events": [
@@ -671,34 +671,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "f594fd1ab69869e3",
-   "title": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
-   "start": "2026-12-31T00:00:00Z",
-   "end": "2026-12-31T01:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Space Launch Complex 40",
-   "category": "Launches",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/e61d353c-db55-4a57-8184-0fab187231e6/",
-   "description": "To Be Determined \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
-   "source": "Launch Library 2",
-   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
-   "kind": "launch"
-  },
-  {
-   "id": "c08ec02d2568db0e",
-   "title": "Falcon 9 Block 5 | USSF-31",
-   "start": "2026-12-31T00:00:00Z",
-   "end": "2026-12-31T01:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Unknown Pad",
-   "category": "Launches",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/4c78e865-8f03-4f47-a081-b507da270d19/",
-   "description": "To Be Determined \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Unknown Pad",
-   "source": "Launch Library 2",
-   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
-   "kind": "launch"
   }
  ]
 }
