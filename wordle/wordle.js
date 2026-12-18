@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var KEY = 'mondosupreme.wordle.v1';
+  var HARD_KEY = 'mondosupreme.wordle.hard';
   var EPOCH = Date.UTC(1998, 9, 1);
   var AVATARS = { alien: 1, cat: 1, captain: 1, chef: 1, wizard: 1, skater: 1, smiley: 1, flame: 1, guest: 1 };
   var ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
@@ -16,6 +17,8 @@
   var remoteRows = null;
   var revealToken = 0;
   var revealing = false;
+  var hardPref = false;
+  var hardRounds = { daily: null, free: null, theme: null };
 
   function $(id) { return document.getElementById(id); }
   function blank() {
@@ -118,6 +121,47 @@
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function loadHard() {
+    hardPref = false;
+    hardRounds = { daily: null, free: null, theme: null };
+    try {
+      var raw = localStorage.getItem(HARD_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return;
+      hardPref = data.on === true;
+      ['daily', 'free', 'theme'].forEach(function (mode) {
+        var row = data.rounds && data.rounds[mode];
+        if (row && typeof row.id === 'string' && (row.on === true || row.on === false)) {
+          hardRounds[mode] = { id: row.id, on: row.on === true };
+        }
+      });
+    } catch (e) { /* preference stays off */ }
+  }
+  function saveHard() {
+    var rounds = {};
+    ['daily', 'free', 'theme'].forEach(function (mode) {
+      if (hardRounds[mode]) rounds[mode] = { id: hardRounds[mode].id, on: hardRounds[mode].on === true };
+    });
+    try { localStorage.setItem(HARD_KEY, JSON.stringify({ on: hardPref === true, rounds: rounds })); } catch (e) {}
+  }
+  function roundId() {
+    if (state.mode === 'daily') return today;
+    return current().answer || '';
+  }
+  /* Once guess 1 is in, the round keeps the hard-mode flag it started with. */
+  function hardActive() {
+    var game = current();
+    var saved = hardRounds[state.mode];
+    if (game.guesses.length && saved && saved.id === roundId()) return saved.on === true;
+    if (game.guesses.length) return false;
+    return hardPref === true;
+  }
+  function lockHardRound(on) {
+    secret();
+    hardRounds[state.mode] = { id: roundId(), on: on === true };
+    saveHard();
   }
   function cleanName(value) {
     var name = String(value || '').replace(/[^A-Za-z0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
@@ -265,7 +309,18 @@
       else key.removeAttribute('data-state');
     });
   }
+  function paintHard() {
+    var input = $('wordHard');
+    var lock = $('wordHardLock');
+    if (!input) return;
+    var locked = current().guesses.length > 0;
+    input.checked = hardActive();
+    input.disabled = locked;
+    if (lock) lock.hidden = !locked;
+    input.setAttribute('aria-describedby', locked ? 'wordHardNote wordHardLock' : 'wordHardNote');
+  }
   function paintChrome() {
+    paintHard();
     var game = current();
     var number = puzzleNo(today);
     var kicker = $('wordKicker');
@@ -362,8 +417,20 @@
       shake();
       return;
     }
+    var useHard = hardActive();
+    if (useHard) {
+      var why = hardReason(word, game.guesses, secret());
+      if (why) {
+        $('wordMsg').dataset.lock = '1';
+        setMsg(why);
+        shake();
+        return;
+      }
+    }
+    var firstGuess = game.guesses.length === 0;
     game.guesses.push(word);
     game.draft = '';
+    if (firstGuess) lockHardRound(useHard);
     var answer = secret();
     var won = word === answer;
     var lost = !won && game.guesses.length >= 6;
@@ -381,6 +448,44 @@
     save();
     paint(true);
     if (won && reduce) celebrate();
+  }
+  var HARD_ORDINAL = ['1st', '2nd', '3rd', '4th', '5th'];
+  /* Required count of a letter is the max, over earlier guesses, of that guess's greens plus yellows. */
+  function hardReason(guess, prior, answer) {
+    var slot = [null, null, null, null, null];
+    var need = Object.create(null);
+    var order = [];
+    var n;
+    var ch;
+    prior.forEach(function (prev) {
+      var marks = score(prev, answer);
+      var counts = Object.create(null);
+      var i;
+      for (i = 0; i < 5; i++) {
+        var mark = marks[i];
+        if (mark !== 'correct' && mark !== 'present') continue;
+        var letter = prev.charAt(i);
+        if (mark === 'correct') slot[i] = letter;
+        counts[letter] = (counts[letter] || 0) + 1;
+        if (order.indexOf(letter) < 0) order.push(letter);
+      }
+      Object.keys(counts).forEach(function (letter) {
+        if (!need[letter] || counts[letter] > need[letter]) need[letter] = counts[letter];
+      });
+    });
+    for (n = 0; n < 5; n++) {
+      if (slot[n] && guess.charAt(n) !== slot[n]) return HARD_ORDINAL[n] + ' letter must be ' + slot[n].toUpperCase();
+    }
+    var have = Object.create(null);
+    for (n = 0; n < 5; n++) {
+      ch = guess.charAt(n);
+      have[ch] = (have[ch] || 0) + 1;
+    }
+    for (n = 0; n < order.length; n++) {
+      ch = order[n];
+      if ((have[ch] || 0) < need[ch]) return 'Guess must contain ' + ch.toUpperCase();
+    }
+    return '';
   }
   function recordDaily(won) {
     var game = state.daily;
@@ -407,6 +512,7 @@
     if (state.mode === 'daily') title = "Word Game #" + puzzleNo(today) + ' ' + (game.status === 'won' ? game.guesses.length : 'X') + '/6';
     else if (state.mode === 'free') title = "Word Game Free Play " + (game.status === 'won' ? game.guesses.length : 'X') + '/6';
     else title = "Word Game Bonus " + (game.status === 'won' ? game.guesses.length : 'X') + '/6';
+    if (hardActive()) title += '*';
     var rows = game.guesses.map(function (guess) {
       return score(guess, answer).map(function (mark) {
         if (mark === 'correct') return '🟩';
@@ -639,6 +745,7 @@
     var year = $('yr');
     if (year) year.textContent = String(new Date().getFullYear());
     load();
+    loadHard();
     if (state.daily.date !== today) state.daily = freshDaily(today);
     $('wordName').value = state.name === 'Guest' ? '' : state.name;
     buildGrid();
@@ -661,6 +768,14 @@
     });
     $('wordInfo').addEventListener('click', function () { $('wordInfoDialog').showModal(); });
     $('wordInfoClose').addEventListener('click', function () { $('wordInfoDialog').close(); });
+    $('wordHard').addEventListener('change', function () {
+      if (current().guesses.length) {
+        paintHard();
+        return;
+      }
+      hardPref = $('wordHard').checked === true;
+      saveHard();
+    });
     document.addEventListener('keydown', function (event) {
       if ($('wordInfoDialog').open) return;
       var tag = event.target && event.target.tagName;
