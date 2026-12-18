@@ -298,7 +298,14 @@ function onKey(e, input) {
     letters[prev] = '';
     focusIndex(prev);
     const node = document.querySelector('#grid input[data-i="' + prev + '"]');
-    if (node) node.value = '';
+    if (node) {
+      node.value = '';
+      node.parentNode.classList.remove('bad', 'good');
+    }
+    saveState.letters = letters;
+    saveState.puzzle = puzzle.id;
+    writeState();
+    noteFill();
     e.preventDefault();
   } else if (e.key === 'ArrowRight') { dir = 'across'; focusIndex(moveCell(i, 0, 1)); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { dir = 'across'; focusIndex(moveCell(i, 0, -1)); e.preventDefault(); }
@@ -340,7 +347,7 @@ function finishGrid() {
   saveState.gridDone = dayStamp();
   writeState();
   stopClock();
-  document.querySelectorAll('#grid .cell').forEach(cell => cell.classList.add('good'));
+  document.querySelectorAll('#grid .cell:not(.black)').forEach(cell => cell.classList.add('good'));
   const streak = markStreak('gridDay');
   const ms = started ? Date.now() - started : 0;
   $('#msg').textContent = 'Filled. Streak ' + streak + '.';
@@ -408,6 +415,7 @@ function setPuzzle(next, keep) {
   tickClock();
   $('#puzzleName').textContent = next.title + ' · ' + todayKey();
   paintGrid();
+  if (gridDone) document.querySelectorAll('#grid .cell:not(.black)').forEach(cell => cell.classList.add('good'));
   paintClues();
   markWord();
   let status = 'Type a letter. The highlight shows the Across or Down word.';
