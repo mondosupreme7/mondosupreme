@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-17T17:55:06Z",
+ "fetchedAt": "2026-12-18T17:42:41Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,48 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "uhgox91x3O4",
+   "title": "How to Build the Ultimate Tinned Fish “Sea-Cuterie” Board | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-18",
+   "thumbnail": "https://i.ytimg.com/vi/uhgox91x3O4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=uhgox91x3O4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Upgrade your next gathering with an effortless, flavor-packed tinned fish \"sea-cuterie\" board. Jack Bishop shares our test-winning brands that deserve a place on a stunning canned seafood spread. Jack explains why tinned seafood gets better over time, plus offers tips on how to balance bold, savory flavors with sturdy crackers, potato chips, salted butter, jammy eggs, pickled jalapeños, and more. Treat Yourself to a Fancy Tinned Fish Party:  Discover more recipes through the America’s Test Kitchen App:  Get exclusive access to every recipe, review, and more via our homepage:  Buy The Complete "
+  },
+  {
+   "videoId": "Zy3XBHsmQjY",
+   "title": "Why I Love a Reverse Sear 🔥",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-18",
+   "thumbnail": "https://i.ytimg.com/vi/Zy3XBHsmQjY/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Zy3XBHsmQjY",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Watch the full video on my channel for my ultimate guide on roasting prime rib, lamb leg, and pork loin."
+  },
+  {
+   "videoId": "CIDLQCoIKWQ",
+   "title": "Easy Toffee Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-18",
+   "thumbnail": "https://i.ytimg.com/vi/CIDLQCoIKWQ/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=CIDLQCoIKWQ",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "This rich, buttery toffee recipe has wonderful notes of deep caramel that pairs perfectly with crunchy pecans and chocolate. This easy to make candy takes less than 30 minutes and is perfect for holiday gifts and parties as well as year round snacking. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
   {
    "videoId": "wj0fBgyFYh4",
    "title": "Free Patreon Subscriptions!",
@@ -29,8 +71,22 @@
    "blurb": "Today through December 24, as part of Patreon's GiftCoal campaign, I'm gifting 6 months of Super Frienji membership over on my Patreon page—available for free for the first 500 people who redeem! Join us:"
   },
   {
+   "videoId": "sn7WEb6oNj0",
+   "title": "Gingerbread Cookies",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-17",
+   "thumbnail": "https://i.ytimg.com/vi/sn7WEb6oNj0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=sn7WEb6oNj0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": ""
+  },
+  {
    "videoId": "THXVxniPRdE",
-   "title": "Christmas Roast Beef - The Foolproof Method",
+   "title": "The Christmas Roast My Family Asks for Every Year",
    "channel": "Sip and Feast",
    "handle": "sipandfeast",
    "published": "2026-12-17",
@@ -76,6 +132,20 @@
     "Watch the full method in the video."
    ],
    "blurb": "Get my ultimate guide for roasting any meat for free on my Patreon!"
+  },
+  {
+   "videoId": "6DExBmT-CGo",
+   "title": "Roasting 101: Reverse-Sear Pork Loin",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-17",
+   "thumbnail": "https://i.ytimg.com/vi/6DExBmT-CGo/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=6DExBmT-CGo",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "We're back with another lesson from Roasting 101! Today's class is all about how to roast the perfect reverse-sear pork loin. Everything from this series is available for free on my Patreon. Sign up to unlock the written recipes, guides, and more, including my ultimate guide to roasting anything:  ROASTING 101 SYLLABUS 📝 🐖 Recipe, Reverse-Seared Pork Loin with Apple Cider Gastrique:  🐖 Guide to Buying and Roasting Pork Loin:  🐄 Recipe, Reverse-Seared Prime Rib:  🐄 Guide to Buying and Roasting Prime Rib, Part 1:  🐄 Guide to Buying and Roasting Prime Rib, Part 2:  🐑 Recipe, Perfectly Roasted Leg"
   },
   {
    "videoId": "y4NgMVI0CLo",
@@ -1785,99 +1855,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Get all 5 recipes from the video for free below! Cabbage, Apple and Date Salad With Lemon Tahini:  Roasted Butternut Squash With Pomegranate:  Roasted Brussels Sprouts With Cranberry Chutney:  Charred Green Beans With Olive-Herb Relish:  Roasted Sweet Potatoes With Spicy Green Sauce:  Less carby than traditional sides, these fresh, colorful, salad-adjacent dishes from Hetty Lui McKinnon operate a bit outside the Thanksgiving rulebook. They’re full of sharp flavor contrasts meant to brighten your turkey centerpiece and perk up your mac and cheese. 00:00 Intro 1:07 Cabbage, Apple and Date Salad "
-  },
-  {
-   "videoId": "2dO3bb2Qu0M",
-   "title": "Easy Pumpkin Roll Recipe",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-17",
-   "thumbnail": "https://i.ytimg.com/vi/2dO3bb2Qu0M/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=2dO3bb2Qu0M",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "A pumpkin roll (also called a pumpkin log or pumpkin Swiss roll) is a thin sheet of spiced pumpkin cake rolled up hot in a towel, cooled, then unrolled, spread with cream cheese filling, and rolled again. The spiral looks hard to do, but it’s really all about timing: the cake needs to be rolled up the moment it leaves the oven and left until completely cooled. I love this classic dessert because it is so fast and easy to make and is totally delicious! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
-  },
-  {
-   "videoId": "uSROE-AoMkk",
-   "title": "The British Pub Food We’ve Been Missing Out On",
-   "channel": "Brian Lagerstrom",
-   "handle": "brianlagerstrom",
-   "published": "2026-11-15",
-   "thumbnail": "https://i.ytimg.com/vi/uSROE-AoMkk/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=uSROE-AoMkk",
-   "ingredients": [
-    "*As an Amazon Associate I earn from qualifying purchases**",
-    "2,000g (5lb) beef chuck roast, cut into ½\" cubes",
-    "1,250g (5¼ c) beef stock",
-    "6 sprigs thyme",
-    "3 bay leaves",
-    "1 egg + 1 egg yolk, beaten",
-    "1 egg + 1T cream (egg wash)"
-   ],
-   "steps": [
-    "Trim hard white fat from beef. Cut remaining meat into ½\" cubes. Toss w 2 pinches salt & 3T oil.",
-    "Spread in even layer on sheet tray. Broil 6\" from heating element til milk chocolate brown, 6-12 min, checking periodically.",
-    "Add 3 T olive oil to large pot over medium heat. Sweat onion with pinch of salt, about 6 min. Add garlic, cook 60 sec. Add tomato paste & butter. Melt, fry for 1 min til rusty red.",
-    "Stir in flour. Cook 30 sec until no lumps. Add wine & Guinness, scraping bottom. Bring to simmer, cook 3 min.",
-    "Whisk gelatin into stock. Add stock mixture to pot along with BTB & Worcestershire. Stir, bring to a simmer.",
-    "Add broiled beef with all drippings & carrots. Return to simmer. Add sachet of thyme and bay. Cover, braise in 300°F / 150°C oven 80-95 mins",
-    "Check a cube of beef for doneness. Let the stew cool slightly then refrigerate overnight.",
-    "The next day, spoon off most of the hardened fat, discard. Gently reheat until the liquid melts. Remove sachet. Remove beef and carrots, draining well. Bring sauce to a simmer uncovered over medium high and reduce for 15–20 minutes, stirring frequently. Taste for seasoning and adjust with salt if needed.",
-    "Gently fold the beef and carrots back into the sauce. Cool uncovered.",
-    "To Make the dough: In a large food processor, pulse flour, salt, sugar. Add cold, diced cream cheese, pulse about 15 times. Add cold cubed butter. Pulse 10-15 times to incorporate. Remove lid, add water then 1 egg and 1 egg yolk evenly over the top of the dry mixture. Add lid and pulse several more times to incorporate, scraping the bowl halfway through",
-    "Divide in six 200g portions, flatten into thick rectangles, wrap, and refrigerate for 20–30 minutes.",
-    "To Assemble: Lightly flour both sides of a rectangle of dough androlling pin. Roll 3–4 times, rotate 90 degrees, flip, and repeat until about 1/8 inch thick and measures approximately 10” x 8”",
-    "Use 7 oz ramekin as guide, cut a circle that’s about 1 inches wider than the ramekin on all sides. Directly next to first cut out, use the upside-down ramekin to mark and cut a smaller circle for the lid.",
-    "Press larger circle into a greased ramekin, eliminating air pockets. Add 200g cooled filling, pressing to eliminate voids. Top with the smaller circle and pinch to seal tightly. Create a vent in the center of the dough lid. Brush with egg wash.",
-    "Place pies on a sheet tray in a 425°F / 220°C oven for 28–33 minutes, until deeply golden brown",
-    "Rest 10 minutes before serving"
-   ],
-   "blurb": "Steak and Ale Pie aka Beef Pie with tender beef and carrots in a flaky home-cook-friendly crust. Made In is offering up to 40% off during its Black Friday/Cyber Monday Sale. Use my link and get the best deals of the year. -  ▶️WATCH NEXT: POT ROAST (BETTER THAN BEEF BOURGUIGNON)  3 ICONIC STEWS:  📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: 7oz GENERIC RAMEKIN:  8oz GENERIC RAMEKIN:  14 CUP FOOD PROCESSOR:  SPATULA:  SPIDER STRAINER:  ROLLING PIN:  PORTABLE BUTANE BURNER:  CUTTING BOARD:  DIGITAL SCALE:  6.75 QT DUTCH OVEN:  HALF SHEET PAN:  STAINLESS BOWL:  AMAZON STORE:  **As an Amazon Associat"
-  },
-  {
-   "videoId": "fG5BiIjKRXw",
-   "title": "This Sweet Potato and Cranberry Layer Cake is a dreamy, high-drama alternative to sweet potato pie",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-15",
-   "thumbnail": "https://i.ytimg.com/vi/fG5BiIjKRXw/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=fG5BiIjKRXw",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get Terrence Hayes’s Sweet Potato and Cranberry Layer Cake recipe on NYT Cooking! ------------------------------------------ Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "eR7dKHwfz94",
-   "title": "How cute are Kristina Cho’s Mini Persimmon and Hazelnut Upside Down Cakes?! #thanksgiving #dessert",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-15",
-   "thumbnail": "https://i.ytimg.com/vi/eR7dKHwfz94/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=eR7dKHwfz94",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "yi10mgS12-E",
-   "title": "Natasha Pickowicz’s Caramel Apple Phyllo Spiral is on NYT Cooking! #thanksgiving #dessert #apple",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-14",
-   "thumbnail": "https://i.ytimg.com/vi/yi10mgS12-E/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=yi10mgS12-E",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
   }
  ]
 }
