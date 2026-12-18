@@ -1,0 +1,2140 @@
+{
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V1_gapdown_shorts": {
+    "c05": {
+     "n": 148,
+     "expR": -0.036,
+     "sumR": -5.32,
+     "win": 32.4,
+     "ci95": [
+      -0.217,
+      0.143
+     ]
+    },
+    "c10": {
+     "n": 146,
+     "expR": -0.13,
+     "sumR": -18.97,
+     "win": 31.5,
+     "ci95": [
+      -0.322,
+      0.064
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      1.21,
+      4
+     ],
+     "2024Q3": [
+      -0.238,
+      29
+     ],
+     "2024Q4": [
+      0.247,
+      38
+     ],
+     "2025Q1": [
+      -0.026,
+      45
+     ],
+     "2025Q2": [
+      -0.358,
+      32
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 2/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB short": {
+      "n": 71,
+      "expR": 0.015,
+      "sumR": 1.05,
+      "win": 35.2,
+      "ci95": [
+       -0.218,
+       0.247
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 77,
+      "expR": -0.083,
+      "sumR": -6.37,
+      "win": 29.9,
+      "ci95": [
+       -0.379,
+       0.215
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 135,
+      "expR": -0.049
+     },
+     "exec_departure": {
+      "n": 7,
+      "expR": 0.148
+     },
+     "fda_biotech": {
+      "n": 5,
+      "expR": 0.298
+     },
+     "guidance": {
+      "n": 1,
+      "expR": -1.167
+     }
+    }
+   },
+   "V2_vwap_rejection_shorts": {
+    "c05": {
+     "n": 215,
+     "expR": -0.154,
+     "sumR": -33.18,
+     "win": 25.1,
+     "ci95": [
+      -0.327,
+      0.03
+     ]
+    },
+    "c10": {
+     "n": 215,
+     "expR": -0.256,
+     "sumR": -55.14,
+     "win": 25.1,
+     "ci95": [
+      -0.448,
+      -0.063
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.318,
+      5
+     ],
+     "2024Q3": [
+      -0.178,
+      56
+     ],
+     "2024Q4": [
+      0.049,
+      40
+     ],
+     "2025Q1": [
+      -0.207,
+      53
+     ],
+     "2025Q2": [
+      -0.259,
+      61
+     ]
+    },
+    "quartersPositive": "2/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 2/5 (most)": false
+    },
+    "bySetupSide": {
+     "VWAP rejection short": {
+      "n": 215,
+      "expR": -0.154,
+      "sumR": -33.18,
+      "win": 25.1,
+      "ci95": [
+       -0.328,
+       0.028
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 205,
+      "expR": -0.132
+     },
+     "exec_departure": {
+      "n": 4,
+      "expR": -0.84
+     },
+     "fda_biotech": {
+      "n": 5,
+      "expR": -0.324
+     },
+     "guidance": {
+      "n": 1,
+      "expR": -1.167
+     }
+    }
+   },
+   "V3_orb": {
+    "c05": {
+     "n": 228,
+     "expR": 0.036,
+     "sumR": 8.3,
+     "win": 36.8,
+     "ci95": [
+      -0.094,
+      0.167
+     ]
+    },
+    "c10": {
+     "n": 222,
+     "expR": 0.003,
+     "sumR": 0.74,
+     "win": 36.9,
+     "ci95": [
+      -0.127,
+      0.134
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      -0.014,
+      7
+     ],
+     "2024Q3": [
+      0.055,
+      45
+     ],
+     "2024Q4": [
+      0.155,
+      52
+     ],
+     "2025Q1": [
+      0.052,
+      66
+     ],
+     "2025Q2": [
+      -0.096,
+      58
+     ]
+    },
+    "quartersPositive": "3/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": true,
+     "quarters positive 3/5 (most)": true
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 85,
+      "expR": -0.083,
+      "sumR": -7.07,
+      "win": 34.1,
+      "ci95": [
+       -0.281,
+       0.121
+      ]
+     },
+     "ORB short": {
+      "n": 143,
+      "expR": 0.108,
+      "sumR": 15.38,
+      "win": 38.5,
+      "ci95": [
+       -0.061,
+       0.284
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 214,
+      "expR": 0.009
+     },
+     "exec_departure": {
+      "n": 7,
+      "expR": 0.16
+     },
+     "fda_biotech": {
+      "n": 6,
+      "expR": 0.553
+     },
+     "guidance": {
+      "n": 1,
+      "expR": 2.0
+     }
+    }
+   },
+   "V4_all_setups": {
+    "c05": {
+     "n": 767,
+     "expR": -0.064,
+     "sumR": -49.03,
+     "win": 30.1,
+     "ci95": [
+      -0.156,
+      0.031
+     ]
+    },
+    "c10": {
+     "n": 759,
+     "expR": -0.131,
+     "sumR": -99.38,
+     "win": 30.4,
+     "ci95": [
+      -0.23,
+      -0.032
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.573,
+      20
+     ],
+     "2024Q3": [
+      -0.1,
+      115
+     ],
+     "2024Q4": [
+      -0.102,
+      178
+     ],
+     "2025Q1": [
+      -0.048,
+      223
+     ],
+     "2025Q2": [
+      -0.087,
+      231
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 84,
+      "expR": -0.101,
+      "sumR": -8.52,
+      "win": 33.3,
+      "ci95": [
+       -0.308,
+       0.106
+      ]
+     },
+     "ORB short": {
+      "n": 143,
+      "expR": 0.108,
+      "sumR": 15.38,
+      "win": 38.5,
+      "ci95": [
+       -0.059,
+       0.286
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 367,
+      "expR": -0.083,
+      "sumR": -30.43,
+      "win": 28.9,
+      "ci95": [
+       -0.229,
+       0.068
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 173,
+      "expR": -0.147,
+      "sumR": -25.47,
+      "win": 24.3,
+      "ci95": [
+       -0.35,
+       0.064
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 738,
+      "expR": -0.064
+     },
+     "exec_departure": {
+      "n": 17,
+      "expR": -0.22
+     },
+     "fda_biotech": {
+      "n": 10,
+      "expR": 0.101
+     },
+     "guidance": {
+      "n": 2,
+      "expR": 0.416
+     }
+    }
+   },
+   "V5_all_setups_earnings": {
+    "c05": {
+     "n": 738,
+     "expR": -0.064,
+     "sumR": -47.14,
+     "win": 30.2,
+     "ci95": [
+      -0.159,
+      0.03
+     ]
+    },
+    "c10": {
+     "n": 731,
+     "expR": -0.132,
+     "sumR": -96.85,
+     "win": 30.5,
+     "ci95": [
+      -0.234,
+      -0.031
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.498,
+      19
+     ],
+     "2024Q3": [
+      -0.064,
+      109
+     ],
+     "2024Q4": [
+      -0.116,
+      174
+     ],
+     "2025Q1": [
+      -0.043,
+      218
+     ],
+     "2025Q2": [
+      -0.092,
+      218
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 81,
+      "expR": -0.104,
+      "sumR": -8.41,
+      "win": 33.3,
+      "ci95": [
+       -0.312,
+       0.1
+      ]
+     },
+     "ORB short": {
+      "n": 132,
+      "expR": 0.067,
+      "sumR": 8.84,
+      "win": 37.1,
+      "ci95": [
+       -0.102,
+       0.24
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 358,
+      "expR": -0.075,
+      "sumR": -26.83,
+      "win": 29.3,
+      "ci95": [
+       -0.227,
+       0.081
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 167,
+      "expR": -0.124,
+      "sumR": -20.73,
+      "win": 25.1,
+      "ci95": [
+       -0.332,
+       0.08
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 738,
+      "expR": -0.064
+     }
+    }
+   },
+   "V6_all_setups_non_earnings": {
+    "c05": {
+     "n": 29,
+     "expR": -0.065,
+     "sumR": -1.9,
+     "win": 27.6,
+     "ci95": [
+      -0.501,
+      0.379
+     ]
+    },
+    "c10": {
+     "n": 28,
+     "expR": -0.091,
+     "sumR": -2.54,
+     "win": 28.6,
+     "ci95": [
+      -0.535,
+      0.363
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      2.0,
+      1
+     ],
+     "2024Q3": [
+      -0.761,
+      6
+     ],
+     "2024Q4": [
+      0.481,
+      4
+     ],
+     "2025Q1": [
+      -0.256,
+      5
+     ],
+     "2025Q2": [
+      0.002,
+      13
+     ]
+    },
+    "quartersPositive": "3/5",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 3/5 (most)": true
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 3,
+      "expR": -0.034,
+      "sumR": -0.1,
+      "win": 33.3,
+      "ci95": [
+       -1.077,
+       2.0
+      ]
+     },
+     "ORB short": {
+      "n": 11,
+      "expR": 0.594,
+      "sumR": 6.54,
+      "win": 54.5,
+      "ci95": [
+       -0.304,
+       1.41
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 9,
+      "expR": -0.4,
+      "sumR": -3.6,
+      "win": 11.1,
+      "ci95": [
+       -1.072,
+       0.082
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 6,
+      "expR": -0.789,
+      "sumR": -4.73,
+      "win": 0.0,
+      "ci95": [
+       -1.138,
+       -0.332
+      ]
+     }
+    },
+    "byCatalyst": {
+     "exec_departure": {
+      "n": 17,
+      "expR": -0.22
+     },
+     "fda_biotech": {
+      "n": 10,
+      "expR": 0.101
+     },
+     "guidance": {
+      "n": 2,
+      "expR": 0.416
+     }
+    }
+   }
+  }
+ },
+ "test": {
+  "sessions": 357,
+  "variants": {
+   "V1_gapdown_shorts": {
+    "c05": {
+     "n": 184,
+     "expR": -0.136,
+     "sumR": -25.08,
+     "win": 26.6,
+     "ci95": [
+      -0.296,
+      0.018
+     ]
+    },
+    "c10": {
+     "n": 182,
+     "expR": -0.215,
+     "sumR": -39.09,
+     "win": 26.4,
+     "ci95": [
+      -0.379,
+      -0.053
+     ]
+    },
+    "quarters": {
+     "2025Q3": [
+      -0.194,
+      29
+     ],
+     "2025Q4": [
+      -0.155,
+      23
+     ],
+     "2026Q1": [
+      -0.313,
+      35
+     ],
+     "2026Q2": [
+      0.045,
+      20
+     ],
+     "2026Q3": [
+      -0.091,
+      28
+     ],
+     "2026Q4": [
+      -0.067,
+      49
+     ]
+    },
+    "quartersPositive": "1/6",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/6 (most)": false
+    },
+    "bySetupSide": {
+     "ORB short": {
+      "n": 69,
+      "expR": -0.047,
+      "sumR": -3.26,
+      "win": 31.9,
+      "ci95": [
+       -0.283,
+       0.195
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 115,
+      "expR": -0.19,
+      "sumR": -21.83,
+      "win": 23.5,
+      "ci95": [
+       -0.412,
+       0.037
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 169,
+      "expR": -0.132
+     },
+     "exec_departure": {
+      "n": 11,
+      "expR": 0.041
+     },
+     "fda_biotech": {
+      "n": 4,
+      "expR": -0.826
+     }
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-03",
+        "2025-03-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 4.0
+       },
+       "trainExpR": 0.1999,
+       "n": 33,
+       "expR": 0.0288
+      },
+      {
+       "test": [
+        "2025-03-03",
+        "2025-06-02"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.2804,
+       "n": 18,
+       "expR": -0.5035
+      },
+      {
+       "test": [
+        "2025-06-03",
+        "2025-09-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.1133,
+       "n": 32,
+       "expR": -0.3978
+      },
+      {
+       "test": [
+        "2025-09-03",
+        "2025-12-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": -0.2062,
+       "n": 19,
+       "expR": -0.5064
+      },
+      {
+       "test": [
+        "2025-12-03",
+        "2026-03-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.2037,
+       "n": 22,
+       "expR": -0.4146
+      },
+      {
+       "test": [
+        "2026-03-03",
+        "2026-06-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.081,
+       "n": 14,
+       "expR": 0.1518
+      },
+      {
+       "test": [
+        "2026-06-03",
+        "2026-09-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.0212,
+       "n": 22,
+       "expR": -0.1249
+      },
+      {
+       "test": [
+        "2026-09-03",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 4.0
+       },
+       "trainExpR": 0.2233,
+       "n": 37,
+       "expR": 0.1467
+      }
+     ],
+     "pooled": {
+      "n": 197,
+      "days": 121,
+      "meanR": -0.1766,
+      "ci95": [
+       -0.3265,
+       -0.0319
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 3/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2.0",
+      "min_gap": 3.0
+     },
+     "centerN": 184,
+     "centerExpR": -0.1363,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 184,
+       "expR": -0.0982,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 184,
+       "expR": -0.1378,
+       "ok": false
+      },
+      {
+       "param": "min_gap",
+       "value": 4.0,
+       "n": 130,
+       "expR": -0.0533,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V2_vwap_rejection_shorts": {
+    "c05": {
+     "n": 388,
+     "expR": -0.177,
+     "sumR": -68.58,
+     "win": 22.9,
+     "ci95": [
+      -0.296,
+      -0.055
+     ]
+    },
+    "c10": {
+     "n": 388,
+     "expR": -0.298,
+     "sumR": -115.53,
+     "win": 22.4,
+     "ci95": [
+      -0.406,
+      -0.187
+     ]
+    },
+    "quarters": {
+     "2025Q3": [
+      -0.263,
+      64
+     ],
+     "2025Q4": [
+      -0.121,
+      61
+     ],
+     "2026Q1": [
+      -0.404,
+      84
+     ],
+     "2026Q2": [
+      0.234,
+      36
+     ],
+     "2026Q3": [
+      -0.062,
+      70
+     ],
+     "2026Q4": [
+      -0.198,
+      73
+     ]
+    },
+    "quartersPositive": "1/6",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/6 (most)": false
+    },
+    "bySetupSide": {
+     "VWAP rejection short": {
+      "n": 388,
+      "expR": -0.177,
+      "sumR": -68.58,
+      "win": 22.9,
+      "ci95": [
+       -0.298,
+       -0.052
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 367,
+      "expR": -0.191
+     },
+     "exec_departure": {
+      "n": 10,
+      "expR": 0.355
+     },
+     "fda_biotech": {
+      "n": 9,
+      "expR": 0.003
+     },
+     "guidance": {
+      "n": 2,
+      "expR": -1.111
+     }
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-03",
+        "2025-03-02"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.1633,
+       "n": 32,
+       "expR": -0.0357
+      },
+      {
+       "test": [
+        "2025-03-03",
+        "2025-06-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.1765,
+       "n": 36,
+       "expR": -0.3619
+      },
+      {
+       "test": [
+        "2025-06-03",
+        "2025-09-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.0655,
+       "n": 70,
+       "expR": -0.1808
+      },
+      {
+       "test": [
+        "2025-09-03",
+        "2025-12-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": -0.0645,
+       "n": 61,
+       "expR": -0.2487
+      },
+      {
+       "test": [
+        "2025-12-03",
+        "2026-03-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.0927,
+       "n": 34,
+       "expR": -0.7195
+      },
+      {
+       "test": [
+        "2026-03-03",
+        "2026-06-02"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.1834,
+       "n": 27,
+       "expR": 0.6885
+      },
+      {
+       "test": [
+        "2026-06-03",
+        "2026-09-02"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.0279,
+       "n": 48,
+       "expR": 0.1646
+      },
+      {
+       "test": [
+        "2026-09-03",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.3532,
+       "n": 39,
+       "expR": -0.2689
+      }
+     ],
+     "pooled": {
+      "n": 347,
+      "days": 143,
+      "meanR": -0.1454,
+      "ci95": [
+       -0.3005,
+       0.0141
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 2/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2.0",
+      "min_gap": 3.0
+     },
+     "centerN": 388,
+     "centerExpR": -0.1768,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 388,
+       "expR": -0.1641,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 388,
+       "expR": -0.1775,
+       "ok": false
+      },
+      {
+       "param": "min_gap",
+       "value": 4.0,
+       "n": 305,
+       "expR": -0.1314,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V3_orb": {
+    "c05": {
+     "n": 287,
+     "expR": -0.029,
+     "sumR": -8.45,
+     "win": 35.5,
+     "ci95": [
+      -0.155,
+      0.103
+     ]
+    },
+    "c10": {
+     "n": 267,
+     "expR": -0.078,
+     "sumR": -20.94,
+     "win": 32.6,
+     "ci95": [
+      -0.206,
+      0.049
+     ]
+    },
+    "quarters": {
+     "2025Q3": [
+      0.054,
+      60
+     ],
+     "2025Q4": [
+      0.187,
+      46
+     ],
+     "2026Q1": [
+      -0.124,
+      30
+     ],
+     "2026Q2": [
+      -0.147,
+      67
+     ],
+     "2026Q3": [
+      -0.108,
+      47
+     ],
+     "2026Q4": [
+      -0.044,
+      37
+     ]
+    },
+    "quartersPositive": "2/6",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 2/6 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 127,
+      "expR": -0.109,
+      "sumR": -13.89,
+      "win": 31.5,
+      "ci95": [
+       -0.301,
+       0.101
+      ]
+     },
+     "ORB short": {
+      "n": 160,
+      "expR": 0.034,
+      "sumR": 5.44,
+      "win": 38.8,
+      "ci95": [
+       -0.132,
+       0.207
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 257,
+      "expR": 0.018
+     },
+     "exec_departure": {
+      "n": 13,
+      "expR": -0.057
+     },
+     "fda_biotech": {
+      "n": 13,
+      "expR": -0.693
+     },
+     "guidance": {
+      "n": 4,
+      "expR": -0.806
+     }
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-03",
+        "2025-03-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.146,
+       "n": 66,
+       "expR": 0.1835
+      },
+      {
+       "test": [
+        "2025-03-03",
+        "2025-06-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.1335,
+       "n": 58,
+       "expR": -0.066
+      },
+      {
+       "test": [
+        "2025-06-03",
+        "2025-09-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.1566,
+       "n": 25,
+       "expR": 0.2074
+      },
+      {
+       "test": [
+        "2025-09-03",
+        "2025-12-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.1426,
+       "n": 24,
+       "expR": 0.4116
+      },
+      {
+       "test": [
+        "2025-12-03",
+        "2026-03-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 5.0
+       },
+       "trainExpR": 0.3074,
+       "n": 13,
+       "expR": -0.4248
+      },
+      {
+       "test": [
+        "2026-03-03",
+        "2026-06-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.153,
+       "n": 70,
+       "expR": -0.1189
+      },
+      {
+       "test": [
+        "2026-06-03",
+        "2026-09-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 3.0
+       },
+       "trainExpR": -0.0865,
+       "n": 46,
+       "expR": -0.1001
+      },
+      {
+       "test": [
+        "2026-09-03",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 3.0
+       },
+       "trainExpR": -0.1115,
+       "n": 40,
+       "expR": 0.0052
+      }
+     ],
+     "pooled": {
+      "n": 342,
+      "days": 169,
+      "meanR": 0.0149,
+      "ci95": [
+       -0.1099,
+       0.1456
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 4/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2.0",
+      "min_gap": 3.0
+     },
+     "centerN": 287,
+     "centerExpR": -0.0294,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 287,
+       "expR": -0.0142,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 287,
+       "expR": -0.0593,
+       "ok": false
+      },
+      {
+       "param": "min_gap",
+       "value": 4.0,
+       "n": 196,
+       "expR": -0.0189,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V4_all_setups": {
+    "c05": {
+     "n": 1283,
+     "expR": -0.085,
+     "sumR": -109.47,
+     "win": 29.4,
+     "ci95": [
+      -0.147,
+      -0.024
+     ]
+    },
+    "c10": {
+     "n": 1267,
+     "expR": -0.179,
+     "sumR": -226.51,
+     "win": 28.3,
+     "ci95": [
+      -0.241,
+      -0.117
+     ]
+    },
+    "quarters": {
+     "2025Q3": [
+      -0.151,
+      234
+     ],
+     "2025Q4": [
+      -0.054,
+      230
+     ],
+     "2026Q1": [
+      -0.181,
+      171
+     ],
+     "2026Q2": [
+      -0.054,
+      325
+     ],
+     "2026Q3": [
+      -0.06,
+      201
+     ],
+     "2026Q4": [
+      -0.009,
+      122
+     ]
+    },
+    "quartersPositive": "0/6",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 0/6 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 127,
+      "expR": -0.109,
+      "sumR": -13.89,
+      "win": 31.5,
+      "ci95": [
+       -0.3,
+       0.098
+      ]
+     },
+     "ORB short": {
+      "n": 159,
+      "expR": 0.041,
+      "sumR": 6.47,
+      "win": 39.0,
+      "ci95": [
+       -0.125,
+       0.21
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 670,
+      "expR": -0.065,
+      "sumR": -43.26,
+      "win": 29.9,
+      "ci95": [
+       -0.154,
+       0.016
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 327,
+      "expR": -0.18,
+      "sumR": -58.8,
+      "win": 22.9,
+      "ci95": [
+       -0.313,
+       -0.047
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 1204,
+      "expR": -0.082
+     },
+     "exec_departure": {
+      "n": 28,
+      "expR": 0.096
+     },
+     "fda_biotech": {
+      "n": 43,
+      "expR": -0.171
+     },
+     "guidance": {
+      "n": 8,
+      "expR": -0.698
+     }
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-03",
+        "2025-03-02"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.0228,
+       "n": 192,
+       "expR": -0.025
+      },
+      {
+       "test": [
+        "2025-03-03",
+        "2025-06-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.0166,
+       "n": 165,
+       "expR": -0.1411
+      },
+      {
+       "test": [
+        "2025-06-03",
+        "2025-09-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.0103,
+       "n": 239,
+       "expR": -0.2125
+      },
+      {
+       "test": [
+        "2025-09-03",
+        "2025-12-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.1092,
+       "n": 181,
+       "expR": -0.0725
+      },
+      {
+       "test": [
+        "2025-12-03",
+        "2026-03-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.0952,
+       "n": 103,
+       "expR": -0.1736
+      },
+      {
+       "test": [
+        "2026-03-03",
+        "2026-06-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.0887,
+       "n": 211,
+       "expR": -0.1032
+      },
+      {
+       "test": [
+        "2026-06-03",
+        "2026-09-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.0758,
+       "n": 134,
+       "expR": -0.0568
+      },
+      {
+       "test": [
+        "2026-09-03",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.0125,
+       "n": 99,
+       "expR": 0.1146
+      }
+     ],
+     "pooled": {
+      "n": 1324,
+      "days": 296,
+      "meanR": -0.0966,
+      "ci95": [
+       -0.1663,
+       -0.0239
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 1/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2.0",
+      "min_gap": 3.0
+     },
+     "centerN": 1283,
+     "centerExpR": -0.0853,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 1283,
+       "expR": -0.0809,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 1283,
+       "expR": -0.1013,
+       "ok": false
+      },
+      {
+       "param": "min_gap",
+       "value": 4.0,
+       "n": 1009,
+       "expR": -0.0561,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V5_all_setups_earnings": {
+    "c05": {
+     "n": 1204,
+     "expR": -0.082,
+     "sumR": -99.21,
+     "win": 29.6,
+     "ci95": [
+      -0.144,
+      -0.021
+     ]
+    },
+    "c10": {
+     "n": 1190,
+     "expR": -0.177,
+     "sumR": -210.94,
+     "win": 28.4,
+     "ci95": [
+      -0.24,
+      -0.115
+     ]
+    },
+    "quarters": {
+     "2025Q3": [
+      -0.128,
+      226
+     ],
+     "2025Q4": [
+      -0.041,
+      215
+     ],
+     "2026Q1": [
+      -0.168,
+      161
+     ],
+     "2026Q2": [
+      -0.06,
+      305
+     ],
+     "2026Q3": [
+      -0.085,
+      185
+     ],
+     "2026Q4": [
+      -0.003,
+      112
+     ]
+    },
+    "quartersPositive": "0/6",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 0/6 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 115,
+      "expR": -0.054,
+      "sumR": -6.16,
+      "win": 33.9,
+      "ci95": [
+       -0.255,
+       0.175
+      ]
+     },
+     "ORB short": {
+      "n": 142,
+      "expR": 0.075,
+      "sumR": 10.68,
+      "win": 39.4,
+      "ci95": [
+       -0.104,
+       0.257
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 638,
+      "expR": -0.068,
+      "sumR": -43.35,
+      "win": 29.9,
+      "ci95": [
+       -0.158,
+       0.016
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 309,
+      "expR": -0.195,
+      "sumR": -60.38,
+      "win": 22.7,
+      "ci95": [
+       -0.327,
+       -0.058
+      ]
+     }
+    },
+    "byCatalyst": {
+     "earnings": {
+      "n": 1204,
+      "expR": -0.082
+     }
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-03",
+        "2025-03-02"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 3.0
+       },
+       "trainExpR": -0.0277,
+       "n": 230,
+       "expR": -0.0278
+      },
+      {
+       "test": [
+        "2025-03-03",
+        "2025-06-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.0207,
+       "n": 158,
+       "expR": -0.1369
+      },
+      {
+       "test": [
+        "2025-06-03",
+        "2025-09-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.0102,
+       "n": 232,
+       "expR": -0.2091
+      },
+      {
+       "test": [
+        "2025-09-03",
+        "2025-12-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.1069,
+       "n": 171,
+       "expR": -0.0446
+      },
+      {
+       "test": [
+        "2025-12-03",
+        "2026-03-02"
+       ],
+       "params": {
+        "target": "2.0",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.0786,
+       "n": 95,
+       "expR": -0.1755
+      },
+      {
+       "test": [
+        "2026-03-03",
+        "2026-06-02"
+       ],
+       "params": {
+        "target": "none",
+        "min_gap": 5.0
+       },
+       "trainExpR": -0.057,
+       "n": 203,
+       "expR": -0.109
+      },
+      {
+       "test": [
+        "2026-06-03",
+        "2026-09-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.0772,
+       "n": 157,
+       "expR": -0.0399
+      },
+      {
+       "test": [
+        "2026-09-03",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "2.5",
+        "min_gap": 4.0
+       },
+       "trainExpR": -0.012,
+       "n": 87,
+       "expR": 0.0949
+      }
+     ],
+     "pooled": {
+      "n": 1333,
+      "days": 269,
+      "meanR": -0.0907,
+      "ci95": [
+       -0.1628,
+       -0.0179
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 1/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2.0",
+      "min_gap": 3.0
+     },
+     "centerN": 1204,
+     "centerExpR": -0.0824,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 1204,
+       "expR": -0.0821,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 1204,
+       "expR": -0.0982,
+       "ok": false
+      },
+      {
+       "param": "min_gap",
+       "value": 4.0,
+       "n": 947,
+       "expR": -0.0502,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   },
+   "V6_all_setups_non_earnings": {
+    "c05": {
+     "n": 79,
+     "expR": -0.13,
+     "sumR": -10.26,
+     "win": 26.6,
+     "ci95": [
+      -0.363,
+      0.12
+     ]
+    },
+    "c10": {
+     "n": 77,
+     "expR": -0.202,
+     "sumR": -15.57,
+     "win": 26.0,
+     "ci95": [
+      -0.434,
+      0.056
+     ]
+    },
+    "quarters": {
+     "2025Q3": [
+      -0.807,
+      8
+     ],
+     "2025Q4": [
+      -0.241,
+      15
+     ],
+     "2026Q1": [
+      -0.383,
+      10
+     ],
+     "2026Q2": [
+      0.043,
+      20
+     ],
+     "2026Q3": [
+      0.223,
+      16
+     ],
+     "2026Q4": [
+      -0.08,
+      10
+     ]
+    },
+    "quartersPositive": "2/6",
+    "mainBar": {
+     "n>=150": false,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 2/6 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 12,
+      "expR": -0.644,
+      "sumR": -7.73,
+      "win": 8.3,
+      "ci95": [
+       -0.967,
+       -0.254
+      ]
+     },
+     "ORB short": {
+      "n": 17,
+      "expR": -0.248,
+      "sumR": -4.21,
+      "win": 35.3,
+      "ci95": [
+       -0.643,
+       0.207
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 32,
+      "expR": 0.003,
+      "sumR": 0.09,
+      "win": 28.1,
+      "ci95": [
+       -0.39,
+       0.415
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 18,
+      "expR": 0.088,
+      "sumR": 1.58,
+      "win": 27.8,
+      "ci95": [
+       -0.477,
+       0.696
+      ]
+     }
+    },
+    "byCatalyst": {
+     "exec_departure": {
+      "n": 28,
+      "expR": 0.096
+     },
+     "fda_biotech": {
+      "n": 43,
+      "expR": -0.171
+     },
+     "guidance": {
+      "n": 8,
+      "expR": -0.698
+     }
+    },
+    "walkForward": {
+     "segments": [
+      {
+       "test": [
+        "2024-12-03",
+        "2025-03-02"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-03-03",
+        "2025-06-02"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-06-03",
+        "2025-09-02"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-09-03",
+        "2025-12-02"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2025-12-03",
+        "2026-03-02"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-03-03",
+        "2026-06-02"
+       ],
+       "params": null,
+       "n": 0,
+       "expR": null
+      },
+      {
+       "test": [
+        "2026-06-03",
+        "2026-09-02"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.0592,
+       "n": 18,
+       "expR": -0.0078
+      },
+      {
+       "test": [
+        "2026-09-03",
+        "2026-11-30"
+       ],
+       "params": {
+        "target": "1.5",
+        "min_gap": 3.0
+       },
+       "trainExpR": 0.0924,
+       "n": 13,
+       "expR": 0.1348
+      }
+     ],
+     "pooled": {
+      "n": 31,
+      "days": 26,
+      "meanR": 0.052,
+      "ci95": [
+       -0.2726,
+       0.3776
+      ]
+     },
+     "checks": {
+      "pooled OOS expR>=0.1": false,
+      "pooled OOS CI low>0": false,
+      "OOS segments positive 1/8 (most)": false
+     },
+     "PASS": false
+    },
+    "neighbors": {
+     "center": {
+      "target": "2.0",
+      "min_gap": 3.0
+     },
+     "centerN": 79,
+     "centerExpR": -0.1299,
+     "neighbors": [
+      {
+       "param": "target",
+       "value": "1.5",
+       "n": 79,
+       "expR": -0.0632,
+       "ok": false
+      },
+      {
+       "param": "target",
+       "value": "2.5",
+       "n": 79,
+       "expR": -0.1485,
+       "ok": false
+      },
+      {
+       "param": "min_gap",
+       "value": 4.0,
+       "n": 62,
+       "expR": -0.1449,
+       "ok": false
+      }
+     ],
+     "checks": {
+      "center expR>0": false,
+      "all 3 neighbors stable": false
+     },
+     "PASS": false
+    },
+    "VERDICT": "FAIL"
+   }
+  }
+ }
+}
