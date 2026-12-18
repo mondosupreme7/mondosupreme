@@ -1,0 +1,106 @@
+{
+ "SPY": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00016767339839096043,
+  "n_diff_gt_50bp": 2,
+  "rh_total": 0.8125457630691766,
+  "yahoo_total": 0.7806051786814119,
+  "rh_first": "1999-09-15"
+ },
+ "QQQ": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00010100321109688018,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.95139086781003,
+  "yahoo_total": 0.9337038391858528,
+  "rh_first": "1999-09-15"
+ },
+ "IWM": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00027050737419288253,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.6002266266898342,
+  "yahoo_total": 0.5773223075143812,
+  "rh_first": "2000-06-07"
+ },
+ "XLB": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.0004620359961494615,
+  "n_diff_gt_50bp": 7,
+  "rh_total": 0.47423459485679165,
+  "yahoo_total": 0.36374515701167254,
+  "rh_first": "1999-09-15"
+ },
+ "XLE": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.0010486194932001062,
+  "n_diff_gt_50bp": 28,
+  "rh_total": 0.9559752594625011,
+  "yahoo_total": 0.6911532304718704,
+  "rh_first": "1999-09-15"
+ },
+ "XLF": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00024381871494650014,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.8346607145876663,
+  "yahoo_total": 0.7863729028462949,
+  "rh_first": "1999-09-15"
+ },
+ "XLI": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00019192606640848714,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.7907572979542838,
+  "yahoo_total": 0.7535941382861175,
+  "rh_first": "1999-09-15"
+ },
+ "XLK": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00021981257219343508,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 1.112270414727217,
+  "yahoo_total": 1.0408904614799201,
+  "rh_first": "1999-09-15"
+ },
+ "XLP": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.0002844189905081341,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.3504482991255564,
+  "yahoo_total": 0.3332035601532779,
+  "rh_first": "1999-09-15"
+ },
+ "XLU": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.0008629093842149544,
+  "n_diff_gt_50bp": 17,
+  "rh_total": 0.6795534652348945,
+  "yahoo_total": 0.4732459279760246,
+  "rh_first": "1999-09-15"
+ },
+ "XLV": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00018582576925272345,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.47765015495671714,
+  "yahoo_total": 0.4646136879520788,
+  "rh_first": "1999-09-15"
+ },
+ "XLY": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 0.00025840605872066996,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.6072490722790052,
+  "yahoo_total": 0.5477794093335797,
+  "rh_first": "1999-09-15"
+ },
+ "BIL": {
+  "n": 891,
+  "mean_abs_daily_ret_diff": 1.5520226827785345e-05,
+  "n_diff_gt_50bp": 0,
+  "rh_total": 0.1848583694937982,
+  "yahoo_total": 0.16877295862455255,
+  "rh_first": "2007-05-30"
+ }
+}
