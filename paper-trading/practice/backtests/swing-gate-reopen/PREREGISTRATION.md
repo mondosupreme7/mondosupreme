@@ -52,3 +52,12 @@ All variants close on any close below the 200-day. "Above" means close > SMA200;
 PASS needs all: n >= 150; expectancy >= +0.20R at 0.05%; day-clustered 95% lower bound > 0; expectancy > 0 at 0.10%;
 positive in most quarters; walk-forward; neighbor stability. A variant must also beat baseline expectancy to be worth proposing.
 If n < 150 the verdict is FAIL (insufficient sample), stated plainly. Dev and long history are reported, not gates.
+
+## Data source record (added 2026-12-18 after the runs; the registered variants, windows, costs and bar above are unchanged)
+- Prices and volume, all symbols and SPY, 2016-01-04 to 2026-12-17: Alpaca **SIP** daily bars, split-adjusted, not dividend-adjusted
+  (the gate uses raw closes). Robinhood daily bars are real only from about mid-2023 and each reply is capped near 20 KB, so the
+  full-universe history and the pre-2017 warm-up came from the harness's Alpaca source.
+- Robinhood (read-only market data) cross-check of SPY daily closes: 791 overlapping sessions from 2023-06-01, median absolute
+  difference 0.000%, max 0.605%. Robinhood also supplied sectors (fundamentals, current classification) and earnings report dates
+  (earnings calendar) for the 7-day earnings gate, in the dev, test and long windows.
+- Universe: current swing universe (`scripts/universe.json`, 5,090 names) plus 632 inactive listed common/ordinary/ADR names, to limit survivorship bias. ETFs excluded.

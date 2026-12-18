@@ -1,0 +1,387 @@
+{
+ "window": "test",
+ "start": "2025-07-01",
+ "end": "2026-11-30",
+ "sessions": 357,
+ "variants": {
+  "V0_baseline": {
+   "n": 22,
+   "expR_005": -0.3395,
+   "expR_010": -0.3587,
+   "ci95_day_clustered": [
+    -0.6824,
+    0.0257
+   ],
+   "winRate": 0.3636,
+   "quartersPositive": "2/6",
+   "quarters": {
+    "2025Q3": [
+     3,
+     -1.1711
+    ],
+    "2025Q4": [
+     5,
+     -0.6641
+    ],
+    "2026Q1": [
+     7,
+     0.1394
+    ],
+    "2026Q2": [
+     3,
+     0.1531
+    ],
+    "2026Q3": [
+     3,
+     -0.6137
+    ],
+    "2026Q4": [
+     1,
+     -0.2305
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     15,
+     -0.3905
+    ],
+    "secondHalf": [
+     7,
+     -0.2303
+    ]
+   },
+   "totalR_005": -7.47,
+   "officialPicks": 38,
+   "gateOpenSessions": 336,
+   "outcomes": {
+    "stopped out": 11,
+    "never filled": 16,
+    "time stop": 11
+   }
+  },
+  "V1_A_2pct": {
+   "n": 22,
+   "expR_005": -0.3395,
+   "expR_010": -0.3587,
+   "ci95_day_clustered": [
+    -0.6824,
+    0.0257
+   ],
+   "winRate": 0.3636,
+   "quartersPositive": "2/6",
+   "quarters": {
+    "2025Q3": [
+     3,
+     -1.1711
+    ],
+    "2025Q4": [
+     5,
+     -0.6641
+    ],
+    "2026Q1": [
+     7,
+     0.1394
+    ],
+    "2026Q2": [
+     3,
+     0.1531
+    ],
+    "2026Q3": [
+     3,
+     -0.6137
+    ],
+    "2026Q4": [
+     1,
+     -0.2305
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     15,
+     -0.3905
+    ],
+    "secondHalf": [
+     7,
+     -0.2303
+    ]
+   },
+   "totalR_005": -7.47,
+   "officialPicks": 38,
+   "gateOpenSessions": 335,
+   "outcomes": {
+    "stopped out": 11,
+    "never filled": 16,
+    "time stop": 11
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V2_B_2closes": {
+   "n": 22,
+   "expR_005": -0.3395,
+   "expR_010": -0.3587,
+   "ci95_day_clustered": [
+    -0.6824,
+    0.0257
+   ],
+   "winRate": 0.3636,
+   "quartersPositive": "2/6",
+   "quarters": {
+    "2025Q3": [
+     3,
+     -1.1711
+    ],
+    "2025Q4": [
+     5,
+     -0.6641
+    ],
+    "2026Q1": [
+     7,
+     0.1394
+    ],
+    "2026Q2": [
+     3,
+     0.1531
+    ],
+    "2026Q3": [
+     3,
+     -0.6137
+    ],
+    "2026Q4": [
+     1,
+     -0.2305
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     15,
+     -0.3905
+    ],
+    "secondHalf": [
+     7,
+     -0.2303
+    ]
+   },
+   "totalR_005": -7.47,
+   "officialPicks": 38,
+   "gateOpenSessions": 335,
+   "outcomes": {
+    "stopped out": 11,
+    "never filled": 16,
+    "time stop": 11
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V3_AorB": {
+   "n": 22,
+   "expR_005": -0.3395,
+   "expR_010": -0.3587,
+   "ci95_day_clustered": [
+    -0.6824,
+    0.0257
+   ],
+   "winRate": 0.3636,
+   "quartersPositive": "2/6",
+   "quarters": {
+    "2025Q3": [
+     3,
+     -1.1711
+    ],
+    "2025Q4": [
+     5,
+     -0.6641
+    ],
+    "2026Q1": [
+     7,
+     0.1394
+    ],
+    "2026Q2": [
+     3,
+     0.1531
+    ],
+    "2026Q3": [
+     3,
+     -0.6137
+    ],
+    "2026Q4": [
+     1,
+     -0.2305
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     15,
+     -0.3905
+    ],
+    "secondHalf": [
+     7,
+     -0.2303
+    ]
+   },
+   "totalR_005": -7.47,
+   "officialPicks": 38,
+   "gateOpenSessions": 335,
+   "outcomes": {
+    "stopped out": 11,
+    "never filled": 16,
+    "time stop": 11
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V4_A_1.5pct": {
+   "n": 22,
+   "expR_005": -0.3395,
+   "expR_010": -0.3587,
+   "ci95_day_clustered": [
+    -0.6824,
+    0.0257
+   ],
+   "winRate": 0.3636,
+   "quartersPositive": "2/6",
+   "quarters": {
+    "2025Q3": [
+     3,
+     -1.1711
+    ],
+    "2025Q4": [
+     5,
+     -0.6641
+    ],
+    "2026Q1": [
+     7,
+     0.1394
+    ],
+    "2026Q2": [
+     3,
+     0.1531
+    ],
+    "2026Q3": [
+     3,
+     -0.6137
+    ],
+    "2026Q4": [
+     1,
+     -0.2305
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     15,
+     -0.3905
+    ],
+    "secondHalf": [
+     7,
+     -0.2303
+    ]
+   },
+   "totalR_005": -7.47,
+   "officialPicks": 38,
+   "gateOpenSessions": 336,
+   "outcomes": {
+    "stopped out": 11,
+    "never filled": 16,
+    "time stop": 11
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  },
+  "V5_A_2.5pct": {
+   "n": 22,
+   "expR_005": -0.3395,
+   "expR_010": -0.3587,
+   "ci95_day_clustered": [
+    -0.6824,
+    0.0257
+   ],
+   "winRate": 0.3636,
+   "quartersPositive": "2/6",
+   "quarters": {
+    "2025Q3": [
+     3,
+     -1.1711
+    ],
+    "2025Q4": [
+     5,
+     -0.6641
+    ],
+    "2026Q1": [
+     7,
+     0.1394
+    ],
+    "2026Q2": [
+     3,
+     0.1531
+    ],
+    "2026Q3": [
+     3,
+     -0.6137
+    ],
+    "2026Q4": [
+     1,
+     -0.2305
+    ]
+   },
+   "walkForward": {
+    "firstHalf": [
+     15,
+     -0.3905
+    ],
+    "secondHalf": [
+     7,
+     -0.2303
+    ]
+   },
+   "totalR_005": -7.47,
+   "officialPicks": 38,
+   "gateOpenSessions": 333,
+   "outcomes": {
+    "stopped out": 11,
+    "never filled": 16,
+    "time stop": 11
+   },
+   "vsBaseline": {
+    "blockedTrades": 0,
+    "blockedMeanR_005": null,
+    "blockedTotalR_005": 0.0,
+    "blockedWins": 0,
+    "addedTrades": 0,
+    "diffExpR_005": 0.0
+   }
+  }
+ },
+ "eligibleAfterEarnings": 41,
+ "gateOpenSessionsByVariant": {
+  "V0_baseline": 336,
+  "V1_A_2pct": 335,
+  "V2_B_2closes": 335,
+  "V3_AorB": 335,
+  "V4_A_1.5pct": 336,
+  "V5_A_2.5pct": 333
+ }
+}
