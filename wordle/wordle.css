@@ -120,3 +120,122 @@ html[data-theme] #wordKeys button.key[data-state="absent"]{background:#c62828!im
 @media(prefers-reduced-motion:reduce){
  .tile.flip,.row-shake{animation:none}
 }
+.word-hard{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-sizing:border-box;
+  min-height:44px;
+  margin:8px 16px 12px;
+  padding:8px 10px;
+  border:1px solid var(--line-strong,#64748b);
+  border-radius:12px;
+  background:var(--surface,#fff);
+  color:var(--ink,#0f172a);
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none
+}
+.word-hard-copy{flex:1 1 auto;min-width:0}
+.word-hard-name{
+  display:block;
+  color:var(--ink,#0f172a);
+  font:700 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+.word-hard-note,.word-hard-lock{
+  display:block;
+  margin-top:2px;
+  color:var(--ink-muted,#334155);
+  font:500 13px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+#wordInfoDialog input#wordHard{
+  appearance:none;
+  -webkit-appearance:none;
+  position:relative;
+  box-sizing:border-box;
+  flex:0 0 64px;
+  width:64px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  margin:0;
+  padding:0;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--ink,#0f172a) !important;
+  cursor:pointer;
+  accent-color:var(--link,#1d4ed8)
+}
+#wordInfoDialog input#wordHard::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:8px;
+  width:60px;
+  height:28px;
+  box-sizing:border-box;
+  border:2px solid var(--ink,#0f172a);
+  border-radius:999px;
+  background:var(--surface-2,#e2e8f0)
+}
+#wordInfoDialog input#wordHard::after{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:12px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--ink,#0f172a)
+}
+#wordInfoDialog input#wordHard:checked::before{
+  background:var(--link,#1d4ed8);
+  border-color:var(--link,#1d4ed8)
+}
+#wordInfoDialog input#wordHard:checked::after{
+  left:36px;
+  background:var(--accent-ink,#fff)
+}
+#wordInfoDialog input#wordHard:focus-visible{
+  outline:2px solid var(--focus,#2563eb);
+  outline-offset:3px
+}
+#wordInfoDialog input#wordHard:disabled{opacity:1 !important;cursor:not-allowed}
+.word-hard:has(input:disabled){cursor:not-allowed}
+html[data-theme] #wordInfoDialog input#wordHard,
+html[data-theme] #wordInfoDialog input#wordHard:checked{
+  background:transparent !important;
+  border-color:transparent !important;
+  color:var(--ink) !important
+}
+html[data-theme] #wordInfoDialog .word-hard,
+html[data-theme] #wordInfoDialog .word-hard-name{color:var(--ink) !important}
+html[data-theme] #wordInfoDialog .word-hard{border-color:var(--line-strong);background:var(--surface) !important}
+html[data-theme] #wordInfoDialog .word-hard-note,
+html[data-theme] #wordInfoDialog .word-hard-lock{color:var(--ink-muted) !important;background:transparent !important}
+@media (prefers-reduced-motion:no-preference){
+  #wordInfoDialog input#wordHard::after{transition:left 160ms ease}
+}
+@media (forced-colors:active){
+  #wordInfoDialog .word-hard{border-color:ButtonText;background:Canvas;color:CanvasText}
+  #wordInfoDialog input#wordHard,
+  #wordInfoDialog input#wordHard:checked{
+    background:transparent !important;
+    border-color:transparent !important
+  }
+  #wordInfoDialog input#wordHard::before{
+    border-color:ButtonText;
+    background:ButtonFace
+  }
+  #wordInfoDialog input#wordHard::after{background:ButtonText}
+  #wordInfoDialog input#wordHard:checked::before{
+    background:Highlight;
+    border-color:Highlight
+  }
+  #wordInfoDialog input#wordHard:checked::after{background:HighlightText}
+  #wordInfoDialog .word-hard-name,
+  #wordInfoDialog .word-hard-note,
+  #wordInfoDialog .word-hard-lock{color:CanvasText !important}
+}
