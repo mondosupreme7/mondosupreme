@@ -1,0 +1,2021 @@
+{
+ "window": "dev 2024-06-01..2025-06-30",
+ "prereg": "PREREG.md",
+ "specs": {
+  "iex_cov85": {
+   "vwap_rejection": {
+    "P0_baseline_BE_1R": {
+     "0.0005": {
+      "trades": 59,
+      "days": 51,
+      "meanR": -0.3971,
+      "ci95": [
+       -0.6907,
+       -0.0819
+      ],
+      "winRate": 0.186,
+      "exits": {
+       "stop": 36,
+       "breakeven stop": 12,
+       "target 2R": 9,
+       "flatten": 2
+      }
+     },
+     "0.0010": {
+      "trades": 61,
+      "days": 52,
+      "meanR": -0.5819,
+      "ci95": [
+       -0.8501,
+       -0.2775
+      ],
+      "winRate": 0.131,
+      "exits": {
+       "stop": 39,
+       "breakeven stop": 12,
+       "target 2R": 7,
+       "flatten": 3
+      }
+     },
+     "0.0015": {
+      "trades": 60,
+      "days": 52,
+      "meanR": -0.7114,
+      "ci95": [
+       -0.979,
+       -0.4105
+      ],
+      "winRate": 0.117,
+      "exits": {
+       "stop": 41,
+       "breakeven stop": 11,
+       "target 2R": 6,
+       "flatten": 2
+      }
+     }
+    },
+    "P1_VR_no_breakeven": {
+     "0.0005": {
+      "trades": 57,
+      "days": 51,
+      "meanR": -0.49,
+      "ci95": [
+       -0.8061,
+       -0.1443
+      ],
+      "winRate": 0.228,
+      "exits": {
+       "stop": 42,
+       "target 2R": 10,
+       "flatten": 5
+      }
+     },
+     "0.0010": {
+      "trades": 59,
+      "days": 52,
+      "meanR": -0.6692,
+      "ci95": [
+       -0.9536,
+       -0.3439
+      ],
+      "winRate": 0.169,
+      "exits": {
+       "stop": 45,
+       "target 2R": 8,
+       "flatten": 6
+      }
+     },
+     "0.0015": {
+      "trades": 58,
+      "days": 52,
+      "meanR": -0.7809,
+      "ci95": [
+       -1.0585,
+       -0.4539
+      ],
+      "winRate": 0.155,
+      "exits": {
+       "stop": 46,
+       "target 2R": 7,
+       "flatten": 5
+      }
+     }
+    },
+    "P2_VR_BE_0.5R": {
+     "0.0005": {
+      "trades": 60,
+      "days": 51,
+      "meanR": -0.2769,
+      "ci95": [
+       -0.555,
+       0.0184
+      ],
+      "winRate": 0.15,
+      "exits": {
+       "stop": 27,
+       "breakeven stop": 24,
+       "target 2R": 8,
+       "flatten": 1
+      }
+     },
+     "0.0010": {
+      "trades": 62,
+      "days": 52,
+      "meanR": -0.4964,
+      "ci95": [
+       -0.7507,
+       -0.2146
+      ],
+      "winRate": 0.113,
+      "exits": {
+       "stop": 32,
+       "breakeven stop": 22,
+       "target 2R": 6,
+       "flatten": 2
+      }
+     },
+     "0.0015": {
+      "trades": 61,
+      "days": 52,
+      "meanR": -0.5944,
+      "ci95": [
+       -0.8572,
+       -0.2983
+      ],
+      "winRate": 0.115,
+      "exits": {
+       "stop": 35,
+       "breakeven stop": 18,
+       "target 2R": 6,
+       "flatten": 2
+      }
+     }
+    },
+    "P3_VR_BE_1.5R": {
+     "0.0005": {
+      "trades": 58,
+      "days": 51,
+      "meanR": -0.4927,
+      "ci95": [
+       -0.7991,
+       -0.1681
+      ],
+      "winRate": 0.19,
+      "exits": {
+       "stop": 40,
+       "target 2R": 9,
+       "breakeven stop": 5,
+       "flatten": 4
+      }
+     },
+     "0.0010": {
+      "trades": 60,
+      "days": 52,
+      "meanR": -0.6721,
+      "ci95": [
+       -0.9494,
+       -0.3598
+      ],
+      "winRate": 0.15,
+      "exits": {
+       "stop": 43,
+       "target 2R": 7,
+       "flatten": 6,
+       "breakeven stop": 4
+      }
+     },
+     "0.0015": {
+      "trades": 58,
+      "days": 52,
+      "meanR": -0.7533,
+      "ci95": [
+       -1.0333,
+       -0.4273
+      ],
+      "winRate": 0.155,
+      "exits": {
+       "stop": 44,
+       "target 2R": 7,
+       "flatten": 5,
+       "breakeven stop": 2
+      }
+     }
+    },
+    "P4_VR_BE_1R_on_close": {
+     "0.0005": {
+      "trades": 59,
+      "days": 51,
+      "meanR": -0.4141,
+      "ci95": [
+       -0.708,
+       -0.0989
+      ],
+      "winRate": 0.186,
+      "exits": {
+       "stop": 37,
+       "breakeven stop": 11,
+       "target 2R": 9,
+       "flatten": 2
+      }
+     },
+     "0.0010": {
+      "trades": 61,
+      "days": 52,
+      "meanR": -0.5819,
+      "ci95": [
+       -0.8501,
+       -0.2775
+      ],
+      "winRate": 0.131,
+      "exits": {
+       "stop": 39,
+       "breakeven stop": 12,
+       "target 2R": 7,
+       "flatten": 3
+      }
+     },
+     "0.0015": {
+      "trades": 60,
+      "days": 52,
+      "meanR": -0.7114,
+      "ci95": [
+       -0.979,
+       -0.4105
+      ],
+      "winRate": 0.117,
+      "exits": {
+       "stop": 41,
+       "breakeven stop": 11,
+       "target 2R": 6,
+       "flatten": 2
+      }
+     }
+    },
+    "P5_all_setups_no_breakeven": {
+     "0.0005": {
+      "trades": 56,
+      "days": 50,
+      "meanR": -0.5345,
+      "ci95": [
+       -0.8334,
+       -0.1994
+      ],
+      "winRate": 0.214,
+      "exits": {
+       "stop": 42,
+       "target 2R": 9,
+       "flatten": 5
+      }
+     },
+     "0.0010": {
+      "trades": 57,
+      "days": 50,
+      "meanR": -0.7039,
+      "ci95": [
+       -0.9852,
+       -0.3875
+      ],
+      "winRate": 0.158,
+      "exits": {
+       "stop": 44,
+       "target 2R": 7,
+       "flatten": 6
+      }
+     },
+     "0.0015": {
+      "trades": 57,
+      "days": 51,
+      "meanR": -0.769,
+      "ci95": [
+       -1.0554,
+       -0.4392
+      ],
+      "winRate": 0.158,
+      "exits": {
+       "stop": 45,
+       "target 2R": 7,
+       "flatten": 5
+      }
+     }
+    }
+   },
+   "book": {
+    "P0_baseline_BE_1R": {
+     "0.0005": {
+      "trades": 433,
+      "days": 205,
+      "meanR": -0.0594,
+      "ci95": [
+       -0.1723,
+       0.0505
+      ],
+      "winRate": 0.33,
+      "exits": {
+       "stop": 203,
+       "flatten": 89,
+       "target 2R": 75,
+       "breakeven stop": 66
+      }
+     },
+     "0.0010": {
+      "trades": 421,
+      "days": 202,
+      "meanR": -0.1561,
+      "ci95": [
+       -0.2651,
+       -0.0442
+      ],
+      "winRate": 0.306,
+      "exits": {
+       "stop": 205,
+       "flatten": 91,
+       "target 2R": 65,
+       "breakeven stop": 60
+      }
+     },
+     "0.0015": {
+      "trades": 416,
+      "days": 202,
+      "meanR": -0.2419,
+      "ci95": [
+       -0.3512,
+       -0.1267
+      ],
+      "winRate": 0.293,
+      "exits": {
+       "stop": 210,
+       "flatten": 91,
+       "target 2R": 59,
+       "breakeven stop": 56
+      }
+     }
+    },
+    "P1_VR_no_breakeven": {
+     "0.0005": {
+      "trades": 430,
+      "days": 205,
+      "meanR": -0.0678,
+      "ci95": [
+       -0.1809,
+       0.0447
+      ],
+      "winRate": 0.337,
+      "exits": {
+       "stop": 208,
+       "flatten": 92,
+       "target 2R": 76,
+       "breakeven stop": 54
+      }
+     },
+     "0.0010": {
+      "trades": 418,
+      "days": 202,
+      "meanR": -0.1641,
+      "ci95": [
+       -0.2746,
+       -0.0494
+      ],
+      "winRate": 0.313,
+      "exits": {
+       "stop": 210,
+       "flatten": 94,
+       "target 2R": 66,
+       "breakeven stop": 48
+      }
+     },
+     "0.0015": {
+      "trades": 413,
+      "days": 202,
+      "meanR": -0.2472,
+      "ci95": [
+       -0.3588,
+       -0.1312
+      ],
+      "winRate": 0.3,
+      "exits": {
+       "stop": 214,
+       "flatten": 94,
+       "target 2R": 60,
+       "breakeven stop": 45
+      }
+     }
+    },
+    "P2_VR_BE_0.5R": {
+     "0.0005": {
+      "trades": 434,
+      "days": 205,
+      "meanR": -0.0436,
+      "ci95": [
+       -0.1546,
+       0.0632
+      ],
+      "winRate": 0.325,
+      "exits": {
+       "stop": 194,
+       "flatten": 88,
+       "breakeven stop": 78,
+       "target 2R": 74
+      }
+     },
+     "0.0010": {
+      "trades": 422,
+      "days": 202,
+      "meanR": -0.1446,
+      "ci95": [
+       -0.2515,
+       -0.0348
+      ],
+      "winRate": 0.303,
+      "exits": {
+       "stop": 198,
+       "flatten": 90,
+       "breakeven stop": 70,
+       "target 2R": 64
+      }
+     },
+     "0.0015": {
+      "trades": 417,
+      "days": 202,
+      "meanR": -0.226,
+      "ci95": [
+       -0.3343,
+       -0.1123
+      ],
+      "winRate": 0.293,
+      "exits": {
+       "stop": 204,
+       "flatten": 91,
+       "breakeven stop": 63,
+       "target 2R": 59
+      }
+     }
+    },
+    "P3_VR_BE_1.5R": {
+     "0.0005": {
+      "trades": 431,
+      "days": 205,
+      "meanR": -0.0692,
+      "ci95": [
+       -0.1831,
+       0.042
+      ],
+      "winRate": 0.332,
+      "exits": {
+       "stop": 206,
+       "flatten": 91,
+       "target 2R": 75,
+       "breakeven stop": 59
+      }
+     },
+     "0.0010": {
+      "trades": 419,
+      "days": 202,
+      "meanR": -0.1657,
+      "ci95": [
+       -0.2752,
+       -0.0524
+      ],
+      "winRate": 0.31,
+      "exits": {
+       "stop": 208,
+       "flatten": 94,
+       "target 2R": 65,
+       "breakeven stop": 52
+      }
+     },
+     "0.0015": {
+      "trades": 413,
+      "days": 202,
+      "meanR": -0.2433,
+      "ci95": [
+       -0.3561,
+       -0.1269
+      ],
+      "winRate": 0.3,
+      "exits": {
+       "stop": 212,
+       "flatten": 94,
+       "target 2R": 60,
+       "breakeven stop": 47
+      }
+     }
+    },
+    "P4_VR_BE_1R_on_close": {
+     "0.0005": {
+      "trades": 433,
+      "days": 205,
+      "meanR": -0.0617,
+      "ci95": [
+       -0.1757,
+       0.0483
+      ],
+      "winRate": 0.33,
+      "exits": {
+       "stop": 204,
+       "flatten": 89,
+       "target 2R": 75,
+       "breakeven stop": 65
+      }
+     },
+     "0.0010": {
+      "trades": 421,
+      "days": 202,
+      "meanR": -0.1561,
+      "ci95": [
+       -0.2651,
+       -0.0442
+      ],
+      "winRate": 0.306,
+      "exits": {
+       "stop": 205,
+       "flatten": 91,
+       "target 2R": 65,
+       "breakeven stop": 60
+      }
+     },
+     "0.0015": {
+      "trades": 416,
+      "days": 202,
+      "meanR": -0.2419,
+      "ci95": [
+       -0.3512,
+       -0.1267
+      ],
+      "winRate": 0.293,
+      "exits": {
+       "stop": 210,
+       "flatten": 91,
+       "target 2R": 59,
+       "breakeven stop": 56
+      }
+     }
+    },
+    "P5_all_setups_no_breakeven": {
+     "0.0005": {
+      "trades": 421,
+      "days": 205,
+      "meanR": -0.0469,
+      "ci95": [
+       -0.1725,
+       0.0785
+      ],
+      "winRate": 0.401,
+      "exits": {
+       "stop": 221,
+       "flatten": 118,
+       "target 2R": 82
+      }
+     },
+     "0.0010": {
+      "trades": 410,
+      "days": 202,
+      "meanR": -0.1462,
+      "ci95": [
+       -0.2679,
+       -0.0209
+      ],
+      "winRate": 0.366,
+      "exits": {
+       "stop": 223,
+       "flatten": 115,
+       "target 2R": 72
+      }
+     },
+     "0.0015": {
+      "trades": 406,
+      "days": 202,
+      "meanR": -0.2167,
+      "ci95": [
+       -0.3407,
+       -0.0922
+      ],
+      "winRate": 0.35,
+      "exits": {
+       "stop": 223,
+       "flatten": 117,
+       "target 2R": 66
+      }
+     }
+    }
+   },
+   "coverage": {
+    "sessions": 269,
+    "candidateNameDays": 8393,
+    "cov85": 3267,
+    "shareCov85": 0.3893
+   },
+   "loserBound": {
+    "missingCandNameDays": 5126,
+    "vrTradesPerCoveredNameDay": 0.01806,
+    "imputedTrades": 92.6,
+    "loserBoundMeanR": -0.8712,
+    "cost": 0.001
+   },
+   "paired_P1_minus_P0": {
+    "0.0005": {
+     "pairs": 57,
+     "sameEntry": 57,
+     "meanDiffR": -0.0642,
+     "ci95": [
+      -0.2027,
+      0.0896
+     ],
+     "changed": 12
+    },
+    "0.0010": {
+     "pairs": 59,
+     "sameEntry": 59,
+     "meanDiffR": -0.0549,
+     "ci95": [
+      -0.1876,
+      0.0964
+     ],
+     "changed": 12
+    },
+    "0.0015": {
+     "pairs": 58,
+     "sameEntry": 58,
+     "meanDiffR": -0.0305,
+     "ci95": [
+      -0.1618,
+      0.1226
+     ],
+     "changed": 11
+    }
+   },
+   "quarters_P1_010": [
+    {
+     "q": "2024Q2",
+     "count": 1,
+     "mean": 2.268
+    },
+    {
+     "q": "2024Q3",
+     "count": 7,
+     "mean": -0.724
+    },
+    {
+     "q": "2024Q4",
+     "count": 14,
+     "mean": -0.6767
+    },
+    {
+     "q": "2025Q1",
+     "count": 18,
+     "mean": -0.8672
+    },
+    {
+     "q": "2025Q2",
+     "count": 19,
+     "mean": -0.6104
+    }
+   ]
+  },
+  "sip_cov85": {
+   "vwap_rejection": {
+    "P0_baseline_BE_1R": {
+     "0.0005": {
+      "trades": 105,
+      "days": 74,
+      "meanR": 0.1485,
+      "ci95": [
+       -0.112,
+       0.4038
+      ],
+      "winRate": 0.333,
+      "exits": {
+       "stop": 47,
+       "target 2R": 34,
+       "breakeven stop": 22,
+       "flatten": 2
+      }
+     },
+     "0.0010": {
+      "trades": 104,
+      "days": 73,
+      "meanR": 0.0477,
+      "ci95": [
+       -0.2311,
+       0.3143
+      ],
+      "winRate": 0.327,
+      "exits": {
+       "stop": 50,
+       "target 2R": 33,
+       "breakeven stop": 18,
+       "flatten": 3
+      }
+     },
+     "0.0015": {
+      "trades": 103,
+      "days": 72,
+      "meanR": -0.0781,
+      "ci95": [
+       -0.3575,
+       0.1836
+      ],
+      "winRate": 0.301,
+      "exits": {
+       "stop": 52,
+       "target 2R": 30,
+       "breakeven stop": 18,
+       "flatten": 3
+      }
+     }
+    },
+    "P1_VR_no_breakeven": {
+     "0.0005": {
+      "trades": 104,
+      "days": 74,
+      "meanR": 0.0631,
+      "ci95": [
+       -0.2148,
+       0.3342
+      ],
+      "winRate": 0.375,
+      "exits": {
+       "stop": 62,
+       "target 2R": 37,
+       "flatten": 5
+      }
+     },
+     "0.0010": {
+      "trades": 102,
+      "days": 73,
+      "meanR": -0.0233,
+      "ci95": [
+       -0.3118,
+       0.2547
+      ],
+      "winRate": 0.363,
+      "exits": {
+       "stop": 62,
+       "target 2R": 35,
+       "flatten": 5
+      }
+     },
+     "0.0015": {
+      "trades": 101,
+      "days": 72,
+      "meanR": -0.1522,
+      "ci95": [
+       -0.4524,
+       0.1208
+      ],
+      "winRate": 0.337,
+      "exits": {
+       "stop": 64,
+       "target 2R": 32,
+       "flatten": 5
+      }
+     }
+    },
+    "P2_VR_BE_0.5R": {
+     "0.0005": {
+      "trades": 107,
+      "days": 74,
+      "meanR": -0.0283,
+      "ci95": [
+       -0.2354,
+       0.1794
+      ],
+      "winRate": 0.215,
+      "exits": {
+       "breakeven stop": 42,
+       "stop": 41,
+       "target 2R": 23,
+       "flatten": 1
+      }
+     },
+     "0.0010": {
+      "trades": 105,
+      "days": 73,
+      "meanR": -0.0602,
+      "ci95": [
+       -0.2801,
+       0.1524
+      ],
+      "winRate": 0.229,
+      "exits": {
+       "stop": 41,
+       "breakeven stop": 39,
+       "target 2R": 24,
+       "flatten": 1
+      }
+     },
+     "0.0015": {
+      "trades": 103,
+      "days": 72,
+      "meanR": -0.1681,
+      "ci95": [
+       -0.3881,
+       0.0338
+      ],
+      "winRate": 0.204,
+      "exits": {
+       "stop": 41,
+       "breakeven stop": 40,
+       "target 2R": 21,
+       "flatten": 1
+      }
+     }
+    },
+    "P3_VR_BE_1.5R": {
+     "0.0005": {
+      "trades": 104,
+      "days": 74,
+      "meanR": 0.091,
+      "ci95": [
+       -0.1799,
+       0.3546
+      ],
+      "winRate": 0.356,
+      "exits": {
+       "stop": 55,
+       "target 2R": 35,
+       "breakeven stop": 9,
+       "flatten": 5
+      }
+     },
+     "0.0010": {
+      "trades": 103,
+      "days": 73,
+      "meanR": -0.0057,
+      "ci95": [
+       -0.2818,
+       0.2674
+      ],
+      "winRate": 0.35,
+      "exits": {
+       "stop": 58,
+       "target 2R": 34,
+       "breakeven stop": 6,
+       "flatten": 5
+      }
+     },
+     "0.0015": {
+      "trades": 102,
+      "days": 72,
+      "meanR": -0.1685,
+      "ci95": [
+       -0.4446,
+       0.0943
+      ],
+      "winRate": 0.304,
+      "exits": {
+       "stop": 59,
+       "target 2R": 29,
+       "breakeven stop": 9,
+       "flatten": 5
+      }
+     }
+    },
+    "P4_VR_BE_1R_on_close": {
+     "0.0005": {
+      "trades": 105,
+      "days": 74,
+      "meanR": 0.1452,
+      "ci95": [
+       -0.1304,
+       0.4107
+      ],
+      "winRate": 0.352,
+      "exits": {
+       "stop": 51,
+       "target 2R": 36,
+       "breakeven stop": 15,
+       "flatten": 3
+      }
+     },
+     "0.0010": {
+      "trades": 103,
+      "days": 73,
+      "meanR": 0.0195,
+      "ci95": [
+       -0.2565,
+       0.299
+      ],
+      "winRate": 0.33,
+      "exits": {
+       "stop": 53,
+       "target 2R": 33,
+       "breakeven stop": 14,
+       "flatten": 3
+      }
+     },
+     "0.0015": {
+      "trades": 102,
+      "days": 72,
+      "meanR": -0.1024,
+      "ci95": [
+       -0.3804,
+       0.1615
+      ],
+      "winRate": 0.304,
+      "exits": {
+       "stop": 53,
+       "target 2R": 29,
+       "breakeven stop": 16,
+       "flatten": 4
+      }
+     }
+    },
+    "P5_all_setups_no_breakeven": {
+     "0.0005": {
+      "trades": 99,
+      "days": 69,
+      "meanR": 0.1218,
+      "ci95": [
+       -0.1696,
+       0.395
+      ],
+      "winRate": 0.394,
+      "exits": {
+       "stop": 57,
+       "target 2R": 37,
+       "flatten": 5
+      }
+     },
+     "0.0010": {
+      "trades": 99,
+      "days": 70,
+      "meanR": 0.0117,
+      "ci95": [
+       -0.2778,
+       0.2847
+      ],
+      "winRate": 0.374,
+      "exits": {
+       "stop": 59,
+       "target 2R": 35,
+       "flatten": 5
+      }
+     },
+     "0.0015": {
+      "trades": 98,
+      "days": 69,
+      "meanR": -0.1188,
+      "ci95": [
+       -0.4217,
+       0.1642
+      ],
+      "winRate": 0.347,
+      "exits": {
+       "stop": 61,
+       "target 2R": 32,
+       "flatten": 5
+      }
+     }
+    }
+   },
+   "book": {
+    "P0_baseline_BE_1R": {
+     "0.0005": {
+      "trades": 504,
+      "days": 230,
+      "meanR": -0.0509,
+      "ci95": [
+       -0.1489,
+       0.052
+      ],
+      "winRate": 0.308,
+      "exits": {
+       "stop": 222,
+       "flatten": 104,
+       "breakeven stop": 91,
+       "target 2R": 87
+      }
+     },
+     "0.0010": {
+      "trades": 497,
+      "days": 230,
+      "meanR": -0.0947,
+      "ci95": [
+       -0.1979,
+       0.0126
+      ],
+      "winRate": 0.316,
+      "exits": {
+       "stop": 225,
+       "flatten": 112,
+       "target 2R": 86,
+       "breakeven stop": 74
+      }
+     },
+     "0.0015": {
+      "trades": 490,
+      "days": 228,
+      "meanR": -0.1376,
+      "ci95": [
+       -0.249,
+       -0.0258
+      ],
+      "winRate": 0.31,
+      "exits": {
+       "stop": 228,
+       "flatten": 114,
+       "target 2R": 84,
+       "breakeven stop": 64
+      }
+     }
+    },
+    "P1_VR_no_breakeven": {
+     "0.0005": {
+      "trades": 503,
+      "days": 230,
+      "meanR": -0.069,
+      "ci95": [
+       -0.1697,
+       0.0359
+      ],
+      "winRate": 0.316,
+      "exits": {
+       "stop": 237,
+       "flatten": 107,
+       "target 2R": 90,
+       "breakeven stop": 69
+      }
+     },
+     "0.0010": {
+      "trades": 496,
+      "days": 230,
+      "meanR": -0.1056,
+      "ci95": [
+       -0.2088,
+       0.0017
+      ],
+      "winRate": 0.325,
+      "exits": {
+       "stop": 237,
+       "flatten": 114,
+       "target 2R": 89,
+       "breakeven stop": 56
+      }
+     },
+     "0.0015": {
+      "trades": 489,
+      "days": 228,
+      "meanR": -0.1488,
+      "ci95": [
+       -0.2614,
+       -0.0348
+      ],
+      "winRate": 0.319,
+      "exits": {
+       "stop": 240,
+       "flatten": 116,
+       "target 2R": 87,
+       "breakeven stop": 46
+      }
+     }
+    },
+    "P2_VR_BE_0.5R": {
+     "0.0005": {
+      "trades": 507,
+      "days": 230,
+      "meanR": -0.0874,
+      "ci95": [
+       -0.179,
+       0.0086
+      ],
+      "winRate": 0.282,
+      "exits": {
+       "stop": 216,
+       "breakeven stop": 112,
+       "flatten": 103,
+       "target 2R": 76
+      }
+     },
+     "0.0010": {
+      "trades": 499,
+      "days": 230,
+      "meanR": -0.1171,
+      "ci95": [
+       -0.211,
+       -0.0172
+      ],
+      "winRate": 0.295,
+      "exits": {
+       "stop": 216,
+       "flatten": 110,
+       "breakeven stop": 96,
+       "target 2R": 77
+      }
+     },
+     "0.0015": {
+      "trades": 491,
+      "days": 228,
+      "meanR": -0.1565,
+      "ci95": [
+       -0.2587,
+       -0.0522
+      ],
+      "winRate": 0.289,
+      "exits": {
+       "stop": 217,
+       "flatten": 112,
+       "breakeven stop": 87,
+       "target 2R": 75
+      }
+     }
+    },
+    "P3_VR_BE_1.5R": {
+     "0.0005": {
+      "trades": 503,
+      "days": 230,
+      "meanR": -0.0632,
+      "ci95": [
+       -0.1608,
+       0.0387
+      ],
+      "winRate": 0.312,
+      "exits": {
+       "stop": 230,
+       "flatten": 107,
+       "target 2R": 88,
+       "breakeven stop": 78
+      }
+     },
+     "0.0010": {
+      "trades": 496,
+      "days": 230,
+      "meanR": -0.1061,
+      "ci95": [
+       -0.2083,
+       -0.0007
+      ],
+      "winRate": 0.321,
+      "exits": {
+       "stop": 233,
+       "flatten": 114,
+       "target 2R": 87,
+       "breakeven stop": 62
+      }
+     },
+     "0.0015": {
+      "trades": 489,
+      "days": 228,
+      "meanR": -0.1566,
+      "ci95": [
+       -0.2672,
+       -0.0437
+      ],
+      "winRate": 0.311,
+      "exits": {
+       "stop": 235,
+       "flatten": 116,
+       "target 2R": 83,
+       "breakeven stop": 55
+      }
+     }
+    },
+    "P4_VR_BE_1R_on_close": {
+     "0.0005": {
+      "trades": 504,
+      "days": 230,
+      "meanR": -0.0516,
+      "ci95": [
+       -0.1507,
+       0.0519
+      ],
+      "winRate": 0.312,
+      "exits": {
+       "stop": 226,
+       "flatten": 105,
+       "target 2R": 89,
+       "breakeven stop": 84
+      }
+     },
+     "0.0010": {
+      "trades": 496,
+      "days": 230,
+      "meanR": -0.1008,
+      "ci95": [
+       -0.2025,
+       0.0062
+      ],
+      "winRate": 0.317,
+      "exits": {
+       "stop": 228,
+       "flatten": 112,
+       "target 2R": 86,
+       "breakeven stop": 70
+      }
+     },
+     "0.0015": {
+      "trades": 489,
+      "days": 228,
+      "meanR": -0.1428,
+      "ci95": [
+       -0.2529,
+       -0.0309
+      ],
+      "winRate": 0.311,
+      "exits": {
+       "stop": 229,
+       "flatten": 115,
+       "target 2R": 83,
+       "breakeven stop": 62
+      }
+     }
+    },
+    "P5_all_setups_no_breakeven": {
+     "0.0005": {
+      "trades": 492,
+      "days": 230,
+      "meanR": -0.0373,
+      "ci95": [
+       -0.1462,
+       0.0752
+      ],
+      "winRate": 0.382,
+      "exits": {
+       "stop": 254,
+       "flatten": 136,
+       "target 2R": 102
+      }
+     },
+     "0.0010": {
+      "trades": 487,
+      "days": 230,
+      "meanR": -0.083,
+      "ci95": [
+       -0.1939,
+       0.031
+      ],
+      "winRate": 0.374,
+      "exits": {
+       "stop": 250,
+       "flatten": 138,
+       "target 2R": 99
+      }
+     },
+     "0.0015": {
+      "trades": 481,
+      "days": 228,
+      "meanR": -0.1506,
+      "ci95": [
+       -0.2654,
+       -0.0345
+      ],
+      "winRate": 0.36,
+      "exits": {
+       "stop": 251,
+       "flatten": 140,
+       "target 2R": 90
+      }
+     }
+    }
+   },
+   "coverage": {
+    "sessions": 269,
+    "candidateNameDays": 10224,
+    "cov85": 9554,
+    "shareCov85": 0.9345
+   },
+   "loserBound": {
+    "missingCandNameDays": 670,
+    "vrTradesPerCoveredNameDay": 0.01068,
+    "imputedTrades": 7.2,
+    "loserBoundMeanR": -0.0873,
+    "cost": 0.001
+   },
+   "paired_P1_minus_P0": {
+    "0.0005": {
+     "pairs": 104,
+     "sameEntry": 104,
+     "meanDiffR": -0.0677,
+     "ci95": [
+      -0.1682,
+      0.0365
+     ],
+     "changed": 22
+    },
+    "0.0010": {
+     "pairs": 102,
+     "sameEntry": 102,
+     "meanDiffR": -0.0546,
+     "ci95": [
+      -0.1525,
+      0.0428
+     ],
+     "changed": 17
+    },
+    "0.0015": {
+     "pairs": 101,
+     "sameEntry": 101,
+     "meanDiffR": -0.0558,
+     "ci95": [
+      -0.1538,
+      0.0522
+     ],
+     "changed": 17
+    }
+   },
+   "quarters_P1_010": [
+    {
+     "q": "2024Q2",
+     "count": 7,
+     "mean": 0.6213
+    },
+    {
+     "q": "2024Q3",
+     "count": 27,
+     "mean": 0.2903
+    },
+    {
+     "q": "2024Q4",
+     "count": 18,
+     "mean": 0.0296
+    },
+    {
+     "q": "2025Q1",
+     "count": 21,
+     "mean": -0.5172
+    },
+    {
+     "q": "2025Q2",
+     "count": 29,
+     "mean": -0.1459
+    }
+   ]
+  },
+  "iex_cov0": {
+   "vwap_rejection": {
+    "P0_baseline_BE_1R": {
+     "0.0005": {
+      "trades": 64,
+      "days": 56,
+      "meanR": -0.2264,
+      "ci95": [
+       -0.516,
+       0.0764
+      ],
+      "winRate": 0.219,
+      "exits": {
+       "stop": 32,
+       "breakeven stop": 17,
+       "target 2R": 12,
+       "flatten": 3
+      }
+     },
+     "0.0010": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.3222,
+      "ci95": [
+       -0.623,
+       -0.011
+      ],
+      "winRate": 0.206,
+      "exits": {
+       "stop": 34,
+       "breakeven stop": 13,
+       "target 2R": 12,
+       "flatten": 4
+      }
+     },
+     "0.0015": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.4547,
+      "ci95": [
+       -0.7462,
+       -0.1579
+      ],
+      "winRate": 0.19,
+      "exits": {
+       "stop": 36,
+       "breakeven stop": 11,
+       "target 2R": 10,
+       "flatten": 6
+      }
+     }
+    },
+    "P1_VR_no_breakeven": {
+     "0.0005": {
+      "trades": 64,
+      "days": 56,
+      "meanR": -0.2576,
+      "ci95": [
+       -0.5663,
+       0.0713
+      ],
+      "winRate": 0.312,
+      "exits": {
+       "stop": 41,
+       "target 2R": 15,
+       "flatten": 8
+      }
+     },
+     "0.0010": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.4123,
+      "ci95": [
+       -0.7192,
+       -0.0891
+      ],
+      "winRate": 0.238,
+      "exits": {
+       "stop": 42,
+       "target 2R": 13,
+       "flatten": 8
+      }
+     },
+     "0.0015": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.5383,
+      "ci95": [
+       -0.834,
+       -0.2313
+      ],
+      "winRate": 0.222,
+      "exits": {
+       "stop": 43,
+       "target 2R": 11,
+       "flatten": 9
+      }
+     }
+    },
+    "P2_VR_BE_0.5R": {
+     "0.0005": {
+      "trades": 64,
+      "days": 56,
+      "meanR": -0.2268,
+      "ci95": [
+       -0.5045,
+       0.0597
+      ],
+      "winRate": 0.172,
+      "exits": {
+       "stop": 27,
+       "breakeven stop": 25,
+       "target 2R": 10,
+       "flatten": 2
+      }
+     },
+     "0.0010": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.3853,
+      "ci95": [
+       -0.662,
+       -0.0885
+      ],
+      "winRate": 0.159,
+      "exits": {
+       "stop": 31,
+       "breakeven stop": 21,
+       "target 2R": 9,
+       "flatten": 2
+      }
+     },
+     "0.0015": {
+      "trades": 64,
+      "days": 55,
+      "meanR": -0.469,
+      "ci95": [
+       -0.7349,
+       -0.1902
+      ],
+      "winRate": 0.156,
+      "exits": {
+       "stop": 33,
+       "breakeven stop": 19,
+       "target 2R": 8,
+       "flatten": 4
+      }
+     }
+    },
+    "P3_VR_BE_1.5R": {
+     "0.0005": {
+      "trades": 64,
+      "days": 56,
+      "meanR": -0.2493,
+      "ci95": [
+       -0.5527,
+       0.0788
+      ],
+      "winRate": 0.281,
+      "exits": {
+       "stop": 37,
+       "target 2R": 14,
+       "flatten": 7,
+       "breakeven stop": 6
+      }
+     },
+     "0.0010": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.4003,
+      "ci95": [
+       -0.7065,
+       -0.0883
+      ],
+      "winRate": 0.222,
+      "exits": {
+       "stop": 38,
+       "target 2R": 12,
+       "flatten": 8,
+       "breakeven stop": 5
+      }
+     },
+     "0.0015": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.4915,
+      "ci95": [
+       -0.785,
+       -0.1845
+      ],
+      "winRate": 0.222,
+      "exits": {
+       "stop": 40,
+       "target 2R": 11,
+       "flatten": 9,
+       "breakeven stop": 3
+      }
+     }
+    },
+    "P4_VR_BE_1R_on_close": {
+     "0.0005": {
+      "trades": 64,
+      "days": 56,
+      "meanR": -0.2261,
+      "ci95": [
+       -0.5158,
+       0.0768
+      ],
+      "winRate": 0.219,
+      "exits": {
+       "stop": 32,
+       "breakeven stop": 17,
+       "target 2R": 12,
+       "flatten": 3
+      }
+     },
+     "0.0010": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.3407,
+      "ci95": [
+       -0.6449,
+       -0.0317
+      ],
+      "winRate": 0.206,
+      "exits": {
+       "stop": 35,
+       "target 2R": 12,
+       "breakeven stop": 12,
+       "flatten": 4
+      }
+     },
+     "0.0015": {
+      "trades": 63,
+      "days": 55,
+      "meanR": -0.456,
+      "ci95": [
+       -0.748,
+       -0.159
+      ],
+      "winRate": 0.19,
+      "exits": {
+       "stop": 36,
+       "breakeven stop": 11,
+       "target 2R": 10,
+       "flatten": 6
+      }
+     }
+    },
+    "P5_all_setups_no_breakeven": {
+     "0.0005": {
+      "trades": 62,
+      "days": 54,
+      "meanR": -0.2783,
+      "ci95": [
+       -0.5997,
+       0.0621
+      ],
+      "winRate": 0.306,
+      "exits": {
+       "stop": 40,
+       "target 2R": 14,
+       "flatten": 8
+      }
+     },
+     "0.0010": {
+      "trades": 61,
+      "days": 53,
+      "meanR": -0.4432,
+      "ci95": [
+       -0.7577,
+       -0.127
+      ],
+      "winRate": 0.23,
+      "exits": {
+       "stop": 41,
+       "target 2R": 12,
+       "flatten": 8
+      }
+     },
+     "0.0015": {
+      "trades": 62,
+      "days": 54,
+      "meanR": -0.5259,
+      "ci95": [
+       -0.8234,
+       -0.2102
+      ],
+      "winRate": 0.226,
+      "exits": {
+       "stop": 42,
+       "target 2R": 11,
+       "flatten": 9
+      }
+     }
+    }
+   },
+   "book": {
+    "P0_baseline_BE_1R": {
+     "0.0005": {
+      "trades": 487,
+      "days": 221,
+      "meanR": 0.0025,
+      "ci95": [
+       -0.1062,
+       0.1085
+      ],
+      "winRate": 0.366,
+      "exits": {
+       "stop": 207,
+       "flatten": 114,
+       "target 2R": 93,
+       "breakeven stop": 73
+      }
+     },
+     "0.0010": {
+      "trades": 479,
+      "days": 219,
+      "meanR": -0.0889,
+      "ci95": [
+       -0.2009,
+       0.0271
+      ],
+      "winRate": 0.338,
+      "exits": {
+       "stop": 220,
+       "flatten": 107,
+       "target 2R": 88,
+       "breakeven stop": 64
+      }
+     },
+     "0.0015": {
+      "trades": 471,
+      "days": 219,
+      "meanR": -0.1538,
+      "ci95": [
+       -0.2694,
+       -0.0353
+      ],
+      "winRate": 0.329,
+      "exits": {
+       "stop": 223,
+       "flatten": 109,
+       "target 2R": 81,
+       "breakeven stop": 58
+      }
+     }
+    },
+    "P1_VR_no_breakeven": {
+     "0.0005": {
+      "trades": 486,
+      "days": 221,
+      "meanR": -0.0059,
+      "ci95": [
+       -0.1164,
+       0.1031
+      ],
+      "winRate": 0.377,
+      "exits": {
+       "stop": 216,
+       "flatten": 119,
+       "target 2R": 95,
+       "breakeven stop": 56
+      }
+     },
+     "0.0010": {
+      "trades": 479,
+      "days": 219,
+      "meanR": -0.1007,
+      "ci95": [
+       -0.2126,
+       0.015
+      ],
+      "winRate": 0.342,
+      "exits": {
+       "stop": 228,
+       "flatten": 111,
+       "target 2R": 89,
+       "breakeven stop": 51
+      }
+     },
+     "0.0015": {
+      "trades": 471,
+      "days": 219,
+      "meanR": -0.165,
+      "ci95": [
+       -0.2796,
+       -0.0466
+      ],
+      "winRate": 0.333,
+      "exits": {
+       "stop": 230,
+       "flatten": 112,
+       "target 2R": 82,
+       "breakeven stop": 47
+      }
+     }
+    },
+    "P2_VR_BE_0.5R": {
+     "0.0005": {
+      "trades": 487,
+      "days": 221,
+      "meanR": 0.0024,
+      "ci95": [
+       -0.1071,
+       0.1088
+      ],
+      "winRate": 0.359,
+      "exits": {
+       "stop": 202,
+       "flatten": 113,
+       "target 2R": 91,
+       "breakeven stop": 81
+      }
+     },
+     "0.0010": {
+      "trades": 479,
+      "days": 219,
+      "meanR": -0.0972,
+      "ci95": [
+       -0.206,
+       0.018
+      ],
+      "winRate": 0.332,
+      "exits": {
+       "stop": 217,
+       "flatten": 105,
+       "target 2R": 85,
+       "breakeven stop": 72
+      }
+     },
+     "0.0015": {
+      "trades": 472,
+      "days": 219,
+      "meanR": -0.1564,
+      "ci95": [
+       -0.2692,
+       -0.0369
+      ],
+      "winRate": 0.324,
+      "exits": {
+       "stop": 220,
+       "flatten": 107,
+       "target 2R": 79,
+       "breakeven stop": 66
+      }
+     }
+    },
+    "P3_VR_BE_1.5R": {
+     "0.0005": {
+      "trades": 486,
+      "days": 221,
+      "meanR": -0.0048,
+      "ci95": [
+       -0.1146,
+       0.1031
+      ],
+      "winRate": 0.372,
+      "exits": {
+       "stop": 212,
+       "flatten": 118,
+       "target 2R": 94,
+       "breakeven stop": 62
+      }
+     },
+     "0.0010": {
+      "trades": 479,
+      "days": 219,
+      "meanR": -0.0991,
+      "ci95": [
+       -0.2102,
+       0.0174
+      ],
+      "winRate": 0.34,
+      "exits": {
+       "stop": 224,
+       "flatten": 111,
+       "target 2R": 88,
+       "breakeven stop": 56
+      }
+     },
+     "0.0015": {
+      "trades": 471,
+      "days": 219,
+      "meanR": -0.1587,
+      "ci95": [
+       -0.2735,
+       -0.0406
+      ],
+      "winRate": 0.333,
+      "exits": {
+       "stop": 227,
+       "flatten": 112,
+       "target 2R": 82,
+       "breakeven stop": 50
+      }
+     }
+    },
+    "P4_VR_BE_1R_on_close": {
+     "0.0005": {
+      "trades": 487,
+      "days": 221,
+      "meanR": 0.0025,
+      "ci95": [
+       -0.1062,
+       0.1085
+      ],
+      "winRate": 0.366,
+      "exits": {
+       "stop": 207,
+       "flatten": 114,
+       "target 2R": 93,
+       "breakeven stop": 73
+      }
+     },
+     "0.0010": {
+      "trades": 479,
+      "days": 219,
+      "meanR": -0.0913,
+      "ci95": [
+       -0.2032,
+       0.0245
+      ],
+      "winRate": 0.338,
+      "exits": {
+       "stop": 221,
+       "flatten": 107,
+       "target 2R": 88,
+       "breakeven stop": 63
+      }
+     },
+     "0.0015": {
+      "trades": 471,
+      "days": 219,
+      "meanR": -0.154,
+      "ci95": [
+       -0.2695,
+       -0.0354
+      ],
+      "winRate": 0.329,
+      "exits": {
+       "stop": 223,
+       "flatten": 109,
+       "target 2R": 81,
+       "breakeven stop": 58
+      }
+     }
+    },
+    "P5_all_setups_no_breakeven": {
+     "0.0005": {
+      "trades": 479,
+      "days": 221,
+      "meanR": 0.0014,
+      "ci95": [
+       -0.1161,
+       0.1178
+      ],
+      "winRate": 0.426,
+      "exits": {
+       "stop": 232,
+       "flatten": 148,
+       "target 2R": 99
+      }
+     },
+     "0.0010": {
+      "trades": 472,
+      "days": 219,
+      "meanR": -0.0786,
+      "ci95": [
+       -0.1981,
+       0.0427
+      ],
+      "winRate": 0.39,
+      "exits": {
+       "stop": 239,
+       "flatten": 138,
+       "target 2R": 95
+      }
+     },
+     "0.0015": {
+      "trades": 467,
+      "days": 219,
+      "meanR": -0.1595,
+      "ci95": [
+       -0.2805,
+       -0.0358
+      ],
+      "winRate": 0.375,
+      "exits": {
+       "stop": 241,
+       "flatten": 141,
+       "target 2R": 85
+      }
+     }
+    }
+   },
+   "coverage": {
+    "sessions": 269,
+    "candidateNameDays": 8393,
+    "cov85": 3267,
+    "shareCov85": 0.3893
+   },
+   "loserBound": {
+    "missingCandNameDays": 5126,
+    "vrTradesPerCoveredNameDay": 0.01928,
+    "imputedTrades": 98.8,
+    "loserBoundMeanR": -0.7712,
+    "cost": 0.001
+   },
+   "paired_P1_minus_P0": {
+    "0.0005": {
+     "pairs": 63,
+     "sameEntry": 63,
+     "meanDiffR": 0.0167,
+     "ci95": [
+      -0.1415,
+      0.1862
+     ],
+     "changed": 16
+    },
+    "0.0010": {
+     "pairs": 62,
+     "sameEntry": 62,
+     "meanDiffR": -0.0412,
+     "ci95": [
+      -0.1652,
+      0.1009
+     ],
+     "changed": 12
+    },
+    "0.0015": {
+     "pairs": 62,
+     "sameEntry": 62,
+     "meanDiffR": -0.0332,
+     "ci95": [
+      -0.1528,
+      0.1128
+     ],
+     "changed": 11
+    }
+   },
+   "quarters_P1_010": [
+    {
+     "q": "2024Q2",
+     "count": 1,
+     "mean": 2.2899
+    },
+    {
+     "q": "2024Q3",
+     "count": 12,
+     "mean": -0.1138
+    },
+    {
+     "q": "2024Q4",
+     "count": 17,
+     "mean": -0.1046
+    },
+    {
+     "q": "2025Q1",
+     "count": 16,
+     "mean": -0.8372
+    },
+    {
+     "q": "2025Q2",
+     "count": 17,
+     "mean": -0.6896
+    }
+   ]
+  }
+ },
+ "screen": {
+  "primary": "P1_VR_no_breakeven",
+  "spec": "iex_cov85",
+  "trades": 59,
+  "meanR_010": -0.6692,
+  "rule": "stop if trades < 75 or mean R at 0.10%/side <= +0.05R",
+  "passed": false
+ }
+}

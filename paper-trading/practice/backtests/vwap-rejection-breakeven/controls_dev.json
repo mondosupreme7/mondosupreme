@@ -1,0 +1,164 @@
+{
+ "iex_cov85": {
+  "random_0.0005": {
+   "draws": 1000,
+   "controlMeanR": -0.1453,
+   "control95": [
+    -0.4469,
+    0.161
+   ],
+   "actualMeanR": -0.49,
+   "p": 0.986
+  },
+  "spyShort_0.0005": {
+   "trades": 57,
+   "spyShortMeanR": -0.1169,
+   "P1MeanR": -0.49
+  },
+  "random_0.0010": {
+   "draws": 1000,
+   "controlMeanR": -0.2957,
+   "control95": [
+    -0.5879,
+    0.0113
+   ],
+   "actualMeanR": -0.6692,
+   "p": 0.994
+  },
+  "spyShort_0.0010": {
+   "trades": 59,
+   "spyShortMeanR": -0.0906,
+   "P1MeanR": -0.6692
+  },
+  "random_0.0015": {
+   "draws": 1000,
+   "controlMeanR": -0.427,
+   "control95": [
+    -0.6894,
+    -0.1555
+   ],
+   "actualMeanR": -0.7809,
+   "p": 0.998
+  },
+  "spyShort_0.0015": {
+   "trades": 58,
+   "spyShortMeanR": -0.0998,
+   "P1MeanR": -0.7809
+  },
+  "spyBuyHold": {
+   "firstSession": "2024-06-03",
+   "lastSession": "2025-06-30",
+   "fromPriorClose": 512.22,
+   "toLastClose": 609.52,
+   "ret": 0.19
+  }
+ },
+ "sip_cov85": {
+  "random_0.0005": {
+   "draws": 1000,
+   "controlMeanR": -0.1367,
+   "control95": [
+    -0.3707,
+    0.0988
+   ],
+   "actualMeanR": 0.0631,
+   "p": 0.048
+  },
+  "spyShort_0.0005": {
+   "trades": 104,
+   "spyShortMeanR": -0.0344,
+   "P1MeanR": 0.0631
+  },
+  "random_0.0010": {
+   "draws": 1000,
+   "controlMeanR": -0.2685,
+   "control95": [
+    -0.5051,
+    -0.0405
+   ],
+   "actualMeanR": -0.0233,
+   "p": 0.019
+  },
+  "spyShort_0.0010": {
+   "trades": 102,
+   "spyShortMeanR": -0.0264,
+   "P1MeanR": -0.0233
+  },
+  "random_0.0015": {
+   "draws": 1000,
+   "controlMeanR": -0.3845,
+   "control95": [
+    -0.5902,
+    -0.17
+   ],
+   "actualMeanR": -0.1522,
+   "p": 0.018
+  },
+  "spyShort_0.0015": {
+   "trades": 101,
+   "spyShortMeanR": -0.0303,
+   "P1MeanR": -0.1522
+  },
+  "spyBuyHold": {
+   "firstSession": "2024-06-03",
+   "lastSession": "2025-06-30",
+   "fromPriorClose": 512.22,
+   "toLastClose": 609.62,
+   "ret": 0.1902
+  }
+ },
+ "iex_cov0": {
+  "random_0.0005": {
+   "draws": 1000,
+   "controlMeanR": -0.1117,
+   "control95": [
+    -0.4228,
+    0.2245
+   ],
+   "actualMeanR": -0.2576,
+   "p": 0.823
+  },
+  "spyShort_0.0005": {
+   "trades": 64,
+   "spyShortMeanR": -0.0443,
+   "P1MeanR": -0.2576
+  },
+  "random_0.0010": {
+   "draws": 1000,
+   "controlMeanR": -0.2446,
+   "control95": [
+    -0.5717,
+    0.0705
+   ],
+   "actualMeanR": -0.4123,
+   "p": 0.847
+  },
+  "spyShort_0.0010": {
+   "trades": 63,
+   "spyShortMeanR": -0.0302,
+   "P1MeanR": -0.4123
+  },
+  "random_0.0015": {
+   "draws": 1000,
+   "controlMeanR": -0.3922,
+   "control95": [
+    -0.6895,
+    -0.0884
+   ],
+   "actualMeanR": -0.5383,
+   "p": 0.829
+  },
+  "spyShort_0.0015": {
+   "trades": 63,
+   "spyShortMeanR": -0.0684,
+   "P1MeanR": -0.5383
+  },
+  "spyBuyHold": {
+   "firstSession": "2024-06-03",
+   "lastSession": "2025-06-30",
+   "fromPriorClose": 512.22,
+   "toLastClose": 609.52,
+   "ret": 0.19
+  }
+ }
+}

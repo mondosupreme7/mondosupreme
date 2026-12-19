@@ -10,7 +10,7 @@ A ranked queue of testable trading hypotheses for the simulated paper-trading ch
 
 | rank | date | hypothesis | source | status |
 | --- | --- | --- | --- | --- |
-| 1 | 2026-12-15 | On VWAP-rejection shorts, moving the stop to breakeven at +1R lowers expectancy versus keeping the original stop until 2R or the 3:55 PM ET flatten (seen live: RLAY 12/15 hit +1R then stopped at breakeven for 0.0R). | Stock Trader | untested |
+| 1 | 2026-12-15 | On VWAP-rejection shorts, moving the stop to breakeven at +1R lowers expectancy versus keeping the original stop until 2R or the 3:55 PM ET flatten (seen live: RLAY 12/15 hit +1R then stopped at breakeven for 0.0R). | Stock Trader | **FAIL** at the dev screen (Sat 2026-12-19): P1 (no breakeven) dev 59 trades, -0.669R at 0.10%/side; removing breakeven was slightly worse than keeping it on dev. Report: `paper-trading/practice/backtests/vwap-rejection-breakeven/REPORT.md` |
 
 ## Tested
 
