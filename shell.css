@@ -55,7 +55,7 @@ body{padding-top:calc(var(--nav-h) + var(--safe-top));padding-bottom:28px;scroll
   position:fixed;inset:auto 12px auto auto;top:calc(var(--nav-h) + (env(safe-area-inset-top, 0px) / var(--page-scale, 1)) + 8px);z-index:90;margin:0;
   width:min(720px,calc((100vw / var(--page-scale, 1)) - 24px));
   container-type:inline-size;
-  max-height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h, 64px) - (env(safe-area-inset-top, 0px) / var(--page-scale, 1)) - (env(safe-area-inset-bottom, 0px) / var(--page-scale, 1)) - 16px);
+  max-height:calc(100% - var(--nav-h, 64px) - (env(safe-area-inset-top, 0px) / var(--page-scale, 1)) - (env(safe-area-inset-bottom, 0px) / var(--page-scale, 1)) - 16px);
   overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   touch-action:pan-y;
   background:var(--surface, #fff);color:var(--ink, #0f172a);border:1px solid var(--line, #e2e8f0);border-radius:16px;
@@ -239,7 +239,7 @@ body.is-playing .crt{height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h) 
   body.is-playing,body.wordle-page{padding-bottom:0 !important;--dock-h:0px}
   .studio-drawer{
     inset:auto 8px var(--dock-h, 0px) 8px;top:auto;right:8px;left:8px;width:auto;max-width:none;margin:0;
-    max-height:calc((100dvh / var(--page-scale, 1)) - var(--nav-h, 48px) - var(--dock-h, 0px) - (env(safe-area-inset-top, 0px) / var(--page-scale, 1)));
+    max-height:calc(100% - var(--nav-h, 48px) - var(--dock-h, 0px) - (env(safe-area-inset-top, 0px) / var(--page-scale, 1)));
     border-radius:20px 20px 0 0;
     padding:8px max(12px, (env(safe-area-inset-right, 0px) / var(--page-scale, 1))) calc(12px + (env(safe-area-inset-bottom, 0px) / var(--page-scale, 1))) max(12px, (env(safe-area-inset-left, 0px) / var(--page-scale, 1)));
     box-shadow:var(--shadow-3, 0 24px 48px -12px rgb(15 23 42 / .3))
@@ -340,14 +340,15 @@ html[data-theme="retro"] .stocks-tabs a.stocks-tab{color:#000080 !important}
 html[data-theme="retro"] .stocks-tabs a.stocks-tab[aria-current="page"]{color:#111827 !important}
 .app-label{font-size:clamp(10px, 2.9vw, 12px)}
 .nav-apps{display:none}
-dialog{max-width:calc((100vw / var(--page-scale, 1)) - 16px);max-height:calc((100dvh / var(--page-scale, 1)) - 16px);box-sizing:border-box}
+dialog{max-width:calc((100vw / var(--page-scale, 1)) - 16px);max-height:calc(100% - 16px);overflow:auto;box-sizing:border-box}
 .shell-find{width:min(520px,calc((100vw / var(--page-scale, 1)) - 16px));background:#c0c0c0;color:#111827;border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;padding:10px}
 .shell-find h2{margin:0 36px 8px 0;font:700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827}
 .shell-find p{margin:0 0 8px}
 .shell-find .shell-x{float:right}
 .shell-find label{display:block;font:700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif}
 .shell-find input,.shell-find textarea,.shell-find select{width:100%;box-sizing:border-box;margin:4px 0 8px}
-.shell-results{max-height:min((50dvh / var(--page-scale, 1)),420px);overflow:auto;clear:both}
+#shellFind[open]{display:flex;flex-direction:column;overflow:hidden}
+.shell-results{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;clear:both}
 .shell-hit{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;margin:0 0 4px;background:transparent;color:inherit;text-align:left;text-decoration:none}
 .shell-hit b{font-size:16px}
 .shell-kind{font:700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827}
