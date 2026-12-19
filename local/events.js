@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var TOWNS = ['All', 'Cocoa', 'Cocoa Beach', 'Merritt Island', 'Port Canaveral', 'Titusville', 'Melbourne', 'Viera', 'Rockledge'];
+  var TOWNS = ['All', 'Cocoa', 'Port St. John', 'Cocoa Beach', 'Merritt Island', 'Port Canaveral', 'Titusville', 'Melbourne', 'Viera', 'Rockledge'];
   var CATS = ['All', 'Launches', 'Music', 'Food & Markets', 'Family', 'Outdoors', 'Arts', 'Sports', 'Cruise'];
   var WHEN = ['Today', 'This Weekend', 'Next 7 days'];
   var CACHE = 'mondosupreme.local.ll2.v1';
