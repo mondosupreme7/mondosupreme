@@ -55,6 +55,8 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Refresh quotes
+        id: refresh
+        continue-on-error: true
         env:
           STOCKS_QUOTES: "1"
           STOCKS_FORCE: ${{ github.event_name != 'schedule' && github.event.inputs.respect_hours != 'true' && '1' || '0' }}
@@ -65,10 +67,18 @@ jobs:
 
       - name: Commit snapshot
         id: commit
+        if: always()
+        env:
+          DATA_OUTCOME: ${{ steps.refresh.outcome }}
         run: |
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
-          git add stocks/oversold.json stocks/picks-history.json
+          if [ "$DATA_OUTCOME" = "failure" ]; then
+            # Stale mark lives on stocks/oversold.json. Do not add picks-history.
+            git add stocks/oversold.json stocks/config-drift.json stocks/config-drift.md
+          else
+            git add stocks/oversold.json stocks/picks-history.json stocks/config-drift.json stocks/config-drift.md
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Quotes unchanged."
@@ -78,3 +88,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Fail when the quote refresh published nothing new
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

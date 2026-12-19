@@ -92,6 +92,8 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Settle the paper book
+        id: settle
+        continue-on-error: true
         run: python3 scripts/paper_settlement.py
 
       - name: Write the daily paper scorecard
@@ -102,12 +104,20 @@ jobs:
 
       - name: Commit ledger
         id: commit
+        if: always()
+        env:
+          DATA_OUTCOME: ${{ steps.settle.outcome }}
         run: |
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
-          git add stocks/paper/ledger.json stocks/buys.json
-          if [ -f stocks/scorecard.json ]; then
-            git add stocks/scorecard.json
+          if [ "$DATA_OUTCOME" = "failure" ]; then
+            # Stale mark lives on stocks/paper/ledger.json. Do not add buys or the scorecard.
+            git add stocks/paper/ledger.json stocks/config-drift.json stocks/config-drift.md
+          else
+            git add stocks/paper/ledger.json stocks/buys.json stocks/config-drift.json stocks/config-drift.md
+            if [ -f stocks/scorecard.json ]; then
+              git add stocks/scorecard.json
+            fi
           fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -118,3 +128,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Fail when settlement published nothing new
+        if: steps.settle.outcome == 'failure'
+        run: exit 1

@@ -810,9 +810,15 @@ class DayTradeWorkflowTest(unittest.TestCase):
         self.assertIn("DT_STEP: ${{ github.event.inputs.step || 'auto' }}", text)
         self.assertIn("DT_REVIEW_DATE: ${{ github.event.inputs.review_date || '' }}", text)
         self.assertIn(
-            "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json",
+            "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json stocks/config-drift.json stocks/config-drift.md",
             text,
         )
+        self.assertIn(
+            "git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/config-drift.json stocks/config-drift.md",
+            text,
+        )
+        self.assertIn("stocktwits_snapshot.py || true", text)
+        self.assertIn("git add stocks/day-trade/stocktwits", text)
         self.assertIn("git add stocks/day-trade/shadow.json", text)
         self.assertIn("[ -f stocks/day-trade/shadow.json ]", text)
         self.assertIn("premarket_plan.py --archive-written", text)

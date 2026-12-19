@@ -319,9 +319,9 @@ class BuyFeedTests(unittest.TestCase):
 
     def test_workflows_commit_the_feed_outside_the_rerun_marker(self):
         expected = {
-            "paper-settlement.yml": "git add stocks/paper/ledger.json stocks/buys.json",
-            "crypto-refresh.yml": "git add stocks/crypto.json stocks/buys.json",
-            "day-trade.yml": "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json",
+            "paper-settlement.yml": "git add stocks/paper/ledger.json stocks/buys.json stocks/config-drift.json stocks/config-drift.md",
+            "crypto-refresh.yml": "git add stocks/crypto.json stocks/buys.json stocks/config-drift.json stocks/config-drift.md",
+            "day-trade.yml": "git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json stocks/config-drift.json stocks/config-drift.md",
         }
         for name, line in expected.items():
             text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")

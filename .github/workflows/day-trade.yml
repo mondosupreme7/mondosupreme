@@ -119,6 +119,8 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Run the paper book
+        id: book
+        continue-on-error: true
         env:
           # A dispatch run may name a step. Schedule and push have no input, so this stays auto.
           # review_date is empty except on a manual dispatch. It grades stored trades and does not place one.
@@ -136,18 +138,26 @@ jobs:
 
       - name: Commit the book
         id: commit
+        if: always()
+        env:
+          DATA_OUTCOME: ${{ steps.book.outcome }}
         run: |
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
-          git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json
-          if [ -d stocks/day-trade/stocktwits ]; then
-            git add stocks/day-trade/stocktwits
-          fi
-          if [ -f stocks/day-trade/shadow.json ]; then
-            git add stocks/day-trade/shadow.json
-          fi
-          if [ -d paper-trading/watchlists ] && find paper-trading/watchlists -name '*.json' -print -quit | grep -q .; then
-            git add paper-trading/watchlists
+          if [ "$DATA_OUTCOME" = "failure" ]; then
+            # Stale marks live on book.json and engine/ledger.json. Do not add the rest of the engine tree.
+            git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/config-drift.json stocks/config-drift.md
+          else
+            git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json stocks/config-drift.json stocks/config-drift.md
+            if [ -d stocks/day-trade/stocktwits ]; then
+              git add stocks/day-trade/stocktwits
+            fi
+            if [ -f stocks/day-trade/shadow.json ]; then
+              git add stocks/day-trade/shadow.json
+            fi
+            if [ -d paper-trading/watchlists ] && find paper-trading/watchlists -name '*.json' -print -quit | grep -q .; then
+              git add paper-trading/watchlists
+            fi
           fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -177,6 +187,10 @@ jobs:
         id: upload
         if: steps.pages.outcome == 'success'
         run: echo "uploaded=true" >> "$GITHUB_OUTPUT"
+
+      - name: Fail when the paper book published nothing new
+        if: steps.book.outcome == 'failure'
+        run: exit 1
 
   deploy:
     needs: trade
