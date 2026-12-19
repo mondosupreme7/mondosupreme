@@ -202,7 +202,53 @@ class StocktwitsSnapshotTests(unittest.TestCase):
             archive_watchlist=archive,
         )
         self.assertEqual(tickers[0], "SPY")
-        self.assertEqual(tickers, ["SPY", "NKE", "MU", "DRI", "COIN", "AAPL"])
+        for ticker in S.BASKET:
+            self.assertIn(ticker, tickers)
+        self.assertEqual(tickers.count("AAPL"), 1)
+        self.assertEqual(tickers.count("MU"), 1)
+        self.assertIn("NKE", tickers)
+        self.assertIn("DRI", tickers)
+        self.assertIn("COIN", tickers)
+        self.assertEqual(len(tickers), len(set(tickers)))
+
+    def test_basket_always_present_and_deduped_with_nightly_candidates(self):
+        ideas = {"candidates": [{"ticker": "SPY"}, {"ticker": "AAPL"}, {"ticker": "nke"}, {"ticker": "BRK.B"}]}
+        tickers = S.collect_tickers(
+            extra=["QQQ", "spy"],
+            ideas=ideas,
+            engine_watchlist={"names": [{"symbol": "JPM"}, {"symbol": "MU"}]},
+            archive_watchlist={},
+        )
+        self.assertEqual(list(S.BASKET), [
+            "SPY", "QQQ", "IWM",
+            "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY",
+            "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "AVGO", "TSLA", "BRK.B", "JPM",
+        ])
+        self.assertEqual(tickers[: len(S.BASKET)], list(S.BASKET))
+        for ticker in S.BASKET:
+            self.assertEqual(tickers.count(ticker), 1)
+        self.assertEqual(tickers.count("NKE"), 1)
+        self.assertEqual(tickers.count("MU"), 1)
+        self.assertEqual(len(tickers), len(set(tickers)))
+        empty = S.collect_tickers(ideas={}, engine_watchlist={}, archive_watchlist={})
+        self.assertEqual(empty, list(S.BASKET))
+
+    def test_min_max_created_at_with_mixed_timestamp_formats(self):
+        # String order would pick the wrong ends: 19:00-05:00 is 00:00Z the next day,
+        # and 18:00-05:00 is 23:00Z, later than 22:00Z.
+        payload = _stream(
+            [
+                _message("2026-12-18T23:00:00Z", {"basic": "Bullish"}),
+                _message("2026-12-18T19:00:00-05:00", None),
+                _message("2026-12-18T22:00:00+00:00", {"basic": "Bearish"}),
+                _message("2026-12-18T18:00:00-05:00"),
+            ]
+        )
+        row = S.summarize_stream("SPY", payload, "2026-12-18T23:05:00Z")
+        self.assertEqual(row["newestPost"], "2026-12-19T00:00:00Z")
+        self.assertEqual(row["oldestPost"], "2026-12-18T22:00:00Z")
+        self.assertTrue(row["newestPost"].endswith("Z"))
+        self.assertTrue(row["oldestPost"].endswith("Z"))
 
 
 if __name__ == "__main__":

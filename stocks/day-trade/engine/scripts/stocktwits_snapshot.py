@@ -47,6 +47,12 @@ SLEEP_SEC = 1.1
 DATE_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
 TICKER_RE = re.compile(r"^[A-Z][A-Z0-9.\-]{0,14}$")
 ENV_TICKERS = "STOCKTWITS_TICKERS"
+# Fixed as of 2026-12-18. Changes need a new dated note.
+BASKET = (
+    "SPY", "QQQ", "IWM",
+    "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY",
+    "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "AVGO", "TSLA", "BRK.B", "JPM",
+)
 
 
 class SnapshotError(RuntimeError):
@@ -246,7 +252,7 @@ def collect_tickers(extra=None, ideas=None, engine_watchlist=None, archive_watch
             if ticker not in seen:
                 seen.append(ticker)
 
-    add_many(["SPY"])
+    add_many(BASKET)
     if ideas is None:
         ideas = load_newest_ideas()
     add_many(tickers_from_ideas(ideas) if ideas else [])
@@ -261,6 +267,29 @@ def collect_tickers(extra=None, ideas=None, engine_watchlist=None, archive_watch
     env_extra = os.environ.get(ENV_TICKERS, "")
     add_many(parse_extra_tickers([env_extra]))
     return seen
+
+
+def parse_created_at(value):
+    """Parse a StockTwits created_at stamp. Trailing Z is UTC."""
+    if not isinstance(value, str) or not value.strip():
+        raise SnapshotError("missing created_at")
+    text = value.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        stamp = datetime.fromisoformat(text)
+    except ValueError:
+        raise SnapshotError("bad created_at") from None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc)
+
+
+def format_created_at(stamp):
+    utc = stamp.astimezone(timezone.utc)
+    if utc.microsecond:
+        return utc.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    return utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _sentiment_basic(message):
@@ -295,10 +324,7 @@ def summarize_stream(ticker, payload, fetched_at):
     for message in messages:
         if not isinstance(message, dict):
             raise SnapshotError("bad message")
-        created_at = message.get("created_at")
-        if not isinstance(created_at, str) or not created_at.strip():
-            raise SnapshotError("missing created_at")
-        created.append(created_at.strip())
+        created.append(parse_created_at(message.get("created_at")))
         basic = _sentiment_basic(message)
         if basic is None:
             untagged += 1
@@ -318,8 +344,8 @@ def summarize_stream(ticker, payload, fetched_at):
         "bullish": bullish,
         "bearish": bearish,
         "untagged": untagged,
-        "newestPost": max(created),
-        "oldestPost": min(created),
+        "newestPost": format_created_at(max(created)),
+        "oldestPost": format_created_at(min(created)),
         "watchlistCount": watchlist_count,
     }
 
@@ -392,7 +418,7 @@ def run(argv=None, opener=None, sleeper=None, clock=None, now=None):
     parser.add_argument(
         "--skip-watchlists",
         action="store_true",
-        help="Snapshot only SPY plus extra tickers (tests)",
+        help="Snapshot only the fixed basket plus extra tickers (tests)",
     )
     args = parser.parse_args(argv)
 
