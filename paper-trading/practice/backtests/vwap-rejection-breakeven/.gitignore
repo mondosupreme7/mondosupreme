@@ -1,0 +1,6 @@
+scratch/
+data/
+results/
+__pycache__/
+*_trades.csv
+equity_*.csv
