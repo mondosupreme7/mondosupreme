@@ -39,6 +39,7 @@ import os
 import random
 import re
 import socket
+import sys
 import threading
 import time
 import urllib.error
@@ -52,6 +53,9 @@ from pathlib import Path
 
 socket.setdefaulttimeout(20)
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 OUT_PATH = ROOT / "stocks" / "oversold.json"
 UNIVERSE_PATH = ROOT / "scripts" / "universe.json"
 
