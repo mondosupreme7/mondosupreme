@@ -1,0 +1,68 @@
+{
+ "window": "dev",
+ "signals": "2005-01-01..2015-12-31",
+ "source": "Yahoo Finance v8 chart API daily (split-adjusted OHLC + adjclose, split events)",
+ "symbols_in_universe": 6898,
+ "symbols_with_dev_data": 3051,
+ "inactive_symbols_in_universe": 1190,
+ "inactive_symbols_with_dev_data": 21,
+ "n": 20333,
+ "exp_r_0.05": 0.023,
+ "exp_r_0.10": 0.0029,
+ "exp_r_0.15": -0.0173,
+ "win_rate_010": 0.563,
+ "symbols_traded": 652,
+ "reasons": {
+  "mean": 10968,
+  "stop": 5394,
+  "time": 3029,
+  "stop_gap": 942
+ },
+ "by_year_010": {
+  "2005": [
+   878,
+   0.067
+  ],
+  "2006": [
+   939,
+   0.0309
+  ],
+  "2007": [
+   1602,
+   -0.0237
+  ],
+  "2008": [
+   3037,
+   -0.2012
+  ],
+  "2009": [
+   1116,
+   0.1097
+  ],
+  "2010": [
+   1598,
+   0.0235
+  ],
+  "2011": [
+   2446,
+   -0.0362
+  ],
+  "2012": [
+   1688,
+   0.0759
+  ],
+  "2013": [
+   1582,
+   0.1759
+  ],
+  "2014": [
+   2559,
+   0.0087
+  ],
+  "2015": [
+   2888,
+   0.0414
+  ]
+ },
+ "screen": "FAIL"
+}
