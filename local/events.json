@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:45:28Z",
+ "updated": "2026-12-19T12:15:35Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -85,20 +85,6 @@
    "kind": "cruise"
   },
   {
-   "id": "6ab709591beb009e",
-   "title": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-   "start": "2026-12-19T08:53:00Z",
-   "end": "2026-12-19T11:18:00Z",
-   "town": "Port Canaveral",
-   "venue": "Space Launch Complex 40",
-   "category": "Launches",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
-   "description": "Go for Launch \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
-   "source": "Launch Library 2",
-   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
-   "kind": "launch"
-  },
-  {
    "id": "91f661b2830f9fbb",
    "title": "Disney Treasure in port",
    "start": "2026-12-19T11:00:00Z",
@@ -139,6 +125,20 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "e8a466fe3501fb7d",
+   "title": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+   "start": "2026-12-19T11:18:00Z",
+   "end": "2026-12-19T12:18:00Z",
+   "town": "Port Canaveral",
+   "venue": "Space Launch Complex 40",
+   "category": "Launches",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+   "description": "Launch in Flight \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
+   "source": "Launch Library 2",
+   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+   "kind": "launch"
   },
   {
    "id": "d3fb60fa060fe03a",
