@@ -370,7 +370,10 @@
       line.appendChild(change);
     }
     var link = line.closest('a');
-    if (link) link.setAttribute('aria-label', 'Top stock. ' + line.textContent);
+    if (link) {
+      link.setAttribute('aria-busy', 'false');
+      link.removeAttribute('aria-label');
+    }
   }
   function loadStock() {
     text('homeStockLine', 'Loading the screener', 'feed-pending');
