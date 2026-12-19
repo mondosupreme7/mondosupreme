@@ -1,0 +1,313 @@
+{
+ "study": "SPY turn of the month - dev screen",
+ "paper_only": true,
+ "sources": {
+  "prices": "Yahoo Finance v8 chart API adjclose, downloaded with period2=2016-01-01",
+  "test_window_loaded": false,
+  "tbills": "Yahoo ^IRX (FRED DTB3 unreachable)",
+  "alpaca_sip": "not used (screen only)"
+ },
+ "data_range": [
+  "1993-01-29",
+  "2015-12-31"
+ ],
+ "R_definition": "SD of all rolling 4-session SPY adjclose returns",
+ "R_pct": {
+  "1993-2015": 2.189279692863261,
+  "dev_2006-2015": 2.3334130954095516,
+  "brief_post2005": 2.207
+ },
+ "costs_per_side": {
+  "0.05pct": 0.0005,
+  "0.10pct": 0.001
+ },
+ "seed": 20261218,
+ "counts": {
+  "pre2005_exits": 154,
+  "dev_2006_2015_exits": 120,
+  "first_dev_exit": "2006-01-05",
+  "last_dev_exit": "2015-12-03"
+ },
+ "P0_dev": {
+  "n": 120,
+  "gross_mean_pct": 0.16901405651412182,
+  "net_mean_pct_0.05pct": 0.06889510193490832,
+  "net_mean_R_0.05pct": 0.02952546296686319,
+  "ci95_pct_0.05pct": [
+   -0.3074121831630006,
+   0.4468911159273491
+  ],
+  "ci95_R_0.05pct": [
+   -0.13174357500939834,
+   0.1915182171585921
+  ],
+  "median_net_pct_0.05pct": 0.028792339211147766,
+  "win_rate_0.05pct": 0.5166666666666667,
+  "quarters_positive_0.05pct": "18/40",
+  "net_mean_pct_0.10pct": -0.031123833708672038,
+  "net_mean_R_0.10pct": -0.013338329921050393,
+  "ci95_pct_0.10pct": [
+   -0.4026325492903787,
+   0.3465968710651529
+  ],
+  "ci95_R_0.10pct": [
+   -0.1725509084021448,
+   0.14853643863874844
+  ],
+  "median_net_pct_0.10pct": -0.07118651369103501,
+  "win_rate_0.10pct": 0.49166666666666664,
+  "quarters_positive_0.10pct": "17/40"
+ },
+ "P0_pre2005_descriptive": {
+  "n": 154,
+  "gross_mean_pct": 0.4522946312420141,
+  "net_mean_pct_0.05pct": 0.3518925376575765,
+  "net_mean_R_0.05pct": 0.16073439077003082,
+  "ci95_pct_0.05pct": [
+   -0.0018391242238947247,
+   0.6976493401638353
+  ],
+  "ci95_R_0.05pct": [
+   -0.0008400590522490146,
+   0.31866615418672745
+  ],
+  "median_net_pct_0.05pct": 0.5410962680978959,
+  "win_rate_0.05pct": 0.5844155844155844,
+  "quarters_positive_0.05pct": "33/52",
+  "net_mean_pct_0.10pct": 0.2515907458649179,
+  "net_mean_R_0.10pct": 0.11491941695940805,
+  "ci95_pct_0.10pct": [
+   -0.1048599610386752,
+   0.5951660846972512
+  ],
+  "ci95_R_0.10pct": [
+   -0.0478970144292224,
+   0.2718547505087667
+  ],
+  "median_net_pct_0.10pct": 0.4406053670348742,
+  "win_rate_0.10pct": 0.577922077922078,
+  "quarters_positive_0.10pct": "33/52"
+ },
+ "control_random_windows_dev_0.10pct": {
+  "draws": 1000,
+  "control_mean_of_draw_means_pct": -0.0672644221831632,
+  "control_p5_p95_pct": [
+   -0.37960908454695586,
+   0.2304268917838207
+  ],
+  "p0_mean_pct": -0.031123833708672038,
+  "p_value": 0.432
+ },
+ "control_random_windows_dev_0.05pct": {
+  "draws": 1000,
+  "control_mean_of_draw_means_pct": 0.02699376236717191,
+  "control_p5_p95_pct": [
+   -0.27998874646930294,
+   0.3465790142726259
+  ],
+  "p0_mean_pct": 0.06889510193490832,
+  "p_value": 0.406
+ },
+ "control_ordinary_days_dev": {
+  "in_window_daily_mean_pct": 0.044087402083466766,
+  "out_window_daily_mean_pct": 0.033929886919899094,
+  "diff_pct_per_day": 0.010157515163567674,
+  "diff_ci95_pct": [
+   -0.08724550102148408,
+   0.10260813623790924
+  ],
+  "n_in_days": 480,
+  "n_out_days": 2058
+ },
+ "halves_vs_bh_dev_0.10pct": [
+  {
+   "from": "2005-12-29",
+   "to": "2010-12-03",
+   "n": 60,
+   "tom_total_ret_pct": -2.9864144307638174,
+   "tom_ann_pct": -0.6133376440492055,
+   "spy_bh_total_ret_pct": 8.212998500586366,
+   "spy_bh_ann_pct": 1.614542906641292
+  },
+  {
+   "from": "2010-12-30",
+   "to": "2015-12-03",
+   "n": 60,
+   "tom_total_ret_pct": -3.308824816853395,
+   "tom_ann_pct": -0.6808262972089141,
+   "spy_bh_total_ret_pct": 80.12020313193551,
+   "spy_bh_ann_pct": 12.69034331236034
+  }
+ ],
+ "portfolio_dev_0.10pct_descriptive": {
+  "tom_plus_tbills": {
+   "cagr_pct": 0.08481773067801068,
+   "max_dd_pct": -19.018933666275363
+  },
+  "spy_buy_hold": {
+   "cagr_pct": 7.052565353454909,
+   "max_dd_pct": -55.18944098970498
+  },
+  "exposure_share": 0.18911402463249902
+ },
+ "P1_santa_dev_descriptive_untestable": {
+  "n": 10,
+  "gross_mean_pct": 0.9966717842624118,
+  "net_mean_pct_0.05pct": 0.8957255855775049,
+  "net_mean_R_0.05pct": 0.38386927172888374,
+  "ci95_pct_0.05pct": [
+   -0.6724301018792138,
+   2.7072221997892085
+  ],
+  "ci95_R_0.05pct": [
+   -0.2881744784933555,
+   1.16019842569455
+  ],
+  "median_net_pct_0.05pct": 0.6893536427284297,
+  "win_rate_0.05pct": 0.7,
+  "quarters_positive_0.05pct": "7/37",
+  "net_mean_pct_0.10pct": 0.794880232245917,
+  "net_mean_R_0.10pct": 0.34065131193857584,
+  "ci95_pct_0.10pct": [
+   -0.7732856943319657,
+   2.6870808288144774
+  ],
+  "ci95_R_0.10pct": [
+   -0.3313968263284481,
+   1.1515667046270912
+  ],
+  "median_net_pct_0.10pct": 0.5887145583083675,
+  "win_rate_0.10pct": 0.6,
+  "quarters_positive_0.10pct": "6/37"
+ },
+ "P2_tom_santa_dev": {
+  "n": 120,
+  "gross_mean_pct": 0.18574307433572892,
+  "net_mean_pct_0.05pct": 0.08560739909902267,
+  "net_mean_R_0.05pct": 0.03668763120745116,
+  "ci95_pct_0.05pct": [
+   -0.3045841298558589,
+   0.485551325372344
+  ],
+  "ci95_R_0.05pct": [
+   -0.1305315935935465,
+   0.20808631198974306
+  ],
+  "median_net_pct_0.05pct": 0.028792339211147766,
+  "win_rate_0.05pct": 0.5166666666666667,
+  "quarters_positive_0.05pct": "19/40",
+  "net_mean_pct_0.10pct": -0.014428240498097118,
+  "net_mean_R_0.10pct": -0.006183320272986095,
+  "ci95_pct_0.10pct": [
+   -0.3953568353543339,
+   0.3754538572911474
+  ],
+  "ci95_R_0.10pct": [
+   -0.16943285187355236,
+   0.16090329570437642
+  ],
+  "median_net_pct_0.10pct": -0.07118651369103501,
+  "win_rate_0.10pct": 0.49166666666666664,
+  "quarters_positive_0.10pct": "18/40"
+ },
+ "P3_window_m1_to_p2_dev": {
+  "n": 120,
+  "gross_mean_pct": 0.1297802752537682,
+  "net_mean_pct_0.05pct": 0.029700534848727814,
+  "net_mean_R_0.05pct": 0.01272836554622785,
+  "ci95_pct_0.05pct": [
+   -0.32629860357351637,
+   0.3950092090606335
+  ],
+  "ci95_R_0.05pct": [
+   -0.13983747850538472,
+   0.16928387426886496
+  ],
+  "median_net_pct_0.05pct": 0.062368417163416456,
+  "win_rate_0.05pct": 0.525,
+  "quarters_positive_0.05pct": "19/40",
+  "net_mean_pct_0.10pct": -0.07027922579567913,
+  "net_mean_R_0.10pct": -0.030118638630226766,
+  "ci95_pct_0.10pct": [
+   -0.4414892590110406,
+   0.29547765762977074
+  ],
+  "ci95_R_0.10pct": [
+   -0.18920321475848756,
+   0.12662895318923786
+  ],
+  "median_net_pct_0.10pct": -0.037643995053848744,
+  "win_rate_0.10pct": 0.48333333333333334,
+  "quarters_positive_0.10pct": "16/40"
+ },
+ "P4_QQQ_dev": {
+  "n": 120,
+  "gross_mean_pct": 0.2186835292691295,
+  "net_mean_pct_0.05pct": 0.11851493003948675,
+  "net_mean_R_0.05pct": 0.05079037666868218,
+  "ci95_pct_0.05pct": [
+   -0.3156014711934361,
+   0.5535983269297291
+  ],
+  "ci95_R_0.05pct": [
+   -0.1352531499091647,
+   0.23724831579063527
+  ],
+  "median_net_pct_0.05pct": 0.046188755186171715,
+  "win_rate_0.05pct": 0.5166666666666667,
+  "quarters_positive_0.05pct": "19/40",
+  "net_mean_pct_0.10pct": 0.018446399340530013,
+  "net_mean_R_0.10pct": 0.007905329483587378,
+  "ci95_pct_0.10pct": [
+   -0.4050142861146807,
+   0.44827431087572506
+  ],
+  "ci95_R_0.10pct": [
+   -0.17357161786374314,
+   0.19211099473025187
+  ],
+  "median_net_pct_0.10pct": -0.05380748544682179,
+  "win_rate_0.10pct": 0.49166666666666664,
+  "quarters_positive_0.10pct": "18/40"
+ },
+ "P4_IWM_dev": {
+  "n": 120,
+  "gross_mean_pct": 0.07569951280251813,
+  "net_mean_pct_0.05pct": -0.024326173866937677,
+  "net_mean_R_0.05pct": -0.010425146715253195,
+  "ci95_pct_0.05pct": [
+   -0.5335620144644846,
+   0.48930677428872726
+  ],
+  "ci95_R_0.05pct": [
+   -0.22866161825959747,
+   0.20969573508065276
+  ],
+  "median_net_pct_0.05pct": 0.20616385445417773,
+  "win_rate_0.05pct": 0.5166666666666667,
+  "quarters_positive_0.05pct": "16/40",
+  "net_mean_pct_0.10pct": -0.1242519347754962,
+  "net_mean_R_0.10pct": -0.053249008938851435,
+  "ci95_pct_0.10pct": [
+   -0.6257342718410921,
+   0.39068559494852134
+  ],
+  "ci95_R_0.10pct": [
+   -0.2681626639843922,
+   0.16743096013179343
+  ],
+  "median_net_pct_0.10pct": 0.10600771858958469,
+  "win_rate_0.10pct": 0.5083333333333333,
+  "quarters_positive_0.10pct": "16/40"
+ },
+ "screen_verdict": {
+  "P0_dev_net_R_at_0.10pct": -0.013338329921050393,
+  "stop": true,
+  "reasons": [
+   "net mean -0.013R <= +0.05R screen floor",
+   "net mean within its 95% CI of 0 (brief section 1 stop rule)",
+   "not above random-window control (p=0.432) (brief section 1 stop rule)"
+  ],
+  "verdict": "FAIL at dev screen"
+ }
+}
