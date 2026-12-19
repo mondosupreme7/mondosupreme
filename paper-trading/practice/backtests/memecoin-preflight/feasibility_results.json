@@ -1,0 +1,111 @@
+{
+  "generated_utc": "2026-12-19T03:47:32.571740+00:00",
+  "study": "memecoin-preflight",
+  "post_publication_window": [
+    "2026-11-05",
+    "2026-12-18"
+  ],
+  "independent_tally": {
+    "source": "https://pumpdata.fun/stats/{YYYY-MM-DD}.json",
+    "window_days_available": 43,
+    "window_range": [
+      "2026-11-05",
+      "2026-12-17"
+    ],
+    "sampled_days": [
+      {
+        "day": "2026-12-17",
+        "launched": 52661,
+        "graduated": 925,
+        "trades_curve": 5053748,
+        "trades_pool": 7650442
+      },
+      {
+        "day": "2026-12-07",
+        "launched": 43184,
+        "graduated": 762,
+        "trades_curve": 4067174,
+        "trades_pool": 7258997
+      },
+      {
+        "day": "2026-11-26",
+        "launched": 41936,
+        "graduated": 806,
+        "trades_curve": 4371251,
+        "trades_pool": 6516384
+      },
+      {
+        "day": "2026-11-15",
+        "launched": 39114,
+        "graduated": 825,
+        "trades_curve": 4588473,
+        "trades_pool": 5157255
+      },
+      {
+        "day": "2026-11-05",
+        "launched": 43012,
+        "graduated": 827,
+        "trades_curve": 4150559,
+        "trades_pool": 8036100
+      }
+    ],
+    "mean_graduations_per_day": 829.0,
+    "implied_44d_graduations": 36476
+  },
+  "solana_public_rpc": {
+    "endpoint": "https://api.mainnet-beta.solana.com",
+    "first_available_block": 0,
+    "slot_473750000_utc": "2026-11-25T12:41:17+00:00",
+    "withdraw_auth_page1": {
+      "count": 1000,
+      "elapsed_s": 7.38,
+      "span_hours": 13.52,
+      "implied_sigs_per_day": 1776,
+      "implied_44d_sigs": 78131
+    },
+    "getTransaction_4x15_batch_probe": {
+      "ok_batches": 3,
+      "http_429_batches": 1,
+      "elapsed_s": 3.1,
+      "http_429_sample": "[ {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 0 } , {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 1 } , {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC "
+    }
+  },
+  "alternative_free_sources": {
+    "publicnode": {
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": -32001,
+          "message": "Block 473750000 cleaned up, does not exist on node. First available block: 482724497"
+        },
+        "id": 1
+      }
+    },
+    "drpc": {
+      "status": 400,
+      "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"error\":{\"message\":\"chain is not available on free plan, please upgrade to paid plan\",\"code\":35}}"
+    },
+    "ankr": {
+      "status": 403,
+      "response": "{\"error\":\"message: API key is not allowed to access blockchain, json-rpc code: -32052, rest code: 403\"}"
+    },
+    "geckoterminal_page11": {
+      "status": 401,
+      "response": "{\"errors\":[{\"status\":\"401\",\"title\":\"Your request exceeds the allowed max number for page (10). Upgrade to Analyst plan or above to enjoy unlimited page access: https://www.coingecko.com/en/api/pricing.\"}],\"meta\":{\"ref_id\":\"4e07eb7a-bcd8-4c6e-b666-3aa"
+    },
+    "aws_public_blockchain_v1_1": {
+      "status": 200,
+      "prefixes": [
+        "v1.1/",
+        "v1.1/bnb/",
+        "v1.1/cronos/",
+        "v1.1/hyperliquid/",
+        "v1.1/lighter/",
+        "v1.1/sonarx/",
+        "v1.1/stellar/",
+        "v1.1/ton/"
+      ]
+    }
+  }
+}
