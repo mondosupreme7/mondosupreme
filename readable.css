@@ -910,7 +910,7 @@ html:not([data-theme="retro"]) dialog{
   box-shadow:var(--shadow-3);
   padding:0;
   width:min(560px, calc((100vw / var(--page-scale, 1)) - 24px));
-  max-height:min((88dvh / var(--page-scale, 1)), 760px);
+  max-height:min(88%, 760px);
 }
 html:not([data-theme="retro"]) #cookMode{
   margin:0 !important;width:100% !important;max-width:none !important;height:100% !important;max-height:none !important;
@@ -938,7 +938,7 @@ html:not([data-theme="retro"]) .shell-x{
   html:not([data-theme="retro"]) dialog{
     margin:auto 0 0;width:100%;max-width:none;
     border-radius:var(--radius-xl) var(--radius-xl) 0 0;
-    padding-bottom:calc(env(safe-area-inset-bottom) / var(--page-scale, 1));max-height:calc(92svh / var(--page-scale, 1))
+    padding-bottom:calc(env(safe-area-inset-bottom) / var(--page-scale, 1));max-height:calc(100% - var(--nav-h, 48px) - var(--dock-h, 0px) - 8px)
   }
 }
 html:not([data-theme="retro"]) :is(.win h2,.clues h2,.ask-win h2,.wx-screen-title,.wx-star-top h2,.hlp-caption,.box h2,.gb-box h2,.quote-box h2,.day h2){
@@ -1018,7 +1018,7 @@ html:not([data-theme="retro"]) .cruise-tabs .btn[aria-selected="true"]{
 html:not([data-theme="retro"]) .member-dialog{
   box-sizing:border-box;
   overflow:auto;
-  max-height:calc((100svh / var(--page-scale, 1)) - var(--nav-h, 56px) - var(--dock-h, 0px) - 16px)
+  max-height:calc(100% - var(--nav-h, 56px) - var(--dock-h, 0px) - 16px)
 }
 html:not([data-theme="retro"]) .member-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1061,7 +1061,7 @@ form label.member-stay{
 }
 @media (max-width:768px){
   html:not([data-theme="retro"]) dialog.member-dialog{
-    max-height:calc((100svh / var(--page-scale, 1)) - var(--nav-h, 56px) - var(--dock-h, 72px) - 12px) !important;
+    max-height:calc(100% - var(--nav-h, 56px) - var(--dock-h, 72px) - 12px) !important;
     margin-top:calc(var(--nav-h, 56px) + 8px) !important;
     margin-bottom:calc(var(--dock-h, 72px) + 8px) !important;
     overflow:auto !important
