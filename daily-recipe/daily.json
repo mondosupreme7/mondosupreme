@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-18T17:42:41Z",
+ "fetchedAt": "2026-12-19T17:01:49Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,34 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "Pw0RmJmsDUM",
+   "title": "What Pro Bakers Know About Making Great Cookies | Techniquely with Lan Lam",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-19",
+   "thumbnail": "https://i.ytimg.com/vi/Pw0RmJmsDUM/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Pw0RmJmsDUM",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Baking is often treated as an exact science, yet the best bakers know where precision is non-negotiable and where there is room to experiment. Today, Lan Lam uses Steph Winter’s Salted Malted Chocolate Chunk Cookies (from The New Cookie) and Charles Kelsey’s Perfect Chocolate Chip Cookies to show how simple ingredient tweaks transform cookie spread, browning, and texture. Discover how swapping chocolate chips for thick or thin chopped chocolate bars changes how a cookie melts and spreads, why vanilla extract and flake salt are the best places to \"measure with your heart,\" and what actually hap"
+  },
+  {
+   "videoId": "FN_OoDRBt1M",
+   "title": "The Most Unexpected Smash Burger | Sandwich City | NYT Cooking",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-19",
+   "thumbnail": "https://i.ytimg.com/vi/FN_OoDRBt1M/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=FN_OoDRBt1M",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Vinny Milburn was determined to stay clear of his family’s venerable seafood business in Boston, the John Nagle Co., so he became an entertainment lawyer. But seafood lured him back, and, in 2014, he opened Greenpoint Fish & Lobster Co., a fish market and restaurant in Brooklyn with a focus on sustainable, mainly local, seafood. “We don’t want to be the company that sold the last fish in the ocean,” he said. There’s a zero-waste sensibility here, too, with menu items like a fish burger made from the scraps left behind after butchering a massive tuna. “I want to use as much of the fish that I c"
+  },
   {
    "videoId": "uhgox91x3O4",
    "title": "How to Build the Ultimate Tinned Fish “Sea-Cuterie” Board | America’s Test Kitchen",
@@ -43,6 +71,20 @@
    "blurb": "Watch the full video on my channel for my ultimate guide on roasting prime rib, lamb leg, and pork loin."
   },
   {
+   "videoId": "W59dJUFtSm4",
+   "title": "Roasting 101: Reverse-Sear Leg of Lamb",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-18",
+   "thumbnail": "https://i.ytimg.com/vi/W59dJUFtSm4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=W59dJUFtSm4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Roasting 101 lessons continue! This time, we're roasting the perfect reverse-sear leg of lamb. Everything from this series is available for free on my Patreon. Sign up to unlock the written recipes, guides, and more, including my ultimate guide to roasting anything:  ROASTING 101 SYLLABUS 📝 🐑 Recipe, Perfectly Roasted Leg of Lamb:  🐑 Guide to Buying and Roasting Lamb Legs:  🐖 Recipe, Reverse-Seared Pork Loin with Apple Cider Gastrique:  🐖 Guide to Buying and Roasting Pork Loin:  🐄 Recipe, Reverse-Seared Prime Rib:  🐄 Guide to Buying and Roasting Prime Rib, Part 1:  🐄 Guide to Buying and Roasti"
+  },
+  {
    "videoId": "CIDLQCoIKWQ",
    "title": "Easy Toffee Recipe",
    "channel": "Preppy Kitchen",
@@ -55,6 +97,20 @@
     "Watch the full method in the video."
    ],
    "blurb": "This rich, buttery toffee recipe has wonderful notes of deep caramel that pairs perfectly with crunchy pecans and chocolate. This easy to make candy takes less than 30 minutes and is perfect for holiday gifts and parties as well as year round snacking. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
+  {
+   "videoId": "-bX5kHr3uO4",
+   "title": "The Best Way to Store Your Favorite Bakes",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-18",
+   "thumbnail": "https://i.ytimg.com/vi/-bX5kHr3uO4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=-bX5kHr3uO4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Made more cookies than you can eat right now? Here’s how long you can keep them at their best. These are general guidelines, so check individual recipes for specific storage recommendations. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—re"
   },
   {
    "videoId": "wj0fBgyFYh4",
@@ -177,7 +233,7 @@
   },
   {
    "videoId": "q8-0OQZ9GcU",
-   "title": "Roasting 101: Reverse-Sear Prime Rib",
+   "title": "How to Roast the Perfect Prime Rib",
    "channel": "J. Kenji López-Alt",
    "handle": "JKenjiLopezAlt",
    "published": "2026-12-16",
@@ -1783,78 +1839,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "This French onion soup stuffing takes everyone’s favorite part of the soup—the cheesy, crusty, caramelized, broth-soaked bread on the top—and turns it into a holiday-inspired side dish. It’s a perfect hybrid of classic bread stuffing and the iconic top of French onion soup, and goes so well with anything. You’ll be making it well beyond the holiday season. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about French Onion Soup Stuffing, follow this link:  You can also find more of Chef John’s content on "
-  },
-  {
-   "videoId": "CMTkhyTKQ6E",
-   "title": "You're Making Turkey Sandwiches Wrong",
-   "channel": "NOT ANOTHER COOKING SHOW",
-   "handle": "notanothercookingshow",
-   "published": "2026-11-18",
-   "thumbnail": "https://i.ytimg.com/vi/CMTkhyTKQ6E/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=CMTkhyTKQ6E",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Made In is offering up to 40% off during its Black Friday/Cyber Monday Sale. Use my link and get the best deals of the year. -  The ultimate Thanksgiving leftover turkey sandwich, inspired by a classic French dip, with juicy gravy-coated turkey and all the best holiday leftovers. The biggest problem with leftover turkey sandwiches? Dry turkey. So instead of piling cold turkey between two pieces of bread, we're giving it the French dip treatment and turning Thanksgiving leftovers into something worth looking forward to. We're reheating turkey in rich homemade gravy, frying leftover mashed potat"
-  },
-  {
-   "videoId": "nFczZCaNTZw",
-   "title": "Culinary Rafting Trip in a Single Word...",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-17",
-   "thumbnail": "https://i.ytimg.com/vi/nFczZCaNTZw/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=nFczZCaNTZw",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "From my latest series, Cooking on the River!"
-  },
-  {
-   "videoId": "kzjrcouLVjI",
-   "title": "How I Make the Flakiest Apple Pie",
-   "channel": "Sip and Feast",
-   "handle": "sipandfeast",
-   "published": "2026-11-17",
-   "thumbnail": "https://i.ytimg.com/vi/kzjrcouLVjI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=kzjrcouLVjI",
-   "ingredients": [
-    "3 cups (405g) all-purpose flour",
-    "1 tablespoon (13g) granulated sugar",
-    "1 teaspoon (6g) fine sea salt",
-    "1/2 cup (113g) cold unsalted butter - cubed",
-    "3/4 cup (160g) cold lard - cubed, can also use vegetable shortening",
-    "3/4 cup (180ml) ice cold water",
-    "2 9-inch pie crusts - from above, or use storebought",
-    "9 large Granny Smith apples - peeled, cored, cut into 1/4-inch slices",
-    "1/4 cup (34g) all-purpose flour",
-    "1/2 cup (100g) granulated sugar",
-    "1/4 packed cup (55g) brown sugar (can use light or dark)",
-    "1 tablespoon (15ml) lemon juice",
-    "1 1/2 teaspoons (5g) ground cinnamon",
-    "1/4 teaspoon ground nutmeg",
-    "1 large egg - beaten"
-   ],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making a delicious homemade apple pie with the flakiest crust. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Pyrex 9.5” Pie Plate:  Pastry cutter:  Tramontina Pro 14-inch nonstick:  ThermoPro Instant Read Thermometer:  Faay Flat Edge Wooden Spoon:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  ****PRINT RECIPE WITH INSTRUCTIONS AND PROCESS SHOTS****  INGREDIENTS for the double pie crust "
-  },
-  {
-   "videoId": "8bPQEi-dxeE",
-   "title": "5 Vegetable Platters to Brighten Up Your Thanksgiving Table | Hetty Lui McKinnon | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-17",
-   "thumbnail": "https://i.ytimg.com/vi/8bPQEi-dxeE/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=8bPQEi-dxeE",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Get all 5 recipes from the video for free below! Cabbage, Apple and Date Salad With Lemon Tahini:  Roasted Butternut Squash With Pomegranate:  Roasted Brussels Sprouts With Cranberry Chutney:  Charred Green Beans With Olive-Herb Relish:  Roasted Sweet Potatoes With Spicy Green Sauce:  Less carby than traditional sides, these fresh, colorful, salad-adjacent dishes from Hetty Lui McKinnon operate a bit outside the Thanksgiving rulebook. They’re full of sharp flavor contrasts meant to brighten your turkey centerpiece and perk up your mac and cheese. 00:00 Intro 1:07 Cabbage, Apple and Date Salad "
   }
  ]
 }
