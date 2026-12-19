@@ -39,6 +39,7 @@ import os
 import random
 import re
 import socket
+import sys
 import threading
 import time
 import urllib.error
@@ -52,6 +53,9 @@ from pathlib import Path
 
 socket.setdefaulttimeout(20)
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 OUT_PATH = ROOT / "stocks" / "oversold.json"
 UNIVERSE_PATH = ROOT / "scripts" / "universe.json"
 
@@ -815,6 +819,30 @@ def request(url, user_agent):
     )
 
 
+def call_with_deadline(fn, seconds):
+    """Run fn, and fail if it has not returned by the deadline.
+
+    urllib timeouts do not always fire on a hung Nasdaq socket. The scan
+    still has to finish, so a hung fundamentals read is a miss, not a wait.
+    """
+    box = {}
+
+    def run():
+        try:
+            box["value"] = fn()
+        except Exception as error:
+            box["error"] = error
+
+    worker = threading.Thread(target=run, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    if worker.is_alive():
+        raise TimeoutError("deadline " + str(seconds) + "s")
+    if "error" in box:
+        raise box["error"]
+    return box.get("value")
+
+
 def read_url(opener, url, timeout, attempts=4, user_agent=UA):
     last = None
     current = url
@@ -1162,6 +1190,7 @@ def analyze(symbol, bars, name, exchange):
         "rewardRisk": plan["rewardRisk"],
         "yahoo": "https://finance.yahoo.com/quote/" + symbol,
         "tradingview": "https://www.tradingview.com/chart/?symbol=" + tradingview_symbol(symbol, exchange),
+        "barDate": trading_date(bars[last]["time"]) if bars[last].get("time") else None,
         "series": {"c": series_c, "u": series_u, "m": series_m, "l": series_l, "r": series_r},
     }
     finalize_swing(row)
@@ -1247,6 +1276,7 @@ def slim_thin_row(row, reason):
         "avgDollarVolume": row.get("avgDollarVolume"),
         "reason": reason,
         "swingEligible": False,
+        "barDate": row.get("barDate"),
     }
 
 
@@ -1509,7 +1539,10 @@ class NasdaqBook:
 
     def fetch(self, url):
         time.sleep(0.35)
-        payload = json.loads(read_url(self.opener, url, 25, attempts=3, user_agent=NASDAQ_UA))
+        payload = json.loads(call_with_deadline(
+            lambda: read_url(self.opener, url, 12, attempts=2, user_agent=NASDAQ_UA),
+            20,
+        ))
         data = payload.get("data")
         if not isinstance(data, dict):
             raise RuntimeError("empty nasdaq payload")
@@ -2079,12 +2112,29 @@ def meaningful_facts(facts):
     ))
 
 
+FUNDAMENTALS_BUDGET_SEC = 12 * 60
+
+
 def attach_fundamentals(rows, session, gate):
     book = NasdaqBook()
     print("Loading the Nasdaq earnings calendar.", flush=True)
-    book.load_earnings([row["symbol"] for row in rows])
+    try:
+        call_with_deadline(lambda: book.load_earnings([row["symbol"] for row in rows]), 90)
+    except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as error:
+        print("Nasdaq earnings calendar missed (" + str(error).splitlines()[0][:80] + ").", flush=True)
     filled = 0
+    started = time.monotonic()
     for index, row in enumerate(rows):
+        if time.monotonic() - started > FUNDAMENTALS_BUDGET_SEC:
+            print(
+                "Fundamentals budget reached after " + str(index) + " of " + str(len(rows))
+                + ". Remaining notes stay technical.",
+                flush=True,
+            )
+            for rest in rows[index:]:
+                if "why" not in rest:
+                    build_copy(rest, {})
+            break
         if index == 0 or (index + 1) % 8 == 0:
             print("Fundamentals " + str(index + 1) + "/" + str(len(rows)) + ".", flush=True)
         facts = {}
@@ -2093,7 +2143,7 @@ def attach_fundamentals(rows, session, gate):
             if index and index % 10 == 0:
                 time.sleep(2)
             try:
-                facts = session.quote_summary(row["symbol"])
+                facts = call_with_deadline(lambda: session.quote_summary(row["symbol"]), 20)
             except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, KeyError, ValueError) as error:
                 text = str(error).splitlines()[0]
                 if getattr(error, "code", None) == 429 or "429" in text or "blocked" in text.lower() or "crumb" in text.lower():
@@ -2104,7 +2154,7 @@ def attach_fundamentals(rows, session, gate):
                 facts = {}
         if not facts:
             try:
-                facts = book.facts(row["symbol"])
+                facts = call_with_deadline(lambda: book.facts(row["symbol"]), 25)
             except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, KeyError, ValueError) as error:
                 print("Nasdaq fundamentals missed " + row["symbol"] + " (" + str(error).splitlines()[0][:80] + ").", flush=True)
                 facts = {}
@@ -2168,7 +2218,7 @@ def regime_block(market):
     }
 
 
-def write_doc(rows, fetched_at, universe_count, priced, candidates, market=None, low_price_thin=None, low_price_thin_universe=None):
+def write_doc(rows, fetched_at, universe_count, priced, candidates, market=None, low_price_thin=None, low_price_thin_universe=None, scanned_at=None):
     rows = sorted(
         rows,
         key=lambda row: (
@@ -2217,6 +2267,11 @@ def write_doc(rows, fetched_at, universe_count, priced, candidates, market=None,
     if thin_fields is not None:
         document["lowPriceThinCount"] = thin_fields["lowPriceThinCount"]
     document["fetchedAt"] = fetched_at
+    previous_scan = load_json(OUT_PATH)
+    if scanned_at:
+        document["scannedAt"] = scanned_at
+    elif isinstance(previous_scan, dict) and previous_scan.get("scannedAt"):
+        document["scannedAt"] = previous_scan.get("scannedAt")
     document["count"] = len(rows)
     document["stocks"] = rows
     if thin_fields is not None:
@@ -2796,6 +2851,13 @@ def patch_swing_scores():
         why = row.get("why") or ""
         if why and fresh.get("rsi") is not None:
             row["why"] = re.sub(r"RSI\(14\) is [0-9.]+", "RSI(14) is " + format(fresh["rsi"], ".1f"), why, count=1)
+    import data_freshness
+
+    try:
+        data_freshness.gate_stock_rows(stocks, eastern_now())
+    except data_freshness.FreshnessError as error:
+        refuse_publish(str(error))
+        return
     write_doc(
         stocks,
         stamp(now_utc()),
@@ -3322,120 +3384,191 @@ def covers_session_close(previous, session_date):
     return scanned.astimezone(EASTERN) >= ready
 
 
-def after_close_due(moment=None, previous=None):
-    """One full scan per New York session, after the cash close.
+def scan_covers_session(previous, session_date):
+    """Whether a full scan, not a quote refresh, already covered this close.
 
-    Before 16:15 Eastern, or on a weekend, the run is not due. fetchedAt is
-    shared with the quote refresh, so a same-day stamp cannot tell a close
-    scan from an intraday quote write. When that is inconclusive, skip only
-    if the committed file already covers this session's close.
+    scannedAt is written only by the full scan. fetchedAt moves on every
+    quote refresh, so it cannot prove the close was scanned. barDate on the
+    published rows is the fallback when scannedAt is missing.
+    """
+    if not isinstance(previous, dict):
+        return False
+    scanned = previous.get("scannedAt")
+    if isinstance(scanned, str):
+        try:
+            moment = datetime.strptime(scanned, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            moment = None
+        if moment is not None:
+            ready = datetime(session_date.year, session_date.month, session_date.day, 16, 15, tzinfo=EASTERN)
+            return moment.astimezone(EASTERN) >= ready
+    rows = previous.get("stocks") if isinstance(previous.get("stocks"), list) else []
+    dates = []
+    for row in rows:
+        if isinstance(row, dict) and row.get("barDate"):
+            dates.append(str(row.get("barDate"))[:10])
+    if dates and min(dates) >= session_date.isoformat():
+        return True
+    return False
+
+
+def after_close_due(moment=None, previous=None):
+    """One full scan for the latest completed New York session.
+
+    A GitHub slot that starts late, including after midnight or on Saturday
+    morning, still scans when that session's close is not in the file.
+    Quote-refresh fetchedAt does not count as coverage.
     """
     local = eastern_now() if moment is None else moment.astimezone(EASTERN)
-    if local.weekday() >= 5:
-        return False
-    if local.hour * 60 + local.minute < CLOSE_READY_MINUTES:
-        return False
     if previous is None:
         previous = load_json(OUT_PATH)
-    covered = covers_session_close(previous, ny_session_date(local))
-    if covered is None:
-        return True
-    return not covered
+    import data_freshness
+
+    session = data_freshness.expected_stock_session(local)
+    return not scan_covers_session(previous, session)
+
+
+QUOTE_FIELDS = (
+    "price", "dayChange", "rsi", "zone", "bbLower", "bbMid", "bbUpper", "bbDistancePct",
+    "sma20", "sma50", "sma200", "vsSma20", "vsSma50", "vsSma200", "above200",
+    "drop5", "drop21", "range52", "high52", "low52", "volumeRatio", "hammer", "uptick",
+    "atr", "entryLow", "entryHigh", "stop", "target", "targetLabel", "target2", "rewardRisk",
+    "series", "swingBase", "swingScore", "swingSignals", "swingEligible",
+    "shock", "shockPct", "planStyle", "planNote", "sma200Rising", "barDate", "score",
+    "avgDollarVolume", "ready", "pullback",
+)
+
+
+def refuse_publish(reason):
+    import data_freshness
+
+    print("Scan published nothing new: " + reason, flush=True)
+    data_freshness.mark_stale(OUT_PATH, reason)
+    return 1
 
 
 def refresh_published_quotes():
+    import data_freshness
+
     if os.environ.get("STOCKS_FORCE") != "1" and not in_market_hours(eastern_now()):
         print("Outside New York market hours. Skipping the quote refresh.")
-        return
+        return 0
     previous = load_json(OUT_PATH)
     stocks = previous.get("stocks") if isinstance(previous, dict) else None
     if not isinstance(stocks, list) or not stocks:
         print("No published snapshot to refresh.")
-        return
+        return refuse_publish("published snapshot is empty")
     history = load_picks()
     open_symbols = [pick.get("symbol") for pick in history["picks"] if pick.get("status") == "open" and pick.get("symbol")]
     published = [row.get("symbol") for row in stocks if row.get("symbol")]
-    light = [symbol for symbol in published if symbol not in open_symbols]
-    print("Refreshing " + str(len(light)) + " quotes and " + str(len(open_symbols)) + " open picks.", flush=True)
-    light_bars, light_failures = pull_bars(light, "5d", 2, price_only=True) if light else ({}, [])
-    open_bars, open_failures = pull_bars(open_symbols, "6mo", 5, price_only=True) if open_symbols else ({}, [])
+    print("Refreshing " + str(len(published)) + " published rows from daily bars.", flush=True)
+    try:
+        found, failures = pull_bars(published, "6mo", 60, price_only=False)
+    except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as error:
+        return refuse_publish("quote fetch failed (" + str(error).splitlines()[0][:80] + ")")
     updated = 0
     by_symbol = {row.get("symbol"): row for row in stocks}
-    for symbol, bars in light_bars.items():
-        row = by_symbol.get(symbol)
-        if not row or len(bars) < 2:
+    rebuilt = []
+    for row in stocks:
+        symbol = row.get("symbol")
+        bars = found.get(symbol) if symbol else None
+        if not bars or len(bars) < 60:
+            rebuilt.append(row)
             continue
-        last = bars[-1]["close"]
-        prior = bars[-2]["close"]
-        if prior <= 0 or last <= 0:
+        try:
+            fresh = analyze(symbol, bars, row.get("name") or symbol, "")
+        except (RuntimeError, KeyError, ZeroDivisionError, ValueError, TypeError):
+            rebuilt.append(row)
             continue
-        row["price"] = round(last, 2)
-        row["dayChange"] = round((last / prior - 1.0) * 100, 2)
-        updated += 1
-    for symbol, bars in open_bars.items():
-        row = by_symbol.get(symbol)
-        if not row or len(bars) < 2:
-            continue
-        last = bars[-1]["close"]
-        prior = bars[-2]["close"]
-        if prior <= 0 or last <= 0:
-            continue
-        row["price"] = round(last, 2)
-        row["dayChange"] = round((last / prior - 1.0) * 100, 2)
+        for key in QUOTE_FIELDS:
+            if key in fresh:
+                row[key] = fresh[key]
+        finalize_swing(row)
+        rebuilt.append(row)
         updated += 1
     needed = len(published)
     if needed and updated < max(1, math.ceil(needed * MIN_PRICED_RATIO)):
-        print("Only " + str(updated) + " of " + str(needed) + " quotes refreshed. Keeping the previous snapshot.")
-    else:
-        market, _regime = quote_snapshot_context(previous, load_spy_bars())
-        write_doc(
-            stocks,
-            stamp(now_utc()),
-            previous.get("universeCount") or 0,
-            previous.get("priced") or 0,
-            previous.get("candidates") or 0,
-            market,
-        )
-        print("Updated " + str(updated) + " prices.", flush=True)
+        return refuse_publish("only " + str(updated) + " of " + str(needed) + " quotes refreshed")
+    try:
+        data_freshness.gate_stock_rows(rebuilt, eastern_now())
+        spy_bars = load_spy_bars()
+        data_freshness.gate_daily_bars(spy_bars, eastern_now(), label="SPY")
+    except data_freshness.FreshnessError as error:
+        return refuse_publish(str(error))
+    market, _regime = quote_snapshot_context(previous, spy_bars)
+    write_doc(
+        rebuilt,
+        stamp(now_utc()),
+        previous.get("universeCount") or 0,
+        previous.get("priced") or 0,
+        previous.get("candidates") or 0,
+        market,
+    )
+    print("Updated " + str(updated) + " rows from daily bars.", flush=True)
+    open_bars = {symbol: found[symbol] for symbol in open_symbols if symbol in found}
     if open_bars:
         evaluate_picks(open_bars)
-    if light_failures or open_failures:
-        missed = (light_failures + open_failures)[:12]
-        print("Missed " + str(len(light_failures) + len(open_failures)) + ": " + ", ".join(missed))
+    if failures:
+        print("Missed " + str(len(failures)) + ": " + ", ".join(failures[:12]))
+    return 0
+
+
+def report_config_drift():
+    try:
+        import config_drift
+
+        config_drift.report_drift()
+    except Exception as error:
+        print("CONFIG_DRIFT check failed (" + str(error).splitlines()[0][:120] + "). Gates were not changed.", flush=True)
 
 
 def main():
+    import data_freshness
+
     self_test()
+    code = run_scan()
+    report_config_drift()
+    return code
+
+
+def run_scan():
+    import data_freshness
+
     if os.environ.get("STOCKS_QUOTES") == "1":
-        refresh_published_quotes()
-        return
+        return refresh_published_quotes() or 0
     if os.environ.get("STOCKS_SWING_ONLY") == "1":
         patch_swing_scores()
-        return
+        return 0
     if os.environ.get("STOCKS_UNIVERSE_ONLY") == "1":
         os.environ["STOCKS_REFRESH_UNIVERSE"] = "1"
         symbols = load_universe()
         print("Universe only: " + str(len(symbols)) + " symbols. RCL excluded: " + str("RCL" not in symbols) + ".")
-        return
-    if os.environ.get("STOCKS_AFTER_CLOSE") == "1" and os.environ.get("STOCKS_FORCE") != "1" and not after_close_due():
-        print("After-close scan is not due in New York. Skipping.")
-        return
+        return 0
     previous = load_json(OUT_PATH)
-    if fresh_enough(previous):
+    if os.environ.get("STOCKS_AFTER_CLOSE") == "1" and os.environ.get("STOCKS_FORCE") != "1" and not after_close_due(previous=previous):
+        print("After-close scan is not due in New York. Skipping.")
+        try:
+            data_freshness.gate_stock_rows(previous.get("stocks") or [], eastern_now())
+        except data_freshness.FreshnessError as error:
+            return refuse_publish("after-close skip left stale rows (" + str(error) + ")")
+        return 0
+    # Quote refresh moves fetchedAt. A due close scan must not treat that
+    # stamp as a finished scan.
+    if os.environ.get("STOCKS_AFTER_CLOSE") != "1" and fresh_enough(previous):
         print("Oversold snapshot is still fresh (" + str(previous.get("fetchedAt")) + ").")
-        return
+        return 0
     symbols = load_universe()
     minimum = max(40, math.ceil(len(symbols) * MIN_PRICED_RATIO))
     try:
         rows, failures = scan_charts(symbols)
     except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as error:
-        print("Stock fetch failed (" + str(error) + "). Keeping the previous snapshot.")
-        return
+        return refuse_publish("stock fetch failed (" + str(error) + ")")
+    if not rows:
+        return refuse_publish("stock fetch returned empty")
     if len(rows) < minimum:
-        print("Only " + str(len(rows)) + " of " + str(len(symbols)) + " priced (need " + str(minimum) + "). Keeping the previous snapshot.")
         if failures:
             print("Missed: " + ", ".join(failures[:12]))
-        return
+        return refuse_publish("only " + str(len(rows)) + " of " + str(len(symbols)) + " priced (need " + str(minimum) + ")")
     priced_count = len(rows)
     min_price = float(swing_param("universeFilter.minPrice", 3))
     min_dollar = float(swing_param("universeFilter.minDollarVolume", 2000000))
@@ -3449,8 +3582,7 @@ def main():
         flush=True,
     )
     if len(liquid) < 80:
-        print("Too few liquid names. Keeping the previous snapshot.")
-        return
+        return refuse_publish("too few liquid names")
     rows = liquid
     chosen = rank_research(rows)
     provisional = [row for row in chosen if row.get("swingEligible")]
@@ -3492,18 +3624,27 @@ def main():
     published = eligible_now + [row for row in technical if id(row) not in eligible_ids]
     published = published[:PUBLISH_CAP]
     if len(published) < 8:
-        print("Only " + str(len(published)) + " research names. Keeping the previous snapshot.")
-        return
+        return refuse_publish("only " + str(len(published)) + " research names")
     market = spy_context()
+    try:
+        data_freshness.gate_stock_rows(published, eastern_now())
+        data_freshness.gate_thin_rows(thin_published, eastern_now())
+        if not market:
+            raise data_freshness.FreshnessError("SPY market block is empty")
+        data_freshness.gate_daily_bars(load_spy_bars(), eastern_now(), label="SPY")
+    except data_freshness.FreshnessError as error:
+        return refuse_publish(str(error))
+    scanned_at = stamp(now_utc())
     write_doc(
         published,
-        stamp(now_utc()),
+        scanned_at,
         len(symbols),
         priced_count,
         len(chosen),
         market,
         low_price_thin=thin_published,
         low_price_thin_universe=thin_universe,
+        scanned_at=scanned_at,
     )
     record_picks(published, market)
     swing_count = sum(1 for row in published if row.get("swingEligible"))
@@ -3524,7 +3665,8 @@ def main():
     )
     if failures:
         print("Missed " + str(len(failures)) + ": " + ", ".join(failures[:12]))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -5,6 +5,8 @@
   var TICKER = /^[A-Z]{1,5}(?:-[A-Z])?$/;
   var rows = [];
   var fetchedAt = '';
+  var snapshotStale = false;
+  var snapshotStaleReason = '';
   var universeCount = 0;
   var pricedCount = 0;
   var watch = {};
@@ -973,9 +975,15 @@
     var today = ledger && ledger.etParts ? ledger.etParts(new Date().toISOString()) : null;
     var session = ledger && ledger.sessionOf ? ledger.sessionOf(fetchedAt) : '';
     var age = session && today && ledger.sessionsAfter ? ledger.sessionsAfter(session, today.date) : 0;
-    var stale = age > 1;
+    var mismatch = rows.some(function (row) {
+      var closes = row && row.series && row.series.c;
+      if (!closes || !closes.length || typeof row.price !== 'number') return false;
+      var last = closes[closes.length - 1];
+      return typeof last === 'number' && last !== 0 && Math.abs(row.price - last) / Math.abs(last) > 0.001;
+    });
+    var stale = snapshotStale || age > 1 || mismatch;
     if (stale) box.classList.add('is-stale');
-    box.textContent = (stale ? 'Stale · ' : '') + 'As of ' + when;
+    box.textContent = (stale ? 'Stale · ' : '') + 'As of ' + when + (snapshotStaleReason ? ' · ' + snapshotStaleReason : '');
   }
   function pricesAsOf(iso) {
     var time = Date.parse(iso);
@@ -1476,6 +1484,8 @@
         return row && TICKER.test(row.symbol || '') && typeof row.rsi === 'number';
       }) : [];
       fetchedAt = data && data.fetchedAt || '';
+      snapshotStale = !!(data && data.stale);
+      snapshotStaleReason = data && typeof data.staleReason === 'string' ? data.staleReason : '';
       universeCount = data && data.universeCount || 0;
       pricedCount = data && data.priced || 0;
       thinTracked = !!(data && Object.prototype.hasOwnProperty.call(data, 'lowPriceThinUniverse'));

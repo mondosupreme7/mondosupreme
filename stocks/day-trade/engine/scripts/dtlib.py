@@ -551,6 +551,8 @@ def chart(sym, interval="1m", rng="1d", prepost=False, *, yahoo_fetch=None, open
         raise
     if alpaca_bars:
         bars = alpaca_data.overlay_trade_bars(bars, alpaca_bars, daily=(interval == "1d"))
+    if not bars:
+        raise DataError(f"empty chart for {sym}")
     if interval == "1m":
         _archive_bars(sym, interval, rng, prepost, bars, "alpaca-ohlc+yahoo-volume" if alpaca_bars else "yahoo")
     return meta, bars

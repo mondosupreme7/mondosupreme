@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-19T03:39:58Z",
+  "status": "OK",
+  "books": {
+    "swing": {
+      "status": "OK",
+      "line": "swing OK",
+      "findings": []
+    },
+    "day-trade": {
+      "status": "OK",
+      "line": "day-trade OK",
+      "findings": []
+    },
+    "crypto": {
+      "status": "OK",
+      "line": "crypto OK",
+      "findings": []
+    }
+  },
+  "lines": [
+    "swing OK",
+    "day-trade OK",
+    "crypto OK"
+  ],
+  "note": "Informational only. Drift is reported and is not auto-fixed. Gates are not loosened."
+}

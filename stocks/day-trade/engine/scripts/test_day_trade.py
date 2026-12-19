@@ -19,6 +19,25 @@ def at(text):
     return datetime.datetime.fromisoformat(text).astimezone(ET)
 
 
+class FreshnessGateTests(unittest.TestCase):
+    def test_empty_daily_bars_fail_closed(self):
+        import data_freshness
+        with self.assertRaises(data_freshness.FreshnessError):
+            data_freshness.gate_daily_bars([], at("2026-12-18T16:20:00-05:00"), label="SPY")
+
+    def test_stale_daily_bar_fails_closed(self):
+        import data_freshness
+        bars = [{"time": int(at("2026-12-11T16:00:00-05:00").timestamp()), "close": 100.0}]
+        with self.assertRaises(data_freshness.FreshnessError):
+            data_freshness.gate_daily_bars(bars, at("2026-12-18T16:20:00-05:00"), label="SPY")
+
+    def test_chart_rejects_an_empty_series(self):
+        def empty(_sym, _interval, _rng, _prepost):
+            return {}, []
+        with self.assertRaises(D.DataError):
+            D.chart("SPY", "1d", "3mo", yahoo_fetch=empty)
+
+
 class DayTradeTests(unittest.TestCase):
     def test_windows(self):
         self.assertEqual(D.due_steps(at("2026-11-30T09:00:00-05:00")), ["premarket"])

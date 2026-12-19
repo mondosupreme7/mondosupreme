@@ -149,6 +149,8 @@ def spy_context(today, now):
     closes = [b for b in d if b["dt"].date() <= prev]
     if len(closes) < 20:
         raise D.DataError("SPY daily history is short")
+    if closes[-1]["dt"].date() < prev:
+        raise D.DataError("SPY daily bars are older than the previous session")
     prev_close = closes[-1]["c"]
     sma20 = sum(b["c"] for b in closes[-20:]) / 20
     ctx = dict(prevClose=round(prev_close, 2), sma20=round(sma20, 2), priorTrendUp=prev_close > sma20)

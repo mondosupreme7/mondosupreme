@@ -122,7 +122,10 @@
     if (!data || typeof data !== 'object') return '';
     if (typeof data.warning === 'string' && data.warning.trim()) return data.warning.trim();
     if (data.stale === true || /429|rate-?limit/i.test(String(data.status || ''))) {
-      return 'Prices may be stale. The last refresh did not finish. A quote source returned HTTP 429.';
+      var reason = typeof data.staleReason === 'string' && data.staleReason.trim()
+        ? data.staleReason.trim()
+        : 'The last refresh did not finish.';
+      return 'Prices may be stale. ' + reason;
     }
     var date = new Date(data.updatedAt);
     if (!isNaN(date.getTime()) && Date.now() - date.getTime() > 36 * 60 * 60 * 1000) {

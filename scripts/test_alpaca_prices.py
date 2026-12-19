@@ -668,7 +668,7 @@ class CryptoPriceTest(Isolated):
         self.assertEqual(book["watchlist"][0]["price"], 81)
         self.assertEqual(
             set(book["watchlist"][0]),
-            {"symbol", "name", "price", "chg30d", "vs200d", "ma200", "note"},
+            {"symbol", "name", "price", "chg30d", "vs200d", "ma200", "note", "barDate"},
         )
         self.assertNotIn("source", book)
         self.assert_clean(output)
@@ -704,7 +704,10 @@ class CryptoPriceTest(Isolated):
             after = path.read_bytes()
         output = buf.getvalue()
         self.assertEqual(code, 1)
-        self.assertEqual(after, before)
+        marked = json.loads(after.decode("utf-8"))
+        original = json.loads(before.decode("utf-8"))
+        self.assertTrue(marked.get("stale"))
+        self.assertEqual(marked.get("watchlist"), original.get("watchlist"))
         self.assertFalse(path.with_name("crypto.json.tmp").exists())
         self.assertIn("File not written.", output)
         self.assertNotIn("Updated ", output)
