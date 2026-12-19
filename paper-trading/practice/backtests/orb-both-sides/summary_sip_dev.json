@@ -1,0 +1,649 @@
+{
+ "dev": {
+  "sessions": 269,
+  "variants": {
+   "V0": {
+    "c05": {
+     "n": 3987,
+     "expR": -0.089,
+     "sumR": -355.21,
+     "win": 29.7,
+     "ci95": [
+      -0.225,
+      0.064
+     ]
+    },
+    "c10": {
+     "n": 3964,
+     "expR": -0.163,
+     "sumR": -647.67,
+     "win": 29.2,
+     "ci95": [
+      -0.297,
+      -0.005
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.018,
+      131
+     ],
+     "2024Q3": [
+      -0.229,
+      628
+     ],
+     "2024Q4": [
+      -0.169,
+      697
+     ],
+     "2025Q1": [
+      -0.069,
+      719
+     ],
+     "2025Q2": [
+      -0.026,
+      1812
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 589,
+      "expR": -0.028,
+      "sumR": -16.47,
+      "win": 36.3,
+      "ci95": [
+       -0.226,
+       0.187
+      ]
+     },
+     "ORB short": {
+      "n": 1645,
+      "expR": -0.036,
+      "sumR": -59.39,
+      "win": 31.3,
+      "ci95": [
+       -0.317,
+       0.275
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 1068,
+      "expR": -0.154,
+      "sumR": -164.02,
+      "win": 26.9,
+      "ci95": [
+       -0.245,
+       -0.051
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 685,
+      "expR": -0.168,
+      "sumR": -115.33,
+      "win": 24.7,
+      "ci95": [
+       -0.361,
+       0.033
+      ]
+     }
+    },
+    "tickerDaysChangedVsV0": 0
+   },
+   "V1": {
+    "c05": {
+     "n": 3987,
+     "expR": -0.089,
+     "sumR": -354.91,
+     "win": 29.7,
+     "ci95": [
+      -0.223,
+      0.067
+     ]
+    },
+    "c10": {
+     "n": 3964,
+     "expR": -0.163,
+     "sumR": -647.38,
+     "win": 29.2,
+     "ci95": [
+      -0.3,
+      -0.007
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.018,
+      131
+     ],
+     "2024Q3": [
+      -0.229,
+      628
+     ],
+     "2024Q4": [
+      -0.169,
+      697
+     ],
+     "2025Q1": [
+      -0.069,
+      719
+     ],
+     "2025Q2": [
+      -0.026,
+      1812
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 588,
+      "expR": -0.026,
+      "sumR": -15.13,
+      "win": 36.4,
+      "ci95": [
+       -0.223,
+       0.186
+      ]
+     },
+     "ORB short": {
+      "n": 1645,
+      "expR": -0.036,
+      "sumR": -59.39,
+      "win": 31.3,
+      "ci95": [
+       -0.318,
+       0.283
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 1069,
+      "expR": -0.154,
+      "sumR": -165.06,
+      "win": 26.8,
+      "ci95": [
+       -0.251,
+       -0.049
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 685,
+      "expR": -0.168,
+      "sumR": -115.33,
+      "win": 24.7,
+      "ci95": [
+       -0.36,
+       0.027
+      ]
+     }
+    },
+    "tickerDaysChangedVsV0": 1,
+    "diffVsV0": {
+     "dExpR": 0.0001,
+     "ci95": [
+      0.0,
+      0.0003
+     ],
+     "dSumR": 0.3,
+     "dSumR_per_session_ci95": [
+      0.0,
+      0.0034
+     ]
+    }
+   },
+   "V2": {
+    "c05": {
+     "n": 3987,
+     "expR": -0.09,
+     "sumR": -357.95,
+     "win": 29.7,
+     "ci95": [
+      -0.22,
+      0.062
+     ]
+    },
+    "c10": {
+     "n": 3964,
+     "expR": -0.164,
+     "sumR": -650.47,
+     "win": 29.2,
+     "ci95": [
+      -0.3,
+      -0.005
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.018,
+      131
+     ],
+     "2024Q3": [
+      -0.229,
+      628
+     ],
+     "2024Q4": [
+      -0.169,
+      697
+     ],
+     "2025Q1": [
+      -0.069,
+      719
+     ],
+     "2025Q2": [
+      -0.027,
+      1812
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 588,
+      "expR": -0.026,
+      "sumR": -15.13,
+      "win": 36.4,
+      "ci95": [
+       -0.221,
+       0.184
+      ]
+     },
+     "ORB short": {
+      "n": 1646,
+      "expR": -0.037,
+      "sumR": -60.44,
+      "win": 31.3,
+      "ci95": [
+       -0.314,
+       0.284
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 1069,
+      "expR": -0.154,
+      "sumR": -165.06,
+      "win": 26.8,
+      "ci95": [
+       -0.25,
+       -0.051
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 684,
+      "expR": -0.172,
+      "sumR": -117.33,
+      "win": 24.6,
+      "ci95": [
+       -0.365,
+       0.024
+      ]
+     }
+    },
+    "tickerDaysChangedVsV0": 2,
+    "diffVsV0": {
+     "dExpR": -0.0007,
+     "ci95": [
+      -0.0024,
+      0.0002
+     ],
+     "dSumR": -2.74,
+     "dSumR_per_session_ci95": [
+      -0.0339,
+      0.0034
+     ]
+    }
+   },
+   "V3": {
+    "c05": {
+     "n": 3985,
+     "expR": -0.089,
+     "sumR": -352.86,
+     "win": 29.7,
+     "ci95": [
+      -0.218,
+      0.063
+     ]
+    },
+    "c10": {
+     "n": 3962,
+     "expR": -0.163,
+     "sumR": -645.29,
+     "win": 29.2,
+     "ci95": [
+      -0.298,
+      -0.007
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.018,
+      131
+     ],
+     "2024Q3": [
+      -0.229,
+      628
+     ],
+     "2024Q4": [
+      -0.169,
+      697
+     ],
+     "2025Q1": [
+      -0.069,
+      719
+     ],
+     "2025Q2": [
+      -0.025,
+      1810
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 586,
+      "expR": -0.022,
+      "sumR": -13.08,
+      "win": 36.5,
+      "ci95": [
+       -0.217,
+       0.193
+      ]
+     },
+     "ORB short": {
+      "n": 1645,
+      "expR": -0.036,
+      "sumR": -59.39,
+      "win": 31.3,
+      "ci95": [
+       -0.319,
+       0.272
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 1069,
+      "expR": -0.154,
+      "sumR": -165.06,
+      "win": 26.8,
+      "ci95": [
+       -0.249,
+       -0.049
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 685,
+      "expR": -0.168,
+      "sumR": -115.33,
+      "win": 24.7,
+      "ci95": [
+       -0.36,
+       0.037
+      ]
+     }
+    },
+    "tickerDaysChangedVsV0": 3,
+    "diffVsV0": {
+     "dExpR": 0.0005,
+     "ci95": [
+      0.0,
+      0.0013
+     ],
+     "dSumR": 2.35,
+     "dSumR_per_session_ci95": [
+      0.0,
+      0.0202
+     ]
+    }
+   },
+   "V4": {
+    "c05": {
+     "n": 3985,
+     "expR": -0.089,
+     "sumR": -355.91,
+     "win": 29.7,
+     "ci95": [
+      -0.222,
+      0.066
+     ]
+    },
+    "c10": {
+     "n": 3962,
+     "expR": -0.164,
+     "sumR": -648.37,
+     "win": 29.2,
+     "ci95": [
+      -0.3,
+      -0.004
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.018,
+      131
+     ],
+     "2024Q3": [
+      -0.229,
+      628
+     ],
+     "2024Q4": [
+      -0.169,
+      697
+     ],
+     "2025Q1": [
+      -0.069,
+      719
+     ],
+     "2025Q2": [
+      -0.026,
+      1810
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 586,
+      "expR": -0.022,
+      "sumR": -13.08,
+      "win": 36.5,
+      "ci95": [
+       -0.216,
+       0.19
+      ]
+     },
+     "ORB short": {
+      "n": 1646,
+      "expR": -0.037,
+      "sumR": -60.44,
+      "win": 31.3,
+      "ci95": [
+       -0.314,
+       0.28
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 1069,
+      "expR": -0.154,
+      "sumR": -165.06,
+      "win": 26.8,
+      "ci95": [
+       -0.248,
+       -0.053
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 684,
+      "expR": -0.172,
+      "sumR": -117.33,
+      "win": 24.6,
+      "ci95": [
+       -0.363,
+       0.03
+      ]
+     }
+    },
+    "tickerDaysChangedVsV0": 4,
+    "diffVsV0": {
+     "dExpR": -0.0002,
+     "ci95": [
+      -0.002,
+      0.0011
+     ],
+     "dSumR": -0.69,
+     "dSumR_per_session_ci95": [
+      -0.0302,
+      0.0175
+     ]
+    }
+   },
+   "V5": {
+    "c05": {
+     "n": 3987,
+     "expR": -0.089,
+     "sumR": -355.21,
+     "win": 29.7,
+     "ci95": [
+      -0.221,
+      0.065
+     ]
+    },
+    "c10": {
+     "n": 3964,
+     "expR": -0.163,
+     "sumR": -647.67,
+     "win": 29.2,
+     "ci95": [
+      -0.298,
+      -0.007
+     ]
+    },
+    "quarters": {
+     "2024Q2": [
+      0.018,
+      131
+     ],
+     "2024Q3": [
+      -0.229,
+      628
+     ],
+     "2024Q4": [
+      -0.169,
+      697
+     ],
+     "2025Q1": [
+      -0.069,
+      719
+     ],
+     "2025Q2": [
+      -0.026,
+      1812
+     ]
+    },
+    "quartersPositive": "1/5",
+    "mainBar": {
+     "n>=150": true,
+     "expR>=+0.20 @0.05%": false,
+     "CI low>0": false,
+     "expR>0 @0.10%": false,
+     "quarters positive 1/5 (most)": false
+    },
+    "bySetupSide": {
+     "ORB long": {
+      "n": 589,
+      "expR": -0.028,
+      "sumR": -16.47,
+      "win": 36.3,
+      "ci95": [
+       -0.223,
+       0.187
+      ]
+     },
+     "ORB short": {
+      "n": 1645,
+      "expR": -0.036,
+      "sumR": -59.39,
+      "win": 31.3,
+      "ci95": [
+       -0.316,
+       0.287
+      ]
+     },
+     "VWAP reclaim long": {
+      "n": 1068,
+      "expR": -0.154,
+      "sumR": -164.02,
+      "win": 26.9,
+      "ci95": [
+       -0.248,
+       -0.051
+      ]
+     },
+     "VWAP rejection short": {
+      "n": 685,
+      "expR": -0.168,
+      "sumR": -115.33,
+      "win": 24.7,
+      "ci95": [
+       -0.363,
+       0.027
+      ]
+     }
+    },
+    "tickerDaysChangedVsV0": 0,
+    "diffVsV0": {
+     "dExpR": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "dSumR": 0.0,
+     "dSumR_per_session_ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "bothSidesCases": {
+   "tickerDaysSimulated": 9554,
+   "orWidthOk": 4657,
+   "firstMinBoth_all": 19,
+   "firstMinBoth_orOk": 11,
+   "firstBreakBoth_all": 28,
+   "firstBreakBoth_orOk": 17,
+   "first5Both_all": 169,
+   "first5Both_orOk": 123,
+   "firstMinBoth_baselineTradedORB": 1,
+   "firstBreakBoth_baselineTradedORB": 3
+  }
+ }
+}
