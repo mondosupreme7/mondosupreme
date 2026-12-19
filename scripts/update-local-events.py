@@ -28,6 +28,7 @@ TOWNS = (
     "Viera",
     "Rockledge",
     "Cocoa",
+    "Port St. John",
 )
 FEEDS = [
     ("City of Cocoa", "Cocoa", "https://www.cocoafl.gov/calendar.aspx",
@@ -93,8 +94,13 @@ def parse_when(param, value):
     return when, None, False
 
 
-def town_of(text, fallback):
+def town_of(text, fallback, location=""):
+    place = " " + re.sub(r"\s+", " ", location or "") + " "
+    if re.search(r"\bPort St\.?\s*John\b", place, re.I) or re.search(r"\b32927\b", place):
+        return "Port St. John"
     blob = " " + re.sub(r"\s+", " ", text or "") + " "
+    if re.search(r"\bPort St\.?\s*John\b", blob, re.I):
+        return "Port St. John"
     for name in TOWNS:
         if re.search(r"\b" + re.escape(name) + r"\b", blob, re.I):
             return name
@@ -183,7 +189,7 @@ def from_ics(name, fallback_town, page, url):
         location = fields.get("LOCATION", [("", "")])[0][1]
         description = re.sub(r"\s+", " ", fields.get("DESCRIPTION", [("", "")])[0][1]).strip()
         link = https_url(fields.get("URL", [("", "")])[0][1], "") or https_url(description, page)
-        place = town_of(location + " " + title + " " + description, fallback_town)
+        place = town_of(location + " " + title + " " + description, fallback_town, location)
         add_event(found, {
             "id": event_id(name, title, start),
             "title": title[:160],
