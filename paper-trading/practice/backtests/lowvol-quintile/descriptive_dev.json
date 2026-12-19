@@ -1,0 +1,62 @@
+{
+ "0.0005": {
+  "SPLV": {
+   "months": 60,
+   "cagr": 0.10421927048651014,
+   "sharpe": 0.7106872751569955,
+   "vol": 0.13833768792788617,
+   "maxdd_daily": -0.36251862891207154,
+   "total": 0.6416350280620708
+  },
+  "USMV": {
+   "months": 60,
+   "cagr": 0.12696621602322833,
+   "sharpe": 0.8632458771335759,
+   "vol": 0.13732353142184794,
+   "maxdd_daily": -0.330859816099371,
+   "total": 0.8178351016799308
+  },
+  "P0_mean_traded_notional_per_rebalance_incl_initial": 0.18945247617975502,
+  "P0_mean_traded_notional_per_rebalance_excl_initial": 0.17571438255568309
+ },
+ "0.0010": {
+  "SPLV": {
+   "months": 60,
+   "cagr": 0.10410877120775464,
+   "sharpe": 0.7098994914222604,
+   "vol": 0.1383523002349104,
+   "maxdd_daily": -0.36251862891207154,
+   "total": 0.6408137999339738
+  },
+  "USMV": {
+   "months": 60,
+   "cagr": 0.1268534404564723,
+   "sharpe": 0.8624374331608581,
+   "vol": 0.13733785746331467,
+   "maxdd_daily": -0.330859816099371,
+   "total": 0.8169257294429739
+  },
+  "P0_mean_traded_notional_per_rebalance_incl_initial": 0.1894524761797552,
+  "P0_mean_traded_notional_per_rebalance_excl_initial": 0.17571438255568325
+ },
+ "0.0015": {
+  "SPLV": {
+   "months": 60,
+   "cagr": 0.10399822767618239,
+   "sharpe": 0.7091100607416363,
+   "vol": 0.13836726499769558,
+   "maxdd_daily": -0.36251862891207143,
+   "total": 0.6399925718058794
+  },
+  "USMV": {
+   "months": 60,
+   "cagr": 0.1267406197252896,
+   "sharpe": 0.861626915150176,
+   "vol": 0.13735254026730082,
+   "maxdd_daily": -0.3308598160993709,
+   "total": 0.8160163572060133
+  },
+  "P0_mean_traded_notional_per_rebalance_incl_initial": 0.18945247617975505,
+  "P0_mean_traded_notional_per_rebalance_excl_initial": 0.1757143825556831
+ }
+}
