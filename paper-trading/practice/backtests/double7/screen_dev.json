@@ -1,0 +1,265 @@
+{
+ "window": "post-publication dev screen",
+ "signals": "2009-01-01..2015-12-31",
+ "sources": {
+  "universe": "Alpaca asset lists active+inactive (rubber band #266 universe.json), ETFs dropped",
+  "dev_prices": "Yahoo Finance v8 chart API daily (rubber band #266 cache), cut at 2016-01-29"
+ },
+ "symbols_in_universe": 6883,
+ "inactive_symbols_in_universe": 1190,
+ "symbols_with_any_dev_bars": 3037,
+ "inactive_symbols_with_any_dev_bars": 21,
+ "symbols_with_200_bars_by_2015": 2928,
+ "inactive_symbols_with_200_bars_by_2015": 20,
+ "P0": {
+  "label": "P0",
+  "trades": 19310,
+  "symbols": 627,
+  "median_trades_per_entry_day": 7.0,
+  "avg_hold_sessions": 8.44,
+  "exit_reasons": {
+   "high7": 19287,
+   "delist_or_end": 10,
+   "end_of_data": 10,
+   "time": 3
+  },
+  "mean_R_0.05": 0.135,
+  "mean_net_pct_0.05": 0.6361,
+  "mean_R_0.10": 0.1099,
+  "mean_net_pct_0.10": 0.5355,
+  "mean_R_0.15": 0.0848,
+  "mean_net_pct_0.15": 0.435,
+  "ci95_day_clustered_R_0.10": [
+   0.072,
+   0.1463
+  ],
+  "win_rate_0.10": 0.6809,
+  "median_R_0.10": 0.3075,
+  "trimmed5_mean_R_0.10": 0.1875,
+  "day_design_effect": 7.906,
+  "by_year_R_0.10": {
+   "2009": [
+    1944,
+    0.2176
+   ],
+   "2010": [
+    2481,
+    0.0836
+   ],
+   "2011": [
+    2539,
+    -0.0165
+   ],
+   "2012": [
+    2668,
+    0.1787
+   ],
+   "2013": [
+    3091,
+    0.215
+   ],
+   "2014": [
+    3695,
+    0.0811
+   ],
+   "2015": [
+    2892,
+    0.0324
+   ]
+  }
+ },
+ "P2": {
+  "label": "P2",
+  "trades": 28940,
+  "symbols": 675,
+  "median_trades_per_entry_day": 10.0,
+  "avg_hold_sessions": 8.62,
+  "exit_reasons": {
+   "high7": 28899,
+   "delist_or_end": 19,
+   "end_of_data": 15,
+   "time": 7
+  },
+  "mean_R_0.05": 0.122,
+  "mean_net_pct_0.05": 0.6767,
+  "mean_R_0.10": 0.0991,
+  "mean_net_pct_0.10": 0.5761,
+  "mean_R_0.15": 0.0761,
+  "mean_net_pct_0.15": 0.4756,
+  "ci95_day_clustered_R_0.10": [
+   0.0604,
+   0.1358
+  ],
+  "win_rate_0.10": 0.6724,
+  "median_R_0.10": 0.3026,
+  "trimmed5_mean_R_0.10": 0.1779,
+  "day_design_effect": 11.415,
+  "by_year_R_0.10": {
+   "2009": [
+    3276,
+    0.1617
+   ],
+   "2010": [
+    3616,
+    0.1074
+   ],
+   "2011": [
+    4238,
+    0.0369
+   ],
+   "2012": [
+    3884,
+    0.1942
+   ],
+   "2013": [
+    3854,
+    0.1881
+   ],
+   "2014": [
+    4868,
+    0.0713
+   ],
+   "2015": [
+    5204,
+    -0.0066
+   ]
+  }
+ },
+ "P3": {
+  "label": "P3",
+  "trades": 19310,
+  "symbols": 627,
+  "median_trades_per_entry_day": 7.0,
+  "avg_hold_sessions": 8.44,
+  "exit_reasons": {
+   "high7": 19290,
+   "delist_or_end": 10,
+   "end_of_data": 10
+  },
+  "mean_R_0.05": 0.1351,
+  "mean_net_pct_0.05": 0.6362,
+  "mean_R_0.10": 0.1099,
+  "mean_net_pct_0.10": 0.5356,
+  "mean_R_0.15": 0.0849,
+  "mean_net_pct_0.15": 0.4351,
+  "ci95_day_clustered_R_0.10": [
+   0.0721,
+   0.1463
+  ],
+  "win_rate_0.10": 0.6809,
+  "median_R_0.10": 0.3075,
+  "trimmed5_mean_R_0.10": 0.1875,
+  "day_design_effect": 7.91,
+  "by_year_R_0.10": {
+   "2009": [
+    1944,
+    0.2176
+   ],
+   "2010": [
+    2481,
+    0.0836
+   ],
+   "2011": [
+    2539,
+    -0.0165
+   ],
+   "2012": [
+    2668,
+    0.1787
+   ],
+   "2013": [
+    3091,
+    0.215
+   ],
+   "2014": [
+    3695,
+    0.0814
+   ],
+   "2015": [
+    2892,
+    0.0321
+   ]
+  }
+ },
+ "P1": "untestable on dev: needs 15:49 one-minute bars; no minute bars exist before 2016 in our data",
+ "P0_rsi2_overlap_share": 0.5805,
+ "P0_ex_rsi2_overlap": {
+  "label": "P0 ex RSI(2) overlap",
+  "trades": 8101,
+  "symbols": 558,
+  "median_trades_per_entry_day": 4.0,
+  "avg_hold_sessions": 7.24,
+  "exit_reasons": {
+   "high7": 8097,
+   "end_of_data": 3,
+   "delist_or_end": 1
+  },
+  "mean_R_0.05": 0.2539,
+  "mean_net_pct_0.05": 1.1814,
+  "mean_R_0.10": 0.2283,
+  "mean_net_pct_0.10": 1.0803,
+  "mean_R_0.15": 0.2027,
+  "mean_net_pct_0.15": 0.9793,
+  "ci95_day_clustered_R_0.10": [
+   0.192,
+   0.2634
+  ],
+  "win_rate_0.10": 0.7618,
+  "median_R_0.10": 0.3881,
+  "trimmed5_mean_R_0.10": 0.306,
+  "day_design_effect": 3.768,
+  "by_year_R_0.10": {
+   "2009": [
+    789,
+    0.3258
+   ],
+   "2010": [
+    1000,
+    0.2444
+   ],
+   "2011": [
+    1063,
+    0.0936
+   ],
+   "2012": [
+    1063,
+    0.3152
+   ],
+   "2013": [
+    1384,
+    0.3212
+   ],
+   "2014": [
+    1564,
+    0.22
+   ],
+   "2015": [
+    1238,
+    0.1007
+   ]
+  }
+ },
+ "survivorship_bound": {
+  "missing_inactive_symbols": 1169,
+  "trades_per_covered_symbol": 6.358,
+  "bounds": {
+   "-1R": {
+    "imputed_trades": 7432.8,
+    "loss_R": -1.0,
+    "bound_mean_R": -0.1986
+   },
+   "avg losing P0 trade": {
+    "imputed_trades": 7432.8,
+    "loss_R": -0.8882,
+    "bound_mean_R": -0.1675
+   },
+   "worst P0 trade": {
+    "imputed_trades": 7432.8,
+    "loss_R": -9.1665,
+    "bound_mean_R": -2.4683
+   }
+  }
+ },
+ "screen_rule": "stop if P0 at 0.10%/side <= +0.05R, or n < 75, or (CI includes 0 and mean < +0.10R)",
+ "screen": "PASS"
+}
