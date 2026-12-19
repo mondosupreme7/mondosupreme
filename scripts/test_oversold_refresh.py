@@ -251,8 +251,20 @@ class WorkflowScheduleTest(unittest.TestCase):
         added = git_add_paths(text)
         self.assertEqual(
             added,
-            ["stocks/oversold.json", "stocks/picks-history.json", "scripts/universe.json"],
+            [
+                "stocks/oversold.json",
+                "stocks/config-drift.json",
+                "stocks/config-drift.md",
+                "stocks/oversold.json",
+                "stocks/picks-history.json",
+                "scripts/universe.json",
+                "stocks/config-drift.json",
+                "stocks/config-drift.md",
+            ],
         )
+        self.assertIn("if: always()", text)
+        self.assertIn("continue-on-error: true", text)
+        self.assertIn("steps.fetch.outcome == 'failure'", text)
         self.assertTrue(set(added).isdisjoint(paths_under(text, "  push:")))
         self.assertNotIn(".rerun", SCREENER_PATH.read_text(encoding="utf-8"))
         # The screener does not deploy. Its App push starts pages.yml, which does.

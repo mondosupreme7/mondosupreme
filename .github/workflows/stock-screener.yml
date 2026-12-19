@@ -97,6 +97,8 @@ jobs:
         run: python3 scripts/screener_run_flags.py
 
       - name: Fetch oversold snapshot
+        id: fetch
+        continue-on-error: true
         env:
           STOCKS_FORCE: ${{ steps.flags.outputs.force }}
           STOCKS_AFTER_CLOSE: ${{ steps.flags.outputs.after_close }}
@@ -109,10 +111,18 @@ jobs:
 
       - name: Commit snapshot
         id: commit
+        if: always()
+        env:
+          DATA_OUTCOME: ${{ steps.fetch.outcome }}
         run: |
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
-          git add stocks/oversold.json stocks/picks-history.json scripts/universe.json
+          if [ "$DATA_OUTCOME" = "failure" ]; then
+            # Stale mark lives on stocks/oversold.json. Do not add picks or the universe.
+            git add stocks/oversold.json stocks/config-drift.json stocks/config-drift.md
+          else
+            git add stocks/oversold.json stocks/picks-history.json scripts/universe.json stocks/config-drift.json stocks/config-drift.md
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Screener unchanged."
@@ -122,3 +132,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Fail when the scan published nothing new
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1
