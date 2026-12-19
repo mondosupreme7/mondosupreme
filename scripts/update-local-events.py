@@ -94,18 +94,30 @@ def parse_when(param, value):
     return when, None, False
 
 
-def town_of(text, fallback, location=""):
-    place = " " + re.sub(r"\s+", " ", location or "") + " "
-    if re.search(r"\bPort St\.?\s*John\b", place, re.I) or re.search(r"\b32927\b", place):
-        return "Port St. John"
+PSJ = re.compile(r"\bPort St\.?\s*John\b|\bPort Saint John\b|\b32927\b", re.I)
+
+
+def town_in(text):
     blob = " " + re.sub(r"\s+", " ", text or "") + " "
-    if re.search(r"\bPort St\.?\s*John\b", blob, re.I):
+    if PSJ.search(blob):
         return "Port St. John"
     for name in TOWNS:
+        if name == "Port St. John":
+            continue
         if re.search(r"\b" + re.escape(name) + r"\b", blob, re.I):
             return name
     if re.search(r"\bCape Canaveral\b", blob, re.I):
         return "Port Canaveral"
+    return ""
+
+
+def town_of(text, fallback, location=""):
+    found = town_in(location)
+    if found:
+        return found
+    found = town_in(text)
+    if found:
+        return found
     return fallback or ""
 
 
@@ -255,6 +267,72 @@ def from_cruise():
     return found
 
 
+def county_when(value):
+    text = str(value or "").strip()
+    if not text:
+        return None
+    when = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=ET)
+    return when.replace(second=0, microsecond=0)
+
+
+def from_county(name, page, calendar_id):
+    url = "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=%s" % calendar_id
+    req = urllib.request.Request(
+        url,
+        data=json.dumps({"calendarId": calendar_id}).encode("utf-8"),
+        headers={"User-Agent": UA, "Accept": "application/json", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=40) as res:
+        payload = json.loads(res.read().decode("utf-8"))
+    rows = payload.get("Events") if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        raise ValueError("bad json")
+    found = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        extra = row.get("extendedProps") if isinstance(row.get("extendedProps"), dict) else {}
+        if extra.get("RecordStatus") == "C" or extra.get("EventDateRecordStatus") == "C":
+            continue
+        title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
+        if re.search(r"\bcancelled\b|\bcanceled\b", title, re.I):
+            continue
+        loc = extra.get("Location") if isinstance(extra.get("Location"), dict) else {}
+        location = " ".join(
+            str(loc.get(key) or "") for key in ("LocationName", "FullAddress", "Street", "City", "Zipcode")
+        )
+        if town_in(location) != "Port St. John":
+            continue
+        start = county_when(row.get("start"))
+        if not start:
+            continue
+        end = county_when(row.get("end")) or (start + timedelta(hours=1))
+        if end <= start:
+            end = start + timedelta(hours=1)
+        if not keep(start, end):
+            continue
+        description = re.sub(r"\s+", " ", str(row.get("description") or "")).strip()
+        venue = re.sub(r"\s+", " ", str(loc.get("LocationName") or loc.get("FullAddress") or "")).strip()
+        add_event(found, {
+            "id": event_id(name, title, start),
+            "title": title[:160],
+            "start": start.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "end": end.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "town": "Port St. John",
+            "venue": venue[:120],
+            "category": category_of(title, description, "event"),
+            "url": page,
+            "description": description[:400],
+            "source": name,
+            "sourceUrl": page,
+            "kind": "event",
+        })
+    return found
+
+
 def from_launches():
     payload = json.loads(fetch(LL2).decode("utf-8"))
     found = []
@@ -302,12 +380,16 @@ def main():
     events = []
     sources = []
     jobs = [("ical", item) for item in FEEDS]
+    jobs.append(("county", ("Port St. John Library", "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar", 18)))
+    jobs.append(("county", ("Brevard Parks and Recreation", "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar", 1)))
     jobs.append(("cruise", None))
     jobs.append(("launch", None))
     for kind, item in jobs:
         if kind == "ical":
             name, town, page, url = item
             label = name
+        elif kind == "county":
+            label, url = item[0], "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=%s" % item[2]
         elif kind == "cruise":
             label, url = "Canaveral Port Authority", PDF_URL
         else:
@@ -315,6 +397,8 @@ def main():
         try:
             if kind == "ical":
                 rows = from_ics(name, town, page, url)
+            elif kind == "county":
+                rows = from_county(item[0], item[1], item[2])
             elif kind == "cruise":
                 rows = from_cruise()
             else:

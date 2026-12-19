@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:15:35Z",
+ "updated": "2026-12-19T14:03:59Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -55,6 +55,18 @@
    "ok": false,
    "count": 0,
    "error": "HTTPError"
+  },
+  {
+   "name": "Port St. John Library",
+   "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "name": "Brevard Parks and Recreation",
+   "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
+   "ok": true,
+   "count": 17
   },
   {
    "name": "Canaveral Port Authority",
@@ -169,6 +181,20 @@
    "kind": "cruise"
   },
   {
+   "id": "3f28e633c335fb72",
+   "title": "Walter Butler Community Center is Open to Public",
+   "start": "2026-12-19T15:00:00Z",
+   "end": "2026-12-19T19:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Saturdays we open up the center for the public to enjoy our gym, game room and computer lab. Please call-in advance in case there is a rental that day. (321)433-4448 10:00am-2:00pm Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
    "id": "5149487b03d88c93",
    "title": "Star of the Seas in port",
    "start": "2026-12-20T11:00:00Z",
@@ -239,6 +265,20 @@
    "kind": "cruise"
   },
   {
+   "id": "9b7ba2a15e969352",
+   "title": "Winter Camp at PSJCC",
+   "start": "2026-12-21T12:00:00Z",
+   "end": "2026-12-21T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
    "id": "af312636480419bb",
    "title": "Sky Princess in port",
    "start": "2026-12-21T12:00:00Z",
@@ -281,6 +321,132 @@
    "kind": "cruise"
   },
   {
+   "id": "8d754c9ee8173733",
+   "title": "Read Your Way to K: Little Laptime",
+   "start": "2026-12-21T14:30:00Z",
+   "end": "2026-12-21T15:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Short stories and nursery rhymes for babies ages 1 and under. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "837af4fdfa7b3d48",
+   "title": "Seniors At Lunch",
+   "start": "2026-12-21T15:00:00Z",
+   "end": "2026-12-21T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "51f173cc1c6b0652",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2026-12-21T15:00:00Z",
+   "end": "2026-12-21T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "dc18ceb9a79ce79a",
+   "title": "Community Support Advocate",
+   "start": "2026-12-21T18:30:00Z",
+   "end": "2026-12-21T22:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Community Support Advocate will be at the Port St John Public Library. The community support advocate assists with housing, SNAP, social security, healthcare and insurance, and senior resources. Appointments and walk-ins are accepted. See the Reference desk for details.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "1e824978a8fa33b7",
+   "title": "Family Movie Night",
+   "start": "2026-12-21T21:00:00Z",
+   "end": "2026-12-21T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Free popcorn and family-friendly fun with G or PG-rated movies. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "f087c94c5341063b",
+   "title": "Evening Open Gym at Walter Butler Community Center",
+   "start": "2026-12-21T23:00:00Z",
+   "end": "2026-12-22T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Open Gym is available to the public at no cost. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "265ce144c523bcec",
+   "title": "Winter Camp at PSJCC",
+   "start": "2026-12-22T12:00:00Z",
+   "end": "2026-12-22T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "6ceaac6b0263f186",
+   "title": "Seniors At Lunch",
+   "start": "2026-12-22T15:00:00Z",
+   "end": "2026-12-22T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "a215fec7f3ceef95",
+   "title": "Sensory Playtime",
+   "start": "2026-12-22T15:30:00Z",
+   "end": "2026-12-22T16:30:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "A sensory-friendly play event for ages 3+, featuring hands-on activity bins with kinetic sand, rice, beans, and more. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
    "id": "1aa6c902bb4a6073",
    "title": "Odyssey of the Seas in port",
    "start": "2026-12-22T18:00:00Z",
@@ -293,6 +459,20 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "7c4b33f3514c4d9f",
+   "title": "Tabletop Game Night",
+   "start": "2026-12-22T22:00:00Z",
+   "end": "2026-12-22T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Join us for Tabletop Game Night every Wednesday from 5:00\u20137:00 PM! The library provides a variety of board games and card games for all ages. Simply visit the Youth Services Desk to borrow a game, then settle in and play at the library. Bring your family, invite your friends, or meet new people while enjoying an evening of fun, friendly games. No registration required; just drop in and play!",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
   },
   {
    "id": "5362bfffacf61fd8",
@@ -320,6 +500,34 @@
    "description": "https://www.titusville.com/calendar.aspx?EID=2834",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "2de8f1f74c0c8418",
+   "title": "Zumba Class at Walter Butler Community Center",
+   "start": "2026-12-22T22:30:00Z",
+   "end": "2026-12-22T23:30:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Zumba is a fun way to get in shape while moving to the groove. All levels welcome. Instructor Debbie Kowaleuski Single Class Fee: $5.00 Monthly Class Fee: $15.00",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "262a6eebc86f280d",
+   "title": "Evening Pickleball at Walter Butler Community Center",
+   "start": "2026-12-22T23:00:00Z",
+   "end": "2026-12-23T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Fee: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "kind": "event"
   },
   {
@@ -351,6 +559,20 @@
    "kind": "cruise"
   },
   {
+   "id": "8fe80a778ff20b89",
+   "title": "Winter Camp at PSJCC",
+   "start": "2026-12-23T12:00:00Z",
+   "end": "2026-12-23T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
    "id": "29ebb9c81ffa970a",
    "title": "Carnival Freedom in port",
    "start": "2026-12-23T12:00:00Z",
@@ -377,6 +599,48 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "6a1100dead268cf0",
+   "title": "Seniors At Lunch",
+   "start": "2026-12-23T15:00:00Z",
+   "end": "2026-12-23T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "6993cb9cee25d2f0",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2026-12-23T15:00:00Z",
+   "end": "2026-12-23T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "8601920913f9b0de",
+   "title": "Youth Volleyball at Walter Butler Community Center",
+   "start": "2026-12-23T22:30:00Z",
+   "end": "2026-12-24T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The gym is open to the youth for volleyball practice with Coach Fred. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
   },
   {
    "id": "3de038d5be6212e1",
@@ -603,6 +867,20 @@
    "kind": "cruise"
   },
   {
+   "id": "b50abf6047734cc6",
+   "title": "Winter Camp at PSJCC",
+   "start": "2026-12-28T12:00:00Z",
+   "end": "2026-12-28T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
    "id": "f5cf2761aafcb83b",
    "title": "Carnival Freedom in port",
    "start": "2026-12-28T12:00:00Z",
@@ -643,6 +921,76 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "0ee8a84b670a70a2",
+   "title": "Read Your Way to K: Little Laptime",
+   "start": "2026-12-28T14:30:00Z",
+   "end": "2026-12-28T15:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Short stories and nursery rhymes for babies ages 1 and under. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "bba67df2717e3794",
+   "title": "Seniors At Lunch",
+   "start": "2026-12-28T15:00:00Z",
+   "end": "2026-12-28T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "537f9fc7a9333890",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2026-12-28T15:00:00Z",
+   "end": "2026-12-28T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "d31b00d77837f58b",
+   "title": "Family Movie Night",
+   "start": "2026-12-28T21:00:00Z",
+   "end": "2026-12-28T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Free popcorn and family-friendly fun with G or PG-rated movies. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "f9c8093486281810",
+   "title": "Evening Open Gym at Walter Butler Community Center",
+   "start": "2026-12-28T23:00:00Z",
+   "end": "2026-12-29T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Open Gym is available to the public at no cost. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
   }
  ]
 }
