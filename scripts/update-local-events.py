@@ -5,6 +5,7 @@ Sources are official feeds and a published schedule. Nothing is invented.
 A feed that fails is recorded and skipped.
 """
 import hashlib
+import html
 import json
 import re
 import urllib.request
@@ -47,9 +48,9 @@ FEEDS = [
      "https://www.cityofrockledge.org/common/modules/iCalendar/iCalendar.aspx?catID=23&feed=calendar"),
     ("City of Rockledge", "Rockledge", "https://www.cityofrockledge.org/calendar.aspx",
      "https://www.cityofrockledge.org/common/modules/iCalendar/iCalendar.aspx?catID=22&feed=calendar"),
-    ("Visit Space Coast", "", "https://www.visitspacecoast.com/events-calendar/",
-     "https://www.visitspacecoast.com/?eventDisplay=list&ical=1"),
 ]
+VISIT_PAGE = "https://www.visitspacecoast.com/events/"
+VISIT_API = "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events"
 SKIP_TITLE = re.compile(
     r"\b(board meeting|commission meeting|council meeting|cra meeting|code enforcement|planning (&|and) zoning)\b",
     re.I,
@@ -333,6 +334,74 @@ def from_county(name, page, calendar_id):
     return found
 
 
+def plain(value):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def visit_when(value):
+    text = str(value or "").strip()
+    if not text:
+        return None
+    when = datetime.fromisoformat(text.replace(" ", "T"))
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=ET)
+    return when
+
+
+def from_visit():
+    start = WINDOW_START.strftime("%Y-%m-%d")
+    end = WINDOW_END.strftime("%Y-%m-%d")
+    url = VISIT_API + "?per_page=50&start_date=%s&end_date=%s" % (start, end)
+    found = []
+    seen_pages = set()
+    while url and url not in seen_pages and len(seen_pages) < 8:
+        seen_pages.add(url)
+        payload = json.loads(fetch(url).decode("utf-8"))
+        rows = payload.get("events") if isinstance(payload, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError("bad json")
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            status = str(row.get("status") or "").lower()
+            title = plain(row.get("title"))
+            if status and status != "publish":
+                continue
+            if re.search(r"\bcancelled\b|\bcanceled\b", title, re.I):
+                continue
+            when = visit_when(row.get("start_date"))
+            if not when:
+                continue
+            end_at = visit_when(row.get("end_date")) or (when + timedelta(hours=2))
+            if end_at <= when:
+                end_at = when + timedelta(hours=2)
+            if not keep(when, end_at):
+                continue
+            venue = row.get("venue") if isinstance(row.get("venue"), dict) else {}
+            location = " ".join(plain(venue.get(key)) for key in ("venue", "address", "city", "zip"))
+            description = plain(row.get("description"))
+            link = https_url(row.get("url"), VISIT_PAGE)
+            place = town_of(location + " " + title + " " + description, "", location)
+            add_event(found, {
+                "id": event_id("Visit Space Coast", title, when),
+                "title": title[:160],
+                "start": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "end": end_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "town": place,
+                "venue": plain(venue.get("venue") or location)[:120],
+                "category": category_of(title, description, "event"),
+                "url": link,
+                "description": description[:400],
+                "source": "Visit Space Coast",
+                "sourceUrl": VISIT_PAGE,
+                "kind": "event",
+            })
+        nxt = payload.get("next_rest_url") or ""
+        url = nxt if nxt.startswith("https://www.visitspacecoast.com/") else ""
+    return found
+
+
 def from_launches():
     payload = json.loads(fetch(LL2).decode("utf-8"))
     found = []
@@ -382,6 +451,7 @@ def main():
     jobs = [("ical", item) for item in FEEDS]
     jobs.append(("county", ("Port St. John Library", "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar", 18)))
     jobs.append(("county", ("Brevard Parks and Recreation", "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar", 1)))
+    jobs.append(("visit", None))
     jobs.append(("cruise", None))
     jobs.append(("launch", None))
     for kind, item in jobs:
@@ -390,6 +460,8 @@ def main():
             label = name
         elif kind == "county":
             label, url = item[0], "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=%s" % item[2]
+        elif kind == "visit":
+            label, url = "Visit Space Coast", VISIT_API
         elif kind == "cruise":
             label, url = "Canaveral Port Authority", PDF_URL
         else:
@@ -399,6 +471,8 @@ def main():
                 rows = from_ics(name, town, page, url)
             elif kind == "county":
                 rows = from_county(item[0], item[1], item[2])
+            elif kind == "visit":
+                rows = from_visit()
             elif kind == "cruise":
                 rows = from_cruise()
             else:

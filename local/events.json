@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:11:01Z",
+ "updated": "2026-12-19T15:00:14Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -50,13 +50,6 @@
    "count": 0
   },
   {
-   "name": "Visit Space Coast",
-   "url": "https://www.visitspacecoast.com/?eventDisplay=list&ical=1",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError"
-  },
-  {
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
@@ -67,6 +60,12 @@
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
    "count": 17
+  },
+  {
+   "name": "Visit Space Coast",
+   "url": "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events",
+   "ok": true,
+   "count": 11
   },
   {
    "name": "Canaveral Port Authority",
@@ -181,6 +180,20 @@
    "kind": "cruise"
   },
   {
+   "id": "26f088832c93cf1a",
+   "title": "Run Run Santa 1 Mile",
+   "start": "2026-12-19T12:30:00Z",
+   "end": "2026-12-19T14:00:00Z",
+   "town": "Melbourne",
+   "venue": "CALVARY CHAPEL MELBOURNE \u2013 VIERA CAMPUS",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/run-run-santa-1-mile-2/",
+   "description": "Be a part of the Space Coast\u2019s Merriest One Mile Race on Sunday, December 20, 2026 in Viera! Run Run Santa 1 Mile is an all-Santa event with participants racing in our Florida-style Santa suit which is included with every registration. The race features a fast, festive 1 mile course that is perfect for everyone- from elite runners to families looking to celebrate the holidays together. Run Run San",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
+  },
+  {
    "id": "3f28e633c335fb72",
    "title": "Walter Butler Community Center is Open to Public",
    "start": "2026-12-19T15:00:00Z",
@@ -192,6 +205,48 @@
    "description": "Saturdays we open up the center for the public to enjoy our gym, game room and computer lab. Please call-in advance in case there is a rental that day. (321)433-4448 10:00am-2:00pm Free",
    "source": "Brevard Parks and Recreation",
    "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "90e97277a326f91e",
+   "title": "Jolly Days at Brevard Zoo",
+   "start": "2026-12-19T15:00:00Z",
+   "end": "2026-12-23T20:00:00Z",
+   "town": "Melbourne",
+   "venue": "BREVARD ZOO",
+   "category": "Family",
+   "url": "https://www.visitspacecoast.com/event/jolly-days-brevard-zoo/",
+   "description": "Put on your jingle bells and head to the Zoo for a flurry of festive fun! Meet Santa & Mrs. Claus, enjoy a blizzard of activities and music, and watch the animals \u201cunwrap\u201d holiday treats! Jolly Days activities are included with daytime Zoo admission.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
+  },
+  {
+   "id": "46730acaf67002e5",
+   "title": "Holiday Vintage Market At Lakeside Social",
+   "start": "2026-12-19T20:00:00Z",
+   "end": "2026-12-20T01:00:00Z",
+   "town": "Melbourne",
+   "venue": "Lakeside Social",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/holiday-vintage-market-at-lakeside-social/",
+   "description": "Shop vintage and Y2K clothing, jewelry, and more from local vendors at The Brevard Collective Holiday Market on Saturday, December 19, at Lakeside Social in Viera. Enjoy live music, food, and drinks. Free entry and Free Parking!",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
+  },
+  {
+   "id": "53fac73602e49ca2",
+   "title": "Downtown Melbourne Holiday Art & Wine Walk",
+   "start": "2026-12-19T21:00:00Z",
+   "end": "2026-12-20T01:00:00Z",
+   "town": "Melbourne",
+   "venue": "Downtown Melbourne",
+   "category": "Arts",
+   "url": "https://www.visitspacecoast.com/event/downtown-melbourne-holiday-art-wine-walk/",
+   "description": "Sip, shop & discover local art! Enjoy complimentary wine and light bites as you browse participating shops and galleries, meet local artists, watch live painting, and find one-of-a-kind gifts. Candlelight shopping until 8pm. 21+ to sip.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
    "kind": "event"
   },
   {
@@ -235,6 +290,20 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "7060b85aad025b36",
+   "title": "Holy Jolly Brunch",
+   "start": "2026-12-20T14:30:00Z",
+   "end": "2026-12-20T19:45:00Z",
+   "town": "Melbourne",
+   "venue": "BREVARD ZOO",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/holy-jolly-brunch/",
+   "description": "Bundle up in your holiday pajamas and join Brevard Zoo for a Holly Jolly Brunch at our Nyami Nyami River Lodge! Enjoy a cozy morning filled with delicious food, holiday activities, and special experiences for the whole family. Your party will enjoy a private, reserved table for a more intimate dining experience as you savor a delicious brunch with seasonal offerings. Of course, it wouldn\u2019t be a ho",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
   },
   {
    "id": "32f397813243db02",
@@ -402,6 +471,20 @@
    "description": "Open Gym is available to the public at no cost. Free",
    "source": "Brevard Parks and Recreation",
    "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "b10b724cee1ba10b",
+   "title": "A CHRISTMAS CAROL",
+   "start": "2026-12-22T00:30:00Z",
+   "end": "2026-12-22T03:00:00Z",
+   "town": "Melbourne",
+   "venue": "KING CENTER FOR THE PERFORMING ARTS",
+   "category": "Arts",
+   "url": "https://www.visitspacecoast.com/event/a-christmas-carol/",
+   "description": "The true spirit of Christmas lives in this heartwarming production of Charles Dicken\u2019s holiday classic. Audiences, young and old, will leave the theater enchanted by this timeless tale of the miraculous redemption of Ebenezer Scrooge. Guided by the ghosts of Jacob Marley, and Christmas Past, Present and Future, the world\u2019s most famous miser undergoes a magical, stirring transformation into a marve",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
    "kind": "event"
   },
   {
@@ -629,6 +712,20 @@
    "kind": "event"
   },
   {
+   "id": "38509cad0cc3b8e6",
+   "title": "Christmas Eve Eve Tiki Party at Intracoastal Brewing Company",
+   "start": "2026-12-23T16:00:00Z",
+   "end": "2026-12-24T03:00:00Z",
+   "town": "Melbourne",
+   "venue": "Intracoastal Brewing Company",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/intracoastal-brewing-company-christmas-eve-eve-eve-party/",
+   "description": "Our favorite holiday tiki tradition is back! Our Christmas Eve Eve Tiki Party at Intracoastal Brewing Company is crashing into the holidays with ALL the holiday cheer and just the right amount of mayhem. Wednesday December 23rd || 11am \u2013 10pm Here\u2019s what\u2019s going down: Live Music from SkyClub 2-5pm & HOT PINK 7-10pm Double Tiki Beer Release! Christmas Tree Toss 6pm (registration 5pm) Festive Fun Ru",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
+  },
+  {
    "id": "8601920913f9b0de",
    "title": "Youth Volleyball at Walter Butler Community Center",
    "start": "2026-12-23T22:30:00Z",
@@ -727,6 +824,20 @@
    "kind": "event"
   },
   {
+   "id": "819c63402d89440d",
+   "title": "Surfin\u2019 Mingle Cocoa Beach",
+   "start": "2026-12-24T13:00:00Z",
+   "end": "2026-12-24T18:00:00Z",
+   "town": "Cocoa Beach",
+   "venue": "DOWNTOWN COCOA BEACH",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/surfin-mingle-street-party/",
+   "description": "A free, family friendly street party. A perfect opportunity to hang out downtown after Surfing Santa\u2019s on the beach. Unique vendors for those very last minute shoppers, food trucks and a Bloody Mary tent. A perfect way to start your day.",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
+  },
+  {
    "id": "38f57b799510c19f",
    "title": "Disney Treasure in port",
    "start": "2026-12-26T11:00:00Z",
@@ -781,6 +892,20 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "e77bb6895f2417ab",
+   "title": "The Skydiving Saint Nicks",
+   "start": "2026-12-26T15:30:00Z",
+   "end": "2026-12-26T21:00:00Z",
+   "town": "Melbourne",
+   "venue": "THE CROWNE PLAZA MELBOURNE OCEANFRONT",
+   "category": "Food & Markets",
+   "url": "https://www.visitspacecoast.com/event/the-skydiving-saint-nicks-2/",
+   "description": "Come watch Santa, Mrs. Claus and their crew of high-flying elves parachute from a Bell 412 helicopter over Melbourne Beach! Join us December 26 at the Crowne Plaza Melbourne Oceanfront for this one-of-a-kind holiday skydiving event. The event is open to the public, and tandem skydives will also be available for anyone ready to experience the Space Coast from a whole different perspective. Presente",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
   },
   {
    "id": "2acdc3eacf90f2d1",
@@ -851,6 +976,20 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "9b24474921ee5a25",
+   "title": "Snow White in Melbourne",
+   "start": "2026-12-27T21:00:00Z",
+   "end": "2026-12-27T23:30:00Z",
+   "town": "Melbourne",
+   "venue": "MAXWELL C. KING CENTER FOR THE PERFORMING ARTS",
+   "category": "Arts",
+   "url": "https://www.visitspacecoast.com/event/snow-white-in-melbourne/",
+   "description": "Snow White Ballet Classical Arts Entertainment presents Snow White, a vibrant family-friendly ballet filled with color, charm, humor, and theatrical magic. Performed by the United European Ballet Company, this production brings the beloved fairy tale to life in a bright Broadway-style format, blending classical ballet with expressive storytelling, lively character work, and spectacular stage desig",
+   "source": "Visit Space Coast",
+   "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
   },
   {
    "id": "ca90771680b027a9",
