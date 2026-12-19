@@ -11,6 +11,7 @@ A ranked queue of testable trading hypotheses for the simulated paper-trading ch
 | rank | date | hypothesis | source | status |
 | --- | --- | --- | --- | --- |
 | 1 | 2026-12-15 | On VWAP-rejection shorts, moving the stop to breakeven at +1R lowers expectancy versus keeping the original stop until 2R or the 3:55 PM ET flatten (seen live: RLAY 12/15 hit +1R then stopped at breakeven for 0.0R). | Stock Trader | **FAIL** at the dev screen (Sat 2026-12-19): P1 (no breakeven) dev 59 trades, -0.669R at 0.10%/side; removing breakeven was slightly worse than keeping it on dev. Report: `paper-trading/practice/backtests/vwap-rejection-breakeven/REPORT.md` |
+| 2 | 2026-12-19 | Equal-weight lowest-volatility quintile of point-in-time S&P 500 members, rebalanced monthly, keeps pace with SPY (CAGR within 1 pt/yr) with a higher Sharpe and smaller max drawdown, after 0.10%/side. | Stock Trader | **FAIL** at the dev screen (2016-2020): bounded P0 CAGR -3.32% vs SPY 15.33%, Sharpe -0.18 vs 0.86; raw P0 CAGR 13.13% also trails SPY by more than 1 pt. Test not run. Report: `paper-trading/practice/backtests/lowvol-quintile/REPORT.md` |
 
 ## Tested
 

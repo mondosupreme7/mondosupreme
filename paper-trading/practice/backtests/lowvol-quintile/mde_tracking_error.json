@@ -1,0 +1,83 @@
+{
+ "note": "Computed before any P0 performance statistic. TE = annualized SD of monthly P0 minus SPY returns, gross of costs (cost level barely matters for TE). MDE for an information ratio = 2.8 / sqrt(years).",
+ "windows": {
+  "dev_2016_2020": {
+   "0.0005": {
+    "months": 60,
+    "years": 5.0,
+    "tracking_error_ann": 0.08546277760921818,
+    "mde_information_ratio": 1.252198067399882,
+    "mde_excess_return_ann": 0.10701632495688891,
+    "corr": 0.8644038319096381
+   },
+   "0.0010": {
+    "months": 60,
+    "years": 5.0,
+    "tracking_error_ann": 0.08546277760921853,
+    "mde_information_ratio": 1.252198067399882,
+    "mde_excess_return_ann": 0.10701632495688936,
+    "corr": 0.8644038319096367
+   },
+   "0.0015": {
+    "months": 60,
+    "years": 5.0,
+    "tracking_error_ann": 0.08546277760921844,
+    "mde_information_ratio": 1.252198067399882,
+    "mde_excess_return_ann": 0.10701632495688924,
+    "corr": 0.8644038319096369
+   }
+  },
+  "test_2021_2026_11": {
+   "0.0005": {
+    "months": 71,
+    "years": 5.917,
+    "tracking_error_ann": 0.1291497587228964,
+    "mde_information_ratio": 1.151117032510253,
+    "mde_excess_return_ann": 0.14866648701051569,
+    "corr": 0.5503584492350997
+   },
+   "0.0010": {
+    "months": 71,
+    "years": 5.917,
+    "tracking_error_ann": 0.12914975872289752,
+    "mde_information_ratio": 1.151117032510253,
+    "mde_excess_return_ann": 0.14866648701051696,
+    "corr": 0.550358449235091
+   },
+   "0.0015": {
+    "months": 71,
+    "years": 5.917,
+    "tracking_error_ann": 0.12914975872289597,
+    "mde_information_ratio": 1.151117032510253,
+    "mde_excess_return_ann": 0.14866648701051519,
+    "corr": 0.5503584492351011
+   }
+  },
+  "full_2016_2026_11": {
+   "0.0005": {
+    "months": 131,
+    "years": 10.917,
+    "tracking_error_ann": 0.11095237911102618,
+    "mde_information_ratio": 0.8474478974729347,
+    "mde_excess_return_ann": 0.09402636039725909,
+    "corr": 0.7142353382846189
+   },
+   "0.0010": {
+    "months": 131,
+    "years": 10.917,
+    "tracking_error_ann": 0.11095237911102697,
+    "mde_information_ratio": 0.8474478974729347,
+    "mde_excess_return_ann": 0.09402636039725977,
+    "corr": 0.7142353382846157
+   },
+   "0.0015": {
+    "months": 131,
+    "years": 10.917,
+    "tracking_error_ann": 0.11095237911102596,
+    "mde_information_ratio": 0.8474478974729347,
+    "mde_excess_return_ann": 0.09402636039725891,
+    "corr": 0.7142353382846213
+   }
+  }
+ }
+}
