@@ -1491,14 +1491,21 @@ def main(argv=None):
     args = parser.parse_args(argv)
     now = parse_now(args.now) if args.now else eastern_now()
     try:
-        return settle_path(Path(args.ledger), now)
+        code = settle_path(Path(args.ledger), now)
     except (OSError, json.JSONDecodeError, SettlementError) as error:
         reason = str(error).splitlines()[0][:200]
         print("Settlement failed (" + reason + "). Ledger not written.")
         import data_freshness
 
         data_freshness.mark_stale(Path(args.ledger), reason, dumps=dumps)
-        return 1
+        code = 1
+    try:
+        import config_drift
+
+        config_drift.report_drift()
+    except Exception as drift_error:
+        print("CONFIG_DRIFT check failed (" + str(drift_error).splitlines()[0][:120] + "). Gates were not changed.")
+    return code
 
 
 if __name__ == "__main__":

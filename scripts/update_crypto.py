@@ -836,14 +836,21 @@ def main(argv=None, *, opener=None, pause=None, rng=None):
         return fetch_marks(symbols, moment, opener=opener, pause=pause or time.sleep, rng=rng)
 
     try:
-        return refresh_path(Path(args.file), now, fetch)
+        code = refresh_path(Path(args.file), now, fetch)
     except (OSError, json.JSONDecodeError, RefreshError, ArithmeticError) as error:
         reason = public_error(error)
         print("Crypto refresh failed (" + reason + "). File not written.")
         import data_freshness
 
         data_freshness.mark_stale(Path(args.file), reason, dumps=lambda document: render(document))
-        return 1
+        code = 1
+    try:
+        import config_drift
+
+        config_drift.report_drift()
+    except Exception as drift_error:
+        print("CONFIG_DRIFT check failed (" + str(drift_error).splitlines()[0][:120] + "). Gates were not changed.")
+    return code
 
 
 if __name__ == "__main__":

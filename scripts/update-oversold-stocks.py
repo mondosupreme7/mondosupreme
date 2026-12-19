@@ -3509,10 +3509,27 @@ def refresh_published_quotes():
     return 0
 
 
+def report_config_drift():
+    try:
+        import config_drift
+
+        config_drift.report_drift()
+    except Exception as error:
+        print("CONFIG_DRIFT check failed (" + str(error).splitlines()[0][:120] + "). Gates were not changed.", flush=True)
+
+
 def main():
     import data_freshness
 
     self_test()
+    code = run_scan()
+    report_config_drift()
+    return code
+
+
+def run_scan():
+    import data_freshness
+
     if os.environ.get("STOCKS_QUOTES") == "1":
         return refresh_published_quotes() or 0
     if os.environ.get("STOCKS_SWING_ONLY") == "1":
