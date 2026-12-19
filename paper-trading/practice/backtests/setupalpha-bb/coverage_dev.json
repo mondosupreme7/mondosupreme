@@ -1,0 +1,52 @@
+{
+ "members_ever": 775,
+ "members_with_usable_data": 432,
+ "corrupt_excluded": [
+  [
+   "CPWR",
+   0.942
+  ],
+  [
+   "EP",
+   0.734
+  ],
+  [
+   "MI",
+   0.705
+  ]
+ ],
+ "member_days": 1377925,
+ "covered_member_days": 880702,
+ "coverage": 0.6391508971823575,
+ "coverage_by_year": {
+  "2005": 0.528,
+  "2006": 0.554,
+  "2007": 0.576,
+  "2008": 0.603,
+  "2009": 0.626,
+  "2010": 0.649,
+  "2011": 0.658,
+  "2012": 0.682,
+  "2013": 0.705,
+  "2014": 0.715,
+  "2015": 0.733
+ },
+ "names_with_missing_member_days": 340,
+ "bound_-1R": {
+  "imputed_trades": 311.6,
+  "loss_R": -1.0,
+  "bound_mean_R": -0.30275352346555956
+ },
+ "bound_avg losing trade": {
+  "imputed_trades": 311.6,
+  "loss_R": -0.8722823309290894,
+  "bound_mean_R": -0.2566667171673609
+ },
+ "bound_worst trade": {
+  "imputed_trades": 311.6,
+  "loss_R": -7.611152335283658,
+  "bound_mean_R": -2.6883819122434294
+ },
+ "P0_dev_mean_R_0_10": 0.09089493515254748,
+ "P0_dev_trades": 552
+}
