@@ -267,6 +267,7 @@ def metrics(mark, spec, full):
         "note": note,
         "slope": slope,
         "volume": volume,
+        "barDate": mark.get("barDate"),
     }
 
 
@@ -316,6 +317,8 @@ def place(row, stats):
         "ma200": stats["ma200"],
         "note": stats["note"],
     }
+    if stats.get("barDate"):
+        ordered["barDate"] = stats["barDate"]
     for key, value in row.items():
         if key not in ordered:
             ordered[key] = value
@@ -413,7 +416,7 @@ def parse_yahoo(payload, now):
     closes = trailing(closes_by_day, end)
     if end not in volume_by_day:
         raise RefreshError("missing volume")
-    return {"closes": closes, "volume": volume_by_day[end]}
+    return {"closes": closes, "volume": volume_by_day[end], "barDate": end.isoformat()}
 
 
 def parse_gecko(payload, now):
@@ -449,7 +452,7 @@ def parse_gecko(payload, now):
     closes = trailing(closes_by_day, end)
     if end not in volume_by_day:
         raise RefreshError("missing volume")
-    return {"closes": closes, "volume": volume_by_day[end]}
+    return {"closes": closes, "volume": volume_by_day[end], "barDate": end.isoformat()}
 
 
 def yahoo_url_for_attempt(url, attempt):
@@ -606,7 +609,10 @@ def apply_alpaca_closes(symbol, mark, closes, required=None):
         return mark
     fallback = mark["closes"]
     if len(closes) >= required or len(closes) >= len(fallback):
-        return {"closes": closes, "volume": mark["volume"]}
+        kept = {"closes": closes, "volume": mark["volume"]}
+        if mark.get("barDate"):
+            kept["barDate"] = mark["barDate"]
+        return kept
     print(
         symbol + " Alpaca close series is shorter than the fallback. Using fallback closes.",
         flush=True,
@@ -792,7 +798,20 @@ def refresh_path(path, now, fetch):
         if row["symbol"] not in symbols:
             symbols.append(row["symbol"])
     marks = fetch(symbols, now)
+    import data_freshness
+
+    try:
+        data_freshness.gate_crypto_marks(marks, symbols, now)
+    except data_freshness.FreshnessError as error:
+        raise RefreshError(str(error)) from error
     apply_quotes(book, marks, now)
+    try:
+        data_freshness.gate_crypto_book(book, now)
+    except data_freshness.FreshnessError as error:
+        raise RefreshError(str(error)) from error
+    book.pop("stale", None)
+    book.pop("staleReason", None)
+    book.pop("staleAt", None)
     sleeve = book.get("sleeve") if isinstance(book.get("sleeve"), dict) else {}
     for position in sleeve.get("positions") or []:
         confirm_buy(position)
@@ -819,7 +838,11 @@ def main(argv=None, *, opener=None, pause=None, rng=None):
     try:
         return refresh_path(Path(args.file), now, fetch)
     except (OSError, json.JSONDecodeError, RefreshError, ArithmeticError) as error:
-        print("Crypto refresh failed (" + public_error(error) + "). File not written.")
+        reason = public_error(error)
+        print("Crypto refresh failed (" + reason + "). File not written.")
+        import data_freshness
+
+        data_freshness.mark_stale(Path(args.file), reason, dumps=lambda document: render(document))
         return 1
 
 

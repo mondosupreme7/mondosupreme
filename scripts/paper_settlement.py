@@ -1452,6 +1452,15 @@ def settle_path(path, now, fetch=None):
     symbols = symbols_in_play(book)
     # A flat book has nothing to quote. The mark is the cash snapshot.
     bars = fetch(symbols) if symbols else {}
+    if symbols:
+        import data_freshness
+
+        try:
+            data_freshness.gate_ledger_marks(book, bars, now)
+        except data_freshness.FreshnessError as error:
+            raise SettlementError(str(error)) from error
+        if not bars:
+            raise SettlementError("settlement bars are empty")
     updated, applied = settle_book(book, bars, now)
     if not applied:
         print("Sessions already settled.")
@@ -1484,7 +1493,11 @@ def main(argv=None):
     try:
         return settle_path(Path(args.ledger), now)
     except (OSError, json.JSONDecodeError, SettlementError) as error:
-        print("Settlement failed (" + str(error).splitlines()[0][:200] + "). Ledger not written.")
+        reason = str(error).splitlines()[0][:200]
+        print("Settlement failed (" + reason + "). Ledger not written.")
+        import data_freshness
+
+        data_freshness.mark_stale(Path(args.ledger), reason, dumps=dumps)
         return 1
 
 

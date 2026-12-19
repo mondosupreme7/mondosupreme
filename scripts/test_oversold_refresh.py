@@ -99,6 +99,26 @@ def stale_snapshot(fetched_at):
     }
 
 
+class FreshnessPublishTest(unittest.TestCase):
+    def test_price_only_patch_fails_the_series_gate(self):
+        import data_freshness
+
+        row = {
+            "symbol": "BANR",
+            "price": 61.03,
+            "barDate": "2026-12-18",
+            "series": {"c": [66.27]},
+        }
+        with self.assertRaises(data_freshness.FreshnessError):
+            data_freshness.gate_stock_rows([row], at("2026-12-18T21:10:00Z"))
+
+    def test_empty_research_list_is_a_failure(self):
+        import data_freshness
+
+        with self.assertRaises(data_freshness.FreshnessError):
+            data_freshness.gate_stock_rows([], at("2026-12-18T21:10:00Z"))
+
+
 class RegimeRefreshTest(unittest.TestCase):
     def test_quote_refresh_recomputes_regime_from_fresh_bars(self):
         previous = stale_snapshot("2026-12-03T20:56:18Z")
@@ -149,12 +169,16 @@ class AfterCloseDueTest(unittest.TestCase):
         quote = stale_snapshot("2026-12-04T20:56:18Z")
         self.assertIs(screener.covers_session_close(quote, screener.ny_session_date(late)), False)
         self.assertTrue(screener.after_close_due(late, quote))
-        scanned = {"fetchedAt": "2026-12-04T22:37:00Z"}
-        self.assertIs(screener.covers_session_close(scanned, screener.ny_session_date(late)), True)
+        scanned = {"scannedAt": "2026-12-04T22:37:00Z", "fetchedAt": "2026-12-04T22:37:00Z"}
+        self.assertTrue(screener.scan_covers_session(scanned, screener.ny_session_date(late)))
         self.assertFalse(screener.after_close_due(at("2026-12-04T23:41:00Z"), scanned))
         self.assertFalse(screener.after_close_due(late, scanned))
+        # A quote refresh stamp after the close is not a full scan.
+        quote_after = {"fetchedAt": "2026-12-04T22:37:00Z"}
+        self.assertFalse(screener.scan_covers_session(quote_after, screener.ny_session_date(late)))
+        self.assertTrue(screener.after_close_due(late, quote_after))
         # The slot's own stamp is after midnight UTC and still Friday evening.
-        own = {"fetchedAt": "2026-12-05T01:43:00Z"}
+        own = {"scannedAt": "2026-12-05T01:43:00Z", "fetchedAt": "2026-12-05T01:43:00Z"}
         self.assertEqual(screener.ny_session_date(screener.fetched_moment(own)).isoformat(), "2026-12-04")
         self.assertFalse(screener.after_close_due(late, own))
 
@@ -164,25 +188,29 @@ class AfterCloseDueTest(unittest.TestCase):
         self.assertEqual(screener.ny_session_date(moment).isoformat(), "2026-12-03")
         previous = stale_snapshot("2026-12-03T20:56:18Z")
         self.assertTrue(screener.after_close_due(moment, previous))
-        self.assertIsNone(screener.covers_session_close({"fetchedAt": "not-a-stamp"}, screener.ny_session_date(moment)))
+        self.assertFalse(screener.scan_covers_session({"fetchedAt": "not-a-stamp"}, screener.ny_session_date(moment)))
         self.assertTrue(screener.after_close_due(moment, {"fetchedAt": "not-a-stamp"}))
         self.assertTrue(screener.after_close_due(moment, {}))
 
-    def test_early_start_and_weekend_morning_are_not_due(self):
-        # 21:10 UTC is 16:10 EST, before the 16:15 mark.
+    def test_early_start_waits_and_weekend_morning_catches_a_missed_friday(self):
+        # 21:10 UTC is 16:10 EST, before the 16:15 mark. Thursday is already covered.
         early = at("2026-12-03T21:10:00Z")
-        self.assertFalse(screener.after_close_due(early, {"fetchedAt": "2026-11-27T22:00:00Z"}))
-        # Saturday afternoon UTC is Saturday morning in New York.
+        self.assertFalse(screener.after_close_due(early, {"scannedAt": "2026-12-02T22:00:00Z"}))
+        # Saturday morning still scans Friday when Friday's close was missed.
         saturday = at("2026-12-05T15:00:00Z")
         self.assertEqual(screener.ny_session_date(saturday).isoformat(), "2026-12-05")
-        self.assertFalse(screener.after_close_due(saturday, {"fetchedAt": "2026-12-04T22:37:00Z"}))
+        self.assertTrue(screener.after_close_due(saturday, {"scannedAt": "2026-12-03T22:37:00Z"}))
+        self.assertFalse(screener.after_close_due(saturday, {"scannedAt": "2026-12-04T22:37:00Z"}))
+        # A delayed 01:43 UTC Friday slot that starts at 07:13 UTC is Friday 02:13 EST.
+        delayed = at("2026-12-18T07:13:00Z")
+        self.assertTrue(screener.after_close_due(delayed, {"scannedAt": "2026-12-11T05:56:41Z"}))
 
     def test_summer_late_slot_is_still_the_prior_session(self):
         # 01:43 UTC Saturday is Friday 21:43 EDT.
         moment = at("2026-07-11T01:43:00Z")
         self.assertEqual(screener.ny_session_date(moment).isoformat(), "2026-07-10")
-        self.assertTrue(screener.after_close_due(moment, {"fetchedAt": "2026-07-10T20:10:00Z"}))
-        self.assertFalse(screener.after_close_due(moment, {"fetchedAt": "2026-07-10T22:37:00Z"}))
+        self.assertTrue(screener.after_close_due(moment, {"scannedAt": "2026-07-10T20:10:00Z"}))
+        self.assertFalse(screener.after_close_due(moment, {"scannedAt": "2026-07-10T22:37:00Z"}))
 
 
 class WorkflowScheduleTest(unittest.TestCase):

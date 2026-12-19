@@ -669,7 +669,12 @@ class PaperSettlementTest(unittest.TestCase):
                 self.assertEqual(settle.main(["--ledger", str(path), "--now", "2026-11-11T16:30:00-05:00"]), 1)
             finally:
                 settle.fetch_yahoo = real_fetch
-            self.assertEqual(path.read_bytes(), before)
+            marked = json.loads(path.read_text(encoding="utf-8"))
+            original = json.loads(before.decode("utf-8"))
+            self.assertTrue(marked.get("stale"))
+            self.assertEqual(marked.get("workingOrders"), original.get("workingOrders"))
+            self.assertEqual(marked.get("events"), original.get("events"))
+            self.assertEqual(marked.get("balances"), original.get("balances"))
 
     def test_main_before_the_close_leaves_the_copy_unchanged(self):
         with tempfile.TemporaryDirectory() as folder:

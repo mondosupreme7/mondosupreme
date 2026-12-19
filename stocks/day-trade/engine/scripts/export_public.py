@@ -35,6 +35,8 @@ def build():
     return {
         "schemaVersion": 1,
         "generatedAt": balances.get("asOf") or D.now_et().isoformat(timespec="seconds"),
+        "stale": bool(led.get("stale")),
+        "staleReason": led.get("staleReason") or "",
         "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
         "rulesVersion": ver.group(1) if ver else None,
         "rulesSummary": [

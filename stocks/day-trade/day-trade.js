@@ -761,10 +761,12 @@
       if (balances.asOfEt) stamp = 'As of ' + String(balances.asOfEt);
       else if (balances.asOf || book.generatedAt) stamp = 'As of ' + whenLabel(balances.asOf || book.generatedAt);
       if (stamp) asOf.appendChild(document.createTextNode(stamp));
-      if (isBookStale(book, new Date())) {
-        var staleLabel = marketOpen(new Date())
-          ? 'Stale. The book is more than 30 minutes old during the session.'
-          : 'Stale. The book is older than the last session close.';
+      if (book.stale === true || isBookStale(book, new Date())) {
+        var staleLabel = book.staleReason
+          ? 'Stale. ' + String(book.staleReason)
+          : (marketOpen(new Date())
+            ? 'Stale. The book is more than 30 minutes old during the session.'
+            : 'Stale. The book is older than the last session close.');
         asOf.appendChild(chip('Stale', staleLabel));
       }
       var log = Array.isArray(book.dailyLog) ? book.dailyLog : [];

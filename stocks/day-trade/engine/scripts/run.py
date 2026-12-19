@@ -6,7 +6,7 @@ A scheduled run outside the session
 window exits 0 without writing. Quote outages are logged on the daily log and also
 exit 0. A blocked public word exits 1 so the workflow does not publish it.
 """
-import os, sys
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dtlib as D
 import export_public
@@ -54,6 +54,10 @@ def main():
         except D.DataError as err:
             D.note_data_failure(str(err))
             print(f"DATA_UNAVAILABLE {err}")
+            import data_freshness
+            data_freshness.mark_stale(D.PUBLIC_BOOK, str(err), dumps=lambda document: json.dumps(document, indent=1) + "\n")
+            data_freshness.mark_stale(D.LEDGER, str(err))
+            return 1
         rc = export_public.main()
         if rc:
             return rc

@@ -2080,6 +2080,9 @@
     var paceNode = document.getElementById('paperPace');
     if (equity) equity.textContent = 'Equity ' + money(summary.equity);
     if (meta) meta.textContent = stripMeta(summary);
+    if (book && book.stale && equity) {
+      equity.textContent += ' · Stale' + (book.staleReason ? ': ' + book.staleReason : '');
+    }
     if (!paceNode) return;
     var spec = book ? readGoal(book) : null;
     var pending = book ? goalPending(book) : null;

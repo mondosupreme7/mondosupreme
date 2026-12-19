@@ -215,6 +215,35 @@ class FileTest(unittest.TestCase):
                 crypto.refresh_path(path, NOW, boom)
             self.assertEqual(path.read_bytes(), before)
 
+    def test_empty_marks_are_a_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "crypto.json"
+            path.write_text(PRODUCTION, encoding="utf-8")
+            before = path.read_bytes()
+
+            def empty(_symbols, _now):
+                return {}
+
+            with self.assertRaises(crypto.RefreshError):
+                crypto.refresh_path(path, NOW, empty)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_stale_crypto_close_is_a_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "crypto.json"
+            path.write_text(PRODUCTION, encoding="utf-8")
+            before = path.read_bytes()
+
+            def stale(symbols, _now):
+                return {
+                    symbol: dict(mark(rising()), barDate="2026-11-18")
+                    for symbol in symbols
+                }
+
+            with self.assertRaises(crypto.RefreshError):
+                crypto.refresh_path(path, NOW, stale)
+            self.assertEqual(path.read_bytes(), before)
+
     def test_success_leaves_sleeve_and_rules_bytes(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "crypto.json"
@@ -620,7 +649,10 @@ class RetryTest(unittest.TestCase):
 
         code, after, before, output, opener, path = self.run_main(handler, sleeps)
         self.assertEqual(code, 1)
-        self.assertEqual(after, before)
+        marked = json.loads(after.decode("utf-8"))
+        original = json.loads(before.decode("utf-8"))
+        self.assertTrue(marked.get("stale"))
+        self.assertEqual(marked.get("watchlist"), original.get("watchlist"))
         self.assertFalse(path.with_name("crypto.json.tmp").exists())
         self.assertIn("429 after " + str(crypto.QUICK_ATTEMPTS) + " tries", output)
         self.assertIn("CoinGecko fallback failed (429 after 3 tries)", output)
@@ -650,7 +682,10 @@ class RetryTest(unittest.TestCase):
 
         code, after, before, output, _opener, path = self.run_main(handler, sleeps)
         self.assertEqual(code, 1)
-        self.assertEqual(after, before)
+        marked = json.loads(after.decode("utf-8"))
+        original = json.loads(before.decode("utf-8"))
+        self.assertTrue(marked.get("stale"))
+        self.assertEqual(marked.get("watchlist"), original.get("watchlist"))
         self.assertFalse(path.with_name("crypto.json.tmp").exists())
         self.assertIn("missing close after " + str(crypto.QUICK_ATTEMPTS) + " tries", output)
         self.assertIn("CoinGecko fallback failed (missing close after 3 tries)", output)
