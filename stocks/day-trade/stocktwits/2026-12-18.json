@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-18",
+  "source": "https://api.stocktwits.com/api/2/streams/symbol/<TICKER>.json",
+  "note": "logging only",
+  "rows": [
+    {
+      "ticker": "SPY",
+      "fetchedAt": "2026-12-19T04:03:29Z",
+      "posts": 30,
+      "bullish": 7,
+      "bearish": 4,
+      "untagged": 19,
+      "newestPost": "2026-12-19T04:01:58Z",
+      "oldestPost": "2026-12-19T03:17:22Z",
+      "watchlistCount": 642169
+    },
+    {
+      "ticker": "SNDK",
+      "fetchedAt": "2026-12-19T04:03:30Z",
+      "posts": 30,
+      "bullish": 15,
+      "bearish": 0,
+      "untagged": 15,
+      "newestPost": "2026-12-19T03:58:26Z",
+      "oldestPost": "2026-12-18T23:58:11Z",
+      "watchlistCount": 45143
+    },
+    {
+      "ticker": "WOLF",
+      "fetchedAt": "2026-12-19T04:03:31Z",
+      "posts": 30,
+      "bullish": 12,
+      "bearish": 1,
+      "untagged": 17,
+      "newestPost": "2026-12-19T02:05:38Z",
+      "oldestPost": "2026-12-18T15:02:39Z",
+      "watchlistCount": 20723
+    },
+    {
+      "ticker": "NKE",
+      "fetchedAt": "2026-12-19T04:03:32Z",
+      "posts": 30,
+      "bullish": 4,
+      "bearish": 9,
+      "untagged": 17,
+      "newestPost": "2026-12-19T04:00:52Z",
+      "oldestPost": "2026-12-19T02:04:02Z",
+      "watchlistCount": 142328
+    },
+    {
+      "ticker": "MU",
+      "fetchedAt": "2026-12-19T04:03:33Z",
+      "posts": 30,
+      "bullish": 9,
+      "bearish": 2,
+      "untagged": 19,
+      "newestPost": "2026-12-19T04:01:18Z",
+      "oldestPost": "2026-12-19T02:01:04Z",
+      "watchlistCount": 227330
+    },
+    {
+      "ticker": "DELL",
+      "fetchedAt": "2026-12-19T04:03:35Z",
+      "posts": 30,
+      "bullish": 13,
+      "bearish": 1,
+      "untagged": 16,
+      "newestPost": "2026-12-19T03:04:11Z",
+      "oldestPost": "2026-12-18T04:01:25Z",
+      "watchlistCount": 33618
+    },
+    {
+      "ticker": "CCL",
+      "fetchedAt": "2026-12-19T04:03:36Z",
+      "posts": 30,
+      "bullish": 9,
+      "bearish": 2,
+      "untagged": 19,
+      "newestPost": "2026-12-19T03:13:01Z",
+      "oldestPost": "2026-12-18T18:22:33Z",
+      "watchlistCount": 89446
+    },
+    {
+      "ticker": "DRI",
+      "fetchedAt": "2026-12-19T04:03:37Z",
+      "posts": 30,
+      "bullish": 5,
+      "bearish": 1,
+      "untagged": 24,
+      "newestPost": "2026-12-19T01:37:08Z",
+      "oldestPost": "2026-12-18T13:43:24Z",
+      "watchlistCount": 4372
+    },
+    {
+      "ticker": "ARM",
+      "fetchedAt": "2026-12-19T04:03:38Z",
+      "posts": 30,
+      "bullish": 13,
+      "bearish": 1,
+      "untagged": 16,
+      "newestPost": "2026-12-19T02:01:09Z",
+      "oldestPost": "2026-12-17T15:15:04Z",
+      "watchlistCount": 34464
+    },
+    {
+      "ticker": "BB",
+      "fetchedAt": "2026-12-19T04:03:39Z",
+      "posts": 30,
+      "bullish": 21,
+      "bearish": 1,
+      "untagged": 8,
+      "newestPost": "2026-12-19T04:03:10Z",
+      "oldestPost": "2026-12-19T02:10:38Z",
+      "watchlistCount": 152497
+    },
+    {
+      "ticker": "MRNA",
+      "fetchedAt": "2026-12-19T04:03:41Z",
+      "posts": 30,
+      "bullish": 8,
+      "bearish": 4,
+      "untagged": 18,
+      "newestPost": "2026-12-18T23:57:16Z",
+      "oldestPost": "2026-12-18T19:12:33Z",
+      "watchlistCount": 118213
+    },
+    {
+      "ticker": "KMX",
+      "fetchedAt": "2026-12-19T04:03:42Z",
+      "posts": 30,
+      "bullish": 7,
+      "bearish": 10,
+      "untagged": 13,
+      "newestPost": "2026-12-18T21:15:42Z",
+      "oldestPost": "2026-12-17T13:22:18Z",
+      "watchlistCount": 6115
+    },
+    {
+      "ticker": "TENB",
+      "fetchedAt": "2026-12-19T04:03:43Z",
+      "posts": 30,
+      "bullish": 5,
+      "bearish": 0,
+      "untagged": 25,
+      "newestPost": "2026-12-18T16:22:19Z",
+      "oldestPost": "2026-12-04T09:45:52Z",
+      "watchlistCount": 1936
+    },
+    {
+      "ticker": "NTSK",
+      "fetchedAt": "2026-12-19T04:03:44Z",
+      "posts": 30,
+      "bullish": 9,
+      "bearish": 1,
+      "untagged": 20,
+      "newestPost": "2026-12-19T00:48:00Z",
+      "oldestPost": "2026-12-17T14:48:56Z",
+      "watchlistCount": 2298
+    },
+    {
+      "ticker": "PANW",
+      "fetchedAt": "2026-12-19T04:03:45Z",
+      "posts": 30,
+      "bullish": 6,
+      "bearish": 14,
+      "untagged": 10,
+      "newestPost": "2026-12-19T03:36:31Z",
+      "oldestPost": "2026-12-18T18:29:58Z",
+      "watchlistCount": 41991
+    },
+    {
+      "ticker": "MSTR",
+      "fetchedAt": "2026-12-19T04:03:46Z",
+      "posts": 30,
+      "bullish": 10,
+      "bearish": 0,
+      "untagged": 20,
+      "newestPost": "2026-12-19T04:03:05Z",
+      "oldestPost": "2026-12-19T02:06:55Z",
+      "watchlistCount": 85307
+    },
+    {
+      "ticker": "BMNR",
+      "fetchedAt": "2026-12-19T04:03:48Z",
+      "posts": 30,
+      "bullish": 19,
+      "bearish": 1,
+      "untagged": 10,
+      "newestPost": "2026-12-19T03:24:23Z",
+      "oldestPost": "2026-12-18T19:11:28Z",
+      "watchlistCount": 29535
+    },
+    {
+      "ticker": "CRCL",
+      "fetchedAt": "2026-12-19T04:03:49Z",
+      "posts": 30,
+      "bullish": 8,
+      "bearish": 3,
+      "untagged": 19,
+      "newestPost": "2026-12-18T21:58:21Z",
+      "oldestPost": "2026-12-16T00:33:09Z",
+      "watchlistCount": 23281
+    },
+    {
+      "ticker": "IBIT",
+      "fetchedAt": "2026-12-19T04:03:50Z",
+      "posts": 30,
+      "bullish": 13,
+      "bearish": 0,
+      "untagged": 17,
+      "newestPost": "2026-12-19T02:10:24Z",
+      "oldestPost": "2026-12-18T13:40:34Z",
+      "watchlistCount": 21001
+    },
+    {
+      "ticker": "COIN",
+      "fetchedAt": "2026-12-19T04:03:51Z",
+      "posts": 30,
+      "bullish": 13,
+      "bearish": 1,
+      "untagged": 16,
+      "newestPost": "2026-12-19T03:34:27Z",
+      "oldestPost": "2026-12-18T20:35:24Z",
+      "watchlistCount": 139381
+    },
+    {
+      "ticker": "EXK",
+      "fetchedAt": "2026-12-19T04:03:52Z",
+      "posts": 30,
+      "bullish": 4,
+      "bearish": 4,
+      "untagged": 22,
+      "newestPost": "2026-12-18T17:09:04Z",
+      "oldestPost": "2026-12-16T15:06:25Z",
+      "watchlistCount": 5657
+    }
+  ],
+  "failed": []
+}
