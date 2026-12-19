@@ -203,6 +203,16 @@ html[data-theme] #wordKeys button.key[data-state="absent"]{background:#c62828!im
   outline-offset:3px
 }
 #wordInfoDialog input#wordHard:disabled{opacity:1 !important;cursor:not-allowed}
+#wordInfoDialog input#wordHard:disabled::before{
+  background:var(--line-strong,#64748b);
+  border-color:var(--ink-muted,#334155)
+}
+#wordInfoDialog input#wordHard:disabled::after{background:var(--ink,#0f172a)}
+#wordInfoDialog input#wordHard:disabled:checked::before{
+  background:var(--ink-muted,#334155);
+  border-color:var(--ink-muted,#334155)
+}
+#wordInfoDialog input#wordHard:disabled:checked::after{background:var(--accent-ink,#fff)}
 .word-hard:has(input:disabled){cursor:not-allowed}
 html[data-theme] #wordInfoDialog input#wordHard,
 html[data-theme] #wordInfoDialog input#wordHard:checked{
@@ -235,6 +245,16 @@ html[data-theme] #wordInfoDialog .word-hard-lock{color:var(--ink-muted) !importa
     border-color:Highlight
   }
   #wordInfoDialog input#wordHard:checked::after{background:HighlightText}
+  #wordInfoDialog input#wordHard:disabled::before{
+    border-color:GrayText;
+    background:Canvas
+  }
+  #wordInfoDialog input#wordHard:disabled::after{background:GrayText}
+  #wordInfoDialog input#wordHard:disabled:checked::before{
+    background:GrayText;
+    border-color:GrayText
+  }
+  #wordInfoDialog input#wordHard:disabled:checked::after{background:Canvas}
   #wordInfoDialog .word-hard-name,
   #wordInfoDialog .word-hard-note,
   #wordInfoDialog .word-hard-lock{color:CanvasText !important}
