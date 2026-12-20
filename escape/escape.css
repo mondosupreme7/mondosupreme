@@ -419,8 +419,8 @@ html[data-theme] body.latch-page .inventory .night-btn[aria-pressed="true"]{
   font-size:15px;
   line-height:1.1;
 }
-.splash-actions .night-btn,
-#again{flex:1 1 auto}
+.splash-actions .night-btn{flex:1 1 auto}
+#again{align-self:center;flex:0 0 auto}
 
 .sheet{
   position:absolute;
