@@ -23,7 +23,7 @@ const RULES_BANNER='Server sync waiting on updated Firebase rules — using loca
 const PHOTO_MAX=200000;
 let recipes, favs, state={q:'',cat:'',tag:'',fav:false,source:'backyard',cuisine:'',protein:'',time:''};
 const CUISINE_ORDER=['British & Irish','Fusion & Everyday','American & BBQ','Southeast Asian','Chinese','Italian','Indian & South Asian','French','German, Nordic & Eastern European','Mexican & Tex-Mex','Greek, Turkish & Mediterranean','Spanish & Portuguese','Middle Eastern & African','Japanese & Korean','Caribbean & Latin American'];
-let chef=null, chefPromise=null, chefParts={}, chefPage=0;
+let chef=null, chefPromise=null, chefError=false, chefParts={}, chefPage=0;
 const CHEF_PAGE=24;
 let serverLive=false, rulesBlocked=false, isOwner=false, myUid='';
 let quota={n:0,day:0}, quotaLoaded=false, quotaStop=false;
@@ -364,9 +364,17 @@ dropStaleChefCache();
 
 function isChefId(id){return typeof id==='string'&&id.indexOf('bbc-')===0}
 function userRecipeCount(){return recipes.filter(r=>!isSample(r)).length}
+function setChefBusy(on){
+  const grid=$('#grid');
+  if(!grid)return;
+  if(on)grid.setAttribute('aria-busy','true');
+  else grid.removeAttribute('aria-busy');
+}
 function loadChefIndex(){
-  if(chef)return Promise.resolve(chef);
+  if(chef){setChefBusy(false);return Promise.resolve(chef)}
   if(chefPromise)return chefPromise;
+  chefError=false;
+  setChefBusy(true);
   chefPromise=fetch(chefUrl('backyard-chef-index.json'),{cache:'default'}).then(res=>{
     if(!res.ok)throw new Error('index');
     return res.json();
@@ -394,13 +402,16 @@ function loadChefIndex(){
       byId.set(item.id, item);
     });
     chef={count:data.count||byId.size, categories:data.categories||[], byId:byId, items:[...byId.values()]};
+    chefError=false;
+    setChefBusy(false);
     return chef;
-  }).catch(err=>{chefPromise=null;throw err});
+  }).catch(err=>{chefPromise=null;chefError=true;setChefBusy(false);throw err});
   return chefPromise;
 }
 function loadChefRecipe(id){
-  const ready=chef&&chef.byId.get(id);
-  if(!ready)return loadChefIndex().then(()=>loadChefRecipe(id));
+  if(!chef)return loadChefIndex().then(()=>loadChefRecipe(id));
+  const ready=chef.byId.get(id);
+  if(!ready)return Promise.reject(new Error('missing'));
   if(ready.full)return Promise.resolve(ready.full);
   const part=ready.part||0;
   const finish=()=>{
@@ -658,12 +669,28 @@ function renderList(){
   if(state.source==='backyard'&&!chef){
     $('#grid').classList.remove('is-grouped');
     $('#grid').setAttribute('data-recipe-layout', recipeLayout);
+    if(chefError){
+      setChefBusy(false);
+      $('#grid').innerHTML='<p class="empty">Backyard Chef recipes did not load. <button type="button" class="btn" data-chef-retry>Retry</button></p>';
+      const retry=$('#grid').querySelector('[data-chef-retry]');
+      if(retry)retry.onclick=()=>{
+        chefError=false;
+        renderList();
+        loadChefIndex().then(()=>renderList()).catch(()=>{toast('Backyard Chef recipes did not load');renderList();});
+      };
+      if(countEl){countEl.hidden=false;countEl.textContent='Backyard Chef recipes did not load.';}
+      if(more)more.hidden=true;
+      $('#empty').hidden=true;
+      return;
+    }
+    setChefBusy(true);
     $('#grid').innerHTML='';
     if(countEl){countEl.hidden=false;countEl.textContent='Loading Backyard Chef recipes…';}
     if(more)more.hidden=true;
     $('#empty').hidden=true;
     return;
   }
+  setChefBusy(false);
   const grouped=state.source==='backyard'&&chef&&!q&&!state.cuisine&&!state.fav&&!state.protein&&!state.time;
   if(grouped){
     $('#grid').classList.add('is-grouped');
@@ -940,8 +967,8 @@ function renderDetail(id){
   if(isChefId(id)){
     const v=$('#detailView');
     if(v)v.innerHTML='<p class="empty">Loading recipe…</p>';
-    loadChefRecipe(id).then(full=>paintDetail(full,true)).catch(()=>{
-      if(v)v.innerHTML='<p class="empty">That recipe did not load. <a class="btn" href="#/">Back</a></p>';
+    loadChefRecipe(id).then(full=>paintDetail(full,true)).catch(err=>{
+      if(v)v.innerHTML='<p class="empty">'+(err&&err.message==='missing'?'Recipe not found.':'That recipe did not load.')+' <a class="btn" href="#/">Back</a></p>';
     });
     return;
   }
@@ -2539,7 +2566,7 @@ function init(){
   $('#importFile').onchange=e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value=''};
   $('#search').oninput=e=>{
     state.q=e.target.value.trim(); chefPage=0; renderList();
-    if(state.q)loadChefIndex().then(()=>renderList()).catch(()=>{});
+    if(state.q)loadChefIndex().then(()=>renderList()).catch(()=>renderList());
   };
   $('#catFilter').onchange=e=>{state.cat=e.target.value;chefPage=0;renderList()};
   $('#tagFilter').onchange=e=>{state.tag=e.target.value;renderList()};
@@ -2615,8 +2642,8 @@ function init(){
     state.source=btn.dataset.source||'';
     state.cat=''; state.tag=''; state.cuisine=''; state.protein=''; state.time=''; chefPage=0;
     if(state.source==='backyard'){
+      loadChefIndex().then(()=>renderList()).catch(()=>{toast('Backyard Chef recipes did not load');renderList();});
       renderList();
-      loadChefIndex().then(()=>renderList()).catch(()=>toast('Backyard Chef recipes did not load'));
     }else renderList();
   });
   const listMore=$('#listMore');
@@ -2763,7 +2790,7 @@ function init(){
   });
   window.addEventListener('hashchange',route); route();
   if(state.source==='backyard'&&!location.hash.match(/^#\/recipe\//)){
-    loadChefIndex().then(()=>renderList()).catch(()=>toast('Backyard Chef recipes did not load'));
+    loadChefIndex().then(()=>renderList()).catch(()=>{toast('Backyard Chef recipes did not load');renderList();});
   }
   connectRecipes();
 }
