@@ -156,7 +156,7 @@ html:not([data-theme="retro"]) .wx-sea b{color:var(--ink,#f8fafc)}
 html:not([data-theme="retro"]) .wx-alert.is-clear{background:transparent;color:var(--ink-muted,#cbd5e1);border:0;padding:0}
 html:not([data-theme="retro"]) #wxMusic{display:none}
 @media(max-width:768px){
- html[data-theme="retro"] #map{height:min((48svh / var(--page-scale, 1)),360px)}
+ html[data-theme="retro"] #map{height:320px}
  html[data-theme="retro"] .wx-temp{font-size:3.2rem}
  html[data-theme="retro"] .wx-controls{padding-bottom:calc(12px + (env(safe-area-inset-bottom) / var(--page-scale, 1)))}
  .wx-hero{scroll-margin-top:calc(var(--nav-h, 56px) + 8px)}
