@@ -89,12 +89,7 @@
   }
   var soundAt = 0;
   function toast(text) {
-    var node = $('toast');
-    if (!node) return;
-    node.textContent = text;
-    node.classList.add('show');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { node.classList.remove('show'); }, 1600);
+    if (window.mondoToast) window.mondoToast(text, 1600);
   }
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

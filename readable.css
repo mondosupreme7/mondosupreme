@@ -1298,7 +1298,7 @@ html[data-theme="retro"] .app-label{
 html[data-theme="retro"] .studio-app[aria-current="page"]{background:#ffffcc !important;color:#111827 !important}
 html[data-theme="retro"] .studio-app[aria-current="page"] .app-label{color:#111827 !important}
 #toast{
-  position:fixed !important;z-index:1400 !important;left:50% !important;right:auto !important;
+  position:fixed !important;margin:0 !important;left:50% !important;right:auto !important;
   top:calc(var(--nav-h, 56px) + (env(safe-area-inset-top, 0px) / var(--page-scale, 1)) + 12px) !important;bottom:auto !important;
   max-width:min((92vw / var(--page-scale, 1)), 24rem);pointer-events:none
 }

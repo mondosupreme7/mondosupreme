@@ -124,8 +124,6 @@
   let painted = '';
   let query = '';
   let cat = 'all';
-  let toastTimer = 0;
-
   function load() {
     const blank = { name: '', mood: 'smile', threads: {}, replies: {}, views: {}, lastPost: 0, quota: { n: 0, day: 0 } };
     try {
@@ -142,12 +140,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) { /* private mode */ }
   }
   function toast(msg) {
-    const el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    if (window.mondoToast) window.mondoToast(msg, 2800);
   }
   function showBanner() {
     rulesBlocked = true;

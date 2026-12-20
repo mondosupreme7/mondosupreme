@@ -1,6 +1,24 @@
 /* Shared Start menu, Find, and owner chip. One cached file for every section. */
 (function () {
   'use strict';
+  window.mondoToast = function (message, ms) {
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    if (!toast.hasAttribute('popover')) toast.setAttribute('popover', 'manual');
+    toast.setAttribute('role', 'status');
+    toast.hidden = false;
+    toast.textContent = '';
+    toast.textContent = message == null ? '' : String(message);
+    try {
+      if (toast.matches(':popover-open')) toast.hidePopover();
+      toast.showPopover();
+    } catch (e) { /* popover unsupported */ }
+    clearTimeout(window.mondoToast.timer);
+    window.mondoToast.timer = setTimeout(function () {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch (e) { /* already closed */ }
+    }, ms || 2200);
+  };
+
   var FIND_KEY = 'mondosupreme.find.v1';
   var FIND_TTL = 5 * 60 * 1000;
   var remote = [];

@@ -298,12 +298,7 @@
     return Object.keys(bag).filter(function (key) { return bag[key] && bag[key].body; }).length;
   }
   function toast(text) {
-    var el = $('#toast');
-    if (!el) return;
-    el.textContent = text;
-    el.classList.add('show');
-    clearTimeout(toast.timer);
-    toast.timer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+    if (window.mondoToast) window.mondoToast(text, 3200);
   }
   function showBanner() {
     rulesBlocked = true;
