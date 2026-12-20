@@ -882,6 +882,7 @@ function isDirty() { return snapshot() !== snap; }
 function takeSnap() { snap = snapshot(); }
 function toast(m) {
   if (window.mondoToast) window.mondoToast(m, 2200);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2200]);
 }
 const PUSHED = 'mondosupreme.wiki.pushed.v1';
 const RULES_BANNER = 'Server sync waiting on updated Firebase rules — using local storage until published';

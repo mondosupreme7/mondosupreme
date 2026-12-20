@@ -330,6 +330,7 @@ async function signOutOwner(){
 }
 function toast(m){
   if(window.mondoToast)window.mondoToast(m,2000);
+  else (window.mondoToastQueue||(window.mondoToastQueue=[])).push([m,2000]);
 }
 function safePhoto(url){
   if(typeof url!=='string')return '';

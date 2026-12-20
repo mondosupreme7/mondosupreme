@@ -90,6 +90,7 @@
   var soundAt = 0;
   function toast(text) {
     if (window.mondoToast) window.mondoToast(text, 1600);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 1600]);
   }
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

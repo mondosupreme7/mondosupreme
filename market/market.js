@@ -299,6 +299,7 @@
   }
   function toast(text) {
     if (window.mondoToast) window.mondoToast(text, 3200);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 3200]);
   }
   function showBanner() {
     rulesBlocked = true;

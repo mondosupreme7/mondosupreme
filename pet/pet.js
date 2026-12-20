@@ -140,6 +140,7 @@ function unlockSound() {
 }
 function toast(m) {
   if (window.mondoToast) window.mondoToast(m, 2200);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2200]);
 }
 function spoken(text) {
   const raw = String(text || '').trim();

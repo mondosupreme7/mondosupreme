@@ -1159,6 +1159,7 @@
 
   function watchToast(message) {
     if (window.mondoToast) window.mondoToast(message, 2000);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([message, 2000]);
   }
   function pushCloud(symbol) {
     var pin = watch[symbol];

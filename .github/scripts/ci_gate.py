@@ -143,6 +143,34 @@ def check_head_tags():
     return not bad, detail
 
 
+def check_toast_popover():
+    """Closed #toast popovers must stay hidden.
+
+    A browser timeout check needs a browser in the workflow. This static check
+    keeps the site-wide closed-popover rule and requires popover=manual on #toast.
+    """
+    bad = []
+    css_path = os.path.join(ROOT, "readable.css")
+    with open(css_path, encoding="utf-8") as fh:
+        css = "".join(fh.read().split())
+    rule = "#toast[popover]:not(:popover-open){display:none!important}"
+    if rule not in css:
+        bad.append("readable.css: missing " + rule)
+    count = 0
+    for f in tracked("*.html"):
+        with open(os.path.join(ROOT, f), encoding="utf-8") as fh:
+            text = fh.read()
+        if 'id="toast"' not in text and "id='toast'" not in text:
+            continue
+        count += 1
+        if 'id="toast" popover="manual"' not in text and "id='toast' popover='manual'" not in text:
+            bad.append(f"{f}: #toast is missing popover=\"manual\"")
+    detail = f"{count} #toast elements checked"
+    if bad:
+        detail += "".join("\n" + line for line in bad)
+    return not bad, detail
+
+
 def check_js_syntax():
     bad = []
     files = tracked("*.js", "*.mjs")
@@ -179,6 +207,7 @@ def main():
     steps.append(("HTML sanity (every tracked *.html)", check_html))
     steps.append(("Head tags (top-level */index.html)", check_head_tags))
     steps.append(("JS syntax (every tracked *.js, *.mjs)", check_js_syntax))
+    steps.append(("Toast popover hide rule", check_toast_popover))
 
     failed = []
     for name, step in steps:

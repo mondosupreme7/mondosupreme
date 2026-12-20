@@ -106,6 +106,7 @@ function feel(kind, x, y, color) {
 }
 function toast(m) {
   if (window.mondoToast) window.mondoToast(m, 2400);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2400]);
 }
 function setHud(text) {
   const el = $('#hud');

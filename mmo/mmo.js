@@ -189,6 +189,7 @@
   }
   function toast(text) {
     if (window.mondoToast) window.mondoToast(text, 2400);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 2400]);
   }
   function now() { return performance.now(); }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }

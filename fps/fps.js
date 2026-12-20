@@ -251,6 +251,7 @@
     if (buyNote && !$('buy').hidden) buyNote.textContent = text;
     if (!toast) return;
     if (window.mondoToast) window.mondoToast(text, 1600);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 1600]);
   }
 
   function paintStats() {
