@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-19T17:01:49Z",
+ "fetchedAt": "2026-12-20T17:19:35Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,62 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "B8bVV5W6ax4",
+   "title": "Steakhouses WISH Their Crab Cake Tasted This Good",
+   "channel": "Brian Lagerstrom",
+   "handle": "brianlagerstrom",
+   "published": "2026-12-20",
+   "thumbnail": "https://i.ytimg.com/vi/B8bVV5W6ax4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=B8bVV5W6ax4",
+   "ingredients": [
+    "*As an Amazon Associate I earn from qualifying purchases**",
+    "1 egg",
+    "5–7g kosher salt, to taste",
+    "1 medium garlic clove, minced",
+    "2 eggs",
+    "¼ cup (about 55g) olive oil",
+    "1 combine mayo, panko, egg, Dijon, hot sauce, Worch, pepper, chives, and salt",
+    "2 add drained crab. Fold. Mash 15% of mix into crab spackle. Fold back into the remaining mixture"
+   ],
+   "steps": [
+    "Pack sprayed ½ cup measure with filling. Tap onto sheet tray. Repeat to make 6 cakes. Refrigerate.",
+    "To make tartar sauce, squeeze moisture out of minced onion, pickles, capers. Transfer to bowl, stir in mayo, Dijon, lemon juice, sriracha, garlic, and paprika. Set aside.",
+    "To bread cakes, blend 2 eggs with splash water until smooth. Dip one side of 1 cake into the egg wash, then into the panko, pressing gently to coat. Flip and repeat on the other side.",
+    "Heat a 12-inch oven-safe nonstick over medium heat. Add olive oil and gently place the cakes in pan, pressing lightly. Sear for 4–5 minutes, rotating the cakes 3–4 times and occasionally rotating the pan for even browning. Once deeply golden, flip and cook for another 90 seconds.",
+    "After about 6–7 minutes total on the stovetop, transfer pan to a 425°F oven. Bake for an additional 6–7 minutes to warm the cakes through.",
+    "Spoon sriracha tartar sauce onto each plate and top with a crab cake. Place a small pile of fennel salad on top of each cake."
+   ],
+   "blurb": "My version of crab cakes with sriracha tartar sauce beats most steakhouse versions and is surprisingly easy to make at home.Taking care of your health just got easier, thanks to my sponsor Zocdoc. Start here at:  ▶️WATCH NEXT: SHRIMP ROLL:  5 EASY PARTY APPETIZERS:  STEAK DIANE:  📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: CUTTING BOARD:  DIGITAL SCALE:  IMMERSION BLENDER:  SPATULA:  GARLIC PRESS:  12” NONSTICK PAN:  QUARTER SHEET PAN + RACK:  FAVORITE STAINLESS BOWL:  AMAZON STORE:  **As an Amazon Associate I earn from qualifying purchases** JUMBO LUMP CRAB CAKE RECIPE 75g (⅓ cup) mayonnaise 25"
+  },
+  {
+   "videoId": "z4NEkIBToKE",
+   "title": "Kenji's Complete Guide to Buying Meat",
+   "channel": "J. Kenji López-Alt",
+   "handle": "JKenjiLopezAlt",
+   "published": "2026-12-19",
+   "thumbnail": "https://i.ytimg.com/vi/z4NEkIBToKE/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=z4NEkIBToKE",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Our final lesson from Roasting 101 and it's how to actually buy the meat you plan on roasting. We hope you enjoyed this semester 🤓 Everything from this series is available for free on my Patreon. Sign up to unlock the written recipes, guides, and more, including my ultimate guide to roasting anything:  You can also watch this video ad-free on Patreon:  ROASTING 101 SYLLABUS 📝 🐄 Recipe, Reverse-Seared Prime Rib:  🐄 Guide to Buying and Roasting Prime Rib, Part 1:  🐄 Guide to Buying and Roasting Prime Rib, Part 2:  🐑 Recipe, Perfectly Roasted Leg of Lamb:  🐑 Guide to Buying and Roasting Lamb Legs"
+  },
+  {
+   "videoId": "VuMhVkuzgYQ",
+   "title": "For the Best Brown Butter, Follow These Tips",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-19",
+   "thumbnail": "https://i.ytimg.com/vi/VuMhVkuzgYQ/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=VuMhVkuzgYQ",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Want evenly browned butter without the splatter or leaving the best flavor stuck to the pan? Lan Lam explains why gently shaking the skillet while stirring and scraping keeps water moving and lifts every last bit of browned milk solids. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitc"
+  },
   {
    "videoId": "Pw0RmJmsDUM",
    "title": "What Pro Bakers Know About Making Great Cookies | Techniquely with Lan Lam",
@@ -1797,48 +1853,6 @@
     "Watch the full method in the video."
    ],
    "blurb": ""
-  },
-  {
-   "videoId": "hkMlRNiXXUQ",
-   "title": "Braised Green Beans with Pickled Mustard Greens",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-18",
-   "thumbnail": "https://i.ytimg.com/vi/hkMlRNiXXUQ/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=hkMlRNiXXUQ",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "It's a Warm and Koji Thanksgiving over on my Patreon! Get all the written recipes for the season when you sign up for free:  This recipe was also featured as part of my Cooking on the River series. Get the recipe for these Braised Green Beans with Pickled Mustard Greens here:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You c"
-  },
-  {
-   "videoId": "bFq44G_aOSo",
-   "title": "Which Brand Makes The Best Enameled Cast Iron Skillet? | America’s Test Kitchen",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-18",
-   "thumbnail": "https://i.ytimg.com/vi/bFq44G_aOSo/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=bFq44G_aOSo",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Are expensive enameled cast-iron skillets worth the investment, or can budget-friendly cookware deliver the same sear? Equipment expert Adam Ried joins host Julia Collin Davison to test seven 11- to 12-inch enameled cast iron skillets priced from $60 to above $200. The Best Enameled Cast-Iron Skillets:  Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Buy our Complete America's Test Kitchen TV Show Cookbook here:  Get exclusive access to every recipe, review, and more via our homepage:  Sign up for ou"
-  },
-  {
-   "videoId": "_i3LfpffFsQ",
-   "title": "French Onion Soup Stuffing | Best New Side Dish | Food Wishes",
-   "channel": "Food Wishes",
-   "handle": "foodwishes",
-   "published": "2026-11-18",
-   "thumbnail": "https://i.ytimg.com/vi/_i3LfpffFsQ/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=_i3LfpffFsQ",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "This French onion soup stuffing takes everyone’s favorite part of the soup—the cheesy, crusty, caramelized, broth-soaked bread on the top—and turns it into a holiday-inspired side dish. It’s a perfect hybrid of classic bread stuffing and the iconic top of French onion soup, and goes so well with anything. You’ll be making it well beyond the holiday season. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about French Onion Soup Stuffing, follow this link:  You can also find more of Chef John’s content on "
   }
  ]
 }
