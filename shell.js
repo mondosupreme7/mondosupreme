@@ -1,6 +1,47 @@
 /* Shared Start menu, Find, and owner chip. One cached file for every section. */
 (function () {
   'use strict';
+  function placeToast(toast) {
+    toast.style.removeProperty('top');
+    toast.style.removeProperty('bottom');
+    var dialog = document.querySelector('dialog[open]');
+    if (!dialog) return;
+    var box = toast.getBoundingClientRect();
+    var controls = dialog.querySelectorAll('input, button, select, textarea, a');
+    var hit = false;
+    for (var i = 0; i < controls.length; i++) {
+      var rect = controls[i].getBoundingClientRect();
+      if (!rect.width || !rect.height) continue;
+      if (!(box.right < rect.left || box.left > rect.right || box.bottom < rect.top || box.top > rect.bottom)) hit = true;
+    }
+    if (!hit) return;
+    toast.style.setProperty('top', 'auto', 'important');
+    toast.style.setProperty('bottom', 'calc(var(--dock-h, 72px) + 12px)', 'important');
+  }
+  window.mondoToast = function (message, ms) {
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    if (!toast.hasAttribute('popover')) toast.setAttribute('popover', 'manual');
+    toast.setAttribute('role', 'status');
+    toast.hidden = false;
+    toast.textContent = '';
+    toast.textContent = message == null ? '' : String(message);
+    try {
+      if (toast.matches(':popover-open')) toast.hidePopover();
+      toast.showPopover();
+    } catch (e) { /* popover unsupported */ }
+    placeToast(toast);
+    clearTimeout(window.mondoToast.timer);
+    window.mondoToast.timer = setTimeout(function () {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch (e) { /* already closed */ }
+      toast.style.removeProperty('top');
+      toast.style.removeProperty('bottom');
+    }, ms || 2200);
+  };
+  (window.mondoToastQueue || []).splice(0).forEach(function (item) {
+    window.mondoToast(item[0], item[1]);
+  });
+
   var FIND_KEY = 'mondosupreme.find.v1';
   var FIND_TTL = 5 * 60 * 1000;
   var remote = [];

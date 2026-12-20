@@ -329,15 +329,8 @@ async function signOutOwner(){
   try{await firebase.auth().signOut()}catch{}
 }
 function toast(m){
-  const t=$('#toast');
-  if(!t)return;
-  t.setAttribute('role','status');
-  t.setAttribute('aria-live','polite');
-  t.setAttribute('aria-atomic','true');
-  t.textContent=m;
-  t.classList.add('show');
-  clearTimeout(t._h);
-  t._h=setTimeout(()=>t.classList.remove('show'),2000);
+  if(window.mondoToast)window.mondoToast(m,2000);
+  else (window.mondoToastQueue||(window.mondoToastQueue=[])).push([m,2000]);
 }
 function safePhoto(url){
   if(typeof url!=='string')return '';
@@ -490,8 +483,8 @@ function addChefToGrocery(id){
     const lines=full.ingredients||[];
     if(!lines.length){toast('This recipe has no ingredient list. Watch the video.');return}
     addGroceryLines(lines, full);
-    toast('Added to Grocery List');
     openGrocery();
+    toast('Added to Grocery List');
   }).catch(()=>toast('That recipe did not load'));
 }
 function fillFilters(){
@@ -883,8 +876,8 @@ function addPlanToGrocery(){
   const lines=planLines();
   if(!lines.length){toast('Open a recipe for ingredients');return}
   addGroceryLines(lines, null);
-  toast('Added to Grocery List');
   openGrocery();
+  toast('Added to Grocery List');
 }
 function addGroceryLines(lines,recipe){
   const data=loadGrocery();
@@ -1022,7 +1015,7 @@ function paintDetail(r, readonly){
   v.querySelectorAll('.scale-btn').forEach(btn=>{
     btn.onclick=()=>{detailScale=Number(btn.dataset.scale)||1;renderDetail(r.id);};
   });
-  $('#addGrocery').onclick=()=>{addGroceryLines(lines,r);toast('Added to Grocery List');openGrocery();};
+  $('#addGrocery').onclick=()=>{addGroceryLines(lines,r);openGrocery();toast('Added to Grocery List');};
   if($('#cookOpen'))$('#cookOpen').onclick=()=>openCook(r, lines);
   if($('#saveMine')){
     paintSavedButton($('#saveMine'), r.id, 'Save to my recipes');

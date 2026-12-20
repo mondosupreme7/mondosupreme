@@ -188,11 +188,8 @@
     return /PERMISSION_DENIED|permission[-_ ]denied/i.test(code);
   }
   function toast(text) {
-    var el = $('toast');
-    el.textContent = text;
-    el.hidden = false;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.hidden = true; }, 2400);
+    if (window.mondoToast) window.mondoToast(text, 2400);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 2400]);
   }
   function now() { return performance.now(); }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }

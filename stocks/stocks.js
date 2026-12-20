@@ -1158,15 +1158,8 @@
   }
 
   function watchToast(message) {
-    var node = document.getElementById('toast');
-    if (!node) return;
-    node.setAttribute('role', 'status');
-    node.setAttribute('aria-live', 'polite');
-    node.setAttribute('aria-atomic', 'true');
-    node.textContent = message;
-    node.classList.add('show');
-    clearTimeout(watchToast.timer);
-    watchToast.timer = setTimeout(function () { node.classList.remove('show'); }, 2000);
+    if (window.mondoToast) window.mondoToast(message, 2000);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([message, 2000]);
   }
   function pushCloud(symbol) {
     var pin = watch[symbol];

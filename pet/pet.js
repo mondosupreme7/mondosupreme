@@ -139,12 +139,8 @@ function unlockSound() {
   ensureAudio();
 }
 function toast(m) {
-  const t = $('#toast');
-  if (!t) return;
-  t.textContent = m;
-  t.classList.add('show');
-  clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove('show'), 2200);
+  if (window.mondoToast) window.mondoToast(m, 2200);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2200]);
 }
 function spoken(text) {
   const raw = String(text || '').trim();

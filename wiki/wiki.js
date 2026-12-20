@@ -881,12 +881,8 @@ function snapshot() { return [$('#title').value, $('#tags').value, $('#body').va
 function isDirty() { return snapshot() !== snap; }
 function takeSnap() { snap = snapshot(); }
 function toast(m) {
-  const t = $('#toast');
-  if (!t) return;
-  t.textContent = m;
-  t.classList.add('show');
-  clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove('show'), 2200);
+  if (window.mondoToast) window.mondoToast(m, 2200);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2200]);
 }
 const PUSHED = 'mondosupreme.wiki.pushed.v1';
 const RULES_BANNER = 'Server sync waiting on updated Firebase rules — using local storage until published';

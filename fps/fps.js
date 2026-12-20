@@ -143,7 +143,6 @@
   var looping = false;
   var lastT = 0;
   var reduceMotion = false;
-  var noteTimer = 0;
   var net = { ok: true, dead: false, uid: null, user: null, last: 0, lastHit: 0, listened: false, inboxOn: false, counts: { hl: 0, cs: 0, tfc: 0 } };
   var hitQueue = {};
   var cam = { dirX: 1, dirY: 0, planeX: 0, planeY: 0.66 };
@@ -251,10 +250,8 @@
     var buyNote = $('buyNote');
     if (buyNote && !$('buy').hidden) buyNote.textContent = text;
     if (!toast) return;
-    toast.hidden = false;
-    toast.textContent = text;
-    window.clearTimeout(noteTimer);
-    noteTimer = window.setTimeout(function () { toast.hidden = true; }, 1600);
+    if (window.mondoToast) window.mondoToast(text, 1600);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 1600]);
   }
 
   function paintStats() {

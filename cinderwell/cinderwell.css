@@ -138,13 +138,11 @@ html body.cinder-page.cinder-live main.wrap {
   color: #f7efe0;
   font: 650 13px/1.2 Inter, sans-serif;
   pointer-events: none;
-  opacity: 0;
-  z-index: 3;
   text-align: left;
 }
-#alert { top: 8px; min-height: 44px; }
-#toast { top: 56px; }
-#alert.show, #toast.show { opacity: 1; }
+#alert { top: 8px; min-height: 44px; opacity: 0; z-index: 3; }
+#toast { top: 56px; margin: 0; }
+#alert.show { opacity: 1; }
 html[data-theme] body.cinder-page #alert.show {
   pointer-events: auto;
   background: #7f1d1d !important;

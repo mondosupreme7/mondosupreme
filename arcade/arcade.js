@@ -105,12 +105,8 @@ function feel(kind, x, y, color) {
   }
 }
 function toast(m) {
-  const t = $('#toast');
-  if (!t) return;
-  t.textContent = m;
-  t.classList.add('show');
-  clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove('show'), 2400);
+  if (window.mondoToast) window.mondoToast(m, 2400);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2400]);
 }
 function setHud(text) {
   const el = $('#hud');

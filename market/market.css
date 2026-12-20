@@ -81,7 +81,7 @@ body.market-page [hidden]{display:none!important}
 .sold-note{background:var(--chip,#f1f5f9);color:var(--ink,#0f172a);border-radius:12px;padding:10px;margin:0 0 8px;font-weight:700}
 #offerForm,.mail-form{margin-top:8px}
 .sync-banner{background:var(--paper,#fff);color:var(--ink,#0f172a);border:1px solid var(--line,#e2e8f0);border-radius:12px;padding:10px;margin:8px 0}
-body.market-page #toast{z-index:95;bottom:calc(var(--task-h,46px) + 10px)}
+body.market-page #toast{bottom:calc(var(--task-h,46px) + 10px)}
 html[data-theme] body.market-page,
 html[data-theme] body.market-page .bay-shell,
 html[data-theme] body.market-page .market-head,
