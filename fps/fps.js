@@ -163,11 +163,12 @@
           data.cash = clampInt(data.cash, 0, 999999);
           if (typeof data.lookSens !== 'number' || data.lookSens < 0.4 || data.lookSens > 2.2) data.lookSens = 1;
           data.aimAssist = !!data.aimAssist;
+          data.sound = !!data.sound;
           return data;
         }
       }
     } catch (err) { /* keep the default sheet */ }
-    return { v: 1, name: 'Rookie', frags: 0, deaths: 0, wins: 0, cash: 800, lookSens: 1, aimAssist: false };
+    return { v: 1, name: 'Rookie', frags: 0, deaths: 0, wins: 0, cash: 800, lookSens: 1, aimAssist: false, sound: false };
   }
 
   function saveProfile() {
@@ -2361,14 +2362,19 @@
     paintHud();
   }
 
+  function syncSoundButtons() {
+    var label = profile.sound ? 'Sound on' : 'Sound off';
+    var pressed = profile.sound ? 'true' : 'false';
+    $('sndBrowser').textContent = label;
+    $('sndBrowser').setAttribute('aria-pressed', pressed);
+    $('sndPlay').textContent = label;
+    $('sndPlay').setAttribute('aria-pressed', pressed);
+  }
+
   function toggleSound(btn) {
     profile.sound = !profile.sound;
     saveProfile();
-    var label = profile.sound ? 'Sound on' : 'Sound off';
-    $('sndBrowser').textContent = label;
-    $('sndBrowser').setAttribute('aria-pressed', profile.sound ? 'true' : 'false');
-    $('sndPlay').textContent = label;
-    $('sndPlay').setAttribute('aria-pressed', profile.sound ? 'true' : 'false');
+    syncSoundButtons();
     if (profile.sound) {
       audioCtx();
       tone(660, 0.06, 'square', 0.03);
@@ -2601,6 +2607,7 @@
     $('replay').addEventListener('click', function () { $('replay').hidden = true; startMatch(); });
     $('sndBrowser').addEventListener('click', toggleSound);
     $('sndPlay').addEventListener('click', toggleSound);
+    syncSoundButtons();
     $('gearBtn').addEventListener('click', function () {
       var sheet = $('gear');
       var open = sheet.hidden;
