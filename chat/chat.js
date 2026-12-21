@@ -559,25 +559,6 @@ function paintAs() {
   if (!el) return;
   el.textContent = loadName() || 'Guest';
 }
-function fitChat() {
-  const app = document.querySelector('.chat-app');
-  if (!app || !window.visualViewport) return;
-  const vv = window.visualViewport;
-  const keyboard = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-  document.body.classList.toggle('chat-keyboard', keyboard > 80);
-  if (keyboard > 80) {
-    document.body.style.paddingTop = '0px';
-    document.body.style.paddingBottom = '0px';
-    app.style.marginTop = vv.offsetTop + 'px';
-    app.style.height = vv.height + 'px';
-    if (nearBottom()) scrollDown();
-    return;
-  }
-  document.body.style.paddingTop = '';
-  document.body.style.paddingBottom = '';
-  app.style.marginTop = '';
-  app.style.height = '';
-}
 function init() {
   paintAs();
   const textInput = $('#text');
@@ -597,7 +578,7 @@ function init() {
       $('#composer').requestSubmit();
     }
   });
-  textInput.addEventListener('focus', () => setTimeout(() => { fitChat(); if (nearBottom()) scrollDown(); }, 80));
+  textInput.addEventListener('focus', () => setTimeout(() => { if (nearBottom()) scrollDown(); }, 80));
   $('#changeName').onclick = () => {
     $('#chatNameInput').value = loadName();
     $('#nameDialog').showModal();
@@ -640,10 +621,6 @@ function init() {
     paintAs();
     pulsePresence();
   });
-  if (window.visualViewport) {
-    visualViewport.addEventListener('resize', fitChat);
-    visualViewport.addEventListener('scroll', fitChat);
-  }
   $('#clear').onclick = clearRoom;
   $('#owner').onclick = () => {
     const user = firebase.auth().currentUser;

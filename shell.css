@@ -405,9 +405,12 @@ html[data-shell-paused="1"] *{animation-play-state:paused!important}
 @media (min-width:901px){
   .site-header .site-nav{scrollbar-width:thin}
 }
+html:has(body.chat-page){
+  height:100%;
+  container-type:size;
+}
 body.chat-page{
   box-sizing:border-box;
-  container-type:size;
   position:fixed;
   inset:0;
   height:auto!important;
