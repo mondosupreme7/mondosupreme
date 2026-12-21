@@ -563,6 +563,32 @@ html[data-theme="retro"] body.mmo-page .slots button.slot.is-oor span{
 }
 html[data-theme="retro"] body.mmo-page .slots button.slot.is-oor::after{color:#7f1d1d}
 
+html[data-theme="light"] body.mmo-page .slots button.slot.is-no-target,
+html[data-theme="light"] body.mmo-page .slots button.slot.is-no-target span{
+  background-color:#d6d3cd !important;
+  background-image:radial-gradient(rgba(15,23,42,.38) 1px,transparent 1.4px) !important;
+  background-size:6px 6px !important;
+  color:#1c1917 !important;
+  border-color:#57534e !important;
+}
+html[data-theme="light"] body.mmo-page .slots button.slot.is-no-target::after{color:#1c1917}
+html[data-theme="light"] body.mmo-page .slots button.slot.is-low-res,
+html[data-theme="light"] body.mmo-page .slots button.slot.is-low-res span{
+  background-color:#dbeafe !important;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 5px,rgba(30,58,138,.26) 5px,rgba(30,58,138,.26) 7px) !important;
+  color:#0c2340 !important;
+  border-color:#1e3a8a !important;
+}
+html[data-theme="light"] body.mmo-page .slots button.slot.is-low-res::after{color:#1e3a8a}
+html[data-theme="light"] body.mmo-page .slots button.slot.is-oor,
+html[data-theme="light"] body.mmo-page .slots button.slot.is-oor span{
+  background-color:#fecaca !important;
+  background-image:repeating-linear-gradient(-45deg,transparent,transparent 4px,rgba(127,29,29,.22) 4px,rgba(127,29,29,.22) 6px) !important;
+  color:#3f0a0a !important;
+  border-color:#7f1d1d !important;
+}
+html[data-theme="light"] body.mmo-page .slots button.slot.is-oor::after{color:#5c1010}
+
 @media (prefers-reduced-motion:reduce){
   html[data-theme] body.mmo-page .slots button.slot.is-oor,
   html[data-theme] body.mmo-page .slots button.slot.is-low-res,
