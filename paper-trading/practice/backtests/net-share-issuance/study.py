@@ -28,7 +28,7 @@ Mechanics (PREREG section 4):
     between its quarterly rebalances.
   - Sharpe = mean/sd of monthly excess returns over T-bills x sqrt(12); CAGR from monthly returns.
 """
-import sys, os, io, json, gzip, hashlib, argparse, collections, datetime, pickle
+import sys, os, io, json, glob, gzip, hashlib, argparse, collections, datetime, pickle
 import numpy as np
 import pandas as pd
 
@@ -38,11 +38,22 @@ CONTROL_SEED = 20261226
 N_DRAWS = 1000
 COSTS = [0.0005, 0.0010, 0.0015]
 VC = 0.0010
+# Windows are labeled by REBALANCE month (Addendum E). Each rebalance month-end holds until the next
+# month-end, so holding months are one month later than these labels.
+#   dev    = rebalances 2016-01-29..2020-12-31 (holdings Feb 2016-Jan 2021, 60)
+#   test   = rebalances 2021-01-29..2026-10-30 (holdings Feb 2021-Nov 2026, 70)
+#   halves = rebalances 2021-01..2023-12 and 2024-01..2026-10
+#   recent = rebalances 2025-06..2026-10 (holdings Jul 2025-Nov 2026, 17)
+# The 2015-12-31 rebalance is not in any window and is not held; the 2026-11-30 rebalance is not scored.
+WINDOW_LABEL = 'rebalance_month'
 DEV = ('2016-01', '2020-12')
-TEST = ('2021-01', '2026-11')
+TEST = ('2021-01', '2026-10')
 HALF1 = ('2021-01', '2023-12')
-HALF2 = ('2024-01', '2026-11')
-RECENT = ('2025-07', '2026-11')
+HALF2 = ('2024-01', '2026-10')
+RECENT = ('2025-06', '2026-10')
+FIRST_REB_MONTH = '2016-01'
+LAST_REB_MONTH = '2026-10'
+
 VARIANTS = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5']
 
 
@@ -140,6 +151,12 @@ def is_quarter_reb(reb_date):
 
 
 def simulate(P, targets, cost, quarterly=False):
+    if getattr(P, 'entry_i', None) is not None:
+        return simulate_daily(P, targets, cost, quarterly)
+    return simulate_monthly(P, targets, cost, quarterly)
+
+
+def simulate_monthly(P, targets, cost, quarterly=False):
     """targets: list (len T) of arrays (P, N) of unnormalised target weights at each rebalance
     (0 = not held). Rows are portfolios (1 for a strategy, N_DRAWS for the control).
     Returns net monthly returns (T, P), turnover (T, P)."""
@@ -231,8 +248,18 @@ def bound_adjust(P, rets, cost, cov):
 
 
 # ----------------------------------------------------------------------------- stats
+def reb_months(P):
+    return [str(r)[:7] for r in P.reb]
+
+
 def win(P, a, b):
-    return np.array([a <= m <= b for m in P.months])
+    """Rows whose rebalance month is in [a, b] (Addendum E: windows are labeled by rebalance date)."""
+    return np.array([a <= m <= b for m in reb_months(P)])
+
+
+def scored_rows(P):
+    """Rows inside any scored window: rebalances FIRST_REB_MONTH..LAST_REB_MONTH (Addendum E.1-E.2)."""
+    return win(P, FIRST_REB_MONTH, LAST_REB_MONTH)
 
 
 def stats(P, r, mask):
@@ -322,7 +349,7 @@ def run(P, outdir, synthetic=True):
         B[c] = {k: bound_adjust(P, R[c][k][:, None] if R[c][k].ndim == 1 else R[c][k], c, cov)
                 for k in VARIANTS + ['CTRL', 'CTRLQ', 'UNIV']}
         B[c] = {k: (v[:, 0] if v.shape[1] == 1 else v) for k, v in B[c].items()}
-    bounded_months = [m for m, cv in zip(P.months, cov.coverage) if cv < 0.90]
+    bounded_months = [m for m, cv, sc in zip(reb_months(P), cov.coverage, scored_rows(P)) if cv < 0.90 and sc]
     use_bound = len(bounded_months) > 0
 
     def series(c, k):
@@ -472,9 +499,10 @@ def run(P, outdir, synthetic=True):
     for r in tab[tab.series.isin(['P0_vs_CTRL', 'P3_vs_CTRLQ'])].itertuples():
         lines.append(f"  {r.window} {r.cost * 100:.2f}%/side {r.series} [{r.basis}]: {r.pct_cagr:.1f} / {r.pct_sharpe:.1f} / "
                      f"{r.net_excess_vs_median * 100:+.2f}")
-    cov_y = cov.assign(year=cov.month.str[:4]).groupby('year').coverage.agg(['mean', 'min'])
+    cov_y = cov.assign(year=[m[:4] for m in reb_months(P)], scored=scored_rows(P))
+    cov_y = cov_y[cov_y.scored].groupby('year').coverage.agg(['mean', 'min'])
     lines.append('')
-    lines.append('Coverage by year (mean / min %): ' + '; '.join(
+    lines.append('Coverage by rebalance year, scored windows (mean / min %): ' + '; '.join(
         f"{y} {a * 100:.1f}/{b * 100:.1f}" for y, (a, b) in cov_y.iterrows()))
     report = '\n'.join(lines) + '\n'
     open(os.path.join(outdir, 'REPORT.txt'), 'w').write(report)
@@ -483,6 +511,229 @@ def run(P, outdir, synthetic=True):
     return report
 
 
+
+
+# ----------------------------------------------------------------------------- holding-period returns (real path)
+IRX_FILE = '/workspace/backtest-rigor/data/%5EIRX.json'
+SIP_ALL_DIR = '/workspace/lowvol/data/sip_all'
+SIP_BACKFILL_ALL = '/workspace/stock-trader/breadth-count/alpaca_missing/all.json'
+
+
+def load_total_return_bars():
+    """Alpaca SIP daily bars, adjustment=all (splits + dividends), for returns (PREREG section 8).
+    Returns dict ticker -> DataFrame(open, close) indexed by date. Yahoo is not used for returns."""
+    bars = {}
+    for f in sorted(glob.glob(os.path.join(SIP_ALL_DIR, '*.json'))):
+        bars.update(json.load(open(f)))
+    for k, v in json.load(open(SIP_BACKFILL_ALL)).items():
+        bars.setdefault(k, v)
+    out = {}
+    for k, v in bars.items():
+        df = pd.DataFrame(v, columns=['d', 'o', 'h', 'l', 'c', 'v']).drop_duplicates('d').set_index('d')
+        df.index = pd.to_datetime(df.index)
+        out[k.replace('.', '-')] = pd.DataFrame({'open': df['o'].astype(float), 'close': df['c'].astype(float)})
+    return out
+
+
+def load_rf_daily(cal):
+    """3-month T-bill (^IRX, Yahoo) daily rate = yield/100/252, as in the low-vol study."""
+    r = json.load(open(IRX_FILE))['chart']['result'][0]
+    s = pd.Series(r['indicators']['quote'][0]['close'],
+                  index=pd.to_datetime([datetime.datetime.fromtimestamp(t, datetime.timezone.utc).date()
+                                        for t in r['timestamp']]), dtype=float)
+    s = s[~s.index.duplicated()].sort_index()
+    return s.reindex(cal).ffill().bfill().values / 100.0 / 252.0
+
+
+def attach_holding_returns(P, bars=None, rf_daily=None):
+    """Attach daily total-return opens/closes, the entry/exit session of every rebalance row, the
+    per-name holding returns used by the bounded rule, SPY and T-bills.
+
+    Timing (PREREG section 4): rebalance at the close of d, trade at the open of the next session.
+    Row k holds from the open of session entry[k] (first session after reb[k]) to the open of
+    entry[k+1]; the last row exits at the open of the first session after the month-end following its
+    rebalance. Names that stop trading are handled day by day in simulate_daily (Addendum D.5).
+    Per-name ret[k, i] = exit open / entry open - 1 if the name trades at the exit open; otherwise NaN
+    and exitret[k, i] = last available close after entry / entry open - 1.
+    """
+    if bars is None:
+        bars = load_total_return_bars()
+    spy = bars['SPY']
+    cal = spy.index
+    N = P.N
+    OP = np.full((len(cal), N), np.nan); CL = np.full((len(cal), N), np.nan)
+    for i, t in enumerate(P.tickers):
+        b = bars.get(t)
+        if b is None:
+            continue
+        OP[:, i] = b['open'].reindex(cal).values
+        CL[:, i] = b['close'].reindex(cal).values
+    reb = [pd.Timestamp(x) for x in P.reb]
+    entry = []
+    for d in reb:
+        k = int(np.searchsorted(cal.values, np.datetime64(d), side='right'))
+        entry.append(k)
+    exit_ = []
+    for k in range(len(reb)):
+        if k + 1 < len(reb):
+            exit_.append(entry[k + 1])
+        else:
+            nxt_me = (reb[k] + pd.offsets.MonthBegin(1)) + pd.offsets.MonthEnd(0)
+            exit_.append(int(np.searchsorted(cal.values, np.datetime64(nxt_me), side='right')))
+    T = P.T
+    ret = np.full((T, N), np.nan); exitret = np.full((T, N), np.nan)
+    for k in range(T):
+        e, x = entry[k], exit_[k]
+        if e >= len(cal) or x >= len(cal):
+            raise RuntimeError(f'holding period for rebalance {P.reb[k]} is not complete in the price data')
+        o0 = OP[e]; o1 = OP[x]
+        ok = np.isfinite(o0) & (o0 > 0)
+        full = ok & np.isfinite(o1) & (o1 > 0)
+        ret[k, full] = o1[full] / o0[full] - 1
+        for i in np.where(ok & ~full)[0]:
+            seg = CL[e:x, i]
+            seg = seg[np.isfinite(seg)]
+            last = seg[-1] if len(seg) else o0[i]
+            exitret[k, i] = last / o0[i] - 1
+        # names with no entry open: cannot be bought at the entry; ret stays NaN, exitret 0 (never eligible
+        # unless priced on d, which is checked separately)
+        exitret[k, ~ok & np.isnan(exitret[k])] = 0.0
+    spy_o = spy['open'].values
+    spy_ret = np.array([spy_o[exit_[k]] / spy_o[entry[k]] - 1 for k in range(T)])
+    rfd = load_rf_daily(cal) if rf_daily is None else rf_daily
+    rf = np.array([float(np.prod(1 + rfd[entry[k]:exit_[k]]) - 1) for k in range(T)])
+    P.ret, P.exitret, P.spy, P.rf = ret, exitret, spy_ret, rf
+    P.daily_open, P.daily_close = OP, CL
+    P.spy_open = spy_o
+    P.entry_i, P.exit_i = np.array(entry), np.array(exit_)
+    P.label = 'REAL point-in-time panel'
+    return P
+
+
+def simulate_daily(P, targets, cost, quarterly=False):
+    """Daily-path simulation for the real panel (needs attach_holding_returns).
+    - At the entry open of a rebalance row the book is reset to target weights. Cost = cost x traded
+      notional, traded notional = sum |target - drifted value| (buys and sells), including the initial
+      buy from cash. Between quarterly rebalances P3 keeps its drifted book.
+    - Positions grow with total-return prices session by session.
+    - A held name that stops trading (no bar from some session on, through the exit open) is sold at its
+      last available close. The proceeds are spread pro rata over the remaining holdings at their
+      drifted values at that close (Addendum D.5) and ride with them until the next rebalance. Cost is
+      charged on the sale and on the reinvestment. If nothing remains, proceeds sit in cash and are
+      invested at the next rebalance.
+    Returns net monthly returns (T, Pn), turnover (T, Pn)."""
+    Pn = targets[0].shape[0]
+    N = P.N
+    OP, CL = P.daily_open, P.daily_close
+    sh = np.zeros((Pn, N))
+    cash = np.ones(Pn)
+    out = np.zeros((P.T, Pn)); turn = np.zeros((P.T, Pn))
+
+    def spread(values, proceeds):
+        tot = values.sum(axis=1)
+        ok = tot > 0
+        add = np.where(ok[:, None], values / np.where(ok[:, None], tot[:, None], 1) * proceeds[:, None], 0.0)
+        left = np.where(ok, 0.0, proceeds)
+        return add, left
+
+    def sell_stuck(sh, cash, tradable, price, lastc):
+        stuck = (sh > 0) & ~tradable[None, :]
+        traded = np.zeros(Pn)
+        if stuck.any():
+            dead_val = np.where(stuck, sh * np.nan_to_num(lastc)[None, :], 0.0)
+            proceeds = dead_val.sum(axis=1)
+            sh = np.where(stuck, 0.0, sh)
+            cur = np.where(tradable[None, :], sh * np.nan_to_num(price)[None, :], 0.0)
+            add, left = spread(cur, proceeds)
+            cur = cur + add
+            cash = cash + left
+            Vnow = cur.sum(axis=1) + cash
+            c_amt = cost * (dead_val.sum(axis=1) + proceeds)
+            scale = np.where(Vnow > 0, (Vnow - c_amt) / np.where(Vnow > 0, Vnow, 1), 1)
+            cur = cur * scale[:, None]; cash = cash * scale
+            sh = np.where(tradable[None, :], cur / np.where(tradable, price, 1)[None, :], 0.0)
+            traded = dead_val.sum(axis=1) + proceeds
+        return sh, cash, traded
+
+    def last_close_before(e):
+        lastc = np.full(N, np.nan)
+        for i in range(N):
+            seg = CL[:e, i]
+            seg = seg[np.isfinite(seg)]
+            if len(seg):
+                lastc[i] = seg[-1]
+        return lastc
+
+    for t in range(P.T):
+        e, x = int(P.entry_i[t]), int(P.exit_i[t])
+        o_e = OP[e]
+        tradable = np.isfinite(o_e) & (o_e > 0)
+        traded = np.zeros(Pn)
+        sh, cash, tr = sell_stuck(sh, cash, tradable, o_e, last_close_before(e))
+        traded += tr
+        val = np.where(tradable[None, :], sh * np.nan_to_num(o_e)[None, :], 0.0)
+        V0 = val.sum(axis=1) + cash
+        rebal = (t == 0) or (not quarterly) or is_quarter_reb(P.reb[t])
+        if rebal:
+            tw = np.where(tradable[None, :], targets[t].astype(float), 0.0)
+            ssum = tw.sum(axis=1, keepdims=True)
+            tgt_w = np.where(ssum > 0, tw / np.where(ssum > 0, ssum, 1), 0)
+            vs = val.sum(axis=1, keepdims=True)
+            cur_w = val + np.where(vs > 0, val / np.where(vs > 0, vs, 1) * cash[:, None], 0)
+            tn = np.abs(tgt_w * V0[:, None] - cur_w).sum(axis=1)
+            traded += tn
+            Vinv = V0 - cost * tn
+            tgt = tgt_w * Vinv[:, None]
+            sh = np.where(tradable[None, :], tgt / np.where(tradable, o_e, 1)[None, :], 0.0)
+            cash = np.zeros(Pn)
+        elif np.any(cash > 1e-15):
+            add, left = spread(val, cash)
+            traded += 2 * cash
+            newval = val + add
+            sh = np.where(tradable[None, :], newval / np.where(tradable, o_e, 1)[None, :], 0.0)
+            cash = left
+        last_close = np.tile(np.where(tradable, o_e, np.nan), (Pn, 1))
+        last_sess = np.full(N, e - 1)          # session of each name's latest close since entry (e-1 = entry open)
+        for s_ in range(e, x):
+            c = CL[s_]
+            has = np.isfinite(c)
+            held = sh > 0
+            last_close = np.where(has[None, :] & held, np.broadcast_to(c, (Pn, N)), last_close)
+            last_idx = last_sess.copy()
+            last_sess = np.where(has, s_, last_sess)
+            later = np.isfinite(OP[x]).copy()
+            for u in range(s_, x):
+                later |= np.isfinite(CL[u])
+            stop = held & ~has[None, :] & ~later[None, :]
+            if stop.any():
+                dead_val = np.where(stop, sh * np.nan_to_num(last_close), 0.0)
+                proceeds = dead_val.sum(axis=1)
+                sh = np.where(stop, 0.0, sh)
+                # value survivors at the stopped name's last-close session (its exit date), not today's close
+                Ls = int(min(last_idx[i] for i in np.where(stop.any(axis=0))[0]))
+                pxL = np.broadcast_to(CL[Ls] if Ls >= e else o_e, (Pn, N))
+                pxL = np.where(np.isfinite(pxL), pxL, last_close)
+                px = np.where(np.isfinite(pxL), pxL, np.where(has[None, :], np.broadcast_to(c, (Pn, N)), last_close))
+                cur = np.where(sh > 0, sh * np.nan_to_num(px), 0.0)
+                add, left = spread(cur, proceeds)
+                cur = cur + add
+                cash = cash + left
+                Vnow = cur.sum(axis=1) + cash
+                c_amt = cost * (dead_val.sum(axis=1) + proceeds)
+                scale = np.where(Vnow > 0, (Vnow - c_amt) / np.where(Vnow > 0, Vnow, 1), 1)
+                cur = cur * scale[:, None]; cash = cash * scale
+                good = np.isfinite(px) & (px > 0)
+                sh = np.where(((sh > 0) | (add > 0)) & good, cur / np.where(good, px, 1), 0.0)
+                traded += dead_val.sum(axis=1) + proceeds
+        o_x = OP[x]
+        can = np.isfinite(o_x) & (o_x > 0)
+        lc = last_close[0] if Pn == 1 else np.nanmax(last_close, axis=0)
+        sh, cash, tr = sell_stuck(sh, cash, can, o_x, lc)
+        traded += tr
+        Vend = np.where(can[None, :], sh * np.nan_to_num(o_x)[None, :], 0.0).sum(axis=1) + cash
+        out[t] = Vend / V0 - 1
+        turn[t] = traded / V0
+    return out, turn
 
 
 # ----------------------------------------------------------------------------- real data inputs
@@ -846,6 +1097,31 @@ class Shares:
         return None
 
 
+# ----------------------------------------------------------------------------- cap weights
+def splits_after(splits, d):
+    """Product of split ratios with ex-date strictly after d (splits on d are already in d's close)."""
+    f = 1.0
+    for dt, r in splits:
+        if pd.Timestamp(dt) > pd.Timestamp(d):
+            f *= r
+    return f
+
+
+def cap_weight_mcap(split_adj_close_d, shares_adj_to_d, splits, d):
+    """Market cap at rebalance date d on ONE split basis: the basis as of d.
+
+    Price: the stored close is split-adjusted to TODAY (Yahoo v8 quote close / Alpaca adjustment=split).
+    Multiplying it by the product of split ratios with ex-date > d undoes those later splits and gives
+    the close on the basis as of d, i.e. the raw close at d (up to the split adjustment itself).
+    Shares: S1 as reported, adjusted only for splits with ex-date after the observation date and up to d
+    (Shares.factor(..., d)), i.e. also on the basis as of d.
+    So a split AFTER d changes neither factor, and weight = raw close(d) x as-reported shares adjusted
+    for splits up to d (Addendum B.1). Adjusting both fully to today would give the same product only if
+    both were moved by the same later splits; mixing today's price with shares adjusted to d is wrong.
+    """
+    return float(split_adj_close_d) * splits_after(splits, d) * float(shares_adj_to_d)
+
+
 def build_real_panel(with_returns=False):
     """Point-in-time monthly panel. With with_returns=False (panel-only) no holding-period return is
     computed or stored: only membership, price availability on d, split-adjusted closes on d, share
@@ -902,7 +1178,7 @@ def build_real_panel(with_returns=False):
                 ni[k, i] = r12[0]
                 tag_used[r12[2]] += 1
                 if priced[k, i]:
-                    mcap[k, i] = px[k, i] * r12[1]
+                    mcap[k, i] = cap_weight_mcap(px[k, i], r12[1], splits.get(t, []), d)
             r24 = SH.ni(ck, t, d, entry, 24)
             if r24 is not None:
                 ni24[k, i] = r24[0]
@@ -918,8 +1194,22 @@ def build_real_panel(with_returns=False):
                              prices='Alpaca SIP daily, adjustment=split, 2016-01-04 onward (data/sip_split, downloaded 2026-12-21; Stock Trader backfill for delisted names); Yahoo v8 chart split-adjusted quote close only as fallback and before 2016-01-04; split events from Alpaca corporate actions and Yahoo',
                              membership='fja05680/sp500 historical constituents (/workspace/stock-trader/dojidad-count/sp500_hist.csv)'))
     if with_returns:
-        raise NotImplementedError('Holding-period returns are attached only for the Dec 26 run.')
+        P = attach_holding_returns(P)
     return P, info
+
+
+def restrict_scored(P):
+    """Keep only rebalances FIRST_REB_MONTH..LAST_REB_MONTH (Addendum E): the 2015-12-31 rebalance is not
+    held and the 2026-11-30 rebalance is not scored. The first kept row pays the initial buy."""
+    keep = np.where(scored_rows(P))[0]
+    for a in ('member', 'priced', 'mcap', 'ni', 'ni24', 'ret', 'exitret', 'spy', 'rf', 'entry_i', 'exit_i'):
+        v = getattr(P, a, None)
+        if v is not None:
+            setattr(P, a, v[keep])
+    P.months = [P.months[i] for i in keep]
+    P.reb = [P.reb[i] for i in keep]
+    P.T = len(keep)
+    return P
 
 
 def panel_only():
@@ -939,7 +1229,7 @@ def panel_only():
         return dict(months=int(m.sum()), min=float(cov.coverage[m].min()),
                     min_month=cov.month[m].iloc[int(np.argmin(cov.coverage[m].values))],
                     mean=float(cov.coverage[m].mean()))
-    under = cov[cov.coverage < 0.90]
+    under = cov[(cov.coverage < 0.90) & scored_rows(P)]
     summ = dict(dev=w(*DEV), test=w(*TEST), recent=w(*RECENT),
                 months_under_90pct=under[['month', 'coverage']].round(4).values.tolist(),
                 bounded_rule_months_touched=dict(dev=int(((cov.coverage < 0.90) & win(P, *DEV)).sum()),
@@ -964,6 +1254,7 @@ def main():
         panel_only()
     elif a.mode == 'real':
         P, _ = build_real_panel(with_returns=True)
+        P = restrict_scored(P)
         print(run(P, os.path.join(HERE, 'results'), synthetic=False))
     else:
         ap.print_help()
