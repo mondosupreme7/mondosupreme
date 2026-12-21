@@ -1,4 +1,4 @@
-body.chat-page{display:flex;flex-direction:column;background:var(--bg,#f4f3ef);color:var(--ink,#0f172a);bottom:env(keyboard-inset-height, 0px)}
+body.chat-page{display:flex;flex-direction:column;background:var(--bg,#f4f3ef);color:var(--ink,#0f172a)}
 .chat-app{
   flex:1;
   height:auto;
@@ -11,6 +11,7 @@ body.chat-page{display:flex;flex-direction:column;background:var(--bg,#f4f3ef);c
   background:var(--bg,#f4f3ef);
   color:var(--ink,#0f172a);
 }
+body.chat-page.chat-keyboard .chat-app{flex:none}
 .chat-head{
   flex:none;
   display:flex;
