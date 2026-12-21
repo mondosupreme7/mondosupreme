@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T02:10:53Z",
+ "updated": "2026-12-21T08:59:35Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,19 +53,19 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 20
+   "count": 24
   },
   {
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events",
    "ok": true,
-   "count": 11
+   "count": 7
   },
   {
    "name": "Canaveral Port Authority",
@@ -82,90 +82,6 @@
  ],
  "events": [
   {
-   "id": "90e97277a326f91e",
-   "title": "Jolly Days at Brevard Zoo",
-   "start": "2026-12-19T15:00:00Z",
-   "end": "2026-12-23T20:00:00Z",
-   "town": "Melbourne",
-   "venue": "BREVARD ZOO",
-   "category": "Family",
-   "url": "https://www.visitspacecoast.com/event/jolly-days-brevard-zoo/",
-   "description": "Put on your jingle bells and head to the Zoo for a flurry of festive fun! Meet Santa & Mrs. Claus, enjoy a blizzard of activities and music, and watch the animals \u201cunwrap\u201d holiday treats! Jolly Days activities are included with daytime Zoo admission.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "46730acaf67002e5",
-   "title": "Holiday Vintage Market At Lakeside Social",
-   "start": "2026-12-19T20:00:00Z",
-   "end": "2026-12-20T01:00:00Z",
-   "town": "Melbourne",
-   "venue": "Lakeside Social",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/holiday-vintage-market-at-lakeside-social/",
-   "description": "Shop vintage and Y2K clothing, jewelry, and more from local vendors at The Brevard Collective Holiday Market on Saturday, December 19, at Lakeside Social in Viera. Enjoy live music, food, and drinks. Free entry and Free Parking!",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "53fac73602e49ca2",
-   "title": "Downtown Melbourne Holiday Art & Wine Walk",
-   "start": "2026-12-19T21:00:00Z",
-   "end": "2026-12-20T01:00:00Z",
-   "town": "Melbourne",
-   "venue": "Downtown Melbourne",
-   "category": "Arts",
-   "url": "https://www.visitspacecoast.com/event/downtown-melbourne-holiday-art-wine-walk/",
-   "description": "Sip, shop & discover local art! Enjoy complimentary wine and light bites as you browse participating shops and galleries, meet local artists, watch live painting, and find one-of-a-kind gifts. Candlelight shopping until 8pm. 21+ to sip.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "5149487b03d88c93",
-   "title": "Star of the Seas in port",
-   "start": "2026-12-20T11:00:00Z",
-   "end": "2026-12-20T21:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "2f440a316a713aa1",
-   "title": "Carnival Venezia in port",
-   "start": "2026-12-20T11:00:00Z",
-   "end": "2026-12-20T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "695316c8c1c4516c",
-   "title": "Norwegian Epic in port",
-   "start": "2026-12-20T12:00:00Z",
-   "end": "2026-12-20T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
    "id": "c6880f169aaf74f1",
    "title": "Holidays in Space",
    "start": "2026-12-20T14:00:00Z",
@@ -175,20 +91,6 @@
    "category": "Launches",
    "url": "https://www.visitspacecoast.com/event/holidays-in-space/",
    "description": "The Holidays in Space Drone Show Spectacular! will start at 6:50 PM every night (except Christmas Day*) and is included with admission. Holidays in Space 2026 features festive decor throughout the visitor complex all December, as well as a Rocket Tree Trail Scavenger Hunt. Learn more about what you can see and do during your holiday visit, including tips for visiting during this busy time of year.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "7060b85aad025b36",
-   "title": "Holy Jolly Brunch",
-   "start": "2026-12-20T14:30:00Z",
-   "end": "2026-12-20T19:45:00Z",
-   "town": "Melbourne",
-   "venue": "BREVARD ZOO",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/holy-jolly-brunch/",
-   "description": "Bundle up in your holiday pajamas and join Brevard Zoo for a Holly Jolly Brunch at our Nyami Nyami River Lodge! Enjoy a cozy morning filled with delicious food, holiday activities, and special experiences for the whole family. Your party will enjoy a private, reserved table for a more intimate dining experience as you savor a delicious brunch with seasonal offerings. Of course, it wouldn\u2019t be a ho",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events/",
    "kind": "event"
@@ -1129,6 +1031,118 @@
    "description": "https://www.titusville.com/calendar.aspx?EID=2546",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "fa9417142ca14662",
+   "title": "Disney Fantasy in port",
+   "start": "2026-12-30T11:00:00Z",
+   "end": "2026-12-30T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "3fbd168735eeab50",
+   "title": "Harmony of the Seas in port",
+   "start": "2026-12-30T11:00:00Z",
+   "end": "2026-12-30T21:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "516756811bbbc111",
+   "title": "Winter Camp at PSJCC",
+   "start": "2026-12-30T12:00:00Z",
+   "end": "2026-12-30T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "4dc699327f7aa0e5",
+   "title": "Norwegian Escape in port",
+   "start": "2026-12-30T12:00:00Z",
+   "end": "2026-12-30T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "4dd178a8752ac142",
+   "title": "Seniors At Lunch",
+   "start": "2026-12-30T15:00:00Z",
+   "end": "2026-12-30T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "c47d9ad0d04bc704",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2026-12-30T15:00:00Z",
+   "end": "2026-12-30T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "9c27aa9502041907",
+   "title": "Youth Volleyball at Walter Butler Community Center",
+   "start": "2026-12-30T22:30:00Z",
+   "end": "2026-12-31T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The gym is open to the youth for volleyball practice with Coach Fred. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "d5975834e1fed4e0",
+   "title": "Printmaking with Trash",
+   "start": "2026-12-30T23:00:00Z",
+   "end": "2026-12-31T00:30:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Using found material and basic tools come in and make your very own custom print masterpiece. We will be using black water based printmaking ink. This is a messy process. Wear old clothes. This program is designed for ages 15 and up.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
    "kind": "event"
   }
  ]
