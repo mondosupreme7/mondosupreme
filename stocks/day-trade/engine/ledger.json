@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-21T09:41:48-05:00",
-    "asOfEt": "2026-12-21 9:41 AM ET"
+    "asOf": "2026-12-21T09:51:46-05:00",
+    "asOfEt": "2026-12-21 9:51 AM ET"
   },
   "day": {
     "date": "2026-12-21",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797864000,
-    "lastProcessedBarEt": "2026-12-21 9:40 AM ET",
+    "lastProcessedTs": 1797864600,
+    "lastProcessedBarEt": "2026-12-21 9:50 AM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -93,6 +93,13 @@
         "symbol": "KRMN",
         "setup": "ORB",
         "reason": "skipped: OR width 3.29% outside 0.30-2.50%"
+      },
+      {
+        "key": "XPEV:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-21T09:48:00-05:00",
+        "symbol": "XPEV",
+        "setup": "ORB",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
       }
     ]
   },
