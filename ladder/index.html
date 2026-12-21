@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=29">
 <link rel="stylesheet" href="/readable.css?v=25">
-<link rel="stylesheet" href="ladder.css?v=3">
+<link rel="stylesheet" href="ladder.css?v=4">
 </head>
 <body>
 <a class="visually-hidden" href="#title">Skip to the puzzle</a>
@@ -37,9 +37,11 @@
 </div></header>
 <main class="wrap ladder">
  <h1 id="title" tabindex="-1">Word Ladder</h1>
- <p id="when" class="ladder-when"></p>
- <p id="score" class="ladder-score"></p>
- <p id="streak" class="ladder-streak"></p>
+ <p class="ladder-meta">
+  <span id="when" class="ladder-when"></span>
+  <span id="score" class="ladder-score"></span>
+  <span id="streak" class="ladder-streak"></span>
+ </p>
  <p class="ladder-how">Change one letter. Every rung has to be a word.</p>
  <div class="ladder-board">
   <ol id="rungs" class="rungs" aria-label="Ladder"></ol>
