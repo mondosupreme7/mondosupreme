@@ -1572,13 +1572,22 @@
       $('targetMeta').textContent = target.hostile ? (target.boss ? 'Raid boss' : 'Hostile') : (target.giver ? 'Quest giver' : 'Ally');
     }
     var abs = CLASSES[player.cls].abilities;
+    var hostile = !!(target && target.hostile && !target.dead);
     for (var i = 0; i < 4; i++) {
       var btn = $('ab' + i);
-      btn.querySelector('.nm').textContent = abs[i].name;
-      var left = (cd[abs[i].id] || 0) - now();
+      var ab = abs[i];
+      btn.querySelector('.nm').textContent = ab.name;
+      var left = (cd[ab.id] || 0) - now();
       var overlay = btn.querySelector('.cd');
       if (left <= 0) overlay.className = 'cd p0';
-      else overlay.className = 'cd p' + clamp(Math.ceil(left / abs[i].cd * 100), 1, 100);
+      else overlay.className = 'cd p' + clamp(Math.ceil(left / ab.cd * 100), 1, 100);
+      var needsTarget = !ab.heal && !ab.buff && !ab.aoe;
+      var noTarget = needsTarget && !hostile;
+      var oor = needsTarget && hostile && ab.range && dist(target, player) > ab.range;
+      var lowRes = player.res < ab.cost;
+      btn.classList.toggle('is-oor', !!oor);
+      btn.classList.toggle('is-low-res', !!lowRes);
+      btn.classList.toggle('is-no-target', !!noTarget);
     }
     var pleft = potionAt - now();
     $('potionBtn').querySelector('.nm').textContent = 'Potion ' + player.potions;
