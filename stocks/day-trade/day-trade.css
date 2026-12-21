@@ -1,6 +1,41 @@
 /* Day-trade snapshot. Reuses the paper book surfaces; this file only adds the bits those pages do not have. */
 .day-book{max-width:100%;min-width:0}
 #status:empty{display:none}
+#status:has(.dt-retry){
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px
+}
+.dt-retry{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:8px 14px;margin:0;
+  touch-action:manipulation;cursor:pointer;
+  font:650 1rem/1.2 var(--font-ui,Inter,sans-serif);
+  border:1px solid var(--line-strong,#64748b);border-radius:var(--radius-md,12px);
+  background:var(--surface,#fff);color:var(--ink,#0f172a)
+}
+.dt-retry:focus-visible{
+  outline:3px solid var(--focus,#2563eb);outline-offset:2px
+}
+html[data-theme] #status:has(.dt-retry){color:var(--ink) !important;background:transparent !important}
+html[data-theme] .dt-retry{
+  background:var(--surface) !important;color:var(--ink) !important;
+  border-color:var(--line-strong) !important
+}
+html[data-theme] .dt-retry:focus-visible{
+  outline:3px solid var(--focus) !important;outline-offset:2px
+}
+html[data-theme="light"] .dt-retry{
+  background:#ffffff !important;color:#0f172a !important;border-color:#334155 !important
+}
+html[data-theme="light"] .dt-retry:focus-visible{outline-color:#1d4ed8 !important}
+html[data-theme="dark"] .dt-retry{
+  background:#151c2c !important;color:#f8fafc !important;border-color:#94a3b8 !important
+}
+html[data-theme="dark"] .dt-retry:focus-visible{outline-color:#93c5fd !important}
+html[data-theme="retro"] .dt-retry{
+  background:#ffffff !important;color:#111827 !important;
+  border:2px solid #111827 !important;border-radius:0 !important
+}
+html[data-theme="retro"] .dt-retry:focus-visible{outline:3px solid #000080 !important;outline-offset:2px}
 .day-book h1{text-wrap:balance}
 .dt-disclaimer,.dt-note{margin:0 0 6px;max-width:100%;min-width:0;font-weight:650;line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere}
 .dt-note:empty{display:none}

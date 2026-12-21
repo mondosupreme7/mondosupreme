@@ -778,9 +778,14 @@
       if (session && session.partialSession === true) {
         asOf.appendChild(chip('Partial', 'Partial session. The book did not cover the full day.'));
       }
+      var gate = book.entryGate;
       if (today.halted === true) {
         asOf.appendChild(chip('Halted', today.haltReason ? 'Halted. ' + String(today.haltReason) : 'Halted for the day.'));
         if (today.haltReason) asOf.appendChild(el('span', '', String(today.haltReason)));
+      } else if (gate && gate.entriesPaused === true) {
+        asOf.appendChild(chip('Entries paused', gate.pauseSince ? 'Entries paused since ' + String(gate.pauseSince) + '.' : 'New entries are paused.'));
+      } else if (gate && gate.drawdownBlocked === true) {
+        asOf.appendChild(chip('Entries blocked', gate.drawdownReason ? 'Entries blocked. ' + String(gate.drawdownReason) : 'Entries blocked by drawdown gate.'));
       } else {
         asOf.appendChild(chip('Active', 'Active. The day is not halted.'));
       }
@@ -811,13 +816,28 @@
     stats.appendChild(stat('Process', scoreText));
   }
 
+  function setBookBusy(busy) {
+    var root = document.getElementById('dayBook');
+    if (!root) return;
+    if (busy) root.setAttribute('aria-busy', 'true');
+    else root.removeAttribute('aria-busy');
+  }
+
   function fail() {
     var status = document.getElementById('status');
-    if (status) status.textContent = 'The day-trade book did not load.';
-    ['plan', 'watch', 'openPositions', 'closedTrades', 'dailyLog', 'review', 'rules'].forEach(function (id) {
-      var node = document.getElementById(id);
-      if (node && !node.childNodes.length) node.appendChild(emptyNote('The day-trade book did not load.'));
+    setBookBusy(false);
+    if (!status) return;
+    clear(status);
+    status.appendChild(document.createTextNode('The day-trade book did not load. '));
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'dt-retry';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', function () {
+      loadBook();
+      if (!shadowReady) loadShadow();
     });
+    status.appendChild(retry);
   }
 
   function sentence(text) {
@@ -901,7 +921,11 @@
   function render(book) {
     if (!book || typeof book !== 'object') { fail(); return; }
     var status = document.getElementById('status');
-    if (status) status.textContent = '';
+    setBookBusy(false);
+    if (status) {
+      clear(status);
+      status.textContent = '';
+    }
     renderEntryNote(book);
     renderBalances(book);
     renderPlan(book.latestPlan || {});
@@ -1139,19 +1163,40 @@
     }
   });
 
-  fetch(new URL('book.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('missing');
-      return response.json();
-    })
-    .then(render)
-    .catch(fail);
+  var shadowReady = false;
 
-  fetch(new URL('shadow.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('missing');
-      return response.json();
-    })
-    .then(renderShadow)
-    .catch(function () { renderShadow(null); });
+  function loadBook() {
+    var status = document.getElementById('status');
+    setBookBusy(true);
+    if (status) {
+      clear(status);
+      status.textContent = 'Loading the day-trade book…';
+    }
+    fetch(new URL('book.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('missing');
+        return response.json();
+      })
+      .then(render)
+      .catch(fail);
+  }
+
+  function loadShadow() {
+    fetch(new URL('shadow.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('missing');
+        return response.json();
+      })
+      .then(function (doc) {
+        shadowReady = true;
+        renderShadow(doc);
+      })
+      .catch(function () {
+        shadowReady = false;
+        renderShadow(null);
+      });
+  }
+
+  loadBook();
+  loadShadow();
 })();
