@@ -908,7 +908,6 @@
     try { localStorage.setItem(PAGE_KEY, String(percent)); } catch (e) {}
     paintPageScale(announce);
     window.dispatchEvent(new Event('resize'));
-    if (window.visualViewport) window.visualViewport.dispatchEvent(new Event('resize'));
   }
   function stepPageScale(dir) {
     var percent = pagePercent();
