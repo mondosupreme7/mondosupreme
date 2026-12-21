@@ -374,7 +374,8 @@
     var n = size;
     var host = $('sudo');
     host.textContent = '';
-    host.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))';
+    host.classList.toggle('sudo-6', n === 6);
+    host.classList.toggle('sudo-9', n === 9);
     var boxR = n === 6 ? 2 : 3;
     var boxC = 3;
     for (var i = 0; i < n * n; i++) {
@@ -395,8 +396,8 @@
         btn.appendChild(small);
       }
       var thick = (c + 1) % boxC === 0 && c !== n - 1;
-      if ((r + 1) % boxR === 0 && r !== n - 1) btn.style.borderBottomWidth = '3px';
-      if (thick) btn.style.borderRightWidth = '3px';
+      if ((r + 1) % boxR === 0 && r !== n - 1) btn.classList.add('box-edge-bottom');
+      if (thick) btn.classList.add('box-edge-right');
       (function (index) {
         btn.addEventListener('click', function () { selectCell(index); });
       })(i);
