@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-18T16:10:57-05:00",
+ "generatedAt": "2026-12-21T11:30:43-05:00",
+ "stale": false,
+ "staleReason": "",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
  "rulesVersion": "1.3",
  "rulesSummary": [
@@ -21,99 +23,85 @@
  "balances": {
   "cash": 926.56,
   "equity": 926.56,
-  "openNotional": 0.0,
+  "openNotional": 0,
   "buyingPowerMultiple": 1.0,
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-18T16:10:57-05:00",
-  "asOfEt": "2026-12-18 4:10 PM ET"
+  "asOf": "2026-12-21T11:30:43-05:00",
+  "asOfEt": "2026-12-21 11:30 AM ET"
  },
  "today": {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "trades": 0,
   "wins": 0,
   "losses": 0,
   "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-18 3:59 PM ET",
+  "lastProcessedBarEt": "2026-12-21 11:29 AM ET",
   "blocked": [
    {
-    "key": "DRI:ORB:skipped: OR width 2.61% outside 0.30-2.50%",
-    "at": "2026-12-18T09:35:00-05:00",
-    "symbol": "DRI",
+    "key": "VKTX:ORB:skipped: OR width 6.01% outside 0.30-2.50%",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "VKTX",
     "setup": "ORB",
-    "reason": "skipped: OR width 2.61% outside 0.30-2.50%"
+    "reason": "skipped: OR width 6.01% outside 0.30-2.50%"
    },
    {
-    "key": "KMX:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T09:35:00-05:00",
-    "symbol": "KMX",
+    "key": "ASTS:ORB:skipped: OR width 7.62% outside 0.30-2.50%",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "ASTS",
     "setup": "ORB",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+    "reason": "skipped: OR width 7.62% outside 0.30-2.50%"
    },
    {
-    "key": "TENB:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T09:35:00-05:00",
-    "symbol": "TENB",
+    "key": "XE:ORB:skipped: OR width 7.18% outside 0.30-2.50%",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "XE",
     "setup": "ORB",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+    "reason": "skipped: OR width 7.18% outside 0.30-2.50%"
    },
    {
-    "key": "NTSK:ORB:skipped: OR width 5.09% outside 0.30-2.50%",
-    "at": "2026-12-18T09:35:00-05:00",
-    "symbol": "NTSK",
+    "key": "TWST:ORB:skipped: OR width 3.30% outside 0.30-2.50%",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "TWST",
     "setup": "ORB",
-    "reason": "skipped: OR width 5.09% outside 0.30-2.50%"
+    "reason": "skipped: OR width 3.30% outside 0.30-2.50%"
    },
    {
-    "key": "PANW:ORB:skipped: OR width 2.66% outside 0.30-2.50%",
-    "at": "2026-12-18T09:35:00-05:00",
-    "symbol": "PANW",
-    "setup": "ORB",
-    "reason": "skipped: OR width 2.66% outside 0.30-2.50%"
-   },
-   {
-    "key": "MU:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T09:45:00-05:00",
-    "symbol": "MU",
+    "key": "TECK:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "TECK",
     "setup": "ORB",
     "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    },
    {
-    "key": "DRI:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T10:33:00-05:00",
-    "symbol": "DRI",
+    "key": "VST:ORB:skipped: OR width 2.79% outside 0.30-2.50%",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "VST",
+    "setup": "ORB",
+    "reason": "skipped: OR width 2.79% outside 0.30-2.50%"
+   },
+   {
+    "key": "KRMN:ORB:skipped: OR width 3.29% outside 0.30-2.50%",
+    "at": "2026-12-21T09:35:00-05:00",
+    "symbol": "KRMN",
+    "setup": "ORB",
+    "reason": "skipped: OR width 3.29% outside 0.30-2.50%"
+   },
+   {
+    "key": "XPEV:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-21T09:48:00-05:00",
+    "symbol": "XPEV",
+    "setup": "ORB",
+    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+   },
+   {
+    "key": "ASTS:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-21T11:20:00-05:00",
+    "symbol": "ASTS",
     "setup": "VWAP rejection",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "KMX:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T13:12:00-05:00",
-    "symbol": "KMX",
-    "setup": "VWAP rejection",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "NTSK:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T13:25:00-05:00",
-    "symbol": "NTSK",
-    "setup": "VWAP reclaim",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "DRI:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T14:42:00-05:00",
-    "symbol": "DRI",
-    "setup": "VWAP reclaim",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "KMX:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-18T14:50:00-05:00",
-    "symbol": "KMX",
-    "setup": "VWAP reclaim",
     "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    }
   ]
@@ -689,281 +677,369 @@
   }
  },
  "watchlist": {
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-18T09:51:03-05:00",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T09:50:48-05:00",
   "phase": "post-OR",
   "spy": {
-   "prevClose": 719.07,
-   "sma20": 717.56,
+   "prevClose": 727.31,
+   "sma20": 718.13,
    "priorTrendUp": true,
-   "last": 719.12,
-   "vwap": 717.14,
-   "aboveVwap": true
+   "last": 730.11,
+   "vwap": 731.82,
+   "aboveVwap": false
   },
-  "scanned": 163,
-  "analyzed": 162,
+  "scanned": 160,
+  "analyzed": 159,
   "names": [
    {
-    "symbol": "DRI",
-    "name": "Darden Restaurants, Inc.",
-    "prevClose": 231.935,
-    "ref": 246.35,
+    "symbol": "VKTX",
+    "name": "Viking Therapeutics, Inc.",
+    "prevClose": 38.78,
+    "ref": 32.5,
     "refBasis": "open",
-    "gapPct": 6.22,
-    "price": 240.96,
+    "gapPct": -16.19,
+    "price": 30.4645,
     "pmRvol": null,
-    "orRvol": 26.96,
-    "advUsd": 254609198,
-    "orHigh": 249.965,
-    "orLow": 243.52,
-    "rule201PrevDay": false,
-    "earningsRecent": true,
-    "quoteType": "EQUITY",
-    "rvol": 26.96,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 2.61,
-     "orbSkip": "skipped: OR width 2.61% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 2.63% of price)",
-      "trigger": 249.97,
-      "stop": 243.51,
-      "target": 263.26,
-      "riskPerShare": 6.585,
-      "qty": 0,
-      "riskUsd": 0.0,
-      "notional": 0.0
-     },
-     "short": {
-      "skip": "skipped: too wide (stop 2.70% of price)",
-      "trigger": 243.51,
-      "stop": 249.97,
-      "target": 230.22,
-      "riskPerShare": 6.582,
-      "qty": 0,
-      "riskUsd": 0.0,
-      "notional": 0.0
-     }
-    }
-   },
-   {
-    "symbol": "MU",
-    "name": "Micron Technology, Inc.",
-    "prevClose": 862.03,
-    "ref": 797.37,
-    "refBasis": "open",
-    "gapPct": -7.5,
-    "price": 787.9299,
-    "pmRvol": null,
-    "orRvol": 2.84,
-    "advUsd": 28230292037,
-    "orHigh": 803.72,
-    "orLow": 786.99,
-    "rule201PrevDay": false,
-    "earningsRecent": true,
-    "quoteType": "EQUITY",
-    "rvol": 2.84,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 2.1,
-     "orbSkip": null,
-     "long": {
-      "skip": "skipped: size rounds to 0 shares",
-      "trigger": 803.73,
-      "stop": 786.98,
-      "target": 838.44,
-      "riskPerShare": 17.152,
-      "qty": 0,
-      "riskUsd": 0.0,
-      "notional": 0.0
-     },
-     "short": {
-      "skip": "skipped: size rounds to 0 shares",
-      "trigger": 786.98,
-      "stop": 803.73,
-      "target": 752.3,
-      "riskPerShare": 17.143,
-      "qty": 0,
-      "riskUsd": 0.0,
-      "notional": 0.0
-     }
-    }
-   },
-   {
-    "symbol": "KMX",
-    "name": "CarMax Inc",
-    "prevClose": 56.265,
-    "ref": 58.63,
-    "refBasis": "open",
-    "gapPct": 4.2,
-    "price": 61.128,
-    "pmRvol": null,
-    "orRvol": 4.22,
-    "advUsd": 164466308,
-    "orHigh": 58.85,
-    "orLow": 58.4,
-    "rule201PrevDay": false,
-    "earningsRecent": true,
-    "quoteType": "EQUITY",
-    "rvol": 4.22,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 0.77,
-     "orbSkip": null,
-     "long": {
-      "skip": null,
-      "trigger": 58.86,
-      "stop": 58.39,
-      "target": 59.89,
-      "riskPerShare": 0.499,
-      "qty": 9,
-      "riskUsd": 4.49,
-      "notional": 530.0
-     },
-     "short": {
-      "skip": null,
-      "trigger": 58.39,
-      "stop": 58.86,
-      "target": 57.36,
-      "riskPerShare": 0.499,
-      "qty": 9,
-      "riskUsd": 4.49,
-      "notional": 525.25
-     }
-    }
-   },
-   {
-    "symbol": "TENB",
-    "name": "Tenable Holdings, Inc.",
-    "prevClose": 53.07,
-    "ref": 55.105,
-    "refBasis": "open",
-    "gapPct": 3.83,
-    "price": 55.7443,
-    "pmRvol": null,
-    "orRvol": 2.74,
-    "advUsd": 182076802,
-    "orHigh": 55.83,
-    "orLow": 54.83,
+    "orRvol": 12.35,
+    "advUsd": 243209933,
+    "orHigh": 32.56,
+    "orLow": 30.66,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": 2.74,
+    "rvol": 12.35,
     "provisional": false,
     "shortEligible": true,
     "triggers": {
-     "orWidthPct": 1.81,
-     "orbSkip": null,
+     "orWidthPct": 6.01,
+     "orbSkip": "skipped: OR width 6.01% outside 0.30-2.50%",
      "long": {
-      "skip": null,
-      "trigger": 55.84,
-      "stop": 54.82,
-      "target": 57.96,
-      "riskPerShare": 1.048,
-      "qty": 4,
-      "riskUsd": 4.19,
-      "notional": 223.47
-     },
-     "short": {
-      "skip": null,
-      "trigger": 54.82,
-      "stop": 55.84,
-      "target": 52.7,
-      "riskPerShare": 1.047,
-      "qty": 4,
-      "riskUsd": 4.19,
-      "notional": 219.17
-     }
-    }
-   },
-   {
-    "symbol": "NTSK",
-    "name": "Netskope, Inc.",
-    "prevClose": 36.04,
-    "ref": 37.23,
-    "refBasis": "open",
-    "gapPct": 3.3,
-    "price": 39.06,
-    "pmRvol": null,
-    "orRvol": 2.34,
-    "advUsd": 292553439,
-    "orHigh": 39.0,
-    "orLow": 37.065,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": 2.34,
-    "provisional": false,
-    "shortEligible": true,
-    "triggers": {
-     "orWidthPct": 5.09,
-     "orbSkip": "skipped: OR width 5.09% outside 0.30-2.50%",
-     "long": {
-      "skip": "skipped: too wide (stop 5.07% of price)",
-      "trigger": 39.01,
-      "stop": 37.05,
-      "target": 42.99,
-      "riskPerShare": 1.98,
+      "skip": "skipped: too wide (stop 5.94% of price)",
+      "trigger": 32.57,
+      "stop": 30.65,
+      "target": 36.46,
+      "riskPerShare": 1.936,
       "qty": 2,
-      "riskUsd": 3.96,
-      "notional": 78.06
+      "riskUsd": 3.87,
+      "notional": 65.17
      },
      "short": {
-      "skip": "skipped: too wide (stop 5.34% of price)",
-      "trigger": 37.05,
-      "stop": 39.01,
-      "target": 33.07,
-      "riskPerShare": 1.979,
+      "skip": "skipped: too wide (stop 6.32% of price)",
+      "trigger": 30.65,
+      "stop": 32.57,
+      "target": 26.76,
+      "riskPerShare": 1.935,
       "qty": 2,
-      "riskUsd": 3.96,
-      "notional": 74.06
+      "riskUsd": 3.87,
+      "notional": 61.27
      }
     }
    },
    {
-    "symbol": "PANW",
-    "name": "Palo Alto Networks, Inc.",
-    "prevClose": 465.83,
-    "ref": 480.85,
+    "symbol": "ASTS",
+    "name": "AST SpaceMobile, Inc.",
+    "prevClose": 28.12,
+    "ref": 32.43,
     "refBasis": "open",
-    "gapPct": 3.22,
-    "price": 491.51,
+    "gapPct": 15.33,
+    "price": 33.94,
     "pmRvol": null,
-    "orRvol": 2.2,
-    "advUsd": 3272295039,
-    "orHigh": 493.34,
-    "orLow": 480.375,
+    "orRvol": 11.04,
+    "advUsd": 471046500,
+    "orHigh": 34.99,
+    "orLow": 32.42,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": 2.2,
+    "rvol": 11.04,
     "provisional": false,
     "shortEligible": true,
     "triggers": {
-     "orWidthPct": 2.66,
-     "orbSkip": "skipped: OR width 2.66% outside 0.30-2.50%",
+     "orWidthPct": 7.62,
+     "orbSkip": "skipped: OR width 7.62% outside 0.30-2.50%",
      "long": {
-      "skip": "skipped: too wide (stop 2.68% of price)",
-      "trigger": 493.35,
-      "stop": 480.37,
-      "target": 520.05,
-      "riskPerShare": 13.227,
+      "skip": "skipped: too wide (stop 7.45% of price)",
+      "trigger": 35.0,
+      "stop": 32.41,
+      "target": 40.23,
+      "riskPerShare": 2.608,
+      "qty": 1,
+      "riskUsd": 2.61,
+      "notional": 35.02
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 8.05% of price)",
+      "trigger": 32.41,
+      "stop": 35.0,
+      "target": 27.18,
+      "riskPerShare": 2.606,
+      "qty": 1,
+      "riskUsd": 2.61,
+      "notional": 32.39
+     }
+    }
+   },
+   {
+    "symbol": "XE",
+    "name": "X-Energy, Inc.",
+    "prevClose": 9.505,
+    "ref": 10.57,
+    "refBasis": "open",
+    "gapPct": 11.2,
+    "price": 10.5424,
+    "pmRvol": null,
+    "orRvol": 13.91,
+    "advUsd": 64604002,
+    "orHigh": 11.32,
+    "orLow": 10.535,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 13.91,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 7.18,
+     "orbSkip": "skipped: OR width 7.18% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 7.11% of price)",
+      "trigger": 11.33,
+      "stop": 10.53,
+      "target": 12.95,
+      "riskPerShare": 0.806,
+      "qty": 5,
+      "riskUsd": 4.03,
+      "notional": 56.68
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 7.65% of price)",
+      "trigger": 10.53,
+      "stop": 11.33,
+      "target": 8.91,
+      "riskPerShare": 0.805,
+      "qty": 5,
+      "riskUsd": 4.03,
+      "notional": 52.62
+     }
+    }
+   },
+   {
+    "symbol": "TWST",
+    "name": "Twist Bioscience Corporation",
+    "prevClose": 130.38,
+    "ref": 140.39,
+    "refBasis": "open",
+    "gapPct": 7.68,
+    "price": 136.19,
+    "pmRvol": null,
+    "orRvol": 5.61,
+    "advUsd": 347163999,
+    "orHigh": 144.26,
+    "orLow": 139.575,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 5.61,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 3.3,
+     "orbSkip": "skipped: OR width 3.30% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 3.31% of price)",
+      "trigger": 144.27,
+      "stop": 139.56,
+      "target": 153.91,
+      "riskPerShare": 4.782,
       "qty": 0,
       "riskUsd": 0.0,
       "notional": 0.0
      },
      "short": {
-      "skip": "skipped: too wide (stop 2.75% of price)",
-      "trigger": 480.37,
-      "stop": 493.35,
-      "target": 453.69,
-      "riskPerShare": 13.22,
+      "skip": "skipped: too wide (stop 3.43% of price)",
+      "trigger": 139.56,
+      "stop": 144.27,
+      "target": 129.93,
+      "riskPerShare": 4.78,
       "qty": 0,
       "riskUsd": 0.0,
       "notional": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "TECK",
+    "name": "Teck Resources Ltd",
+    "prevClose": 52.72,
+    "ref": 50.06,
+    "refBasis": "open",
+    "gapPct": -5.05,
+    "price": 50.54,
+    "pmRvol": null,
+    "orRvol": 6.03,
+    "advUsd": 154072144,
+    "orHigh": 50.51,
+    "orLow": 49.96,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 6.03,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 1.09,
+     "orbSkip": null,
+     "long": {
+      "skip": null,
+      "trigger": 50.52,
+      "stop": 49.95,
+      "target": 51.74,
+      "riskPerShare": 0.595,
+      "qty": 7,
+      "riskUsd": 4.17,
+      "notional": 353.82
+     },
+     "short": {
+      "skip": null,
+      "trigger": 49.95,
+      "stop": 50.52,
+      "target": 48.74,
+      "riskPerShare": 0.595,
+      "qty": 7,
+      "riskUsd": 4.16,
+      "notional": 349.48
+     }
+    }
+   },
+   {
+    "symbol": "XPEV",
+    "name": "XPeng Inc.",
+    "prevClose": 9.35,
+    "ref": 10.06,
+    "refBasis": "open",
+    "gapPct": 7.59,
+    "price": 10.0401,
+    "pmRvol": null,
+    "orRvol": 3.12,
+    "advUsd": 77007825,
+    "orHigh": 10.23,
+    "orLow": 10.06,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 3.12,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 1.68,
+     "orbSkip": null,
+     "long": {
+      "skip": null,
+      "trigger": 10.24,
+      "stop": 10.05,
+      "target": 10.64,
+      "riskPerShare": 0.195,
+      "qty": 23,
+      "riskUsd": 4.49,
+      "notional": 235.64
+     },
+     "short": {
+      "skip": null,
+      "trigger": 10.05,
+      "stop": 10.24,
+      "target": 9.65,
+      "riskPerShare": 0.195,
+      "qty": 23,
+      "riskUsd": 4.49,
+      "notional": 231.03
+     }
+    }
+   },
+   {
+    "symbol": "VST",
+    "name": "Vistra Corp.",
+    "prevClose": 139.84,
+    "ref": 146.42,
+    "refBasis": "open",
+    "gapPct": 4.71,
+    "price": 147.4,
+    "pmRvol": null,
+    "orRvol": 4.65,
+    "advUsd": 880172817,
+    "orHigh": 149.06,
+    "orLow": 144.96,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 4.65,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 2.79,
+     "orbSkip": "skipped: OR width 2.79% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 2.81% of price)",
+      "trigger": 149.07,
+      "stop": 144.95,
+      "target": 157.53,
+      "riskPerShare": 4.195,
+      "qty": 1,
+      "riskUsd": 4.19,
+      "notional": 149.14
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 2.89% of price)",
+      "trigger": 144.95,
+      "stop": 149.07,
+      "target": 136.49,
+      "riskPerShare": 4.192,
+      "qty": 1,
+      "riskUsd": 4.19,
+      "notional": 144.88
+     }
+    }
+   },
+   {
+    "symbol": "KRMN",
+    "name": "Karman Holdings Inc.",
+    "prevClose": 38.43,
+    "ref": 41.23,
+    "refBasis": "open",
+    "gapPct": 7.29,
+    "price": 41.93,
+    "pmRvol": null,
+    "orRvol": 2.96,
+    "advUsd": 127063838,
+    "orHigh": 42.21,
+    "orLow": 41.23,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 2.96,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 2.35,
+     "orbSkip": null,
+     "long": {
+      "skip": null,
+      "trigger": 42.22,
+      "stop": 41.22,
+      "target": 44.28,
+      "riskPerShare": 1.021,
+      "qty": 4,
+      "riskUsd": 4.08,
+      "notional": 168.96
+     },
+     "short": {
+      "skip": null,
+      "trigger": 41.22,
+      "stop": 42.22,
+      "target": 39.16,
+      "riskPerShare": 1.021,
+      "qty": 4,
+      "riskUsd": 4.08,
+      "notional": 164.8
      }
     }
    }
@@ -971,8 +1047,8 @@
   "earlyClose": false
  },
  "latestPlan": {
-  "date": "2026-12-18",
-  "markdown": "# Day-trade plan 2026-12-18 (post-OR, written 2026-12-18T09:51:03-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 719.07 vs 20-day avg 717.56: trend up (prior close above 20-day avg).\n- SPY now 719.12 vs session VWAP 717.14: above.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (6 of 162 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| DRI | +6.2% | n/a/26.96 | 231.935 | $255M | earnings (recent) | yes |\n| MU | -7.5% | n/a/2.84 | 862.03 | $28,230M | earnings (recent) | yes |\n| KMX | +4.2% | n/a/4.22 | 56.265 | $164M | earnings (recent) | yes |\n| TENB | +3.8% | n/a/2.74 | 53.07 | $182M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| NTSK | +3.3% | n/a/2.34 | 36.04 | $293M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| PANW | +3.2% | n/a/2.2 | 465.83 | $3,272M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **DRI** OR 243.52-249.965 (2.61% wide): ORB skipped: OR width 2.61% outside 0.30-2.50%. VWAP setup only.\n- **MU** OR 786.99-803.72 (2.1% wide). ORB long: skipped: size rounds to 0 shares. ORB short: skipped: size rounds to 0 shares.\n- **KMX** OR 58.4-58.85 (0.77% wide). ORB long: buy-stop 58.86, stop 58.39, target 59.89, ~9 sh, risk $4.49. ORB short: sell-stop 58.39, stop 58.86, target 57.36, ~9 sh, risk $4.49.\n- **TENB** OR 54.83-55.83 (1.81% wide). ORB long: buy-stop 55.84, stop 54.82, target 57.96, ~4 sh, risk $4.19. ORB short: sell-stop 54.82, stop 55.84, target 52.7, ~4 sh, risk $4.19.\n- **NTSK** OR 37.065-39.0 (5.09% wide): ORB skipped: OR width 5.09% outside 0.30-2.50%. VWAP setup only.\n- **PANW** OR 480.375-493.34 (2.66% wide): ORB skipped: OR width 2.66% outside 0.30-2.50%. VWAP setup only.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
+  "date": "2026-12-21",
+  "markdown": "# Day-trade plan 2026-12-21 (post-OR, written 2026-12-21T09:50:48-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 727.31 vs 20-day avg 718.13: trend up (prior close above 20-day avg).\n- SPY now 730.11 vs session VWAP 731.82: below.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (8 of 159 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| VKTX | -16.2% | n/a/12.35 | 38.78 | $243M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| ASTS | +15.3% | n/a/11.04 | 28.12 | $471M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| XE | +11.2% | n/a/13.91 | 9.505 | $65M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| TWST | +7.7% | n/a/5.61 | 130.38 | $347M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| TECK | -5.0% | n/a/6.03 | 52.72 | $154M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| XPEV | +7.6% | n/a/3.12 | 9.35 | $77M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| VST | +4.7% | n/a/4.65 | 139.84 | $880M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| KRMN | +7.3% | n/a/2.96 | 38.43 | $127M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **VKTX** OR 30.66-32.56 (6.01% wide): ORB skipped: OR width 6.01% outside 0.30-2.50%. VWAP setup only.\n- **ASTS** OR 32.42-34.99 (7.62% wide): ORB skipped: OR width 7.62% outside 0.30-2.50%. VWAP setup only.\n- **XE** OR 10.535-11.32 (7.18% wide): ORB skipped: OR width 7.18% outside 0.30-2.50%. VWAP setup only.\n- **TWST** OR 139.575-144.26 (3.3% wide): ORB skipped: OR width 3.30% outside 0.30-2.50%. VWAP setup only.\n- **TECK** OR 49.96-50.51 (1.09% wide). ORB long: buy-stop 50.52, stop 49.95, target 51.74, ~7 sh, risk $4.17. ORB short: sell-stop 49.95, stop 50.52, target 48.74, ~7 sh, risk $4.16.\n- **XPEV** OR 10.06-10.23 (1.68% wide). ORB long: buy-stop 10.24, stop 10.05, target 10.64, ~23 sh, risk $4.49. ORB short: sell-stop 10.05, stop 10.24, target 9.65, ~23 sh, risk $4.49.\n- **VST** OR 144.96-149.06 (2.79% wide): ORB skipped: OR width 2.79% outside 0.30-2.50%. VWAP setup only.\n- **KRMN** OR 41.23-42.21 (2.35% wide). ORB long: buy-stop 42.22, stop 41.22, target 44.28, ~4 sh, risk $4.08. ORB short: sell-stop 41.22, stop 42.22, target 39.16, ~4 sh, risk $4.08.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
   "date": "2026-12-18",

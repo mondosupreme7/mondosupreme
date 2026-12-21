@@ -9,11 +9,15 @@ Inputs (per session):
   * <ideas-dir>/<session>.json  -> {"session": ..., "candidates": [...]}
   * <ideas-dir>/*.md            -> the LAST fenced ```json block containing "candidates";
                                    its "session" field names the session (file names may be the night written).
-Data: Alpaca market data v2 1-minute bars, IEX feed. Keys are ALPACA_API_KEY_ID and
-ALPACA_API_SECRET_KEY, the same names scripts/alpaca_data.py reads. Key values are
-never printed or written. Falls back to Yahoo v8 chart 1m (source yahoo_1m, or
-yahoo_5m). For derived VWAP setups the engine's mix is used when possible:
-Alpaca IEX OHLC + Yahoo volume (recorded as vwap_volume).
+Data: Alpaca market data v2 1-minute bars. The primary grade uses the SIP feed
+(source alpaca_sip_1m). Next-day grading is older than 15 minutes, so the free
+plan serves SIP. IEX is graded a second time as a sensitivity line only. Keys
+are ALPACA_API_KEY_ID and ALPACA_API_SECRET_KEY, the same names
+scripts/alpaca_data.py reads. Key values are never printed or written. If SIP
+or IEX fails for a ticker, the row is left ungraded: bars are never filled in
+or guessed, and SIP never falls back to IEX. Yahoo v8 chart volume is still
+read for derived VWAP setups when it is available (recorded as vwap_volume);
+Yahoo prices are not used as a bar source.
 
 Candidate modes:
   * fixed level: trigger.price set and condition break_below/break_above -> stop-entry at that price.
@@ -118,7 +122,9 @@ def _bar(ts_iso_or_epoch, o, h, l, c, v):
     return dict(dt=t.replace(second=0, microsecond=0), o=float(o), h=float(h), l=float(l), c=float(c), v=float(v or 0))
 
 
-def fetch_alpaca(sym, day):
+def fetch_alpaca(sym, day, feed="sip"):
+    if feed not in ("sip", "iex"):
+        raise RuntimeError(f"unsupported alpaca feed {feed!r}")
     k, s = alpaca_keys()
     if not k:
         raise RuntimeError("alpaca keys not available")
@@ -126,7 +132,7 @@ def fetch_alpaca(sym, day):
     bars, tok = [], None
     while True:
         p = dict(timeframe="1Min", start=f"{day}T09:30:00-05:00", end=f"{day}T16:00:00-05:00",
-                 feed="iex", limit=10000, adjustment="raw")
+                 feed=feed, limit=10000, adjustment="raw")
         # use ET offset for the date (DST-safe)
         off = datetime.combine(ddate.fromisoformat(day), dtime(12), ET).strftime("%z")
         p["start"] = f"{day}T09:30:00{off[:3]}:{off[3:]}"
@@ -168,36 +174,47 @@ def regular(bars):
 
 
 _CACHE = {}
+_YV_CACHE = {}
+FEED_SOURCE = {"sip": "alpaca_sip_1m", "iex": "alpaca_iex_1m"}
 
 
-def get_bars(sym, day):
-    """Return (bars, source, yahoo_volume_map or None)."""
+def _yahoo_volume(sym, day):
+    """Yahoo volume map for VWAP. Prices from Yahoo are not used as bars."""
     key = (sym, day)
+    if key in _YV_CACHE:
+        return _YV_CACHE[key]
+    yv = None
+    try:
+        yb, _iv = fetch_yahoo(sym, day)
+        yv = {b["dt"]: b["v"] for b in yb}
+    except Exception:
+        yv = None
+    _YV_CACHE[key] = yv
+    return yv
+
+
+def get_bars(sym, day, feed="sip"):
+    """Return (bars, source, yahoo_volume_map or None) for one Alpaca feed.
+
+    A failed or empty feed returns no bars. Callers must not substitute the
+    other feed or invent a series.
+    """
+    if feed not in FEED_SOURCE:
+        raise RuntimeError(f"unsupported alpaca feed {feed!r}")
+    key = (sym, day, feed)
     if key in _CACHE:
         return _CACHE[key]
-    bars, source, yv = None, None, None
+    bars, source = None, None
     try:
-        bars = fetch_alpaca(sym, day)
+        bars = fetch_alpaca(sym, day, feed=feed)
         if not bars:
             raise RuntimeError("alpaca returned no bars")
-        source = "alpaca_iex_1m"
+        source = FEED_SOURCE[feed]
     except Exception as e:
         bars = None
-        redact(e)  # an HTTP error can echo a header; never log it
-    try:
-        yb, iv = fetch_yahoo(sym, day)
-        yv = {b["dt"]: b["v"] for b in yb}
-        if bars is None and yb:
-            bars, source = yb, f"yahoo_{iv}"
-    except Exception:
-        yb = []
-    if not bars and source is None:
-        try:
-            yb, iv = fetch_yahoo(sym, day, "5m")
-            if yb:
-                bars, source = yb, "yahoo_5m"
-        except Exception:
-            pass
+        source = None
+        print(redact(f"error: alpaca {feed} 1m bars failed for {sym} {day}: {e}"), file=sys.stderr)
+    yv = _yahoo_volume(sym, day)
     out = (bars or [], source or "none", yv)
     _CACHE[key] = out
     return out
@@ -629,20 +646,13 @@ def grade_derived(cand, bars, session, spy, day_filters_note):
     return r
 
 
-def grade_candidate(cand, session):
-    sym = cand["ticker"]
-    side = cand.get("side")
-    if side not in ("long", "short"):
-        return empty_result(cand, "invalid", "side must be long or short"), "none"
-    bars, source, yv = get_bars(sym, session)
-    if not bars:
-        return empty_result(cand, "no_data", "no bars from Alpaca or Yahoo"), source
+def _grade_on_feed(cand, session, bars, yv, feed):
     derived = cand.get("setup_rule") in ("orb", "vwap_rejection", "orb_then_vwap")
     if derived:
         bars, used_y = with_vwap(bars, yv)
         spy = None
         if (cand.get("filters") or {}).get("spy_below_vwap"):
-            sb, ssrc, syv = get_bars("SPY", session)
+            sb, _ssrc, syv = get_bars("SPY", session, feed)
             if sb:
                 spy, _ = with_vwap(sb, syv)
         res = grade_derived(cand, bars, session, spy, None)
@@ -650,22 +660,42 @@ def grade_candidate(cand, session):
     else:
         res = grade_fixed(cand, bars, session)
         res.setdefault("mode", "fixed")
-    res["source"] = source
-    return res, source
+    return res
+
+
+def grade_candidate(cand, session):
+    sym = cand["ticker"]
+    side = cand.get("side")
+    if side not in ("long", "short"):
+        return empty_result(cand, "invalid", "side must be long or short"), "none"
+    sip_bars, sip_source, sip_yv = get_bars(sym, session, "sip")
+    iex_bars, _iex_source, iex_yv = get_bars(sym, session, "iex")
+    if not sip_bars or not iex_bars:
+        missing = [name for name, series in (("sip", sip_bars), ("iex", iex_bars)) if not series]
+        print(redact(f"error: {sym} {session}: missing {' and '.join(missing)} bars; no grade"), file=sys.stderr)
+        return empty_result(cand, "no_data", "no bars from Alpaca SIP and IEX"), "none"
+    res = _grade_on_feed(cand, session, sip_bars, sip_yv, "sip")
+    iex_res = _grade_on_feed(cand, session, iex_bars, iex_yv, "iex")
+    res["source"] = sip_source
+    res["iex"] = dict(triggered=bool(iex_res.get("triggered")), r_gross=iex_res.get("r"), r_net=iex_res.get("r_net"))
+    return res, sip_source
 
 
 # ---------------------------------------------------------------- summary
 def agg(rows):
     trig = [r for r in rows if r.get("triggered") and r.get("r") is not None]
     rs = [r["r"] for r in trig]
+    nets = [r["r_net"] for r in trig if r.get("r_net") is not None]
+    mfe = [r["mfe_r"] for r in trig if r.get("mfe_r") is not None]
+    mae = [r["mae_r"] for r in trig if r.get("mae_r") is not None]
     out = dict(count=len(rows), triggered=sum(1 for r in rows if r.get("triggered")),
                graded=len(trig),
                trigger_rate=round(sum(1 for r in rows if r.get("triggered")) / len(rows), 3) if rows else None,
                wins=sum(1 for x in rs if x > 0), losses=sum(1 for x in rs if x < 0), scratches=sum(1 for x in rs if x == 0),
                total_r=round(sum(rs), 3), avg_r=round(sum(rs) / len(rs), 3) if rs else None,
-               total_r_net=round(sum(r["r_net"] for r in trig), 3),
-               avg_mfe_r=round(sum(r["mfe_r"] for r in trig) / len(trig), 3) if trig else None,
-               avg_mae_r=round(sum(r["mae_r"] for r in trig) / len(trig), 3) if trig else None)
+               total_r_net=round(sum(nets), 3),
+               avg_mfe_r=round(sum(mfe) / len(mfe), 3) if mfe else None,
+               avg_mae_r=round(sum(mae) / len(mae), 3) if mae else None)
     # Headline r / r_net are the managed path when breakeven_at_r was set.
     # raw is the same trade with the stop left at the initial stop.
     raw_r = [r["raw"]["r"] for r in trig if isinstance(r.get("raw"), dict) and r["raw"].get("r") is not None]
@@ -675,6 +705,17 @@ def agg(rows):
     if raw_net:
         out["total_r_raw_net"] = round(sum(raw_net), 3)
     return out
+
+
+def _iex_row(row):
+    """Shape an IEX sensitivity block like a primary row so agg() can total it."""
+    block = row.get("iex")
+    if not isinstance(block, dict):
+        return None
+    return dict(ticker=row.get("ticker"), side=row.get("side"), setup=row.get("setup"),
+                pick=bool(row.get("pick")), setup_family=row.get("setup_family"),
+                triggered=bool(block.get("triggered")), r=block.get("r_gross"), r_net=block.get("r_net"),
+                mfe_r=None, mae_r=None)
 
 
 def build_summary(out_dir):
@@ -695,12 +736,31 @@ def build_summary(out_dir):
     for r in rows:
         by_setup.setdefault(r.get("setup_family") or r.get("setup") or "?", []).append(r)
         by_side.setdefault(r.get("side") or "?", []).append(r)
+    iex_rows, iex_by_setup, iex_by_side, iex_per_session = [], {}, {}, {}
+    for s, d in days.items():
+        day_iex = []
+        for r in d.get("results", []):
+            shaped = _iex_row(r)
+            if shaped is None:
+                continue
+            iex_rows.append(shaped)
+            day_iex.append(shaped)
+            iex_by_setup.setdefault(shaped.get("setup_family") or shaped.get("setup") or "?", []).append(shaped)
+            iex_by_side.setdefault(shaped.get("side") or "?", []).append(shaped)
+        if day_iex:
+            iex_per_session[s] = day_iex
     return dict(updated_at=now_et().isoformat(timespec="seconds"), sessions=sorted(days),
                 overall=agg(rows), picks=agg([r for r in rows if r.get("pick")]),
                 non_picks=agg([r for r in rows if not r.get("pick")]),
                 by_setup={k: agg(v) for k, v in sorted(by_setup.items())},
                 by_side={k: agg(v) for k, v in sorted(by_side.items())},
-                per_session={s: agg(d.get("results", [])) for s, d in sorted(days.items())})
+                per_session={s: agg(d.get("results", [])) for s, d in sorted(days.items())},
+                iex_sensitivity=dict(overall=agg(iex_rows),
+                                     picks=agg([r for r in iex_rows if r.get("pick")]),
+                                     non_picks=agg([r for r in iex_rows if not r.get("pick")]),
+                                     by_setup={k: agg(v) for k, v in sorted(iex_by_setup.items())},
+                                     by_side={k: agg(v) for k, v in sorted(iex_by_side.items())},
+                                     per_session={s: agg(v) for s, v in sorted(iex_per_session.items())}))
 
 
 def grade_session(session, obj, src_path, out_dir):
