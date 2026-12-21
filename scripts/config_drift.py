@@ -172,18 +172,57 @@ def build_report(root=None):
     }
 
 
-def write_report(report, json_path=None, md_path=None):
-    json_path = Path(json_path or OUT_JSON)
-    md_path = Path(md_path or OUT_MD)
-    json_path.parent.mkdir(parents=True, exist_ok=True)
-    json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+def _report_body(report):
+    """Status fields that decide whether the published files need a rewrite."""
+    return {
+        "status": report.get("status"),
+        "books": report.get("books"),
+        "lines": report.get("lines"),
+        "note": report.get("note"),
+    }
+
+
+def _md_body(text):
+    return [line for line in text.splitlines() if not line.startswith("Checked ")]
+
+
+def render_md(report):
     md = ["# Paper-book config drift", "", "Checked " + report["checkedAt"] + ".", ""]
     for line in report["lines"]:
         md.append("- " + line)
     md.append("")
     md.append(report["note"])
     md.append("")
-    md_path.write_text("\n".join(md), encoding="utf-8")
+    return "\n".join(md)
+
+
+def existing_unchanged_report(report, json_path, md_path):
+    """Return the on-disk report when both files exist and content besides checkedAt matches."""
+    json_path = Path(json_path)
+    md_path = Path(md_path)
+    if not json_path.is_file() or not md_path.is_file():
+        return None
+    existing = load_json(json_path)
+    if not existing or _report_body(existing) != _report_body(report):
+        return None
+    try:
+        existing_md = md_path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    if _md_body(existing_md) != _md_body(render_md(report)):
+        return None
+    return existing
+
+
+def write_report(report, json_path=None, md_path=None):
+    json_path = Path(json_path or OUT_JSON)
+    md_path = Path(md_path or OUT_MD)
+    unchanged = existing_unchanged_report(report, json_path, md_path)
+    if unchanged is not None:
+        return unchanged
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    md_path.write_text(render_md(report), encoding="utf-8")
     return report
 
 
