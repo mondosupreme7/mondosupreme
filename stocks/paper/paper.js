@@ -2100,6 +2100,12 @@
     node.textContent = text;
     if (text) node.removeAttribute('hidden');
     else node.setAttribute('hidden', '');
+    var chip = document.getElementById('swingGateChip');
+    if (!chip) return;
+    var regime = snapshot && snapshot.regime && typeof snapshot.regime === 'object' ? snapshot.regime : null;
+    var paused = !!(regime && regime.newEntriesBlocked === true);
+    chip.textContent = paused ? 'Entries paused' : '';
+    chip.hidden = !paused;
   }
 
   function loadRegime() {
