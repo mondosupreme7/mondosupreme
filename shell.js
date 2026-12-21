@@ -370,10 +370,29 @@
   }
   window.MONDO_SHELL_ARM = armDialogs;
 
+  function bindClosedBy(scope) {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    (scope || document).querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+      if (dlg.dataset.closedByBound) return;
+      dlg.dataset.closedByBound = '1';
+      var pressedOutside = false;
+      function outside(event) {
+        var rect = dlg.getBoundingClientRect();
+        return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+      }
+      dlg.addEventListener('pointerdown', function (event) { pressedOutside = outside(event); });
+      dlg.addEventListener('pointerup', function (event) {
+        if (pressedOutside && outside(event) && typeof dlg.close === 'function') dlg.close();
+        pressedOutside = false;
+      });
+    });
+  }
+
   function buildFind() {
     var dlg = document.createElement('dialog');
     dlg.id = 'shellFind';
     dlg.className = 'shell-find';
+    dlg.setAttribute('closedby', 'any');
     dlg.setAttribute('aria-labelledby', 'shellFindTitle');
     var title = document.createElement('h2');
     title.id = 'shellFindTitle';
@@ -399,6 +418,7 @@
     dlg.appendChild(results);
     document.body.appendChild(dlg);
     armDialogs(dlg.parentNode);
+    bindClosedBy(dlg.parentNode);
     input.addEventListener('input', function () { paintResults(results, input.value.trim()); });
     dlg.addEventListener('close', function () { input.value = ''; });
     return { dlg: dlg, input: input, results: results };
@@ -1312,6 +1332,7 @@
     });
 
     armDialogs(document);
+    bindClosedBy(document);
     var current = links.querySelector('[aria-current="page"]');
     if (current && current.scrollIntoView) current.scrollIntoView({ inline: 'center', block: 'nearest' });
 
