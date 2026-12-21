@@ -1,8 +1,9 @@
 {
   "session": "2026-12-09",
-  "graded_at": "2026-12-16T07:52:22-05:00",
-  "ideas_file": "2026-12-09.json",
-  "source": "alpaca_iex_1m",
+  "feed": "sip",
+  "graded_at": "2026-12-21T10:26:54-05:00",
+  "ideas_file": "2026-12-09.md",
+  "source": "alpaca_sip_1m",
   "results": [
     {
       "ticker": "LULU",
@@ -24,16 +25,21 @@
       "mfe_r": null,
       "mae_r": null,
       "reason": "no valid ORB/VWAP signal in the window",
-      "open": 93.155,
+      "open": 93.03,
       "mode": "derived",
       "opening_range": {
-        "low": 93.005,
-        "high": 97.67,
-        "width_pct": 4.89,
+        "low": 92.6032,
+        "high": 98.0,
+        "width_pct": 5.66,
         "orb_valid": false
       },
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "AVAV",
@@ -55,16 +61,21 @@
       "mfe_r": null,
       "mae_r": null,
       "reason": "no valid ORB/VWAP signal in the window",
-      "open": 123.78,
+      "open": 123.29,
       "mode": "derived",
       "opening_range": {
-        "low": 121.58,
-        "high": 131.56,
-        "width_pct": 7.88,
+        "low": 121.05,
+        "high": 132.63,
+        "width_pct": 9.13,
         "orb_valid": false
       },
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "SAIL",
@@ -76,34 +87,39 @@
       "mode": "derived",
       "setup_fired": "VWAP rejection",
       "trigger_price": 24.29,
-      "trigger_time": "12:21",
-      "minutes_to_trigger": 111,
+      "trigger_time": "12:20",
+      "minutes_to_trigger": 110,
       "open": 24.46,
       "opening_range": {
-        "low": 24.26,
-        "high": 24.62,
-        "width_pct": 1.47,
+        "low": 24.2115,
+        "high": 24.66,
+        "width_pct": 1.84,
         "orb_valid": true
       },
-      "entry": 24.265,
-      "stop": 24.41,
-      "target": 23.975,
-      "exit": 24.41,
+      "entry": 24.29,
+      "stop": 24.42,
+      "target": 24.03,
+      "exit": 24.42,
       "exit_time": "12:27",
       "status": "stop",
       "r": -1.0,
-      "r_net": -1.08,
-      "mfe_r": 0.069,
-      "mae_r": 1.241,
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m",
+      "r_net": -1.09,
+      "mfe_r": 0.385,
+      "mae_r": 1.308,
       "raw": {
         "status": "stop",
-        "exit": 24.41,
+        "exit": 24.42,
         "exit_time": "12:27",
         "r": -1.0,
-        "r_net": -1.08,
+        "r_net": -1.09,
         "note": "no breakeven move; the stop stays at the initial stop"
+      },
+      "vwap_volume": "yahoo",
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": true,
+        "r_gross": -1.0,
+        "r_net": -1.08
       }
     },
     {
@@ -115,28 +131,26 @@
       "triggered": true,
       "mode": "derived",
       "setup_fired": "VWAP rejection",
-      "trigger_price": 33.88,
-      "trigger_time": "11:16",
-      "minutes_to_trigger": 46,
-      "open": 32.6,
+      "trigger_price": 33.87,
+      "trigger_time": "11:21",
+      "minutes_to_trigger": 51,
+      "open": 33.095,
       "opening_range": {
-        "low": 32.385,
-        "high": 34.8,
-        "width_pct": 7.19,
+        "low": 32.17,
+        "high": 34.93,
+        "width_pct": 8.23,
         "orb_valid": false
       },
-      "entry": 33.88,
+      "entry": 33.87,
       "stop": 34.13,
-      "target": 33.38,
+      "target": 33.35,
       "exit": 34.13,
       "exit_time": "11:24",
       "status": "stop",
       "r": -1.0,
       "r_net": -1.06,
       "mfe_r": 0.0,
-      "mae_r": 1.08,
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m",
+      "mae_r": 1.269,
       "raw": {
         "status": "stop",
         "exit": 34.13,
@@ -144,6 +158,13 @@
         "r": -1.0,
         "r_net": -1.06,
         "note": "no breakeven move; the stop stays at the initial stop"
+      },
+      "vwap_volume": "yahoo",
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": true,
+        "r_gross": -1.0,
+        "r_net": -1.06
       }
     }
   ]

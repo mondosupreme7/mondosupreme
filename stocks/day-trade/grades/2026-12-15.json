@@ -1,8 +1,9 @@
 {
   "session": "2026-12-15",
-  "graded_at": "2026-12-16T07:52:24-05:00",
-  "ideas_file": "2026-12-15.json",
-  "source": "alpaca_iex_1m",
+  "feed": "sip",
+  "graded_at": "2026-12-21T10:27:01-05:00",
+  "ideas_file": "2026-12-15.md",
+  "source": "alpaca_sip_1m",
   "results": [
     {
       "ticker": "NET",
@@ -24,16 +25,21 @@
       "mfe_r": null,
       "mae_r": null,
       "reason": "no valid ORB/VWAP signal in the window",
-      "open": 330.03,
+      "open": 330.3,
       "mode": "derived",
       "opening_range": {
-        "low": 313.685,
-        "high": 330.03,
-        "width_pct": 5.08,
+        "low": 313.37,
+        "high": 331.86,
+        "width_pct": 5.73,
         "orb_valid": false
       },
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "RLAY",
@@ -44,28 +50,26 @@
       "triggered": true,
       "mode": "derived",
       "setup_fired": "VWAP rejection",
-      "trigger_price": 22.54,
+      "trigger_price": 22.51,
       "trigger_time": "13:45",
       "minutes_to_trigger": 250,
-      "open": 21.5,
+      "open": 21.52,
       "opening_range": {
-        "low": 21.43,
-        "high": 22.745,
-        "width_pct": 5.95,
+        "low": 21.385,
+        "high": 22.76,
+        "width_pct": 6.23,
         "orb_valid": false
       },
-      "entry": 22.495,
+      "entry": 22.51,
       "stop": 22.68,
-      "target": 22.125,
-      "exit": 22.68,
-      "exit_time": "14:30",
-      "status": "stop",
-      "r": -1.0,
-      "r_net": -1.06,
-      "mfe_r": 0.892,
-      "mae_r": 1.027,
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m",
+      "target": 22.17,
+      "exit": 22.51,
+      "exit_time": "14:04",
+      "status": "breakeven",
+      "r": 0.0,
+      "r_net": -0.12,
+      "mfe_r": 1.059,
+      "mae_r": 0.176,
       "raw": {
         "status": "stop",
         "exit": 22.68,
@@ -73,6 +77,13 @@
         "r": -1.0,
         "r_net": -1.06,
         "note": "no breakeven move; the stop stays at the initial stop"
+      },
+      "vwap_volume": "yahoo",
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": true,
+        "r_gross": -1.0,
+        "r_net": -1.06
       }
     }
   ]

@@ -1,8 +1,9 @@
 {
   "session": "2026-12-10",
-  "graded_at": "2026-12-16T07:52:23-05:00",
-  "ideas_file": "2026-12-10.json",
-  "source": "alpaca_iex_1m",
+  "feed": "sip",
+  "graded_at": "2026-12-21T10:26:57-05:00",
+  "ideas_file": "2026-12-10.md",
+  "source": "alpaca_sip_1m",
   "results": [
     {
       "ticker": "ADBE",
@@ -13,35 +14,40 @@
       "triggered": true,
       "mode": "derived",
       "setup_fired": "VWAP rejection",
-      "trigger_price": 201.9,
-      "trigger_time": "11:25",
-      "minutes_to_trigger": 110,
-      "open": 197.76,
+      "trigger_price": 201.89,
+      "trigger_time": "11:40",
+      "minutes_to_trigger": 125,
+      "open": 197.71,
       "opening_range": {
-        "low": 197.76,
-        "high": 204.75,
-        "width_pct": 3.47,
+        "low": 197.42,
+        "high": 205.01,
+        "width_pct": 3.77,
         "orb_valid": false
       },
-      "entry": 201.775,
-      "stop": 202.73,
-      "target": 199.865,
-      "exit": 202.73,
-      "exit_time": "11:35",
-      "status": "stop",
-      "r": -1.0,
-      "r_net": -1.1,
-      "mfe_r": 0.283,
-      "mae_r": 1.0,
-      "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m",
+      "entry": 201.89,
+      "stop": 202.82,
+      "target": 200.03,
+      "exit": 200.03,
+      "exit_time": "12:48",
+      "status": "target",
+      "r": 2.0,
+      "r_net": 1.71,
+      "mfe_r": 2.022,
+      "mae_r": 0.763,
       "raw": {
-        "status": "stop",
-        "exit": 202.73,
-        "exit_time": "11:35",
-        "r": -1.0,
-        "r_net": -1.1,
+        "status": "target",
+        "exit": 200.03,
+        "exit_time": "12:48",
+        "r": 2.0,
+        "r_net": 1.71,
         "note": "no breakeven move; the stop stays at the initial stop"
+      },
+      "vwap_volume": "yahoo",
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": true,
+        "r_gross": -1.0,
+        "r_net": -1.1
       }
     },
     {
@@ -63,11 +69,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open gap +2.25% under the 3.0% bar",
-      "open": 323.525,
+      "reason": "open gap +2.38% under the 3.0% bar",
+      "open": 323.915,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     }
   ]
 }

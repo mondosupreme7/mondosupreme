@@ -1,8 +1,9 @@
 {
   "session": "2026-12-14",
-  "graded_at": "2026-12-16T07:52:23-05:00",
-  "ideas_file": "2026-12-14.json",
-  "source": "alpaca_iex_1m",
+  "feed": "sip",
+  "graded_at": "2026-12-21T10:26:58-05:00",
+  "ideas_file": "2026-12-14.md",
+  "source": "alpaca_sip_1m",
   "results": [
     {
       "ticker": "PFG",
@@ -23,11 +24,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open 90.82 failed open_at_or_above 92.33",
-      "open": 90.82,
+      "reason": "open 90.69 failed open_at_or_above 92.33",
+      "open": 90.69,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     }
   ]
 }
