@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:59:35Z",
+ "updated": "2026-12-21T19:01:54Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,7 +53,7 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "name": "Brevard Parks and Recreation",
@@ -178,20 +178,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "8d754c9ee8173733",
-   "title": "Read Your Way to K: Little Laptime",
-   "start": "2026-12-21T14:30:00Z",
-   "end": "2026-12-21T15:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Public Library",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "description": "Short stories and nursery rhymes for babies ages 1 and under. Adult supervision required.",
-   "source": "Port St. John Library",
-   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "kind": "event"
   },
   {
    "id": "837af4fdfa7b3d48",
