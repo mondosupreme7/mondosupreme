@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import io
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -113,6 +115,121 @@ class ConfigDriftTest(unittest.TestCase):
             self.assertIn("- swing OK", text)
             self.assertIn("- day-trade OK", text)
             self.assertIn("- crypto OK", text)
+
+    def _ok_report(self, checked_at):
+        return {
+            "checkedAt": checked_at,
+            "status": "OK",
+            "books": {
+                "swing": {"status": "OK", "line": "swing OK", "findings": []},
+                "day-trade": {"status": "OK", "line": "day-trade OK", "findings": []},
+                "crypto": {"status": "OK", "line": "crypto OK", "findings": []},
+            },
+            "lines": ["swing OK", "day-trade OK", "crypto OK"],
+            "note": "Informational only. Drift is reported and is not auto-fixed. Gates are not loosened.",
+        }
+
+    def test_unchanged_report_is_not_rewritten(self):
+        with tempfile.TemporaryDirectory() as folder:
+            json_path = Path(folder) / "config-drift.json"
+            md_path = Path(folder) / "config-drift.md"
+            first = self._ok_report("2026-12-21T19:00:00Z")
+            drift.write_report(first, json_path, md_path)
+            before_json = json_path.read_text(encoding="utf-8")
+            before_md = md_path.read_text(encoding="utf-8")
+            later = self._ok_report("2026-12-21T20:00:00Z")
+            kept = drift.write_report(later, json_path, md_path)
+            self.assertEqual(json_path.read_text(encoding="utf-8"), before_json)
+            self.assertEqual(md_path.read_text(encoding="utf-8"), before_md)
+            self.assertEqual(json.loads(json_path.read_text(encoding="utf-8"))["checkedAt"], "2026-12-21T19:00:00Z")
+            self.assertIn("Checked 2026-12-21T19:00:00Z.", md_path.read_text(encoding="utf-8"))
+            self.assertEqual(kept["checkedAt"], "2026-12-21T19:00:00Z")
+
+    def test_changed_report_is_rewritten_with_fresh_checked_at(self):
+        with tempfile.TemporaryDirectory() as folder:
+            json_path = Path(folder) / "config-drift.json"
+            md_path = Path(folder) / "config-drift.md"
+            drift.write_report(self._ok_report("2026-12-21T19:00:00Z"), json_path, md_path)
+            changed = self._ok_report("2026-12-21T20:00:00Z")
+            changed["status"] = "DRIFT"
+            changed["books"]["swing"] = {
+                "status": "DRIFT",
+                "line": "swing DRIFT: riskPerTradePct doc=0.5 live=2.0",
+                "findings": ["DRIFT: riskPerTradePct doc=0.5 live=2.0"],
+            }
+            changed["lines"] = [
+                "swing DRIFT: riskPerTradePct doc=0.5 live=2.0",
+                "day-trade OK",
+                "crypto OK",
+            ]
+            written = drift.write_report(changed, json_path, md_path)
+            saved = json.loads(json_path.read_text(encoding="utf-8"))
+            text = md_path.read_text(encoding="utf-8")
+            self.assertEqual(saved["checkedAt"], "2026-12-21T20:00:00Z")
+            self.assertEqual(saved["status"], "DRIFT")
+            self.assertEqual(saved["lines"], changed["lines"])
+            self.assertIn("Checked 2026-12-21T20:00:00Z.", text)
+            self.assertIn("- swing DRIFT: riskPerTradePct doc=0.5 live=2.0", text)
+            self.assertEqual(written["checkedAt"], "2026-12-21T20:00:00Z")
+
+    def test_missing_files_are_rewritten_with_fresh_checked_at(self):
+        with tempfile.TemporaryDirectory() as folder:
+            json_path = Path(folder) / "config-drift.json"
+            md_path = Path(folder) / "config-drift.md"
+            drift.write_report(self._ok_report("2026-12-21T19:00:00Z"), json_path, md_path)
+            json_path.unlink()
+            written_json_missing = drift.write_report(
+                self._ok_report("2026-12-21T20:00:00Z"), json_path, md_path
+            )
+            self.assertTrue(json_path.is_file())
+            self.assertTrue(md_path.is_file())
+            self.assertEqual(
+                json.loads(json_path.read_text(encoding="utf-8"))["checkedAt"],
+                "2026-12-21T20:00:00Z",
+            )
+            self.assertIn("Checked 2026-12-21T20:00:00Z.", md_path.read_text(encoding="utf-8"))
+            self.assertEqual(written_json_missing["checkedAt"], "2026-12-21T20:00:00Z")
+
+            md_path.unlink()
+            written_md_missing = drift.write_report(
+                self._ok_report("2026-12-21T21:00:00Z"), json_path, md_path
+            )
+            self.assertTrue(json_path.is_file())
+            self.assertTrue(md_path.is_file())
+            self.assertEqual(
+                json.loads(json_path.read_text(encoding="utf-8"))["checkedAt"],
+                "2026-12-21T21:00:00Z",
+            )
+            self.assertIn("Checked 2026-12-21T21:00:00Z.", md_path.read_text(encoding="utf-8"))
+            self.assertEqual(written_md_missing["checkedAt"], "2026-12-21T21:00:00Z")
+
+    def test_report_drift_prints_status_when_files_are_unchanged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = seed(folder)
+            json_path = Path(folder) / "config-drift.json"
+            md_path = Path(folder) / "config-drift.md"
+            first = drift.build_report(root)
+            first["checkedAt"] = "2026-12-21T19:00:00Z"
+            drift.write_report(first, json_path, md_path)
+            before_json = json_path.read_text(encoding="utf-8")
+            later = dict(first)
+            later["checkedAt"] = "2026-12-21T20:00:00Z"
+            stdout = io.StringIO()
+            with mock.patch.object(drift, "OUT_JSON", json_path), mock.patch.object(
+                drift, "OUT_MD", md_path
+            ), mock.patch.object(drift, "build_report", return_value=later), mock.patch(
+                "sys.stdout", stdout
+            ):
+                drift.report_drift(root)
+            printed = stdout.getvalue()
+            self.assertIn("swing OK", printed)
+            self.assertIn("day-trade OK", printed)
+            self.assertIn("crypto OK", printed)
+            self.assertEqual(json_path.read_text(encoding="utf-8"), before_json)
+            self.assertEqual(
+                json.loads(json_path.read_text(encoding="utf-8"))["checkedAt"],
+                "2026-12-21T19:00:00Z",
+            )
 
 
 if __name__ == "__main__":
