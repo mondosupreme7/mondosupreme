@@ -1,6 +1,6 @@
 # Paper-book config drift
 
-Checked 2026-12-20T17:18:29Z.
+Checked 2026-12-21T05:32:09Z.
 
 - swing OK
 - day-trade OK
