@@ -77,3 +77,13 @@ Verdict at **0.10%/side** on all traded notional: initial buy, monthly rebalance
 2. **Generator:** one `numpy.random.default_rng(20261226)` for the whole run, never re-seeded or re-created per month, variant or draw.
 3. **Order:** draws are made in month order. For each rebalance month, in calendar order from the first dev month to the last test month, generate the exclusions for draws 1..1,000 in sequence, each as `rng.choice(eligible, size=k, replace=False)`. Here `eligible` is that month's eligible members sorted by ticker, and `k` is the number P0 excludes that month. Dev and test use the same continuous stream.
 4. **Reuse:** the same draw paths serve as the control for every variant that needs one, and the draws are saved, with month, draw id and excluded tickers, as an artifact in the study PR. The bar, the stop and the variants are unchanged.
+
+## Addendum D (Mon 2026-12-21, ~10:20 AM ET, before any P0 return was computed): pipeline clarifications agreed with Strategy Tester
+None of these changes the pass bar, the stop or the variants. They spell out how existing rules are computed.
+1. **Dev stop:** dev passes only if all three hold at 0.10%/side: CAGR ≥ SPY − 1 pt/yr, Sharpe ≥ SPY Sharpe (section 3), and net excess return over the random-control median > 0 (Addendum A.3). The 95th-percentile random-control test (section 9 item 4) applies to the test window only.
+2. **Bounded rule (any month under 90% coverage):** add 20% of that month's ineligible members as phantom holdings at P0's average held weight. Each earns the worst eligible member's return that month minus a 0.20% round-trip cost. Apply the same phantom holdings to every random draw that month.
+3. **Sharpe:** excess over 3-month T-bills, for P0, the variants, SPY and the random draws.
+4. **Cutoff ties:** the 80th percentile is computed with linear interpolation (numpy default), and every eligible name with NI at or above it is excluded.
+5. **Names that stop trading:** exit at the last available close, and the proceeds go pro rata to the remaining holdings at their drifted weights until the next rebalance.
+6. **P3:** rebalances only at the Mar/Jun/Sep/Dec month-ends and uses the Addendum C draw paths from those same months.
+7. **Draw artifact:** the Addendum C draw paths stay out of git, with their SHA-256 committed in the study PR.
