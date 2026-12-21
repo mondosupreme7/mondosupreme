@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-21T14:00:46-05:00",
-    "asOfEt": "2026-12-21 2:00 PM ET"
+    "asOf": "2026-12-21T15:00:50-05:00",
+    "asOfEt": "2026-12-21 3:00 PM ET"
   },
   "day": {
     "date": "2026-12-21",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1797879540,
-    "lastProcessedBarEt": "2026-12-21 1:59 PM ET",
+    "lastProcessedTs": 1797883140,
+    "lastProcessedBarEt": "2026-12-21 2:59 PM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -126,6 +126,27 @@
         "key": "KRMN:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
         "at": "2026-12-21T12:51:00-05:00",
         "symbol": "KRMN",
+        "setup": "VWAP rejection",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "KRMN:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-21T14:42:00-05:00",
+        "symbol": "KRMN",
+        "setup": "VWAP reclaim",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "VST:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-21T14:46:00-05:00",
+        "symbol": "VST",
+        "setup": "VWAP reclaim",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "TWST:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-21T14:48:00-05:00",
+        "symbol": "TWST",
         "setup": "VWAP rejection",
         "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
       }
