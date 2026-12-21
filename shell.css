@@ -385,13 +385,8 @@ html[data-shell-paused="1"] *{animation-play-state:paused!important}
   .site-header .site-nav a.nav-more{display:none}
   .site-header .hdr{align-items:stretch}
   dialog{
-    position:fixed;
-    top:calc(var(--nav-h) + var(--safe-top) + 8px);
-    bottom:calc(var(--dock-h, 0px) + 8px);
     width:min(440px,calc((100vw / var(--page-scale, 1)) - 16px));
-    height:auto;
-    max-height:none;
-    margin:0 auto;
+    max-height:calc(100% - var(--task-h) - 12px);
     overflow:auto;-webkit-overflow-scrolling:touch
   }
   dialog .shell-x{position:sticky;top:0;z-index:3}
@@ -412,6 +407,7 @@ html[data-shell-paused="1"] *{animation-play-state:paused!important}
 }
 body.chat-page{
   box-sizing:border-box;
+  container-type:size;
   position:fixed;
   inset:0;
   height:auto!important;
