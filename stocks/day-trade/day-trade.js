@@ -992,9 +992,12 @@
     if (!mount || !summary || typeof summary !== 'object') return;
     var overall = summary.overall && typeof summary.overall === 'object' ? summary.overall : null;
     if (!overall) return;
+    var sip = summary.iex_sensitivity && typeof summary.iex_sensitivity === 'object';
+    if (!sip) return;
     var bits = ['SIP'];
-    if (finite(overall.graded) != null) bits.push(String(overall.graded) + ' graded');
-    if (finite(overall.total_r) != null) bits.push(rExact(overall.total_r));
+    if (finite(overall.triggered) != null && finite(overall.count) != null) {
+      bits.push(String(overall.triggered) + '/' + String(overall.count) + ' triggered');
+    }
     if (finite(overall.total_r_net) != null) bits.push(rExact(overall.total_r_net) + ' net');
     mount.appendChild(el('p', 'paper-fine', bits.join(' · ')));
   }
