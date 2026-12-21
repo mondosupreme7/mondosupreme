@@ -31,6 +31,7 @@ const FUR = {
 };
 const $ = s => document.querySelector(s);
 let pet, mode = 'pet', sel = 0, feedPick = 'meal', note = '', noteUntil = 0;
+let careToastAt = 0;
 let play = null, accHunger = 0, accHappy = 0, accPoop = 0;
 let audioCtx = null, soundOn = false, userMuted = false;
 let serverLive = false, rulesBlocked = false, isOwner = false, myUid = '';
@@ -435,6 +436,7 @@ function doFeed(kind) {
     pet.meals += 1;
     pet.care += 1;
     say(before >= 92 ? 'FULL' : 'YUM');
+    careToastAt = performance.now();
     tone(700, 0.06);
     dropSnack(petX + face * 36, FLOOR - 20, 'burger');
   } else {
@@ -444,6 +446,7 @@ function doFeed(kind) {
     pet.snacks += 1;
     if (pet.snacks >= 4 && pet.snacks > pet.meals + 1) { pet.sick = true; say('TOO MUCH CAKE'); }
     else say('TREAT');
+    careToastAt = performance.now();
     tone(840, 0.05);
     dropSnack(petX + face * 28, FLOOR - 28, 'cone');
   }
@@ -805,7 +808,7 @@ function stepWorld(dt) {
         pet.happy = Math.min(100, pet.happy + 4);
         burst(s.x, s.y, 4, 'heart');
         tone(760, 0.05, 'square');
-        say('NOM');
+        if (performance.now() - careToastAt >= 1500) say('NOM');
         return false;
       }
       return true;

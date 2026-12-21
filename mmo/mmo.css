@@ -32,6 +32,7 @@
 .peek{min-height:22px;margin:4px 0;color:#f4ead2;font:700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif}
 .slots{margin:6px 0}
 .slot{position:relative;overflow:hidden;min-width:64px;min-height:44px;padding:4px 8px;background:#1a1a1a;color:#fde047;border:2px solid #c9a227;font:700 12px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;cursor:pointer}
+.slot .nm{font-size:12px;overflow-wrap:normal;word-break:normal;hyphens:manual}
 .slot .key{display:block;color:#e2e8f0;font-size:10px}
 .slot.on{border-color:#fff;color:#fff}
 .cd{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);pointer-events:none}
@@ -489,6 +490,6 @@ html body.mmo-page.is-playing #questDialog[hidden]{display:none !important}
 /* 320px action bar. Talk was minmax(72px,1.1fr), so each ability had ~38px of text and overflow:hidden clipped Whirlwind. Give the names that width back. */
 @media (max-width:360px){
   html body.mmo-page.is-playing .slots{grid-template-columns:minmax(44px,0.7fr) repeat(4,minmax(0,1fr))}
-  html body.mmo-page.is-playing .slot{padding-left:2px;padding-right:2px}
-  html body.mmo-page.is-playing .slot .nm{font-size:11px;overflow-wrap:anywhere}
+  html body.mmo-page.is-playing .slot{padding-left:1px;padding-right:1px}
+  html body.mmo-page.is-playing .slot .nm{font-size:12px;overflow-wrap:normal;word-break:normal;hyphens:manual}
 }
