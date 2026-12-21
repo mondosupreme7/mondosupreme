@@ -987,14 +987,32 @@
     mount.appendChild(el('p', 'paper-fine', 'A variant is not promoted until it has at least 60 signals and the lower bound of this interval is above 0. This page does not promote one.'));
   }
 
+  function feedLabel(value) {
+    var text = String(value || '').toLowerCase();
+    if (text === 'sip' || text === 'alpaca_sip_1m') return 'SIP';
+    if (text === 'iex' || text === 'alpaca_iex_1m') return 'IEX';
+    return '';
+  }
+  function summaryFeed(summary) {
+    var hosts = [summary, summary.overall];
+    var names = ['feed', 'source'];
+    for (var i = 0; i < hosts.length; i++) {
+      var host = hosts[i];
+      if (!host || typeof host !== 'object') continue;
+      for (var j = 0; j < names.length; j++) {
+        if (host[names[j]] != null && host[names[j]] !== '') return host[names[j]];
+      }
+    }
+    return '';
+  }
   function renderSipSummary(summary) {
     var mount = document.getElementById('shadow');
     if (!mount || !summary || typeof summary !== 'object') return;
     var overall = summary.overall && typeof summary.overall === 'object' ? summary.overall : null;
     if (!overall) return;
-    var sip = summary.iex_sensitivity && typeof summary.iex_sensitivity === 'object';
-    if (!sip) return;
-    var bits = ['SIP'];
+    var label = feedLabel(summaryFeed(summary));
+    if (!label) return;
+    var bits = [label];
     if (finite(overall.triggered) != null && finite(overall.count) != null) {
       bits.push(String(overall.triggered) + '/' + String(overall.count) + ' triggered');
     }

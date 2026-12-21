@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=29">
 <link rel="stylesheet" href="wordle.css?v=9">
-<link rel="stylesheet" href="/readable.css?v=25">
+<link rel="stylesheet" href="/readable.css?v=26">
 </head>
 <body class="wordle-page is-playing">
 <div class="ticker"><div class="ticker-track">
@@ -56,7 +56,7 @@
   </div>
   <div class="word-keys" id="wordKeys" aria-label="Keyboard"></div>
  </div>
- <dialog class="word-dialog" id="wordInfoDialog" aria-labelledby="wordInfoTitle">
+ <dialog class="word-dialog" id="wordInfoDialog" closedby="any" aria-labelledby="wordInfoTitle">
   <div class="word-dialog-bar">
    <h2 id="wordInfoTitle">Word Game</h2>
    <button class="btn word-btn" id="wordInfoClose" type="button">Close</button>
@@ -99,7 +99,7 @@
 <script src="/board/vendor/firebase/firebase-database-compat.js"></script>
 <script src="/board/config.js"></script>
 <script src="/members.js?v=5"></script>
-<script src="/shell.js?v=31"></script>
+<script src="/shell.js?v=32"></script>
 <script src="/backup.js"></script>
 <script src="words.js"></script>
 <script src="/mondo-juice.js?v=1"></script>
