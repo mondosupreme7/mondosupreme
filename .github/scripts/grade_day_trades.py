@@ -19,6 +19,10 @@ or guessed, and SIP never falls back to IEX. Yahoo v8 chart volume is still
 read for derived VWAP setups when it is available (recorded as vwap_volume);
 Yahoo prices are not used as a bar source.
 
+Each session file records top-level "feed": "sip". summary.json records
+top-level "feed": "sip" and "sensitivity_feed": "iex". Row source and the
+per-row iex block are unchanged.
+
 Candidate modes:
   * fixed level: trigger.price set and condition break_below/break_above -> stop-entry at that price.
   * open entry: condition open_* and no setup_rule -> enters at the 09:30 open if the condition holds.
@@ -176,6 +180,8 @@ def regular(bars):
 _CACHE = {}
 _YV_CACHE = {}
 FEED_SOURCE = {"sip": "alpaca_sip_1m", "iex": "alpaca_iex_1m"}
+GRADE_FEED = "sip"
+SENSITIVITY_FEED = "iex"
 
 
 def _yahoo_volume(sym, day):
@@ -749,7 +755,9 @@ def build_summary(out_dir):
             iex_by_side.setdefault(shaped.get("side") or "?", []).append(shaped)
         if day_iex:
             iex_per_session[s] = day_iex
-    return dict(updated_at=now_et().isoformat(timespec="seconds"), sessions=sorted(days),
+    return dict(updated_at=now_et().isoformat(timespec="seconds"),
+                feed=GRADE_FEED, sensitivity_feed=SENSITIVITY_FEED,
+                sessions=sorted(days),
                 overall=agg(rows), picks=agg([r for r in rows if r.get("pick")]),
                 non_picks=agg([r for r in rows if not r.get("pick")]),
                 by_setup={k: agg(v) for k, v in sorted(by_setup.items())},
@@ -769,7 +777,7 @@ def grade_session(session, obj, src_path, out_dir):
         res, source = grade_candidate(cand, session)
         results.append(res)
         sources.add(source)
-    out = dict(session=session, graded_at=now_et().isoformat(timespec="seconds"),
+    out = dict(session=session, feed=GRADE_FEED, graded_at=now_et().isoformat(timespec="seconds"),
                ideas_file=os.path.basename(src_path), source=sorted(sources)[0] if len(sources) == 1 else sorted(sources),
                results=results)
     os.makedirs(out_dir, exist_ok=True)

@@ -1,8 +1,9 @@
 {
   "session": "2026-12-17",
-  "graded_at": "2026-12-17T18:46:53-05:00",
-  "ideas_file": "2026-12-17.json",
-  "source": "alpaca_iex_1m",
+  "feed": "sip",
+  "graded_at": "2026-12-21T10:27:15-05:00",
+  "ideas_file": "2026-12-17.md",
+  "source": "alpaca_sip_1m",
   "results": [
     {
       "ticker": "LEN",
@@ -24,16 +25,30 @@
       "mfe_r": null,
       "mae_r": null,
       "reason": "no valid ORB/VWAP signal in the window",
-      "open": 64.665,
+      "open": 64.655,
       "mode": "derived",
       "opening_range": {
-        "low": 64.27,
-        "high": 67.15,
-        "width_pct": 4.38,
+        "low": 64.21,
+        "high": 67.155,
+        "width_pct": 4.48,
         "orb_valid": false
       },
+      "blocked_signals": [
+        {
+          "time": "15:21",
+          "setup": "VWAP rejection",
+          "trigger": 66.6,
+          "stop": 67.0,
+          "reason": "SPY above VWAP"
+        }
+      ],
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "STLD",
@@ -54,11 +69,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open 203.87 failed open_at_or_below 202.91",
-      "open": 203.87,
+      "reason": "open 208.3 failed open_at_or_below 202.91",
+      "open": 208.3,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "ACN",
@@ -79,11 +99,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open 226.895 failed open_between 198.82-214.27",
-      "open": 226.895,
+      "reason": "open 227.11 failed open_between 198.82-214.27",
+      "open": 227.11,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "ZETA",
@@ -105,16 +130,21 @@
       "mfe_r": null,
       "mae_r": null,
       "reason": "no valid ORB/VWAP signal in the window",
-      "open": 35.81,
+      "open": 35.75,
       "mode": "derived",
       "opening_range": {
-        "low": 35.4,
-        "high": 35.95,
-        "width_pct": 1.54,
+        "low": 35.3305,
+        "high": 36.0,
+        "width_pct": 1.88,
         "orb_valid": true
       },
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "SSNC",
@@ -136,25 +166,30 @@
       "mfe_r": null,
       "mae_r": null,
       "reason": "no valid ORB/VWAP signal in the window",
-      "open": 78.27,
+      "open": 78.52,
       "mode": "derived",
       "opening_range": {
-        "low": 77.77,
-        "high": 78.605,
-        "width_pct": 1.07,
+        "low": 77.66,
+        "high": 78.78,
+        "width_pct": 1.43,
         "orb_valid": true
       },
       "blocked_signals": [
         {
-          "time": "12:36",
+          "time": "12:38",
           "setup": "VWAP rejection",
-          "trigger": 78.11,
-          "stop": 78.24,
+          "trigger": 78.09,
+          "stop": 78.26,
           "reason": "SPY above VWAP"
         }
       ],
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "KMX",
@@ -175,11 +210,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open 52.2 failed open_between 44.48-47.93",
-      "open": 52.2,
+      "reason": "open 53.0 failed open_between 44.48-47.93",
+      "open": 53.0,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "FDS",
@@ -200,11 +240,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open 316.87 failed open_between 272.26-293.43",
-      "open": 316.87,
+      "reason": "open 327.54 failed open_between 272.26-293.43",
+      "open": 327.54,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     },
     {
       "ticker": "XENE",
@@ -225,11 +270,16 @@
       "r_net": null,
       "mfe_r": null,
       "mae_r": null,
-      "reason": "open 54.245 failed open_between 47.58-51.27",
-      "open": 54.245,
+      "reason": "open 54.42 failed open_between 47.58-51.27",
+      "open": 54.42,
       "mode": "derived",
       "vwap_volume": "yahoo",
-      "source": "alpaca_iex_1m"
+      "source": "alpaca_sip_1m",
+      "iex": {
+        "triggered": false,
+        "r_gross": null,
+        "r_net": null
+      }
     }
   ]
 }
