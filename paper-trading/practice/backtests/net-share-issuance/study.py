@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Net share issuance study. PAPER ONLY, simulated money, not advice.
 
-Pre-registration: PREREG.md (committed first, before any result), with Addenda A, B and C.
+Pre-registration: PREREG.md (committed first, before any result), with Addenda A, B, C and D.
 Addendum A: the PRIMARY test is the random same-size exclusion control; SPY comparisons are
 secondary, labeled UNDERPOWERED, and still required. Addendum C fixes the random-control stream.
 
-Usage:
-  python3 study.py --synthetic [--edge planted|none] [--seed 20261221] [--tag NAME]
-      Full pipeline on SYNTHETIC data only. Output goes to scratch/synthetic_<tag>/ (git-ignored).
-  python3 study.py real
-      The real run (Dec 26). Builds the point-in-time panel from recorded inputs, screens dev
-      2016-01..2020-12 first and runs test 2021-01..2026-11 only if dev passes.
+Usage (real pipeline only; the synthetic harness lives in tests/test_synthetic.py):
+  python3 study.py backfill       -> Addendum B.3 acceptance-timestamp backfill from the EDGAR filing index
+  python3 study.py --panel-only   -> build the point-in-time panel and the Addendum B coverage recount; no returns
+  python3 study.py real           -> the real run (Dec 26): dev screen first, test only if dev passes
 
 Mechanics (PREREG section 4):
   - Rebalance date d = last session of each month, 2015-12 .. 2026-10 (holding months 2016-01 .. 2026-11).
@@ -30,7 +28,7 @@ Mechanics (PREREG section 4):
     between its quarterly rebalances.
   - Sharpe = mean/sd of monthly excess returns over T-bills x sqrt(12); CAGR from monthly returns.
 """
-import sys, os, io, json, gzip, hashlib, argparse
+import sys, os, io, json, gzip, hashlib, argparse, collections, datetime, pickle
 import numpy as np
 import pandas as pd
 
@@ -66,59 +64,6 @@ class Panel:
         self.__dict__.update(kw)
         self.T = len(self.months)
         self.N = len(self.tickers)
-
-
-# ----------------------------------------------------------------------------- synthetic data
-def make_synthetic(edge='none', seed=20261221):
-    rng = np.random.default_rng(seed)          # synthetic-data seed, separate from CONTROL_SEED
-    N = 500
-    tickers = sorted(f'S{i:03d}' for i in range(N))
-    reb = pd.date_range('2015-12-31', '2026-10-31', freq='ME')
-    months = [(d + pd.offsets.MonthBegin(1)).strftime('%Y-%m') for d in reb]
-    T = len(months)
-    # persistent latent issuance and size
-    latent = rng.normal(0, 1, N)
-    size = rng.normal(0, 1.2, N)
-    mret = rng.normal(0.008, 0.040, T)          # market factor
-    beta = rng.normal(1.0, 0.25, N)
-    idio_sd = rng.uniform(0.04, 0.09, N)
-    member = np.ones((T, N), bool)
-    # membership churn: a few names leave / join over time
-    for i in range(N):
-        if rng.random() < 0.08:
-            a = rng.integers(0, T)
-            if rng.random() < 0.5:
-                member[a:, i] = False
-            else:
-                member[:a, i] = False
-    priced = member & (rng.random((T, N)) > 0.005)
-    mcap = np.exp(size[None, :] + np.cumsum(rng.normal(0, 0.05, (T, N)), axis=0)) * 1e10
-    ni = np.zeros((T, N)); ni24 = np.zeros((T, N))
-    for t in range(T):
-        latent = 0.9 * latent + rng.normal(0, 0.4, N)
-        ni[t] = 0.03 * latent + rng.normal(-0.01, 0.03, N)
-        ni24[t] = 0.05 * latent + rng.normal(-0.02, 0.05, N)
-    # missing NI: ~5%, plus a block of months pushed under 90% to exercise the bounded rule
-    miss = rng.random((T, N)) < 0.05
-    for t, m in enumerate(months):
-        if m in ('2017-05', '2017-06'):
-            miss[t] |= rng.random(N) < 0.12
-    ni = np.where(miss, np.nan, ni)
-    ni24 = np.where(miss | (rng.random((T, N)) < 0.03), np.nan, ni24)
-    # returns; planted edge: high issuance -> lower next-month return
-    z = np.where(np.isnan(ni), 0.0, ni)
-    z = (z - np.nanmean(z)) / np.nanstd(z)
-    load = 0.012 if edge == 'planted' else 0.0
-    ret = mret[:, None] * beta[None, :] + rng.normal(0, 1, (T, N)) * idio_sd[None, :] - load * z
-    exitret = ret * rng.uniform(0, 1, (T, N))
-    stop = rng.random((T, N)) < 0.002
-    ret = np.where(stop, np.nan, ret)
-    spy_w = np.where(priced, mcap, 0)
-    spy = np.nansum(spy_w * np.nan_to_num(ret), axis=1) / spy_w.sum(axis=1)
-    rf = np.full(T, 0.0015)
-    return Panel(months=months, reb=[d.strftime('%Y-%m-%d') for d in reb], tickers=tickers, member=member,
-                 priced=priced, ret=ret, exitret=exitret, mcap=mcap, ni=ni, ni24=ni24, spy=spy, rf=rf,
-                 label=f'SYNTHETIC (edge={edge}, synthetic seed={seed})')
 
 
 # ----------------------------------------------------------------------------- selection rules
@@ -270,7 +215,7 @@ def coverage(P):
 def bound_adjust(P, rets, cost, cov):
     """Low-vol bounded rule (low-vol PREREG Addendum B.2) for any month with coverage < 90%:
     add 20% of the ineligible members, each at the average weight of the portfolio's held names, each
-    earning that month's worst eligible-member return, paying a round trip of costs.
+    earning that month's worst eligible-member return minus a 0.20% round-trip cost (Addendum D.2).
     rets: (T, P) net monthly returns -> bounded (T, P)."""
     out = rets.copy()
     for t in range(P.T):
@@ -280,7 +225,7 @@ def bound_adjust(P, rets, cost, cov):
             inelig = int(P.member[t].sum()) - len(idx)
             added = 0.2 * inelig
             worst = float(np.nanmin(P.ret[t, idx])) if len(idx) else 0.0
-            sleeve = worst - 2 * cost
+            sleeve = worst - 0.0020
             out[t] = (n * rets[t] + added * sleeve) / (n + added)
     return out
 
@@ -416,7 +361,9 @@ def run(P, outdir, synthetic=True):
     mde = dict(dev_TE_vs_spy=te, mde_vs_spy_test=2.80 * te / np.sqrt(71 / 12), mde_vs_spy_dev=2.80 * te / np.sqrt(5),
                ctrl_dispersion_dev=disp, mde_vs_ctrl_test=2.80 * disp / np.sqrt(71 / 12))
 
-    result = dict(label=P.label, draws_sha256=dhash, bounded_months=bounded_months, dev_checks=dev_checks,
+    touched = dict(dev=int(sum(1 for m in bounded_months if DEV[0] <= m <= DEV[1])),
+                  test=int(sum(1 for m in bounded_months if TEST[0] <= m <= TEST[1])))
+    result = dict(label=P.label, draws_sha256=dhash, bounded_months=bounded_months, bounded_rule_months_touched=touched, dev_checks=dev_checks,
                   dev_pass=dev_pass, mde=mde)
     lines = []
     verdict = 'FAIL'
@@ -469,7 +416,8 @@ def run(P, outdir, synthetic=True):
     lines.append(f"{tagmark}Coverage (Addendum B same-source recount, eligible = price and NI / members): "
                  f"dev min {dmin * 100:.1f}% (avg {davg * 100:.1f}%), test min {tmin * 100:.1f}% (avg {tavg * 100:.1f}%), "
                  f"Jul 2025-Nov 2026 min {rmin * 100:.1f}%; months <90%: {len(bounded_months)}"
-                 f"{' (' + ', '.join(bounded_months) + '); low-vol bounded rule applied, verdict uses bounded returns' if bounded_months else '; no loser bound needed'}")
+                 f"{' (' + ', '.join(bounded_months) + '); low-vol bounded rule applied, verdict uses bounded returns' if bounded_months else '; no loser bound needed'}"
+                 f"; bounded rule months touched: dev {touched['dev']}, test {touched['test']}")
     # ---- secondary SPY
     w = DEV if stage == 'dev' else TEST
     sp = spy_checks(P, series(VC, 'P0'), R[VC]['SPY'], *w)
@@ -535,26 +483,487 @@ def run(P, outdir, synthetic=True):
     return report
 
 
-# ----------------------------------------------------------------------------- real data (not run before Dec 26)
-def build_real_panel():
-    raise NotImplementedError('Real panel builder is added and run only for the Dec 26 run.')
+
+
+# ----------------------------------------------------------------------------- real data inputs
+DATA = os.path.join(HERE, 'data')                 # git-ignored: downloads and built panels
+SRC = '/workspace/prereg-struct-counts'           # SEC companyfacts + FSDS extracted earlier (recorded below)
+LOWVOL = '/workspace/lowvol/data'                 # Yahoo v8 chart files (split-adjusted quote close + split events)
+MEMBERSHIP = '/workspace/stock-trader/dojidad-count/sp500_hist.csv'   # fja05680/sp500 historical constituents
+SEC_UA = os.environ.get('SEC_USER_AGENT', 'MondoSupreme research (paper-trading study)')
+TAGS = ['EntityCommonStockSharesOutstanding', 'CommonStockSharesOutstanding',
+        'WeightedAverageNumberOfSharesOutstandingBasic']   # priority order (Addendum B.2: basic, not diluted)
+TAG_NS = {'EntityCommonStockSharesOutstanding': 'dei', 'CommonStockSharesOutstanding': 'us-gaap',
+          'WeightedAverageNumberOfSharesOutstandingBasic': 'us-gaap'}
+
+
+def backfill_acceptance(rate=5.0):
+    """Addendum B.3: fill missing acceptance timestamps from the EDGAR filing index
+    (data.sec.gov/submissions, acceptanceDateTime, joined on accession). Fallback: filed + 1 business
+    day, 09:30 ET, only where the index has none. Writes data/acceptance.pkl. Prints counts only."""
+    import time, gzip, urllib.request, urllib.error
+    ed = os.path.join(DATA, 'edgar_sub')
+    os.makedirs(ed, exist_ok=True)
+    last = [0.0]; nreq = [0]
+
+    def get(url, path):
+        if os.path.exists(path) and os.path.getsize(path) > 0:
+            return json.load(open(path))
+        for attempt in range(4):
+            w = 1.0 / rate - (time.time() - last[0])
+            if w > 0:
+                time.sleep(w)
+            last[0] = time.time()
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': SEC_UA, 'Accept-Encoding': 'gzip'})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    raw = r.read()
+                    if r.headers.get('Content-Encoding') == 'gzip':
+                        raw = gzip.decompress(raw)
+                nreq[0] += 1
+                open(path, 'wb').write(raw)
+                return json.loads(raw)
+            except urllib.error.HTTPError as e:
+                nreq[0] += 1
+                if e.code == 404:
+                    return None
+                time.sleep(2 * (attempt + 1))
+            except Exception:
+                time.sleep(2 * (attempt + 1))
+        return None
+
+    def cik_index(cik):
+        base = get(f'https://data.sec.gov/submissions/CIK{cik:010d}.json', os.path.join(ed, f'CIK{cik:010d}.json'))
+        out = {}
+        if base is None:
+            return out
+        def add(rec):
+            for a, t in zip(rec['accessionNumber'], rec['acceptanceDateTime']):
+                out[a] = t
+        add(base['filings']['recent'])
+        for f in base['filings'].get('files', []):
+            j = get(f"https://data.sec.gov/submissions/{f['name']}", os.path.join(ed, f['name']))
+            if j is not None:
+                add(j)
+        return out
+
+    C = pd.read_pickle(os.path.join(SRC, 'cf_shares2.pkl'))
+    S = pd.read_pickle(os.path.join(SRC, 'fsds_sub.pkl'))
+    fsds = dict(zip(S.adsh, pd.to_datetime(S.accepted, errors='coerce')))
+    A = C[['cik', 'accn', 'form', 'filed']].drop_duplicates('accn').copy()
+    A['acc_fsds'] = A.accn.map(fsds)
+    miss = A[A.acc_fsds.isna()]
+    idx = {}
+    for cik in sorted(set(miss.cik.astype(int))):
+        idx.update(cik_index(cik))
+    # timezone: EDGAR acceptanceDateTime ends in 'Z'; check against FSDS 'accepted' (Eastern)
+    ok = A[A.acc_fsds.notna()]
+    pairs = []
+    for cik in sorted(set(ok.cik.astype(int)))[:40]:
+        m = cik_index(cik)
+        s = ok[ok.cik == cik]
+        pairs += [(fa, m[a]) for a, fa in zip(s.accn, s.acc_fsds) if m.get(a)]
+    fa = pd.Series([p[0] for p in pairs])
+    txt = pd.Series([p[1] for p in pairs])
+    raw = pd.to_datetime(txt.str.replace('Z', '', regex=False))
+    conv = pd.to_datetime(txt, utc=True).dt.tz_convert('America/New_York').dt.tz_localize(None)
+    utc = ((conv - fa).dt.total_seconds().abs().median() < (raw - fa).dt.total_seconds().abs().median())
+
+    def to_et(t):
+        if not t:
+            return pd.NaT
+        ts = pd.Timestamp(t)
+        return ts.tz_convert('America/New_York').tz_localize(None) if (utc and ts.tzinfo) else ts.tz_localize(None)
+
+    A['acc_edgar'] = [to_et(idx.get(a)) for a in A.accn]
+    fb = A.filed + pd.offsets.BDay(1) + pd.Timedelta(hours=9, minutes=30)
+    A['acc_source'] = np.where(A.acc_fsds.notna(), 'fsds', np.where(A.acc_edgar.notna(), 'edgar_index', 'filed_plus_1bd'))
+    A['accepted'] = A.acc_fsds.fillna(A.acc_edgar)
+    A.loc[A.acc_source == 'filed_plus_1bd', 'accepted'] = fb[A.acc_source == 'filed_plus_1bd']
+    A.to_pickle(os.path.join(DATA, 'acceptance.pkl'))
+    rows = C[['accn']].merge(A[['accn', 'acc_source']], on='accn').acc_source.value_counts().to_dict()
+    summ = dict(accessions_total=int(len(A)), accessions_missing_before=int(len(miss)),
+                filled_from_edgar_index=int((A.acc_source == 'edgar_index').sum()),
+                fallback_filed_plus_1bd=int((A.acc_source == 'filed_plus_1bd').sum()),
+                fact_rows_by_source={k: int(v) for k, v in rows.items()}, sec_requests=nreq[0],
+                edgar_time_converted_from_utc=bool(utc), timezone_check_pairs=len(pairs))
+    json.dump(summ, open(os.path.join(DATA, 'acceptance_summary.json'), 'w'), indent=1)
+    print(json.dumps(summ, indent=1))
+    return summ
+
+
+def _yahoo_candidates(t):
+    dot = t.replace('-', '.')
+    out = []
+    for d in (os.path.join(LOWVOL, 'yahoo'), os.path.join(LOWVOL, 'yahoo_dash'),
+              '/workspace/stock-trader/dojidad-count/yahoo'):
+        for nm in dict.fromkeys([t, dot]):
+            p = os.path.join(d, f'{nm}.json')
+            if os.path.exists(p):
+                out.append(p)
+    return out
+
+
+def load_yahoo(t):
+    """Split-adjusted quote close (Yahoo v8 'close' is split-adjusted, not dividend-adjusted) and split events.
+    Picks the candidate file with the longest history (some local copies are 404 stubs or reused tickers)."""
+    best = None
+    for p in _yahoo_candidates(t):
+        try:
+            r = (json.load(open(p)).get('chart') or {}).get('result')
+        except Exception:
+            continue
+        if not r or not r[0].get('timestamp'):
+            continue
+        r = r[0]
+        idx = pd.to_datetime([datetime.datetime.fromtimestamp(x, datetime.timezone.utc).date() for x in r['timestamp']])
+        c = pd.Series(r['indicators']['quote'][0]['close'], index=idx, dtype=float)
+        c = c[~c.index.duplicated()].dropna()
+        spl = []
+        for e in (r.get('events') or {}).get('splits', {}).values():
+            try:
+                ratio = float(e['numerator']) / float(e['denominator'])
+            except Exception:
+                continue
+            if ratio > 0:
+                spl.append((pd.Timestamp(datetime.datetime.fromtimestamp(e['date'], datetime.timezone.utc).date()), ratio))
+        if best is None or len(c) > len(best[0]):
+            best = (c, sorted(spl))
+    return best if best is not None else (None, [])
+
+
+_SIP_CACHE = {}
+
+
+def _sip_split_bars():
+    if 'bars' not in _SIP_CACHE:
+        bars = {}
+        for fn in ('missing.json', 'all_split.json'):
+            p = os.path.join(DATA, 'sip_split', fn)
+            if os.path.exists(p):
+                for k, v in json.load(open(p)).items():
+                    bars[k] = v
+        _SIP_CACHE['bars'] = bars
+        spl = {}
+        for fn in ('corp_actions.json', 'corp_actions_all.json'):
+            p = os.path.join(DATA, 'sip_split', fn)
+            if not os.path.exists(p):
+                continue
+            j = json.load(open(p))
+            ca = j.get('corporate_actions', j)
+            for kind in ('forward_splits', 'reverse_splits', 'stock_dividends'):
+                for e in ca.get(kind, []):
+                    if e.get('old_rate'):
+                        spl.setdefault(e['symbol'], set()).add(
+                            (pd.Timestamp(e['ex_date']), float(e['new_rate']) / float(e['old_rate'])))
+        _SIP_CACHE['splits'] = {k: sorted(v) for k, v in spl.items()}
+    return _SIP_CACHE['bars'], _SIP_CACHE['splits']
+
+
+def load_alpaca_split(t):
+    """Alpaca SIP daily closes, adjustment=split (2016-01-04 onward), plus split events from Alpaca
+    corporate actions. data/sip_split/*.json (git-ignored downloads)."""
+    bars, spl = _sip_split_bars()
+    key = t if t in bars else t.replace('-', '.')
+    if key not in bars:
+        return None, []
+    b = bars[key]
+    if b and isinstance(b[0], dict):
+        idx = pd.to_datetime([x['t'][:10] for x in b]); vals = [x['c'] for x in b]
+    else:
+        idx = pd.to_datetime([x[0] for x in b]); vals = [x[1] for x in b]
+    c = pd.Series(vals, index=idx, dtype=float)
+    c = c[~c.index.duplicated()].dropna()
+    return c, spl.get(key, [])
+
+
+def load_prices(t):
+    """Price source rule: 2016+ prices from Alpaca SIP (adjustment=split) first; Yahoo v8 split-adjusted
+    quote close only for names SIP lacks, and for sessions before 2016-01-04 (the 2015-12-31 rebalance),
+    scaled to the SIP split basis on the overlap. Returns (close, splits, source label)."""
+    sip, sspl = load_alpaca_split(t)
+    y, yspl = load_yahoo(t)
+    if sip is not None and len(sip) > 0:
+        parts = [sip]
+        if y is not None:
+            pre = y[y.index < sip.index.min()]
+            if len(pre):
+                common = sip.index.intersection(y.index)[:20]
+                scale = float(np.median(sip[common] / y[common])) if len(common) else 1.0
+                parts.insert(0, pre * scale)
+        c = pd.concat(parts)
+        c = c[~c.index.duplicated()].sort_index()
+        spl = sorted(set(sspl) | {x for x in yspl if x[0] < sip.index.min()})
+        src = 'alpaca_sip_split' + ('+yahoo_v8_pre2016' if len(parts) > 1 else '')
+        return c, spl, src
+    if y is not None:
+        return y, yspl, 'yahoo_v8_split_adj_close_fallback'
+    return None, [], None
+
+
+def ticker_cik_map():
+    t2c = pd.read_pickle(os.path.join(SRC, 't2c.pkl'))
+    ct = json.load(open(os.path.join(SRC, 'company_tickers.json')))
+    for v in ct.values():
+        t2c.setdefault(v['ticker'].upper().replace('.', '-'), int(v['cik_str']))
+    # former symbols of Paramount (CIK 813828), absent from the current ticker map
+    for t in ('CBS', 'VIAB', 'VIAC'):
+        t2c.setdefault(t, 813828)
+    return t2c
+
+
+def build_share_facts():
+    """Share-count observations per CIK and tag, with acceptance time (ET) and class summing.
+    Sources: companyfacts extract cf_shares2.pkl (dei, us-gaap CommonStock, diluted) and companyfacts.zip
+    for WeightedAverageNumberOfSharesOutstandingBasic; FSDS num (shares_all.pkl, with segments) to sum
+    share classes when companyfacts has no undimensioned total."""
+    import zipfile
+    C = pd.read_pickle(os.path.join(SRC, 'cf_shares2.pkl'))
+    C = C[C.tag.isin(TAGS[:2])][['cik', 'tag', 'start', 'end', 'val', 'accn', 'form', 'filed']].copy()
+    A = pd.read_pickle(os.path.join(DATA, 'acceptance.pkl'))
+    t2c = ticker_cik_map()
+    H = pd.read_csv(MEMBERSHIP)
+    H['date'] = pd.to_datetime(H.date)
+    ever = set()
+    for _, r in H[H.date >= '2013-01-01'].iterrows():
+        ever |= {t.replace('.', '-') for t in r.tickers.split(',')}
+    ciks = sorted({t2c[t] for t in ever if t in t2c})
+    # basic weighted-average shares from companyfacts bulk
+    z = zipfile.ZipFile(os.path.join(SRC, 'companyfacts.zip'))
+    names = set(z.namelist())
+    rows = []
+    for c in ciks:
+        n = f'CIK{c:010d}.json'
+        if n not in names:
+            continue
+        j = json.loads(z.read(n))
+        for x in j.get('facts', {}).get('us-gaap', {}).get('WeightedAverageNumberOfSharesOutstandingBasic', {}) \
+                .get('units', {}).get('shares', []):
+            rows.append((c, 'WeightedAverageNumberOfSharesOutstandingBasic', x.get('start'), pd.Timestamp(x['end']),
+                         float(x['val']), x['accn'], x.get('form'), pd.Timestamp(x['filed'])))
+    B = pd.DataFrame(rows, columns=['cik', 'tag', 'start', 'end', 'val', 'accn', 'form', 'filed'])
+    F = pd.concat([C, B], ignore_index=True)
+    F['cik'] = F.cik.astype(int)
+    F = F[F.cik.isin(ciks) & (F.val > 0)]
+    F['start'] = pd.to_datetime(F.start, errors='coerce')
+    # acceptance: from the backfill table; accessions not in it fall back to filed + 1 business day
+    amap = A.set_index('accn')[['accepted', 'acc_source']]
+    F = F.merge(amap, left_on='accn', right_index=True, how='left')
+    miss = F.accepted.isna()
+    F.loc[miss, 'accepted'] = F.loc[miss, 'filed'] + pd.offsets.BDay(1) + pd.Timedelta(hours=9, minutes=30)
+    F.loc[miss, 'acc_source'] = 'filed_plus_1bd'
+    # basic: keep the longest duration per (cik, accn, end) (annual figure in 10-K, quarter in 10-Q)
+    b = F.tag == TAGS[2]
+    Fb = F[b].copy()
+    Fb['dur'] = (Fb.end - Fb.start).dt.days.fillna(0)
+    Fb = Fb.sort_values('dur').groupby(['cik', 'accn', 'end'], as_index=False).tail(1)
+    Fo = F[~b].drop_duplicates(['cik', 'tag', 'accn', 'end', 'val'])
+    Fo = Fo.groupby(['cik', 'tag', 'accn', 'end'], as_index=False).agg(
+        val=('val', 'first'), accepted=('accepted', 'max'), filed=('filed', 'first'), form=('form', 'first'))
+    Fb = Fb[['cik', 'tag', 'accn', 'end', 'val', 'accepted', 'filed', 'form']]
+    # FSDS class rows: sum distinct classes per (adsh, tag, ddate) when >= 2 classes and no undimensioned total
+    N = pd.read_pickle(os.path.join(SRC, 'shares_all.pkl'))
+    N = N[N.tag.isin(TAGS) & (N.uom == 'shares') & N.coreg.isna()].copy()
+    S = pd.read_pickle(os.path.join(SRC, 'fsds_sub.pkl'))[['adsh', 'cik']]
+    S['cik'] = S.cik.astype(int)
+    N = N.merge(S, on='adsh')
+    N = N[N.cik.isin(ciks)]
+    N['end'] = pd.to_datetime(N.ddate, format='%Y%m%d', errors='coerce')
+    N['v'] = pd.to_numeric(N.value, errors='coerce')
+    N = N[N.v > 0]
+    seg = N.segments.fillna('')
+    N['cls'] = seg.str.extract(r'ClassOfStock=([^;]+);')[0]
+    other_dims = seg.str.replace(r'ClassOfStock=[^;]+;', '', regex=True).str.strip() != ''
+    cls_rows = N[N.cls.notna() & ~other_dims]
+    totals = set(zip(N[seg == ''].adsh, N[seg == ''].tag, N[seg == ''].end))
+    sums = []
+    for (adsh, tag, end), g in cls_rows.groupby(['adsh', 'tag', 'end']):
+        if (adsh, tag, end) in totals:
+            continue
+        per_cls = g.groupby('cls').v.max()
+        if len(per_cls) >= 2:
+            sums.append((int(g.cik.iloc[0]), tag, adsh, end, float(per_cls.sum())))
+    CS = pd.DataFrame(sums, columns=['cik', 'tag', 'accn', 'end', 'val'])
+    have = set(zip(Fo.accn, Fo.tag, Fo.end))
+    CS = CS[[k not in have for k in zip(CS.accn, CS.tag, CS.end)]]
+    CS = CS.merge(A.set_index('accn')[['accepted']], left_on='accn', right_index=True, how='left')
+    CS = CS[CS.accepted.notna()]
+    Fo = pd.concat([Fo, CS], ignore_index=True)
+    facts = pd.concat([Fo, Fb], ignore_index=True)
+    facts.attrs['class_sums_added'] = len(CS)
+    return facts, dict(class_sum_observations_added=int(len(CS)), basic_observations=int(len(Fb)),
+                       fact_rows_fallback_acceptance=int((F.acc_source == 'filed_plus_1bd').sum()))
+
+
+class Shares:
+    def __init__(self, facts, splits):
+        self.g = {c: g.sort_values('accepted') for c, g in facts.groupby('cik')}
+        self.splits = splits
+
+    def factor(self, t, after, until):
+        f = 1.0
+        for dt, r in self.splits.get(t, []):
+            if dt > after and dt <= until:
+                f *= r
+        return f
+
+    def _obs(self, g, tag, when, d):
+        x = g[(g.tag == tag) & (g.accepted < when) & (g.end <= d) & (g.end > d - pd.Timedelta(days=460))]
+        if len(x) == 0:
+            return None
+        e1 = x.end.max()
+        y = x[x.end == e1].sort_values('accepted')
+        return y.iloc[-1]
+
+    def _prior(self, g, tag, e1, when, lo, hi, back):
+        x = g[(g.tag == tag) & (g.accepted < when) & (g.end <= e1 - pd.Timedelta(days=lo)) &
+              (g.end >= e1 - pd.Timedelta(days=hi))]
+        if len(x) == 0:
+            return None
+        target = e1 - pd.Timedelta(days=back)
+        x = x.assign(dist=(x.end - target).abs()).sort_values(['dist', 'accepted'])
+        e0 = x.end.iloc[0]
+        return x[x.end == e0].sort_values('accepted').iloc[-1]
+
+    def ni(self, cik, t, d, when, horizon=12):
+        """NI = ln(S1/S0), same tag for S0 and S1 (Addendum B.2), split-adjusted to d. Returns (ni, S1_adj, tag)."""
+        g = self.g.get(cik)
+        if g is None:
+            return None
+        lo, hi, back = (300, 430, 365) if horizon == 12 else (660, 800, 730)
+        for tag in TAGS:
+            s1 = self._obs(g, tag, when, d)
+            if s1 is None:
+                continue
+            s0 = self._prior(g, tag, s1.end, when, lo, hi, back)
+            if s0 is None:
+                continue          # same-source rule: try the next tag only if this tag gives no valid pair
+            a1 = s1.val * self.factor(t, s1.end, d)
+            a0 = s0.val * self.factor(t, s0.end, d)
+            if a0 <= 0 or a1 <= 0:
+                continue
+            return float(np.log(a1 / a0)), float(a1), tag
+        return None
+
+
+def build_real_panel(with_returns=False):
+    """Point-in-time monthly panel. With with_returns=False (panel-only) no holding-period return is
+    computed or stored: only membership, price availability on d, split-adjusted closes on d, share
+    counts and NI."""
+    facts, finfo = build_share_facts()
+    t2c = ticker_cik_map()
+    H = pd.read_csv(MEMBERSHIP)
+    H['date'] = pd.to_datetime(H.date)
+    H = H.sort_values('date')
+    spy_close, _ = load_yahoo('SPY')
+    cal = spy_close.index
+    me = pd.Series(cal, index=cal).groupby(cal.to_period('M')).max()
+    reb = [pd.Timestamp(x) for x in me.values if pd.Timestamp('2015-12-01') <= pd.Timestamp(x) <= pd.Timestamp('2026-10-31')]
+    months = [(d + pd.offsets.MonthBegin(1)).strftime('%Y-%m') for d in reb]
+    ever = set()
+    for _, r in H[H.date >= '2015-11-01'].iterrows():
+        ever |= {t.replace('.', '-') for t in r.tickers.split(',')}
+    tickers = sorted(ever)
+    closes, splits, psrc = {}, {}, {}
+    for t in tickers:
+        c, s, srcname = load_prices(t)
+        closes[t] = c
+        splits[t] = s
+        psrc[t] = srcname
+    SH = Shares(facts, splits)
+    T, Nn = len(reb), len(tickers)
+    ti = {t: i for i, t in enumerate(tickers)}
+    member = np.zeros((T, Nn), bool); priced = np.zeros((T, Nn), bool)
+    ni = np.full((T, Nn), np.nan); ni24 = np.full((T, Nn), np.nan)
+    mcap = np.full((T, Nn), np.nan); px = np.full((T, Nn), np.nan)
+    tag_used = collections.Counter()
+    unmapped = set()
+    hd = H.date.values
+    for k, d in enumerate(reb):
+        j = np.searchsorted(hd, np.datetime64(d), side='right') - 1
+        mem = [t.replace('.', '-') for t in H.tickers.iloc[j].split(',')]
+        nxt = cal[cal > d]
+        entry = (nxt[0] if len(nxt) else d + pd.Timedelta(days=1)) + pd.Timedelta(hours=9, minutes=30)
+        for t in mem:
+            if t not in ti:
+                continue
+            i = ti[t]
+            member[k, i] = True
+            c = closes.get(t)
+            if c is not None and d in c.index and np.isfinite(c.loc[d]):
+                priced[k, i] = True
+                px[k, i] = float(c.loc[d])
+            ck = t2c.get(t)
+            if ck is None:
+                unmapped.add(t)
+                continue
+            r12 = SH.ni(ck, t, d, entry, 12)
+            if r12 is not None:
+                ni[k, i] = r12[0]
+                tag_used[r12[2]] += 1
+                if priced[k, i]:
+                    mcap[k, i] = px[k, i] * r12[1]
+            r24 = SH.ni(ck, t, d, entry, 24)
+            if r24 is not None:
+                ni24[k, i] = r24[0]
+    P = Panel(months=months, reb=[d.strftime('%Y-%m-%d') for d in reb], tickers=tickers, member=member,
+              priced=priced, ret=None, exitret=None, mcap=mcap, ni=ni, ni24=ni24, spy=None, rf=None,
+              label='REAL point-in-time panel (panel-only: no returns)')
+    info = dict(finfo, tag_used_for_ni12={k: int(v) for k, v in tag_used.items()},
+                unmapped_member_tickers=sorted(unmapped), tickers=Nn,
+                price_source_counts={k: int(v) for k, v in collections.Counter(str(x) for x in psrc.values()).items()},
+                no_price_series=sorted(t for t, x in psrc.items() if x is None), rebalance_dates=T,
+                sources=dict(shares='SEC XBRL companyfacts bulk (/workspace/prereg-struct-counts/companyfacts.zip, cf_shares2.pkl); class rows from SEC FSDS num (shares_all.pkl)',
+                             acceptance='SEC FSDS sub.txt accepted; EDGAR filing index data.sec.gov/submissions (Addendum B.3)',
+                             prices='Alpaca SIP daily, adjustment=split, 2016-01-04 onward (data/sip_split, downloaded 2026-12-21; Stock Trader backfill for delisted names); Yahoo v8 chart split-adjusted quote close only as fallback and before 2016-01-04; split events from Alpaca corporate actions and Yahoo',
+                             membership='fja05680/sp500 historical constituents (/workspace/stock-trader/dojidad-count/sp500_hist.csv)'))
+    if with_returns:
+        raise NotImplementedError('Holding-period returns are attached only for the Dec 26 run.')
+    return P, info
+
+
+def panel_only():
+    P, info = build_real_panel(with_returns=False)
+    os.makedirs(DATA, exist_ok=True)
+    cov = coverage(P)
+    cov['ni24_eligible'] = [int((P.member[t] & P.priced[t] & ~np.isnan(P.ni24[t])).sum()) for t in range(P.T)]
+    cov['unpriced'] = cov.members - cov.priced
+    cov['priced_no_ni'] = cov.priced - cov.eligible
+    out = os.path.join(DATA, 'panel_only')
+    os.makedirs(out, exist_ok=True)
+    cov.to_csv(os.path.join(out, 'coverage_monthly.csv'), index=False)
+    pickle.dump(P, open(os.path.join(DATA, 'panel_real_panelonly.pkl'), 'wb'))
+
+    def w(a, b):
+        m = win(P, a, b)
+        return dict(months=int(m.sum()), min=float(cov.coverage[m].min()),
+                    min_month=cov.month[m].iloc[int(np.argmin(cov.coverage[m].values))],
+                    mean=float(cov.coverage[m].mean()))
+    under = cov[cov.coverage < 0.90]
+    summ = dict(dev=w(*DEV), test=w(*TEST), recent=w(*RECENT),
+                months_under_90pct=under[['month', 'coverage']].round(4).values.tolist(),
+                bounded_rule_months_touched=dict(dev=int(((cov.coverage < 0.90) & win(P, *DEV)).sum()),
+                                                 test=int(((cov.coverage < 0.90) & win(P, *TEST)).sum())),
+                by_year={str(y): dict(mean=round(float(g.coverage.mean()), 4), min=round(float(g.coverage.min()), 4))
+                         for y, g in cov.groupby(cov.month.str[:4])},
+                info=info)
+    json.dump(summ, open(os.path.join(out, 'coverage_summary.json'), 'w'), indent=1, default=str)
+    print(json.dumps(summ, indent=1, default=str))
+    return summ
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--synthetic', action='store_true')
-    ap.add_argument('--edge', choices=['planted', 'none'], default='none')
-    ap.add_argument('--seed', type=int, default=20261221)
-    ap.add_argument('--tag', default=None)
-    ap.add_argument('mode', nargs='?', default=None)
+    ap.add_argument('mode', nargs='?', default=None, choices=['backfill', 'real'])
+    ap.add_argument('--panel-only', action='store_true',
+                    help='build the real point-in-time panel and the Addendum B coverage recount; no returns')
     a = ap.parse_args()
-    if a.synthetic:
-        P = make_synthetic(a.edge, a.seed)
-        tag = a.tag or a.edge
-        out = os.path.join(SCRATCH, f'synthetic_{tag}')
-        print(run(P, out, synthetic=True))
+    if a.mode == 'backfill':
+        backfill_acceptance()
+    elif a.panel_only:
+        panel_only()
     elif a.mode == 'real':
-        P = build_real_panel()
+        P, _ = build_real_panel(with_returns=True)
         print(run(P, os.path.join(HERE, 'results'), synthetic=False))
     else:
         ap.print_help()
