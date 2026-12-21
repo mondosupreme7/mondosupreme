@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-20T17:19:35Z",
+ "fetchedAt": "2026-12-21T21:02:52Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -15,8 +15,50 @@
  "count": 120,
  "videos": [
   {
+   "videoId": "TL9Jo_j4mG0",
+   "title": "For Prime Rib That’s Medium-Rare with a Perfect Crust, Watch This | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-21",
+   "thumbnail": "https://i.ytimg.com/vi/TL9Jo_j4mG0/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=TL9Jo_j4mG0",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Master prime rib for any occasion with five foolproof methods, from classic oven-roasted rib roasts to smoky backyard barbecue and next-day leftovers. Join Bridget Lancaster, Julia Collin Davison, Morgan Bolling and Dan Souza as they share their best techniques for boneless rib roast with Yorkshire pudding and jus, slow-roasted standing rib roast with a crispy broiled crust, sous vide prime rib with mint persillade, charcoal-smoked prime rib with horseradish sauce, and leftover smoked prime rib sandwiches with green chili queso. Boneless Rib Roast with Yorkshire Pudding and Jus Recipe:  Best P"
+  },
+  {
+   "videoId": "Ehxq5imYr5Y",
+   "title": "The Trick to Better Freezer-to-Oven Cookies",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-21",
+   "thumbnail": "https://i.ytimg.com/vi/Ehxq5imYr5Y/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Ehxq5imYr5Y",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Future you will thank you for having cookie dough in the freezer. But before you stash it away, there’s one thing you should do to help it bake better: Flatten it first. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ing"
+  },
+  {
+   "videoId": "gVvdiMws3PM",
+   "title": "Gingerbread Cinnamon Rolls",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-20",
+   "thumbnail": "https://i.ytimg.com/vi/gVvdiMws3PM/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=gVvdiMws3PM",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": ""
+  },
+  {
    "videoId": "B8bVV5W6ax4",
-   "title": "Steakhouses WISH Their Crab Cake Tasted This Good",
+   "title": "The $30 Steakhouse Appetizer That’s Surprisingly Easy to Make",
    "channel": "Brian Lagerstrom",
    "handle": "brianlagerstrom",
    "published": "2026-12-20",
@@ -41,6 +83,20 @@
     "Spoon sriracha tartar sauce onto each plate and top with a crab cake. Place a small pile of fennel salad on top of each cake."
    ],
    "blurb": "My version of crab cakes with sriracha tartar sauce beats most steakhouse versions and is surprisingly easy to make at home.Taking care of your health just got easier, thanks to my sponsor Zocdoc. Start here at:  ▶️WATCH NEXT: SHRIMP ROLL:  5 EASY PARTY APPETIZERS:  STEAK DIANE:  📝 DETAILED RECIPES ON MY BLOG:  🔪MY GEAR: CUTTING BOARD:  DIGITAL SCALE:  IMMERSION BLENDER:  SPATULA:  GARLIC PRESS:  12” NONSTICK PAN:  QUARTER SHEET PAN + RACK:  FAVORITE STAINLESS BOWL:  AMAZON STORE:  **As an Amazon Associate I earn from qualifying purchases** JUMBO LUMP CRAB CAKE RECIPE 75g (⅓ cup) mayonnaise 25"
+  },
+  {
+   "videoId": "6VVq1y2R9jQ",
+   "title": "Make Chocolate More Chocolatey with MSG",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-20",
+   "thumbnail": "https://i.ytimg.com/vi/6VVq1y2R9jQ/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=6VVq1y2R9jQ",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Could the secret to better chocolate desserts be sitting in your spice cabinet? We tested a pinch of MSG in a bunch of sweet recipes, and here’s what we found. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, "
   },
   {
    "videoId": "z4NEkIBToKE",
@@ -1787,72 +1843,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "We challenged Andy Baraghani to host a Thanksgiving dinner party in New York City on a $100 budget. The rules are simple: Andy must shop and cook everything in one day; the meal must serve at least four people and he cannot spend more than $100. Pantry ingredients are fair game, as long as they’re not a major part of the dish. Can Andy pull it off? Watch to find out. For more Thanksgiving recipes from Andy, check out his menu from last year:  Looking for affordable Thanksgiving recipes? See our budget-friendly recipe collection:  At 6:38 in the video, the graphic misstated the price for the ch"
-  },
-  {
-   "videoId": "noZGZth1i20",
-   "title": "Make Gravy Before the Turkey",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-19",
-   "thumbnail": "https://i.ytimg.com/vi/noZGZth1i20/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=noZGZth1i20",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Don't wait for the turkey to make your gravy. This easy make-ahead method lets you get it done before Thanksgiving Day. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower an"
-  },
-  {
-   "videoId": "ldBz90NKZBA",
-   "title": "Brussels Sprouts for People Who Think They Hate Them",
-   "channel": "Sip and Feast",
-   "handle": "sipandfeast",
-   "published": "2026-11-19",
-   "thumbnail": "https://i.ytimg.com/vi/ldBz90NKZBA/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=ldBz90NKZBA",
-   "ingredients": [
-    "3 pounds (1.4kg) Brussels sprouts ends trimmed and halved",
-    "1/3 cup (80ml) extra virgin olive oil plus more if needed",
-    "1 1/2 teaspoons kosher salt",
-    "1/4 teaspoon black pepper",
-    "1 cup (140g) chopped walnuts",
-    "6 ounces (170g) bacon cut into lardons",
-    "1 tablespoon (22g) honey plus more if needed",
-    "4 ounces (113g) goat cheese crumbled",
-    "1 tablespoon fresh thyme leaves for garnish"
-   ],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "SIP AND FEAST COOKBOOK:  Today, we're making Bacon Goat Cheese Brussels Sprouts. I hope you enjoy it! PRODUCTS USED (affiliate links) Hedley & Bennet Apron:  Unicorn Magnum Pepper Grinder:  12x16 200PCS parchment paper sheets:  Faay Flat Edge Wooden Spoon:  Olive-Wood Handcrafted Salt Box:  Mac Chef's Knife:  Workhorse Cutting Board:  SUPPORT ON PATREON (FULL MEAL VIDEOS!):  SUBSCRIBE FOR WEEKLY RECIPES:  FOLLOW US ON INSTAGRAM:  MY AMAZON STORE (This is an affiliate link)  RECIPE INGREDIENTS 3 pounds (1.4kg) Brussels sprouts ends trimmed and halved 1/3 cup (80ml) extra virgin olive oil plus m"
-  },
-  {
-   "videoId": "1bPRla9go2A",
-   "title": "Slather Your Spatchcock Turkey in Koji Mayo | Warm & Koji Thanksgiving",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-19",
-   "thumbnail": "https://i.ytimg.com/vi/1bPRla9go2A/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=1bPRla9go2A",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "It's a Warm and Koji Thanksgiving over on my Patreon! Get all the written recipes for the season when you sign up for free:  Koji-Brined Roast Turkey with Garlic-Scallion Mayo Recipe:  Turkey Gravy with Japanese Curry Recipe:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, and "
-  },
-  {
-   "videoId": "iqFNUa_JAMI",
-   "title": "The Easiest Pumpkin Cake!",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-18",
-   "thumbnail": "https://i.ytimg.com/vi/iqFNUa_JAMI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=iqFNUa_JAMI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
   }
  ]
 }
