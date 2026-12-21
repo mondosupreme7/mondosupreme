@@ -87,3 +87,9 @@ None of these changes the pass bar, the stop or the variants. They spell out how
 5. **Names that stop trading:** exit at the last available close, and the proceeds go pro rata to the remaining holdings at their drifted weights until the next rebalance.
 6. **P3:** rebalances only at the Mar/Jun/Sep/Dec month-ends and uses the Addendum C draw paths from those same months.
 7. **Draw artifact:** the Addendum C draw paths stay out of git, with their SHA-256 committed in the study PR.
+
+## Addendum E (Mon 2026-12-21, ~11:25 AM ET, before any P0 return was computed): windows are counted by rebalance month (coverage-only question from Strategy Tester)
+1. **Windows are labeled by rebalance date.** Each rebalance's month-end holds until the next month-end. Dev = rebalances 2016-01-29..2020-12-31, so returns run Feb 2016–Jan 2021. Test = rebalances 2021-01-29..2026-10-30, so returns run Feb 2021–Nov 2026: 70 complete holding months, still at or above the 60-month minimum. The 2026-11-30 rebalance has no complete holding month before the run, so it isn't scored. Halves: rebalances 2021-01..2023-12 and 2024-01..2026-10. Recent window: rebalances 2025-06..2026-10, so holdings run Jul 2025–Nov 2026. SPY is measured over exactly the same holding dates.
+2. **The 2015-12-31 rebalance (71.9% coverage, no pre-2016 SIP data for delisted names) is not in any window and isn't held.** That matches section 9's "dev minimum 92.7% (Jan 2016)", which is the 2016-01-29 rebalance, and section 8's price start of 2016-01-04.
+3. **Recounted coverage under Addendum B (Strategy Tester, Dec 21):** dev minimum 93.5%, test minimum 96.4%. Every scored month is at or above 90%, so the bounded rule touches no month (report 0). FRC and SBNY have no SEC share data and count as missing.
+The bar, the stop and the variants are unchanged.
