@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Logging-only StockTwits sentiment snapshot for the paper day-trade watchlist.
 
-Fetches the public symbol stream (last 30 posts, no auth) and writes one
-count row per ticker. This file does not place orders, does not change
-entries, gates, or books, and is not a trading rule. Strategy Tester has
-not backtested these counts.
+Builds the day's ticker list, writes stocks/day-trade/stocktwits/watchlist.json,
+then reads tickers only from that file and fetches the public symbol stream
+(last 30 posts, no auth). One count row per ticker goes to YYYY-MM-DD.json.
+The watchlist file is written before any fetch. This file does not place
+orders, does not change entries, gates, or books, and is not a trading rule.
+Strategy Tester has not backtested these counts.
 """
 from __future__ import annotations
 
@@ -23,9 +25,12 @@ from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parents[4]
-ENGINE_WATCHLIST = ROOT / "stocks" / "day-trade" / "engine" / "watchlist.json"
+ENGINE_REL = "stocks/day-trade/engine/watchlist.json"
+ARCHIVE_REL = "paper-trading/watchlists"
+WATCHLIST_NAME = "watchlist.json"
+ENGINE_WATCHLIST = ROOT / ENGINE_REL
 IDEAS_DIR = ROOT / "stocks" / "day-trade" / "ideas"
-ARCHIVE_DIR = ROOT / "paper-trading" / "watchlists"
+ARCHIVE_DIR = ROOT / ARCHIVE_REL
 OUT_DIR = ROOT / "stocks" / "day-trade" / "stocktwits"
 STREAM_URL = "https://api.stocktwits.com/api/2/streams/symbol/{ticker}.json"
 IDEAS_BRANCH = "day-trade-ideas"
@@ -180,7 +185,16 @@ def _load_json_bytes(raw):
         raise SnapshotError("bad JSON")
 
 
+def repo_path(path):
+    path = Path(path)
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except (ValueError, OSError):
+        return path.as_posix()
+
+
 def ideas_from_git():
+    """Return (payload, meta). payload is None when the branch has no ideas file."""
     _git(["fetch", "origin", IDEAS_BRANCH], timeout=25)
     listing = _git(["ls-tree", "--name-only", f"origin/{IDEAS_BRANCH}", "--", IDEAS_GIT_PATH])
     if listing is None:
@@ -189,84 +203,185 @@ def ideas_from_git():
     else:
         ref_prefix = f"origin/{IDEAS_BRANCH}"
     if not listing:
-        return None
+        return None, None
     names = []
     for line in listing.splitlines():
         name = Path(line.strip()).name
         if DATE_FILE.match(name):
             names.append(name)
     if not names:
-        return None
+        return None, None
     names.sort()
     blob = _git(["show", f"{ref_prefix}:{IDEAS_GIT_PATH}/{names[-1]}"])
     if blob is None:
-        return None
+        return None, None
     try:
-        return json.loads(blob)
+        payload = json.loads(blob)
     except json.JSONDecodeError:
-        return None
+        return None, None
+    meta = {
+        "via": "git",
+        "ref": ref_prefix,
+        "path": f"{IDEAS_GIT_PATH}/{names[-1]}",
+    }
+    return payload, meta
 
 
 def ideas_from_github(opener=None):
+    """Return (payload, meta). payload is None when the ideas API has no file."""
     try:
         listing = _load_json_bytes(_http_get(GITHUB_IDEAS_API, opener=opener))
     except (SnapshotError, urllib.error.URLError, TimeoutError, OSError):
-        return None
+        return None, None
     if not isinstance(listing, list):
-        return None
+        return None, None
     names = []
     for item in listing:
         if isinstance(item, dict) and DATE_FILE.match(str(item.get("name") or "")):
             names.append(item["name"])
     if not names:
-        return None
+        return None, None
     names.sort()
     try:
         raw = _http_get(GITHUB_IDEAS_RAW.format(name=names[-1]), opener=opener)
         payload = _load_json_bytes(raw)
     except (SnapshotError, urllib.error.URLError, TimeoutError, OSError):
-        return None
-    return payload if isinstance(payload, dict) else None
+        return None, None
+    meta = {
+        "via": "github-api",
+        "ref": IDEAS_BRANCH,
+        "path": f"{IDEAS_GIT_PATH}/{names[-1]}",
+    }
+    return payload, meta
 
 
 def load_newest_ideas(opener=None):
-    """Newest nightly ideas JSON. Prefer day-trade-ideas; local files are a fallback."""
-    payload = ideas_from_git()
+    """Newest nightly ideas JSON. Prefer day-trade-ideas; local files are a fallback.
+
+    Returns (payload, meta) when a dict loaded, otherwise (None, None).
+    """
+    payload, meta = ideas_from_git()
     if isinstance(payload, dict):
-        return payload
-    payload = ideas_from_github(opener=opener)
+        return payload, meta
+    payload, meta = ideas_from_github(opener=opener)
     if isinstance(payload, dict):
-        return payload
+        return payload, meta
     path = newest_dated_json(IDEAS_DIR)
     if path is None:
-        return None
+        return None, None
     payload = _read_json_file(path)
-    return payload if isinstance(payload, dict) else None
+    if not isinstance(payload, dict):
+        return None, None
+    return payload, {"via": "local", "path": repo_path(path)}
 
 
-def collect_tickers(extra=None, ideas=None, engine_watchlist=None, archive_watchlist=None):
+def source_record(name, count, via=None, ref=None, path=None, found=None):
+    record = {"name": name}
+    if via is not None:
+        record["via"] = via
+    if ref is not None:
+        record["ref"] = ref
+    if path is not None:
+        record["path"] = path
+    if found is not None:
+        record["found"] = bool(found)
+    record["count"] = count
+    return record
+
+
+def plan_watchlist(extra=None, ideas=None, engine_watchlist=None, archive_watchlist=None):
+    """Ticker union in the existing precedence order, plus one source record each.
+
+    count is how many tickers that source added. Later sources do not count a
+    ticker the list already has. The raw STOCKTWITS_TICKERS value is not stored.
+    """
     seen = []
+    sources = []
 
     def add_many(values):
+        added = 0
         for ticker in values:
             if ticker not in seen:
                 seen.append(ticker)
+                added += 1
+        return added
 
-    add_many(BASKET)
+    sources.append(source_record("basket", add_many(BASKET), found=True))
+
+    ideas_meta = None
     if ideas is None:
-        ideas = load_newest_ideas()
-    add_many(tickers_from_ideas(ideas) if ideas else [])
-    if engine_watchlist is None and ENGINE_WATCHLIST.is_file():
-        engine_watchlist = _read_json_file(ENGINE_WATCHLIST)
-    add_many(tickers_from_watchlist(engine_watchlist) if engine_watchlist else [])
+        ideas, ideas_meta = load_newest_ideas()
+        idea_tickers = tickers_from_ideas(ideas) if ideas else []
+        if ideas_meta:
+            sources.append(source_record(
+                "ideas",
+                add_many(idea_tickers),
+                via=ideas_meta.get("via"),
+                ref=ideas_meta.get("ref"),
+                path=ideas_meta.get("path"),
+                found=True,
+            ))
+        else:
+            sources.append(source_record("ideas", add_many(idea_tickers), found=False))
+    else:
+        sources.append(source_record(
+            "ideas",
+            add_many(tickers_from_ideas(ideas) if ideas else []),
+            via="argument",
+            found=isinstance(ideas, dict),
+        ))
+
+    engine_via = None
+    engine_path = None
+    if engine_watchlist is None:
+        if ENGINE_WATCHLIST.is_file():
+            engine_path = repo_path(ENGINE_WATCHLIST)
+            engine_watchlist = _read_json_file(ENGINE_WATCHLIST)
+        else:
+            engine_path = ENGINE_REL
+    else:
+        engine_via = "argument"
+    sources.append(source_record(
+        "engine",
+        add_many(tickers_from_watchlist(engine_watchlist) if engine_watchlist else []),
+        via=engine_via,
+        path=engine_path,
+        found=isinstance(engine_watchlist, dict),
+    ))
+
+    archive_via = None
+    archive_path = None
     if archive_watchlist is None:
-        archive_path = newest_dated_json(ARCHIVE_DIR)
-        archive_watchlist = _read_json_file(archive_path) if archive_path else None
-    add_many(tickers_from_watchlist(archive_watchlist) if archive_watchlist else [])
-    add_many(parse_extra_tickers(extra or []))
+        found_path = newest_dated_json(ARCHIVE_DIR)
+        if found_path is not None:
+            archive_path = repo_path(found_path)
+            archive_watchlist = _read_json_file(found_path)
+        else:
+            archive_path = ARCHIVE_REL
+    else:
+        archive_via = "argument"
+    sources.append(source_record(
+        "archive",
+        add_many(tickers_from_watchlist(archive_watchlist) if archive_watchlist else []),
+        via=archive_via,
+        path=archive_path,
+        found=isinstance(archive_watchlist, dict),
+    ))
+
+    sources.append(source_record("cli", add_many(parse_extra_tickers(extra or []))))
     env_extra = os.environ.get(ENV_TICKERS, "")
-    add_many(parse_extra_tickers([env_extra]))
-    return seen
+    sources.append(source_record("env", add_many(parse_extra_tickers([env_extra]))))
+    return seen, sources
+
+
+def collect_tickers(extra=None, ideas=None, engine_watchlist=None, archive_watchlist=None):
+    tickers, _sources = plan_watchlist(
+        extra=extra,
+        ideas=ideas,
+        engine_watchlist=engine_watchlist,
+        archive_watchlist=archive_watchlist,
+    )
+    return tickers
 
 
 def parse_created_at(value):
@@ -408,39 +523,93 @@ def build_payload(date, rows, failed):
     }
 
 
+def build_watchlist(date, tickers, sources):
+    """Point-in-time list. tickers are sorted so two readers see one order."""
+    return {
+        "date": date,
+        "tickers": sorted(tickers),
+        "sources": list(sources),
+    }
+
+
+def read_watchlist(path):
+    """Tickers the snapshot may fetch. An invalid file raises; nothing is guessed."""
+    payload = _read_json_file(path)
+    if not isinstance(payload, dict):
+        raise SnapshotError("watchlist unreadable")
+    date = payload.get("date")
+    if not isinstance(date, str) or DATE_FILE.match(date + ".json") is None:
+        raise SnapshotError("watchlist date invalid")
+    raw = payload.get("tickers")
+    if not isinstance(raw, list):
+        raise SnapshotError("watchlist tickers missing")
+    tickers = []
+    for item in raw:
+        if not isinstance(item, str):
+            raise SnapshotError("watchlist ticker invalid")
+        normalized = normalize_ticker(item)
+        if normalized != item:
+            raise SnapshotError("watchlist ticker invalid")
+        tickers.append(item)
+    if len(tickers) != len(set(tickers)) or tickers != sorted(tickers):
+        raise SnapshotError("watchlist tickers invalid")
+    return date, tickers
+
+
 def run(argv=None, opener=None, sleeper=None, clock=None, now=None):
     parser = argparse.ArgumentParser(
         description="Logging-only StockTwits sentiment snapshot. Does not affect entries."
     )
     parser.add_argument("tickers", nargs="*", help="Extra tickers to snapshot")
     parser.add_argument("--tickers", dest="tickers_opt", default="", help="Extra tickers, comma or space separated")
-    parser.add_argument("--out-dir", default=str(OUT_DIR), help="Directory for YYYY-MM-DD.json")
+    parser.add_argument(
+        "--out-dir",
+        default=str(OUT_DIR),
+        help="Directory for watchlist.json and YYYY-MM-DD.json",
+    )
     parser.add_argument(
         "--skip-watchlists",
         action="store_true",
-        help="Snapshot only the fixed basket plus extra tickers (tests)",
+        help="Build the list from the fixed basket plus extra tickers only (tests)",
     )
     args = parser.parse_args(argv)
 
     extra = list(args.tickers) + [args.tickers_opt]
     if args.skip_watchlists:
-        tickers = collect_tickers(extra=extra, ideas={}, engine_watchlist={}, archive_watchlist={})
+        tickers, sources = plan_watchlist(
+            extra=extra, ideas={}, engine_watchlist={}, archive_watchlist={}
+        )
     else:
-        tickers = collect_tickers(extra=extra)
+        tickers, sources = plan_watchlist(extra=extra)
+
+    date = et_date(now)
+    out_dir = Path(args.out_dir)
+    watchlist_path = out_dir / WATCHLIST_NAME
+    write_snapshot(watchlist_path, build_watchlist(date, tickers, sources))
+    try:
+        file_date, fetch_tickers = read_watchlist(watchlist_path)
+    except SnapshotError as exc:
+        print(f"stocktwits snapshot: {exc}; wrote no snapshot", file=sys.stderr)
+        return 1
+    if file_date != date:
+        print("stocktwits snapshot: watchlist date mismatch; wrote no snapshot", file=sys.stderr)
+        return 1
 
     rows, failed = snapshot_tickers(
-        tickers, opener=opener, sleeper=sleeper, clock=clock
+        fetch_tickers, opener=opener, sleeper=sleeper, clock=clock
     )
     if not rows:
-        print("stocktwits snapshot: zero rows succeeded; wrote nothing", file=sys.stderr)
+        print("stocktwits snapshot: zero rows succeeded; wrote no snapshot", file=sys.stderr)
         for item in failed:
             print(f"  {item['ticker']}: {item['reason']}", file=sys.stderr)
         return 1
 
-    date = et_date(now)
-    dest = Path(args.out_dir) / f"{date}.json"
+    dest = out_dir / f"{date}.json"
     write_snapshot(dest, build_payload(date, rows, failed))
-    print(f"stocktwits snapshot: wrote {dest} ({len(rows)} rows, {len(failed)} failed)")
+    print(
+        f"stocktwits snapshot: wrote {watchlist_path} ({len(fetch_tickers)} tickers) "
+        f"and {dest} ({len(rows)} rows, {len(failed)} failed)"
+    )
     return 0
 
 

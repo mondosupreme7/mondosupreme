@@ -11,6 +11,7 @@ import unittest
 import urllib.error
 from datetime import datetime, timezone
 from email.message import Message
+from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +19,10 @@ import stocktwits_snapshot as S
 
 
 NOW = datetime(2026, 12, 18, 23, 5, 0, tzinfo=timezone.utc)
+
+
+def _sources(count):
+    return [{"name": "basket", "found": True, "count": count}]
 
 
 def _message(created_at, sentiment="__omit__"):
@@ -129,7 +134,7 @@ class StocktwitsSnapshotTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             dest = os.path.join(tmp, "2026-12-18.json")
-            with patch.object(S, "collect_tickers", return_value=["SPY", "MU"]):
+            with patch.object(S, "plan_watchlist", return_value=(["SPY", "MU"], _sources(2))):
                 code = S.run(
                     ["--out-dir", tmp, "--skip-watchlists"],
                     opener=opener,
@@ -139,7 +144,11 @@ class StocktwitsSnapshotTests(unittest.TestCase):
                 )
             self.assertNotEqual(code, 0)
             self.assertFalse(os.path.exists(dest))
-            self.assertEqual(os.listdir(tmp), [])
+            self.assertEqual(os.listdir(tmp), ["watchlist.json"])
+            with open(os.path.join(tmp, "watchlist.json"), encoding="utf-8") as handle:
+                watch = json.load(handle)
+            self.assertEqual(watch["date"], "2026-12-18")
+            self.assertEqual(watch["tickers"], ["MU", "SPY"])
 
     def test_timeout_and_bad_json_fail_closed(self):
         def timeout_opener(request, timeout=15):
@@ -173,7 +182,7 @@ class StocktwitsSnapshotTests(unittest.TestCase):
 
         sleeps = []
         with tempfile.TemporaryDirectory() as tmp:
-            with patch.object(S, "collect_tickers", return_value=["SPY", "MU"]):
+            with patch.object(S, "plan_watchlist", return_value=(["SPY", "MU"], _sources(2))):
                 code = S.run(
                     ["--out-dir", tmp],
                     opener=opener,
@@ -183,6 +192,10 @@ class StocktwitsSnapshotTests(unittest.TestCase):
                 )
             self.assertEqual(code, 0)
             self.assertEqual(sleeps, [1.1])
+            with open(os.path.join(tmp, "watchlist.json"), encoding="utf-8") as handle:
+                watch = json.load(handle)
+            self.assertEqual(watch["tickers"], ["MU", "SPY"])
+            self.assertEqual(watch["date"], "2026-12-18")
             with open(os.path.join(tmp, "2026-12-18.json"), encoding="utf-8") as handle:
                 payload = json.load(handle)
         self.assertEqual(payload["note"], "logging only")
@@ -249,6 +262,258 @@ class StocktwitsSnapshotTests(unittest.TestCase):
         self.assertEqual(row["oldestPost"], "2026-12-18T22:00:00Z")
         self.assertTrue(row["newestPost"].endswith("Z"))
         self.assertTrue(row["oldestPost"].endswith("Z"))
+
+    def test_watchlist_is_written_before_fetch_and_is_the_only_ticker_source(self):
+        requested = []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            watch_path = os.path.join(tmp, "watchlist.json")
+
+            def opener(request, timeout=15):
+                self.assertTrue(os.path.isfile(watch_path))
+                with open(watch_path, encoding="utf-8") as handle:
+                    watch = json.load(handle)
+                ticker = request.full_url.rsplit("/", 1)[-1].replace(".json", "")
+                self.assertEqual(watch["tickers"][len(requested)], ticker)
+                requested.append(ticker)
+                return FakeResponse(_stream(
+                    [_message("2026-12-18T20:00:00Z", {"basic": "Bullish"})],
+                    ticker=ticker,
+                ))
+
+            real_write = S.write_snapshot
+
+            def drop_planned_ticker(path, payload):
+                if os.path.basename(path) == "watchlist.json":
+                    payload = dict(payload)
+                    payload["tickers"] = ["SPY"]
+                real_write(path, payload)
+
+            sleeps = []
+            with patch.object(S, "plan_watchlist", return_value=(["MU", "SPY", "QQQ"], _sources(3))):
+                with patch.object(S, "write_snapshot", side_effect=drop_planned_ticker):
+                    code = S.run(
+                        ["--out-dir", tmp, "--skip-watchlists"],
+                        opener=opener,
+                        sleeper=sleeps.append,
+                        clock=lambda: NOW,
+                        now=NOW,
+                    )
+            self.assertEqual(code, 0)
+            self.assertEqual(requested, ["SPY"])
+            self.assertEqual(sleeps, [])
+            with open(watch_path, encoding="utf-8") as handle:
+                watch = json.load(handle)
+            with open(os.path.join(tmp, "2026-12-18.json"), encoding="utf-8") as handle:
+                snapshot = json.load(handle)
+        self.assertEqual(watch["tickers"], ["SPY"])
+        self.assertEqual([row["ticker"] for row in snapshot["rows"]], ["SPY"])
+        self.assertEqual(snapshot["failed"], [])
+
+    def test_sorted_watchlist_sets_fetch_and_row_order(self):
+        requested = []
+
+        def opener(request, timeout=15):
+            ticker = request.full_url.rsplit("/", 1)[-1].replace(".json", "")
+            requested.append(ticker)
+            return FakeResponse(_stream(
+                [_message("2026-12-18T20:00:00Z", {"basic": "Bullish"})],
+                ticker=ticker,
+            ))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.dict(os.environ, {"STOCKTWITS_TICKERS": ""}):
+                code = S.run(
+                    ["--out-dir", tmp, "--skip-watchlists", "hood"],
+                    opener=opener,
+                    sleeper=lambda _s: None,
+                    clock=lambda: NOW,
+                    now=NOW,
+                )
+            with open(os.path.join(tmp, "watchlist.json"), encoding="utf-8") as handle:
+                watch = json.load(handle)
+            with open(os.path.join(tmp, "2026-12-18.json"), encoding="utf-8") as handle:
+                snapshot = json.load(handle)
+        expected = sorted(set(S.BASKET) | {"HOOD"})
+        self.assertEqual(code, 0)
+        self.assertEqual(watch["date"], "2026-12-18")
+        self.assertEqual(watch["tickers"], expected)
+        self.assertEqual(requested, expected)
+        self.assertEqual([row["ticker"] for row in snapshot["rows"]], expected)
+        names = [row["name"] for row in watch["sources"]]
+        self.assertEqual(names, ["basket", "ideas", "engine", "archive", "cli", "env"])
+        by_name = {row["name"]: row for row in watch["sources"]}
+        self.assertEqual(by_name["basket"]["count"], len(S.BASKET))
+        self.assertEqual(by_name["cli"]["count"], 1)
+        self.assertEqual(by_name["env"]["count"], 0)
+        self.assertEqual(sum(row["count"] for row in watch["sources"]), len(expected))
+        self.assertNotIn("STOCKTWITS_TICKERS", json.dumps(watch))
+
+    def test_rejected_watchlist_does_not_fetch(self):
+        def opener(request, timeout=15):
+            raise AssertionError(request.full_url)
+
+        real_write = S.write_snapshot
+
+        def unsorted(path, payload):
+            if os.path.basename(path) == "watchlist.json":
+                payload = dict(payload)
+                payload["tickers"] = ["SPY", "AAPL"]
+            real_write(path, payload)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(S, "plan_watchlist", return_value=(["AAPL", "SPY"], _sources(2))):
+                with patch.object(S, "write_snapshot", side_effect=unsorted):
+                    code = S.run(
+                        ["--out-dir", tmp],
+                        opener=opener,
+                        sleeper=lambda _s: None,
+                        clock=lambda: NOW,
+                        now=NOW,
+                    )
+            self.assertNotEqual(code, 0)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "2026-12-18.json")))
+            self.assertTrue(os.path.exists(os.path.join(tmp, "watchlist.json")))
+
+    def test_read_watchlist_rejects_guessable_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "watchlist.json")
+
+            def dump(payload):
+                with open(path, "w", encoding="utf-8") as handle:
+                    json.dump(payload, handle)
+
+            dump({"date": "2026-12-18", "tickers": ["SPY", "AAPL"]})
+            with self.assertRaises(S.SnapshotError):
+                S.read_watchlist(path)
+            dump({"date": "2026-12-18", "tickers": ["AAPL", "AAPL"]})
+            with self.assertRaises(S.SnapshotError):
+                S.read_watchlist(path)
+            dump({"date": "2026-12-18", "tickers": ["spy"]})
+            with self.assertRaises(S.SnapshotError):
+                S.read_watchlist(path)
+            dump({"date": "12/18/2026", "tickers": ["AAPL"]})
+            with self.assertRaises(S.SnapshotError):
+                S.read_watchlist(path)
+            dump({"date": "2026-12-18"})
+            with self.assertRaises(S.SnapshotError):
+                S.read_watchlist(path)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write("{")
+            with self.assertRaises(S.SnapshotError):
+                S.read_watchlist(path)
+            dump({"date": "2026-12-18", "tickers": ["AAPL", "SPY"]})
+            self.assertEqual(S.read_watchlist(path), ("2026-12-18", ["AAPL", "SPY"]))
+
+    def test_plan_watchlist_sources_match_union_and_hide_env_text(self):
+        ideas = {"candidates": [{"ticker": "nke"}, {"symbol": "SPY"}]}
+        engine = {"names": [{"symbol": "DRI"}, {"symbol": "nope!"}]}
+        archive = {"names": [{"symbol": "COIN"}]}
+        raw_env = "pltr, !!!, hood"
+        with patch.dict(os.environ, {"STOCKTWITS_TICKERS": raw_env}):
+            tickers, sources = S.plan_watchlist(
+                extra=["hood", "aapl"],
+                ideas=ideas,
+                engine_watchlist=engine,
+                archive_watchlist=archive,
+            )
+            again = S.collect_tickers(
+                extra=["hood", "aapl"],
+                ideas=ideas,
+                engine_watchlist=engine,
+                archive_watchlist=archive,
+            )
+        self.assertEqual(again, tickers)
+        self.assertEqual(tickers[: len(S.BASKET)], list(S.BASKET))
+        self.assertIn("NKE", tickers)
+        self.assertIn("DRI", tickers)
+        self.assertIn("COIN", tickers)
+        self.assertIn("HOOD", tickers)
+        self.assertIn("PLTR", tickers)
+        self.assertNotIn("NOPE!", tickers)
+        by_name = {row["name"]: row for row in sources}
+        self.assertEqual([row["name"] for row in sources], [
+            "basket", "ideas", "engine", "archive", "cli", "env",
+        ])
+        self.assertEqual(by_name["ideas"]["via"], "argument")
+        self.assertEqual(by_name["ideas"]["count"], 1)
+        self.assertEqual(by_name["engine"]["count"], 1)
+        self.assertNotIn("path", by_name["engine"])
+        self.assertEqual(by_name["archive"]["count"], 1)
+        self.assertEqual(by_name["cli"]["count"], 1)
+        self.assertEqual(by_name["env"]["count"], 1)
+        self.assertEqual(sum(row["count"] for row in sources), len(tickers))
+        self.assertNotIn(raw_env, json.dumps(sources))
+
+    def test_plan_watchlist_records_newest_archive_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            engine = root / "engine-watchlist.json"
+            archive = root / "archive"
+            archive.mkdir()
+            engine.write_text(json.dumps({"names": [{"symbol": "dri"}]}), encoding="utf-8")
+            (archive / "2026-12-17.json").write_text(
+                json.dumps({"names": [{"symbol": "OLD"}]}), encoding="utf-8"
+            )
+            (archive / "2026-12-18.json").write_text(
+                json.dumps({"names": [{"symbol": "coin"}]}), encoding="utf-8"
+            )
+            (archive / "notes.json").write_text("{}", encoding="utf-8")
+            with patch.object(S, "ENGINE_WATCHLIST", engine), patch.object(S, "ARCHIVE_DIR", archive):
+                with patch.dict(os.environ, {"STOCKTWITS_TICKERS": ""}):
+                    tickers, sources = S.plan_watchlist(
+                        ideas={}, engine_watchlist=None, archive_watchlist=None
+                    )
+        self.assertIn("DRI", tickers)
+        self.assertIn("COIN", tickers)
+        self.assertNotIn("OLD", tickers)
+        by_name = {row["name"]: row for row in sources}
+        self.assertTrue(by_name["engine"]["found"])
+        self.assertTrue(by_name["engine"]["path"].endswith("engine-watchlist.json"))
+        self.assertNotIn("via", by_name["engine"])
+        self.assertTrue(by_name["archive"]["found"])
+        self.assertTrue(by_name["archive"]["path"].endswith("2026-12-18.json"))
+        self.assertEqual(by_name["ideas"]["via"], "argument")
+        self.assertEqual(by_name["ideas"]["count"], 0)
+
+    def test_missing_ideas_engine_and_archive_stay_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = Path(tmp) / "no-engine.json"
+            empty = Path(tmp) / "archive"
+            empty.mkdir()
+            with patch.object(S, "ENGINE_WATCHLIST", missing), patch.object(S, "ARCHIVE_DIR", empty):
+                with patch.object(S, "load_newest_ideas", return_value=(None, None)):
+                    with patch.dict(os.environ, {"STOCKTWITS_TICKERS": ""}):
+                        tickers, sources = S.plan_watchlist()
+        self.assertEqual(tickers, list(S.BASKET))
+        by_name = {row["name"]: row for row in sources}
+        self.assertFalse(by_name["ideas"]["found"])
+        self.assertNotIn("path", by_name["ideas"])
+        self.assertEqual(by_name["ideas"]["count"], 0)
+        self.assertFalse(by_name["engine"]["found"])
+        self.assertEqual(by_name["engine"]["path"], S.ENGINE_REL)
+        self.assertFalse(by_name["archive"]["found"])
+        self.assertEqual(by_name["archive"]["path"], S.ARCHIVE_REL)
+
+    def test_loaded_ideas_source_keeps_ref_and_path(self):
+        payload = {"candidates": [{"ticker": "NKE"}]}
+        meta = {
+            "via": "git",
+            "ref": "origin/day-trade-ideas",
+            "path": "stocks/day-trade/ideas/2026-12-20.json",
+        }
+        with patch.object(S, "load_newest_ideas", return_value=(payload, meta)):
+            with patch.dict(os.environ, {"STOCKTWITS_TICKERS": ""}):
+                _tickers, sources = S.plan_watchlist(
+                    ideas=None, engine_watchlist={}, archive_watchlist={}
+                )
+        ideas = sources[1]
+        self.assertEqual(ideas["name"], "ideas")
+        self.assertEqual(ideas["via"], "git")
+        self.assertEqual(ideas["ref"], "origin/day-trade-ideas")
+        self.assertEqual(ideas["path"], "stocks/day-trade/ideas/2026-12-20.json")
+        self.assertTrue(ideas["found"])
+        self.assertEqual(ideas["count"], 1)
 
 
 if __name__ == "__main__":
