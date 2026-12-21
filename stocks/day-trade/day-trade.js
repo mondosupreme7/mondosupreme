@@ -987,6 +987,18 @@
     mount.appendChild(el('p', 'paper-fine', 'A variant is not promoted until it has at least 60 signals and the lower bound of this interval is above 0. This page does not promote one.'));
   }
 
+  function renderSipSummary(summary) {
+    var mount = document.getElementById('shadow');
+    if (!mount || !summary || typeof summary !== 'object') return;
+    var overall = summary.overall && typeof summary.overall === 'object' ? summary.overall : null;
+    if (!overall) return;
+    var bits = ['SIP'];
+    if (finite(overall.graded) != null) bits.push(String(overall.graded) + ' graded');
+    if (finite(overall.total_r) != null) bits.push(rExact(overall.total_r));
+    if (finite(overall.total_r_net) != null) bits.push(rExact(overall.total_r_net) + ' net');
+    mount.appendChild(el('p', 'paper-fine', bits.join(' · ')));
+  }
+
   var BLOCKED = [/E\*?TRADE/i, /ETRADE/i, /Royal Caribbean/i, /\bRCL\b/i, /\bCody\b/i, /\bBrooks\b/i];
   var quoteTimer = 0;
   var quoteDelay = 20000;
@@ -1194,7 +1206,16 @@
       .catch(function () {
         shadowReady = false;
         renderShadow(null);
-      });
+      })
+      .then(function () {
+        return fetch(new URL('grades/summary.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' });
+      })
+      .then(function (response) {
+        if (!response.ok) throw new Error('missing');
+        return response.json();
+      })
+      .then(renderSipSummary)
+      .catch(function () {});
   }
 
   loadBook();
