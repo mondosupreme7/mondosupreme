@@ -163,24 +163,172 @@ class GradeMath(unittest.TestCase):
 
 
 class SourceAndPlan(unittest.TestCase):
-    def test_yahoo_fallback_marks_source(self):
-        bars = [bar("09:30", 101.0, 101.2, 100.5, 100.8)]
-        original = g.get_bars
+    def tearDown(self):
         g._CACHE.clear()
+        g._YV_CACHE.clear()
 
-        def fake(sym, day):
-            return bars, "yahoo_1m", None
+    def test_primary_grade_uses_sip_and_records_iex_sensitivity(self):
+        sip = [
+            bar("09:30", 100.5, 101.0, 100.2, 100.4),
+            bar("09:31", 100.2, 100.3, 99.8, 99.9),
+            bar("09:32", 99.5, 99.7, 99.2, 99.4),
+            bar("09:33", 98.4, 98.6, 97.9, 98.1),
+        ]
+        iex = [
+            bar("09:30", 101.0, 101.4, 100.6, 101.2),
+            bar("09:45", 101.2, 101.8, 100.4, 101.5),
+            bar("15:00", 100.8, 101.0, 100.2, 100.4),
+        ]
+        original = g.get_bars
+        feeds = []
+
+        def fake(sym, day, feed="sip"):
+            feeds.append(feed)
+            if feed == "sip":
+                return sip, "alpaca_sip_1m", None
+            if feed == "iex":
+                return iex, "alpaca_iex_1m", None
+            raise AssertionError(feed)
 
         g.get_bars = fake
         try:
             res, source = g.grade_candidate(short_cand(), DAY)
         finally:
             g.get_bars = original
+        self.assertEqual(feeds, ["sip", "iex"])
+        self.assertEqual(source, "alpaca_sip_1m")
+        self.assertEqual(res["source"], "alpaca_sip_1m")
+        self.assertTrue(res["triggered"])
+        self.assertEqual(res["status"], "target")
+        self.assertEqual(res["r"], 2.0)
+        self.assertEqual(res["iex"]["triggered"], False)
+        self.assertIsNone(res["iex"]["r_gross"])
+        self.assertIsNone(res["iex"]["r_net"])
+        self.assertEqual(set(res["iex"]), {"triggered", "r_gross", "r_net"})
+
+    def test_fetch_alpaca_requests_the_named_feed(self):
+        seen = []
+        original = g.http_json
+        saved = {name: os.environ.get(name) for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")}
+        os.environ["ALPACA_API_KEY_ID"] = "AKIATESTKEY1234"
+        os.environ["ALPACA_API_SECRET_KEY"] = "SECRETTESTVALUE1234"
+
+        def fake(url, params=None, headers=None, tries=3):
+            seen.append(dict(params or {}))
+            self.assertNotIn("AKIATESTKEY1234", url)
+            self.assertNotIn("SECRETTESTVALUE1234", url)
+            return {"bars": [{"t": "2026-12-10T14:30:00Z", "o": 100, "h": 101, "l": 99, "c": 100.5, "v": 10}]}
+
+        g.http_json = fake
+        try:
+            bars = g.fetch_alpaca("TEST", DAY)
+            self.assertEqual(seen[0]["feed"], "sip")
+            self.assertEqual(len(bars), 1)
+            seen.clear()
+            g.fetch_alpaca("TEST", DAY, feed="iex")
+            self.assertEqual(seen[0]["feed"], "iex")
+        finally:
+            g.http_json = original
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+
+    def test_sip_failure_does_not_fall_back_to_iex(self):
+        iex = [bar("09:31", 100.2, 100.3, 99.8, 99.9)]
+        original_fetch = g.fetch_alpaca
+        original_yahoo = g.fetch_yahoo
+        calls = []
+
+        def fake_fetch(sym, day, feed="sip"):
+            calls.append(feed)
+            if feed == "sip":
+                raise RuntimeError("sip unavailable")
+            return iex
+
+        def fake_yahoo(sym, day, interval="1m"):
+            raise RuntimeError("yahoo unused")
+
+        g.fetch_alpaca = fake_fetch
+        g.fetch_yahoo = fake_yahoo
+        g._CACHE.clear()
+        g._YV_CACHE.clear()
+        try:
+            res, source = g.grade_candidate(short_cand(), DAY)
+        finally:
+            g.fetch_alpaca = original_fetch
+            g.fetch_yahoo = original_yahoo
             g._CACHE.clear()
-        self.assertEqual(source, "yahoo_1m")
-        self.assertEqual(res["source"], "yahoo_1m")
-        self.assertIn("yahoo", res["source"])
-        self.assertEqual(res["status"], "not_triggered")
+            g._YV_CACHE.clear()
+        self.assertEqual(calls, ["sip", "iex"])
+        self.assertEqual(source, "none")
+        self.assertEqual(res["status"], "no_data")
+        self.assertFalse(res["triggered"])
+        self.assertIsNone(res["r"])
+        self.assertNotIn("iex", res)
+        self.assertNotEqual(res.get("source"), "alpaca_iex_1m")
+
+    def test_iex_failure_records_no_grade(self):
+        sip = [bar("09:31", 100.2, 100.3, 99.8, 99.9)]
+        original_fetch = g.fetch_alpaca
+        original_yahoo = g.fetch_yahoo
+
+        def fake_fetch(sym, day, feed="sip"):
+            if feed == "iex":
+                raise RuntimeError("iex unavailable")
+            return sip
+
+        def fake_yahoo(sym, day, interval="1m"):
+            return sip, "1m"
+
+        g.fetch_alpaca = fake_fetch
+        g.fetch_yahoo = fake_yahoo
+        g._CACHE.clear()
+        g._YV_CACHE.clear()
+        try:
+            res, source = g.grade_candidate(short_cand(), DAY)
+        finally:
+            g.fetch_alpaca = original_fetch
+            g.fetch_yahoo = original_yahoo
+            g._CACHE.clear()
+            g._YV_CACHE.clear()
+        self.assertEqual(source, "none")
+        self.assertEqual(res["status"], "no_data")
+        self.assertIsNone(res["entry"])
+        self.assertNotIn("iex", res)
+
+    def test_iex_sensitivity_totals_match_primary_shape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            day = {
+                "session": DAY,
+                "results": [
+                    {
+                        "ticker": "AAA", "side": "short", "setup": "s", "pick": True,
+                        "setup_family": "break_below", "triggered": True, "r": 2.0, "r_net": 1.86,
+                        "mfe_r": 2.1, "mae_r": 0.3,
+                        "iex": {"triggered": True, "r_gross": -1.0, "r_net": -1.05},
+                    },
+                    {
+                        "ticker": "BBB", "side": "short", "setup": "s", "pick": False,
+                        "setup_family": "break_below", "triggered": False, "r": None, "r_net": None,
+                        "mfe_r": None, "mae_r": None,
+                        "iex": {"triggered": False, "r_gross": None, "r_net": None},
+                    },
+                ],
+            }
+            with open(os.path.join(tmp, DAY + ".json"), "w", encoding="utf-8") as fh:
+                json.dump(day, fh)
+            summary = g.build_summary(tmp)
+        self.assertEqual(summary["overall"]["total_r"], 2.0)
+        iex = summary["iex_sensitivity"]
+        self.assertEqual(set(iex), {"overall", "picks", "non_picks", "by_setup", "by_side", "per_session"})
+        self.assertEqual(iex["overall"]["count"], 2)
+        self.assertEqual(iex["overall"]["triggered"], 1)
+        self.assertEqual(iex["overall"]["total_r"], -1.0)
+        self.assertEqual(iex["overall"]["total_r_net"], -1.05)
+        self.assertEqual(iex["picks"]["total_r"], -1.0)
+        self.assertEqual(iex["non_picks"]["triggered"], 0)
 
     def test_keys_are_env_only_and_redacted(self):
         with open(os.path.join(os.path.dirname(__file__), "grade_day_trades.py"), encoding="utf-8") as fh:
@@ -190,6 +338,9 @@ class SourceAndPlan(unittest.TestCase):
         self.assertNotIn("APCA_API_BASE_URL", text)
         self.assertNotIn("/v2/orders", text)
         self.assertNotIn("paper-api.alpaca.markets", text)
+        self.assertIn('feed="sip"', text)
+        self.assertIn("alpaca_sip_1m", text)
+        self.assertNotIn('feed="iex"', text)
         key = "AKIATESTKEY1234"
         secret = "SECRETTESTVALUE1234"
         saved = {name: os.environ.get(name) for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")}
