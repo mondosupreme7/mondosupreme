@@ -148,7 +148,7 @@ html[data-theme="retro"] button.save-chef:disabled{color:#111827!important;backg
 dialog{border-radius:0;padding:2px;width:min(640px,(94vw / var(--page-scale, 1)));max-height:calc(92vh / var(--page-scale, 1));max-height:calc(92dvh / var(--page-scale, 1));overflow:auto;background:#c0c0c0;color:#111827;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #404040;border-bottom:2px solid #404040}
 html[data-theme="retro"] dialog::backdrop{background:#000080}
 #groceryDialog{margin:0 0 0 auto;height:calc(100dvh / var(--page-scale, 1));max-height:calc(100dvh / var(--page-scale, 1));width:min(420px,(100vw / var(--page-scale, 1)))}
-#groceryDialog[open]{animation:grocery-in .18s ease-out}
+@media (prefers-reduced-motion: no-preference){#groceryDialog[open]{animation:grocery-in .18s ease-out}}
 @keyframes grocery-in{from{transform:translateX(28px)}to{transform:none}}
 .grocery-row{display:flex;gap:8px;align-items:flex-start;min-height:44px;padding:6px 2px;border-bottom:1px solid #808080}
 .grocery-row.is-checked span{text-decoration:line-through;color:#404040}
