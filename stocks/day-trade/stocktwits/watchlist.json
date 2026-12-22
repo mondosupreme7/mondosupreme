@@ -1,6 +1,7 @@
 {
   "date": "2026-12-22",
   "tickers": [
+    "AAOI",
     "AAPL",
     "ALAB",
     "AMZN",
@@ -67,7 +68,7 @@
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-22.json",
       "found": true,
-      "count": 0
+      "count": 1
     },
     {
       "name": "cli",
