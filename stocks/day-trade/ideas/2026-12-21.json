@@ -1,0 +1,279 @@
+{
+  "session": "2026-12-21",
+  "candidates": [
+    {
+      "ticker": "ANT",
+      "side": "short",
+      "catalyst": "Fri +12.78% surge on 3.37x RVOL ($26B ADV); Sunday 24/5 pulling back -3.22% to 150.08 (tight 150.07/150.34 spread)",
+      "setup": "post-surge gap-down short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 139.57 (above Rule 201 139.56) and 150.42 (-3% gap line)",
+      "trigger": {
+        "price": 139.57,
+        "price_max": 150.42,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 139.56
+      },
+      "notes": "Entries paused since 2026-12-11 (shadow only). Open condition is a qualifier; entry/stop/target derived from ORB or VWAP rejection. Prior close 155.07, Fri high 155.99, low 136.09."
+    },
+    {
+      "ticker": "IONQ",
+      "side": "long",
+      "catalyst": "Quantum-computing sector rally (NSA encryption warning theme); Fri +11.10% to 36.72 ($1.10B ADV), Sunday 24/5 +3.27% to 37.92",
+      "setup": "momentum gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 37.82 (+3% gap line)",
+      "trigger": {
+        "price": 37.82,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Entries paused since 2026-12-11 (shadow only). Longs allowed under book rules (SPY Fri close 727.39 > 20d SMA 718.09). Prior close 36.72, Fri high 36.86, low 32.00."
+    },
+    {
+      "ticker": "MSTR",
+      "side": "long",
+      "catalyst": "Weekend BTC rebound (~$46K–$47K); Fri close 59.15 ($2.16B ADV), Sunday 24/5 +3.97% to 61.50",
+      "setup": "BTC-beta gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 60.92 (+3% gap line)",
+      "trigger": {
+        "price": 60.92,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Entries paused since 2026-12-11 (shadow only). Prior close 59.15, Fri high 59.34, low 55.19."
+    },
+    {
+      "ticker": "CIFR",
+      "side": "long",
+      "catalyst": "Weekend BTC rebound sympathy; Fri +5.38% to 7.84 ($414M ADV), Sunday 24/5 +5.10% to 8.24",
+      "setup": "BTC-miner gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 8.08 (+3% gap line)",
+      "trigger": {
+        "price": 8.08,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate (BTC miner sympathy to MSTR). Prior close 7.84, Fri high 7.95, low 7.25."
+    },
+    {
+      "ticker": "RGTI",
+      "side": "long",
+      "catalyst": "Quantum-computing leader; Fri +17.42% to 13.21 (1.66x RVOL, $294M ADV), Sunday 24/5 +2.57% to 13.55",
+      "setup": "quantum continuation gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 13.61 (+3% gap line)",
+      "trigger": {
+        "price": 13.61,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; 21% Fri range makes OR > 2.5% likely (VWAP reclaim path). Prior close 13.21, Fri high 13.29, low 10.98."
+    },
+    {
+      "ticker": "QBTS",
+      "side": "long",
+      "catalyst": "Quantum-computing peer; Fri +11.80% to 10.42 (1.55x RVOL, $213M ADV), Sunday 24/5 +1.44% to 10.57",
+      "setup": "conditional quantum gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 10.73 (+3% gap line)",
+      "trigger": {
+        "price": 10.73,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; conditional on premarket extending to +3%. Prior close 10.42, Fri high 10.48, low 9.08."
+    },
+    {
+      "ticker": "RDW",
+      "side": "long",
+      "catalyst": "Space/defense momentum; Fri +9.00% to 6.66 (1.61x RVOL, $80M ADV), Sunday 24/5 print 7.32 (+9.91%, wide 6.60/7.50 overnight book)",
+      "setup": "momentum gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 6.86 (+3% gap line)",
+      "trigger": {
+        "price": 6.86,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; treat thin overnight print as unconfirmed until 9:15 premarket. Prior close 6.66, Fri high 6.66, low 5.93."
+    },
+    {
+      "ticker": "MU",
+      "side": "short",
+      "catalyst": "Post-earnings memory selloff; Fri -6.22% to 806.37 (1.57x RVOL, $36.1B ADV), Sunday 24/5 -1.92% to 790.90",
+      "setup": "conditional day-2 selloff short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 725.74 (above Rule 201 725.73) and 782.18 (-3% gap line)",
+      "trigger": {
+        "price": 725.74,
+        "price_max": 782.18,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 725.73
+      },
+      "notes": "Shadow only; share price ~$782 exceeds 0.5% risk sizing ($4.63) on $926.56 cash account. Prior close 806.37, Fri high 812.74, low 764.38."
+    },
+    {
+      "ticker": "SNDK",
+      "side": "short",
+      "catalyst": "Memory sympathy selloff (with MU); Fri -4.38% to 92.32 ($9.9B ADV), Sunday 24/5 -1.54% to 90.90",
+      "setup": "conditional sympathy gap-down short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 83.10 (above Rule 201 83.09) and 89.55 (-3% gap line)",
+      "trigger": {
+        "price": 83.1,
+        "price_max": 89.55,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 83.09
+      },
+      "notes": "Shadow candidate; conditional on premarket extending to -3%. Prior close 92.32, Fri high 92.41, low 85.82."
+    },
+    {
+      "ticker": "NKE",
+      "side": "short",
+      "catalyst": "Post-earnings slide (revenue/EPS decline); Fri -6.65% to 31.75 (2.52x RVOL, $931M ADV), closed near LOD 31.71",
+      "setup": "conditional day-2 earnings breakdown short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 28.59 (above Rule 201 28.58) and 30.80 (-3% gap line)",
+      "trigger": {
+        "price": 28.59,
+        "price_max": 30.8,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 28.58
+      },
+      "notes": "Shadow candidate; conditional on premarket gapping below Fri LOD 31.71 to -3%. Prior close 31.75, Fri high 33.45, low 31.71."
+    }
+  ]
+}
