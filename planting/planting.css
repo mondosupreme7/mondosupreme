@@ -3,13 +3,22 @@
 .plant-zone{margin:0;font:600 15px/1.3 var(--font-ui,Inter,sans-serif);color:var(--ink,#f8fafc)}
 .plant-note{margin:4px 0 8px;font:500 13px/1.35 var(--font-ui,Inter,sans-serif);color:var(--ink-muted,#cbd5e1)}
 .plant-seasons,.plant-months{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px}
-.plant-seasons button,.plant-months button{
-  flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:999px;
+.plant-seasons button,.plant-months button,.plant-retry{
+  flex:0 0 auto;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;
   border:1px solid var(--line,#334155);background:var(--surface,#151c2c);color:var(--ink,#f8fafc);
   font:600 14px/1 var(--font-ui,Inter,sans-serif)
 }
 .plant-seasons button[aria-pressed="true"],.plant-months button[aria-pressed="true"]{
-  background:var(--ink,#f8fafc);color:var(--surface,#0b1220)
+  background:var(--ink,#f8fafc);color:var(--bg,#0b1220)
+}
+html[data-theme] .plant-seasons button[aria-pressed="true"],
+html[data-theme] .plant-months button[aria-pressed="true"]{
+  background:var(--ink,#f8fafc)!important;color:var(--bg,#0b1220)!important;
+  border-color:var(--ink,#f8fafc)!important
+}
+html[data-theme="retro"] .plant-seasons button[aria-pressed="true"],
+html[data-theme="retro"] .plant-months button[aria-pressed="true"]{
+  background:#000080!important;color:#ffffff!important;border-color:#000080!important
 }
 .plant-when{margin:4px 0 8px;font:650 1.05rem/1.2 var(--font-ui,Inter,sans-serif);color:var(--ink,#f8fafc)}
 .plant-group{margin:0 0 10px}
@@ -17,11 +26,20 @@
 .plant-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .plant-chips li{flex:1 1 100%;padding:6px 8px;border-radius:10px;background:var(--surface,#151c2c);color:var(--ink,#f8fafc);font:600 14px/1.25 var(--font-ui,Inter,sans-serif)}
 .plant-chips .plant-type{display:block;margin-top:1px;font:500 12px/1.35 var(--font-ui,Inter,sans-serif);color:var(--ink,#e2e8f0)}
-.plant-chips small{display:block;font:500 11px/1.3 var(--font-ui,Inter,sans-serif);color:var(--ink-muted,#94a3b8)}
+.plant-chips small{display:block;font:500 12px/1.3 var(--font-ui,Inter,sans-serif);color:var(--ink-muted,#94a3b8)}
 .plant-seed{
   display:flex;align-items:center;box-sizing:border-box;min-height:44px;margin-top:4px;padding:8px 2px;
   font:600 13px/1.3 var(--font-ui,Inter,sans-serif);color:var(--link,#1d4ed8);
   overflow-wrap:anywhere;text-underline-offset:2px
+}
+.plant-error{margin:8px 0;font:500 14px/1.35 var(--font-ui,Inter,sans-serif);color:var(--ink,#f8fafc)}
+.plant-retry{display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
+html[data-theme] #plantLists button.plant-retry{
+  background:var(--ink,#f8fafc)!important;color:var(--bg,#0b1220)!important;
+  border-color:var(--ink,#f8fafc)!important
+}
+html[data-theme="retro"] #plantLists button.plant-retry{
+  background:#000080!important;color:#ffffff!important;border-color:#000080!important
 }
 .plant-seed-note{margin:12px 0 0;font:500 12px/1.4 var(--font-ui,Inter,sans-serif);color:var(--ink-muted,#94a3b8)}
 .plant-fine{margin:8px 0 0;font:500 12px/1.4 var(--font-ui,Inter,sans-serif);color:var(--ink-muted,#94a3b8)}
