@@ -307,30 +307,37 @@
     });
   }
 
+  function paintHit(root, href, kindText, titleText) {
+    var li = document.createElement('li');
+    var link = document.createElement('a');
+    link.className = 'shell-hit';
+    link.href = href;
+    var kind = document.createElement('span');
+    kind.className = 'shell-kind';
+    kind.textContent = kindText;
+    var title = document.createElement('b');
+    title.textContent = titleText;
+    link.appendChild(kind);
+    link.appendChild(title);
+    li.appendChild(link);
+    root.appendChild(li);
+  }
+
   function paintResults(root, query) {
     var items = catalog().filter(function (item) { return matches(item, query); }).slice(0, 40);
     root.replaceChildren();
     if (!items.length) {
-      var empty = document.createElement('p');
+      var empty = document.createElement('li');
       empty.className = 'shell-empty';
       empty.textContent = loading ? 'Looking through the site…' : 'Nothing matched.';
       root.appendChild(empty);
+      if (!loading && query) {
+        paintHit(root, '/search/?q=' + encodeURIComponent(query), 'Search', 'Search for \u201c' + query + '\u201d');
+      }
       return;
     }
     items.forEach(function (item) {
-      var li = document.createElement('li');
-      var link = document.createElement('a');
-      link.className = 'shell-hit';
-      link.href = item.href;
-      var kind = document.createElement('span');
-      kind.className = 'shell-kind';
-      kind.textContent = item.kind;
-      var title = document.createElement('b');
-      title.textContent = item.title;
-      link.appendChild(kind);
-      link.appendChild(title);
-      li.appendChild(link);
-      root.appendChild(li);
+      paintHit(root, item.href, item.kind, item.title);
     });
   }
 
@@ -420,6 +427,17 @@
     armDialogs(dlg.parentNode);
     bindClosedBy(dlg.parentNode);
     input.addEventListener('input', function () { paintResults(results, input.value.trim()); });
+    input.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      var hit = results.querySelector('.shell-hit');
+      if (hit && hit.getAttribute('href')) {
+        location.href = hit.href;
+        return;
+      }
+      var query = input.value.trim();
+      if (query) location.href = '/search/?q=' + encodeURIComponent(query);
+    });
     dlg.addEventListener('close', function () { input.value = ''; });
     return { dlg: dlg, input: input, results: results };
   }
