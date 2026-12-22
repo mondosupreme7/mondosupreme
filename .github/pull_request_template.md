@@ -1,0 +1,42 @@
+## Summary
+
+- What changed and why:
+
+**Algorithm:** question the requirement, delete, simplify, speed up, automate.
+- [ ] Questioned each requirement
+- [ ] Deleted anything not needed
+- [ ] Simplified what remains
+- [ ] Sped up the cycle if it was slow
+- [ ] Automated only what is left
+
+## Approval
+
+- [ ] Labelled `needs-director`, OR `tiny-self-merge`
+- [ ] Tiny means copy, markup or small CSS: 30 changed lines or fewer, no JS logic, no stocks/trading/paper files, no workflows, nothing on `/cruises/`. The author may squash-merge a tiny fix after CI is green and report it to Director afterward.
+- [ ] Sent Director the PR link as soon as CI is green
+
+## Phone checks
+
+- [ ] WebKit iPhone 13, dark, 390px, plus a 320px check
+- [ ] Before and after screenshots, each labelled with the viewport actually used (e.g. "WebKit iPhone 13, 390×664, dark")
+- [ ] Nothing hidden behind the bottom dock
+- [ ] No mid-word breaks at 320px (`overflow-wrap` is a fallback only)
+- [ ] Tap targets at least 44px, text at least 12px
+- [ ] WCAG AA contrast in all 5 themes, and 3:1 for focus and selection states
+- [ ] `prefers-reduced-motion` respected: any new animation sits under `@media (prefers-reduced-motion: no-preference)`
+- [ ] Console checked for errors before taking screenshots
+
+## Code rules
+
+- [ ] Cache-version `?v=` bumped on every page that loads a changed CSS/JS file
+- [ ] `/cruises/` left on its pinned versions
+- [ ] No new `dvh`, `svh`, `lvh`, `visualViewport`, or scroll/resize listeners on content pages
+- [ ] Toasts use `window.mondoToast`
+- [ ] Titles and `aria-label`s kept, with full-word `aria-label`s on abbreviated buttons
+
+## Safety
+
+- [ ] No owner name or email on the site
+- [ ] No secrets
+- [ ] No `.github/workflows` changes without the owner's OK
+- [ ] Trading changes are paper-only, backtested by Strategy Tester, and never loosen the swing gates
