@@ -15,8 +15,9 @@
 .check-row input{width:22px;height:22px;margin-top:2px}
 .check-row.is-done span{text-decoration:line-through;color:var(--muted,#334155)}
 .conn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.conn-tile{min-height:72px;padding:8px;border-radius:12px;border:1px solid var(--line,#e2e8f0);background:var(--paper,#fff);color:var(--ink,#0f172a);font-weight:700;cursor:pointer}
+.conn-tile{min-height:72px;min-width:0;padding:8px;border-radius:12px;border:1px solid var(--line-strong,#64748b);background:var(--paper,#fff);color:var(--ink,#0f172a);font-weight:700;font-size:16px;line-height:1.15;cursor:pointer;overflow-wrap:break-word;word-break:break-word;hyphens:auto}
 .conn-tile.is-on{outline:3px solid var(--link,#1d4ed8)}
+html[data-theme]:not([data-theme="retro"]) body #connGrid button.conn-tile{border-color:var(--line-strong,#64748b)!important}
 .conn-group{margin:8px 0;padding:10px 12px;border-radius:12px;color:#1c1917}
 .conn-group[data-tier="0"]{background:#f9df6d}
 .conn-group[data-tier="1"]{background:#a0c35a}
@@ -47,7 +48,22 @@ html[data-theme] .filter-row button[aria-pressed="true"]{background:#0f172a!impo
 .swatch{width:18px;height:18px;border-radius:4px;flex:none}
 .map-frame{height:420px;border-radius:16px;overflow:hidden;border:1px solid var(--line,#e2e8f0)}
 @media(max-width:640px){
- .conn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .map-frame{height:300px}
- .conn-tile{min-height:64px}
+ .conn-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .conn-tile{min-height:48px;min-width:44px;padding:4px 3px;font-size:13px}
+ #connPanel .coast-hero{margin:0 0 8px}
+ #connPanel .coast-hero h1{margin:.04em 0 .08em;font-size:1.35rem;line-height:1.15}
+ #connPanel .coast-lead,#connPanel #connLives,#connPanel #connStreak{margin:.12rem 0;font-size:.875rem;line-height:1.25}
+ #connPanel .row-actions{gap:6px;margin:6px 0}
+ #connPanel .row-actions .btn{min-height:44px;min-width:44px;padding:8px 10px;font-size:14px}
+ #connPanel #connMsg{margin:.2rem 0;font-size:.875rem;line-height:1.25}
+}
+@media(max-width:359px){
+ .conn-grid{gap:3px}
+ .conn-tile{min-height:44px;padding:3px 0;font-size:12px}
+ #connPanel .coast-hero h1{font-size:1.25rem}
+ #connPanel .row-actions .btn{padding:8px 8px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+ .conn-tile{transition:none}
 }

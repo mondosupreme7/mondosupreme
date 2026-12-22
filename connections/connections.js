@@ -148,6 +148,49 @@
     data.connections[today] = conn;
     save(data);
   }
+  function openWords() {
+    var bank = puzzle();
+    var open = [];
+    bank.groups.forEach(function (group) {
+      if (conn.solved.indexOf(group.name) >= 0) return;
+      group.words.forEach(function (word) { open.push(word); });
+    });
+    return open;
+  }
+  function openOrder() {
+    var open = openWords();
+    var seen = {};
+    var order = [];
+    (conn.order || []).forEach(function (word) {
+      if (open.indexOf(word) >= 0 && !seen[word]) {
+        seen[word] = 1;
+        order.push(word);
+      }
+    });
+    open.forEach(function (word) {
+      if (!seen[word]) order.push(word);
+    });
+    return order;
+  }
+  function shuffleOpen() {
+    if (conn.done) return;
+    var prev = openOrder();
+    if (prev.length < 2) return;
+    var next = prev.slice();
+    var guard = 0;
+    do {
+      next = shuffle(prev, Math.random);
+      guard += 1;
+    } while (next.join('\0') === prev.join('\0') && guard < 16);
+    if (next.join('\0') === prev.join('\0')) {
+      var swap = next[0];
+      next[0] = next[1];
+      next[1] = swap;
+    }
+    conn.order = next;
+    persistConn();
+    paintConn();
+  }
   function submitConn() {
     if (conn.selected.length !== 4 || conn.done) return;
     var bank = puzzle();
@@ -546,9 +589,7 @@
     $('connSubmit').addEventListener('click', submitConn);
     $('connShare').addEventListener('click', shareConn);
     $('connShuffle').addEventListener('click', function () {
-      conn.order = null;
-      persistConn();
-      paintConn();
+      shuffleOpen();
     });
     paintConn();
     $('size6').addEventListener('click', function () { size = 6; paintSudo(); });
