@@ -8,6 +8,7 @@ body.tide-page {
   --tide-link: #0c4f4a;
   --tide-select: #0f5c56;
   --tide-focus: #0f5c56;
+  --tide-hint: #0b4f4a;
   --tide-float: #102f35;
   --star-bg: #fff1e6;
   --star-ink: #9a3412;
@@ -48,6 +49,7 @@ html[data-theme="harbor"] body.tide-page {
   --tide-link: #b6f3e4;
   --tide-select: #f6e27a;
   --tide-focus: #f6e27a;
+  --tide-hint: #ffe566;
   --tide-float: #f6e27a;
   --star-bg: #3b2414;
   --star-ink: #fdba74;
@@ -77,6 +79,7 @@ html[data-theme="harbor"] .tide-app {
     --tide-link: #b6f3e4;
     --tide-select: #f6e27a;
     --tide-focus: #f6e27a;
+    --tide-hint: #ffe566;
     --tide-float: #f6e27a;
     --star-bg: #3b2414;
     --star-ink: #fdba74;
@@ -338,6 +341,22 @@ html[data-theme] .tide-app button.tile.is-selected {
   outline-offset: -3px;
   z-index: 1;
 }
+.tile.is-hint,
+html[data-theme] .tide-app button.tile.is-hint {
+  outline: 3px solid var(--tide-hint);
+  outline-offset: -3px;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile.is-hint,
+  html[data-theme] .tide-app button.tile.is-hint {
+    animation: tide-hint 1.6s ease-in-out infinite;
+  }
+}
+@keyframes tide-hint {
+  0%, 100% { outline-width: 2px; outline-offset: -2px; }
+  50% { outline-width: 4px; outline-offset: -4px; }
+}
 html[data-theme] .tide-app button.tile.is-pop {
   animation: tide-pop 160ms ease-in forwards;
 }
@@ -391,6 +410,12 @@ html[data-theme] .tide-app .float { color: var(--tide-bg) !important; }
   .tile, .float, .level-btn { animation: none !important; transition: none !important; }
   .float { display: none !important; }
   html[data-theme] .tide-app button.tile.is-pop { animation: none; opacity: 1; transform: none; }
+  .tile.is-hint,
+  html[data-theme] .tide-app button.tile.is-hint {
+    animation: none;
+    outline: 3px solid var(--tide-hint);
+    outline-offset: -3px;
+  }
 }
 
 @media (max-width: 359px) {

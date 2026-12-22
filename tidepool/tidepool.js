@@ -418,6 +418,8 @@
   var drag = null;
   var lastPointerTap = 0;
   var cursor = { r: 0, c: 0 };
+  var HINT_MS = 6000;
+  var hintTimer = 0;
 
   var mapEl = document.getElementById('map');
   var playEl = document.getElementById('play');
@@ -512,6 +514,7 @@
   }
 
   function showMap() {
+    clearHint();
     run = null;
     setBusy(false);
     mapEl.hidden = false;
@@ -584,6 +587,38 @@
     return boardEl.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
   }
 
+  function playingIdle() {
+    return !!(run && !run.over && !busy && playEl && !playEl.hidden && !document.hidden);
+  }
+
+  function clearHint() {
+    if (hintTimer) {
+      window.clearTimeout(hintTimer);
+      hintTimer = 0;
+    }
+    if (!boardEl) return;
+    var hinted = boardEl.querySelectorAll('.tile.is-hint');
+    for (var i = 0; i < hinted.length; i++) hinted[i].classList.remove('is-hint');
+  }
+
+  function showHint() {
+    hintTimer = 0;
+    if (!playingIdle()) return;
+    var move = firstMove(run.board);
+    if (!move) return;
+    var a = tileEl(move[0].r, move[0].c);
+    var b = tileEl(move[1].r, move[1].c);
+    if (a) a.classList.add('is-hint');
+    if (b) b.classList.add('is-hint');
+  }
+
+  function armHint() {
+    clearHint();
+    if (!playingIdle()) return;
+    if (!firstMove(run.board)) return;
+    hintTimer = window.setTimeout(showHint, HINT_MS);
+  }
+
   function render() {
     if (run) renderBoard(run.board);
   }
@@ -631,6 +666,7 @@
     say(blurb(level) + '. ' + level.moves + ' moves.');
     var first = tileEl(0, 0);
     if (first) first.focus();
+    armHint();
   }
 
   function metric() {
@@ -642,6 +678,7 @@
   }
 
   function finish(didWin) {
+    clearHint();
     run.over = true;
     setBusy(false);
     run.selected = null;
@@ -739,6 +776,7 @@
       if (!run || run.token !== token) return;
       if (!beforeOk) {
         setBusy(false);
+        armHint();
         setNote('Those neighbors do not line up.');
         say('Those neighbors do not line up.');
         return;
@@ -759,6 +797,7 @@
         else if (run.movesLeft <= 0) finish(false);
         else {
           setBusy(false);
+          armHint();
           if (!reduced()) {
             if (result.reshuffled) setNote('No swaps left. The pool stirs.');
             else if (result.chain > 1) setNote('Chain ' + result.chain + '.');
@@ -801,6 +840,7 @@
     if (run.selected && run.selected.r === cell.r && run.selected.c === cell.c) {
       run.selected = null;
       render();
+      armHint();
       return;
     }
     if (run.selected && adjacent(run.selected, cell)) {
@@ -815,6 +855,7 @@
     render();
     var el = tileEl(cell.r, cell.c);
     if (el) el.focus();
+    armHint();
   }
 
   function cellFromEvent(event) {
@@ -824,6 +865,7 @@
   }
 
   boardEl.addEventListener('pointerdown', function (event) {
+    clearHint();
     if (busy || !run || run.over || event.button > 0) return;
     var cell = cellFromEvent(event);
     if (!cell) return;
@@ -852,34 +894,60 @@
     if (!drag || drag.id !== event.pointerId) return;
     var info = drag;
     drag = null;
-    if (info.fired || busy || !run || run.over) return;
+    if (info.fired || busy || !run || run.over) {
+      if (!busy && run && !run.over) armHint();
+      return;
+    }
     lastPointerTap = Date.now();
     select(info.cell);
   }
 
   boardEl.addEventListener('pointerup', endDrag);
-  boardEl.addEventListener('pointercancel', function () { drag = null; });
+  boardEl.addEventListener('pointercancel', function () {
+    drag = null;
+    if (!busy && run && !run.over) armHint();
+  });
 
   boardEl.addEventListener('click', function (event) {
     var cell = cellFromEvent(event);
     if (!cell) return;
+    clearHint();
     if (Date.now() - lastPointerTap < 500) return;
     if (busy || !run || run.over) return;
     select(cell);
   });
 
+  document.addEventListener('pointerdown', function () {
+    if (!run || playEl.hidden) return;
+    clearHint();
+  });
+
   document.addEventListener('keydown', function (event) {
-    if (!run || playEl.hidden || busy || run.over) return;
+    if (!run || playEl.hidden) return;
+    clearHint();
+    if (busy || run.over) return;
     var key = event.key;
     var step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[key];
-    if (!step) return;
+    if (!step) {
+      if (!busy && !run.over) armHint();
+      return;
+    }
     event.preventDefault();
     var next = { r: cursor.r + step[0], c: cursor.c + step[1] };
-    if (!inBounds(next)) return;
+    if (!inBounds(next)) {
+      armHint();
+      return;
+    }
     cursor = next;
     render();
     var el = tileEl(cursor.r, cursor.c);
     if (el) el.focus();
+    armHint();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) clearHint();
+    else armHint();
   });
 
   soundBtn.addEventListener('click', function () {
@@ -888,6 +956,7 @@
     paintSound();
     if (save.sound && window.MONDO_JUICE) window.MONDO_JUICE.unlock();
     blip(1, false);
+    if (run && !run.over && !busy && !playEl.hidden) armHint();
   });
 
   backBtn.addEventListener('click', showMap);
