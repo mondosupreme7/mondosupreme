@@ -10,6 +10,8 @@
   ];
   var data = null;
   var month = nowMonth();
+  var pickersBuilt = false;
+  var loadSeq = 0;
 
   function $(id) { return document.getElementById(id); }
   function nowMonth() {
@@ -26,22 +28,19 @@
     $('plantZone').textContent = data.zip + ' · ' + data.place + ' · Zone ' + zone.code + ' · ' + zone.range;
     $('plantRegion').textContent = data.region + '. ' + (zone.period || '') + '. Was ' + (zone.previous || 'a colder half-zone') + '.';
   }
-  function paintMonths() {
+  function buildPickers() {
     var bar = $('plantMonths');
     bar.replaceChildren();
     var now = document.createElement('button');
     now.type = 'button';
     now.textContent = 'Now';
-    now.setAttribute('aria-pressed', month === nowMonth() ? 'true' : 'false');
     now.addEventListener('click', function () { show(nowMonth(), true); });
     bar.appendChild(now);
     NAMES.forEach(function (name, index) {
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = name.slice(0, 3);
-      button.setAttribute('aria-label', name);
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-pressed', index + 1 === month ? 'true' : 'false');
+      button.title = name;
       button.addEventListener('click', function () { show(index + 1, false); });
       bar.appendChild(button);
     });
@@ -52,9 +51,23 @@
       button.type = 'button';
       button.textContent = season.label;
       button.title = season.hint || '';
-      button.setAttribute('aria-pressed', season.month === month ? 'true' : 'false');
       button.addEventListener('click', function () { show(season.month, false); });
       seasons.appendChild(button);
+    });
+    pickersBuilt = true;
+    syncPressed();
+  }
+  function syncPressed() {
+    var current = nowMonth();
+    var monthButtons = $('plantMonths').querySelectorAll('button');
+    Array.prototype.forEach.call(monthButtons, function (button, index) {
+      var pressed = index === 0 ? month === current : index === month;
+      button.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    });
+    var seasons = data && data.seasons ? data.seasons : [];
+    Array.prototype.forEach.call($('plantSeasons').querySelectorAll('button'), function (button, index) {
+      var season = seasons[index];
+      button.setAttribute('aria-pressed', season && season.month === month ? 'true' : 'false');
     });
   }
   function plantsFor(kind) {
@@ -112,7 +125,7 @@
     month = next;
     if (replaceNow) history.replaceState(null, '', location.pathname);
     else history.replaceState(null, '', '#' + next);
-    paintMonths();
+    if (pickersBuilt) syncPressed();
     paintLists();
     var current = document.querySelector('#plantMonths [aria-pressed="true"]');
     if (current && current.scrollIntoView) current.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -143,25 +156,60 @@
     var node = $('plantZone');
     if (node) node.textContent = ZONE_FALLBACK;
   }
-  document.getElementById('yr').textContent = String(new Date().getFullYear());
-  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-  var timer = setTimeout(function () {
-    if (ctrl) ctrl.abort();
-    else failZone();
-  }, 4000);
-  fetch('plants.json?v=4', ctrl ? { signal: ctrl.signal } : {}).then(function (res) {
-    if (!res.ok) throw new Error('plants');
-    return res.json();
-  }).then(function (doc) {
-    clearTimeout(timer);
-    data = doc;
-    month = hashMonth() || nowMonth();
-    paintZone();
-    paintMonths();
-    paintLists();
-    paintFine();
-  }).catch(function () {
-    clearTimeout(timer);
+  function setBusy(busy) {
+    var host = $('plantLists');
+    if (!host) return;
+    if (busy) host.setAttribute('aria-busy', 'true');
+    else host.removeAttribute('aria-busy');
+  }
+  function failLoad() {
     failZone();
-  });
+    setBusy(false);
+    pickersBuilt = false;
+    $('plantMonths').replaceChildren();
+    $('plantSeasons').replaceChildren();
+    $('plantWhen').textContent = NAMES[(hashMonth() || nowMonth()) - 1];
+    var host = $('plantLists');
+    host.replaceChildren();
+    var message = document.createElement('p');
+    message.className = 'plant-error';
+    message.textContent = 'The planting list did not load.';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'plant-retry';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', loadPlants);
+    host.append(message, retry);
+  }
+  function loadPlants() {
+    var seq = ++loadSeq;
+    setBusy(true);
+    var host = $('plantLists');
+    if (host) host.replaceChildren();
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (ctrl) ctrl.abort();
+      else if (seq === loadSeq) failLoad();
+    }, 4000);
+    fetch('plants.json?v=4', ctrl ? { signal: ctrl.signal } : {}).then(function (res) {
+      if (!res.ok) throw new Error('plants');
+      return res.json();
+    }).then(function (doc) {
+      if (seq !== loadSeq) return;
+      clearTimeout(timer);
+      data = doc;
+      month = hashMonth() || nowMonth();
+      paintZone();
+      buildPickers();
+      paintLists();
+      paintFine();
+      setBusy(false);
+    }).catch(function () {
+      if (seq !== loadSeq) return;
+      clearTimeout(timer);
+      failLoad();
+    });
+  }
+  document.getElementById('yr').textContent = String(new Date().getFullYear());
+  loadPlants();
 })();

@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/retro.css?v=7">
 <link rel="stylesheet" href="/shell.css?v=29">
 <link rel="stylesheet" href="/readable.css?v=27">
-<link rel="stylesheet" href="planting.css?v=4">
+<link rel="stylesheet" href="planting.css?v=5">
 </head>
 <body>
 <header class="site-header"><div class="wrap hdr">
@@ -35,9 +35,9 @@
  <p class="plant-zone" id="plantZone">32927 · Zone 10a · 30 to 35°F</p>
  <p class="plant-note" id="plantRegion"></p>
  <div class="plant-seasons" id="plantSeasons" role="group" aria-label="Season shortcuts"></div>
- <div class="plant-months" id="plantMonths" role="tablist" aria-label="Month"></div>
+ <div class="plant-months" id="plantMonths" role="group" aria-label="Month"></div>
  <h2 class="plant-when" id="plantWhen">This month</h2>
- <div id="plantLists"></div>
+ <div id="plantLists" aria-busy="true"></div>
  <p class="plant-seed-note" id="plantSeedNote" hidden></p>
  <p class="plant-fine" id="plantFine"></p>
 </main>
@@ -50,6 +50,6 @@
 <script src="/era.js"></script>
 <script src="/members.js?v=5"></script>
 <script src="/shell.js?v=33"></script>
-<script src="planting.js?v=4"></script>
+<script src="planting.js?v=5"></script>
 </body>
 </html>
