@@ -1,0 +1,278 @@
+{
+  "session": "2026-12-22",
+  "candidates": [
+    {
+      "ticker": "AGLT",
+      "side": "long",
+      "catalyst": "Morgan Stanley humanoid robotics focus; +19.87% to 16.17 (1.69x RVOL, $89.2M ADV, closed near 16.25 HOD), extending +2.78% AH to 16.62",
+      "setup": "momentum gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 16.66 (+3% gap line)",
+      "trigger": {
+        "price": 16.66,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Entries paused (book.json entryGate). Already +2.78% AH near +3% gap line; at ~$16.66 with ~1.5% stop (~$0.25), ~18 shares (~$300 notional) fits $926.56 cash and $4.63 (0.5%) risk. Prior close 16.17, Mon high 16.25, low 14.21."
+    },
+    {
+      "ticker": "ASTS",
+      "side": "long",
+      "catalyst": "Carrier joint venture named ASTS direct-to-device partner; +16.77% to 32.84 (4.30x RVOL, $418.3M ADV, HOD 35.46), AH 32.83 (-0.02%)",
+      "setup": "day-2 catalyst gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 33.83 (+3% gap line)",
+      "trigger": {
+        "price": 33.83,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Entries paused (book.json entryGate). Highest RVOL (4.30x) among liquid catalyst winners; at ~$33.83 with ~1.5% stop (~$0.51), ~9 shares (~$304 notional) fits $926.56 cash and $4.63 (0.5%) risk. Prior close 32.84, Mon high 35.46, low 31.78."
+    },
+    {
+      "ticker": "PAYX",
+      "side": "long",
+      "catalyst": "Q2 FY27 earnings before open on 2026-12-22 (EPS est $1.28); closed 107.44 (-2.16%, 1.66x RVOL, $326.3M ADV), AH 107.96 (+0.48%)",
+      "setup": "pre-market earnings gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 110.66 (+3% gap line)",
+      "trigger": {
+        "price": 110.66,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Entries paused (book.json entryGate). Guaranteed morning earnings catalyst; at ~$110.66 with ~1.5% stop (~$1.66), ~2 shares (~$221 notional) fits $926.56 cash and $4.63 (0.5%) risk. Prior close 107.44, Mon high 109.38, low 106.67."
+    },
+    {
+      "ticker": "VST",
+      "side": "long",
+      "catalyst": "Amazon 20-year 1,872 MW nuclear power deal; +6.46% to 148.89 (1.71x RVOL, $773.4M ADV, closed near 150.01 HOD), AH 148.74 (-0.10%)",
+      "setup": "day-2 nuclear-deal gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 153.36 (+3% gap line)",
+      "trigger": {
+        "price": 153.36,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; strong institutional catalyst, watch $150 breakout continuation. Prior close 148.89, Mon high 150.01, low 144.63."
+    },
+    {
+      "ticker": "ONDS",
+      "side": "long",
+      "catalyst": "$500M Army counter-drone contract (DZYNE unit); +10.15% to 5.16 (1.86x RVOL, $189.7M ADV, HOD 5.40), AH 5.15 (-0.29%); recent 424B7 filing noted",
+      "setup": "contract-momentum gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 5.31 (+3% gap line)",
+      "trigger": {
+        "price": 5.31,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; just crossed $5 threshold and has recent 424B7 resale filing (watch supply overhang). Prior close 5.16, Mon high 5.40, low 5.05."
+    },
+    {
+      "ticker": "RBLX",
+      "side": "long",
+      "catalyst": "Analyst note citing accelerating engagement; +8.60% to 78.03 (1.48x RVOL, $1.05B ADV, HOD 79.62), AH 77.62 (-0.53%)",
+      "setup": "day-2 analyst-catalyst gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 80.37 (+3% gap line)",
+      "trigger": {
+        "price": 80.37,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; clean $80 psychological level above Mon HOD 79.62. Prior close 78.03, Mon high 79.62, low 72.79."
+    },
+    {
+      "ticker": "RIVN",
+      "side": "long",
+      "catalyst": "Autonomy optimism rally; +10.22% to 13.86 (1.23x RVOL, $512.7M ADV, closed near 13.96 HOD), AH 13.83 (-0.25%)",
+      "setup": "day-2 momentum gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 14.28 (+3% gap line)",
+      "trigger": {
+        "price": 14.28,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; conditional on premarket extending +3% above Mon HOD 13.96. Prior close 13.86, Mon high 13.96, low 12.70."
+    },
+    {
+      "ticker": "XE",
+      "side": "long",
+      "catalyst": "Nuclear sympathy with Amazon/Vistra deal; +9.15% to 10.38 (2.67x RVOL, $96.7M ADV, HOD 11.32), AH 10.30 (-0.77%)",
+      "setup": "day-2 nuclear-theme gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 10.69 (+3% gap line)",
+      "trigger": {
+        "price": 10.69,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; high RVOL (2.67x) nuclear sympathy, Mon OR was wide (7.18%). Prior close 10.38, Mon high 11.32, low 9.99."
+    },
+    {
+      "ticker": "TECK",
+      "side": "short",
+      "catalyst": "USW Local 7619 labor talks impasse; -4.78% to 50.22 (2.12x RVOL, $127.4M ADV, closed near 49.91 LOD), AH 50.25 (+0.05%)",
+      "setup": "day-2 labor-catalyst gap-down short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 45.21 (above Rule 201 45.20) and 48.71 (-3% gap line)",
+      "trigger": {
+        "price": 45.21,
+        "price_max": 48.71,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 45.2
+      },
+      "notes": "Shadow short; Mon OR width was tight (1.09%, ORB-valid) and closed right on 49.91 LOD. Prior close 50.22, Mon high 51.09, low 49.91."
+    },
+    {
+      "ticker": "VKTX",
+      "side": "short",
+      "catalyst": "AbbVie signed competing Chinese obesity drug deal; -27.73% to 28.02 (2.83x RVOL, $187.8M ADV, closed near 27.82 LOD), AH 28.17 (+0.52%); Rule 201 SSR active all day 2026-12-22",
+      "setup": "day-2 competitive-shock gap-down short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 25.23 (above -10% line 25.22) and 27.18 (-3% gap line)",
+      "trigger": {
+        "price": 25.23,
+        "price_max": 27.18,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 25.22,
+        "rule201_prev_day_active": true
+      },
+      "notes": "Shadow short only; Rule 201 SSR active from Mon -27.7% drop (uptick fills only). Prior close 28.02, Mon high 32.56, low 27.82."
+    }
+  ]
+}
