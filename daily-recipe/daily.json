@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-21T21:02:52Z",
+ "fetchedAt": "2026-12-22T19:18:17Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -359,7 +359,7 @@
   },
   {
    "videoId": "DoAlt6-nI6U",
-   "title": "I Turned The Oldest Cookie In Italy Into a Cannoli",
+   "title": "You’ve Never Had a Cannoli Like This",
    "channel": "NOT ANOTHER COOKING SHOW",
    "handle": "notanothercookingshow",
    "published": "2026-12-16",
