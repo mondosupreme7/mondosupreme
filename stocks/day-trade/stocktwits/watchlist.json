@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-21",
+  "tickers": [
+    "AAPL",
+    "AGLT",
+    "AMZN",
+    "ASTS",
+    "AVGO",
+    "BRK.B",
+    "COCO",
+    "EQPT",
+    "GOOGL",
+    "IWM",
+    "JPM",
+    "KRMN",
+    "META",
+    "MSFT",
+    "NVDA",
+    "OKLO",
+    "ONDS",
+    "PAYX",
+    "QQQ",
+    "RBLX",
+    "RIVN",
+    "SPY",
+    "TECK",
+    "TSLA",
+    "TWST",
+    "VKTX",
+    "VST",
+    "XE",
+    "XLB",
+    "XLC",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLRE",
+    "XLU",
+    "XLV",
+    "XLY",
+    "XPEV"
+  ],
+  "sources": [
+    {
+      "name": "basket",
+      "found": true,
+      "count": 24
+    },
+    {
+      "name": "ideas",
+      "via": "github-api",
+      "ref": "day-trade-ideas",
+      "path": "stocks/day-trade/ideas/2026-12-22.json",
+      "found": true,
+      "count": 10
+    },
+    {
+      "name": "engine",
+      "path": "stocks/day-trade/engine/watchlist.json",
+      "found": true,
+      "count": 3
+    },
+    {
+      "name": "archive",
+      "path": "paper-trading/watchlists/2026-12-21.json",
+      "found": true,
+      "count": 3
+    },
+    {
+      "name": "cli",
+      "count": 0
+    },
+    {
+      "name": "env",
+      "count": 0
+    }
+  ]
+}
