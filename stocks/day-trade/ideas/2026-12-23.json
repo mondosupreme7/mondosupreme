@@ -1,0 +1,278 @@
+{
+  "session": "2026-12-23",
+  "candidates": [
+    {
+      "ticker": "KBH",
+      "side": "short",
+      "catalyst": "Q4 FY26 earnings miss after close (EPS $1.07 vs $1.20 est, 8-K 2026-12-22); closed 38.68 (+2.59%, 1.91x RVOL, $64M ADV), AH 37.24 (-3.71%, touched 36.33 / -6.1%)",
+      "setup": "earnings gap-down short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 34.82 (above Rule 201) and 37.52 (-3% gap line)",
+      "trigger": {
+        "price": 34.82,
+        "price_max": 37.52,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 34.81
+      },
+      "notes": "Top pick #1; only verified PM earnings gap-down already past -3% AH. Requires SPY < VWAP per book rules. Prior close 38.68, Tue high 38.85, low 37.38. Entries paused; paper risk $4.63 (0.5% of $926.56)."
+    },
+    {
+      "ticker": "MSTR",
+      "side": "long",
+      "catalyst": "Bitcoin after-hours rally + RTH breakout; closed 61.51 (+6.08%, near 61.76 HOD, 1.19x RVOL, $2.15B ADV), AH 62.72 (+1.98%)",
+      "setup": "crypto-beta gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 63.36 (+3% gap line)",
+      "trigger": {
+        "price": 63.36,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Top pick #2; already +1.98% AH toward +3% gap line with $2.15B ADV. Prior close 61.51, Tue high 61.76, low 57.11. Entries paused; paper risk $4.63 (0.5% of $926.56)."
+    },
+    {
+      "ticker": "MP",
+      "side": "long",
+      "catalyst": "Rare-earth surge as China vows payback for US chip controls; closed 40.85 (+14.01%, 4.68x RVOL, $300M ADV, HOD 42.44), AH 40.35 (-1.22%)",
+      "setup": "day-2 geopolitical-catalyst gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 42.08 (+3% gap line)",
+      "trigger": {
+        "price": 42.08,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": true,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Top pick #3; highest-RVOL liquid catalyst mover on Dec 22 (4.68x). Note Tue OR was 3.18% (>2.5% cap), so watch OR width at open. Prior close 40.85, Tue high 42.44, low 37.56. Entries paused; paper risk $4.63."
+    },
+    {
+      "ticker": "ASST",
+      "side": "long",
+      "catalyst": "Crypto/Bitcoin sympathy breakout; closed 10.81 (+14.95%, at 10.83 HOD, 1.14x RVOL, $136M ADV), AH 11.02 (+1.97%)",
+      "setup": "crypto-beta gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 11.13 (+3% gap line)",
+      "trigger": {
+        "price": 11.13,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; 8-K filed 2026-12-21, already +1.97% AH. Prior close 10.81, Tue high 10.83, low 9.38."
+    },
+    {
+      "ticker": "COIN",
+      "side": "long",
+      "catalyst": "Bitcoin after-hours rally; closed 97.08 (+0.26%, near 97.31 HOD, 0.78x RVOL, $944M ADV), AH 98.64 (+1.61%)",
+      "setup": "crypto-beta gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 99.99 (+3% gap line)",
+      "trigger": {
+        "price": 99.99,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; +3% line sits right at $100 psychological level. Prior close 97.08, Tue high 97.31, low 92.70."
+    },
+    {
+      "ticker": "HOOD",
+      "side": "long",
+      "catalyst": "Crypto/retail-flow sympathy AH rally; closed 75.31 (+0.35%, at 75.36 HOD, 0.73x RVOL, $1.43B ADV), AH 76.80 (+1.98%)",
+      "setup": "sympathy gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 77.57 (+3% gap line)",
+      "trigger": {
+        "price": 77.57,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; clean AH momentum (+1.98%) with $1.43B ADV. Prior close 75.31, Tue high 75.36, low 73.36."
+    },
+    {
+      "ticker": "AMRZ",
+      "side": "long",
+      "catalyst": "Activist investor Elliott reportedly highlights untapped value; closed 45.24 (+4.38%, 1.69x RVOL, $225M ADV, tight 1.24% Tue OR), AH 45.49 (+0.55%)",
+      "setup": "day-2 activist-catalyst gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 46.60 (+3% gap line)",
+      "trigger": {
+        "price": 46.6,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; tight 1.24% OR on Dec 22 makes it an attractive OR-width test if day-2 gap materializes. Prior close 45.24, Tue high 45.67, low 44.91."
+    },
+    {
+      "ticker": "USAR",
+      "side": "long",
+      "catalyst": "Rare-earth sympathy with MP on China chip-control retaliation; closed 5.56 (+6.94%, 2.30x RVOL, $148M ADV), AH 5.59 (+0.52%)",
+      "setup": "day-2 rare-earth sympathy gap-up long: ORB long (if OR <= 2.5%), else VWAP reclaim after 10:30; only if open >= 5.73 (+3% gap line)",
+      "trigger": {
+        "price": 5.73,
+        "condition": "open_at_or_above"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_above_sma20": true,
+        "spy_above_vwap": true,
+        "above_own_vwap": true
+      },
+      "notes": "Shadow candidate; note 424B5 prospectus filed 2026-12-14 (watch dilution/supply overhang near Tue HOD 5.94). Prior close 5.56, Tue high 5.94, low 5.19."
+    },
+    {
+      "ticker": "COHR",
+      "side": "short",
+      "catalyst": "AI optical / chip export-control bill selloff; closed 248.52 (-12.66%, 1.87x RVOL, $1.66B ADV), AH 249.51 (+0.40%)",
+      "setup": "day-2 breakdown short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 223.68 (above Rule 201) and 241.06 (-3% gap line)",
+      "trigger": {
+        "price": 223.68,
+        "price_max": 241.06,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 223.67
+      },
+      "notes": "Shadow candidate; requires SPY < VWAP per book rules. Tue OR was 3.86% (>2.5% cap). Prior close 248.52, Tue high 257.14, low 242.13."
+    },
+    {
+      "ticker": "CDNS",
+      "side": "short",
+      "catalyst": "EDA / chip-controls tech selloff, closed on LOD; closed 277.59 (-13.90%, 1.55x RVOL, $700M ADV), AH 279.35 (+0.63%)",
+      "setup": "day-2 breakdown short: ORB short (if OR <= 2.5%), else VWAP rejection after 10:30; only if open between 249.84 (above Rule 201) and 269.26 (-3% gap line)",
+      "trigger": {
+        "price": 249.84,
+        "price_max": 269.26,
+        "condition": "open_between"
+      },
+      "setup_rule": "orb_then_vwap",
+      "stop": null,
+      "target": null,
+      "target_r": 2,
+      "breakeven_at_r": 1,
+      "window": {
+        "start": "09:35",
+        "end": "15:55"
+      },
+      "pick": false,
+      "shares": null,
+      "filters": {
+        "spy_below_vwap": true,
+        "below_own_vwap": true,
+        "rule201_level": 249.83
+      },
+      "notes": "Shadow candidate; closed right on 276.85 LOD, requires SPY < VWAP per book rules. Prior close 277.59, Tue high 315.00, low 276.85."
+    }
+  ]
+}
