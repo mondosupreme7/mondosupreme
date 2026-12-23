@@ -145,6 +145,7 @@
         zoom: PRESETS[0].zoom
       };
       visitorPlace = false;
+      place.keepName = true;
     });
   }
   function save() {
@@ -1012,7 +1013,7 @@
     }).then(function (data) {
       var props = data.properties || {};
       var rel = props.relativeLocation && props.relativeLocation.properties;
-      if (rel && rel.city && place.id !== 'gps' && place.id !== 'us' && place.id !== 'caribbean' && place.id !== 'cococay') {
+      if (rel && rel.city && !place.keepName && place.id !== 'gps' && place.id !== 'us' && place.id !== 'caribbean' && place.id !== 'cococay') {
         place.name = rel.city + (rel.state ? ', ' + rel.state : '');
         paintPlace();
         if (placeSaved) save();
