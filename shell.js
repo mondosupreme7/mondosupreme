@@ -852,6 +852,8 @@
     document.body.classList.add(section);
   }
   function linkPrivacy() {
+    var year = document.getElementById('yr');
+    if (year && !year.textContent) year.textContent = String(new Date().getFullYear());
     var foot = document.querySelector('footer.site-footer .wrap');
     if (!foot) {
       var footer = document.createElement('footer');

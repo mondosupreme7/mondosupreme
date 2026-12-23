@@ -1,14 +1,14 @@
-/* App shell for the phone home screen. HTML is network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v1';
+/* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
+var CACHE = 'mondo-shell-v2';
 var SHELL = [
   '/',
   '/manifest.json',
   '/theme-boot.js?v=2',
   '/firebase-boot.js',
-  '/home.css?v=17',
+  '/home.css?v=18',
   '/home.js?v=17',
   '/shell.css?v=29',
-  '/shell.js?v=34',
+  '/shell.js?v=35',
   '/readable.css?v=28',
   '/recipes/styles.css?v=12',
   '/og.png',
@@ -45,14 +45,20 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   var accept = request.headers.get('accept') || '';
   var navigate = request.mode === 'navigate' || accept.indexOf('text/html') !== -1;
-  if (navigate) {
+  /* JSON feeds (stocks, paper) change often, so always try the network first. */
+  var json = /\.json$/i.test(url.pathname);
+  if (navigate || json) {
     event.respondWith(
       fetch(request).then(function (response) {
         var copy = response.clone();
         caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
         return response;
       }).catch(function () {
-        return caches.match(request).then(function (hit) { return hit || caches.match('/'); });
+        return caches.match(request).then(function (hit) {
+          if (hit || !json) return hit || caches.match('/');
+          /* Feeds are often fetched with a ?t= cache-buster; reuse the last saved copy offline. */
+          return caches.match(request, { ignoreSearch: true });
+        });
       })
     );
     return;
