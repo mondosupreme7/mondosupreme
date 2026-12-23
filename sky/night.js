@@ -1,9 +1,11 @@
-/* Tonight over Cocoa: sunset, the moon, and a bright pass of the space station. */
+/* Tonight's sky: sunset, the moon, and a bright pass of the space station. */
 (function () {
   'use strict';
-  var LAT = 28.3861;
-  var LON = -80.742;
-  var TZ = 'America/New_York';
+  var PLACE_KEY = 'mondosupreme.place.v1';
+  var LAT = null;
+  var LON = null;
+  var PLACE = '';
+  var TZ = 'UTC';
   var MU = 398600.4418;
   var RE = 6378.137;
   var J2 = 1.08262668e-3;
@@ -191,15 +193,51 @@
     var ms = new Date(node.time).getTime();
     return isNaN(ms) ? 0 : ms;
   }
+  function readPlace() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(PLACE_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return null;
+      var lat = Number(saved.lat);
+      var lon = Number(saved.lon);
+      var name = String(saved.name || '').trim();
+      if (!isFinite(lat) || !isFinite(lon)) return null;
+      return { name: name || 'your location', lat: lat, lon: lon };
+    } catch (e) { return null; }
+  }
+  function offsetStamp(seconds) {
+    var n = Number(seconds);
+    if (!isFinite(n)) n = 0;
+    var sign = n < 0 ? '-' : '+';
+    var abs = Math.abs(n);
+    var hh = String(Math.floor(abs / 3600));
+    var mm = String(Math.floor((abs % 3600) / 60));
+    if (hh.length < 2) hh = '0' + hh;
+    if (mm.length < 2) mm = '0' + mm;
+    return sign + hh + ':' + mm;
+  }
+  function applyPlace() {
+    var spot = readPlace();
+    if (!spot) return null;
+    LAT = spot.lat;
+    LON = spot.lon;
+    PLACE = spot.name;
+    return spot;
+  }
   function load() {
+    var spot = applyPlace();
+    if (!spot) return Promise.reject(new Error('place'));
     var meteo = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&daily=sunrise,sunset&forecast_days=2&timezone=America%2FNew_York';
-    var moonUrl = 'https://api.met.no/weatherapi/sunrise/3.0/moon?lat=' + LAT + '&lon=' + LON + '&date=' + etDate(new Date()) + '&offset=-05:00';
-    return Promise.all([
-      fetch(meteo).then(function (res) { if (!res.ok) throw new Error('sun'); return res.json(); }),
-      fetch(moonUrl).then(function (res) { if (!res.ok) throw new Error('moon'); return res.json(); }).catch(function () { return {}; }),
-      fetch('https://api.wheretheiss.at/v1/satellites/25544/tles').then(function (res) { if (!res.ok) throw new Error('tle'); return res.json(); })
-    ]).then(function (parts) {
+      '&daily=sunrise,sunset&forecast_days=2&timezone=auto';
+    return fetch(meteo).then(function (res) { if (!res.ok) throw new Error('sun'); return res.json(); }).then(function (forecast) {
+      if (forecast.timezone) TZ = forecast.timezone;
+      var moonUrl = 'https://api.met.no/weatherapi/sunrise/3.0/moon?lat=' + LAT + '&lon=' + LON +
+        '&date=' + etDate(new Date()) + '&offset=' + encodeURIComponent(offsetStamp(forecast.utc_offset_seconds));
+      return Promise.all([
+        Promise.resolve(forecast),
+        fetch(moonUrl).then(function (res) { if (!res.ok) throw new Error('moon'); return res.json(); }).catch(function () { return {}; }),
+        fetch('https://api.wheretheiss.at/v1/satellites/25544/tles').then(function (res) { if (!res.ok) throw new Error('tle'); return res.json(); })
+      ]);
+    }).then(function (parts) {
       var daily = parts[0].daily || {};
       var props = parts[1].properties || {};
       var now = Date.now();
@@ -277,6 +315,8 @@
     var tape = document.getElementById('skyTape');
     var passBox = document.getElementById('skyPass');
     if (!title) return;
+    var kicker = document.getElementById('skyPlace');
+    if (kicker) kicker.textContent = PLACE ? 'Tonight over ' + PLACE : "Tonight's sky";
     title.textContent = sky.pass ? 'ISS at ' + clock(sky.pass.peak) : 'No bright ISS pass';
     if (why) {
       if (sky.pass) {
@@ -285,7 +325,7 @@
       } else if (sky.dim) {
         why.textContent = 'It crosses ' + Math.round(sky.dim.maxEl) + '° up around ' + clock(sky.dim.peak) + ', but it is in Earth\'s shadow, so it will not shine.';
       } else {
-        why.textContent = 'The station does not make a bright pass over Cocoa before sunrise.';
+        why.textContent = 'The station does not make a bright pass here before sunrise.';
       }
     }
     if (tape) {
@@ -311,6 +351,19 @@
     if (!document.getElementById('skyTitle')) return;
     var year = document.getElementById('yr');
     if (year) year.textContent = String(new Date().getFullYear());
+    var kicker = document.getElementById('skyPlace');
+    var spot = applyPlace();
+    if (kicker) kicker.textContent = spot ? 'Tonight over ' + spot.name : "Tonight's sky";
+    if (!spot) {
+      var whyMissing = document.getElementById('skyWhy');
+      var freshMissing = document.getElementById('skyFresh');
+      if (whyMissing) whyMissing.textContent = 'Set your location on the home screen to see tonight’s sky.';
+      if (freshMissing) {
+        freshMissing.removeAttribute('aria-busy');
+        freshMissing.textContent = '';
+      }
+      return;
+    }
     load().then(paint).catch(function () {
       var why = document.getElementById('skyWhy');
       var fresh = document.getElementById('skyFresh');

@@ -188,6 +188,7 @@
       });
       needPlace('homeSun');
       needPlace('homeAir');
+      needPlace('homeSkyLine');
       setCoastRows(false);
       return null;
     });
@@ -209,18 +210,22 @@
   function setCoastRows(show) {
     var tide = $('homeTideRow');
     var ships = $('homeShips');
+    var beach = $('homeBeach');
     if (tide) tide.hidden = !show;
     if (ships) ships.hidden = !show;
+    if (beach) beach.hidden = !show;
   }
   function refreshLocalStats() {
     loadWeather();
     loadSun();
     loadAir();
+    loadSky();
     var show = nearPort();
     setCoastRows(show);
     if (show) {
       loadTides();
       loadShips();
+      loadBeach();
     }
   }
   function bindLocate() {
@@ -235,6 +240,7 @@
           fail('homeLine', 'Set your location.', function () { bindLocateRetry(); });
           needPlace('homeSun');
           needPlace('homeAir');
+          needPlace('homeSkyLine');
           setCoastRows(false);
         }
       }).then(function () {
@@ -492,7 +498,7 @@
     }).catch(function () { fail('homeShipLine', 'Sailings didn’t load.', loadShips); });
   }
   function loadBeach() {
-    text('homeBeachLine', 'Checking Cocoa Beach', 'feed-pending');
+    text('homeBeachLine', 'Checking the beach', 'feed-pending');
     if (!window.MONDO_BEACH) {
       fail('homeBeachLine', 'Beach call didn’t load.', loadBeach);
       return;
@@ -504,6 +510,7 @@
     }).catch(function () { fail('homeBeachLine', 'Beach call didn’t load.', loadBeach); });
   }
   function loadSky() {
+    if (!place) { needPlace('homeSkyLine'); return; }
     text('homeSkyLine', 'Checking the night', 'feed-pending');
     if (!window.MONDO_SKY) {
       fail('homeSkyLine', 'The sky didn’t load.', loadSky);
@@ -512,7 +519,7 @@
     window.MONDO_SKY.load().then(function (sky) {
       text('homeSkyLine', sky.line);
       var link = $('homeSky');
-      if (link) link.setAttribute('aria-label', 'Tonight’s sky. ' + sky.line);
+      if (link) link.setAttribute('aria-label', 'Tonight over ' + place.name + '. ' + sky.line);
     }).catch(function () { fail('homeSkyLine', 'The sky didn’t load.', loadSky); });
   }
   function loadTides() {
@@ -710,8 +717,6 @@
   loadPlace().then(function (found) { if (found) refreshLocalStats(); });
   loadLaunch();
   whenIdle(loadStock);
-  loadBeach();
-  loadSky();
   loadTropics();
   whenIdle(loadRecipe);
 })();
