@@ -291,6 +291,7 @@
     if (tools) tools.hidden = list.length === 0;
     paintTradeAlerts();
     renderResearch();
+    paintDesk();
   }
 
   function fillWhy(row) {
@@ -1426,6 +1427,142 @@
     node.textContent = text ? text.replace(/\s+$/, '') + ' ' + line : line;
     node.removeAttribute('hidden');
   }
+  function tapeStat(label, value, tone) {
+    var node = el('div', null, 'desk-stat' + (tone ? ' is-' + tone : ''));
+    node.appendChild(el('span', label, 'desk-stat-label'));
+    node.appendChild(el('strong', value, 'desk-stat-value'));
+    return node;
+  }
+  function marketLine() {
+    if (!market || typeof market.vsSma200 !== 'number') return '';
+    var pct = Math.abs(market.vsSma200).toFixed(1).replace(/\.0$/, '');
+    var symbol = market.symbol || 'SPY';
+    if (market.vsSma200 < 0) return 'No new trades: ' + symbol + ' is ' + pct + '% under its 200-day.';
+    if (market.vsSma200 > 0) return symbol + ' is ' + pct + '% above its 200-day.';
+    return symbol + ' is even with its 200-day.';
+  }
+  function toneOf(value) {
+    if (typeof value !== 'number' || !isFinite(value) || value === 0) return '';
+    return value < 0 ? 'down' : 'up';
+  }
+  function missLine(row) {
+    if (row.above200 !== true) return 'Under the 200-day';
+    if (row.shock || shockFromSeries(row)) return 'Shock bar';
+    if (earningsSoon(row)) return 'Earnings inside 7 days';
+    if (typeof row.avgDollarVolume === 'number' && row.avgDollarVolume < PROMOTED_DOLLAR) return 'Under $20M a day';
+    if (typeof row.rewardRisk === 'number' && row.rewardRisk < 2) return 'Under 2:1';
+    if (typeof row.swingScore === 'number' && row.swingScore < MIN_SWING) return 'Score under ' + MIN_SWING;
+    if (typeof row.vsSma200 === 'number' && row.vsSma200 < MIN_CUSHION) return 'Too close to the 200-day';
+    if (typeof row.drop21 === 'number' && row.drop21 <= MAX_PULLBACK) return 'Pullback deeper than 15%';
+    if (regimeBlocksOfficial()) return 'Market gate is closed';
+    return 'Did not clear the gates';
+  }
+  function nearNames() {
+    return researchPool().filter(function (row) { return !shockFromSeries(row); }).sort(function (a, b) {
+      var trend = (b.above200 === true ? 1 : 0) - (a.above200 === true ? 1 : 0);
+      if (trend) return trend;
+      var score = (b.swingScore || 0) - (a.swingScore || 0);
+      if (score) return score;
+      return a.symbol.localeCompare(b.symbol);
+    }).slice(0, LIST_CAP);
+  }
+  function nameCard(row, extra) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'name-card';
+    var top = document.createElement('span');
+    top.className = 'name-card-top';
+    top.appendChild(el('span', row.symbol, 'name-card-symbol'));
+    top.appendChild(el('span', row.price == null ? '—' : money(row.price), 'name-card-px'));
+    if (typeof row.dayChange === 'number') {
+      var change = el('span', dayText(row.dayChange), 'name-card-chg');
+      if (row.dayChange < 0) change.classList.add('num-down');
+      else if (row.dayChange > 0) change.classList.add('num-up');
+      top.appendChild(change);
+    }
+    button.appendChild(top);
+    var bits = [];
+    var company = shortSwingName(row.name);
+    if (company) bits.push(company);
+    if (typeof row.rsi === 'number') bits.push('RSI ' + row.rsi.toFixed(1));
+    if (extra) bits.push(extra);
+    button.appendChild(el('span', bits.join(' · '), 'name-card-sub'));
+    button.addEventListener('click', function () { openDetail(row.symbol, true); });
+    return button;
+  }
+  function paintNear() {
+    var board = document.getElementById('nearBoard');
+    var host = document.getElementById('nearRows');
+    if (!board || !host) return;
+    var swing = visibleRows();
+    if (swing.length || !rows.length) {
+      board.hidden = true;
+      host.replaceChildren();
+      return;
+    }
+    var list = nearNames();
+    board.hidden = !list.length;
+    var frag = document.createDocumentFragment();
+    list.forEach(function (row) {
+      var extra = missLine(row);
+      if (typeof row.swingScore === 'number') extra += ' · score ' + row.swingScore;
+      frag.appendChild(nameCard(row, extra));
+    });
+    host.replaceChildren(frag);
+  }
+  function paintSwingBoard() {
+    var host = document.getElementById('swingBoard');
+    if (!host) return;
+    var list = visibleRows();
+    host.hidden = !list.length;
+    var frag = document.createDocumentFragment();
+    list.forEach(function (row) {
+      var bits = [];
+      if (typeof row.vsSma200 === 'number') bits.push(dayText(row.vsSma200) + ' vs 200-day');
+      if (typeof row.rewardRisk === 'number') bits.push(row.rewardRisk.toFixed(1).replace(/\.0$/, '') + ':1');
+      frag.appendChild(nameCard(row, bits.join(' · ')));
+    });
+    host.replaceChildren(frag);
+  }
+  function paintDesk() {
+    var why = document.getElementById('deskWhy');
+    var tape = document.getElementById('deskTape');
+    var regime = document.getElementById('paperRegime');
+    var list = [];
+    try { list = visibleRows(); } catch (err) { list = []; }
+    if (why) {
+      if (!rows.length) why.textContent = 'The screener snapshot has not been fetched yet.';
+      else if (list.length === 1) why.textContent = 'One name cleared the swing rules.';
+      else if (list.length) why.textContent = list.length + ' names cleared the swing rules.';
+      else {
+        var cleaned = regime && regime.textContent
+          ? regime.textContent
+            .replace(/This pass does not name a top stock to watch\.?/g, '')
+            .replace(/No name passes the swing rules on this pass\.?/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+          : '';
+        why.textContent = cleaned || marketLine() || noPickLine();
+      }
+    }
+    if (tape) {
+      if (!market || typeof market.price !== 'number') {
+        tape.hidden = true;
+        tape.replaceChildren();
+      } else {
+        tape.hidden = false;
+        tape.replaceChildren(
+          tapeStat('SPY', money(market.price), ''),
+          tapeStat('vs 200-day', dayText(market.vsSma200), toneOf(market.vsSma200)),
+          tapeStat('vs 50-day', dayText(market.vsSma50), toneOf(market.vsSma50)),
+          tapeStat('Setups', list.length ? String(list.length) : 'None', '')
+        );
+      }
+    }
+    if (regime && why) regime.hidden = true;
+    paintNear();
+    paintSwingBoard();
+  }
   function paintSwing() {
     var card = document.getElementById('swingWatch');
     var button = document.getElementById('swingOpen');
@@ -1437,6 +1574,7 @@
       var swingSwot = document.getElementById('swingSwot');
       if (swingSwot) swingSwot.replaceChildren();
       foldNoPick();
+      paintDesk();
       return;
     }
     card.hidden = false;
@@ -1461,6 +1599,12 @@
     (row.swingSignals || []).slice(0, 3).forEach(function (label) {
       chips.appendChild(el('span', label, 'swing-chip'));
     });
+    var plan = document.getElementById('swingPlan');
+    if (plan) {
+      plan.textContent = typeof row.entryLow === 'number' && typeof row.stop === 'number' && typeof row.target === 'number'
+        ? 'Entry ' + money(row.entryLow) + ' · Stop ' + money(row.stop) + ' · Target ' + money(row.target)
+        : '';
+    }
     var summary = document.getElementById('swingVerdict');
     if (summary) {
       var text = verdict(row);
@@ -1474,6 +1618,7 @@
     if (swingSwot && window.MONDO_SWOT) {
       window.MONDO_SWOT.mount(swingSwot, row.symbol, { stateKey: 'swing:' + row.symbol });
     }
+    paintDesk();
   }
 
   function loadSnapshot() {
