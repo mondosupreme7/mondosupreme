@@ -29,6 +29,8 @@
 ## Code rules
 
 - [ ] Cache-version `?v=` bumped on every page that loads a changed CSS/JS file
+- [ ] Ran `python3 ops/check_asset_versions.py`
+- [ ] Checked any third-party API redirects against CSP connect-src in WebKit
 - [ ] `/cruises/` left on its pinned versions
 - [ ] No new `dvh`, `svh`, `lvh`, `visualViewport`, or scroll/resize listeners on content pages
 - [ ] Toasts use `window.mondoToast`
