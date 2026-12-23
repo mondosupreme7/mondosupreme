@@ -658,3 +658,45 @@ html[data-theme="retro"] .quote-score{border-radius:0}
 .stocks-tabs a.stocks-tab{
   flex:0 1 auto;height:auto;max-height:none;min-height:44px;white-space:nowrap
 }
+.desk{margin:0 0 4px}
+.desk-kicker{margin:0;font:600 12px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted,#64748b)}
+.desk .setup-title{margin:2px 0 6px;font-size:32px;letter-spacing:-.03em;line-height:1.05}
+.desk-why{margin:0 0 12px;font:600 17px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);text-wrap:pretty}
+.desk .paper-only{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--ink-muted,#64748b)}
+.desk .as-of{margin:0 0 8px}
+.desk-tape{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+.desk-stat{min-width:0;padding:10px 12px;border:1px solid var(--line,#cbd5e1);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#0f172a)}
+.desk-stat-label{display:block;font:600 11px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted,#64748b)}
+.desk-stat-value{display:block;margin-top:3px;font:700 20px/1.15 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)}
+.desk-stat.is-down .desk-stat-value{color:var(--stk-loss,#991b1b)}
+.desk-stat.is-up .desk-stat-value{color:var(--stk-gain,#166534)}
+.swing-plan{font:650 15px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);font-variant-numeric:tabular-nums lining-nums}
+.swing-plan:empty{display:none}
+.near-board{margin:4px 0 12px}
+.near-board h2{margin:0 0 4px;font:650 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.near-note{margin:0 0 8px;font:600 13px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#475569)}
+.name-board{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.name-board[hidden],.near-board[hidden]{display:none}
+button.name-card{
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;min-height:72px;margin:0;padding:12px 14px;
+  border:1px solid var(--line,#cbd5e1) !important;border-radius:16px;background:var(--surface,#fff) !important;color:var(--ink,#0f172a) !important;
+  box-shadow:none !important;text-align:left;cursor:pointer
+}
+.name-card-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.name-card-symbol{font:700 18px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.name-card-px,.name-card-chg{font:650 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)}
+.name-card-chg{margin-left:auto}
+.name-card-sub{font:600 13px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#475569);text-wrap:pretty}
+.grid-card{margin:0 0 12px;background:var(--surface,#fff);color:var(--ink,#0f172a);border:1px solid var(--line,#cbd5e1);border-radius:16px;padding:0 12px 10px}
+.grid-card:not([open]){padding-bottom:0}
+.grid-card summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:8px 12px;font:650 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.grid-card summary::-webkit-details-marker{display:none}
+.grid-card summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.grid-card[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+html[data-theme="dark"] .desk-stat,
+html[data-theme="harbor"] .desk-stat,
+html[data-theme="dark"] button.name-card,
+html[data-theme="harbor"] button.name-card{background:var(--surface,#1e293b) !important}
+html[data-theme="retro"] .desk-stat,
+html[data-theme="retro"] button.name-card,
+html[data-theme="retro"] .grid-card{border-radius:0}

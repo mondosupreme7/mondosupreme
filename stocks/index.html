@@ -17,17 +17,17 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Stocks — Mondosupreme</title>
+<title>Swing screen — Mondosupreme</title>
 <meta name="description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
 <link rel="canonical" href="https://mondosupreme.com/stocks/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mondosupreme">
-<meta property="og:title" content="Stocks — Mondosupreme">
+<meta property="og:title" content="Swing screen — Mondosupreme">
 <meta property="og:description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
 <meta property="og:url" content="https://mondosupreme.com/stocks/">
 <meta property="og:image" content="https://mondosupreme.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stocks — Mondosupreme">
+<meta name="twitter:title" content="Swing screen — Mondosupreme">
 <meta name="twitter:description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
 <meta name="twitter:image" content="https://mondosupreme.com/og.png">
 
@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/retro.css?v=7">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=29">
-<link rel="stylesheet" href="stocks.css?v=31">
+<link rel="stylesheet" href="stocks.css?v=32">
 <link rel="stylesheet" href="/readable.css?v=28">
 <link rel="stylesheet" href="paper/paper.css?v=24">
 <link rel="stylesheet" href="swot.css?v=4">
@@ -51,15 +51,18 @@
 <main class="wrap">
  <div class="quote-layout">
  <div class="quote-main">
- <p class="paper-only">Paper / simulated. Not real money. Informational only, not financial advice.</p>
- <p class="paper-regime" id="paperRegime">No new trades: SPY is 0.3% under its 200-day.</p>
- <p id="swingGateChip" class="as-of" hidden></p>
- <section class="stretch-goal stretch-line" id="stretchGoal" aria-labelledby="stretchGoalTitle">
-  <p id="stretchGoalTitle" class="stretch-line-text">Stretch goal: $1,000,000, starts at first trade. Very unlikely, not a forecast.</p>
+ <section class="desk" aria-labelledby="setupTitle">
+  <p class="desk-kicker">Paper only · not financial advice</p>
+  <h1 class="setup-title" id="setupTitle">Swing screen</h1>
+  <p id="deskWhy" class="desk-why">Loading the screener…</p>
+  <div id="deskTape" class="desk-tape" hidden></div>
+  <p id="swingGateChip" class="as-of" hidden></p>
+  <p class="paper-only">Paper / simulated. Not real money. Informational only, not financial advice.</p>
+  <p class="paper-regime" id="paperRegime" hidden>No new trades: SPY is under its 200-day.</p>
  </section>
  <p id="fresh" class="as-of" aria-busy="true">Loading the screener…</p>
  <section id="swingWatch" class="swing-watch" hidden>
-  <h2>Top stock to watch</h2>
+  <h2>The setup</h2>
   <button type="button" id="swingOpen" class="swing-card">
    <span class="swing-line">
     <span id="swingSymbol" class="swing-symbol"></span>
@@ -67,42 +70,54 @@
     <span id="swingChange" class="swing-change"></span>
     <span id="swingScore" class="swing-score"></span>
    </span>
+   <span id="swingPlan" class="swing-plan"></span>
    <span id="swingChips" class="swing-chips"></span>
    <span id="swingVerdict" class="swing-verdict"></span>
   </button>
   <div id="swingSwot" class="swot-slot"></div>
  </section>
- <div class="quote-tools">
-  <label>Sort
-   <select id="sort" aria-label="Sort the swing screen">
-    <option value="rank" selected>Swing score</option>
-    <option value="ticker">Ticker (A–Z)</option>
-   </select>
-  </label>
- </div>
- <h1 class="setup-title" id="setupTitle">Swing screen</h1>
- <p id="count" class="quote-count"></p>
+ <section id="nearBoard" class="near-board" hidden>
+  <h2>Closest names</h2>
+  <p class="near-note">Research only. None of these cleared the swing rules, and none is a trade.</p>
+  <div id="nearRows" class="name-board"></div>
+ </section>
+ <div id="swingBoard" class="name-board" hidden></div>
  <p id="tradeAlerts" class="trade-alerts" hidden></p>
- <div class="quote-scroll">
-  <table class="quote-table">
-   <caption>Swing setups from the screener. Informational only, not financial advice. The wider oversold list is research, not a set of swing candidates.</caption>
-   <thead>
-    <tr>
-     <th scope="col">Ticker</th>
-     <th scope="col">Last</th>
-     <th scope="col">RSI-14</th>
-     <th scope="col">Lower BB</th>
-     <th scope="col">vs 200d</th>
-     <th scope="col">5-Day</th>
-     <th scope="col">1-Month</th>
-     <th scope="col">52-Wk</th>
-     <th scope="col">Rank</th>
-    </tr>
-   </thead>
-   <tbody id="rows"></tbody>
-  </table>
- </div>
- <p id="empty" class="empty" hidden>No stocks in this snapshot.</p>
+ <details class="grid-card" id="gridCard">
+  <summary>Score grid</summary>
+  <div class="quote-tools">
+   <label>Sort
+    <select id="sort" aria-label="Sort the swing screen">
+     <option value="rank" selected>Swing score</option>
+     <option value="ticker">Ticker (A–Z)</option>
+    </select>
+   </label>
+  </div>
+  <p id="count" class="quote-count"></p>
+  <div class="quote-scroll">
+   <table class="quote-table">
+    <caption>Swing setups from the screener. Informational only, not financial advice. The wider oversold list is research, not a set of swing candidates.</caption>
+    <thead>
+     <tr>
+      <th scope="col">Ticker</th>
+      <th scope="col">Last</th>
+      <th scope="col">RSI-14</th>
+      <th scope="col">Lower BB</th>
+      <th scope="col">vs 200d</th>
+      <th scope="col">5-Day</th>
+      <th scope="col">1-Month</th>
+      <th scope="col">52-Wk</th>
+      <th scope="col">Rank</th>
+     </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <p id="empty" class="empty" hidden>No stocks in this snapshot.</p>
+ </details>
+ <section class="stretch-goal stretch-line" id="stretchGoal" aria-labelledby="stretchGoalTitle">
+  <p id="stretchGoalTitle" class="stretch-line-text">Stretch goal: $1,000,000, starts at first trade. Very unlikely, not a forecast.</p>
+ </section>
  <details class="rules-card" id="swingRules">
   <summary>Swing rules (12)</summary>
   <ol class="rules-list">
@@ -202,7 +217,7 @@
 <script src="/board/vendor/firebase/firebase-database-compat.js"></script>
 <script src="/board/config.js"></script>
 <script src="swot.js?v=4"></script>
-<script src="stocks.js?v=35"></script>
+<script src="stocks.js?v=36"></script>
 <script src="paper/paper.js?v=25"></script>
 <div id="toast" popover="manual" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js"></script>
