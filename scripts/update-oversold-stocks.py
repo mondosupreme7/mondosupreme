@@ -2062,6 +2062,9 @@ def fetch_chart(symbol, gate, opener):
 
 def scan_once(symbols, gap):
     _prefetch_daily(symbols, "2y")
+    import daily_bar_fill
+
+    daily_bar_fill.prefetch_sip_daily(symbols, eastern_now())
     gate = Gate(gap)
     local = threading.local()
     rows = []
@@ -3255,6 +3258,9 @@ def evaluate_picks(bars_by_symbol, document=None, save=True):
 
 def pull_bars(symbols, span, min_bars, allow_etf=False, price_only=False):
     _prefetch_daily(symbols, span)
+    import daily_bar_fill
+
+    daily_bar_fill.prefetch_sip_daily(symbols, eastern_now())
     gate = Gate(CHART_GAP)
     local = threading.local()
     found = {}
@@ -3443,10 +3449,15 @@ QUOTE_FIELDS = (
 
 
 def refuse_publish(reason):
+    import daily_bar_fill
     import data_freshness
 
     print("Scan published nothing new: " + reason, flush=True)
-    data_freshness.mark_stale(OUT_PATH, reason)
+    extra = None
+    diagnostics = daily_bar_fill.fill_diagnostics()
+    if diagnostics.get("missed"):
+        extra = {"staleFill": diagnostics}
+    data_freshness.mark_stale(OUT_PATH, reason, extra=extra)
     return 1
 
 

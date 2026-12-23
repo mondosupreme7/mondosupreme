@@ -5,19 +5,22 @@ Yahoo's daily chart sometimes omits the latest completed NYSE session even
 though that session's 1-minute bars are already published. This module appends
 that session only when a real source has it:
 
-1. Alpaca SIP daily bars, when ALPACA_API_KEY_ID and ALPACA_API_SECRET_KEY
-   are set. Missing keys skip this step quietly.
+1. Alpaca SIP daily bars, batched across symbols, when ALPACA_API_KEY_ID and
+   ALPACA_API_SECRET_KEY are set. Missing keys skip this step quietly.
 2. Yahoo 1-minute bars aggregated over the regular session (09:30 to 16:00
    Eastern, or 13:00 on an early close).
 
 Nothing is forward-filled or guessed. If neither source has a usable bar for
 the missing session, the original series is returned and the freshness gate
-still fails closed.
+still fails closed. A miss logs one diagnosable line per ticker. Key values
+are never written to logs or to the stale snapshot.
 """
 
 from __future__ import annotations
 
 import json
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -37,6 +40,31 @@ MAX_FILL_SESSIONS = 5
 MIN_COVERAGE = 0.80
 OPEN_GRACE = timedelta(minutes=10)
 CLOSE_GRACE = timedelta(minutes=5)
+SIP_BUDGET_SECONDS = 90
+MINUTE_BUDGET_SECONDS = 60
+DIAG_SAMPLE_CAP = 20
+
+_lock = threading.Lock()
+_sip_cache = {}
+_sip_attempted = set()
+_sip_batch = {}
+_misses = []
+_sip_deadline = None
+_minute_deadline = None
+_minute_started = None
+
+
+def reset_fill_state():
+    """Drop cached SIP bars, budgets, and miss diagnostics. Tests call this."""
+    global _sip_deadline, _minute_deadline, _minute_started
+    with _lock:
+        _sip_cache.clear()
+        _sip_attempted.clear()
+        _sip_batch.clear()
+        _misses.clear()
+        _sip_deadline = None
+        _minute_deadline = None
+        _minute_started = None
 
 
 def _moment(now):
@@ -234,17 +262,66 @@ def _yahoo_minute_url(symbol):
     )
 
 
+def _redact(text):
+    try:
+        import alpaca_data
+
+        return alpaca_data.redact(text)
+    except Exception:
+        return str(text)
+
+
+def _latest_day(bars, day_of):
+    latest = None
+    for bar in bars or []:
+        day = day_of(bar)
+        if day is None:
+            continue
+        if latest is None or day > latest:
+            latest = day
+    return latest.isoformat() if latest else None
+
+
+def _error_status(error):
+    if isinstance(error, urllib.error.HTTPError):
+        return "HTTP " + str(int(getattr(error, "code", 0) or 0))
+    if isinstance(error, TimeoutError):
+        return "timeout"
+    text = _redact(str(error)).splitlines()[0][:120]
+    lowered = text.lower()
+    if "timed out" in lowered or "timeout" in lowered:
+        return "timeout"
+    if text.startswith("HTTP "):
+        return text.split(":", 1)[0][:40]
+    if text.startswith("429") or text.startswith("HTTP 5"):
+        return text[:40]
+    return text or type(error).__name__
+
+
 def fetch_yahoo_minutes(symbol, opener=None):
+    bars, _info = fetch_yahoo_minutes_result(symbol, opener=opener)
+    return bars
+
+
+def fetch_yahoo_minutes_result(symbol, opener=None):
     opener = opener or urllib.request.build_opener()
     request = urllib.request.Request(
         _yahoo_minute_url(symbol),
         headers={"User-Agent": UA, "Accept": "application/json"},
     )
-    with opener.open(request, timeout=30) as response:
-        payload = json.loads(response.read())
+    try:
+        with opener.open(request, timeout=30) as response:
+            payload = json.loads(response.read())
+            status = "HTTP " + str(getattr(response, "status", 200) or 200)
+    except Exception as error:
+        return [], {
+            "status": _error_status(error),
+            "bars": 0,
+            "latest": None,
+        }
     result = ((payload.get("chart") or {}).get("result") or [None])[0]
     if not isinstance(result, dict):
-        return []
+        return [], {"status": status, "bars": 0, "latest": None}
     timestamps = result.get("timestamp") or []
     quote = ((result.get("indicators") or {}).get("quote") or [{}])[0]
     bars = []
@@ -267,19 +344,154 @@ def fetch_yahoo_minutes(symbol, opener=None):
             "close": close,
             "volume": 0 if volume is None else volume,
         })
-    return bars
+    return bars, {
+        "status": status,
+        "bars": len(bars),
+        "latest": _latest_day(bars, lambda bar: datetime.fromtimestamp(bar["time"], EASTERN).date()),
+    }
+
+
+def _session_window(day):
+    start = datetime(day.year, day.month, day.day, tzinfo=EASTERN).astimezone(timezone.utc)
+    return start, start + timedelta(days=2)
 
 
 def fetch_alpaca_sip_daily(symbol, day, opener=None, pause=None, rng=None):
+    rows, _info = fetch_alpaca_sip_result(symbol, day, opener=opener, pause=pause, rng=rng)
+    return rows
+
+
+def fetch_alpaca_sip_result(symbol, day, opener=None, pause=None, rng=None):
     import alpaca_data
 
     if not alpaca_data.configured():
-        return []
-    start = datetime(day.year, day.month, day.day, tzinfo=EASTERN).astimezone(timezone.utc)
-    end = start + timedelta(days=2)
-    return alpaca_data.sip_daily_bars(
-        symbol, start, end, opener=opener, pause=pause, rng=rng
-    )
+        return [], {
+            "status": "creds missing",
+            "credsMissing": True,
+            "bars": 0,
+            "latest": None,
+        }
+    start, end = _session_window(day)
+    try:
+        rows = alpaca_data.sip_daily_bars(
+            symbol, start, end, opener=opener, pause=pause, rng=rng
+        )
+    except Exception as error:
+        return [], {
+            "status": _error_status(error),
+            "bars": 0,
+            "latest": None,
+        }
+    return rows, {
+        "status": "ok",
+        "bars": len(rows),
+        "latest": _latest_day(rows, _session_day_of_alpaca),
+    }
+
+
+def prefetch_sip_daily(symbols, now=None, budget_seconds=SIP_BUDGET_SECONDS, opener=None, pause=None, rng=None):
+    """One batched SIP daily read for the expected session. Stops at the time budget."""
+    global _sip_deadline
+    import alpaca_data
+
+    expected = freshness.expected_stock_session(_moment(now))
+    wanted = []
+    for symbol in symbols or []:
+        if symbol and symbol not in wanted:
+            wanted.append(symbol)
+    deadline = time.monotonic() + max(0, float(budget_seconds))
+    with _lock:
+        _sip_deadline = deadline
+        _sip_batch[expected.isoformat()] = {
+            "status": "pending",
+            "symbols": len(wanted),
+        }
+    if not wanted:
+        return
+    if not alpaca_data.configured():
+        with _lock:
+            _sip_batch[expected.isoformat()] = {
+                "status": "creds missing",
+                "credsMissing": True,
+                "symbols": len(wanted),
+            }
+            for symbol in wanted:
+                _sip_attempted.add((expected.isoformat(), symbol))
+                _sip_cache[(expected.isoformat(), symbol)] = []
+        return
+    start, end = _session_window(expected)
+    try:
+        found = alpaca_data.sip_daily_bars_multi(
+            wanted, start, end, opener=opener, pause=pause, rng=rng, deadline=deadline
+        )
+        status = "ok"
+        error = None
+    except Exception as caught:
+        found = {}
+        status = _error_status(caught)
+        error = status
+    timed_out = time.monotonic() >= deadline
+    with _lock:
+        _sip_batch[expected.isoformat()] = {
+            "status": "timeout" if timed_out and status == "ok" else status,
+            "symbols": len(wanted),
+            "returned": len(found),
+            "error": error,
+        }
+        for symbol in wanted:
+            key = (expected.isoformat(), symbol)
+            _sip_attempted.add(key)
+            if symbol in found:
+                _sip_cache[key] = list(found.get(symbol) or [])
+            elif timed_out:
+                _sip_cache[key] = None
+            else:
+                _sip_cache[key] = []
+
+
+def _cached_sip(symbol, day):
+    key = (day.isoformat(), symbol)
+    with _lock:
+        if key not in _sip_attempted:
+            return False, None, None
+        rows = _sip_cache.get(key)
+        batch = dict(_sip_batch.get(day.isoformat()) or {})
+    if rows is None:
+        return True, [], {
+            "status": "timeout",
+            "bars": 0,
+            "latest": None,
+        }
+    info = {
+        "status": batch.get("status") or "ok",
+        "bars": len(rows or []),
+        "latest": _latest_day(rows, _session_day_of_alpaca),
+    }
+    if batch.get("credsMissing"):
+        info["status"] = "creds missing"
+        info["credsMissing"] = True
+    return True, list(rows or []), info
+
+
+def _minute_budget_open():
+    global _minute_deadline, _minute_started
+    with _lock:
+        if _minute_started is None:
+            _minute_started = time.monotonic()
+            _minute_deadline = _minute_started + MINUTE_BUDGET_SECONDS
+        return time.monotonic() < _minute_deadline
+
+
+def _source_clause(name, info):
+    info = info or {}
+    parts = [name]
+    if info.get("credsMissing"):
+        parts.append("creds missing")
+    else:
+        parts.append(str(info.get("status") or "not tried"))
+    parts.append("bars=" + str(info.get("bars") or 0))
+    parts.append("latest=" + str(info.get("latest") or "none"))
+    return " ".join(parts)
 
 
 def _log_fill(day, symbol, source):
@@ -287,6 +499,55 @@ def _log_fill(day, symbol, source):
         "daily bar " + day.isoformat() + " " + symbol + " filled from " + source,
         flush=True,
     )
+
+
+def _log_miss(day, symbol, sip_info, minute_info):
+    line = (
+        "daily bar " + day.isoformat() + " " + symbol + " unfilled: "
+        + _source_clause("alpaca-sip", sip_info)
+        + "; "
+        + _source_clause("yahoo-1m", minute_info)
+    )
+    print(_redact(line), flush=True)
+    record = {
+        "symbol": symbol,
+        "day": day.isoformat(),
+        "alpacaSip": {
+            "status": (sip_info or {}).get("status"),
+            "credsMissing": bool((sip_info or {}).get("credsMissing")),
+            "bars": (sip_info or {}).get("bars") or 0,
+            "latest": (sip_info or {}).get("latest"),
+        },
+        "yahoo1m": {
+            "status": (minute_info or {}).get("status"),
+            "bars": (minute_info or {}).get("bars") or 0,
+            "latest": (minute_info or {}).get("latest"),
+        },
+    }
+    with _lock:
+        _misses.append(record)
+
+
+def fill_diagnostics():
+    """Capped miss summary for the stale snapshot. Never includes key values."""
+    with _lock:
+        samples = [_redact_record(item) for item in _misses[:DIAG_SAMPLE_CAP]]
+        missed = len(_misses)
+        batch = {day: dict(info) for day, info in _sip_batch.items()}
+    return {
+        "missed": missed,
+        "sampleCap": DIAG_SAMPLE_CAP,
+        "sipBatch": batch,
+        "samples": samples,
+    }
+
+
+def _redact_record(item):
+    text = _redact(json.dumps(item, sort_keys=True))
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return {"symbol": item.get("symbol"), "day": item.get("day"), "status": "redacted"}
 
 
 def fill_missing_daily_bars(
@@ -305,32 +566,64 @@ def fill_missing_daily_bars(
     if not missing:
         return series
     minute_bars = None
+    minute_info = None
     for day in missing:
         filled = None
         source = None
+        sip_info = {"status": "not tried", "bars": 0, "latest": None}
         try:
             if alpaca_fetch is not None:
-                alpaca_rows = alpaca_fetch(symbol, day)
+                alpaca_rows = alpaca_fetch(symbol, day) or []
+                sip_info = {
+                    "status": "ok",
+                    "bars": len(alpaca_rows),
+                    "latest": _latest_day(alpaca_rows, _session_day_of_alpaca),
+                }
             else:
-                alpaca_rows = fetch_alpaca_sip_daily(symbol, day, opener=alpaca_opener)
+                cached, alpaca_rows, sip_info = _cached_sip(symbol, day)
+                if not cached:
+                    alpaca_rows, sip_info = fetch_alpaca_sip_result(
+                        symbol, day, opener=alpaca_opener
+                    )
             filled = alpaca_bar_for_session(alpaca_rows, day)
             if filled:
                 source = "alpaca-sip"
-        except Exception:
+        except Exception as error:
+            sip_info = {"status": _error_status(error), "bars": 0, "latest": None}
             filled = None
         if filled is None:
-            try:
-                if minute_bars is None:
-                    if yahoo_minute_fetch is not None:
-                        minute_bars = yahoo_minute_fetch(symbol)
-                    else:
-                        minute_bars = fetch_yahoo_minutes(symbol, opener=yahoo_opener)
-                filled = aggregate_session_bar(minute_bars, day)
-                if filled:
-                    source = "yahoo-1m"
-            except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, TypeError, ValueError, KeyError):
-                filled = None
+            if yahoo_minute_fetch is None and not _minute_budget_open():
+                minute_info = {"status": "timeout", "bars": 0, "latest": None}
+            else:
+                try:
+                    if minute_bars is None:
+                        if yahoo_minute_fetch is not None:
+                            minute_bars = yahoo_minute_fetch(symbol) or []
+                            minute_info = {
+                                "status": "ok",
+                                "bars": len(minute_bars),
+                                "latest": _latest_day(
+                                    minute_bars,
+                                    lambda bar: (
+                                        _minute_moment(bar).date() if _minute_moment(bar) else None
+                                    ),
+                                ),
+                            }
+                        else:
+                            minute_bars, minute_info = fetch_yahoo_minutes_result(
+                                symbol, opener=yahoo_opener
+                            )
+                    filled = aggregate_session_bar(minute_bars, day)
+                    if filled:
+                        source = "yahoo-1m"
+                    elif minute_bars and minute_info and minute_info.get("status") == "ok":
+                        minute_info = dict(minute_info)
+                        minute_info["status"] = "ok coverage incomplete"
+                except Exception as error:
+                    minute_info = {"status": _error_status(error), "bars": 0, "latest": None}
+                    filled = None
         if filled is None:
+            _log_miss(day, symbol, sip_info, minute_info or {"status": "not tried", "bars": 0, "latest": None})
             return [dict(bar) for bar in (bars or [])]
         series.append(filled)
         _log_fill(day, symbol, source)

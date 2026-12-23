@@ -823,19 +823,36 @@ def sip_daily_bars(symbol, start, end, opener=None, pause=None, rng=None):
     Callers use this only to fill a Yahoo daily session that never arrived.
     The IEX overlay path stays on feed=iex and still drops volume.
     """
-    if not configured():
-        return []
+    found = sip_daily_bars_multi([symbol], start, end, opener=opener, pause=pause, rng=rng)
+    return list(found.get(symbol) or [])
+
+
+def sip_daily_bars_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None):
+    """Batched SIP daily bars. Stops starting new chunks after `deadline`.
+
+    Returns only the symbols whose chunk finished. A later timeout leaves the
+    rest unset so the caller can fail closed instead of waiting out the scan.
+    """
+    symbols = _unique(symbols)
+    if not symbols or not configured():
+        return {}
     opener = _opener(opener)
     pause = _pause(pause)
     rng = _rng(rng)
-    alpaca_symbol = to_alpaca_equity(symbol)
-    rows = _stock_pages([alpaca_symbol], "1Day", start, end, opener, pause, rng, feed="sip")
-    out = []
-    for item in rows.get(alpaca_symbol) or []:
-        bar = sip_daily_bar(item)
-        if bar:
-            out.append(bar)
-    return out
+    found = {}
+    for chunk in _chunks(symbols, CHUNK):
+        if deadline is not None and time.monotonic() >= deadline:
+            break
+        alpaca_symbols = [to_alpaca_equity(symbol) for symbol in chunk]
+        rows = _stock_pages(alpaca_symbols, "1Day", start, end, opener, pause, rng, feed="sip")
+        for symbol in chunk:
+            parsed = []
+            for item in rows.get(to_alpaca_equity(symbol)) or []:
+                bar = sip_daily_bar(item)
+                if bar:
+                    parsed.append(bar)
+            found[symbol] = parsed
+    return found
 
 
 def trade_bars(symbol, interval, range_name, opener=None, pause=None, rng=None, now=None):
