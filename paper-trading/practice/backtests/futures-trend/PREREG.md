@@ -110,3 +110,6 @@ Three futures studies were proposed (A trend, B ES dip-buying, C carry). All thr
 
 ## 14. Reporting
 Commit summaries only. Large result files stay gitignored. The study PR stays a draft with needs-director and do-not-merge.
+
+## Amendment 1 (2026-12-23, requested by Director before any returns were computed)
+Only 37.1% of dev rolls were confirmed by a price gap or volume switch, so a roll-date sensitivity check is pre-registered. The primary result (A1, at the 0.10% verdict cost floor, in every scored window: dev, test, and Jul 2025–Nov 2026) is repeated twice using calendar-only exchange roll dates shifted −1 trading day and +1 trading day, with no gap detection. If the sign of net Sharpe (and net mean excess return) flips in either shifted run, in any window where the primary passes, the study FAILS. The check counts as part of the pass bar and adds no new trials or variants. Both shifted results are reported next to the primary.
