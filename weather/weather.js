@@ -29,6 +29,8 @@
     { id: 'gps', label: 'My Location (GPS)', gps: true }
   ];
   var place = PRESETS[0];
+  var placeSaved = false;
+  var visitorPlace = false;
   var opacity = 0.7;
   var rainOn = true;
   var nexradOn = true;
@@ -75,28 +77,78 @@
   function readSaved() {
     try {
       var data = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (data && typeof data.lat === 'number' && typeof data.lon === 'number') {
+      if (!data || typeof data !== 'object') return false;
+      if (typeof data.opacity === 'number') opacity = Math.min(1, Math.max(0.2, data.opacity));
+      rainOn = data.rainviewer !== false;
+      nexradOn = data.nexrad !== false;
+      shipsOn = data.ships === true;
+      futureOn = data.future !== false;
+      if (data.speed === 350 || data.speed === 700 || data.speed === 1100) speedMs = data.speed;
+      if (typeof data.lat === 'number' && typeof data.lon === 'number') {
         place = {
           id: data.id || '',
-          q: String(data.q || data.name || '32927'),
-          name: String(data.name || 'Cocoa, FL'),
+          q: String(data.q || data.name || ''),
+          name: String(data.name || 'Your location'),
           lat: data.lat,
           lon: data.lon,
           zoom: typeof data.zoom === 'number' ? data.zoom : 10
         };
-        if (typeof data.opacity === 'number') opacity = Math.min(1, Math.max(0.2, data.opacity));
-        rainOn = data.rainviewer !== false;
-        nexradOn = data.nexrad !== false;
-        shipsOn = data.ships === true;
-        futureOn = data.future !== false;
-        if (data.speed === 350 || data.speed === 700 || data.speed === 1100) speedMs = data.speed;
-        return;
+        placeSaved = true;
+        visitorPlace = true;
+        return true;
       }
-    } catch (e) { /* seed from home or keep the default preset */ }
+    } catch (e) { /* seed from home, IP, or the default preset */ }
+    return false;
+  }
+  function getJSON(url) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 7000);
+    return fetch(url, { signal: ctrl.signal }).then(function (res) {
+      if (!res.ok) throw new Error('status');
+      return res.json();
+    }).then(function (data) {
+      clearTimeout(timer);
+      return data;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+  function lookupIp() {
+    return getJSON('https://ipwho.is/').then(function (data) {
+      if (!data || data.success === false) throw new Error('ip');
+      var lat = Number(data.latitude);
+      var lon = Number(data.longitude);
+      var name = String(data.city || data.region || data.country || '').trim();
+      if (!name || !isFinite(lat) || !isFinite(lon)) throw new Error('ip');
+      return { id: '', q: '', name: name, lat: lat, lon: lon, zoom: 10 };
+    });
+  }
+  function resolvePlace() {
+    if (readSaved()) return Promise.resolve();
     var home = readHomePlace();
-    if (home) place = home;
+    if (home) {
+      place = home;
+      visitorPlace = true;
+      return Promise.resolve();
+    }
+    return lookupIp().then(function (found) {
+      place = found;
+      visitorPlace = true;
+    }, function () {
+      place = {
+        id: '',
+        q: '',
+        name: 'Your location',
+        lat: PRESETS[0].lat,
+        lon: PRESETS[0].lon,
+        zoom: PRESETS[0].zoom
+      };
+      visitorPlace = false;
+    });
   }
   function save() {
+    if (!placeSaved) return;
     var payload = {
       id: place.id || '',
       q: place.q,
@@ -148,7 +200,7 @@
     var line = $('wxPlace');
     if (line) line.textContent = place.name + (place.q ? ' · ' + place.q : '');
     var query = $('wxQuery');
-    if (query && document.activeElement !== query) query.value = place.q || '';
+    if (query && document.activeElement !== query) query.value = place.q || place.name || '';
     Array.prototype.forEach.call(document.querySelectorAll('#wxPresets .btn'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-preset') === (place.id || '') ? 'true' : 'false');
     });
@@ -177,6 +229,8 @@
       lon: next.lon,
       zoom: next.zoom || 10
     };
+    placeSaved = true;
+    visitorPlace = true;
     paintPlace();
     movePin(true);
     save();
@@ -256,8 +310,13 @@
     if (nexradOn) nexradLayer.addTo(map);
     shipLayer = L.layerGroup();
     movePin(false);
-    showFlorida();
-    setTimeout(function () { map.invalidateSize(); showFlorida(); }, 200);
+    if (visitorPlace) map.setView([place.lat, place.lon], place.zoom || 8);
+    else showFlorida();
+    setTimeout(function () {
+      map.invalidateSize();
+      if (visitorPlace) map.setView([place.lat, place.lon], place.zoom || 8);
+      else showFlorida();
+    }, 200);
   }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -956,7 +1015,7 @@
       if (rel && rel.city && place.id !== 'gps' && place.id !== 'us' && place.id !== 'caribbean' && place.id !== 'cococay') {
         place.name = rel.city + (rel.state ? ', ' + rel.state : '');
         paintPlace();
-        save();
+        if (placeSaved) save();
       }
       if (props.forecast) {
         fetch(props.forecast, { headers: { Accept: 'application/geo+json' } }).then(function (res) { return res.json(); }).then(function (cast) {
@@ -1184,7 +1243,7 @@
   function boot() {
     var year = $('yr');
     if (year) year.textContent = String(new Date().getFullYear());
-    readSaved();
+    resolvePlace().then(function () {
     buildPresets();
     $('wxOpacity').value = String(Math.round(opacity * 100));
     $('wxSpeed').value = String(speedMs);
@@ -1272,6 +1331,7 @@
       if (event.detail && event.detail.muted) stopMusic();
     });
     setInterval(loadRadar, 8 * 60 * 1000);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
