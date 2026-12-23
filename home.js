@@ -1,16 +1,10 @@
-/* Home facts: greeting, Cocoa weather, next launch, ships, top stock, tides, tropics. */
+/* Home facts: greeting, visitor weather, next launch, ships, top stock, tides, tropics. */
 (function () {
   'use strict';
   var TZ = 'America/New_York';
-  var COCOA = { lat: 28.3861, lon: -80.742 };
-  var PORT = { lat: 28.4103, lon: -80.6188 };
-  var LAUNCH_API = 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?location__ids=12,27&limit=8';
-  var BACKUP = [
-    ['Falcon 9 · Starlink', '2026-11-03T13:30:00Z', 'SLC-40'],
-    ['Falcon 9 · rideshare', '2026-11-12T08:00:00Z', 'LC-39A'],
-    ['Vulcan Centaur', '2026-11-20T11:00:00Z', 'SLC-41'],
-    ['Artemis II', '2026-12-15T12:00:00Z', 'LC-39A']
-  ];
+  var LAUNCH_API = 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=8';
+  var PLACE_KEY = 'mondosupreme.place.v1';
+  var place = null;
 
   function $(id) { return document.getElementById(id); }
   var TODAY_KEY = 'mondosupreme.today.v1';
@@ -38,12 +32,12 @@
       node.setAttribute('data-saved', '1');
       rememberLine(id, value);
     }
-    var link = node.closest('a');
-    if (link) link.setAttribute('aria-busy', state === 'feed-pending' ? 'true' : 'false');
+    var host = node.closest('a, .home-brief-row');
+    if (host) host.setAttribute('aria-busy', state === 'feed-pending' ? 'true' : 'false');
   }
   function paintSaved() {
     var bag = readToday();
-    ['homeLine', 'homeTide', 'homeLaunchLine', 'homeRecipeLine', 'homeShipLine', 'homeStockLine', 'homeTropics'].forEach(function (id) {
+    ['homeTide', 'homeLaunchLine', 'homeRecipeLine', 'homeShipLine', 'homeStockLine', 'homeTropics'].forEach(function (id) {
       if (bag[id]) text(id, bag[id]);
     });
   }
@@ -63,8 +57,8 @@
       again();
     });
     node.appendChild(retry);
-    var link = node.closest('a');
-    if (link) link.setAttribute('aria-busy', 'false');
+    var host = node.closest('a, .home-brief-row');
+    if (host) host.setAttribute('aria-busy', 'false');
   }
   function getJSON(url) {
     var ctrl = new AbortController();
@@ -82,13 +76,131 @@
   }
   function greet() {
     if (typeof homeHello === 'function') text('homeGreet', homeHello());
-    var place = $('homePlace');
-    if (place) place.textContent = dateLine() + ' · Cocoa · 32927';
+    paintPlace();
   }
   function dateLine() {
     return new Intl.DateTimeFormat('en-US', {
       timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric'
     }).format(new Date());
+  }
+  function readPlace() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(PLACE_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return null;
+      var lat = Number(saved.lat);
+      var lon = Number(saved.lon);
+      var name = String(saved.name || '').trim();
+      if (!name || !isFinite(lat) || !isFinite(lon)) return null;
+      return { name: name, lat: lat, lon: lon, source: saved.source || 'cache' };
+    } catch (e) { return null; }
+  }
+  function savePlace(next) {
+    place = next;
+    try { localStorage.setItem(PLACE_KEY, JSON.stringify(next)); } catch (e) {}
+    paintPlace();
+  }
+  function paintPlace() {
+    var node = $('homePlace');
+    if (!node) return;
+    if (place && place.name) node.textContent = dateLine() + ' · ' + place.name;
+    else node.textContent = dateLine() + ' · Set your location';
+  }
+  function setBusy(id, busy) {
+    var node = $(id);
+    if (!node) return;
+    var host = node.closest('a, .home-brief-row') || node;
+    host.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+  function needPlace(id) {
+    text(id, 'Set your location', 'feed-empty');
+    setBusy(id, false);
+  }
+  function lookupIp() {
+    return getJSON('https://ipwho.is/').then(function (data) {
+      if (!data || data.success === false) throw new Error('ip');
+      var lat = Number(data.latitude);
+      var lon = Number(data.longitude);
+      var name = String(data.city || data.region || data.country || '').trim();
+      if (!name || !isFinite(lat) || !isFinite(lon)) throw new Error('ip');
+      return { name: name, lat: lat, lon: lon, source: 'ip' };
+    });
+  }
+  function reverseName(lat, lon) {
+    var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' +
+      encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=en';
+    return getJSON(url).then(function (data) {
+      var name = String((data && (data.city || data.locality || data.principalSubdivision)) || '').trim();
+      if (!name) throw new Error('name');
+      return name;
+    });
+  }
+  function locateFromDevice() {
+    return new Promise(function (resolve, reject) {
+      if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+        reject(new Error('geo'));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos && pos.coords && pos.coords.latitude;
+        var lon = pos && pos.coords && pos.coords.longitude;
+        if (!isFinite(lat) || !isFinite(lon)) { reject(new Error('geo')); return; }
+        reverseName(lat, lon).then(function (name) {
+          resolve({ name: name, lat: lat, lon: lon, source: 'device' });
+        }, reject);
+      }, function () { reject(new Error('denied')); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    });
+  }
+  function loadPlace() {
+    var cached = readPlace();
+    if (cached) {
+      place = cached;
+      paintPlace();
+      return Promise.resolve(place);
+    }
+    paintPlace();
+    return lookupIp().then(function (found) {
+      savePlace(found);
+      return place;
+    }, function () {
+      place = null;
+      paintPlace();
+      fail('homeLine', 'Set your location.', function () {
+        loadPlace().then(function () { refreshLocalStats(); });
+      });
+      needPlace('homeSun');
+      needPlace('homeAir');
+      return null;
+    });
+  }
+  function refreshLocalStats() {
+    loadWeather();
+    loadSun();
+    loadAir();
+  }
+  function bindLocate() {
+    var btn = $('homeLocate');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      locateFromDevice().then(function (found) {
+        savePlace(found);
+        refreshLocalStats();
+      }, function () {
+        if (!place) {
+          fail('homeLine', 'Set your location.', function () { bindLocateRetry(); });
+          needPlace('homeSun');
+          needPlace('homeAir');
+        }
+      }).then(function () {
+        btn.disabled = false;
+        btn.setAttribute('aria-busy', 'false');
+      });
+    });
+  }
+  function bindLocateRetry() {
+    var btn = $('homeLocate');
+    if (btn) btn.click();
   }
   function todayISO() {
     return new Intl.DateTimeFormat('en-CA', {
@@ -133,12 +245,17 @@
       slot.replaceChildren(modern, classic);
     });
   }
-  function forecastUrl(place, hourly) {
-    return 'https://api.open-meteo.com/v1/forecast?latitude=' + place.lat +
-      '&longitude=' + place.lon +
+  function forecastUrl(spot) {
+    return 'https://api.open-meteo.com/v1/forecast?latitude=' + spot.lat +
+      '&longitude=' + spot.lon +
       '&current=temperature_2m,weather_code' +
-      (hourly ? '&hourly=precipitation_probability&forecast_days=2' : '') +
-      '&temperature_unit=fahrenheit&timezone=' + encodeURIComponent(TZ);
+      '&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset' +
+      '&hourly=precipitation_probability&forecast_days=2' +
+      '&temperature_unit=fahrenheit&timezone=auto';
+  }
+  function airUrl(spot) {
+    return 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + spot.lat +
+      '&longitude=' + spot.lon + '&current=us_aqi&timezone=auto';
   }
   function etHourKey(date) {
     var parts = new Intl.DateTimeFormat('en-US', {
@@ -164,53 +281,87 @@
         return 'rain ' + hourLabel(key) + ' ' + Math.round(pop) + '%';
       }
     }
-    return 'no rain overnight';
+    return '';
   }
-  function readMeteo(data) {
-    var cur = data && data.current;
-    if (!cur || cur.temperature_2m == null) return null;
-    return { temp: Math.round(cur.temperature_2m), sky: sky(cur.weather_code) };
-  }
-  function paintWeather(cocoa, port, rain) {
-    var line = 'Weather for Cocoa and Port Canaveral did not load.';
-    var skyBit = '';
-    if (cocoa && port && Math.abs(cocoa.temp - port.temp) <= 1) {
-      skyBit = cocoa.temp + '°';
-    } else if (cocoa && port) {
-      skyBit = 'Cocoa ' + cocoa.temp + '° · Port ' + port.temp + '°';
-    } else if (cocoa) {
-      skyBit = 'Cocoa ' + cocoa.temp + '°';
-    } else if (port) {
-      skyBit = 'Port ' + port.temp + '°';
+  function clockLabel(iso) {
+    var time = Date.parse(iso || '');
+    if (!Number.isFinite(time)) {
+      var match = String(iso || '').match(/T(\d{2}):(\d{2})/);
+      if (!match) return '';
+      var hour = Number(match[1]);
+      var minute = match[2];
+      return ((hour % 12) || 12) + ':' + minute + (hour >= 12 ? ' PM' : ' AM');
     }
-    if (!skyBit) {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: TZ, hour: 'numeric', minute: '2-digit'
+    }).format(new Date(time));
+  }
+  function aqiLabel(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return '';
+    var band = 'Good';
+    if (n > 300) band = 'Hazardous';
+    else if (n > 200) band = 'Very unhealthy';
+    else if (n > 150) band = 'Unhealthy';
+    else if (n > 100) band = 'Unhealthy for sensitive groups';
+    else if (n > 50) band = 'Moderate';
+    return 'AQI ' + Math.round(n) + ' · ' + band;
+  }
+  function paintWeather(data) {
+    var cur = data && data.current;
+    var daily = data && data.daily;
+    if (!cur || cur.temperature_2m == null || !daily) {
       fail('homeLine', 'Weather didn’t load.', loadWeather);
       return;
     }
-    line = skyBit + (rain ? ' · ' + rain : '');
+    if (data.timezone) TZ = data.timezone;
+    paintPlace();
+    var line = Math.round(cur.temperature_2m) + '° · ' + sky(cur.weather_code);
+    if (daily.temperature_2m_max && daily.temperature_2m_max[0] != null) {
+      line += ' · High ' + Math.round(daily.temperature_2m_max[0]) + '°';
+    }
+    if (daily.temperature_2m_min && daily.temperature_2m_min[0] != null) {
+      line += ' · Low ' + Math.round(daily.temperature_2m_min[0]) + '°';
+    }
+    var rain = nextRain(data);
+    if (rain) line += ' · ' + rain;
     text('homeLine', line);
+    setBusy('homeLine', false);
     var link = $('homeWeather');
     if (link) link.setAttribute('aria-label', 'Weather. ' + line);
   }
   function loadWeather() {
+    if (!place) { needPlace('homeLine'); return; }
     text('homeLine', 'Loading weather', 'feed-pending');
-    Promise.all([
-      getJSON(forecastUrl(COCOA, true)).then(function (data) {
-        return { meteo: readMeteo(data), rain: nextRain(data) };
-      }).catch(function () { return { meteo: null, rain: '' }; }),
-      getJSON(forecastUrl(PORT, false)).then(readMeteo).catch(function () { return null; })
-    ]).then(function (pair) { paintWeather(pair[0].meteo, pair[1], pair[0].rain); });
+    setBusy('homeLine', true);
+    getJSON(forecastUrl(place)).then(paintWeather).catch(function () {
+      fail('homeLine', 'Weather didn’t load.', loadWeather);
+    });
   }
-  function futureNet(iso) {
-    var start = new Date(iso);
-    if (isNaN(start.getTime())) return new Date(Date.now() + 86400000).toISOString();
-    var next = new Date(start.getTime());
-    while (next.getTime() < Date.now() + 3600000) next.setUTCMonth(next.getUTCMonth() + 3);
-    return next.toISOString();
+  function loadSun() {
+    if (!place) { needPlace('homeSun'); return; }
+    text('homeSun', 'Loading sunrise and sunset', 'feed-pending');
+    setBusy('homeSun', true);
+    getJSON(forecastUrl(place)).then(function (data) {
+      var daily = data && data.daily;
+      var rise = daily && daily.sunrise && clockLabel(daily.sunrise[0]);
+      var set = daily && daily.sunset && clockLabel(daily.sunset[0]);
+      if (!rise || !set) throw new Error('sun');
+      if (data.timezone) TZ = data.timezone;
+      text('homeSun', 'Sunrise ' + rise + ' · Sunset ' + set);
+      setBusy('homeSun', false);
+    }).catch(function () { fail('homeSun', 'Sun times didn’t load.', loadSun); });
   }
-  function backupLaunch() {
-    var row = BACKUP[0];
-    return { name: row[0], net: futureNet(row[1]), pad: row[2] };
+  function loadAir() {
+    if (!place) { needPlace('homeAir'); return; }
+    text('homeAir', 'Loading air quality', 'feed-pending');
+    setBusy('homeAir', true);
+    getJSON(airUrl(place)).then(function (data) {
+      var label = aqiLabel(data && data.current && data.current.us_aqi);
+      if (!label) throw new Error('aqi');
+      text('homeAir', label);
+      setBusy('homeAir', false);
+    }).catch(function () { fail('homeAir', 'Air quality didn’t load.', loadAir); });
   }
   function soonest(rows) {
     var best = null;
@@ -261,11 +412,10 @@
     window.__homeLaunchTimer = setInterval(paintLaunch, left < 2 * 3600000 ? 1000 : 30000);
   }
   function loadLaunch() {
-    text('homeLaunchLine', 'Loading the Cape', 'feed-pending');
+    text('homeLaunchLine', 'Loading launches', 'feed-pending');
     getJSON(LAUNCH_API).then(function (data) {
       var rows = (data.results || []).map(function (row) {
-        var padName = (row.pad && row.pad.name) || '';
-        var pad = /40/.test(padName) ? 'SLC-40' : /41/.test(padName) ? 'SLC-41' : /39/.test(padName) ? 'LC-39A' : 'the Cape';
+        var pad = (row.pad && row.pad.name) || (row.pad && row.pad.location && row.pad.location.name) || 'the pad';
         var rocket = row.rocket && row.rocket.configuration && row.rocket.configuration.name;
         var name = row.name || rocket || 'Launch';
         return { name: name, net: row.net || row.window_start || '', pad: pad };
@@ -486,7 +636,8 @@
   fillIcons();
   greet();
   paintSaved();
-  loadWeather();
+  bindLocate();
+  loadPlace().then(function (found) { if (found) refreshLocalStats(); });
   loadLaunch();
   loadShips();
   whenIdle(loadStock);
