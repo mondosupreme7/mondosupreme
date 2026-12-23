@@ -284,14 +284,14 @@
     return '';
   }
   function clockLabel(iso) {
-    var time = Date.parse(iso || '');
-    if (!Number.isFinite(time)) {
-      var match = String(iso || '').match(/T(\d{2}):(\d{2})/);
-      if (!match) return '';
+    var raw = String(iso || '');
+    var match = raw.match(/T(\d{2}):(\d{2})/);
+    if (match && !/[zZ]|[+-]\d{2}:\d{2}$/.test(raw)) {
       var hour = Number(match[1]);
-      var minute = match[2];
-      return ((hour % 12) || 12) + ':' + minute + (hour >= 12 ? ' PM' : ' AM');
+      return ((hour % 12) || 12) + ':' + match[2] + (hour >= 12 ? ' PM' : ' AM');
     }
+    var time = Date.parse(raw);
+    if (!Number.isFinite(time)) return '';
     return new Intl.DateTimeFormat('en-US', {
       timeZone: TZ, hour: 'numeric', minute: '2-digit'
     }).format(new Date(time));
