@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=29">
 <link rel="stylesheet" href="/readable.css?v=28">
-<link rel="stylesheet" href="/home.css?v=18">
+<link rel="stylesheet" href="/home.css?v=19">
 </head>
 <body class="home-page">
 <div class="ticker"><div class="ticker-track">
@@ -78,7 +78,7 @@ document.getElementById("homeGreet").textContent=homeHello();
     <span class="home-brief-k">Air</span>
     <span class="home-brief-v" id="homeAir">Set your location</span>
    </div>
-   <a class="home-brief-row" href="/tides/">
+   <a class="home-brief-row" id="homeTideRow" href="/tides/" hidden>
     <span class="home-brief-k">Tide</span>
     <span class="home-brief-v" id="homeTide">Port Canaveral tide</span>
    </a>
@@ -90,7 +90,7 @@ document.getElementById("homeGreet").textContent=homeHello();
     <span class="home-brief-k">Recipe</span>
     <span class="home-brief-v" id="homeRecipeLine">Today’s recipe</span>
    </a>
-   <a class="home-brief-row" id="homeShips" href="/cruises/">
+   <a class="home-brief-row" id="homeShips" href="/cruises/" hidden>
     <span class="home-brief-k">Sailing</span>
     <span class="home-brief-v" id="homeShipLine">Checking Port Canaveral</span>
    </a>
@@ -118,12 +118,12 @@ document.getElementById("homeGreet").textContent=homeHello();
  <p class="studio-footer">© <span id="yr"></span> Mondosupreme · <a href="/about/">About</a> · <a href="/guestbook/">Guestbook</a> · <a href="/privacy/">Privacy</a></p>
  <p class="home-visits"><span class="visually-hidden">Visitors: </span><span class="count-lcd counter" id="counter" aria-hidden="true"></span><span class="visually-hidden" id="visitsText"></span></p>
 </div></footer>
-<script src="/home.js?v=18"></script>
+<script src="/home.js?v=19"></script>
 <script src="/firebase-boot.js"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=6"></script>
-<script src="/shell.js?v=35"></script>
+<script src="/shell.js?v=36"></script>
 <script src="/8ball/oracle.js"></script>
 <script src="/toys.js"></script>
 <script src="/quotes.js?v=3"></script>

@@ -169,13 +169,40 @@
       });
       needPlace('homeSun');
       needPlace('homeAir');
+      setCoastRows(false);
       return null;
     });
+  }
+  var PORT_LAT = 28.41;
+  var PORT_LON = -80.60;
+  function kmFromPort(lat, lon) {
+    var rad = Math.PI / 180;
+    var dLat = (PORT_LAT - lat) * rad;
+    var dLon = (PORT_LON - lon) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat * rad) * Math.cos(PORT_LAT * rad) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function nearPort() {
+    return !!(place && isFinite(place.lat) && isFinite(place.lon) && kmFromPort(place.lat, place.lon) <= 100);
+  }
+  function setCoastRows(show) {
+    var tide = $('homeTideRow');
+    var ships = $('homeShips');
+    if (tide) tide.hidden = !show;
+    if (ships) ships.hidden = !show;
   }
   function refreshLocalStats() {
     loadWeather();
     loadSun();
     loadAir();
+    var show = nearPort();
+    setCoastRows(show);
+    if (show) {
+      loadTides();
+      loadShips();
+    }
   }
   function bindLocate() {
     var btn = $('homeLocate');
@@ -191,6 +218,7 @@
           fail('homeLine', 'Set your location.', function () { bindLocateRetry(); });
           needPlace('homeSun');
           needPlace('homeAir');
+          setCoastRows(false);
         }
       }).then(function () {
         btn.disabled = false;
@@ -637,11 +665,10 @@
   greet();
   paintSaved();
   bindLocate();
+  setCoastRows(false);
   loadPlace().then(function (found) { if (found) refreshLocalStats(); });
   loadLaunch();
-  loadShips();
   whenIdle(loadStock);
-  loadTides();
   loadTropics();
   whenIdle(loadRecipe);
 })();

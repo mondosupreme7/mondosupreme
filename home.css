@@ -14,6 +14,7 @@ body.home-page main.wrap{
 }
 .today-card .home-brief-row{padding:0 10px;border-top:0}
 .today-card .home-brief-row + .home-brief-row{border-top:1px solid var(--line,#334155)}
+.today-card .home-brief-row[hidden]{display:none !important}
 .today-card .home-brief-v{overflow:visible;white-space:normal;text-overflow:clip}
 .today-card .home-stock{margin:0}
 .home-brief h2{
