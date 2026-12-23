@@ -872,7 +872,7 @@
     if (document.body.classList.contains('home-page') && !foot.querySelector('.studio-about')) {
       var about = document.createElement('p');
       about.className = 'studio-about';
-      about.textContent = 'Mondosupreme is a personal phone home screen for recipes, the Space Coast, and small games.';
+      about.textContent = 'Mondosupreme is a personal phone home screen for recipes, weather, and small games.';
       foot.insertBefore(about, foot.firstChild);
     }
     foot.querySelectorAll('a').forEach(function (anchor) {
