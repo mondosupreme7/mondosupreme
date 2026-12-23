@@ -31,6 +31,7 @@
   var place = PRESETS[0];
   var placeSaved = false;
   var visitorPlace = false;
+  var placeChosen = false;
   var opacity = 0.7;
   var rainOn = true;
   var nexradOn = true;
@@ -124,39 +125,57 @@
       return { id: '', q: '', name: name, lat: lat, lon: lon, zoom: 10 };
     });
   }
-  function resolvePlace() {
-    if (readSaved()) return Promise.resolve();
+  function seedPlace() {
+    if (readSaved()) return false;
     var home = readHomePlace();
     if (home) {
       place = home;
       visitorPlace = true;
-      return Promise.resolve();
+      return false;
     }
-    return lookupIp().then(function (found) {
-      place = found;
-      visitorPlace = true;
+    place = {
+      id: '',
+      q: '',
+      name: 'Your location',
+      lat: PRESETS[0].lat,
+      lon: PRESETS[0].lon,
+      zoom: PRESETS[0].zoom,
+      keepName: true
+    };
+    visitorPlace = false;
+    return true;
+  }
+  function applyLookupPlace(next, fallback) {
+    if (placeChosen) return;
+    place = next;
+    visitorPlace = !fallback;
+    if (fallback) place.keepName = true;
+    paintPlace();
+    movePin(true);
+    if (map) {
+      if (visitorPlace) map.setView([place.lat, place.lon], place.zoom || 8);
+      else showFlorida();
+    }
+    loadForecast();
+    loadMarine();
+    loadGlance();
+  }
+  function lookupAndApply() {
+    lookupIp().then(function (found) {
+      applyLookupPlace(found, false);
     }, function () {
-      place = {
+      applyLookupPlace({
         id: '',
         q: '',
         name: 'Your location',
         lat: PRESETS[0].lat,
         lon: PRESETS[0].lon,
         zoom: PRESETS[0].zoom
-      };
-      visitorPlace = false;
-      place.keepName = true;
+      }, true);
     });
   }
   function save() {
-    if (!placeSaved) return;
     var payload = {
-      id: place.id || '',
-      q: place.q,
-      name: place.name,
-      lat: place.lat,
-      lon: place.lon,
-      zoom: place.zoom,
       opacity: opacity,
       rainviewer: rainOn,
       nexrad: nexradOn,
@@ -164,6 +183,14 @@
       future: futureOn,
       speed: speedMs
     };
+    if (placeSaved) {
+      payload.id = place.id || '';
+      payload.q = place.q;
+      payload.name = place.name;
+      payload.lat = place.lat;
+      payload.lon = place.lon;
+      payload.zoom = place.zoom;
+    }
     try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (e) {}
   }
   function compass(deg) {
@@ -232,6 +259,7 @@
     };
     placeSaved = true;
     visitorPlace = true;
+    placeChosen = true;
     paintPlace();
     movePin(true);
     save();
@@ -1244,7 +1272,7 @@
   function boot() {
     var year = $('yr');
     if (year) year.textContent = String(new Date().getFullYear());
-    resolvePlace().then(function () {
+    var needIp = seedPlace();
     buildPresets();
     $('wxOpacity').value = String(Math.round(opacity * 100));
     $('wxSpeed').value = String(speedMs);
@@ -1332,7 +1360,7 @@
       if (event.detail && event.detail.muted) stopMusic();
     });
     setInterval(loadRadar, 8 * 60 * 1000);
-    });
+    if (needIp) lookupAndApply();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
