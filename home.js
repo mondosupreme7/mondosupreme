@@ -296,6 +296,30 @@
       if (link) link.setAttribute('aria-label', 'Next sailing. ' + ($('homeShipLine') ? $('homeShipLine').textContent : ''));
     }).catch(function () { fail('homeShipLine', 'Sailings didn’t load.', loadShips); });
   }
+  function loadBeach() {
+    text('homeBeachLine', 'Checking Cocoa Beach', 'feed-pending');
+    if (!window.MONDO_BEACH) {
+      fail('homeBeachLine', 'Beach call didn’t load.', loadBeach);
+      return;
+    }
+    window.MONDO_BEACH.load().then(function (call) {
+      text('homeBeachLine', call.line);
+      var link = $('homeBeach');
+      if (link) link.setAttribute('aria-label', 'Beach call. ' + call.line);
+    }).catch(function () { fail('homeBeachLine', 'Beach call didn’t load.', loadBeach); });
+  }
+  function loadSky() {
+    text('homeSkyLine', 'Checking the night', 'feed-pending');
+    if (!window.MONDO_SKY) {
+      fail('homeSkyLine', 'The sky didn’t load.', loadSky);
+      return;
+    }
+    window.MONDO_SKY.load().then(function (sky) {
+      text('homeSkyLine', sky.line);
+      var link = $('homeSky');
+      if (link) link.setAttribute('aria-label', 'Tonight’s sky. ' + sky.line);
+    }).catch(function () { fail('homeSkyLine', 'The sky didn’t load.', loadSky); });
+  }
   function loadTides() {
     text('homeTide', 'Loading the tide', 'feed-pending');
     var start = ymd(new Date());
@@ -491,6 +515,8 @@
   loadShips();
   whenIdle(loadStock);
   loadTides();
+  loadBeach();
+  loadSky();
   loadTropics();
   whenIdle(loadRecipe);
 })();
