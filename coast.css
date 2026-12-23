@@ -15,7 +15,7 @@
 .check-row input{width:22px;height:22px;margin-top:2px}
 .check-row.is-done span{text-decoration:line-through;color:var(--muted,#334155)}
 .conn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.conn-tile{min-height:72px;min-width:0;padding:8px;border-radius:12px;border:1px solid var(--line-strong,#64748b);background:var(--paper,#fff);color:var(--ink,#0f172a);font-weight:700;font-size:16px;line-height:1.15;cursor:pointer;overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+.conn-tile{min-height:72px;min-width:0;padding:8px;border-radius:12px;border:1px solid var(--line-strong,#64748b);background:var(--paper,#fff);color:var(--ink,#0f172a);font-weight:700;font-size:16px;line-height:1.15;cursor:pointer;overflow-wrap:break-word;hyphens:manual}
 .conn-tile.is-on{outline:3px solid var(--link,#1d4ed8)}
 html[data-theme]:not([data-theme="retro"]) body #connGrid button.conn-tile{border-color:var(--line-strong,#64748b)!important}
 .conn-group{margin:8px 0;padding:10px 12px;border-radius:12px;color:#1c1917}
@@ -60,7 +60,7 @@ html[data-theme] .filter-row button[aria-pressed="true"]{background:#0f172a!impo
 }
 @media(max-width:359px){
  .conn-grid{gap:3px}
- .conn-tile{min-height:44px;padding:3px 0;font-size:12px}
+ .conn-tile{min-height:44px;padding:3px 0;font-size:12px;letter-spacing:-.03em}
  #connPanel .coast-hero h1{font-size:1.25rem}
  #connPanel .row-actions .btn{padding:8px 8px;font-size:13px}
 }
