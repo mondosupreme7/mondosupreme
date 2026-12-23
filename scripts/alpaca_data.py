@@ -223,6 +223,21 @@ def stock_bar(raw):
     }
 
 
+def sip_daily_bar(raw):
+    """SIP daily OHLCV. Consolidated volume is kept; IEX volume is not."""
+    bar = stock_bar(raw)
+    if not bar or not isinstance(raw, dict):
+        return None
+    try:
+        volume = float(raw["v"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    if volume < 0:
+        return None
+    bar["volume"] = volume
+    return bar
+
+
 def trade_bar(raw):
     """Day-trade OHLC. Volume is not copied from the IEX bar."""
     base = stock_bar(raw)
@@ -444,7 +459,7 @@ def crypto_history_days():
     return max(CRYPTO_LOOKBACK_DAYS, DAILY_CALENDAR_FLOOR)
 
 
-def _stock_query(symbols, timeframe, start, end):
+def _stock_query(symbols, timeframe, start, end, feed="iex"):
     return [
         ("symbols", ",".join(symbols)),
         ("timeframe", timeframe),
@@ -452,7 +467,7 @@ def _stock_query(symbols, timeframe, start, end):
         ("end", _rfc3339(end)),
         ("limit", PAGE_LIMIT),
         ("adjustment", STOCK_ADJUSTMENT),
-        ("feed", "iex"),
+        ("feed", feed),
         ("sort", "asc"),
     ]
 
@@ -632,8 +647,8 @@ def _pages(path, pairs, opener, pause, rng):
     return found
 
 
-def _stock_pages(symbols, timeframe, start, end, opener, pause, rng):
-    return _pages(STOCK_BARS, _stock_query(symbols, timeframe, start, end), opener, pause, rng)
+def _stock_pages(symbols, timeframe, start, end, opener, pause, rng, feed="iex"):
+    return _pages(STOCK_BARS, _stock_query(symbols, timeframe, start, end, feed=feed), opener, pause, rng)
 
 
 def _crypto_pages(pairs, start, end, opener, pause, rng):
@@ -800,6 +815,27 @@ def stock_bars(symbol, span):
         if span not in _stock_loaded:
             return None
         return list(_stock.get((span, symbol), []))
+
+
+def sip_daily_bars(symbol, start, end, opener=None, pause=None, rng=None):
+    """Completed SIP daily bars for one equity. Empty when keys are absent.
+
+    Callers use this only to fill a Yahoo daily session that never arrived.
+    The IEX overlay path stays on feed=iex and still drops volume.
+    """
+    if not configured():
+        return []
+    opener = _opener(opener)
+    pause = _pause(pause)
+    rng = _rng(rng)
+    alpaca_symbol = to_alpaca_equity(symbol)
+    rows = _stock_pages([alpaca_symbol], "1Day", start, end, opener, pause, rng, feed="sip")
+    out = []
+    for item in rows.get(alpaca_symbol) or []:
+        bar = sip_daily_bar(item)
+        if bar:
+            out.append(bar)
+    return out
 
 
 def trade_bars(symbol, interval, range_name, opener=None, pause=None, rng=None, now=None):

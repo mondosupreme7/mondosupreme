@@ -551,6 +551,12 @@ def chart(sym, interval="1m", rng="1d", prepost=False, *, yahoo_fetch=None, open
         raise
     if alpaca_bars:
         bars = alpaca_data.overlay_trade_bars(bars, alpaca_bars, daily=(interval == "1d"))
+    if interval == "1d" and bars:
+        import daily_bar_fill
+
+        bars = daily_bar_fill.fill_trade_daily_bars(
+            sym, bars, now_et(), alpaca_opener=opener, yahoo_opener=opener
+        )
     if not bars:
         raise DataError(f"empty chart for {sym}")
     if interval == "1m":

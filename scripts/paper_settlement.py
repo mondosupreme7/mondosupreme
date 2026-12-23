@@ -1431,7 +1431,9 @@ def fetch_symbol(opener, symbol):
         }
     if not bars:
         raise SettlementError("quote source failed (no daily bars for " + symbol + ")")
-    return bars
+    import daily_bar_fill
+
+    return daily_bar_fill.fill_settlement_bars(symbol, bars, eastern_now())
 
 
 def fetch_yahoo(symbols):

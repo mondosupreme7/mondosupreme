@@ -2049,6 +2049,9 @@ def fetch_bars(symbol, gate, opener, span="2y", min_bars=60, allow_etf=False, pr
         raise
     if yahoo_bars is None:
         _note_alpaca_price_only()
+    import daily_bar_fill
+
+    bars = daily_bar_fill.fill_missing_daily_bars(symbol, bars, eastern_now())
     return bars, name, exchange
 
 
