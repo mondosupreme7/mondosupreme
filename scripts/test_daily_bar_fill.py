@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Missing daily-session fallback. Mocked bars only. No network."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from datetime import datetime, timedelta
+from io import StringIO
+from pathlib import Path
+from contextlib import redirect_stdout
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import daily_bar_fill as fill
+import data_freshness as freshness
+
+EASTERN = ZoneInfo("America/New_York")
+NOW = datetime(2026, 12, 23, 9, 5, tzinfo=EASTERN)
+SESSION = datetime(2026, 12, 22, 9, 30, tzinfo=EASTERN)
+
+
+def at_open(day, hour=9, minute=30):
+    return datetime(day.year, day.month, day.day, hour, minute, tzinfo=EASTERN)
+
+
+def daily(day, close=100.0, volume=1_000_000):
+    stamp = at_open(day)
+    return {
+        "time": int(stamp.timestamp()),
+        "open": close - 1,
+        "high": close + 1,
+        "low": close - 2,
+        "close": close,
+        "volume": volume,
+    }
+
+
+def minute_bar(moment, opened, high, low, close, volume):
+    return {
+        "time": int(moment.timestamp()),
+        "dt": moment,
+        "open": opened,
+        "high": high,
+        "low": low,
+        "close": close,
+        "volume": volume,
+        "o": opened,
+        "h": high,
+        "l": low,
+        "c": close,
+        "v": volume,
+        "t": int(moment.timestamp()),
+    }
+
+
+def session_minutes(day, *, close_hour=16, close_minute=0, skip_after=None):
+    start = at_open(day)
+    end = datetime(day.year, day.month, day.day, close_hour, close_minute, tzinfo=EASTERN)
+    bars = []
+    moment = start
+    index = 0
+    while moment < end:
+        if skip_after is not None and moment >= skip_after:
+            break
+        opened, high, low, close, volume = 10.1, 10.4, 9.8, 10.2, 1000 + index
+        if index == 0:
+            opened, high, low, close, volume = 10.0, 10.4, 9.8, 10.2, 1500
+        bars.append(minute_bar(moment, opened, high, low, close, volume))
+        moment += timedelta(minutes=1)
+        index += 1
+    session_bars = list(bars)
+    if session_bars:
+        last = session_bars[-1]
+        last["open"] = 11.0
+        last["o"] = 11.0
+        last["high"] = 12.5
+        last["h"] = 12.5
+        last["low"] = 9.5
+        last["l"] = 9.5
+        last["close"] = 11.25
+        last["c"] = 11.25
+        last["volume"] = 2500
+        last["v"] = 2500
+        mid = session_bars[len(session_bars) // 2]
+        mid["high"] = 13.0
+        mid["h"] = 13.0
+        mid["low"] = 9.0
+        mid["l"] = 9.0
+    # Premarket and after-hours prints must not enter the daily bar.
+    bars.insert(0, minute_bar(start - timedelta(minutes=15), 50, 51, 49, 50.5, 9_999_999))
+    bars.append(minute_bar(end, 40, 41, 39, 40.5, 8_888_888))
+    bars.append(minute_bar(end + timedelta(minutes=30), 41, 42, 40, 41.5, 7_777_777))
+    return bars
+
+
+class DailyBarFillTest(unittest.TestCase):
+    def yahoo_through_dec_21(self):
+        days = [
+            datetime(2026, 12, 17).date(),
+            datetime(2026, 12, 18).date(),
+            datetime(2026, 12, 21).date(),
+        ]
+        return [daily(day, close=100 + index) for index, day in enumerate(days)]
+
+    def test_alpaca_sip_fills_missing_dec_22(self):
+        yahoo = self.yahoo_through_dec_21()
+        alpaca_bar = {
+            "time": int(SESSION.timestamp()),
+            "open": 20.0,
+            "high": 22.0,
+            "low": 19.5,
+            "close": 21.5,
+            "volume": 3_333_333,
+            "barDate": "2026-12-22",
+        }
+
+        def alpaca_fetch(symbol, day):
+            self.assertEqual(symbol, "SPY")
+            self.assertEqual(day.isoformat(), "2026-12-22")
+            return [alpaca_bar]
+
+        def yahoo_minutes(_symbol):
+            raise AssertionError("Yahoo 1m should not be used when Alpaca SIP has the session")
+
+        buf = StringIO()
+        with redirect_stdout(buf):
+            filled = fill.fill_missing_daily_bars(
+                "SPY",
+                yahoo,
+                NOW,
+                alpaca_fetch=alpaca_fetch,
+                yahoo_minute_fetch=yahoo_minutes,
+            )
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-22")
+        self.assertEqual(filled[-1]["open"], 20.0)
+        self.assertEqual(filled[-1]["high"], 22.0)
+        self.assertEqual(filled[-1]["low"], 19.5)
+        self.assertEqual(filled[-1]["close"], 21.5)
+        self.assertEqual(filled[-1]["volume"], 3_333_333)
+        self.assertEqual(filled[-2]["close"], yahoo[-1]["close"])
+        self.assertIn("daily bar 2026-12-22 SPY filled from alpaca-sip", buf.getvalue())
+        freshness.gate_daily_bars(filled, NOW, label="SPY")
+
+    def test_yahoo_1m_fills_missing_dec_22_with_regular_session_ohlcv(self):
+        yahoo = self.yahoo_through_dec_21()
+        minutes = session_minutes(datetime(2026, 12, 22).date())
+
+        def alpaca_fetch(_symbol, _day):
+            return []
+
+        buf = StringIO()
+        with redirect_stdout(buf):
+            filled = fill.fill_missing_daily_bars(
+                "SPY",
+                yahoo,
+                NOW,
+                alpaca_fetch=alpaca_fetch,
+                yahoo_minute_fetch=lambda _symbol: minutes,
+            )
+        expected_volume = sum(
+            bar["volume"]
+            for bar in minutes
+            if SESSION <= bar["dt"] < datetime(2026, 12, 22, 16, 0, tzinfo=EASTERN)
+        )
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-22")
+        self.assertEqual(filled[-1]["open"], 10.0)
+        self.assertEqual(filled[-1]["high"], 13.0)
+        self.assertEqual(filled[-1]["low"], 9.0)
+        self.assertEqual(filled[-1]["close"], 11.25)
+        self.assertEqual(filled[-1]["volume"], expected_volume)
+        self.assertNotEqual(filled[-1]["volume"], 9_999_999)
+        self.assertIn("daily bar 2026-12-22 SPY filled from yahoo-1m", buf.getvalue())
+        freshness.gate_daily_bars(filled, NOW, label="SPY")
+        print("Dec 22 filled from aggregated Yahoo 1m bars:", filled[-1], flush=True)
+
+    def test_neither_source_leaves_gate_fail_closed(self):
+        yahoo = self.yahoo_through_dec_21()
+
+        def alpaca_fetch(_symbol, _day):
+            return []
+
+        filled = fill.fill_missing_daily_bars(
+            "SPY",
+            yahoo,
+            NOW,
+            alpaca_fetch=alpaca_fetch,
+            yahoo_minute_fetch=lambda _symbol: [],
+        )
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-21")
+        self.assertEqual(len(filled), len(yahoo))
+        with self.assertRaises(freshness.FreshnessError) as caught:
+            freshness.gate_daily_bars(filled, NOW, label="SPY")
+        self.assertIn("older than expected session 2026-12-22", str(caught.exception))
+
+    def test_incomplete_1m_session_is_not_accepted(self):
+        yahoo = self.yahoo_through_dec_21()
+        noon = datetime(2026, 12, 22, 12, 0, tzinfo=EASTERN)
+        minutes = session_minutes(datetime(2026, 12, 22).date(), skip_after=noon)
+        filled = fill.fill_missing_daily_bars(
+            "QQQ",
+            yahoo,
+            NOW,
+            alpaca_fetch=lambda *_args: [],
+            yahoo_minute_fetch=lambda _symbol: minutes,
+        )
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-21")
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_daily_bars(filled, NOW, label="QQQ")
+
+    def test_early_close_aggregates_through_1pm_only(self):
+        day = datetime(2026, 12, 24).date()
+        minutes = session_minutes(day, close_hour=13, close_minute=0)
+        # A 15:59 print is after the early close and must be ignored.
+        minutes.append(minute_bar(datetime(2026, 12, 24, 15, 59, tzinfo=EASTERN), 80, 90, 70, 85, 5_000_000))
+        bar = fill.aggregate_session_bar(minutes, day)
+        self.assertIsNotNone(bar)
+        self.assertEqual(bar["open"], 10.0)
+        self.assertEqual(bar["high"], 13.0)
+        self.assertEqual(bar["low"], 9.0)
+        self.assertEqual(bar["close"], 11.25)
+        session_volume = sum(
+            item["volume"]
+            for item in minutes
+            if datetime(2026, 12, 24, 9, 30, tzinfo=EASTERN)
+            <= item["dt"]
+            < datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN)
+        )
+        self.assertEqual(bar["volume"], session_volume)
+        after_early = datetime(2026, 12, 24, 14, 0, tzinfo=EASTERN)
+        self.assertEqual(freshness.expected_stock_session(after_early).isoformat(), "2026-12-24")
+        before_ready = datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN)
+        self.assertEqual(freshness.expected_stock_session(before_ready).isoformat(), "2026-12-23")
+
+    def test_absent_alpaca_keys_skip_sip_quietly(self):
+        import os
+        import alpaca_data
+
+        saved = {name: os.environ.pop(name, None) for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")}
+        alpaca_data.reset()
+        yahoo = self.yahoo_through_dec_21()
+        minutes = session_minutes(datetime(2026, 12, 22).date())
+        buf = StringIO()
+        try:
+            with redirect_stdout(buf):
+                filled = fill.fill_missing_daily_bars(
+                    "AAPL",
+                    yahoo,
+                    NOW,
+                    yahoo_minute_fetch=lambda _symbol: minutes,
+                )
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-22")
+        output = buf.getvalue()
+        self.assertIn("daily bar 2026-12-22 AAPL filled from yahoo-1m", output)
+        self.assertNotIn("ALPACA_API_KEY_ID", output)
+        self.assertNotIn("ALPACA_API_SECRET_KEY", output)
+
+    def test_trade_and_settlement_shapes_fill_dec_22(self):
+        trade = []
+        for bar in self.yahoo_through_dec_21():
+            stamp = bar["time"]
+            trade.append({
+                "t": stamp,
+                "dt": datetime.fromtimestamp(stamp, EASTERN),
+                "o": bar["open"],
+                "h": bar["high"],
+                "l": bar["low"],
+                "c": bar["close"],
+                "v": bar["volume"],
+            })
+        minutes = session_minutes(datetime(2026, 12, 22).date())
+        filled_trade = fill.fill_trade_daily_bars(
+            "MSFT",
+            trade,
+            NOW,
+            alpaca_fetch=lambda *_args: [],
+            yahoo_minute_fetch=lambda _symbol: minutes,
+        )
+        self.assertEqual(filled_trade[-1]["dt"].date().isoformat(), "2026-12-22")
+        self.assertEqual(filled_trade[-1]["c"], 11.25)
+
+        settlement = {
+            "2026-12-18": {"open": 10, "high": 11, "low": 9, "close": 10.5},
+            "2026-12-21": {"open": 10, "high": 11, "low": 9, "close": 10.5},
+        }
+        filled_settle = fill.fill_settlement_bars(
+            "AAPL",
+            settlement,
+            NOW,
+            alpaca_fetch=lambda *_args: [],
+            yahoo_minute_fetch=lambda _symbol: minutes,
+        )
+        self.assertIn("2026-12-22", filled_settle)
+        self.assertEqual(filled_settle["2026-12-22"]["close"], 11.25)
+        freshness.gate_ledger_marks(
+            {"positions": [{"symbol": "AAPL", "status": "open"}], "workingOrders": []},
+            {"AAPL": filled_settle},
+            NOW,
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
