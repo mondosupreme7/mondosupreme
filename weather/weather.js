@@ -32,6 +32,11 @@
   var placeSaved = false;
   var visitorPlace = false;
   var placeChosen = false;
+  var placePending = false;
+  var placeReq = 0;
+  var searchSeq = 0;
+  var gpsSeq = 0;
+  var choiceSeq = 0;
   var opacity = 0.7;
   var rainOn = true;
   var nexradOn = true;
@@ -125,12 +130,26 @@
       return { id: '', q: '', name: name, lat: lat, lon: lon, zoom: 10 };
     });
   }
+  function bumpPlace() {
+    placeReq += 1;
+    return placeReq;
+  }
+  function placeStamp() {
+    return { id: placeReq, lat: place.lat, lon: place.lon };
+  }
+  function stalePlace(stamp) {
+    return !stamp || stamp.id !== placeReq || stamp.lat !== place.lat || stamp.lon !== place.lon;
+  }
   function seedPlace() {
-    if (readSaved()) return false;
+    if (readSaved()) {
+      bumpPlace();
+      return false;
+    }
     var home = readHomePlace();
     if (home) {
       place = home;
       visitorPlace = true;
+      bumpPlace();
       return false;
     }
     place = {
@@ -143,13 +162,17 @@
       keepName: true
     };
     visitorPlace = false;
+    placePending = true;
+    bumpPlace();
     return true;
   }
   function applyLookupPlace(next, fallback) {
     if (placeChosen) return;
     place = next;
     visitorPlace = !fallback;
+    placePending = false;
     if (fallback) place.keepName = true;
+    bumpPlace();
     paintPlace();
     movePin(true);
     if (map) {
@@ -260,6 +283,9 @@
     placeSaved = true;
     visitorPlace = true;
     placeChosen = true;
+    placePending = false;
+    choiceSeq += 1;
+    bumpPlace();
     paintPlace();
     movePin(true);
     save();
@@ -292,7 +318,10 @@
       return;
     }
     note('Asking for this device’s location…');
+    var gpsToken = ++gpsSeq;
+    var seenChoice = choiceSeq;
     navigator.geolocation.getCurrentPosition(function (pos) {
+      if (gpsToken !== gpsSeq || seenChoice !== choiceSeq) return;
       applyPlace({
         id: 'gps',
         q: 'My Location',
@@ -303,6 +332,7 @@
       });
       note('Centered on this device.');
     }, function () {
+      if (gpsToken !== gpsSeq || seenChoice !== choiceSeq) return;
       note('Location permission was blocked. Search a ZIP or city instead.');
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
   }
@@ -936,6 +966,7 @@
     return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
   function nearPort() {
+    if (placePending) return false;
     return !!(place && isFinite(place.lat) && isFinite(place.lon) && kmFromPort(place.lat, place.lon) <= 100);
   }
   function setTideVisible(show) {
@@ -945,6 +976,7 @@
     tide.style.display = show ? '' : 'none';
   }
   function loadGlance() {
+    var stamp = placeStamp();
     if (!nearPort()) {
       setTideVisible(false);
     } else {
@@ -954,6 +986,7 @@
       }).format(new Date()).replace(/-/g, '');
       var tideUrl = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + start + '&range=48';
       fetch(tideUrl).then(function (res) { return res.json(); }).then(function (data) {
+        if (stalePlace(stamp) || !nearPort()) return;
         var rows = data.predictions || [];
         var next = null;
         var nowParts = new Intl.DateTimeFormat('en-US', {
@@ -975,6 +1008,7 @@
         var clock = ((next.hour % 12) || 12) + ':' + next.minute + (next.hour >= 12 ? ' PM' : ' AM');
         glanceText('wxTide', 'Port Canaveral ' + kind.toLowerCase() + ' ' + clock + ', ' + next.v.toFixed(1) + ' ft');
       }).catch(function () {
+        if (stalePlace(stamp) || !nearPort()) return;
         glanceText('wxTide', 'Port Canaveral tides');
       });
     }
@@ -1002,6 +1036,7 @@
     });
   }
   function loadForecast() {
+    var stamp = placeStamp();
     var cond = $('wxCond');
     cond.textContent = 'Tuning the forecast…';
     clearNode($('wxFacts'));
@@ -1018,7 +1053,11 @@
       temp.textContent = 'Loading';
       temp.classList.add('is-pending');
     }
-    var current = fetch(meteo).then(function (res) { return res.json(); }).then(paintMeteo).catch(function () {
+    var current = fetch(meteo).then(function (res) { return res.json(); }).then(function (data) {
+      if (stalePlace(stamp)) return;
+      paintMeteo(data);
+    }).catch(function () {
+      if (stalePlace(stamp)) return;
       cond.textContent = 'The forecast did not load.';
       if (temp) {
         temp.textContent = 'Unavailable';
@@ -1039,6 +1078,7 @@
       if (!res.ok) throw new Error('nws');
       return res.json();
     }).then(function (data) {
+      if (stalePlace(stamp)) return;
       var props = data.properties || {};
       var rel = props.relativeLocation && props.relativeLocation.properties;
       if (rel && rel.city && !place.keepName && place.id !== 'gps' && place.id !== 'us' && place.id !== 'caribbean' && place.id !== 'cococay') {
@@ -1048,6 +1088,7 @@
       }
       if (props.forecast) {
         fetch(props.forecast, { headers: { Accept: 'application/geo+json' } }).then(function (res) { return res.json(); }).then(function (cast) {
+          if (stalePlace(stamp)) return;
           var periods = (cast.properties && cast.properties.periods) || [];
           if (periods[0] && periods[0].shortForecast) cond.textContent = periods[0].shortForecast;
         }).catch(function () {});
@@ -1055,7 +1096,11 @@
     }).catch(function () { /* Open-Meteo still covers the numbers */ });
     fetch('https://api.weather.gov/alerts/active?point=' + place.lat.toFixed(4) + ',' + place.lon.toFixed(4), {
       headers: { Accept: 'application/geo+json' }
-    }).then(function (res) { return res.json(); }).then(paintAlerts).catch(function () {
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (stalePlace(stamp)) return;
+      paintAlerts(data);
+    }).catch(function () {
+      if (stalePlace(stamp)) return;
       paintAlerts(null);
     });
     return current;
@@ -1206,16 +1251,21 @@
       '&current=wave_height,wave_direction,wave_period,sea_surface_temperature&length_unit=imperial&timezone=auto';
   }
   function loadMarine() {
+    var stamp = placeStamp();
+    var localName = place.name;
     var box = $('wxMarine');
     clearNode(box);
     var jobs = [fetch(marineUrl(PORT.lat, PORT.lon)).then(function (res) { return res.json(); }).then(function (data) {
+      if (stalePlace(stamp)) return;
       box.appendChild(seaCard('Port Canaveral', data.current));
     }).catch(function () {
+      if (stalePlace(stamp)) return;
       box.appendChild(seaCard('Port Canaveral', null));
     })];
     if (miles(place.lat, place.lon, PORT.lat, PORT.lon) > 25) {
       jobs.push(fetch(marineUrl(place.lat, place.lon)).then(function (res) { return res.json(); }).then(function (data) {
-        box.appendChild(seaCard('Seas near ' + place.name, data.current));
+        if (stalePlace(stamp)) return;
+        box.appendChild(seaCard('Seas near ' + localName, data.current));
       }).catch(function () {}));
     }
     return Promise.all(jobs);
@@ -1297,7 +1347,9 @@
       var q = $('wxQuery').value.replace(/\s+/g, ' ').trim();
       if (!q) return;
       note('Looking up ' + q + '…');
+      var seq = ++searchSeq;
       geocode(q).then(function (hit) {
+        if (seq !== searchSeq) return;
         if (!hit) {
           note('No match for that ZIP or city.');
           return;
@@ -1312,6 +1364,7 @@
         });
         note('Centered on ' + place.name + '.');
       }).catch(function () {
+        if (seq !== searchSeq) return;
         note('The place lookup did not answer.');
       });
     });
