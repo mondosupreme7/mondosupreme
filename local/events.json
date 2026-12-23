@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:47:44Z",
+ "updated": "2026-12-23T08:50:19Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -11,7 +11,7 @@
    "name": "City of Cocoa",
    "url": "https://www.cocoafl.gov/common/modules/iCalendar/iCalendar.aspx?catID=15&feed=calendar",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "City of Cocoa Beach",
@@ -53,19 +53,19 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 12
+   "count": 10
   },
   {
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 26
+   "count": 23
   },
   {
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events",
    "ok": true,
-   "count": 8
+   "count": 7
   },
   {
    "name": "Canaveral Port Authority",
@@ -82,76 +82,6 @@
  ],
  "events": [
   {
-   "id": "f087c94c5341063b",
-   "title": "Evening Open Gym at Walter Butler Community Center",
-   "start": "2026-12-21T23:00:00Z",
-   "end": "2026-12-22T01:00:00Z",
-   "town": "Port St. John",
-   "venue": "Walter Butler Community Center",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Open Gym is available to the public at no cost. Free",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "b10b724cee1ba10b",
-   "title": "A CHRISTMAS CAROL",
-   "start": "2026-12-22T00:30:00Z",
-   "end": "2026-12-22T03:00:00Z",
-   "town": "Melbourne",
-   "venue": "KING CENTER FOR THE PERFORMING ARTS",
-   "category": "Arts",
-   "url": "https://www.visitspacecoast.com/event/a-christmas-carol/",
-   "description": "The true spirit of Christmas lives in this heartwarming production of Charles Dicken\u2019s holiday classic. Audiences, young and old, will leave the theater enchanted by this timeless tale of the miraculous redemption of Ebenezer Scrooge. Guided by the ghosts of Jacob Marley, and Christmas Past, Present and Future, the world\u2019s most famous miser undergoes a magical, stirring transformation into a marve",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "265ce144c523bcec",
-   "title": "Winter Camp at PSJCC",
-   "start": "2026-12-22T12:00:00Z",
-   "end": "2026-12-22T23:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Community Center",
-   "category": "Arts",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "6ceaac6b0263f186",
-   "title": "Seniors At Lunch",
-   "start": "2026-12-22T15:00:00Z",
-   "end": "2026-12-22T18:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Community Center",
-   "category": "Food & Markets",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "a215fec7f3ceef95",
-   "title": "Sensory Playtime",
-   "start": "2026-12-22T15:30:00Z",
-   "end": "2026-12-22T16:30:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Public Library",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "description": "A sensory-friendly play event for ages 3+, featuring hands-on activity bins with kinetic sand, rice, beans, and more. Adult supervision required.",
-   "source": "Port St. John Library",
-   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "kind": "event"
-  },
-  {
    "id": "1aa6c902bb4a6073",
    "title": "Odyssey of the Seas in port",
    "start": "2026-12-22T18:00:00Z",
@@ -166,20 +96,6 @@
    "kind": "cruise"
   },
   {
-   "id": "7c4b33f3514c4d9f",
-   "title": "Tabletop Game Night",
-   "start": "2026-12-22T22:00:00Z",
-   "end": "2026-12-22T23:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Public Library",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "description": "Join us for Tabletop Game Night every Wednesday from 5:00\u20137:00 PM! The library provides a variety of board games and card games for all ages. Simply visit the Youth Services Desk to borrow a game, then settle in and play at the library. Bring your family, invite your friends, or meet new people while enjoying an evening of fun, friendly games. No registration required; just drop in and play!",
-   "source": "Port St. John Library",
-   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "kind": "event"
-  },
-  {
    "id": "5362bfffacf61fd8",
    "title": "Norwegian Getaway in port",
    "start": "2026-12-22T22:00:00Z",
@@ -192,20 +108,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "c3f36197966381ba",
-   "title": "Canceled - City Council Presentation Meeting",
-   "start": "2026-12-22T22:30:00Z",
-   "end": "2026-12-23T04:59:00Z",
-   "town": "Titusville",
-   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2834",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2834",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
   },
   {
    "id": "2de8f1f74c0c8418",
@@ -1199,6 +1101,34 @@
    "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9800",
    "source": "City of Cocoa Beach",
    "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "e0284cba7e3ee757",
+   "title": "City Hall Closed - New Year's Day",
+   "start": "2027-01-01T13:00:00Z",
+   "end": "2027-01-01T22:00:00Z",
+   "town": "Titusville",
+   "venue": "City Hall - 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=2488",
+   "description": "https://www.titusville.com/calendar.aspx?EID=2488",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "9b52ffbb90cb88c9",
+   "title": "Brevard Count Dog Training Club Lure Course",
+   "start": "2027-01-01T14:00:00Z",
+   "end": "2027-01-01T22:00:00Z",
+   "town": "Cocoa",
+   "venue": "Cocoa Riverfront Park - 401 Riveredge Blvd. Cocoa FL 32922",
+   "category": "Family",
+   "url": "https://www.cocoafl.gov/calendar.aspx?EID=6364",
+   "description": "https://www.cocoafl.gov/calendar.aspx?EID=6364",
+   "source": "City of Cocoa",
+   "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
    "kind": "event"
   }
  ]
