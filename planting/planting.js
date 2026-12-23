@@ -41,6 +41,7 @@
       button.type = 'button';
       button.textContent = name.slice(0, 3);
       button.title = name;
+      button.setAttribute('aria-label', name);
       button.addEventListener('click', function () { show(index + 1, false); });
       bar.appendChild(button);
     });
