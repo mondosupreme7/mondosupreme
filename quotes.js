@@ -558,15 +558,25 @@
     if (event.persisted) showNext();
   });
 
-  var database = db();
-  if (readCache() || !database) commit();
+  function attachQuotes() {
+    var database = db();
+    if (!database || attachQuotes.wired) return false;
+    attachQuotes.wired = true;
+    database.ref('quotes/custom').on('value', function (snap) {
+      applyCustom(snap);
+    }, function () {
+      if (!committed) commit();
+    });
+    return true;
+  }
+  if (readCache() || !db()) commit();
   else preview();
-  if (!database) return;
-  database.ref('quotes/custom').on('value', function (snap) {
-    applyCustom(snap);
-  }, function () {
-    if (!committed) commit();
-  });
+  if (!attachQuotes()) {
+    document.addEventListener('mondo-firebase', function () {
+      if (!committed) commit();
+      attachQuotes();
+    });
+  }
   setTimeout(function () {
     if (!committed) commit();
   }, 800);

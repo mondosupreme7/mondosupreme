@@ -13,14 +13,39 @@
   ];
 
   function $(id) { return document.getElementById(id); }
+  var TODAY_KEY = 'mondosupreme.today.v1';
+  function readToday() {
+    try {
+      var bag = JSON.parse(localStorage.getItem(TODAY_KEY) || '{}');
+      return bag && typeof bag === 'object' ? bag : {};
+    } catch (e) { return {}; }
+  }
+  function rememberLine(id, value) {
+    if (!id || value == null) return;
+    var bag = readToday();
+    bag[id] = String(value);
+    try { localStorage.setItem(TODAY_KEY, JSON.stringify(bag)); } catch (e) {}
+  }
   function text(id, value, state) {
     var node = $(id);
     if (!node) return;
+    if (state === 'feed-pending' && node.getAttribute('data-saved') === '1') return;
     node.replaceChildren(document.createTextNode(value));
     node.classList.remove('feed-pending', 'feed-error', 'feed-empty');
     if (state) node.classList.add(state);
+    if (state === 'feed-pending' || state === 'feed-error') node.removeAttribute('data-saved');
+    else {
+      node.setAttribute('data-saved', '1');
+      rememberLine(id, value);
+    }
     var link = node.closest('a');
     if (link) link.setAttribute('aria-busy', state === 'feed-pending' ? 'true' : 'false');
+  }
+  function paintSaved() {
+    var bag = readToday();
+    ['homeLine', 'homeTide', 'homeLaunchLine', 'homeRecipeLine', 'homeShipLine', 'homeStockLine', 'homeTropics'].forEach(function (id) {
+      if (bag[id]) text(id, bag[id]);
+    });
   }
   function fail(id, message, again) {
     var node = $(id);
@@ -57,6 +82,8 @@
   }
   function greet() {
     if (typeof homeHello === 'function') text('homeGreet', homeHello());
+    var place = $('homePlace');
+    if (place) place.textContent = dateLine() + ' · Cocoa · 32927';
   }
   function dateLine() {
     return new Intl.DateTimeFormat('en-US', {
@@ -215,9 +242,19 @@
     var link = $('homeLaunch');
     if (link) link.setAttribute('aria-label', 'Next launch ' + line);
   }
+  function promoteLaunch(when) {
+    var row = $('homeLaunch');
+    var card = row && row.parentElement;
+    if (!row || !card || !when) return;
+    var delta = when.getTime() - Date.now();
+    if (delta < 48 * 3600000 && delta > -3600000 && card.firstElementChild !== row) {
+      card.insertBefore(row, card.firstElementChild);
+    }
+  }
   function armLaunch(when, detail) {
     launchWhen = when;
     launchDetail = detail;
+    promoteLaunch(when);
     paintLaunch();
     if (window.__homeLaunchTimer) clearInterval(window.__homeLaunchTimer);
     var left = when.getTime() - Date.now();
@@ -236,10 +273,7 @@
       var next = soonest(rows);
       if (!next) throw new Error('empty');
       armLaunch(next.when, next.name + ' from ' + next.pad);
-    }).catch(function () {
-      var row = backupLaunch();
-      armLaunch(new Date(row.net), row.name + ' from ' + row.pad + ' (backup schedule)');
-    });
+    }).catch(function () { fail('homeLaunchLine', 'Launch list didn’t load.', loadLaunch); });
   }
   function shortDate(iso) {
     var parts = String(iso || '').split('-');
@@ -369,6 +403,8 @@
       change.textContent = signedPct(row.dayChange);
       line.appendChild(change);
     }
+    line.setAttribute('data-saved', '1');
+    rememberLine('homeStockLine', line.textContent);
     var link = line.closest('a');
     if (link) {
       link.setAttribute('aria-busy', 'false');
@@ -446,8 +482,10 @@
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start);
   }
+  if (location.hash === '#guestbook') location.replace('/guestbook/');
   fillIcons();
   greet();
+  paintSaved();
   loadWeather();
   loadLaunch();
   loadShips();

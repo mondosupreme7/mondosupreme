@@ -1,5 +1,20 @@
 (function () {
   'use strict';
+  function syncTitles() {
+    var retro = document.documentElement.getAttribute('data-theme') === 'retro';
+    document.querySelectorAll('.wx-clean-title').forEach(function (node) {
+      if (retro) node.setAttribute('hidden', '');
+      else node.removeAttribute('hidden');
+    });
+    document.querySelectorAll('.wx-retro-title').forEach(function (node) {
+      if (retro) node.removeAttribute('hidden');
+      else node.setAttribute('hidden', '');
+    });
+  }
+  syncTitles();
+  if (window.MutationObserver) {
+    new MutationObserver(syncTitles).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
   var KEY = 'mondosupreme.weather.v1';
   var PORT = { lat: 28.4103, lon: -80.6188, name: 'Port Canaveral' };
   var FLORIDA = [[24.4, -87.7], [31.1, -79.9]];
