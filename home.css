@@ -414,6 +414,10 @@ html[data-theme="retro"] body.home-page .gb-tools select{
   color:var(--ink, #0f172a);
   font:650 14px/1.2 var(--font-ui, Inter, sans-serif)
 }
+html[data-theme="retro"] body.home-page .ticker,
+html[data-theme="retro"] body.home-page .ticker .ticker-track p{
+  color:#86efac !important
+}
 html[data-theme="retro"] .home-locate{
   border-radius:0;
   border:2px solid #fff;
