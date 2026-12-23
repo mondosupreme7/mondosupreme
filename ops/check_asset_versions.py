@@ -87,8 +87,13 @@ def shell_versions():
     return versions
 
 
+def is_cruises(page):
+    return page == "cruises" or page.startswith("cruises/")
+
+
 def check_shell_against_pages(versions, pages):
     mismatches = []
+    cruises_notes = []
     for path in pages:
         page = rel(path)
         for url in page_urls(path):
@@ -101,11 +106,14 @@ def check_shell_against_pages(versions, pages):
             expected = versions[asset]
             if ver != expected:
                 shown = ver if ver is not None else "(none)"
-                mismatches.append(
-                    "%s loads %s?v=%s; sw.js SHELL has %s?v=%s"
-                    % (page, asset, shown, asset, expected)
+                line = "%s loads %s?v=%s; sw.js SHELL has %s?v=%s" % (
+                    page, asset, shown, asset, expected
                 )
-    return mismatches
+                if is_cruises(page):
+                    cruises_notes.append(line)
+                else:
+                    mismatches.append(line)
+    return mismatches, cruises_notes
 
 
 def check_shell_versions(pages):
@@ -113,7 +121,7 @@ def check_shell_versions(pages):
     seen = {"/shell.js": {}, "/shell.css": {}}
     for path in pages:
         page = rel(path)
-        if page == "cruises" or page.startswith("cruises/"):
+        if is_cruises(page):
             continue
         for url in page_urls(path):
             parsed = split_asset(url)
@@ -137,8 +145,12 @@ def check_shell_versions(pages):
 def main():
     versions = shell_versions()
     pages = html_files()
-    mismatches = check_shell_against_pages(versions, pages)
+    mismatches, cruises_notes = check_shell_against_pages(versions, pages)
     mismatches.extend(check_shell_versions(pages))
+    if cruises_notes:
+        print("info (cruises pinned, ignored):")
+        for line in cruises_notes:
+            print("  " + line)
     if mismatches:
         print("Asset version mismatches:")
         for line in mismatches:
