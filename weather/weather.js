@@ -29,6 +29,14 @@
     { id: 'gps', label: 'My Location (GPS)', gps: true }
   ];
   var place = PRESETS[0];
+  var placeSaved = false;
+  var visitorPlace = false;
+  var placeChosen = false;
+  var placePending = false;
+  var placeReq = 0;
+  var searchSeq = 0;
+  var gpsSeq = 0;
+  var choiceSeq = 0;
   var opacity = 0.7;
   var rainOn = true;
   var nexradOn = true;
@@ -61,34 +69,136 @@
     var el = $('wxRadarNote');
     if (el) el.textContent = text;
   }
+  function readHomePlace() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('mondosupreme.place.v1') || 'null');
+      if (!saved || typeof saved !== 'object') return null;
+      var lat = Number(saved.lat);
+      var lon = Number(saved.lon);
+      var name = String(saved.name || '').trim();
+      if (!name || !isFinite(lat) || !isFinite(lon)) return null;
+      return { id: '', q: '', name: name, lat: lat, lon: lon, zoom: 10 };
+    } catch (e) { return null; }
+  }
   function readSaved() {
     try {
       var data = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (!data || typeof data.lat !== 'number' || typeof data.lon !== 'number') return;
-      place = {
-        id: data.id || '',
-        q: String(data.q || data.name || '32927'),
-        name: String(data.name || 'Cocoa, FL'),
-        lat: data.lat,
-        lon: data.lon,
-        zoom: typeof data.zoom === 'number' ? data.zoom : 10
-      };
+      if (!data || typeof data !== 'object') return false;
       if (typeof data.opacity === 'number') opacity = Math.min(1, Math.max(0.2, data.opacity));
       rainOn = data.rainviewer !== false;
       nexradOn = data.nexrad !== false;
       shipsOn = data.ships === true;
       futureOn = data.future !== false;
       if (data.speed === 350 || data.speed === 700 || data.speed === 1100) speedMs = data.speed;
-    } catch (e) { /* keep Cocoa */ }
+      if (typeof data.lat === 'number' && typeof data.lon === 'number') {
+        place = {
+          id: data.id || '',
+          q: String(data.q || data.name || ''),
+          name: String(data.name || 'Your location'),
+          lat: data.lat,
+          lon: data.lon,
+          zoom: typeof data.zoom === 'number' ? data.zoom : 10
+        };
+        placeSaved = true;
+        visitorPlace = true;
+        return true;
+      }
+    } catch (e) { /* seed from home, IP, or the default preset */ }
+    return false;
+  }
+  function getJSON(url) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 7000);
+    return fetch(url, { signal: ctrl.signal }).then(function (res) {
+      if (!res.ok) throw new Error('status');
+      return res.json();
+    }).then(function (data) {
+      clearTimeout(timer);
+      return data;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+  function lookupIp() {
+    return getJSON('https://ipwho.is/').then(function (data) {
+      if (!data || data.success === false) throw new Error('ip');
+      var lat = Number(data.latitude);
+      var lon = Number(data.longitude);
+      var name = String(data.city || data.region || data.country || '').trim();
+      if (!name || !isFinite(lat) || !isFinite(lon)) throw new Error('ip');
+      return { id: '', q: '', name: name, lat: lat, lon: lon, zoom: 10 };
+    });
+  }
+  function bumpPlace() {
+    placeReq += 1;
+    return placeReq;
+  }
+  function placeStamp() {
+    return { id: placeReq, lat: place.lat, lon: place.lon };
+  }
+  function stalePlace(stamp) {
+    return !stamp || stamp.id !== placeReq || stamp.lat !== place.lat || stamp.lon !== place.lon;
+  }
+  function seedPlace() {
+    if (readSaved()) {
+      bumpPlace();
+      return false;
+    }
+    var home = readHomePlace();
+    if (home) {
+      place = home;
+      visitorPlace = true;
+      bumpPlace();
+      return false;
+    }
+    place = {
+      id: '',
+      q: '',
+      name: 'Your location',
+      lat: PRESETS[0].lat,
+      lon: PRESETS[0].lon,
+      zoom: PRESETS[0].zoom,
+      keepName: true
+    };
+    visitorPlace = false;
+    placePending = true;
+    bumpPlace();
+    return true;
+  }
+  function applyLookupPlace(next, fallback) {
+    if (placeChosen) return;
+    place = next;
+    visitorPlace = !fallback;
+    placePending = false;
+    if (fallback) place.keepName = true;
+    bumpPlace();
+    paintPlace();
+    movePin(true);
+    if (map) {
+      if (visitorPlace) map.setView([place.lat, place.lon], place.zoom || 8);
+      else showFlorida();
+    }
+    loadForecast();
+    loadMarine();
+    loadGlance();
+  }
+  function lookupAndApply() {
+    lookupIp().then(function (found) {
+      applyLookupPlace(found, false);
+    }, function () {
+      applyLookupPlace({
+        id: '',
+        q: '',
+        name: 'Your location',
+        lat: PRESETS[0].lat,
+        lon: PRESETS[0].lon,
+        zoom: PRESETS[0].zoom
+      }, true);
+    });
   }
   function save() {
     var payload = {
-      id: place.id || '',
-      q: place.q,
-      name: place.name,
-      lat: place.lat,
-      lon: place.lon,
-      zoom: place.zoom,
       opacity: opacity,
       rainviewer: rainOn,
       nexrad: nexradOn,
@@ -96,6 +206,14 @@
       future: futureOn,
       speed: speedMs
     };
+    if (placeSaved) {
+      payload.id = place.id || '';
+      payload.q = place.q;
+      payload.name = place.name;
+      payload.lat = place.lat;
+      payload.lon = place.lon;
+      payload.zoom = place.zoom;
+    }
     try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (e) {}
   }
   function compass(deg) {
@@ -133,7 +251,7 @@
     var line = $('wxPlace');
     if (line) line.textContent = place.name + (place.q ? ' · ' + place.q : '');
     var query = $('wxQuery');
-    if (query && document.activeElement !== query) query.value = place.q || '';
+    if (query && document.activeElement !== query) query.value = place.q || place.name || '';
     Array.prototype.forEach.call(document.querySelectorAll('#wxPresets .btn'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-preset') === (place.id || '') ? 'true' : 'false');
     });
@@ -162,11 +280,18 @@
       lon: next.lon,
       zoom: next.zoom || 10
     };
+    placeSaved = true;
+    visitorPlace = true;
+    placeChosen = true;
+    placePending = false;
+    choiceSeq += 1;
+    bumpPlace();
     paintPlace();
     movePin(true);
     save();
     loadForecast();
     loadMarine();
+    loadGlance();
   }
 
   function buildPresets() {
@@ -193,7 +318,10 @@
       return;
     }
     note('Asking for this device’s location…');
+    var gpsToken = ++gpsSeq;
+    var seenChoice = choiceSeq;
     navigator.geolocation.getCurrentPosition(function (pos) {
+      if (gpsToken !== gpsSeq || seenChoice !== choiceSeq) return;
       applyPlace({
         id: 'gps',
         q: 'My Location',
@@ -204,6 +332,7 @@
       });
       note('Centered on this device.');
     }, function () {
+      if (gpsToken !== gpsSeq || seenChoice !== choiceSeq) return;
       note('Location permission was blocked. Search a ZIP or city instead.');
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
   }
@@ -240,8 +369,13 @@
     if (nexradOn) nexradLayer.addTo(map);
     shipLayer = L.layerGroup();
     movePin(false);
-    showFlorida();
-    setTimeout(function () { map.invalidateSize(); showFlorida(); }, 200);
+    if (visitorPlace) map.setView([place.lat, place.lon], place.zoom || 8);
+    else showFlorida();
+    setTimeout(function () {
+      map.invalidateSize();
+      if (visitorPlace) map.setView([place.lat, place.lon], place.zoom || 8);
+      else showFlorida();
+    }, 200);
   }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -820,35 +954,64 @@
     var node = $(id);
     if (node) node.textContent = value;
   }
+  var PORT_LAT = 28.41;
+  var PORT_LON = -80.60;
+  function kmFromPort(lat, lon) {
+    var rad = Math.PI / 180;
+    var dLat = (PORT_LAT - lat) * rad;
+    var dLon = (PORT_LON - lon) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat * rad) * Math.cos(PORT_LAT * rad) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function nearPort() {
+    if (placePending) return false;
+    return !!(place && isFinite(place.lat) && isFinite(place.lon) && kmFromPort(place.lat, place.lon) <= 100);
+  }
+  function setTideVisible(show) {
+    var tide = $('wxTide');
+    if (!tide) return;
+    tide.hidden = !show;
+    tide.style.display = show ? '' : 'none';
+  }
   function loadGlance() {
-    var start = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).format(new Date()).replace(/-/g, '');
-    var tideUrl = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + start + '&range=48';
-    fetch(tideUrl).then(function (res) { return res.json(); }).then(function (data) {
-      var rows = data.predictions || [];
-      var next = null;
-      var nowParts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      }).formatToParts(new Date());
-      var nowMap = {};
-      nowParts.forEach(function (part) { nowMap[part.type] = part.value; });
-      var nowKey = nowMap.year + '-' + nowMap.month + '-' + nowMap.day + ' ' + nowMap.hour + ':' + nowMap.minute;
-      rows.forEach(function (row) {
-        var match = String(row.t || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
-        if (!match) return;
-        var key = match[1] + '-' + match[2] + '-' + match[3] + ' ' + match[4] + ':' + match[5];
-        if (key < nowKey) return;
-        if (!next || key < next.key) next = { key: key, hour: Number(match[4]), minute: match[5], type: row.type, v: Number(row.v) };
+    var stamp = placeStamp();
+    if (!nearPort()) {
+      setTideVisible(false);
+    } else {
+      setTideVisible(true);
+      var start = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date()).replace(/-/g, '');
+      var tideUrl = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + start + '&range=48';
+      fetch(tideUrl).then(function (res) { return res.json(); }).then(function (data) {
+        if (stalePlace(stamp) || !nearPort()) return;
+        var rows = data.predictions || [];
+        var next = null;
+        var nowParts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date());
+        var nowMap = {};
+        nowParts.forEach(function (part) { nowMap[part.type] = part.value; });
+        var nowKey = nowMap.year + '-' + nowMap.month + '-' + nowMap.day + ' ' + nowMap.hour + ':' + nowMap.minute;
+        rows.forEach(function (row) {
+          var match = String(row.t || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+          if (!match) return;
+          var key = match[1] + '-' + match[2] + '-' + match[3] + ' ' + match[4] + ':' + match[5];
+          if (key < nowKey) return;
+          if (!next || key < next.key) next = { key: key, hour: Number(match[4]), minute: match[5], type: row.type, v: Number(row.v) };
+        });
+        if (!next) throw new Error('empty');
+        var kind = next.type === 'H' ? 'High' : 'Low';
+        var clock = ((next.hour % 12) || 12) + ':' + next.minute + (next.hour >= 12 ? ' PM' : ' AM');
+        glanceText('wxTide', 'Port Canaveral ' + kind.toLowerCase() + ' ' + clock + ', ' + next.v.toFixed(1) + ' ft');
+      }).catch(function () {
+        if (stalePlace(stamp) || !nearPort()) return;
+        glanceText('wxTide', 'Port Canaveral tides');
       });
-      if (!next) throw new Error('empty');
-      var kind = next.type === 'H' ? 'High' : 'Low';
-      var clock = ((next.hour % 12) || 12) + ':' + next.minute + (next.hour >= 12 ? ' PM' : ' AM');
-      glanceText('wxTide', 'Port Canaveral ' + kind.toLowerCase() + ' ' + clock + ', ' + next.v.toFixed(1) + ' ft');
-    }).catch(function () {
-      glanceText('wxTide', 'Port Canaveral tides');
-    });
+    }
     var stormUrl = 'https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Active_Hurricanes_v1/FeatureServer/1/query?where=' +
       encodeURIComponent("BASIN='AL'") + '&outFields=STORMNAME,STORMTYPE&returnGeometry=false&f=json';
     fetch(stormUrl).then(function (res) { return res.json(); }).then(function (data) {
@@ -873,6 +1036,7 @@
     });
   }
   function loadForecast() {
+    var stamp = placeStamp();
     var cond = $('wxCond');
     cond.textContent = 'Tuning the forecast…';
     clearNode($('wxFacts'));
@@ -889,7 +1053,11 @@
       temp.textContent = 'Loading';
       temp.classList.add('is-pending');
     }
-    var current = fetch(meteo).then(function (res) { return res.json(); }).then(paintMeteo).catch(function () {
+    var current = fetch(meteo).then(function (res) { return res.json(); }).then(function (data) {
+      if (stalePlace(stamp)) return;
+      paintMeteo(data);
+    }).catch(function () {
+      if (stalePlace(stamp)) return;
       cond.textContent = 'The forecast did not load.';
       if (temp) {
         temp.textContent = 'Unavailable';
@@ -910,15 +1078,17 @@
       if (!res.ok) throw new Error('nws');
       return res.json();
     }).then(function (data) {
+      if (stalePlace(stamp)) return;
       var props = data.properties || {};
       var rel = props.relativeLocation && props.relativeLocation.properties;
-      if (rel && rel.city && place.id !== 'gps' && place.id !== 'us' && place.id !== 'caribbean' && place.id !== 'cococay') {
+      if (rel && rel.city && !place.keepName && place.id !== 'gps' && place.id !== 'us' && place.id !== 'caribbean' && place.id !== 'cococay') {
         place.name = rel.city + (rel.state ? ', ' + rel.state : '');
         paintPlace();
-        save();
+        if (placeSaved) save();
       }
       if (props.forecast) {
         fetch(props.forecast, { headers: { Accept: 'application/geo+json' } }).then(function (res) { return res.json(); }).then(function (cast) {
+          if (stalePlace(stamp)) return;
           var periods = (cast.properties && cast.properties.periods) || [];
           if (periods[0] && periods[0].shortForecast) cond.textContent = periods[0].shortForecast;
         }).catch(function () {});
@@ -926,7 +1096,11 @@
     }).catch(function () { /* Open-Meteo still covers the numbers */ });
     fetch('https://api.weather.gov/alerts/active?point=' + place.lat.toFixed(4) + ',' + place.lon.toFixed(4), {
       headers: { Accept: 'application/geo+json' }
-    }).then(function (res) { return res.json(); }).then(paintAlerts).catch(function () {
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (stalePlace(stamp)) return;
+      paintAlerts(data);
+    }).catch(function () {
+      if (stalePlace(stamp)) return;
       paintAlerts(null);
     });
     return current;
@@ -1077,16 +1251,21 @@
       '&current=wave_height,wave_direction,wave_period,sea_surface_temperature&length_unit=imperial&timezone=auto';
   }
   function loadMarine() {
+    var stamp = placeStamp();
+    var localName = place.name;
     var box = $('wxMarine');
     clearNode(box);
     var jobs = [fetch(marineUrl(PORT.lat, PORT.lon)).then(function (res) { return res.json(); }).then(function (data) {
+      if (stalePlace(stamp)) return;
       box.appendChild(seaCard('Port Canaveral', data.current));
     }).catch(function () {
+      if (stalePlace(stamp)) return;
       box.appendChild(seaCard('Port Canaveral', null));
     })];
     if (miles(place.lat, place.lon, PORT.lat, PORT.lon) > 25) {
       jobs.push(fetch(marineUrl(place.lat, place.lon)).then(function (res) { return res.json(); }).then(function (data) {
-        box.appendChild(seaCard('Seas near ' + place.name, data.current));
+        if (stalePlace(stamp)) return;
+        box.appendChild(seaCard('Seas near ' + localName, data.current));
       }).catch(function () {}));
     }
     return Promise.all(jobs);
@@ -1143,7 +1322,7 @@
   function boot() {
     var year = $('yr');
     if (year) year.textContent = String(new Date().getFullYear());
-    readSaved();
+    var needIp = seedPlace();
     buildPresets();
     $('wxOpacity').value = String(Math.round(opacity * 100));
     $('wxSpeed').value = String(speedMs);
@@ -1168,7 +1347,9 @@
       var q = $('wxQuery').value.replace(/\s+/g, ' ').trim();
       if (!q) return;
       note('Looking up ' + q + '…');
+      var seq = ++searchSeq;
       geocode(q).then(function (hit) {
+        if (seq !== searchSeq) return;
         if (!hit) {
           note('No match for that ZIP or city.');
           return;
@@ -1183,6 +1364,7 @@
         });
         note('Centered on ' + place.name + '.');
       }).catch(function () {
+        if (seq !== searchSeq) return;
         note('The place lookup did not answer.');
       });
     });
@@ -1231,6 +1413,7 @@
       if (event.detail && event.detail.muted) stopMusic();
     });
     setInterval(loadRadar, 8 * 60 * 1000);
+    if (needIp) lookupAndApply();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
