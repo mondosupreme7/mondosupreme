@@ -105,6 +105,17 @@
     if (place && place.name) node.textContent = dateLine() + ' · ' + place.name;
     else node.textContent = dateLine() + ' · Set your location';
   }
+  function setPlaceStatus(message) {
+    var node = $('homePlaceStatus');
+    if (!node) return;
+    if (message) {
+      node.hidden = false;
+      node.textContent = message;
+    } else {
+      node.hidden = true;
+      node.textContent = '';
+    }
+  }
   function setBusy(id, busy) {
     var node = $(id);
     if (!node) return;
@@ -126,7 +137,7 @@
     });
   }
   function reverseName(lat, lon) {
-    var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' +
+    var url = 'https://api-bdc.io/data/reverse-geocode-client?latitude=' +
       encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=en';
     return getJSON(url).then(function (data) {
       var name = String((data && (data.city || data.locality || data.principalSubdivision)) || '').trim();
@@ -144,9 +155,17 @@
         var lat = pos && pos.coords && pos.coords.latitude;
         var lon = pos && pos.coords && pos.coords.longitude;
         if (!isFinite(lat) || !isFinite(lon)) { reject(new Error('geo')); return; }
+        setPlaceStatus('');
+        savePlace({ name: 'Your location', lat: lat, lon: lon, source: 'device' });
+        refreshLocalStats();
         reverseName(lat, lon).then(function (name) {
-          resolve({ name: name, lat: lat, lon: lon, source: 'device' });
-        }, reject);
+          savePlace({ name: name, lat: lat, lon: lon, source: 'device' });
+          setPlaceStatus('');
+          resolve(place);
+        }, function () {
+          setPlaceStatus("Couldn't find a place name, showing weather for your location");
+          resolve(place);
+        });
       }, function () { reject(new Error('denied')); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
   }
@@ -210,9 +229,7 @@
     btn.addEventListener('click', function () {
       btn.disabled = true;
       btn.setAttribute('aria-busy', 'true');
-      locateFromDevice().then(function (found) {
-        savePlace(found);
-        refreshLocalStats();
+      locateFromDevice().then(function () {
       }, function () {
         if (!place) {
           fail('homeLine', 'Set your location.', function () { bindLocateRetry(); });

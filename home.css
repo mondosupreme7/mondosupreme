@@ -404,6 +404,12 @@ html[data-theme="retro"] body.home-page .gb-tools select{
   font:500 13px/1.3 var(--font-ui, Inter, sans-serif);
   overflow-wrap:anywhere
 }
+.home-place-status{
+  margin:-4px 0 8px;
+  color:var(--ink-muted);
+  font:500 13px/1.35 var(--font-ui, Inter, sans-serif)
+}
+.home-place-status[hidden]{display:none !important}
 .home-locate{
   flex:0 0 auto;
   min-height:44px;
