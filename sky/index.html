@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://api.open-meteo.com https://api.met.no https://api.wheretheiss.at https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Tonight's sky — Mondosupreme</title>
+<meta name="description" content="Sunset, the moon, and whether the space station makes a bright pass over Cocoa tonight.">
+<link rel="canonical" href="https://mondosupreme.com/sky/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mondosupreme">
+<meta property="og:title" content="Tonight's sky — Mondosupreme">
+<meta property="og:description" content="Sunset, the moon, and whether the space station makes a bright pass over Cocoa tonight.">
+<meta property="og:url" content="https://mondosupreme.com/sky/">
+<meta property="og:image" content="https://mondosupreme.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tonight's sky — Mondosupreme">
+<meta name="twitter:description" content="Sunset, the moon, and whether the space station makes a bright pass over Cocoa tonight.">
+<meta name="twitter:image" content="https://mondosupreme.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=12">
+<link rel="stylesheet" href="/retro.css?v=7">
+<link rel="stylesheet" href="/retro-theme.css?v=2">
+<link rel="stylesheet" href="/shell.css?v=29">
+<link rel="stylesheet" href="/readable.css?v=28">
+<link rel="stylesheet" href="/today.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/sky/" class="brand">Sky</a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="wrap today-call">
+ <section class="desk" aria-labelledby="skyTitle">
+  <p class="today-kicker">Cocoa · 32927</p>
+  <h1 id="skyTitle">Tonight's sky</h1>
+  <p id="skyWhy" class="today-why">Checking sunset, the moon, and the space station.</p>
+  <div id="skyTape" class="today-tape" hidden></div>
+ </section>
+ <p id="skyPass" class="today-why"></p>
+ <p id="skyFresh" class="today-fresh" aria-busy="true">Loading the night…</p>
+ <p class="today-fine">Sunset is the local forecast. The moon is from MET Norway. A bright pass means the station is sunlit and at least 10° up. The time can be off by about a minute.</p>
+</main>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=6"></script>
+<script src="/shell.js?v=36"></script>
+<script src="night.js?v=1"></script>
+</body>
+</html>

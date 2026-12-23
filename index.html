@@ -17,7 +17,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hqjicz4PJ00PRg9jpXNAq6AVyWuQDvpAEU34bn6KlA4=' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://ipwho.is https://api.bigdatacloud.net https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.tidesandcurrents.noaa.gov https://ll.thespacedevs.com https://services9.arcgis.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hqjicz4PJ00PRg9jpXNAq6AVyWuQDvpAEU34bn6KlA4=' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://ipwho.is https://api.bigdatacloud.net https://api.open-meteo.com https://air-quality-api.open-meteo.com https://marine-api.open-meteo.com https://api.weather.gov https://api.tidesandcurrents.noaa.gov https://api.met.no https://api.wheretheiss.at https://ll.thespacedevs.com https://services9.arcgis.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="/landing.js"></script>
 <title>Mondosupreme</title>
 <meta name="description" content="Weather, launches, recipes, and small games.">
@@ -82,6 +82,14 @@ document.getElementById("homeGreet").textContent=homeHello();
     <span class="home-brief-k">Tide</span>
     <span class="home-brief-v" id="homeTide">Port Canaveral tide</span>
    </a>
+   <a class="home-brief-row" id="homeBeach" href="/beach/">
+    <span class="home-brief-k">Beach</span>
+    <span class="home-brief-v" id="homeBeachLine">Cocoa Beach</span>
+   </a>
+   <a class="home-brief-row" id="homeSky" href="/sky/">
+    <span class="home-brief-k">Sky</span>
+    <span class="home-brief-v" id="homeSkyLine">Tonight over Cocoa</span>
+   </a>
    <a class="home-brief-row" id="homeLaunch" href="/launches/">
     <span class="home-brief-k">Launch</span>
     <span class="home-brief-v" id="homeLaunchLine">Checking launches</span>
@@ -118,6 +126,8 @@ document.getElementById("homeGreet").textContent=homeHello();
  <p class="studio-footer">© <span id="yr"></span> Mondosupreme · <a href="/about/">About</a> · <a href="/guestbook/">Guestbook</a> · <a href="/privacy/">Privacy</a></p>
  <p class="home-visits"><span class="visually-hidden">Visitors: </span><span class="count-lcd counter" id="counter" aria-hidden="true"></span><span class="visually-hidden" id="visitsText"></span></p>
 </div></footer>
+<script src="/beach/call.js?v=1"></script>
+<script src="/sky/night.js?v=1"></script>
 <script src="/home.js?v=19"></script>
 <script src="/firebase-boot.js"></script>
 <script src="/retro-theme.js"></script>
