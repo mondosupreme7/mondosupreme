@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Guestbook — Mondosupreme</title>
+<meta name="description" content="Sign the Mondosupreme guestbook. A note without an account stays on this phone.">
+<link rel="canonical" href="https://mondosupreme.com/guestbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mondosupreme">
+<meta property="og:title" content="Guestbook — Mondosupreme">
+<meta property="og:description" content="Sign the Mondosupreme guestbook. A note without an account stays on this phone.">
+<meta property="og:url" content="https://mondosupreme.com/guestbook/">
+<meta property="og:image" content="https://mondosupreme.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guestbook — Mondosupreme">
+<meta name="twitter:description" content="Sign the Mondosupreme guestbook. A note without an account stays on this phone.">
+<meta name="twitter:image" content="https://mondosupreme.com/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=12">
+<link rel="stylesheet" href="/retro.css?v=7">
+<link rel="stylesheet" href="/shell.css?v=29">
+<link rel="stylesheet" href="/readable.css?v=28">
+<link rel="stylesheet" href="/home.css?v=17">
+</head>
+<body class="home-page">
+<header class="site-header"><div class="wrap hdr">
+ <a href="/" class="brand"><span class="logo">🍲</span><span>Mondosupreme</span></a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="wrap">
+ <h1>Guestbook</h1>
+ <p class="home-place">A signed-in note is shared. Without an account, the note stays on this phone.</p>
+ <button type="button" class="home-quote" id="quoteNext" title="Show the next quote">
+  <span id="quoteText" class="home-quote-text" aria-live="polite">Loading a thought for this visit…</span>
+  <span class="home-quote-foot"><span id="quoteBy"></span><span id="quoteMeta"></span></span>
+ </button>
+ <form class="quote-owner" id="quoteOwner" hidden>
+   <h3>Webmaster quote desk</h3>
+   <p>Add a quote to the shared pool, or pin one so visitors see a PINNED mark when it comes up.</p>
+   <label>Quote<textarea id="quoteInput" name="quote" maxlength="240" required rows="2"></textarea></label>
+   <label>Author<input id="quoteAuthorInput" name="author" type="text" maxlength="60" required></label>
+   <label class="quote-pin-check"><input id="quotePin" type="checkbox"> Pin this quote</label>
+   <div class="quote-owner-actions">
+    <button class="btn primary" type="submit">Add quote</button>
+    <button class="btn" id="quotePinCurrent" type="button">Pin the quote on screen</button>
+   </div>
+   <p id="quoteStatus" role="status"></p>
+   <ul class="quote-custom" id="quoteCustom"></ul>
+  </form>
+  <section class="gb-box" id="guestbook" aria-labelledby="gbTitle">
+   <h2 id="gbTitle">Sign the book</h2>
+   <p class="gb-lead">Leave a name and a short note.</p>
+   <p id="gbStatus" class="gb-status" role="status" hidden></p>
+   <form id="gbForm" class="gb-form" aria-labelledby="gbTitle">
+    <fieldset class="gb-stamps">
+     <legend>Stamp · <span id="gbStampName">Cool Sun</span></legend>
+     <div class="gb-stamp-row">
+      <label class="gb-stamp"><input type="radio" name="stamp" value="sun" checked><span>Cool Sun</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="alien"><span>Alien</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="ship"><span>Ship</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="chef"><span>Chef Hat</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="flame"><span>Flame</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="cat"><span>Cyber Cat</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="moon"><span>Moon</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="star"><span>Star</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="heart"><span>Heart</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="fish"><span>Fish</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="palm"><span>Palm</span></label>
+      <label class="gb-stamp"><input type="radio" name="stamp" value="rocket"><span>Rocket</span></label>
+     </div>
+    </fieldset>
+    <label class="gb-field" for="gbName">Name
+     <input id="gbName" name="name" maxlength="24" required pattern="[A-Za-z0-9_][A-Za-z0-9_ ]{0,23}" title="Letters, numbers, underscores, and spaces." autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
+    </label>
+    <label class="gb-field" for="gbNote">Note
+     <textarea id="gbNote" name="note" maxlength="280" required rows="2" enterkeyhint="send"></textarea>
+    </label>
+    <details class="gb-more" id="gbMore">
+     <summary>More options</summary>
+     <div class="gb-more-body">
+      <fieldset class="gb-moods">
+       <legend>Mood</legend>
+       <div class="gb-mood-row">
+        <label class="gb-mood"><input type="radio" name="mood" value="" checked><span>Skip</span></label>
+        <label class="gb-mood" data-mood="chill"><input type="radio" name="mood" value="chill"><span><i aria-hidden="true"></i>Chill</span></label>
+        <label class="gb-mood" data-mood="hype"><input type="radio" name="mood" value="hype"><span><i aria-hidden="true"></i>Hype</span></label>
+        <label class="gb-mood" data-mood="cozy"><input type="radio" name="mood" value="cozy"><span><i aria-hidden="true"></i>Cozy</span></label>
+        <label class="gb-mood" data-mood="wow"><input type="radio" name="mood" value="wow"><span><i aria-hidden="true"></i>Wow</span></label>
+       </div>
+      </fieldset>
+      <label class="gb-field" for="gbHome"><span>Homepage <span class="gb-opt">(optional)</span></span>
+       <input id="gbHome" name="homepage" type="url" inputmode="url" maxlength="200" placeholder="https://" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+      </label>
+      <label class="gb-field" for="gbWhere"><span>Location <span class="gb-opt">(optional)</span></span>
+       <input id="gbWhere" name="location" maxlength="40" autocomplete="off" enterkeyhint="done">
+      </label>
+     </div>
+    </details>
+    <div class="gb-actions">
+     <button class="btn primary" id="gbSign" type="submit">Sign the book</button>
+     <button id="gbClear" class="btn danger" type="button" hidden>Clear guestbook</button>
+    </div>
+   </form>
+   <search class="gb-tools" aria-label="Browse the book">
+    <label for="gbSort">Sort
+     <select id="gbSort">
+      <option value="new">Newest</option>
+      <option value="old">Oldest</option>
+     </select>
+    </label>
+    <label for="gbFilter">Stamp
+     <select id="gbFilter">
+      <option value="">All stamps</option>
+     </select>
+    </label>
+   </search>
+   <p id="gbCount" class="visually-hidden" role="status"></p>
+   <p id="gbEmpty" class="gb-empty" hidden>No notes yet.</p>
+   <div id="gbList" class="gb-list"></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">
+ <p class="studio-footer">© <span id="yr"></span> Mondosupreme · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+</div></footer>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=6"></script>
+<script src="/shell.js?v=34"></script>
+<script src="/quotes.js?v=3"></script>
+<script src="/guestbook.js?v=2"></script>
+</body>
+</html>

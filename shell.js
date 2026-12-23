@@ -72,12 +72,26 @@
 
   /* Find-only aliases. These are modes inside an app, not extra nav rows. */
   var findAliases = [
+    { kind: 'Game', title: 'Arcade', href: '/arcade/', text: 'arcade games cruiser brick breaker cabinet' },
     { kind: 'Game', title: 'High Seas Cruiser', href: '/arcade/', text: 'arcade seas cruise cart' },
     { kind: 'Game', title: 'Supreme Kitchen Rush', href: '/arcade/', text: 'arcade kitchen cart' },
     { kind: 'Game', title: 'Cyber Brick Breaker', href: '/arcade/', text: 'arcade breaker cart' },
+    { kind: 'Game', title: 'Cinderwell', href: '/cinderwell/', text: 'cinderwell strategy skirmish kilnward reedhost ore thatch hearth' },
+    { kind: 'Game', title: 'Cinderlatch', href: '/escape/', text: 'cinderlatch escape door locked room begin' },
+    { kind: 'Game', title: 'Saltflare', href: '/saltflare/', text: 'saltflare formation shooter moths flare skiff marsh' },
+    { kind: 'Game', title: 'Needlewake', href: '/needlewake/', text: 'needlewake vector shards glass needle field' },
+    { kind: 'Game', title: 'Half Strike Fortress', href: '/fps/', text: 'half strike fortress fps shooter labs sandstorm 2fort crowbar' },
     { kind: 'Game', title: 'Half Strike Fortress — Sector C Labs', href: '/fps/', text: 'fps half strike fortress labs crowbar' },
     { kind: 'Game', title: 'Half Strike Fortress — de_sandstorm', href: '/fps/', text: 'fps half strike fortress bomb sandstorm' },
-    { kind: 'Game', title: 'Half Strike Fortress — 2Fort', href: '/fps/', text: 'fps half strike fortress sentry 2fort' }
+    { kind: 'Game', title: 'Half Strike Fortress — 2Fort', href: '/fps/', text: 'fps half strike fortress sentry 2fort' },
+    { kind: 'Game', title: 'Phosphor Halls', href: '/phosphor/', text: 'phosphor halls maze lamp moth crumbs wardens cold lamp' },
+    { kind: 'Game', title: 'Night Ford', href: '/nightford/', text: 'night ford hopper cricket barges porch lights carts river' },
+    { kind: 'Game', title: 'Craft', href: '/mmo/', text: 'craft mmo faction class goldhaven realm' },
+    { kind: 'Game', title: 'Virtual Pet', href: '/pet/', text: 'virtual pet egg tamagotchi habitat park' },
+    { kind: 'Game', title: 'Word Game', href: '/wordle/', text: 'wordle word game daily five letter puzzle' },
+    { kind: 'Game', title: 'Connections', href: '/connections/', text: 'connections sudoku puzzle groups four daily mini' },
+    { kind: 'Game', title: 'Mini Crossword', href: '/crossword/', text: 'mini crossword trivia daily clues' },
+    { kind: 'Game', title: 'Mystic 8-Ball', href: '/8ball/', text: 'magic 8-ball mystic oracle fortune eight ball' }
   ];
 
   function addItem(list, item) {
@@ -504,41 +518,29 @@
   var FX_KEY = 'mondosupreme.fx.v1';
   /* One nav for every page: the top bar, the All Apps drawer, and Find. */
   var NAV = [
-    { group: 'Games', title: 'Games', href: '/games/', icon: 'joy', text: 'games list arcade puzzles word crossword pet 8-ball cinderwell' },
-    { group: 'Games', title: 'Arcade', href: '/arcade/', icon: 'joy', text: 'arcade games cruiser brick breaker cabinet saltflare needlewake phosphor night ford' },
-    { group: 'Games', title: 'Cinderwell', href: '/cinderwell/', icon: 'banner', text: 'cinderwell strategy skirmish kilnward reedhost ore thatch hearth' },
-    { group: 'Games', title: 'Cinderlatch', href: '/escape/', icon: 'door', text: 'cinderlatch escape door locked room begin' },
-    { group: 'Games', title: 'Saltflare', href: '/saltflare/', icon: 'flare', text: 'saltflare formation shooter moths flare skiff marsh' },
-    { group: 'Games', title: 'Needlewake', href: '/needlewake/', icon: 'needle', text: 'needlewake vector shards glass needle field' },
-    { group: 'Games', title: 'Half Strike Fortress', short: 'Half Strike', href: '/fps/', icon: 'gun', text: 'half strike fortress fps shooter labs sandstorm 2fort crowbar' },
-    { group: 'Games', title: 'Phosphor Halls', href: '/phosphor/', icon: 'lamp', text: 'phosphor halls maze lamp moth crumbs wardens cold lamp' },
-    { group: 'Games', title: 'Night Ford', href: '/nightford/', icon: 'ford', text: 'night ford hopper cricket barges porch lights carts river' },
-    { group: 'Games', title: 'Craft', href: '/mmo/', icon: 'sword', text: 'craft mmo faction class goldhaven realm' },
-    { group: 'Games', title: 'Virtual Pet', href: '/pet/', icon: 'egg', text: 'virtual pet egg tamagotchi habitat park' },
-    { group: 'Games', title: 'Word Game', href: '/wordle/', icon: 'word', text: 'wordle word game daily five letter puzzle' },
-    { group: 'Games', title: 'Connections', href: '/connections/', icon: 'puzzle', text: 'connections sudoku puzzle groups four daily mini' },
-    { group: 'Games', title: 'Mini Crossword', href: '/crossword/', icon: 'cross', text: 'mini crossword trivia daily clues' },
-    { group: 'Games', title: 'Mystic 8-Ball', href: '/8ball/', icon: 'ball', text: 'magic 8-ball mystic oracle fortune eight ball' },
-    { group: 'Tools', title: 'Recipes', href: '/recipes/', icon: 'pot', text: 'kitchen cookbook food cooking pasta dinner' },
-    { group: 'Tools', title: 'Grocery List', href: '/grocery/', icon: 'meal', text: 'grocery list shopping aisle servings cart' },
-    { group: 'Tools', title: 'Recipe TV', href: '/daily-recipe/', icon: 'tv', text: 'daily recipe youtube show realplayer chef television' },
-    { group: 'Tools', title: 'Search', href: '/search/', icon: 'search', text: 'ask search engine cyber butler find hollis' },
-    { group: 'Tools', title: 'Stocks', href: '/stocks/', icon: 'chart', text: 'stocks market quote oversold rsi swing screen ticker informational' },
-    { group: 'Tools', title: 'Weather', href: '/weather/', icon: 'radar', text: 'weather radar doppler forecast cocoa port canaveral temperature rain' },
-    { group: 'Tools', title: 'Cruises', href: '/cruises/', icon: 'ship', text: 'ships harbor cruise royal caribbean port canaveral sailing' },
-    { group: 'Tools', title: 'Launches', href: '/launches/', icon: 'rocket', text: 'launch launches launch control cape canaveral kennedy rocket falcon artemis starship countdown' },
-    { group: 'Tools', title: 'Tide & Surf', href: '/tides/', icon: 'tide', text: 'tide tides surf wave waves swell beach ocean port canaveral trident pier marine' },
-    { group: 'Tools', title: 'Local Guide', href: '/local/', icon: 'pin', text: 'local guide events calendar cocoa merritt island cocoa beach brevard town happening' },
-    { group: 'Tools', title: 'Planting', href: '/planting/', icon: 'sprout', text: 'planting garden zone 10a 32927 cocoa port st john vegetables herbs flowers fruit calendar' },
-    { group: 'Tools', title: 'Tropics', href: '/tropics/', icon: 'storm', text: 'tropics tropical hurricane hurricanes storm storms atlantic basin cyclone nhc' },
-    { group: 'Info', title: 'Home', href: '/', icon: 'home', text: 'home landing portal dashboard launcher' },
-    { group: 'Info', title: 'Wiki', href: '/wiki/', icon: 'book', text: 'wiki notes notebook pages' },
-    { group: 'Info', title: 'Chat', href: '/chat/', icon: 'aim', text: 'chat room talk messages public' },
-    { group: 'Info', title: 'Paint', href: '/board/', icon: 'paint', text: 'paint drawing whiteboard board canvas' },
-    { group: 'Info', title: 'Radio', href: '/radio/', icon: 'radio', text: 'radio soundboard stream stations synth' },
-    { group: 'Info', title: 'Bulletin Forum', href: '/forum/', icon: 'forum', text: 'forum bulletin board posts topics' },
-    { group: 'Info', title: 'Marketplace', href: '/market/', icon: 'gavel', text: 'marketplace market classifieds for sale listing shop ebay' },
-    { group: 'Info', title: 'Privacy', href: '/privacy/', icon: 'shield', text: 'privacy delete my data account policy' }
+    { group: 'Today', title: 'Home', href: '/', icon: 'home', text: 'home landing portal dashboard launcher space coast cocoa' },
+    { group: 'Today', title: 'Weather', href: '/weather/', icon: 'radar', text: 'weather radar doppler forecast cocoa port canaveral temperature rain' },
+    { group: 'Today', title: 'Tide & Surf', href: '/tides/', icon: 'tide', text: 'tide tides surf wave waves swell beach ocean port canaveral trident pier marine' },
+    { group: 'Today', title: 'Launches', href: '/launches/', icon: 'rocket', text: 'launch launches launch control cape canaveral kennedy rocket falcon artemis starship countdown' },
+    { group: 'Today', title: 'Cruises', href: '/cruises/', icon: 'ship', text: 'ships harbor cruise royal caribbean port canaveral sailing' },
+    { group: 'Today', title: 'Tropics', href: '/tropics/', icon: 'storm', text: 'tropics tropical hurricane hurricanes storm storms atlantic basin cyclone nhc' },
+    { group: 'Today', title: 'Local Guide', href: '/local/', icon: 'pin', text: 'local guide events calendar cocoa merritt island cocoa beach brevard town happening' },
+    { group: 'Today', title: 'Planting', href: '/planting/', icon: 'sprout', text: 'planting garden zone 10a 32927 cocoa port st john vegetables herbs flowers fruit calendar' },
+    { group: 'Kitchen', title: 'Recipes', href: '/recipes/', icon: 'pot', text: 'kitchen cookbook food cooking pasta dinner' },
+    { group: 'Kitchen', title: 'Grocery List', href: '/grocery/', icon: 'meal', text: 'grocery list shopping aisle servings cart' },
+    { group: 'Kitchen', title: 'Recipe TV', href: '/daily-recipe/', icon: 'tv', text: 'daily recipe youtube show realplayer chef television' },
+    { group: 'Kitchen', title: 'Stocks', href: '/stocks/', icon: 'chart', text: 'stocks market quote oversold rsi swing screen ticker informational' },
+    { group: 'Kitchen', title: 'Search', href: '/search/', icon: 'search', text: 'ask search engine cyber butler find hollis' },
+    { group: 'Games', title: 'Games', href: '/games/', icon: 'joy', text: 'games list arcade puzzles word crossword pet 8-ball cinderwell craft fps' },
+    { group: 'Lounge', title: 'Guestbook', href: '/guestbook/', icon: 'note', text: 'guestbook sign the book notes stamps' },
+    { group: 'Lounge', title: 'Chat', href: '/chat/', icon: 'aim', text: 'chat room talk messages public members' },
+    { group: 'Lounge', title: 'Bulletin Forum', href: '/forum/', icon: 'forum', text: 'forum bulletin board posts topics members' },
+    { group: 'Lounge', title: 'Marketplace', href: '/market/', icon: 'gavel', text: 'marketplace market classifieds for sale listing shop members' },
+    { group: 'Lounge', title: 'Paint', href: '/board/', icon: 'paint', text: 'paint drawing whiteboard board canvas members' },
+    { group: 'Lounge', title: 'Wiki', href: '/wiki/', icon: 'book', text: 'wiki notes notebook pages' },
+    { group: 'Lounge', title: 'Radio', href: '/radio/', icon: 'radio', text: 'radio soundboard stream stations synth' },
+    { group: 'Info', title: 'About', href: '/about/', icon: 'shield', text: 'about what this site is space coast phone home screen' },
+    { group: 'Info', title: 'Privacy', href: '/privacy/', icon: 'shield', text: 'privacy delete my data account policy analytics' }
   ];
   window.MONDO_NAV = NAV;
   var toyLinks = [
@@ -1484,6 +1486,11 @@
     document.addEventListener('mondo-member', once);
   }
 
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   window.MONDO_GLYPH = {

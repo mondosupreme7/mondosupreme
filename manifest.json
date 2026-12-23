@@ -1,7 +1,7 @@
 {
   "name": "Mondosupreme",
   "short_name": "Mondosupreme",
-  "description": "Mondosupreme — recipes, weather, cruises, stocks, and games.",
+  "description": "Weather, tides, Cape launches, Port Canaveral ships, and recipes for Cocoa and 32927.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

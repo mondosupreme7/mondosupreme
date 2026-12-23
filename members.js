@@ -927,7 +927,17 @@
     });
   }
   function connect() {
-    if (!bootFirebase()) return;
+    if (!bootFirebase()) {
+      if (connect.waiting) return;
+      connect.waiting = true;
+      document.addEventListener('mondo-firebase', function () {
+        connect.waiting = false;
+        connect();
+      });
+      return;
+    }
+    if (connect.wired) return;
+    connect.wired = true;
     firebase.auth().onAuthStateChanged(function (next) {
       clearTimeout(anonTimer);
       user = next;

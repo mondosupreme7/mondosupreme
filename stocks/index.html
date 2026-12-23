@@ -19,6 +19,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stocks — Mondosupreme</title>
 <meta name="description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
+<link rel="canonical" href="https://mondosupreme.com/stocks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mondosupreme">
+<meta property="og:title" content="Stocks — Mondosupreme">
+<meta property="og:description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
+<meta property="og:url" content="https://mondosupreme.com/stocks/">
+<meta property="og:image" content="https://mondosupreme.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stocks — Mondosupreme">
+<meta name="twitter:description" content="Stocks, a swing screen of US common stocks on Nasdaq, the NYSE, and NYSE American. Each card explains the setup from fetched prices and fundamentals. Informational only, not financial advice.">
+<meta name="twitter:image" content="https://mondosupreme.com/og.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -62,18 +74,18 @@
  </section>
  <div class="quote-tools">
   <label>Sort
-   <select id="sort" aria-label="Sort the actionable setups">
+   <select id="sort" aria-label="Sort the swing screen">
     <option value="rank" selected>Swing score</option>
     <option value="ticker">Ticker (A–Z)</option>
    </select>
   </label>
  </div>
- <h1 class="setup-title" id="setupTitle">Actionable setups</h1>
+ <h1 class="setup-title" id="setupTitle">Swing screen</h1>
  <p id="count" class="quote-count"></p>
  <p id="tradeAlerts" class="trade-alerts" hidden></p>
  <div class="quote-scroll">
   <table class="quote-table">
-   <caption>Actionable swing setups. The wider oversold list is research, not a set of swing candidates.</caption>
+   <caption>Swing setups from the screener. Informational only, not financial advice. The wider oversold list is research, not a set of swing candidates.</caption>
    <thead>
     <tr>
      <th scope="col">Ticker</th>
@@ -195,8 +207,8 @@
 <div id="toast" popover="manual" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
-<script src="/members.js?v=5"></script>
-<script src="/shell.js?v=33"></script>
+<script src="/members.js?v=6"></script>
+<script src="/shell.js?v=34"></script>
 <script src="/backup.js"></script>
 </body>
 </html>

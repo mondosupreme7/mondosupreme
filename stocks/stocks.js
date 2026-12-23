@@ -285,7 +285,7 @@
       empty.hidden = true;
     }
     document.getElementById('count').textContent = list.length
-      ? 'Actionable setups: ' + list.length + '.'
+      ? 'Swing screen: ' + list.length + '.'
       : '';
     var tools = document.querySelector('.quote-tools');
     if (tools) tools.hidden = list.length === 0;
@@ -437,7 +437,7 @@
   function verdict(row) {
     if (row.pinnedOnly) return 'This ticker is on your watchlist and was not in the latest scan.';
     var lead;
-    if (displayActionable(row)) lead = 'Actionable swing setup.';
+    if (displayActionable(row)) lead = 'On the swing screen. Not financial advice.';
     else if (row.shock || shockFromSeries(row)) lead = 'Shock bar, not a pullback.';
     else lead = 'Research list only. Not a swing setup.';
     var bits = [];
@@ -664,7 +664,7 @@
     var sentence = parts[0] + ', ' + parts[1] + ', ' + parts.slice(2).join(', ') + '.';
     if (row.above200) sentence += ' Still above the 200-day average.';
     else if (row.sma200) sentence += ' Under the 200-day average.';
-    if (displayActionable(row)) sentence += ' This is an actionable swing setup.';
+    if (displayActionable(row)) sentence += ' Informational only, not financial advice.';
     else sentence += ' Research list only, not a swing setup.';
     return sentence;
   }
