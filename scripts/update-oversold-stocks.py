@@ -3127,6 +3127,25 @@ def _log_swing_evaluations(rows, market, today):
         # Official picks are evaluated in record_picks, which also decides recording.
 
 
+def swing_working_orders(book):
+    """Working swing orders after the latest record per order id.
+
+    Settlement ignores a record with no id. The slot cap still counts each
+    id-less record that settlement's is_working accepts, so a missing, empty,
+    or null id cannot free a slot.
+    """
+    import paper_settlement as settle
+
+    book = book or {}
+    working = list(settle.working_orders(book))
+    for order in book.get("workingOrders") or []:
+        if not isinstance(order, dict) or order.get("id"):
+            continue
+        if settle.is_working(order):
+            working.append(order)
+    return working
+
+
 def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None, log=False, now=None):
     """Size and guard a new swing paper order. Does not write the ledger."""
     import paper_guardrails as guard
@@ -3149,7 +3168,9 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None,
         "ret63": None,
     }
     open_positions = (book or {}).get("openPositions") or []
-    working = [order for order in (book or {}).get("workingOrders") or [] if str(order.get("status") or "working") == "working"]
+    # Latest record per order id, same helper settlement uses. A later fill,
+    # expiry, or cancel means that id is no longer working.
+    working = swing_working_orders(book)
     thesis, invalidation = guard.thesis_and_invalidation((row or {}).get("planStyle") or "swing limit", "long", stop, entry)
     existing = None
     if isinstance(market, dict) and isinstance(market.get("vsSma200"), (int, float)) and market["vsSma200"] < 0:

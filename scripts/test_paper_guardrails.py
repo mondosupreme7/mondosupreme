@@ -417,6 +417,125 @@ class GuardrailTests(unittest.TestCase):
         self.assertEqual(blocked["decision"], "NO_TRADE")
         self.assertIn("max open positions", blocked["rationale"])
 
+    def _scan(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        return scan
+
+    def test_working_then_filled_counts_zero(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "filled", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_working_then_expired_counts_zero(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "expired", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_two_distinct_working_ids_count_two(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-2", "status": "working", "symbol": "XYZ"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 2)
+
+    def test_same_id_repeated_as_working_counts_one(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_missing_id_working_order_counts(self):
+        scan = self._scan()
+        book = {"workingOrders": [{"status": "working", "symbol": "AAA"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_empty_id_working_order_counts(self):
+        scan = self._scan()
+        book = {"workingOrders": [{"id": "", "status": "working", "symbol": "AAA"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_null_id_working_order_counts(self):
+        scan = self._scan()
+        book = {"workingOrders": [{"id": None, "status": "working", "symbol": "AAA"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_two_idless_working_orders_count_individually(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"status": "working", "symbol": "AAA"},
+            {"id": "", "status": "working", "symbol": "BBB"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 2)
+
+    def test_filled_at_working_status_does_not_count(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD", "filledAt": "2026-11-11T16:05:00-05:00"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_non_dict_working_order_is_ignored(self):
+        scan = self._scan()
+        book = {"workingOrders": ["junk", {"id": "paper-1", "status": "working", "symbol": "ZD"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def _swing_row(self):
+        return {
+            "symbol": "AAA", "price": 50.0, "entryHigh": 49.0, "stop": 46.0, "target": 56.0,
+            "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
+            "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
+            "guardRet21": 0.05, "guardRet63": 0.08, "guardRsi": 40.0,
+        }
+
+    def _cap_book(self, positions, orders):
+        return {
+            "balances": {"equity": 2500.0, "cash": 1800.0, "cashAvailable": 1800.0},
+            "rules": {"riskPerTradePct": 0.5, "minRiskPerTradePct": 0.5, "maxRiskPerTradePct": 0.5},
+            "openPositions": positions,
+            "workingOrders": orders,
+        }
+
+    def _decide(self, book):
+        scan = self._scan()
+        spy = daily_bars(start_price=400.0, days=80, drift=0.2)
+        return scan.consider_swing_paper_order(
+            self._swing_row(),
+            book,
+            {"symbol": "SPY", "vsSma200": 2.0},
+            spy_bars=spy,
+            now=datetime(2026, 12, 24, 17, 0, tzinfo=ET),
+            log=False,
+        )
+
+    def test_two_positions_plus_idless_working_order_is_no_trade(self):
+        positions = [
+            {"symbol": "A", "side": "long", "entryPrice": 10.0, "shares": 1},
+            {"symbol": "B", "side": "long", "entryPrice": 10.0, "shares": 1},
+        ]
+        for order in (
+            {"status": "working", "side": "buy", "orderType": "limit", "symbol": "CCC"},
+            {"id": "", "status": "working", "side": "buy", "orderType": "limit", "symbol": "CCC"},
+            {"id": None, "status": "working", "side": "buy", "orderType": "limit", "symbol": "CCC"},
+        ):
+            verdict = self._decide(self._cap_book(positions, [order]))
+            self.assertEqual(verdict["decision"], "NO_TRADE", order)
+            self.assertIn("max open positions", verdict["rationale"])
+
     def test_day_trade_guardrails_stay_disabled(self):
         text = (Path(__file__).resolve().parents[1] / "stocks" / "day-trade" / "engine" / "scripts" / "intraday_step.py").read_text(encoding="utf-8")
         self.assertIn("DAY_TRADE_GUARDRAILS_ENABLED = False", text)
