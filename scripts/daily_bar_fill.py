@@ -46,6 +46,7 @@ DIAG_SAMPLE_CAP = 20
 
 _lock = threading.Lock()
 _sip_cache = {}
+_sip_errors = {}
 _sip_attempted = set()
 _sip_batch = {}
 _misses = []
@@ -59,6 +60,7 @@ def reset_fill_state():
     global _sip_deadline, _minute_deadline, _minute_started
     with _lock:
         _sip_cache.clear()
+        _sip_errors.clear()
         _sip_attempted.clear()
         _sip_batch.clear()
         _misses.clear()
@@ -291,10 +293,14 @@ def _error_status(error):
     lowered = text.lower()
     if "timed out" in lowered or "timeout" in lowered:
         return "timeout"
-    if text.startswith("HTTP "):
-        return text.split(":", 1)[0][:40]
-    if text.startswith("429") or text.startswith("HTTP 5"):
-        return text[:40]
+    if "HTTP " in text:
+        start = text.index("HTTP ")
+        code = text[start + 5:start + 8]
+        if code.isdigit():
+            return "HTTP " + code
+        return text[start:start + 12]
+    if text.startswith("429"):
+        return "HTTP 429"
     return text or type(error).__name__
 
 
@@ -354,6 +360,20 @@ def fetch_yahoo_minutes_result(symbol, opener=None):
 def _session_window(day):
     start = datetime(day.year, day.month, day.day, tzinfo=EASTERN).astimezone(timezone.utc)
     return start, start + timedelta(days=2)
+
+
+def _fill_window(expected):
+    """SIP window covering the sessions a Yahoo daily hole is allowed to fill."""
+    start_day = expected
+    settle = freshness._nyse()
+    for _ in range(MAX_FILL_SESSIONS):
+        previous = settle.previous_nyse_session(start_day)
+        if previous is None:
+            break
+        start_day = previous
+    start = datetime(start_day.year, start_day.month, start_day.day, tzinfo=EASTERN).astimezone(timezone.utc)
+    end = datetime(expected.year, expected.month, expected.day, tzinfo=EASTERN).astimezone(timezone.utc) + timedelta(days=2)
+    return start, end
 
 
 def fetch_alpaca_sip_daily(symbol, day, opener=None, pause=None, rng=None):
@@ -416,13 +436,20 @@ def prefetch_sip_daily(symbols, now=None, budget_seconds=SIP_BUDGET_SECONDS, ope
                 "symbols": len(wanted),
             }
             for symbol in wanted:
-                _sip_attempted.add((expected.isoformat(), symbol))
-                _sip_cache[(expected.isoformat(), symbol)] = []
+                _sip_attempted.add(symbol)
+                _sip_cache[symbol] = []
+                _sip_errors[symbol] = {
+                    "status": "creds missing",
+                    "credsMissing": True,
+                    "bars": 0,
+                    "latest": None,
+                }
         return
-    start, end = _session_window(expected)
+    start, end = _fill_window(expected)
+    errors = {}
     try:
         found = alpaca_data.sip_daily_bars_multi(
-            wanted, start, end, opener=opener, pause=pause, rng=rng, deadline=deadline
+            wanted, start, end, opener=opener, pause=pause, rng=rng, deadline=deadline, errors=errors
         )
         status = "ok"
         error = None
@@ -430,44 +457,77 @@ def prefetch_sip_daily(symbols, now=None, budget_seconds=SIP_BUDGET_SECONDS, ope
         found = {}
         status = _error_status(caught)
         error = status
-    timed_out = time.monotonic() >= deadline
+        for symbol in wanted:
+            errors.setdefault(symbol, error)
+    unfinished = [symbol for symbol in wanted if symbol not in found]
+    timed_out = bool(unfinished) and (
+        time.monotonic() >= deadline or status == "timeout" or (error or "").startswith("timeout")
+    )
+    if unfinished and not timed_out and not errors and status == "ok":
+        timed_out = time.monotonic() >= deadline
     with _lock:
+        batch_status = status
+        if timed_out and status == "ok":
+            batch_status = "timeout"
+        elif errors and status == "ok" and not found:
+            batch_status = _error_status(Exception(next(iter(errors.values()))))
         _sip_batch[expected.isoformat()] = {
-            "status": "timeout" if timed_out and status == "ok" else status,
+            "status": batch_status,
             "symbols": len(wanted),
             "returned": len(found),
-            "error": error,
+            "error": error or (next(iter(errors.values())) if errors else None),
         }
         for symbol in wanted:
-            key = (expected.isoformat(), symbol)
-            _sip_attempted.add(key)
+            _sip_attempted.add(symbol)
             if symbol in found:
-                _sip_cache[key] = list(found.get(symbol) or [])
+                rows = list(found.get(symbol) or [])
+                _sip_cache[symbol] = rows
+                _sip_errors[symbol] = {
+                    "status": "ok",
+                    "bars": len(rows),
+                    "latest": _latest_day(rows, _session_day_of_alpaca),
+                }
+            elif symbol in errors:
+                _sip_cache[symbol] = []
+                err_status = _error_status(Exception(errors[symbol]))
+                _sip_errors[symbol] = {
+                    "status": err_status,
+                    "bars": 0,
+                    "latest": None,
+                }
             elif timed_out:
-                _sip_cache[key] = None
+                _sip_cache[symbol] = None
+                _sip_errors[symbol] = {"status": "timeout", "bars": 0, "latest": None}
             else:
-                _sip_cache[key] = []
+                _sip_cache[symbol] = []
+                _sip_errors[symbol] = {"status": "ok", "bars": 0, "latest": None}
 
 
 def _cached_sip(symbol, day):
-    key = (day.isoformat(), symbol)
     with _lock:
-        if key not in _sip_attempted:
+        if symbol not in _sip_attempted:
             return False, None, None
-        rows = _sip_cache.get(key)
+        rows = _sip_cache.get(symbol)
+        info = dict(_sip_errors.get(symbol) or {})
         batch = dict(_sip_batch.get(day.isoformat()) or {})
+        if not batch:
+            batch = dict(next(iter(_sip_batch.values()), {}) or {})
     if rows is None:
         return True, [], {
             "status": "timeout",
             "bars": 0,
             "latest": None,
         }
-    info = {
-        "status": batch.get("status") or "ok",
-        "bars": len(rows or []),
-        "latest": _latest_day(rows, _session_day_of_alpaca),
-    }
-    if batch.get("credsMissing"):
+    if not info:
+        info = {
+            "status": batch.get("status") or "ok",
+            "bars": len(rows or []),
+            "latest": _latest_day(rows, _session_day_of_alpaca),
+        }
+    else:
+        info["bars"] = len(rows or [])
+        info["latest"] = _latest_day(rows, _session_day_of_alpaca)
+    if batch.get("credsMissing") or info.get("credsMissing"):
         info["status"] = "creds missing"
         info["credsMissing"] = True
     return True, list(rows or []), info
@@ -534,11 +594,24 @@ def fill_diagnostics():
         samples = [_redact_record(item) for item in _misses[:DIAG_SAMPLE_CAP]]
         missed = len(_misses)
         batch = {day: dict(info) for day, info in _sip_batch.items()}
+        raw_samples = list(_misses[:DIAG_SAMPLE_CAP])
+    summary = []
+    for item in raw_samples:
+        summary.append(
+            item.get("symbol", "")
+            + " "
+            + item.get("day", "")
+            + " "
+            + _source_clause("alpaca-sip", item.get("alpacaSip"))
+            + "; "
+            + _source_clause("yahoo-1m", item.get("yahoo1m"))
+        )
     return {
         "missed": missed,
         "sampleCap": DIAG_SAMPLE_CAP,
         "sipBatch": batch,
         "samples": samples,
+        "summary": [_redact(line) for line in summary],
     }
 
 

@@ -36,6 +36,9 @@ STOCK_BARS = "/v2/stocks/bars"
 CRYPTO_BARS = "/v1beta3/crypto/us/bars"
 ATTEMPTS = 3
 CHUNK = 40
+# SIP daily fill only needs a few sessions, so a larger chunk keeps a
+# ~5,000-name scan inside the time budget. IEX history stays on CHUNK.
+SIP_CHUNK = 100
 # Split-adjusted only, to match Yahoo quote.close (split-adjusted, not dividend-adjusted).
 STOCK_ADJUSTMENT = "split"
 PAGE_LIMIT = 10000
@@ -625,10 +628,12 @@ def _sort_bars(found):
         rows.sort(key=lambda row: row.get("t") if isinstance(row, dict) and isinstance(row.get("t"), str) else "")
 
 
-def _pages(path, pairs, opener, pause, rng):
+def _pages(path, pairs, opener, pause, rng, deadline=None):
     found = {}
     token = None
     for _page in range(PAGE_CAP):
+        if deadline is not None and time.monotonic() >= deadline:
+            raise AlpacaError("timeout")
         query = list(pairs)
         if token:
             query.append(("page_token", token))
@@ -647,8 +652,15 @@ def _pages(path, pairs, opener, pause, rng):
     return found
 
 
-def _stock_pages(symbols, timeframe, start, end, opener, pause, rng, feed="iex"):
-    return _pages(STOCK_BARS, _stock_query(symbols, timeframe, start, end, feed=feed), opener, pause, rng)
+def _stock_pages(symbols, timeframe, start, end, opener, pause, rng, feed="iex", deadline=None):
+    return _pages(
+        STOCK_BARS,
+        _stock_query(symbols, timeframe, start, end, feed=feed),
+        opener,
+        pause,
+        rng,
+        deadline=deadline,
+    )
 
 
 def _crypto_pages(pairs, start, end, opener, pause, rng):
@@ -823,15 +835,30 @@ def sip_daily_bars(symbol, start, end, opener=None, pause=None, rng=None):
     Callers use this only to fill a Yahoo daily session that never arrived.
     The IEX overlay path stays on feed=iex and still drops volume.
     """
-    found = sip_daily_bars_multi([symbol], start, end, opener=opener, pause=pause, rng=rng)
+    found = sip_daily_bars_multi(
+        [symbol], start, end, opener=opener, pause=pause, rng=rng, raise_on_error=True
+    )
     return list(found.get(symbol) or [])
 
 
-def sip_daily_bars_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None):
+def sip_daily_bars_multi(
+    symbols,
+    start,
+    end,
+    opener=None,
+    pause=None,
+    rng=None,
+    deadline=None,
+    errors=None,
+    raise_on_error=False,
+):
     """Batched SIP daily bars. Stops starting new chunks after `deadline`.
 
-    Returns only the symbols whose chunk finished. A later timeout leaves the
+    Yahoo class shares such as UHAL-B and BRK-B are requested as UHAL.B and
+    BRK.B. Results stay keyed by the Yahoo symbol. A later timeout leaves the
     rest unset so the caller can fail closed instead of waiting out the scan.
+    Chunk errors are recorded in `errors` when that dict is passed; a single
+    failed chunk does not drop bars already returned for earlier chunks.
     """
     symbols = _unique(symbols)
     if not symbols or not configured():
@@ -840,11 +867,24 @@ def sip_daily_bars_multi(symbols, start, end, opener=None, pause=None, rng=None,
     pause = _pause(pause)
     rng = _rng(rng)
     found = {}
-    for chunk in _chunks(symbols, CHUNK):
+    for chunk in _chunks(symbols, SIP_CHUNK):
         if deadline is not None and time.monotonic() >= deadline:
             break
         alpaca_symbols = [to_alpaca_equity(symbol) for symbol in chunk]
-        rows = _stock_pages(alpaca_symbols, "1Day", start, end, opener, pause, rng, feed="sip")
+        try:
+            rows = _stock_pages(
+                alpaca_symbols, "1Day", start, end, opener, pause, rng, feed="sip", deadline=deadline
+            )
+        except Exception as error:
+            if raise_on_error:
+                raise
+            message = redact(str(error)).splitlines()[0][:120]
+            if errors is not None:
+                for symbol in chunk:
+                    errors[symbol] = message
+            if _stop_prefetch(error) or (deadline is not None and time.monotonic() >= deadline):
+                break
+            continue
         for symbol in chunk:
             parsed = []
             for item in rows.get(to_alpaca_equity(symbol)) or []:

@@ -247,6 +247,27 @@ class DailyBarFillTest(unittest.TestCase):
         self.assertEqual(freshness.expected_stock_session(after_early).isoformat(), "2026-12-24")
         before_ready = datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN)
         self.assertEqual(freshness.expected_stock_session(before_ready).isoformat(), "2026-12-23")
+        self.assertEqual(fill.session_close_minutes(day), 13 * 60)
+        kept = fill.regular_session_minutes(minutes, day)
+        self.assertTrue(kept)
+        self.assertLess(kept[-1][0], datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN))
+        self.assertGreaterEqual(kept[-1][0], datetime(2026, 12, 24, 12, 55, tzinfo=EASTERN))
+
+        yahoo = self.yahoo_through_dec_21() + [
+            daily(datetime(2026, 12, 22).date(), close=103),
+            daily(datetime(2026, 12, 23).date(), close=104),
+        ]
+        filled = fill.fill_missing_daily_bars(
+            "SPY",
+            yahoo,
+            after_early,
+            alpaca_fetch=lambda *_args: [],
+            yahoo_minute_fetch=lambda _symbol: minutes,
+        )
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-24")
+        self.assertEqual(filled[-1]["close"], 11.25)
+        self.assertEqual(filled[-1]["volume"], session_volume)
+        freshness.gate_daily_bars(filled, after_early, label="SPY")
 
     def test_absent_alpaca_keys_skip_sip_quietly(self):
         import os
@@ -333,7 +354,7 @@ class DailyBarFillTest(unittest.TestCase):
         alpaca_data.reset()
         calls = []
 
-        def fake_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None):
+        def fake_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None, errors=None, raise_on_error=False):
             calls.append(list(symbols))
             bar = {
                 "time": int(SESSION.timestamp()),
@@ -473,6 +494,149 @@ class DailyBarFillTest(unittest.TestCase):
                 [{"symbol": "IBCP", "price": 10.0, "barDate": "2026-12-21", "series": {"c": [10.0]}}],
                 NOW,
             )
+
+    def test_class_share_yahoo_symbol_fills_from_batched_sip(self):
+        import alpaca_data
+
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+        asked = []
+
+        def fake_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None, errors=None, raise_on_error=False):
+            asked.append(list(symbols))
+            bar = {
+                "time": int(SESSION.timestamp()),
+                "open": 44.0,
+                "high": 45.0,
+                "low": 43.5,
+                "close": 44.5,
+                "volume": 800_000,
+                "barDate": "2026-12-22",
+            }
+            return {symbol: [dict(bar)] for symbol in symbols}
+
+        original = alpaca_data.sip_daily_bars_multi
+        alpaca_data.sip_daily_bars_multi = fake_multi
+        try:
+            fill.prefetch_sip_daily(["UHAL-B", "BRK-B"], NOW, budget_seconds=30)
+            filled = fill.fill_missing_daily_bars(
+                "UHAL-B",
+                self.yahoo_through_dec_21(),
+                NOW,
+                yahoo_minute_fetch=lambda _symbol: (_ for _ in ()).throw(
+                    AssertionError("Yahoo 1m should not run after a class-share SIP fill")
+                ),
+            )
+        finally:
+            alpaca_data.sip_daily_bars_multi = original
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertEqual(asked, [["UHAL-B", "BRK-B"]])
+        self.assertEqual(alpaca_data.to_alpaca_equity("UHAL-B"), "UHAL.B")
+        self.assertEqual(alpaca_data.to_alpaca_equity("BRK-B"), "BRK.B")
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-22")
+        self.assertEqual(filled[-1]["close"], 44.5)
+        freshness.gate_daily_bars(filled, NOW, label="UHAL-B")
+
+    def test_sip_http_error_is_diagnosed_and_gate_stays_closed(self):
+        import alpaca_data
+
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+
+        def fake_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None, errors=None, raise_on_error=False):
+            if errors is not None:
+                for symbol in symbols:
+                    errors[symbol] = "quote source failed (HTTP 403)"
+            return {}
+
+        original = alpaca_data.sip_daily_bars_multi
+        alpaca_data.sip_daily_bars_multi = fake_multi
+        try:
+            fill.prefetch_sip_daily(["UHAL-B"], NOW, budget_seconds=5)
+            buf = StringIO()
+            with redirect_stdout(buf):
+                filled = fill.fill_missing_daily_bars(
+                    "UHAL-B",
+                    self.yahoo_through_dec_21(),
+                    NOW,
+                    yahoo_minute_fetch=lambda _symbol: [],
+                )
+        finally:
+            alpaca_data.sip_daily_bars_multi = original
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-21")
+        line = buf.getvalue()
+        self.assertIn("daily bar 2026-12-22 UHAL-B unfilled:", line)
+        self.assertIn("alpaca-sip HTTP 403 bars=0 latest=none", line)
+        self.assertIn("yahoo-1m ok bars=0 latest=none", line)
+        self.assertNotIn("TESTALPACAKEY", line)
+        diagnostics = fill.fill_diagnostics()
+        self.assertEqual(diagnostics["samples"][0]["alpacaSip"]["status"], "HTTP 403")
+        self.assertTrue(any("UHAL-B" in item and "HTTP 403" in item for item in diagnostics["summary"]))
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_daily_bars(filled, NOW, label="UHAL-B")
+
+    def test_sip_budget_timeout_does_not_invent_a_bar(self):
+        import alpaca_data
+
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+        calls = []
+
+        def fake_multi(symbols, start, end, opener=None, pause=None, rng=None, deadline=None, errors=None, raise_on_error=False):
+            calls.append({"symbols": list(symbols), "deadline": deadline})
+            return {}
+
+        original = alpaca_data.sip_daily_bars_multi
+        alpaca_data.sip_daily_bars_multi = fake_multi
+        try:
+            fill.prefetch_sip_daily(["NNI", "IBCP"], NOW, budget_seconds=0)
+            buf = StringIO()
+            with redirect_stdout(buf):
+                filled = fill.fill_missing_daily_bars(
+                    "NNI",
+                    self.yahoo_through_dec_21(),
+                    NOW,
+                    yahoo_minute_fetch=lambda _symbol: [],
+                )
+        finally:
+            alpaca_data.sip_daily_bars_multi = original
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-21")
+        self.assertIn("alpaca-sip timeout bars=0 latest=none", buf.getvalue())
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_daily_bars(filled, NOW, label="NNI")
 
 
 if __name__ == "__main__":
