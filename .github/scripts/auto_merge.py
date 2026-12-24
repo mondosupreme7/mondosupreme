@@ -15,8 +15,12 @@ Decision order for one pull request:
      merge. Missing or still running counts as pending; any other conclusion
      (or a legacy status that is not success) adds needs-director.
   6. Mergeable and green: re-fetch the PR and stop if it is now a draft, closed
-     or carries a hold label; otherwise squash-merge at the exact head SHA, then dispatch
-     pages.yml, because a merge made with GITHUB_TOKEN does not start it.
+     or carries a hold label; otherwise hand it to merge().
+  7. merge() reads the labels once more straight from the REST API and stops if
+     a hold label (needs-director, do-not-merge, hold) or a draft is there now,
+     or if the labels cannot be read. Otherwise it squash-merges at the exact
+     head SHA, then dispatches pages.yml, because a merge made with
+     GITHUB_TOKEN does not start it.
 """
 import argparse
 import json
@@ -208,8 +212,31 @@ def unflag(number, pr):
         gh("pr", "edit", str(number), "--remove-label", LABEL, check=False)
 
 
+def rest_state(number):
+    """(label names, is draft) read straight from the REST API, lower-cased names.
+
+    gh pr view goes through GraphQL; this is a second, independent read taken
+    right before the merge call, so a needs-director label added moments earlier
+    is seen. Raises if the read fails, and the caller then does not merge.
+    """
+    data = api_json(f"repos/{repo()}/pulls/{number}") or {}
+    names = {(x.get("name") or "").lower() for x in data.get("labels") or []}
+    return names, bool(data.get("draft"))
+
+
 def merge(number, pr):
     sha = pr["headRefOid"]
+    # Last look at the labels, immediately before merging. Fail closed.
+    try:
+        names, draft = rest_state(number)
+    except (SystemExit, ValueError) as err:
+        print(f"PR #{number}: not merged (could not re-read labels before merge: {err})")
+        return
+    held = sorted(names & HOLD_LABELS)
+    if held or draft:
+        why = "held by label " + ", ".join(held) if held else "draft"
+        print(f"PR #{number}: not merged at merge call ({why})")
+        return
     subject = f"{pr['title']} (#{number})"
     gh("pr", "merge", str(number), "--squash", "--match-head-commit", sha,
        "--subject", subject, "--body", "")

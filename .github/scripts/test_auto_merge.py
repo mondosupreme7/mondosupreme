@@ -199,5 +199,52 @@ class MergeTimeGuard(unittest.TestCase):
         self.assertEqual(self.unflagged, [])
 
 
+class MergeCallGuard(unittest.TestCase):
+    """merge() itself re-reads labels over REST right before calling gh pr merge."""
+
+    def setUp(self):
+        self.saved = {n: getattr(am, n) for n in ("gh", "api_json", "repo")}
+        self.calls = []
+        am.repo = lambda: "o/r"
+        am.gh = lambda *a, **k: self.calls.append(a)
+
+    def tearDown(self):
+        for n, f in self.saved.items():
+            setattr(am, n, f)
+
+    def rest(self, labels, draft=False):
+        am.api_json = lambda path, *e: {"labels": [{"name": x} for x in labels], "draft": draft}
+
+    def run_merge(self):
+        am.merge(1, {"headRefOid": "abc", "title": "t"})
+
+    def merged(self):
+        return any(c[:2] == ("pr", "merge") for c in self.calls)
+
+    def test_clean_pr_merges(self):
+        self.rest(["tiny-self-merge"])
+        self.run_merge()
+        self.assertTrue(self.merged())
+
+    def test_hold_label_at_merge_call_blocks(self):
+        for lab in ("needs-director", "Needs-Director", "do-not-merge", "hold"):
+            self.calls.clear()
+            self.rest([lab])
+            self.run_merge()
+            self.assertFalse(self.merged(), lab)
+
+    def test_draft_at_merge_call_blocks(self):
+        self.rest([], draft=True)
+        self.run_merge()
+        self.assertFalse(self.merged())
+
+    def test_unreadable_labels_block(self):
+        def boom(path, *e):
+            raise SystemExit("gh api failed")
+        am.api_json = boom
+        self.run_merge()
+        self.assertFalse(self.merged())
+
+
 if __name__ == "__main__":
     unittest.main()
