@@ -1,0 +1,7 @@
+scratch/
+data/
+results/
+__pycache__/
+draws*
+*_draws*
+*.pkl

@@ -13,7 +13,7 @@
   var RADICAL = [
     'What is Perfect Day at CocoCay?',
     'How do I make fluffy buttermilk pancakes?',
-    'Which Royal Caribbean ship is Harmony of the Seas?',
+    'Which cruise ship is Harmony of the Seas?',
     'What was a 56k modem?',
     'How many cups are in a liter?',
     'What is RSI in stock trading?',
@@ -291,7 +291,7 @@
       ['Home', '/', 'landing welcome home portal', 'Mondosupreme — recipes, a daily YouTube recipe show, cruise ship positions, weather, puzzles, search, stocks, a wiki, and the games.', ['What is on the home page?']],
       ['Recipes', '/recipes/', 'kitchen cookbook mastercook food dinner backyard chef', 'Mondosupreme Recipes — your personal recipe collection at Mondosupreme.com', ['How do I make fluffy buttermilk pancakes?', 'Where are the Backyard Chef recipes?']],
       ['Recipe TV', '/daily-recipe/', 'daily youtube recipe show chef', 'Recipe TV plays a different YouTube recipe every day.', ['What is playing on Recipe TV?']],
-      ['Cruises', '/cruises/', 'royal caribbean ships harbor port canaveral', 'Last-known position of every Royal Caribbean International ship, plus Port Canaveral cruise deals.', ['Where are the Royal Caribbean ships?']],
+      ['Cruises', '/cruises/', 'royal caribbean ships harbor port canaveral', 'Last-known position of every cruise ship, plus Port Canaveral cruise deals.', ['Where are the cruise ships?']],
       ['Weather', '/weather/', 'doppler radar forecast cocoa local on the 8s', 'Weather, a WeatherStar 4000 style Doppler radar and local forecast. Cocoa and Port Canaveral by default, plus any ZIP or city.', ["What's the weather in Cocoa today?", "What's the forecast for Port Canaveral?"]],
       ['Tides', '/tides/', 'port canaveral tide high low surf', 'Port Canaveral tide predictions, a 48-hour curve, and Cocoa Beach swell, wind, and sunrise.', ["What's tonight's Port Canaveral tide?", 'When is the next high tide at Port Canaveral?']],
       ['Launches', '/launches/', 'cape canaveral launch rocket liftoff', 'Cape Canaveral Launch Control. Upcoming KSC and CCSFS launches, a T-minus clock, and a Cocoa 32927 viewing guide.', ["What's the next Cape launch?", 'When is the next liftoff from Cape Canaveral?']],
@@ -386,9 +386,9 @@
             kind: 'Ship',
             title: ship.name,
             href: '/cruises/',
-            text: 'Royal Caribbean ' + ship.class + ' class ' + (ship.year || '') + ' cruise ship',
-            blurb: 'Royal Caribbean ' + (ship.class ? ship.class + ' class ' : '') + 'ship' + (ship.year ? ', ' + ship.year : '') + '.',
-            asked: ['Which Royal Caribbean ship is ' + ship.name + '?']
+            text: ship.class + ' class ' + (ship.year || '') + ' cruise ships',
+            blurb: (ship.class ? ship.class + ' class cruise ship' : 'Cruise ship') + (ship.year ? ', ' + ship.year : '') + '.',
+            asked: ['Which cruise ship is ' + ship.name + '?']
           });
         });
       }).catch(function () {}),
@@ -568,7 +568,7 @@
     });
   }
   function askModel(q) {
-    var system = 'You are Ask the Butler, the cyber-butler of Mondosupreme.com, a retro personal site about recipes, Royal Caribbean cruises, weather, word puzzles, and retro web toys. Answer in two short plain-text paragraphs. Then list three key facts, each starting with a dash. Finish with one line of three real follow-up questions about the user topic, separated by vertical bars, in this shape: FOLLOWUPS: a specific question | another specific question | a third specific question. Replace those placeholders with questions a visitor would actually ask. Do not invent citations. If you are unsure, say so in one sentence. No markdown headings.';
+    var system = 'You are Ask the Butler, the cyber-butler of Mondosupreme.com, a retro personal site about recipes, cruise ships, weather, word puzzles, and retro web toys. Do not name the cruise line in answers. Refer to the ships by name or as cruise ships, and still answer ship questions. Answer in two short plain-text paragraphs. Then list three key facts, each starting with a dash. Finish with one line of three real follow-up questions about the user topic, separated by vertical bars, in this shape: FOLLOWUPS: a specific question | another specific question | a third specific question. Replace those placeholders with questions a visitor would actually ask. Do not invent citations. If you are unsure, say so in one sentence. No markdown headings.';
     var user = 'Mode: ' + (MODES[mode] || 'All Web & AI') + '. Question: ' + q;
     var body = JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: system }, { role: 'user', content: user }] });
     return fetch('https://text.pollinations.ai/openai', {
@@ -1320,7 +1320,7 @@
       if (!hit) return;
       (hit.asked || []).forEach(add);
       if (hit.kind === 'Recipe' && hit.title) add('How do I make ' + String(hit.title).replace(/^Sample:\s*/, '') + '?');
-      else if (hit.kind === 'Ship' && hit.title) add('Which Royal Caribbean ship is ' + hit.title + '?');
+      else if (hit.kind === 'Ship' && hit.title) add('Which cruise ship is ' + hit.title + '?');
     });
     if (out.length < 4) {
       index.forEach(function (item) {

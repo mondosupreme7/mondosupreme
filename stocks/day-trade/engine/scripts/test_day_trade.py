@@ -814,7 +814,7 @@ class DayTradeWorkflowTest(unittest.TestCase):
             text,
         )
         self.assertIn(
-            "git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/config-drift.json stocks/config-drift.md",
+            "git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/day-trade/engine/ledger.md stocks/config-drift.json stocks/config-drift.md",
             text,
         )
         self.assertIn("stocktwits_snapshot.py || true", text)
