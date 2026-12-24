@@ -148,6 +148,9 @@ jobs:
             # Stale marks live on book.json, engine/ledger.json, and engine/ledger.md.
             # Do not add the rest of the engine tree.
             git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/day-trade/engine/ledger.md stocks/config-drift.json stocks/config-drift.md
+            if [ -d paper-trading/logs ]; then
+              git add paper-trading/logs
+            fi
           else
             git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json stocks/config-drift.json stocks/config-drift.md
             if [ -d stocks/day-trade/stocktwits ]; then
@@ -158,6 +161,9 @@ jobs:
             fi
             if [ -d paper-trading/watchlists ] && find paper-trading/watchlists -name '*.json' -print -quit | grep -q .; then
               git add paper-trading/watchlists
+            fi
+            if [ -d paper-trading/logs ]; then
+              git add paper-trading/logs
             fi
           fi
           bash scripts/commit_and_push.sh "Update paper day-trade book [skip ci]" "Day-trade book unchanged."

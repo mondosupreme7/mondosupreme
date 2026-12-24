@@ -1154,6 +1154,9 @@ def analyze(symbol, bars, name, exchange):
         "sma20": round_num(sma20, 2),
         "sma50": round_num(sma50, 2),
         "sma200": round_num(sma200, 2),
+        "sma10w": round_num(_sma10w(bars), 2),
+        "ret21": round_num(_period_return(closes, 21), 4),
+        "ret63": round_num(_period_return(closes, 63), 4),
         "vsSma20": round_num((close / sma20 - 1.0) * 100, 2) if sma20 else None,
         "vsSma50": round_num((close / sma50 - 1.0) * 100, 2) if sma50 else None,
         "vsSma200": round_num((close / sma200 - 1.0) * 100, 2) if sma200 else None,
@@ -1211,6 +1214,41 @@ def is_candidate(row, loose=False):
     if loose and (row["uptick"] or row["hammer"]) and rsi <= 50 and pulled:
         return True
     return False
+
+
+def _period_return(closes, sessions):
+    if not closes or sessions <= 0 or len(closes) <= sessions:
+        return None
+    start = closes[-(sessions + 1)]
+    end = closes[-1]
+    if not start:
+        return None
+    return end / start - 1.0
+
+
+def _sma10w(bars):
+    """10-week average of weekly closes computed from the daily bars."""
+    weeks = []
+    current = None
+    last_close = None
+    for bar in bars or []:
+        stamp = bar.get("time")
+        close = bar.get("close")
+        if stamp is None or close is None:
+            continue
+        key = datetime.fromtimestamp(stamp, EASTERN).isocalendar()[:2]
+        if current is None:
+            current = key
+        if key != current:
+            if last_close is not None:
+                weeks.append(last_close)
+            current = key
+        last_close = close
+    if last_close is not None:
+        weeks.append(last_close)
+    if len(weeks) < 10:
+        return None
+    return sum(weeks[-10:]) / 10.0
 
 
 def finite_number(value):
@@ -1942,6 +1980,8 @@ def build_copy(row, facts):
         row["sector"] = facts["sector"]
     if facts.get("industry"):
         row["industry"] = facts["industry"]
+    if facts.get("earningsSoon"):
+        row["earningsSoon"] = str(facts["earningsSoon"])[:10]
     return row
 
 
@@ -2985,6 +3025,167 @@ def save_picks(document):
     PICKS_PATH.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
 
 
+def _swing_indicators(row):
+    import paper_guardrails as guard
+
+    indicators = guard.indicators_from_row(row)
+    if finite_number(row.get("atr")):
+        indicators["atr"] = float(row["atr"])
+    if finite_number(row.get("sma10w")):
+        indicators["sma10w"] = float(row["sma10w"])
+        indicators["weekly_last"] = indicators.get("last")
+    if finite_number(row.get("ret21")):
+        indicators["ret21"] = float(row["ret21"])
+    if finite_number(row.get("ret63")):
+        indicators["ret63"] = float(row["ret63"])
+    if finite_number(row.get("rsi")) and indicators.get("rsi") is None:
+        # RSI on the row was computed from the same bars. Prefer the series recompute.
+        pass
+    return indicators
+
+
+def _log_swing_evaluations(rows, market, today):
+    """Log HOLD / NO_TRADE / BUY for the published swing list. Does not place an order."""
+    import paper_guardrails as guard
+
+    spy = {
+        "ret21": (market or {}).get("ret21"),
+        "ret63": (market or {}).get("ret63"),
+        "sma20": (market or {}).get("sma20"),
+        "sma10w": (market or {}).get("sma10w"),
+        "last": (market or {}).get("price"),
+        "weekly_last": (market or {}).get("price"),
+        "rsi": 50.0,
+        "atr": 1.0,
+    }
+    blocked = isinstance(market, dict) and isinstance(market.get("vsSma200"), (int, float)) and market["vsSma200"] < 0
+    slots = regime_slots(market)
+    chosen = {row.get("symbol") for row in official_picks(rows, market)}
+    for row in rows or []:
+        symbol = row.get("symbol")
+        if not symbol:
+            continue
+        data_ok, data_why = guard.check_daily_data(symbol, row=row, now=eastern_now(), halted=bool(row.get("halted")))
+        if not data_ok:
+            guard.log_decision(
+                decision="NO_TRADE", ticker=symbol, rationale=data_why, data_checks_passed=False,
+                timestamp=stamp(now_utc()), day=today, entry_type="LIMIT",
+            )
+            continue
+        if blocked:
+            guard.log_decision(
+                decision="NO_TRADE", ticker=symbol,
+                rationale="existing swing gate: SPY is under its 200-day",
+                data_checks_passed=True, timestamp=stamp(now_utc()), day=today, entry_type="LIMIT",
+            )
+            continue
+        if not row.get("swingEligible") or blocked_from_swing_book(row):
+            guard.log_decision(
+                decision="HOLD", ticker=symbol,
+                rationale="no official swing entry: existing swing gates did not pass",
+                data_checks_passed=True, timestamp=stamp(now_utc()), day=today, entry_type="LIMIT",
+            )
+            continue
+        if symbol not in chosen:
+            guard.log_decision(
+                decision="HOLD", ticker=symbol,
+                rationale="official slots or sector cap left this name off the list (slots " + str(slots) + ")",
+                data_checks_passed=True, timestamp=stamp(now_utc()), day=today, entry_type="LIMIT",
+            )
+            continue
+        entry = row.get("entryHigh") or row.get("price")
+        stop = row.get("stop")
+        target = row.get("target")
+        thesis, invalidation = guard.thesis_and_invalidation(row.get("planStyle") or "swing limit", "long", stop, entry)
+        guard.evaluate_new_entry(
+            ticker=symbol,
+            side="long",
+            entry=entry,
+            stop=stop,
+            proposed_stop=stop,
+            target=target,
+            shares=1,
+            equity=1000.0,
+            open_count=0,
+            existing_max_open=3,
+            existing_risk_pct=0.005,
+            data_ok=True,
+            entry_type="LIMIT",
+            timestamp=stamp(now_utc()),
+            day=today,
+            thesis=thesis,
+            invalidation_price=invalidation,
+            setup="swing " + str(row.get("planStyle") or "limit"),
+            allowed_tickers=chosen,
+            long_only=True,
+            indicators=_swing_indicators(row),
+            spy_indicators=spy,
+            earnings_date=guard.earnings_date_from_row(row),
+            hold_sessions=8,
+            session=today,
+            require_indicators=True,
+            log=True,
+        )
+
+
+def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None):
+    """Size and guard a new swing paper order. Does not write the ledger."""
+    import paper_guardrails as guard
+    import paper_settlement as settle
+
+    symbol = (row or {}).get("symbol")
+    equity = ((book or {}).get("balances") or {}).get("equity") or 0
+    cash = ((book or {}).get("balances") or {}).get("cashAvailable")
+    if cash is None:
+        cash = ((book or {}).get("balances") or {}).get("cash") or 0
+    entry = (row or {}).get("entryHigh") or (row or {}).get("price")
+    stop = (row or {}).get("stop")
+    sized = settle.size_paper_order(equity, cash, entry, stop, rules=(book or {}).get("rules"))
+    indicators = guard.indicators_from_bars(bars) if bars else _swing_indicators(row or {})
+    spy_ind = guard.indicators_from_bars(spy_bars) if spy_bars else {
+        "ret21": (market or {}).get("ret21"),
+        "ret63": (market or {}).get("ret63"),
+    }
+    open_positions = (book or {}).get("openPositions") or []
+    working = [order for order in (book or {}).get("workingOrders") or [] if str(order.get("status") or "working") == "working"]
+    thesis, invalidation = guard.thesis_and_invalidation((row or {}).get("planStyle") or "swing limit", "long", stop, entry)
+    existing = None
+    if isinstance(market, dict) and isinstance(market.get("vsSma200"), (int, float)) and market["vsSma200"] < 0:
+        existing = "existing swing gate: SPY is under its 200-day"
+    elif not (row or {}).get("swingEligible"):
+        existing = "existing swing gates did not pass"
+    return guard.evaluate_new_entry(
+        ticker=symbol,
+        side="long",
+        entry=entry,
+        stop=stop,
+        proposed_stop=stop,
+        target=(row or {}).get("target"),
+        shares=sized.get("shares") or 0,
+        equity=equity,
+        start_equity=equity,
+        current_equity=equity,
+        open_count=guard.open_slot_count(len(open_positions), len(working)),
+        existing_max_open=3,
+        existing_risk_pct=0.005,
+        data_ok=True,
+        entry_type="LIMIT",
+        existing_block=existing,
+        thesis=thesis,
+        invalidation_price=invalidation,
+        setup="swing " + str((row or {}).get("planStyle") or "limit"),
+        long_only=True,
+        last_price=(row or {}).get("price"),
+        open_positions=open_positions,
+        indicators=indicators,
+        spy_indicators=spy_ind,
+        earnings_date=guard.earnings_date_from_row(row or {}),
+        hold_sessions=8,
+        require_indicators=True,
+        log=False,
+    )
+
+
 def record_picks(rows, market=None, picked_on=None):
     """Append official setups. Names that failed the gates are not backfilled.
 
@@ -2998,6 +3199,7 @@ def record_picks(rows, market=None, picked_on=None):
     context["regime"] = regime_label(market)
     context["officialSlots"] = regime_slots(market)
     added = 0
+    _log_swing_evaluations(rows, market, today)
     for rank, row in enumerate(official_picks(rows, market), start=1):
         symbol = row.get("symbol")
         if not symbol or symbol in open_symbols or symbol in EXCLUDE or not row.get("swingEligible"):
@@ -3312,6 +3514,10 @@ def market_from_bars(bars):
         "price": round(price, 2),
         "vsSma50": round((price / sma50 - 1.0) * 100, 2) if sma50 else None,
         "vsSma200": round((price / sma200 - 1.0) * 100, 2) if sma200 else None,
+        "ret21": round(_period_return(closes, 21), 4) if _period_return(closes, 21) is not None else None,
+        "ret63": round(_period_return(closes, 63), 4) if _period_return(closes, 63) is not None else None,
+        "sma10w": round(_sma10w(bars), 2) if _sma10w(bars) is not None else None,
+        "sma20": round(sma_at(closes, last, 20), 2) if sma_at(closes, last, 20) else None,
     }
 
 

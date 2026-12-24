@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Hopline — Mondosupreme</title>
+<meta name="description" content="Hopline — hop a trail pip across grass, roads, rivers, and rails. Endless runs, plus a daily course.">
+<link rel="canonical" href="https://mondosupreme.com/hopline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mondosupreme">
+<meta property="og:title" content="Hopline — Mondosupreme">
+<meta property="og:description" content="Hopline — hop a trail pip across grass, roads, rivers, and rails. Endless runs, plus a daily course.">
+<meta property="og:url" content="https://mondosupreme.com/hopline/">
+<meta property="og:image" content="https://mondosupreme.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hopline — Mondosupreme">
+<meta name="twitter:description" content="Hopline — hop a trail pip across grass, roads, rivers, and rails. Endless runs, plus a daily course.">
+<meta name="twitter:image" content="https://mondosupreme.com/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=12">
+<link rel="stylesheet" href="hopline.css?v=3">
+<link rel="stylesheet" href="/retro.css?v=8">
+<link rel="stylesheet" href="/retro-theme.css?v=2">
+<link rel="stylesheet" href="/shell.css?v=31">
+<link rel="stylesheet" href="/readable.css?v=29">
+<link rel="stylesheet" href="/iphone.css?v=2">
+</head>
+<body class="hopline-page">
+<div class="ticker" role="region" aria-label="Site ticker"><div class="ticker-track">
+ <p><span class="flame" aria-hidden="true"></span> ~*~ Hopline ~*~ ★ Hop · Ride · Cross ★</p>
+ <p aria-hidden="true"><span class="flame" aria-hidden="true"></span> ~*~ Hopline ~*~ ★ Hop · Ride · Cross ★</p>
+</div></div>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/hopline/" class="brand"><span class="logo" aria-hidden="true">▲</span><span>Hopline</span></a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main>
+ <div id="stage">
+  <canvas id="view" tabindex="0" aria-label="Hopline playfield. Tap to hop forward. Swipe left, right, or back to hop that way."></canvas>
+  <p id="hud">Distance 0 · Best 0</p>
+  <p id="status" class="vh" aria-live="polite"></p>
+  <div id="cue" class="cue" hidden>
+   <span class="cue-arrow" aria-hidden="true">▲</span>
+   <span class="cue-label">Hop</span>
+  </div>
+  <div id="title" class="overlay">
+   <p class="kicker">Trail hop</p>
+   <h1>Hopline</h1>
+   <p class="lede">Tap to hop forward. Swipe to hop aside or back. Ride the logs. Wait for the carts and the rail.</p>
+   <p id="titleBest" class="meta">Best 0</p>
+   <button type="button" id="endless" class="go">Endless</button>
+   <button type="button" id="daily">Daily</button>
+  </div>
+  <div id="over" class="overlay" hidden>
+   <h2 id="overTitle">Run over</h2>
+   <p id="overScore"></p>
+   <p id="overBest" class="meta"></p>
+   <button type="button" id="retry" class="go">Retry</button>
+   <button type="button" id="overDaily">Daily</button>
+  </div>
+  <div id="fallback" class="overlay" hidden>
+   <h2>3D not supported on this browser</h2>
+   <p class="lede">Hopline needs WebGL. Try another browser, or open a different game from the games list.</p>
+   <a class="go-link btn" href="/games/">Games</a>
+  </div>
+  <div id="pad" class="pad" hidden>
+   <button type="button" data-hop="forward" aria-label="Hop forward">▲</button>
+   <button type="button" data-hop="left" aria-label="Hop left">◀</button>
+   <button type="button" data-hop="back" aria-label="Hop back">▼</button>
+   <button type="button" data-hop="right" aria-label="Hop right">▶</button>
+  </div>
+ </div>
+</main>
+<noscript><p class="noscript">Hopline needs JavaScript.</p></noscript>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/games/">Games</a> · <a href="/arcade/">Arcade</a></div></footer>
+<div id="toast" popover="manual" role="status"></div>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
+<script src="/appcheck.js?v=2"></script>
+<script src="/mondo-juice.js?v=2"></script>
+<script type="module" src="hopline.js?v=2"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=8"></script>
+<script src="/shell.js?v=41"></script>
+</body>
+</html>
