@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-22T19:18:17Z",
+ "fetchedAt": "2026-12-23T18:58:38Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,62 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "pZ7Kna0uOFc",
+   "title": "Before Buying a Japanese Chef’s Knife, Watch This | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-23",
+   "thumbnail": "https://i.ytimg.com/vi/pZ7Kna0uOFc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=pZ7Kna0uOFc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Curious how a Japanese gyuto stacks up against a Western-style chef’s knife? Adam Ried joins Julia Collin Davison to test nine 210-millimeter gyuto knives ranging in price from $50 to $226. Learn what sets a gyuto apart, like its asymmetrical, double-beveled blade geometry and flatter cutting edge built for push-pull slicing, to its lighter weight and harder Rockwell steel ratings. Adam explains which tasks these precision blades excel at, and which models earned our top winner and best buy ratings. The Best Gyuto:  Discover more recipes through the America’s Test Kitchen App:  Get exclusive a"
+  },
+  {
+   "videoId": "Om5tZxVw3D8",
+   "title": "Three words: Tuna. Smash. Burger. See how it's made in the newest episode of Sandwich City!",
+   "channel": "NYT Cooking",
+   "handle": "nytcooking",
+   "published": "2026-12-23",
+   "thumbnail": "https://i.ytimg.com/vi/Om5tZxVw3D8/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Om5tZxVw3D8",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
+  },
+  {
+   "videoId": "FwyZt_RaUnw",
+   "title": "Your Cookie Dough Gets Better With Age",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-23",
+   "thumbnail": "https://i.ytimg.com/vi/FwyZt_RaUnw/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=FwyZt_RaUnw",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Ever skip the “chill the dough” step because you just want cookies now? Letting dough rest in the fridge is called aging, and it makes for better cookies. Here’s why it’s worth the wait. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipe"
+  },
+  {
+   "videoId": "42tRPjUxGaY",
+   "title": "The BEST Sticky Buns Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-22",
+   "thumbnail": "https://i.ytimg.com/vi/42tRPjUxGaY/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=42tRPjUxGaY",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Homemade Sticky Buns are baked with a cinnamon sugar filling and gooey pecan caramel sauce topping for a decadent breakfast or sweet treat for any time of day. Learn how to make sticky buns that are fluffy and gooey every time with my tested recipe and pro tips. RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
   {
    "videoId": "TL9Jo_j4mG0",
    "title": "For Prime Rib That’s Medium-Rare with a Perfect Crust, Watch This | America’s Test Kitchen",
@@ -1787,62 +1843,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
-  },
-  {
-   "videoId": "5uDnRIIbg0s",
-   "title": "What Is Koji? Why is it on my Thanksgiving Turkey?",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-20",
-   "thumbnail": "https://i.ytimg.com/vi/5uDnRIIbg0s/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=5uDnRIIbg0s",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including this Koji-Brined Spatchcocked Turkey!"
-  },
-  {
-   "videoId": "0XZMxzvvcfs",
-   "title": "Why I Spatchcock My Thanksgiving Turkeys",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-20",
-   "thumbnail": "https://i.ytimg.com/vi/0XZMxzvvcfs/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=0XZMxzvvcfs",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including this Koji-Brined Spatchcocked Turkey!"
-  },
-  {
-   "videoId": "-_lXd1MF92w",
-   "title": "Creamy Potato Soup Recipe",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-20",
-   "thumbnail": "https://i.ytimg.com/vi/-_lXd1MF92w/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=-_lXd1MF92w",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "This easy potato soup is made in one pot and ready in just over an hour. Crispy bacon, tender Yukon Gold potatoes, and sour cream flavor this creamy soup, and you can load up each bowl with your favorite baked potato toppings! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
-  },
-  {
-   "videoId": "wO7msDHnNxE",
-   "title": "I Tried to Cook Thanksgiving for Under $100 in One Day | Andy Baraghani | NYT Cooking",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-19",
-   "thumbnail": "https://i.ytimg.com/vi/wO7msDHnNxE/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=wO7msDHnNxE",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We challenged Andy Baraghani to host a Thanksgiving dinner party in New York City on a $100 budget. The rules are simple: Andy must shop and cook everything in one day; the meal must serve at least four people and he cannot spend more than $100. Pantry ingredients are fair game, as long as they’re not a major part of the dish. Can Andy pull it off? Watch to find out. For more Thanksgiving recipes from Andy, check out his menu from last year:  Looking for affordable Thanksgiving recipes? See our budget-friendly recipe collection:  At 6:38 in the video, the graphic misstated the price for the ch"
   }
  ]
 }
