@@ -18,6 +18,8 @@
     if (closeBtn) nodes.push(closeBtn);
     var controls = dialog.querySelectorAll('input, button, select, textarea, a');
     for (var i = 0; i < controls.length; i++) nodes.push(controls[i]);
+    nodes.head = head;
+    nodes.closeBtn = closeBtn;
     return nodes;
   }
   function placeToast(toast) {
@@ -27,8 +29,8 @@
     if (!dialog) return;
     var watched = dialogWatch(dialog);
     if (!toastHits(toast, watched)) return;
-    var head = dialog.querySelector('.member-head, h1, h2, h3');
-    var closeBtn = dialog.querySelector('.shell-x, .member-close, [aria-label="Close"], [data-close]');
+    var head = watched.head;
+    var closeBtn = watched.closeBtn;
     var headerBottom = 0;
     if (head) headerBottom = Math.max(headerBottom, head.getBoundingClientRect().bottom);
     if (closeBtn) headerBottom = Math.max(headerBottom, closeBtn.getBoundingClientRect().bottom);
