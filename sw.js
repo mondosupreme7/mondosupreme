@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v10';
+var CACHE = 'mondo-shell-v11';
 var SHELL = [
   '/',
   '/manifest.json',
@@ -8,7 +8,7 @@ var SHELL = [
   '/home.css?v=20',
   '/home.js?v=22',
   '/shell.css?v=31',
-  '/shell.js?v=40',
+  '/shell.js?v=41',
   '/readable.css?v=28',
   '/recipes/styles.css?v=12',
   '/og.png',
