@@ -662,6 +662,52 @@ def session_records_complete(book, day):
     return all(record_settled_session(book, key, day) for key in records_for_session(book, day))
 
 
+SETTLED_RECORD_KEEP_DAYS = 30
+
+
+def marked_sessions(book):
+    found = set()
+    for event in book.get("events") or []:
+        if isinstance(event, dict) and event.get("type") == "mark" and event.get("session"):
+            found.add(str(event["session"]))
+    return found
+
+
+def prune_settled_record_sessions(book, session_day):
+    """Drop old per-record session marks that the book-wide mark already covers.
+
+    A session still due, including an old unmarked session, is kept so replay
+    can skip records that already settled. Recent marked sessions stay too.
+    """
+    mapping = book.get("settledRecordSessions")
+    if not isinstance(mapping, dict):
+        return book
+    marked = marked_sessions(book)
+    cutoff = session_day - timedelta(days=SETTLED_RECORD_KEEP_DAYS)
+    kept = {}
+    for key, rows in mapping.items():
+        if not isinstance(rows, list):
+            continue
+        kept_rows = []
+        for token in rows:
+            text = str(token)
+            try:
+                day = parse_day(text)
+            except (SettlementError, ValueError, TypeError):
+                kept_rows.append(text)
+                continue
+            if text in marked and day < cutoff and already_marked(book, day):
+                continue
+            kept_rows.append(text)
+        if kept_rows:
+            kept[key] = kept_rows
+    if kept:
+        book["settledRecordSessions"] = kept
+    else:
+        book.pop("settledRecordSessions", None)
+    return book
+
+
 def _symbol_records(book, symbol):
     for position in book.get("openPositions") or []:
         if isinstance(position, dict) and position.get("symbol") == symbol:
@@ -1479,13 +1525,16 @@ def settle_book(book, bars, now):
     """Return a new book and the session dates applied. The input is not mutated."""
     book = copy.deepcopy(book)
     applied = []
-    for day in sessions_due(book, now):
+    due = sessions_due(book, now)
+    for day in due:
         if already_marked(book, day):
             continue
         apply_session(book, day, bars)
         applied.append(day.isoformat())
         if not already_marked(book, day):
             break
+    if due:
+        prune_settled_record_sessions(book, due[-1])
     return book, applied
 
 
