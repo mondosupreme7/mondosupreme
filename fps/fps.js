@@ -743,13 +743,21 @@
     if (ul) ul.textContent = '';
   }
 
-  function floatText(x, y, text, color) {
+  function floatHeight(ent) {
+    if (!ent) return 1.25;
+    if (ent.kind === 'headcrab') return 0.78;
+    if (ent.kind === 'turret' || ent.kind === 'sentry') return 0.58;
+    return 1.48;
+  }
+
+  function floatText(x, y, text, color, height) {
     var p = project(x, y);
     floats.push({
       x: p ? p.x : 160,
       y: p ? p.y : 80,
       wx: x,
       wy: y,
+      height: height == null ? 1.25 : height,
       text: text,
       color: color || '#ffd24a',
       life: 0.7
@@ -813,7 +821,7 @@
       ent.hurtUntil = Date.now() + 140;
       if (ent.hp <= 0 && !ent.deadAt) ent.deadAt = Date.now();
       queueHit(ent.uid, dmg);
-      floatText(ent.x, ent.y, String(dmg), '#ffd24a');
+      floatText(ent.x, ent.y, String(dmg), '#ffd24a', floatHeight(ent));
       if (fromPlayer) noteHit(ent.hp <= 0);
       if (ent.hp <= 0 && !ent.credited) {
         ent.credited = true;
@@ -823,7 +831,7 @@
     }
     ent.hp -= dmg;
     ent.hurtUntil = Date.now() + 140;
-    floatText(ent.x, ent.y, String(dmg), ent.team === player.team ? '#7ec8ff' : '#ffd24a');
+    floatText(ent.x, ent.y, String(dmg), ent.team === player.team ? '#7ec8ff' : '#ffd24a', floatHeight(ent));
     if (ent.hp <= 0) {
       ent.hp = 0;
       if (!ent.deadAt) ent.deadAt = Date.now();
@@ -877,7 +885,7 @@
     player.hp -= dmg;
     if (typeof ax === 'number' && typeof ay === 'number') noteHurtArc(ax, ay, hit);
     else hurtFlash = 0.28;
-    floatText(player.x, player.y, String(dmg), '#ff4040');
+    floatText(player.x, player.y, String(dmg), '#ff4040', 1.2);
     noise(0.05, 0.03);
     if (player.hp <= 0) {
       player.hp = 0;
@@ -1033,7 +1041,7 @@
     sentries.forEach(consider);
     remotes.forEach(consider);
     if (best) damageEnt(best, dmg, weapon, true);
-    else floatText(player.x + dx * Math.min(bestT, 4), player.y + dy * Math.min(bestT, 4), '·', '#ffffff');
+    else floatText(player.x + dx * Math.min(bestT, 4), player.y + dy * Math.min(bestT, 4), '·', '#ffffff', 1.2);
     impacts.push({ x: player.x + dx * Math.max(0.4, bestT - 0.05), y: player.y + dy * Math.max(0.4, bestT - 0.05), life: 6 });
     if (impacts.length > 24) impacts.shift();
   }
@@ -1071,7 +1079,7 @@
     bots.forEach(function (e) { splash(e, false); });
     sentries.forEach(function (e) { splash(e, false); });
     remotes.forEach(function (e) { splash(e, false); });
-    floatText(r.x, r.y, 'BOOM', '#ffaa33');
+    floatText(r.x, r.y, 'BOOM', '#ffaa33', 0.8);
     noise(0.2, 0.07);
   }
 
@@ -1698,12 +1706,33 @@
       ctx.fillRect(0, h - 4, w, 4);
     }
     for (var f = 0; f < floats.length; f++) {
-      var fp = project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y);
+      var riseWorld = (0.7 - floats[f].life) * 0.22;
+      var fp = null;
+      var height = (floats[f].height == null ? 1.25 : floats[f].height) + riseWorld;
+      if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.project) {
+        fp = window.MONDO_FPS_3D.project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y, height);
+      } else {
+        fp = project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y);
+      }
+      var nearSelf = Math.hypot((floats[f].wx != null ? floats[f].wx : player.x) - player.x, (floats[f].wy != null ? floats[f].wy : player.y) - player.y) < 0.45;
+      var tx = fp ? fp.x : floats[f].x;
+      var ty = fp ? fp.y : floats[f].y;
+      if (!fp && nearSelf) {
+        tx = w * 0.5;
+        ty = h * 0.62;
+      }
+      if (!window.MONDO_FPS_3D || !window.MONDO_FPS_3D.project) ty -= (0.7 - floats[f].life) * 18;
+      else if (!fp && nearSelf) ty -= (0.7 - floats[f].life) * 16;
+      if (ty < 28) ty = 28;
+      if (ty > h - 28) ty = h - 28;
       ctx.globalAlpha = Math.max(0, floats[f].life);
-      ctx.fillStyle = floats[f].color;
-      ctx.font = '12px monospace';
+      ctx.font = '700 14px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(floats[f].text, fp ? fp.x : floats[f].x, fp ? fp.y : floats[f].y);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#0b1220';
+      ctx.strokeText(floats[f].text, tx, ty);
+      ctx.fillStyle = '#ff2d2d';
+      ctx.fillText(floats[f].text, tx, ty);
     }
     ctx.globalAlpha = 1;
     if (scopeLevel && gun().scope) {
@@ -2962,7 +2991,41 @@
   bind();
   bootNet();
 
-  window.MONDO_FPS = {
+  window.MONDO_FPS_VIEW = {
+    view: function () {
+      return {
+        player: player,
+        state: state,
+        grid: grid,
+        doors: doors,
+        decals: decals,
+        sites: sites,
+        flags: flags,
+        monsters: monsters,
+        bots: bots,
+        remotes: remotes,
+        rockets: rockets,
+        sentries: sentries,
+        bomb: bomb,
+        impacts: impacts,
+        pitch: pitch,
+        crouch: crouch,
+        jumpT: jumpT,
+        flash: flash,
+        swing: swing,
+        recoil: recoil,
+        walkPhase: walkPhase,
+        scopeLevel: scopeLevel,
+        reduceMotion: reduceMotion,
+        gunId: gunId(),
+        gun: gun()
+      };
+    }
+  };
+
+  var debugOn = false;
+  try { debugOn = new URLSearchParams(window.location.search).get('debug') === '1'; } catch (err) { debugOn = false; }
+  if (debugOn) window.MONDO_FPS = {
     connect: connect,
     deploy: deploy,
     disconnect: disconnect,

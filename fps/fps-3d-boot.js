@@ -1,7 +1,16 @@
 (function () {
   'use strict';
 
+  function queryFlag(name) {
+    try {
+      return new URLSearchParams(window.location.search).get(name) === '1';
+    } catch (err) {
+      return false;
+    }
+  }
+
   function webglAvailable() {
+    if (queryFlag('nowebgl')) return false;
     try {
       var canvas = document.createElement('canvas');
       var gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
@@ -18,7 +27,7 @@
     return;
   }
 
-  import('/fps/fps-3d.js?v=3').then(function (mod) {
+  import('/fps/fps-3d.js?v=14').then(function (mod) {
     if (mod && typeof mod.start === 'function') mod.start();
     if (!window.MONDO_FPS_3D || !window.MONDO_FPS_3D.active) {
       window.MONDO_FPS_3D = { active: false, fallback: true, pending: false };
