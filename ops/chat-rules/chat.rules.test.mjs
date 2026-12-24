@@ -131,6 +131,44 @@ try {
     const db = env.authenticatedContext(ALICE).database();
     await assertFails(set(ref(db, 'chat/bans/' + BOB), true));
   });
+
+  const EDIT_ID = 'alice-edit-msg';
+  const BAN_ID = 'bob-ban-msg';
+  await env.withSecurityRulesDisabled(async context => {
+    const day = Math.floor(Date.now() / 86400000) * 86400000;
+    await set(ref(context.database(), 'chat/m/' + EDIT_ID), {
+      author: ALICE, name: 'Guest', text: 'original', seq: 1, day, t: Date.now()
+    });
+    await set(ref(context.database(), 'chat/m/' + BAN_ID), {
+      author: BOB, name: 'Guest', text: 'banned original', seq: 1, day, t: Date.now()
+    });
+  });
+
+  await check('edit without a rate update is denied', async () => {
+    const db = env.authenticatedContext(ALICE).database();
+    await assertFails(set(ref(db, 'chat/m/' + EDIT_ID), {
+      author: ALICE, name: 'Guest', text: 'edited', seq: 1,
+      day: Math.floor(Date.now() / 86400000) * 86400000, t: Date.now()
+    }));
+  });
+
+  await check('banned author edit is denied', async () => {
+    const db = env.authenticatedContext(BOB).database();
+    await assertFails(set(ref(db, 'chat/m/' + BAN_ID), {
+      author: BOB, name: 'Guest', text: 'banned edit', seq: 1,
+      day: Math.floor(Date.now() / 86400000) * 86400000, t: Date.now()
+    }));
+  });
+
+  await check('another user delete is denied', async () => {
+    const db = env.authenticatedContext(ALICE).database();
+    await assertFails(set(ref(db, 'chat/m/' + BAN_ID), null));
+  });
+
+  await check('banned author delete is allowed', async () => {
+    const db = env.authenticatedContext(BOB).database();
+    await assertSucceeds(set(ref(db, 'chat/m/' + BAN_ID), null));
+  });
 } finally {
   await env.cleanup();
 }
