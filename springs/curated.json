@@ -1,0 +1,107 @@
+{
+  "note": "Optional park and access notes for a few well-known springs. Each fact is taken from the cited official page. Springs that are not listed here have no curated details.",
+  "springs": {
+    "2223": {
+      "park": "Blue Spring State Park",
+      "access": "Florida State Park",
+      "publicAccess": true,
+      "statePark": true,
+      "swimming": true,
+      "fees": "$6 per vehicle",
+      "winterManatees": true,
+      "facts": [
+        {
+          "text": "Blue Spring State Park lists swimming among its experiences, charges $6 per vehicle, and is open 8 a.m. to sunset.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park"
+        },
+        {
+          "text": "The park page describes wintering manatees in the spring run and reports that wintering manatee numbers exceeded 200 by 2005 and reached a record 729 in 2023.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park"
+        }
+      ]
+    },
+    "1726": {
+      "park": "Ichetucknee Springs State Park",
+      "access": "Florida State Park",
+      "publicAccess": true,
+      "statePark": true,
+      "swimming": true,
+      "fees": "$6 per vehicle",
+      "facts": [
+        {
+          "text": "Ichetucknee Springs State Park lists swimming among its experiences and charges $6 per vehicle.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park"
+        }
+      ]
+    },
+    "1767": {
+      "park": "Rainbow Springs State Park",
+      "access": "Florida State Park",
+      "publicAccess": true,
+      "statePark": true,
+      "swimming": true,
+      "fees": "Fees vary",
+      "facts": [
+        {
+          "text": "Rainbow Springs State Park lists swimming among its experiences. The park page says fees vary.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park"
+        }
+      ]
+    },
+    "1851": {
+      "park": "Wekiwa Springs State Park",
+      "access": "Florida State Park",
+      "publicAccess": true,
+      "statePark": true,
+      "swimming": true,
+      "fees": "$6 per vehicle",
+      "facts": [
+        {
+          "text": "Wekiwa Springs State Park lists swimming among its experiences and charges $6 per vehicle.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/wekiwa-springs-state-park"
+        }
+      ]
+    },
+    "2168": {
+      "park": "Silver Springs State Park",
+      "access": "Florida State Park",
+      "publicAccess": true,
+      "statePark": true,
+      "fees": "$8 per vehicle",
+      "facts": [
+        {
+          "text": "Silver Springs State Park charges $8 per vehicle and is open 8 a.m. to sunset. The park page does not list swimming among its experiences.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park"
+        }
+      ]
+    },
+    "1850": {
+      "park": "Weeki Wachee Springs State Park",
+      "access": "Florida State Park",
+      "publicAccess": true,
+      "statePark": true,
+      "swimming": true,
+      "fees": "$13 for adults; $8 for children ages 6 to 12; ages 5 and under free",
+      "facts": [
+        {
+          "text": "Weeki Wachee Springs State Park lists swimming among its experiences. Fees are $13 for adults, $8 for children ages 6 to 12, and free for ages 5 and under.",
+          "url": "https://www.floridastateparks.org/parks-and-trails/weeki-wachee-springs-state-park"
+        }
+      ]
+    },
+    "2655": {
+      "park": "Ginnie Springs",
+      "access": "Public access with paid admission",
+      "publicAccess": true,
+      "statePark": false,
+      "swimming": true,
+      "fees": "Adults $20 off-season (Nov–Feb) or $25 in season (Mar–Oct); children ages 4–12 $5 off-season or $6 in season; ages 3 and under free",
+      "facts": [
+        {
+          "text": "Ginnie Springs Outdoors says visitors can camp, swim, and enjoy the springs. Daily admission is $20 for adults in the off-season (November–February) and $25 in season (March–October).",
+          "url": "https://ginniespringsoutdoors.com/plan-your-visit/admission-pricing/"
+        }
+      ]
+    }
+  }
+}

@@ -318,7 +318,8 @@
       ['Craft', '/mmo/', 'pixel mmo realm goldhaven', 'Craft — a pixel realm. Pick a faction and class, quest from Goldhaven to the Molten Core, and meet other heroes.', ['What is Craft?']],
       ['Half Strike Fortress', '/fps/', 'fps fortress labs sandstorm', 'Half Strike Fortress — a first-person blast. Sector C Labs, de_sandstorm, and 2Fort.', ['What maps does Half Strike Fortress have?']],
       ['Cinderlatch', '/escape/', 'cinderlatch escape door', 'A door in the house that does not introduce itself.', ['What is Cinderlatch?']],
-      ['Planting', '/planting/', 'garden planting zone 10a 32927 cocoa vegetables herbs flowers fruit calendar', 'What to plant in ZIP 32927, Port St. John and Cocoa, Florida. USDA zone 10a and the Central Florida calendar, by month.', ['What should I plant in 32927?']]
+      ['Planting', '/planting/', 'garden planting zone 10a 32927 cocoa vegetables herbs flowers fruit calendar', 'What to plant in ZIP 32927, Port St. John and Cocoa, Florida. USDA zone 10a and the Central Florida calendar, by month.', ['What should I plant in 32927?']],
+      ['Springs', '/springs/', 'florida springs map swimming park blue spring rainbow wekiwa ginnie', 'Every spring in the Florida Geological Survey list, with a map, filters, and a detail card for each spring.', ['Where are the Florida springs?', 'Which springs are near Port St. John?']]
     ].forEach(function (row) {
       addItem({ kind: 'App', title: row[0], href: row[1], text: row[2], blurb: row[3], asked: row[4] });
     });

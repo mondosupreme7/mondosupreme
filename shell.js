@@ -558,6 +558,7 @@
     { group: 'Today', title: 'Tropics', href: '/tropics/', icon: 'storm', text: 'tropics tropical hurricane hurricanes storm storms atlantic basin cyclone nhc' },
     { group: 'Today', title: 'Local Guide', href: '/local/', icon: 'pin', text: 'local guide events calendar cocoa merritt island cocoa beach brevard town happening' },
     { group: 'Today', title: 'Planting', href: '/planting/', icon: 'sprout', text: 'planting garden zone 10a 32927 cocoa port st john vegetables herbs flowers fruit calendar' },
+    { group: 'Today', title: 'Springs', href: '/springs/', icon: 'spring', text: 'springs florida spring swimming park manatee blue spring rainbow wekiwa ginnie' },
     { group: 'Kitchen', title: 'Recipes', href: '/recipes/', icon: 'pot', text: 'kitchen cookbook food cooking pasta dinner' },
     { group: 'Kitchen', title: "Tonight's plate", href: '/plate/', icon: 'plate', text: 'tonight plate dinner weather recipe grocery pot grill' },
     { group: 'Kitchen', title: 'Grocery List', href: '/grocery/', icon: 'meal', text: 'grocery list shopping aisle servings cart' },
@@ -623,7 +624,8 @@
     flare: [[6,1,4,2,'#ffb703'],[7,3,2,2,'#fff3c4'],[4,6,8,3,'#146e72'],[3,9,10,3,'#e6c27a'],[2,12,3,2,'#8d6840'],[11,12,3,2,'#8d6840']],
     needle: [[7,1,2,7,'#d7fff6'],[5,8,6,2,'#7ee0ff'],[3,11,3,3,'#9db4ff'],[10,12,3,2,'#ffd59a']],
     lamp: [[6,3,4,2,'#fff3c4'],[5,5,6,5,'#ffe14a'],[6,10,4,2,'#c0c0c0'],[4,13,8,1,'#808080']],
-    ford: [[3,8,10,2,'#c0c0c0'],[4,5,8,3,'#000080'],[6,3,4,2,'#ffcc00'],[5,10,2,3,'#804000'],[9,10,2,3,'#804000']]
+    ford: [[3,8,10,2,'#c0c0c0'],[4,5,8,3,'#000080'],[6,3,4,2,'#ffcc00'],[5,10,2,3,'#804000'],[9,10,2,3,'#804000']],
+    spring: [[6,2,4,3,'#7fdfff'],[5,5,6,5,'#1084d0'],[6,10,4,3,'#000080'],[4,13,8,2,'#7fdfff']]
   };
   /* Self-hosted line icons. 24px grid, uniform 2px stroke, Lucide/Phosphor style. Original drawings, no CDN. */
   var LINE = {
@@ -674,7 +676,8 @@
     look: '<path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.4"/>',
     plate: '<ellipse cx="12" cy="13" rx="8" ry="4.5"/><path d="M8.5 9c.7-1.8 2-2.8 3.5-2.8S15 7.2 15.5 9"/>',
     season: '<path d="M12 21V9"/><path d="M12 13c-3.4-.4-5.5-2.6-5.5-5.5 3.2.2 5.5 2.4 5.5 5.5z"/><circle cx="16.5" cy="6.5" r="2"/>',
-    hook: '<path d="M9 3.5v8.2a4 4 0 0 0 8 0"/><path d="M17 11.5v2.2"/><circle cx="9" cy="3.5" r=".9" fill="currentColor" stroke="none"/>'
+    hook: '<path d="M9 3.5v8.2a4 4 0 0 0 8 0"/><path d="M17 11.5v2.2"/><circle cx="9" cy="3.5" r=".9" fill="currentColor" stroke="none"/>',
+    spring: '<path d="M12 3.5c2.8 3.4 5.5 6.2 5.5 9.4A5.5 5.5 0 0 1 12 18.4 5.5 5.5 0 0 1 6.5 12.9C6.5 9.7 9.2 6.9 12 3.5z"/><path d="M8 20.5c1.3-.8 2.6-.8 4 0s2.7.8 4 0"/>'
   };
   /* Tile fill plus a dark stroke. Same pair in light and dark so the icon never sits white-on-navy. */
   var ACCENT = {
@@ -725,7 +728,8 @@
     look: ['#e0e7ff', '#312e81'],
     plate: ['#ffedd5', '#9a3412'],
     season: ['#dcfce7', '#14532d'],
-    hook: ['#cffafe', '#155e75']
+    hook: ['#cffafe', '#155e75'],
+    spring: ['#cffafe', '#155e75']
   };
   function lineSvg(name, className) {
     var cls = className ? ' class="' + className + '"' : '';
