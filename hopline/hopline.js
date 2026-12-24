@@ -3,6 +3,7 @@ import * as THREE from '../vendor/three/r170/three.module.min.js';
 
 const CFG = {
   idleSeconds: 7, /* [PLACEHOLDER 7s] */
+  idleWarn: 2, /* [PLACEHOLDER 2s] */
   hopDuration: 0.16, /* [PLACEHOLDER] */
   hopHeight: 0.52, /* [PLACEHOLDER] */
   hopBuffer: 1, /* [PLACEHOLDER] */
@@ -18,7 +19,7 @@ const CFG = {
   camFollow: 8, /* [PLACEHOLDER] */
   camHeight: 11, /* [PLACEHOLDER] */
   camBack: 9, /* [PLACEHOLDER] */
-  camLookAhead: 2.4, /* [PLACEHOLDER] */
+  camLookAhead: 3.45, /* [PLACEHOLDER] */
   orthoHalfH: 5.4, /* [PLACEHOLDER] */
   pixelRatioCap: 2, /* [PLACEHOLDER] */
   shadowMapSize: 512, /* [PLACEHOLDER] */
@@ -71,8 +72,12 @@ if (motionQuery.addEventListener) {
   motionQuery.addEventListener('change', function () { reduceMotion = motionQuery.matches; });
 }
 
-function toast(msg) {
-  if (window.mondoToast) window.mondoToast(msg);
+function debugEnabled() {
+  try {
+    return new URLSearchParams(window.location.search).get('debug') === '1';
+  } catch (e) {
+    return false;
+  }
 }
 
 function todayKey() {
@@ -233,6 +238,7 @@ function boot() {
     lampOff: mat(0x4a4038),
     lampOn: mat(0xffcc4a),
     shadow: new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }),
+    warn: new THREE.MeshBasicMaterial({ color: 0x140e0a, transparent: true, opacity: 0.42, depthWrite: false }),
     dust: mat(0xd9c7a2),
     splash: mat(0xb9e3ff),
     car: [mat(0xd4533e), mat(0xe0a13a), mat(0x3d7ec9), mat(0x6b4ea0), mat(0x3f9a6a)],
@@ -271,6 +277,13 @@ function boot() {
   blob.position.y = 0.02;
   blob.castShadow = false;
   scene.add(blob);
+
+  const warnShadow = new THREE.Mesh(geo.blob, mats.warn);
+  warnShadow.rotation.x = -Math.PI / 2;
+  warnShadow.position.y = 0.035;
+  warnShadow.castShadow = false;
+  warnShadow.visible = false;
+  scene.add(warnShadow);
 
   const kite = new THREE.Group();
   const kiteBody = mesh(geo.cone, mats.kite, 0.28, 0.7, 0.28);
@@ -650,6 +663,7 @@ function boot() {
     kiteT = 0;
     firstHop = true;
     kite.visible = false;
+    warnShadow.visible = false;
     pip.visible = true;
     titleEl.hidden = true;
     overEl.hidden = true;
@@ -663,7 +677,6 @@ function boot() {
     paintHud();
     setStatus(mode === 'daily' ? 'Daily course' : 'Endless run');
     canvas.focus();
-    toast(mode === 'daily' ? 'Daily course' : 'Endless run');
   }
 
   function endRun(cause) {
@@ -677,6 +690,7 @@ function boot() {
     queued = null;
     padEl.hidden = true;
     showCue(false);
+    warnShadow.visible = false;
     overEl.hidden = false;
     const titles = {
       car: 'Hit by a cart',
@@ -698,7 +712,6 @@ function boot() {
       stage.classList.add('shake');
     }
     if (cause === 'water') burst(splashPool, playerX, 0.2, playerZ, 14, 1.6);
-    toast(overTitle.textContent);
   }
 
   function findLog(lane, x) {
@@ -740,6 +753,7 @@ function boot() {
       furthest = playerR;
       score = furthest;
       idleT = 0;
+      warnShadow.visible = false;
       persistBest();
       paintHud();
     }
@@ -852,9 +866,11 @@ function boot() {
     }
     if (!running) return;
     idleT += rawDt;
+    updateIdleWarn();
     if (idleT >= CFG.idleSeconds) {
       kiteT = CFG.kiteTime;
       kite.visible = true;
+      warnShadow.visible = false;
       endRun('idle');
       return;
     }
@@ -895,6 +911,28 @@ function boot() {
     }
     blob.position.set(playerX, 0.02, playerZ);
     liveHazards();
+  }
+
+  function updateIdleWarn() {
+    const warnStart = CFG.idleSeconds - CFG.idleWarn;
+    if (!running || dead || idleT < warnStart) {
+      warnShadow.visible = false;
+      return;
+    }
+    const t = clamp((idleT - warnStart) / CFG.idleWarn, 0, 1);
+    warnShadow.visible = true;
+    if (reduceMotion) {
+      warnShadow.position.set(playerX, 0.035, playerZ);
+      warnShadow.scale.set(2.1, 2.1, 1);
+      mats.warn.opacity = 0.62;
+      return;
+    }
+    const ang = idleT * 5.2;
+    const radius = 0.5 + t * 0.35;
+    warnShadow.position.set(playerX + Math.cos(ang) * radius, 0.035, playerZ + Math.sin(ang) * radius);
+    const s = 1.15 + t * 1.35;
+    warnShadow.scale.set(s, s, 1);
+    mats.warn.opacity = 0.34 + t * 0.4;
   }
 
   function updateCamera(dt) {
@@ -1052,7 +1090,7 @@ function boot() {
     };
   }
 
-  window.hopline = {
+  if (debugEnabled()) window.hopline = {
     cfg: CFG,
     start: startRun,
     hop: tryHop,
@@ -1073,6 +1111,7 @@ function boot() {
         dailyBest: readNum(dailyKey()),
         mode: mode,
         idle: idleT,
+        idleWarn: warnShadow.visible,
         hopping: hopping,
         riding: !!riding,
         firstHop: firstHop,
