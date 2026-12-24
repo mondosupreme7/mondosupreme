@@ -60,7 +60,7 @@ A successful fill appends an `openPositions` row (`position_from_fill`, lines 75
 
 ## Partial fills
 
-There is no partial-fill or queue model. `TERMINAL` lists `partial` (line 169), but no function writes `status: partial`. A cost trim reduces the filled share count; it does not leave a working remainder.
+A limit touch fills `fit_shares_to_cash` whole shares at the shared fill price. If that count is at least 1 and less than the working shares, settlement appends a `status: partial` record with `filledQty` and `remainingQty`, opens or adds to the position, then appends a working remainder with the same id. The remainder keeps its slot and reserved cash. A later touch can fill more of it. If cash covers zero shares, there is no fill, same as before. If the fill window ends, the remainder expires under the existing expiry rule. Cancel of a partial order cancels the working remainder and leaves the filled position open.
 
 ## Expiry
 
