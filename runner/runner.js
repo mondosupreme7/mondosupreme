@@ -141,7 +141,7 @@
   }
 
   function fitCanvas() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var dpr = 1;
     var availW = stage.clientWidth;
     var availH = stage.clientHeight;
     if (availW < 8 || availH < 8) return null;

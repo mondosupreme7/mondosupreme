@@ -372,7 +372,9 @@
       s += '<rect x="40" y="16" width="6" height="12" fill="#7a4b3a"/>';
       s += puff(43, 14, 'a') + puff(46, 11, 'b') + puff(40, 10, 'c');
       s += '<polygon points="10,32 32,12 54,32" fill="#c44932"/>';
+      s += '<polygon points="14,31 32,16 36,20 20,32" fill="#e07a62"/>';
       s += '<rect x="16" y="30" width="32" height="24" fill="' + (night ? '#3a342c' : '#f3e2c4') + '"/>';
+      s += '<rect x="40" y="30" width="8" height="24" fill="' + (night ? '#2a241c' : '#d9c4a4') + '"/>';
       s += '<rect x="28" y="40" width="8" height="14" fill="#6b3a2a"/>';
       var pane = night ? '#ffd27a' : '#c9e4f2';
       s += '<rect class="lit" x="18" y="34" width="8" height="8" fill="' + pane + '"/>';

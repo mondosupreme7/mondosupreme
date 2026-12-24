@@ -179,15 +179,16 @@
     return Math.min(global.devicePixelRatio || 1, 3);
   }
   function backing(canvas, cssW, cssH) {
-    var dpr = dprOf();
-    var bw = Math.max(1, Math.round(cssW * dpr));
-    var bh = Math.max(1, Math.round(cssH * dpr));
+    canvas.style.imageRendering = 'pixelated';
+    var bw = Math.max(1, Math.round(cssW));
+    var bh = Math.max(1, Math.round(cssH));
     if (canvas.width !== bw || canvas.height !== bh) {
       canvas.width = bw;
       canvas.height = bh;
     }
     var ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = false;
     return ctx;
   }
   /* Letterbox a fixed-resolution canvas inside its box. Drawing stays in logical pixels. */

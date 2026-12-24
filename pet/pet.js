@@ -1382,7 +1382,7 @@ function frame(ts) {
   if (ctx && canvas) {
     if (window.MONDO_JUICE) window.MONDO_JUICE.sharpCanvas(canvas, W, H);
     else {
-      var petDpr = Math.min(window.devicePixelRatio || 1, 3);
+      var petDpr = 1;
       var petW = Math.round(W * petDpr);
       var petH = Math.round(H * petDpr);
       if (canvas.width !== petW || canvas.height !== petH) {
