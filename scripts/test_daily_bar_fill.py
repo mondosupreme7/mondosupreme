@@ -248,6 +248,125 @@ class DailyBarFillTest(unittest.TestCase):
         before_ready = datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN)
         self.assertEqual(freshness.expected_stock_session(before_ready).isoformat(), "2026-12-23")
 
+    def test_dec_24_fill_completes_at_1pm_without_later_bars(self):
+        now = datetime(2026, 12, 24, 14, 0, tzinfo=EASTERN)
+        day = datetime(2026, 12, 24).date()
+        yahoo = [
+            daily(datetime(2026, 12, 22).date(), close=100),
+            daily(datetime(2026, 12, 23).date(), close=101),
+        ]
+        opened, closed = fill.session_bounds(day)
+        self.assertEqual(closed, datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN))
+        self.assertEqual(opened, datetime(2026, 12, 24, 9, 30, tzinfo=EASTERN))
+        minutes = [
+            bar for bar in session_minutes(day, close_hour=13, close_minute=0)
+            if bar["dt"] < closed
+        ]
+        self.assertTrue(minutes)
+        self.assertLess(minutes[-1]["dt"], closed)
+        self.assertFalse(any(bar["dt"] >= closed for bar in minutes))
+        buf = StringIO()
+        with redirect_stdout(buf):
+            filled = fill.fill_missing_daily_bars(
+                "SPY",
+                yahoo,
+                now,
+                alpaca_fetch=lambda *_args: [],
+                yahoo_minute_fetch=lambda _symbol: minutes,
+            )
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-24")
+        self.assertEqual(filled[-1]["close"], 11.25)
+        self.assertIn("daily bar 2026-12-24 SPY filled from yahoo-1m", buf.getvalue())
+        freshness.gate_daily_bars(filled, now, label="SPY")
+        short = [bar for bar in minutes if bar["dt"] < datetime(2026, 12, 24, 12, 30, tzinfo=EASTERN)]
+        self.assertIsNone(fill.aggregate_session_bar(short, day))
+
+    def test_class_share_symbols_map_yahoo_hyphen_to_alpaca_dot(self):
+        import alpaca_data
+
+        self.assertEqual(alpaca_data.to_alpaca_equity("UHAL-B"), "UHAL.B")
+        self.assertEqual(alpaca_data.to_alpaca_equity("BRK-B"), "BRK.B")
+        self.assertEqual(alpaca_data.to_yahoo_equity("UHAL.B"), "UHAL-B")
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+        seen = []
+
+        class Response:
+            def __init__(self, body):
+                self.body = body
+
+            def read(self):
+                return self.body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        class Opener:
+            def open(self, request, timeout=30):
+                seen.append(request.full_url)
+                body = {
+                    "bars": {
+                        "UHAL.B": [{
+                            "t": "2026-12-22T05:00:00Z",
+                            "o": 70.0,
+                            "h": 72.0,
+                            "l": 69.5,
+                            "c": 71.25,
+                            "v": 180000,
+                        }],
+                        "BRK.B": [{
+                            "t": "2026-12-22T05:00:00Z",
+                            "o": 500.0,
+                            "h": 505.0,
+                            "l": 498.0,
+                            "c": 502.5,
+                            "v": 220000,
+                        }],
+                    }
+                }
+                return Response(json.dumps(body).encode())
+
+        try:
+            found = alpaca_data.sip_daily_bars_multi(
+                ["UHAL-B", "BRK-B"],
+                datetime(2026, 12, 22, 5, 0, tzinfo=EASTERN),
+                datetime(2026, 12, 24, 5, 0, tzinfo=EASTERN),
+                opener=Opener(),
+                pause=lambda _seconds: None,
+            )
+            fill.prefetch_sip_daily(["UHAL-B", "BRK-B"], NOW, budget_seconds=30, opener=Opener(), pause=lambda _seconds: None)
+            filled = fill.fill_missing_daily_bars(
+                "UHAL-B",
+                self.yahoo_through_dec_21(),
+                NOW,
+                yahoo_minute_fetch=lambda _symbol: (_ for _ in ()).throw(
+                    AssertionError("Yahoo 1m should not run when SIP returned UHAL.B")
+                ),
+            )
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertTrue(seen)
+        self.assertTrue(any("UHAL.B" in url and "BRK.B" in url and "feed=sip" in url for url in seen), seen)
+        self.assertNotIn("UHAL-B", "".join(seen))
+        self.assertEqual(found["UHAL-B"][0]["close"], 71.25)
+        self.assertEqual(found["BRK-B"][0]["close"], 502.5)
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-22")
+        self.assertEqual(filled[-1]["close"], 71.25)
+        freshness.gate_daily_bars(filled, NOW, label="UHAL-B")
+
     def test_absent_alpaca_keys_skip_sip_quietly(self):
         import os
         import alpaca_data
