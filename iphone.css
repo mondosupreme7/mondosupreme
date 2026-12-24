@@ -1,0 +1,5 @@
+/* Slim iPhone fixes. Linked only on pages that use the current readable.css. */
+body:not(.chat-page):not(.board-page):not(.fps-live) main.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
