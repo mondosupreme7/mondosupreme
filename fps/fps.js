@@ -122,6 +122,7 @@
   var useHeld = false;
   var useLatch = false;
   var look = { on: false, x: 0, y: 0, id: 0 };
+  var stickAnchor = { on: false, x: 0, y: 0, id: 0 };
   var pitch = 0;
   var scopeLevel = 0;
   var flash = 0;
@@ -603,24 +604,8 @@
   }
 
   function syncPlayViewport() {
-    var root = document.documentElement;
-    if (!document.body.classList.contains('fps-live')) {
-      root.style.removeProperty('--vv-top');
-      root.style.removeProperty('--vv-h');
-      root.style.removeProperty('--fps-nav');
-      return;
-    }
-    var vv = window.visualViewport;
-    var top = vv ? vv.offsetTop : 0;
-    var h = vv ? vv.height : window.innerHeight;
-    var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : Math.round;
-    root.style.setProperty('--vv-top', cssPx(top) + 'px');
-    root.style.setProperty('--vv-h', cssPx(h) + 'px');
-    var nav = document.querySelector('.studio-nav');
-    var navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
-    var fromScreen = navH >= 36;
-    if (!fromScreen) navH = 44;
-    root.style.setProperty('--fps-nav', (fromScreen ? cssPx(navH) : navH) + 'px');
+    var stage = $('stage');
+    if (stage && window.MONDO_FPS_3D && window.MONDO_FPS_3D.resize) window.MONDO_FPS_3D.resize();
   }
 
   function setLiveHook(on) {
@@ -763,6 +748,8 @@
     floats.push({
       x: p ? p.x : 160,
       y: p ? p.y : 80,
+      wx: x,
+      wy: y,
       text: text,
       color: color || '#ffd24a',
       life: 0.7
@@ -1681,9 +1668,111 @@
     return base;
   }
 
+  function hudSize() {
+    var stage = $('stage');
+    var box = stage ? stage.getBoundingClientRect() : null;
+    if (!box || box.width < 2 || box.height < 2) return null;
+    var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : function (n) { return Math.round(n); };
+    VIEW_W = Math.max(2, cssPx(box.width));
+    VIEW_H = Math.max(2, cssPx(box.height));
+    return { w: VIEW_W, h: VIEW_H };
+  }
+
+  function drawHudOverlay() {
+    var hud = $('hud');
+    var size = hudSize();
+    if (!hud || !size || !player) return;
+    updateCam();
+    if (window.MONDO_JUICE && window.MONDO_JUICE.sharpCanvas) window.MONDO_JUICE.sharpCanvas(hud, size.w, size.h);
+    var ctx = hud.getContext('2d');
+    if (!ctx) return;
+    var w = size.w;
+    var h = size.h;
+    ctx.clearRect(0, 0, w, h);
+    drawRadar(ctx);
+    if (hurtFlash > 0 && !reduceMotion) {
+      ctx.fillStyle = 'rgba(180, 0, 0, ' + Math.min(0.45, hurtFlash) + ')';
+      ctx.fillRect(0, 0, 4, h);
+      ctx.fillRect(w - 4, 0, 4, h);
+      ctx.fillRect(0, 0, w, 4);
+      ctx.fillRect(0, h - 4, w, 4);
+    }
+    for (var f = 0; f < floats.length; f++) {
+      var fp = project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y);
+      ctx.globalAlpha = Math.max(0, floats[f].life);
+      ctx.fillStyle = floats[f].color;
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(floats[f].text, fp ? fp.x : floats[f].x, fp ? fp.y : floats[f].y);
+    }
+    ctx.globalAlpha = 1;
+    if (scopeLevel && gun().scope) {
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.arc(w / 2, h / 2, scopeLevel === 2 ? 58 : 72, 0, Math.PI * 2, true);
+      ctx.fill('evenodd');
+      ctx.strokeStyle = '#d8d8d8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 40, h / 2);
+      ctx.lineTo(w / 2 + 40, h / 2);
+      ctx.moveTo(w / 2, h / 2 - 40);
+      ctx.lineTo(w / 2, h / 2 + 40);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(w / 2 - 5, h / 2, 10, 1);
+      ctx.fillRect(w / 2, h / 2 - 5, 1, 10);
+    }
+    drawHurtArcs(ctx, w, h);
+    if (hitMark.until > performance.now() && !reduceMotion) {
+      var hx = w / 2;
+      var hy2 = h / 2;
+      var gap = hitMark.kill ? 5 : 4;
+      var len = hitMark.kill ? 12 : 8;
+      ctx.strokeStyle = hitMark.kill ? '#ff4040' : '#f8fafc';
+      ctx.lineWidth = hitMark.kill ? 3 : 2;
+      ctx.beginPath();
+      ctx.moveTo(hx - gap - len, hy2 - gap - len);
+      ctx.lineTo(hx - gap, hy2 - gap);
+      ctx.moveTo(hx + gap + len, hy2 - gap - len);
+      ctx.lineTo(hx + gap, hy2 - gap);
+      ctx.moveTo(hx - gap - len, hy2 + gap + len);
+      ctx.lineTo(hx - gap, hy2 + gap);
+      ctx.moveTo(hx + gap + len, hy2 + gap + len);
+      ctx.lineTo(hx + gap, hy2 + gap);
+      ctx.stroke();
+    }
+    if (state.phase === 'roundend' || state.phase === 'dead' || state.phase === 'clear') {
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
+      ctx.fillRect(8, h / 2 - 26, w - 16, 52);
+      ctx.fillStyle = state.phase === 'dead' ? '#fecaca' : '#fde68a';
+      ctx.font = '700 13px sans-serif';
+      ctx.textAlign = 'center';
+      var banner = state.phase === 'dead'
+        ? (state.mode === 'cs' ? 'Eliminated — round still going' : 'You died. Respawning')
+        : (state.endText || 'Round over');
+      var cut = banner.indexOf(' — ');
+      ctx.fillText(cut > 0 ? banner.slice(0, cut) : banner, w / 2, h / 2 - 4);
+      if (cut > 0) ctx.fillText(banner.slice(cut + 3), w / 2, h / 2 + 14);
+    }
+  }
+
   function render() {
     var view = $('view');
     if (!view || !player) return;
+    if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.pending) return;
+    if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.active && window.MONDO_FPS_3D.render) {
+      try {
+        window.MONDO_FPS_3D.render();
+        drawHudOverlay();
+        drawStick();
+        return;
+      } catch (err) {
+        window.MONDO_FPS_3D.active = false;
+      }
+    }
     var stage = $('stage');
     var box = stage ? stage.getBoundingClientRect() : null;
     if (!box || box.width < 2 || box.height < 2) return;
@@ -2684,7 +2773,15 @@
         return;
       }
       var touchBox = view.getBoundingClientRect();
-      if (e.clientX < touchBox.left + touchBox.width * 0.42) return;
+      if (e.clientX < touchBox.left + touchBox.width * 0.5) {
+        stickAnchor.x = e.clientX;
+        stickAnchor.y = e.clientY;
+        stickAnchor.id = e.pointerId;
+        stickAnchor.on = true;
+        stickFromAnchor(e);
+        try { view.setPointerCapture(e.pointerId); } catch (err) { /* touch already ended */ }
+        return;
+      }
       look.on = true;
       look.x = e.clientX;
       look.y = e.clientY;
@@ -2697,6 +2794,10 @@
       if (document.pointerLockElement === view) {
         player.ang += (e.movementX || 0) * 0.005 * sens;
         pitch = Math.max(-80, Math.min(80, pitch - (e.movementY || 0) * 0.35 * sens));
+        return;
+      }
+      if (stickAnchor.on && e.pointerId === stickAnchor.id) {
+        stickFromAnchor(e);
         return;
       }
       if (!look.on || e.pointerId !== look.id) return;
@@ -2712,9 +2813,10 @@
     });
     view.addEventListener('pointerup', function (e) {
       look.on = false;
+      if (stickAnchor.on && e.pointerId === stickAnchor.id) stickOff();
       if (e.pointerType === 'mouse') fireHeld = false;
     });
-    view.addEventListener('pointercancel', function () { look.on = false; fireHeld = false; });
+    view.addEventListener('pointercancel', function () { look.on = false; fireHeld = false; stickOff(); });
     document.addEventListener('pointerlockchange', function () {
       if (document.pointerLockElement !== view) { fireHeld = false; look.on = false; }
     });
@@ -2739,7 +2841,21 @@
       stickAt(e);
     });
     stickCv.addEventListener('pointermove', function (e) { if (stick.on) stickAt(e); });
-    function stickOff() { stick.on = false; stick.x = 0; stick.y = 0; }
+    function stickOff() {
+      stick.on = false;
+      stick.x = 0;
+      stick.y = 0;
+      stickAnchor.on = false;
+    }
+    function stickFromAnchor(e) {
+      var dx = (e.clientX - stickAnchor.x) / 36;
+      var dy = (e.clientY - stickAnchor.y) / 36;
+      var m = Math.hypot(dx, dy) || 1;
+      if (m > 1) { dx /= m; dy /= m; }
+      stick.x = dx;
+      stick.y = dy;
+      stick.on = true;
+    }
     stickCv.addEventListener('pointerup', stickOff);
     stickCv.addEventListener('pointercancel', stickOff);
     stickCv.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
@@ -2769,10 +2885,17 @@
       if (e.code === 'KeyE') useHeld = false;
     });
     window.addEventListener('blur', function () { keys = {}; fireHeld = false; useHeld = false; stickOff(); });
-    window.addEventListener('resize', syncPlayViewport);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', syncPlayViewport);
-      window.visualViewport.addEventListener('scroll', syncPlayViewport);
+    if (window.ResizeObserver) {
+      var stageEl = $('stage');
+      if (stageEl) {
+        var stageObs = new ResizeObserver(function () { syncPlayViewport(); });
+        stageObs.observe(stageEl);
+      }
+      var playEl = $('play');
+      if (playEl) {
+        var playObs = new ResizeObserver(function () { syncPlayViewport(); });
+        playObs.observe(playEl);
+      }
     }
     $('ownerBtn').addEventListener('click', function () {
       if (net.user && net.user.email) {
@@ -2858,6 +2981,35 @@
     },
     teleport: function (x, y) { if (player) { player.x = x; player.y = y; } },
     face: function (x, y) { if (player) player.ang = Math.atan2(y - player.y, x - player.x); },
-    snapshot: snapshot
+    snapshot: snapshot,
+    view: function () {
+      return {
+        player: player,
+        state: state,
+        grid: grid,
+        doors: doors,
+        decals: decals,
+        sites: sites,
+        flags: flags,
+        monsters: monsters,
+        bots: bots,
+        remotes: remotes,
+        rockets: rockets,
+        sentries: sentries,
+        bomb: bomb,
+        impacts: impacts,
+        pitch: pitch,
+        crouch: crouch,
+        jumpT: jumpT,
+        flash: flash,
+        swing: swing,
+        recoil: recoil,
+        walkPhase: walkPhase,
+        scopeLevel: scopeLevel,
+        reduceMotion: reduceMotion,
+        gunId: gunId(),
+        gun: gun()
+      };
+    }
   };
 })();
