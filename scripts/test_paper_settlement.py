@@ -1200,8 +1200,14 @@ class SwingCostsTest(unittest.TestCase):
         pos = book["openPositions"][0]
         self.assertEqual(pos["shares"], 20)
         self.assertGreaterEqual(book["balances"]["cash"], 0)
-        filled = [o for o in book["workingOrders"] if o.get("status") == "filled"][0]
-        self.assertEqual(filled["costTrimmedFromShares"], 21)
+        partial = [o for o in book["workingOrders"] if o.get("status") == "partial"][0]
+        self.assertEqual(partial["costTrimmedFromShares"], 21)
+        self.assertEqual(partial["filledQty"], 20)
+        self.assertEqual(partial["remainingQty"], 1)
+        latest = settle.latest_orders(book)[0]
+        self.assertEqual(latest["status"], "working")
+        self.assertEqual(latest["shares"], 1)
+        self.assertTrue(settle.is_working(latest))
 
     def test_fills_that_fit_are_not_trimmed(self):
         book = run_cost_sessions(cost_book(shares=21, cash=1000), [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])

@@ -134,7 +134,9 @@ Marks and accounting
     prices. Sizing is not changed. The fill cost is stamped on the position
     (entryCostUsd, costPerSidePct) so its exit pays the same rate. If notional
     plus the fill cost is more than cash, the fill is trimmed by the fewest
-    shares that fit (costTrimmedFromShares records the order's share count);
+    shares that fit. The filled slice is recorded with filledQty and
+    remainingQty, and the remainder stays working on a later record with the
+    same id. costTrimmedFromShares records the share count before the trim.
     cash never goes negative. The closed trade keeps grossPnlUsd, costUsd and
     a net realizedPnlUsd. A session before costEffectiveFrom pays no cost, so a
     replay of an older session matches the recorded ledger. The cash check
@@ -649,6 +651,32 @@ def working_orders(book, marked=None):
     ]
 
 
+def slot_count(book):
+    """Open positions and working orders, counting a partial and its remainder as one slot."""
+    ids = set()
+    count = 0
+    for position in (book or {}).get("openPositions") or []:
+        if not isinstance(position, dict):
+            continue
+        order_id = position.get("id")
+        if order_id:
+            if order_id in ids:
+                continue
+            ids.add(order_id)
+        count += 1
+    for order in working_orders(book or {}):
+        order_id = order.get("id")
+        if order_id and order_id in ids:
+            continue
+        if order_id:
+            ids.add(order_id)
+        count += 1
+    for order in (book or {}).get("workingOrders") or []:
+        if isinstance(order, dict) and not order.get("id") and is_working(order):
+            count += 1
+    return count
+
+
 def require_buy_limit(order):
     side = str(order.get("side") or "").lower()
     style = str(order.get("orderType") or "").lower()
@@ -989,6 +1017,7 @@ def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0)):
         position["entryCostUsd"] = from_cents(entry_cost)
         record["entryCostUsd"] = from_cents(entry_cost)
     book.setdefault("openPositions", []).append(position)
+    position = merge_open_fill(book, position)
     append_event(book, {
         "at": stamp,
         "session": day.isoformat(),
@@ -1020,7 +1049,71 @@ def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0)):
         ),
     })
     publish_fill(order, price, stamp, shares)
+    merge_open_fill(book, position)
     return cash_for(shares_of(order), price), position
+
+
+def merge_open_fill(book, position):
+    """Add a later fill of the same order into the open position, if it is still open."""
+    positions = book.get("openPositions") or []
+    prior = None
+    for item in positions:
+        if item is not position and item.get("id") == position.get("id"):
+            prior = item
+            break
+    if prior is None:
+        return position
+    old_shares = shares_of(prior)
+    add_shares = shares_of(position)
+    total = old_shares + add_shares
+    old_notional = cash_for(old_shares, to_cents(prior["entryPrice"]))
+    add_notional = cash_for(add_shares, to_cents(position["entryPrice"]))
+    prior["shares"] = share_count({"shares": total})
+    prior["entryPrice"] = from_cents(int((Decimal(old_notional + add_notional) / Decimal(str(total))).quantize(PENNY, rounding=ROUND_HALF_UP)))
+    if position.get("entryCostUsd") is not None or prior.get("entryCostUsd") is not None:
+        prior["entryCostUsd"] = round(float(prior.get("entryCostUsd") or 0) + float(position.get("entryCostUsd") or 0), 2)
+    book["openPositions"] = [item for item in positions if item is not position]
+    return prior
+
+
+def apply_partial_fill(book, order, bar, day, stamp, price, rate, filled, remaining):
+    """Fill `filled` shares and leave `remaining` working on a later record."""
+    slice_order = dict(order, shares=filled, filledQty=filled + int(order.get("filledQty") or 0), remainingQty=remaining)
+    if order.get("shares") is not None:
+        slice_order["costTrimmedFromShares"] = share_count(order)
+    spent, position = apply_fill(book, slice_order, bar, day, stamp, price, rate)
+    filled_record = book["workingOrders"][-1]
+    filled_record["status"] = "partial"
+    filled_record["filledQty"] = slice_order["filledQty"]
+    filled_record["remainingQty"] = remaining
+    filled_record["note"] = (
+        "Partial fill on " + day.isoformat() + " at " + fmt_price(price)
+        + ". " + str(remaining) + " shares stay working. The earlier record stays on the log."
+    )
+    remainder = copy.deepcopy(order)
+    remainder["status"] = "working"
+    remainder["shares"] = remaining
+    remainder["filledQty"] = slice_order["filledQty"]
+    remainder["remainingQty"] = remaining
+    original_shares = int(order.get("originalShares") or order.get("shares") or 0)
+    original_reserved = order.get("originalReservedCash", order.get("reservedCash"))
+    remainder["originalShares"] = original_shares
+    if original_reserved is not None:
+        remainder["originalReservedCash"] = original_reserved
+    reserved = cash_for(remaining, to_cents(order["limitPrice"]))
+    if original_reserved is not None:
+        reserved = min(reserved, to_cents(original_reserved))
+    remainder["reservedCash"] = from_cents(reserved)
+    distance = to_cents(order["limitPrice"]) - to_cents(order["stop"])
+    remainder["riskUsdAtLimit"] = from_cents(cash_for(remaining, max(0, distance)))
+    remainder["at"] = stamp
+    remainder["note"] = (
+        str(remaining) + " shares remain working after a partial fill on " + day.isoformat() + "."
+    )
+    for key in ("fillPrice", "filledAt", "filledOn", "filled", "entryCostUsd"):
+        remainder.pop(key, None)
+    book["workingOrders"].append(remainder)
+    return spent, position
 
 
 def publish_fill(order, price, stamp, shares):
@@ -1037,6 +1130,42 @@ def publish_fill(order, price, stamp, shares):
         stamp,
         status="filled",
     )
+
+
+def settle_latest(book, order_id):
+    for order in latest_orders(book):
+        if order.get("id") == order_id:
+            return order
+    raise SettlementError("missing order " + str(order_id))
+
+
+def cancel_remainder_after_exit(book, position, day, stamp):
+    """Cancel a still-working remainder when its filled slice exits."""
+    latest = None
+    for order in latest_orders(book):
+        if order.get("id") == position.get("id"):
+            latest = order
+            break
+    if latest is None or not is_working(latest):
+        return
+    if not latest.get("remainingQty") and not latest.get("filledQty"):
+        return
+    record = copy.deepcopy(latest)
+    record["status"] = "canceled"
+    record["at"] = stamp
+    record["canceledAt"] = stamp
+    record["cancelReason"] = "partial slice exited"
+    record["cancelSession"] = day.isoformat()
+    record["note"] = "Canceled on " + day.isoformat() + ". Partial slice exited. Not a fill."
+    book.setdefault("workingOrders", []).append(record)
+    append_event(book, {
+        "at": stamp,
+        "session": day.isoformat(),
+        "type": "cancel",
+        "symbol": record.get("symbol"),
+        "orderId": record.get("id"),
+        "detail": "Canceled remainder after the partial slice exited. Not a fill.",
+    })
 
 
 def apply_expiry(book, order, day, stamp, window):
@@ -1623,6 +1752,27 @@ def hold_days_for(position, book):
     return rule_int(position, book, "timeStopTradingDaysAfterFill", "timeStopTradingDays", 8)
 
 
+def open_position_for(book, order_id):
+    for position in book.get("openPositions") or []:
+        if isinstance(position, dict) and position.get("id") == order_id:
+            return position
+    return None
+
+
+def position_exits_on_bar(position, book, bar, day):
+    """True when an already-held slice exits on this bar.
+
+    Shares already held do not use the fill-bar close-only target rule.
+    """
+    reason, _price = exit_fill(
+        bar, to_cents(position["stop"]), to_cents(position["target"]), False
+    )
+    if reason:
+        return True
+    filled_on = parse_day(position.get("filledOn") or position.get("entryAt"))
+    return session_count(filled_on, day) >= hold_days_for(position, book)
+
+
 def apply_session(book, day, bars):
     if already_marked(book, day):
         return
@@ -1658,14 +1808,30 @@ def apply_session(book, day, bars):
                     apply_expiry(book, order, day, stamp, window)
                 mark_record_settled_session(book, order_key, day)
                 continue
+            whole = shares_of(order) == shares_of(order).to_integral_value()
             if fits != share_count(order):
                 fill_order = dict(order, shares=fits, costTrimmedFromShares=share_count(order))
             equity_before = cash + market_cents(book)
+            remaining = shares_of(order) - Decimal(str(fits))
+            held = open_position_for(book, order.get("id"))
+            held_before = held is not None
+            if held_before and position_exits_on_bar(held, book, bar, day):
+                # The open slice leaves on this bar. Do not fill the remainder
+                # first; the exit cancels it in the same step.
+                mark_record_settled_session(book, order_key, day)
+                continue
             prior_fills = sum(
                 1 for event in book.get("events") or []
                 if isinstance(event, dict) and event.get("type") == "fill"
             )
-            spent, position = apply_fill(book, fill_order, bar, day, stamp, price, rate)
+            if whole and remaining > 0:
+                spent, position = apply_partial_fill(
+                    book, order, bar, day, stamp, price, rate, int(fits), int(remaining)
+                )
+                if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
+                    apply_expiry(book, settle_latest(book, order["id"]), day, stamp, window)
+            else:
+                spent, position = apply_fill(book, fill_order, bar, day, stamp, price, rate)
             cash -= spent + leg_cost_cents(spent, rate)
             require_fill_cash(cash, session_start_cash)
             if prior_fills == 0:
@@ -1675,7 +1841,7 @@ def apply_session(book, day, bars):
                 filled = book["workingOrders"][-1]
                 if filled.get("id") == order.get("id"):
                     filled["bookPctAtEntry"] = position["bookPctAtEntry"]
-            filled_from_above[position["id"]] = bar["open"] > limit
+            filled_from_above[position["id"]] = (not held_before) and bar["open"] > limit
             mark_record_settled_session(book, order_key, day)
         elif session_count(parse_day(order["firstEligibleSession"]), day) >= window:
             apply_expiry(book, order, day, stamp, window)
@@ -1701,6 +1867,7 @@ def apply_session(book, day, bars):
             mark_record_settled_session(book, position_key, day)
             continue
         cash = record_exit(book, position, day, stamp, reason, price, bar, from_above, cash)
+        cancel_remainder_after_exit(book, position, day, stamp)
         mark_record_settled_session(book, position_key, day)
     complete = session_records_complete(book, day)
     write_balances(book, cash, stamp, day, write_mark=complete)
