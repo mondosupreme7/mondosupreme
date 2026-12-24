@@ -16,7 +16,7 @@ runs it. It records the final state after each migration PR.
 
 | Job | Now runs | When |
 | --- | --- | --- |
-| Auto-merge team PRs | `.github/workflows/auto-merge.yml`, logic in `.github/scripts/auto_merge.py` | On PR open, push, ready for review, and when the PR's other workflows finish |
+| Auto-merge team PRs | `.github/workflows/auto-merge.yml`, logic in `.github/scripts/auto_merge.py` | When the PR's other workflows finish |
 | Backyard Chef upload detection | `.github/workflows/backyard-chef-detect.yml`, logic in `.github/scripts/backyard_chef_detect.py` | Daily at 12:37 and 13:37 UTC (about 8:37 a.m. New York) |
 | Monthly seed-link check | `.github/workflows/planting-link-check.yml`, logic in `.github/scripts/planting_link_check.py` | 13:07 UTC on the 1st of each month, and on demand |
 | Daily paper P&L scorecard | `scripts/scorecard.py`, run by `.github/workflows/paper-settlement.yml` after settlement | Weekdays after the 4:35 p.m. New York settlement |
@@ -26,7 +26,7 @@ runs it. It records the final state after each migration PR.
 - Merges a non-draft PR from the owner account, from this repo, into `main`, once every check on its head commit has passed, the `ci-gate` check has concluded success on that head, and GitHub says it is mergeable. If `ci-gate` has not reported or is still running, it waits for a later run. If `ci-gate` finished with anything other than success, the PR gets `needs-director`. The merge is a squash at that exact commit.
 - Never merges a PR that touches any `swing-params.json`, any `rules.md`, `.github/`, `ops/`, `workers/`, `stocks/.rerun/`, or a game folder. Those PRs get the `needs-director` label and one comment, and Director merges them.
 - A failed check, a merge conflict, or a `do-not-merge` or `hold` label also leaves the PR for Director with `needs-director`.
-- It uses `pull_request_target` so the rules come from `main` and a PR cannot change the rules that judge it. It never checks out or runs PR code.
+- It uses `workflow_run` so the rules come from `main` and a PR cannot change the rules that judge it. It never checks out or runs PR code. GitHub blocks `pull_request_target` by default on this public repository unless an Actions event policy allows it.
 - A merge made with `GITHUB_TOKEN` does not start other workflows, so the job dispatches `pages.yml` after each merge.
 - Signal for Director: open PRs with the label, at `https://api.github.com/repos/mondosupreme7/mondosupreme/issues?labels=needs-director&state=open`.
 

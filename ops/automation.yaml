@@ -68,13 +68,13 @@ jobs:
     status: migrated
     workflow: .github/workflows/auto-merge.yml         # logic in .github/scripts/auto_merge.py
     approach: >
-      pull_request_target (opened, synchronize, reopened, ready_for_review) plus
-      workflow_run completion of the PR-triggered workflows. The script waits for
+      workflow_run completion of the PR-triggered workflows. The script checks
       every check on the head commit, then squash-merges a non-draft same-repo PR
       from mondosupreme7 into main with --match-head-commit, and dispatches
-      pages.yml (a GITHUB_TOKEN merge does not start it). pull_request_target is
+      pages.yml (a GITHUB_TOKEN merge does not start it). workflow_run is
       used so the guards come from main and a PR cannot edit the rules that judge
-      it. It never checks out PR code.
+      it. It never checks out PR code. pull_request_target is not used because
+      GitHub blocks that event by default on public repositories.
     guards:
       - PRs that touch any swing-params.json, any rules.md, .github/, ops/, workers/, stocks/.rerun/, or a game folder are never merged. They get the needs-director label and one comment.
       - Game folders are 8ball, arcade, cinderwell, connections, crossword, escape, fps, games, ladder, mmo, needlewake, nightford, pet, phosphor, runner, saltflare, solitaire, tidepool, town, wordle, plus mondo-juice.js.
@@ -333,7 +333,7 @@ existing_workflows:
   - {file: cruise-positions.yml, name: Update cruise positions, schedule: "every 5 minutes", does: "cruises/positions.json from aisstream, plus daily canaveral-deals.json", secrets: [AISSTREAM_API_KEY]}
   - {file: planting-links.yml, name: Check planting links, schedule: "13:00 UTC on the 1st of the month", does: "checks plants.json URLs; opens, updates or closes one labeled issue", secrets: []}
   - {file: planting-validate.yml, name: Validate plants.json, schedule: "pull_request on plants.json", does: "schema check", secrets: []}
-  - {file: auto-merge.yml, name: Auto-merge team PRs, schedule: "pull_request_target and workflow_run", does: "squash-merges green owner PRs into main unless guarded, and only when ci-gate concluded success on the head; labels needs-director; dispatches pages.yml", secrets: []}
+  - {file: auto-merge.yml, name: Auto-merge team PRs, schedule: "workflow_run", does: "squash-merges green owner PRs into main unless guarded, and only when ci-gate concluded success on the head; labels needs-director; dispatches pages.yml", secrets: []}
   - {file: backyard-chef-detect.yml, name: Detect new Backyard Chef uploads, schedule: "12:37 and 13:37 UTC daily", does: "writes ops/state/backyard-chef-pending.json", secrets: []}
   - {file: planting-link-check.yml, name: Check planting seed links, schedule: "13:07 UTC on the 1st of the month", also: "workflow_dispatch", does: "checks crops[].seed.url; writes ops/state/planting-links.json; its App push starts pages.yml", secrets: []}
   - {file: ops-tests.yml, name: Ops tests, schedule: "pull_request on .github/scripts, ops/", does: "unit tests for the automation scripts under .github/scripts", secrets: []}
