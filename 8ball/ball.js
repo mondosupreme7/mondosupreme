@@ -209,7 +209,13 @@
       who.appendChild(whoName);
       tr.appendChild(who);
       tr.appendChild(cell('Fortune', row.answer || ''));
-      tr.appendChild(cell('Tone', toneWord(row.tone), 'tone-' + (row.tone || 'yes')));
+      var toneTd = document.createElement('td');
+      toneTd.dataset.label = 'Tone';
+      var toneChip = document.createElement('span');
+      toneChip.className = 'tone-chip tone-' + (row.tone || 'yes');
+      toneChip.textContent = toneWord(row.tone);
+      toneTd.appendChild(toneChip);
+      tr.appendChild(toneTd);
       var tools = document.createElement('td');
       tools.dataset.label = 'Owner';
       if (isOwner) {
