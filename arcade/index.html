@@ -35,11 +35,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/recipes/styles.css?v=12">
-<link rel="stylesheet" href="arcade.css?v=12">
+<link rel="stylesheet" href="arcade.css?v=14">
 <link rel="stylesheet" href="/retro.css?v=8">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=31">
-<link rel="stylesheet" href="/readable.css?v=29">
+<link rel="stylesheet" href="/readable.css?v=30">
 <link rel="stylesheet" href="/iphone.css?v=2">
 </head>
 <body>
@@ -68,6 +68,7 @@
   </div>
   <p id="hud" class="hud" aria-live="polite">Score 0</p>
   <div class="crt">
+   <canvas id="screen3d" class="breaker-gl" width="360" height="520" hidden aria-hidden="true"></canvas>
    <canvas id="screen" width="360" height="520" aria-label="Arcade screen"></canvas>
    <div class="scan" aria-hidden="true"></div>
    <div id="attract" class="overlay">
@@ -140,7 +141,7 @@
 <script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="/appcheck.js?v=2"></script>
 <script src="/mondo-juice.js?v=2"></script>
-<script src="arcade.js?v=17"></script>
+<script src="arcade.js?v=19"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=8"></script>

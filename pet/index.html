@@ -35,11 +35,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/recipes/styles.css?v=12">
-<link rel="stylesheet" href="pet.css?v=2">
+<link rel="stylesheet" href="pet.css?v=3">
 <link rel="stylesheet" href="/retro.css?v=8">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=31">
-<link rel="stylesheet" href="/readable.css?v=29">
+<link rel="stylesheet" href="/readable.css?v=30">
 <link rel="stylesheet" href="/iphone.css?v=2">
 </head>
 <body>
@@ -81,6 +81,17 @@
    </div>
   </div>
  </div>
+ <div id="gamePick" class="pads" hidden>
+  <button type="button" data-game="catch">Snack Catcher</button>
+  <button type="button" data-game="jump">Cruise Obstacle Jump</button>
+  <button type="button" data-game="mind">Mind Reader High/Low</button>
+  <button type="button" id="gameExit">Close</button>
+ </div>
+ <div id="gamePads" class="pads" hidden>
+  <button type="button" id="padLeft">Lower / Left</button>
+  <button type="button" id="padJump">Jump / That's it</button>
+  <button type="button" id="padRight">Higher / Right</button>
+ </div>
  <p id="status" class="status" aria-live="polite">An egg is warming up.</p>
  <details class="pet-fold" open>
   <summary>Care</summary>
@@ -104,17 +115,6 @@
   <button type="button" data-hat="party">Party Hat</button>
   <button type="button" data-hat="wizard">Wizard Hat</button>
   <button type="button" data-hat="crown">Crown</button>
- </div>
- <div id="gamePick" class="pads" hidden>
-  <button type="button" data-game="catch">Snack Catcher</button>
-  <button type="button" data-game="jump">Cruise Obstacle Jump</button>
-  <button type="button" data-game="mind">Mind Reader High/Low</button>
-  <button type="button" id="gameExit">Close</button>
- </div>
- <div id="gamePads" class="pads" hidden>
-  <button type="button" id="padLeft">Lower / Left</button>
-  <button type="button" id="padJump">Jump / That's it</button>
-  <button type="button" id="padRight">Higher / Right</button>
  </div>
  <details class="pet-fold">
   <summary>Shell, name, and park</summary>
@@ -177,7 +177,7 @@
 <script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="/appcheck.js?v=2"></script>
 <script src="/mondo-juice.js?v=2"></script>
-<script src="pet.js?v=11"></script>
+<script src="pet.js?v=12"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=8"></script>

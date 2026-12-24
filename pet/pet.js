@@ -511,6 +511,17 @@ function setRoom(id) {
   say(id.toUpperCase());
   save();
 }
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function scrollLcdIntoView() {
+  const bezel = document.querySelector('.lcd-bezel');
+  if (!bezel || typeof bezel.scrollIntoView !== 'function') return;
+  bezel.scrollIntoView({
+    block: 'start',
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+  });
+}
 function startPlay(type) {
   if (pet.gone) return;
   if (pet.stage === 'egg') return refuseEgg();
@@ -526,6 +537,7 @@ function startPlay(type) {
   if (pads) pads.hidden = false;
   say(type === 'catch' ? 'CATCH SNACKS' : type === 'jump' ? 'JUMP' : 'HIGH OR LOW');
   paintStatus();
+  scrollLcdIntoView();
 }
 function finishPlay(won, score) {
   if (won) {
@@ -612,6 +624,7 @@ function showGames() {
   const pick = $('#gamePick');
   if (pick) pick.hidden = false;
   say('PICK A GAME');
+  scrollLcdIntoView();
 }
 function act(name) {
   if (name === 'meal') return doFeed('meal');
