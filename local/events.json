@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:32:39Z",
+ "updated": "2026-12-24T21:37:00Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -23,7 +23,7 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "name": "City of Titusville",
@@ -161,20 +161,6 @@
    "category": "Sports",
    "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9794",
    "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9794",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "9b1ac48a4bd92317",
-   "title": "Surfin Mingle - Cocoa Beach Main Street",
-   "start": "2026-12-24T13:00:00Z",
-   "end": "2026-12-24T19:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "- Cocoa Beach FL 32932",
-   "category": "Sports",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9799",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9799",
    "source": "City of Cocoa Beach",
    "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
    "kind": "event"
