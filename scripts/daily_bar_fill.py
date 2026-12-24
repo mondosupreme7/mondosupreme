@@ -55,6 +55,7 @@ _sip_attempted = set()
 _sip_batch = {}
 _sip_session = None
 _misses = []
+_fills = []
 _sip_deadline = None
 _minute_deadline = None
 _minute_started = None
@@ -69,6 +70,7 @@ def reset_fill_state():
         _sip_attempted.clear()
         _sip_batch.clear()
         _misses.clear()
+        _fills.clear()
         _sip_session = None
         _sip_deadline = None
         _minute_deadline = None
@@ -615,6 +617,18 @@ def _log_fill(day, symbol, source):
         "daily bar " + day.isoformat() + " " + symbol + " filled from " + source,
         flush=True,
     )
+    with _lock:
+        _fills.append({
+            "symbol": symbol,
+            "day": day.isoformat(),
+            "source": source,
+        })
+
+
+def fill_records():
+    """Successful hole fills for this run. Never includes key values."""
+    with _lock:
+        return [dict(item) for item in _fills]
 
 
 def _log_miss(day, symbol, sip_info, minute_info):

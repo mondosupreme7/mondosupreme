@@ -1,13 +1,21 @@
 name: Settle paper book
 
 # Weekday settlement of stocks/paper/ledger.json from that session's daily OHLC.
-# Quotes are the same public Yahoo Finance daily chart the screener uses.
+# Quotes stay Yahoo-first, from the same public Yahoo Finance daily chart the
+# screener uses. When Yahoo is missing, stale, or fails validation, settlement
+# reads Alpaca SIP daily bars with the market-data key secrets. Settlement
+# talks only to data.alpaca.markets. This workflow never places an order.
 # Crons are UTC so one of them is 4:30 p.m. America/New_York in both EST and EDT:
 # 20:30 UTC is 4:30 p.m. EDT (and 3:30 p.m. EST); 21:30 UTC is 4:30 p.m. EST
 # (and 5:30 p.m. EDT). The script settles a session only at or after 4:30 p.m.
 # New York, so the early winter run does not use a still-open bar, and the
 # second same-day run finds the mark already posted and does not add another.
-# A quote failure or a missing bar exits non-zero and does not write the ledger.
+# Settlement is tracked per open order and position. A session stays due until
+# every open record has settled it. A failed symbol holds, is flagged stale,
+# and is never exited on a bad price. The next run replays that session for
+# the records that did not settle. A run where every quote fails exits
+# non-zero. The ledger is still written with stale flags, and the session
+# stays due.
 # A flat book (no working order and no open position) still gets a cash mark
 # for each completed session after the last mark. No quote is fetched then.
 # Push does not settle. The first live session is the scheduled run, or a
@@ -21,6 +29,9 @@ on:
     paths:
       - scripts/paper_settlement.py
       - scripts/test_paper_settlement.py
+      - scripts/alpaca_data.py
+      - scripts/daily_bar_fill.py
+      - scripts/data_freshness.py
       - scripts/test_paper_pace.mjs
       - stocks/paper/paper.js
       - .github/workflows/paper-settlement.yml
@@ -94,6 +105,9 @@ jobs:
       - name: Settle the paper book
         id: settle
         continue-on-error: true
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: python3 scripts/paper_settlement.py
 
       - name: Write the daily paper scorecard

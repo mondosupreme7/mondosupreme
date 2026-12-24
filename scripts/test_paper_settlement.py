@@ -10,8 +10,11 @@ import re
 import sys
 import tempfile
 import unittest
+import urllib.error
+from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
+from io import StringIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -672,7 +675,11 @@ class PaperSettlementTest(unittest.TestCase):
             marked = json.loads(path.read_text(encoding="utf-8"))
             original = json.loads(before.decode("utf-8"))
             self.assertTrue(marked.get("stale"))
-            self.assertEqual(marked.get("workingOrders"), original.get("workingOrders"))
+            self.assertEqual(
+                [{key: value for key, value in order.items() if key not in {"stale", "staleReason", "staleAt"}}
+                 for order in marked.get("workingOrders") or []],
+                original.get("workingOrders"),
+            )
             self.assertEqual(marked.get("events"), original.get("events"))
             self.assertEqual(marked.get("balances"), original.get("balances"))
 
@@ -1204,6 +1211,980 @@ class SwingCostsTest(unittest.TestCase):
         book = cost_book(); book["rules"]["slippagePerSidePct"] = 0.10
         book = run_cost_sessions(book, [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
         self.assertEqual(book["openPositions"][0]["entryCostUsd"], 0.93)  # 933.00 * 0.001
+
+
+KEY = "TESTALPACAKEY000111222"
+SECRET = "TESTALPACASECRET333444555"
+SETTLE_NOW = at("2026-11-11T16:30:00-05:00")
+SETTLE_DAY = date(2026, 11, 11)
+
+
+class Response:
+    def __init__(self, body):
+        self.body = body
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+class Opener:
+    def __init__(self, handler):
+        self.handler = handler
+        self.urls = []
+
+    def open(self, request, timeout=30):
+        self.urls.append(request.full_url)
+        result = self.handler(request, len(self.urls))
+        if isinstance(result, Exception):
+            raise result
+        return Response(result)
+
+
+def http_error(request, code, reason="missing"):
+    return urllib.error.HTTPError(request.full_url, code, reason, None, None)
+
+
+def yahoo_chart_bytes(day, opened, high, low, close):
+    stamp = int(datetime(day.year, day.month, day.day, 9, 30, tzinfo=EASTERN).timestamp())
+    payload = {
+        "chart": {
+            "result": [{
+                "meta": {"currency": "USD"},
+                "timestamp": [stamp],
+                "indicators": {"quote": [{
+                    "open": [opened],
+                    "high": [high],
+                    "low": [low],
+                    "close": [close],
+                }]},
+            }]
+        }
+    }
+    return json.dumps(payload).encode()
+
+
+def alpaca_sip_bytes(symbol, day, opened, high, low, close):
+    stamp = datetime(day.year, day.month, day.day, 5, 0, tzinfo=ZoneInfo("UTC")).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
+    payload = {
+        "bars": {
+            symbol: [{
+                "t": stamp,
+                "o": opened,
+                "h": high,
+                "l": low,
+                "c": close,
+                "v": 1_000_000,
+            }]
+        },
+        "next_page_token": None,
+    }
+    return json.dumps(payload).encode()
+
+
+class SettlementSourceFallbackTest(unittest.TestCase):
+    def setUp(self):
+        import alpaca_data
+        import daily_bar_fill
+
+        self._saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = KEY
+        os.environ["ALPACA_API_SECRET_KEY"] = SECRET
+        alpaca_data.reset()
+        daily_bar_fill.reset_fill_state()
+        settle.LAST_SOURCES = {}
+
+    def tearDown(self):
+        import alpaca_data
+        import daily_bar_fill
+
+        for name, value in self._saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+        alpaca_data.reset()
+        daily_bar_fill.reset_fill_state()
+        settle.LAST_SOURCES = {}
+
+    def fetch_with(self, opener):
+        def fetch(symbols):
+            return settle.fetch_yahoo(
+                symbols,
+                now=SETTLE_NOW,
+                due=[SETTLE_DAY],
+                opener=opener,
+                alpaca_opener=opener,
+                pause=lambda _seconds: None,
+            )
+
+        return fetch
+
+    def test_yahoo_ok_uses_yahoo(self):
+        yahoo = yahoo_chart_bytes(SETTLE_DAY, 48.20, 49.00, 46.10, 47.55)
+
+        def handler(request, _n):
+            if "data.alpaca.markets" in request.full_url:
+                raise AssertionError("Yahoo succeeded, so Alpaca must not be called")
+            if "finance.yahoo.com" in request.full_url:
+                return yahoo
+            raise AssertionError(request.full_url)
+
+        opener = Opener(handler)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(load_book()), encoding="utf-8")
+            buf = StringIO()
+            with redirect_stdout(buf):
+                code = settle.settle_path(path, SETTLE_NOW, fetch=self.fetch_with(opener))
+            self.assertEqual(code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(written["workingOrders"][-1]["status"], "filled")
+            self.assertEqual(written["workingOrders"][-1]["fillPrice"], 46.65)
+            self.assertEqual(written["openPositions"][0]["mark"], 47.55)
+            self.assertEqual(settle.LAST_SOURCES.get("ZD"), "yahoo")
+            output = buf.getvalue()
+            self.assertIn("settlement source ZD yahoo", output)
+            self.assertNotIn("alpaca_sip_fallback", output)
+            self.assertNotIn(KEY, output)
+            self.assertNotIn(SECRET, output)
+            self.assertTrue(any("finance.yahoo.com" in url for url in opener.urls))
+            self.assertFalse(any("data.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("paper-api.alpaca.markets" in url for url in opener.urls))
+
+    def test_yahoo_missing_uses_alpaca(self):
+        alpaca = alpaca_sip_bytes("ZD", SETTLE_DAY, 48.20, 49.00, 46.10, 47.80)
+
+        def handler(request, _n):
+            if "finance.yahoo.com" in request.full_url:
+                return http_error(request, 404)
+            if "data.alpaca.markets" in request.full_url:
+                self.assertIn("feed=sip", request.full_url)
+                return alpaca
+            raise AssertionError(request.full_url)
+
+        opener = Opener(handler)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(load_book()), encoding="utf-8")
+            buf = StringIO()
+            with redirect_stdout(buf):
+                code = settle.settle_path(path, SETTLE_NOW, fetch=self.fetch_with(opener))
+            self.assertEqual(code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(written["workingOrders"][-1]["status"], "filled")
+            self.assertEqual(written["workingOrders"][-1]["fillPrice"], 46.65)
+            self.assertEqual(written["openPositions"][0]["mark"], 47.80)
+            self.assertEqual(settle.LAST_SOURCES.get("ZD"), "alpaca_sip_fallback")
+            self.assertIn("Alpaca SIP", written["balances"]["markSource"])
+            output = buf.getvalue()
+            self.assertIn("settlement source ZD alpaca_sip_fallback", output)
+            self.assertNotIn(KEY, output)
+            self.assertNotIn(SECRET, output)
+            self.assertTrue(any("finance.yahoo.com" in url for url in opener.urls))
+            self.assertTrue(any("data.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("paper-api.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("/v2/orders" in url for url in opener.urls))
+
+    def test_yahoo_and_alpaca_fail_holds_and_flags_stale(self):
+        opened = PaperSettlementTest().filled()
+        self.assertEqual(opened["openPositions"][0]["symbol"], "ZD")
+
+        def handler(request, _n):
+            if "finance.yahoo.com" in request.full_url:
+                return http_error(request, 404)
+            if "data.alpaca.markets" in request.full_url:
+                return http_error(request, 403, "forbidden")
+            raise AssertionError(request.full_url)
+
+        opener = Opener(handler)
+        real_fetch = settle.fetch_yahoo
+
+        def mocked(symbols, **_kwargs):
+            return real_fetch(
+                symbols,
+                now=at("2026-11-12T16:30:00-05:00"),
+                due=[date(2026, 11, 12)],
+                opener=opener,
+                alpaca_opener=opener,
+                pause=lambda _seconds: None,
+            )
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(opened), encoding="utf-8")
+            before = json.loads(path.read_text(encoding="utf-8"))
+            settle.fetch_yahoo = mocked
+            buf = StringIO()
+            try:
+                with redirect_stdout(buf):
+                    code = settle.main(["--ledger", str(path), "--now", "2026-11-12T16:30:00-05:00"])
+            finally:
+                settle.fetch_yahoo = real_fetch
+            self.assertEqual(code, 1)
+            marked = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(marked.get("stale"))
+            self.assertEqual(
+                [{key: value for key, value in position.items() if key not in {"stale", "staleReason", "staleAt"}}
+                 for position in marked.get("openPositions") or []],
+                before.get("openPositions"),
+            )
+            self.assertEqual(marked.get("closedTrades"), before.get("closedTrades"))
+            self.assertEqual(
+                [event for event in marked.get("events") or [] if event.get("type") == "exit"],
+                [event for event in before.get("events") or [] if event.get("type") == "exit"],
+            )
+            self.assertEqual(
+                [{key: value for key, value in order.items() if key not in {"stale", "staleReason", "staleAt"}}
+                 for order in marked.get("workingOrders") or []],
+                before.get("workingOrders"),
+            )
+            output = buf.getvalue()
+            self.assertIn("Ledger not written", output)
+            self.assertNotIn(KEY, output)
+            self.assertNotIn(SECRET, output)
+            self.assertFalse(any("paper-api.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("/v2/orders" in url for url in opener.urls))
+
+    def test_paper_settlement_workflow_passes_screener_market_data_secrets_only(self):
+        root = Path(__file__).resolve().parents[1]
+        settlement = (root / ".github" / "workflows" / "paper-settlement.yml").read_text(encoding="utf-8")
+        screener = (root / ".github" / "workflows" / "stock-screener.yml").read_text(encoding="utf-8")
+        for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"):
+            line = name + ": ${{ secrets." + name + " }}"
+            self.assertIn(line, screener)
+            self.assertEqual(settlement.count(line), 1, name)
+        self.assertNotIn("APCA_API_BASE_URL", settlement)
+        self.assertNotIn("ALPACA_API_KEY_ID", settlement.split("jobs:", 1)[1].split("steps:", 1)[0])
+        settle_step = settlement.split("Settle the paper book", 1)[1].split("Write the daily paper scorecard", 1)[0]
+        self.assertIn("ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}", settle_step)
+        self.assertIn("ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}", settle_step)
+        self.assertNotIn("APCA_API_BASE_URL", settle_step)
+        self.assertNotIn("paper-api.alpaca.markets", settlement)
+        client = (root / "scripts" / "alpaca_data.py").read_text(encoding="utf-8")
+        self.assertIn("https://data.alpaca.markets", client)
+        self.assertNotIn("APCA_API_BASE_URL", client)
+        self.assertNotIn("paper-api.alpaca.markets", client)
+        source = (root / "scripts" / "paper_settlement.py").read_text(encoding="utf-8")
+        self.assertIn("https://data.alpaca.markets", source)
+        self.assertNotIn("APCA_API_BASE_URL", source)
+        self.assertNotIn("paper-api.alpaca.markets", source)
+        self.assertNotIn("/v2/orders", source)
+
+
+class SettlementReplayTest(unittest.TestCase):
+    def stale_book(self, book):
+        book = copy.deepcopy(book)
+        book["stale"] = True
+        book["staleReason"] = "quote source failed (HTTP 503)"
+        book["staleAt"] = "2026-11-11T21:00:00Z"
+        for position in book.get("openPositions") or []:
+            position["stale"] = True
+            position["staleReason"] = book["staleReason"]
+        for order in book.get("workingOrders") or []:
+            if str(order.get("status") or "working") == "working":
+                order["stale"] = True
+                order["staleReason"] = book["staleReason"]
+        return book
+
+    def two_positions(self):
+        opened = PaperSettlementTest().filled()
+        other = copy.deepcopy(opened["openPositions"][0])
+        other["id"] = "paper-test-XYZ"
+        other["symbol"] = "XYZ"
+        other["name"] = "XYZ"
+        opened["openPositions"].append(other)
+        return opened
+
+    def test_stale_then_good_settlement_clears(self):
+        book = self.stale_book(load_book())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+
+            def good(_symbols):
+                return {"ZD": {"2026-11-11": bar(48.20, 49.00, 46.10, 47.55)}}
+
+            code = settle.settle_path(path, at("2026-11-11T16:30:00-05:00"), fetch=good)
+            self.assertEqual(code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertFalse(written.get("stale"))
+            self.assertNotIn("staleReason", written)
+            self.assertEqual(written["workingOrders"][-1]["status"], "filled")
+            self.assertFalse(written["openPositions"][0].get("stale"))
+
+    def test_stale_then_still_bad_stays_stale(self):
+        book = self.stale_book(PaperSettlementTest().filled())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+            before = json.loads(path.read_text(encoding="utf-8"))
+            real_fetch = settle.fetch_yahoo
+
+            def boom(_symbols):
+                raise settle.SettlementError("quote source failed (HTTP 503)")
+
+            settle.fetch_yahoo = boom
+            try:
+                code = settle.main(["--ledger", str(path), "--now", "2026-11-12T16:30:00-05:00"])
+            finally:
+                settle.fetch_yahoo = real_fetch
+            self.assertEqual(code, 1)
+            marked = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(marked.get("stale"))
+            self.assertTrue(marked["openPositions"][0].get("stale"))
+            self.assertEqual(marked.get("closedTrades"), before.get("closedTrades"))
+            self.assertEqual(
+                [event for event in marked.get("events") or [] if event.get("type") == "exit"],
+                [],
+            )
+
+    def test_mixed_symbols_keep_book_level_stale(self):
+        book = self.stale_book(self.two_positions())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+
+            def mixed(_symbols):
+                return {"ZD": {"2026-11-12": bar(47.00, 48.00, 46.80, 47.40)}}
+
+            code = settle.settle_path(path, at("2026-11-12T16:30:00-05:00"), fetch=mixed)
+            self.assertEqual(code, 1)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(written.get("stale"))
+            by_symbol = {position["symbol"]: position for position in written["openPositions"]}
+            self.assertFalse(by_symbol["ZD"].get("stale"))
+            self.assertTrue(by_symbol["XYZ"].get("stale"))
+            self.assertFalse(settle.already_marked(written, date(2026, 11, 12)))
+            self.assertEqual(written["closedTrades"], [])
+
+    def test_stop_hit_on_failed_symbol_is_replayed_next_run(self):
+        book = self.two_positions()
+        stop_bar = bar(45.00, 45.50, 42.00, 43.00)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+
+            def first(_symbols):
+                return {"ZD": {"2026-11-12": bar(47.00, 48.00, 46.80, 47.40)}}
+
+            first_code = settle.settle_path(path, at("2026-11-12T16:30:00-05:00"), fetch=first)
+            self.assertEqual(first_code, 1)
+            held = json.loads(path.read_text(encoding="utf-8"))
+            self.assertFalse(settle.already_marked(held, date(2026, 11, 12)))
+            self.assertEqual({position["symbol"] for position in held["openPositions"]}, {"ZD", "XYZ"})
+            self.assertEqual(held["closedTrades"], [])
+
+            def second(_symbols):
+                return {
+                    "ZD": {"2026-11-12": bar(47.00, 48.00, 46.80, 47.40)},
+                    "XYZ": {"2026-11-12": stop_bar},
+                }
+
+            second_code = settle.settle_path(path, at("2026-11-12T16:30:00-05:00"), fetch=second)
+            self.assertEqual(second_code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(settle.already_marked(written, date(2026, 11, 12)))
+            self.assertEqual([position["symbol"] for position in written["openPositions"]], ["ZD"])
+            trade = written["closedTrades"][0]
+            self.assertEqual(trade["symbol"], "XYZ")
+            self.assertEqual(trade["exitReason"], "stop")
+            self.assertEqual(trade["exitPrice"], 42.75)
+
+    def test_good_symbol_is_not_applied_twice_on_replay(self):
+        book = self.two_positions()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+            zd_bar = {"2026-11-12": bar(47.00, 48.00, 46.80, 47.40)}
+
+            def first(_symbols):
+                return {"ZD": zd_bar}
+
+            self.assertEqual(settle.settle_path(path, at("2026-11-12T16:30:00-05:00"), fetch=first), 1)
+            mid = json.loads(path.read_text(encoding="utf-8"))
+            zd_marks = [
+                event for event in mid["events"]
+                if event.get("type") == "mark" and event.get("session") == "2026-11-12"
+            ]
+            self.assertEqual(zd_marks, [])
+            zd_mid = next(position for position in mid["openPositions"] if position["symbol"] == "ZD")
+            self.assertEqual(zd_mid["mark"], 47.40)
+
+            def second(_symbols):
+                return {
+                    "ZD": zd_bar,
+                    "XYZ": {"2026-11-12": bar(47.00, 48.00, 46.80, 47.40)},
+                }
+
+            self.assertEqual(settle.settle_path(path, at("2026-11-12T16:30:00-05:00"), fetch=second), 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            marks = [
+                event for event in written["events"]
+                if event.get("type") == "mark" and event.get("session") == "2026-11-12"
+            ]
+            self.assertEqual(len(marks), 1)
+            zd = next(position for position in written["openPositions"] if position["symbol"] == "ZD")
+            self.assertEqual(zd["mark"], 47.40)
+            zd_id = next(position["id"] for position in written["openPositions"] if position["symbol"] == "ZD")
+            self.assertEqual(written["settledRecordSessions"]["position:" + zd_id].count("2026-11-12"), 1)
+            self.assertEqual(
+                len([event for event in written["events"] if event.get("type") == "exit"]),
+                0,
+            )
+
+    def test_same_symbol_working_order_does_not_skip_position_stop(self):
+        book = PaperSettlementTest().filled()
+        order = copy.deepcopy(load_book()["workingOrders"][0])
+        order.update({
+            "id": "w2-ZD",
+            "status": "working",
+            "firstEligibleSession": "2026-11-12",
+            "limitPrice": 30.0,
+            "stop": 28.0,
+        })
+        book["workingOrders"].append(order)
+        updated, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-12": bar(45.00, 45.50, 42.00, 43.00)}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertTrue(settle.already_marked(updated, date(2026, 11, 12)))
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["closedTrades"][0]["exitReason"], "stop")
+        self.assertEqual(updated["closedTrades"][0]["symbol"], "ZD")
+        held = next(row for row in updated["workingOrders"] if row.get("id") == "w2-ZD")
+        self.assertEqual(held["status"], "working")
+
+    def test_two_positions_same_symbol_both_stop(self):
+        book = PaperSettlementTest().filled()
+        other = copy.deepcopy(book["openPositions"][0])
+        other["id"] = "p2"
+        book["openPositions"].append(other)
+        updated, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-12": bar(45.00, 45.50, 42.00, 43.00)}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(len(updated["closedTrades"]), 2)
+        self.assertEqual({trade["exitReason"] for trade in updated["closedTrades"]}, {"stop"})
+
+    def test_unfundable_limit_touch_does_not_block_later_stop(self):
+        book = PaperSettlementTest().filled()
+        book["rules"]["costEffectiveFrom"] = "2026-11-01"
+        book["rules"]["slippagePerSidePct"] = 0.05
+        book["balances"]["cash"] = 10
+        order = copy.deepcopy(load_book()["workingOrders"][0])
+        order.update({
+            "id": "w-ABC",
+            "symbol": "ABC",
+            "name": "ABC",
+            "status": "working",
+            "firstEligibleSession": "2026-11-12",
+        })
+        book["workingOrders"].append(order)
+        days = ["2026-11-12", "2026-11-13", "2026-11-16"]
+        bars = {
+            "ZD": {day: bar(47.00, 48.00, 46.80, 47.40) for day in days},
+            "ABC": {day: bar(47.00, 48.00, 46.00, 47.40) for day in days},
+        }
+        bars["ZD"]["2026-11-13"] = bar(45.00, 45.50, 40.00, 41.00)
+        updated, applied = settle.settle_book(book, bars, at("2026-11-16T16:30:00-05:00"))
+        self.assertEqual(applied, days)
+        trade = next(row for row in updated["closedTrades"] if row.get("symbol") == "ZD")
+        self.assertEqual(trade["exitReason"], "stop")
+        self.assertEqual(trade.get("exitedOn") or str(trade.get("exitAt") or "")[:10], "2026-11-13")
+        self.assertFalse(any(position.get("symbol") == "ZD" for position in updated["openPositions"]))
+
+
+class UnfundableTouchExpiryTest(unittest.TestCase):
+    DATES = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+
+    def unfundable_book(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-11-01"
+        book["rules"]["slippagePerSidePct"] = 0.05
+        book["balances"]["cash"] = 10
+        return book
+
+    def fundable_book(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-11-01"
+        book["rules"]["slippagePerSidePct"] = 0.05
+        return book
+
+    def touch_bars(self, days):
+        return {"ZD": {day: self.TOUCH for day in days}}
+
+    def latest(self, book):
+        return book["workingOrders"][-1]
+
+    def test_unfundable_touch_on_expiry_session_expires_the_order(self):
+        updated, applied = settle.settle_book(
+            self.unfundable_book(),
+            self.touch_bars(self.DATES),
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertEqual(latest["reason"], "Expired unfilled. Not a fill.")
+        self.assertNotIn("fillPrice", latest)
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["closedTrades"], [])
+        expiry = [event for event in updated["events"] if event["type"] == "expiry"]
+        self.assertEqual([event["session"] for event in expiry], ["2026-11-17"])
+        self.assertIn("Not a fill", expiry[0]["detail"])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        self.assertEqual(updated["balances"]["cashReserved"], 0)
+        self.assertTrue(settle.already_marked(updated, date(2026, 11, 17)))
+        self.assertIn("2026-11-17", updated["settledRecordSessions"]["order:paper-2026-11-10-ZD"])
+
+    def test_unfundable_touch_before_expiry_keeps_working_with_no_fill(self):
+        updated, applied = settle.settle_book(
+            self.unfundable_book(),
+            self.touch_bars(self.DATES[:2]),
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES[:2])
+        latest = self.latest(updated)
+        self.assertTrue(settle.is_working(latest))
+        self.assertEqual(latest["status"], "working")
+        self.assertNotIn("fillPrice", latest)
+        self.assertNotIn("expiry", types(updated))
+        self.assertNotIn("fill", types(updated))
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        self.assertEqual(updated["balances"]["cashReserved"], 233.25)
+        self.assertTrue(settle.already_marked(updated, date(2026, 11, 12)))
+        self.assertIn("2026-11-12", updated["settledRecordSessions"]["order:paper-2026-11-10-ZD"])
+
+    def test_fundable_touch_still_fills(self):
+        updated, applied = settle.settle_book(
+            self.fundable_book(),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "filled")
+        self.assertEqual(latest["fillPrice"], 46.65)
+        self.assertEqual(updated["openPositions"][0]["filledOn"], "2026-11-11")
+        self.assertNotIn("expiry", types(updated))
+        self.assertIn("fill", types(updated))
+
+    def test_replaying_unfundable_expiry_session_is_idempotent(self):
+        bars = self.touch_bars(self.DATES)
+        done, applied = settle.settle_book(
+            self.unfundable_book(),
+            bars,
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        self.assertEqual(self.latest(done)["status"], "expired")
+        again, replayed = settle.settle_book(done, bars, at("2026-11-17T17:30:00-05:00"))
+        self.assertEqual(replayed, [])
+        self.assertEqual(again["events"], done["events"])
+        self.assertEqual(again["workingOrders"], done["workingOrders"])
+        self.assertEqual(
+            again["settledRecordSessions"]["order:paper-2026-11-10-ZD"].count("2026-11-17"),
+            1,
+        )
+        expiry = [event for event in again["events"] if event["type"] == "expiry"]
+        self.assertEqual(len(expiry), 1)
+
+
+class PreCostCashCheckTest(unittest.TestCase):
+    DATES = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+
+    def book_before_cost_start(self, cash=1000):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = cash
+        return book
+
+    def touch_bars(self, days):
+        return {"ZD": {day: self.TOUCH for day in days}}
+
+    def latest(self, book):
+        return book["workingOrders"][-1]
+
+    def test_ten_dollar_book_before_cost_start_cannot_fill_the_zd_order(self):
+        updated, applied = settle.settle_book(
+            self.book_before_cost_start(cash=10),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        latest = self.latest(updated)
+        self.assertTrue(settle.is_working(latest))
+        self.assertEqual(latest["status"], "working")
+        self.assertNotIn("fillPrice", latest)
+        self.assertNotIn("fill", types(updated))
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        self.assertGreaterEqual(updated["balances"]["cash"], 0)
+
+    def test_exactly_fundable_order_before_cost_start_fills_with_zero_cost(self):
+        updated, applied = settle.settle_book(
+            self.book_before_cost_start(cash=233.25),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "filled")
+        self.assertEqual(latest["fillPrice"], 46.65)
+        self.assertNotIn("entryCostUsd", latest)
+        self.assertNotIn("entryCostUsd", updated["openPositions"][0])
+        self.assertEqual(updated["openPositions"][0]["shares"], 5)
+        self.assertEqual(updated["balances"]["cash"], 0)
+
+    def test_after_cost_start_unfundable_and_fundable_behavior_is_unchanged(self):
+        poor = load_book()
+        poor["rules"]["costEffectiveFrom"] = "2026-11-01"
+        poor["rules"]["slippagePerSidePct"] = 0.05
+        poor["balances"]["cash"] = 10
+        held, applied = settle.settle_book(
+            poor,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(self.latest(held)))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+        rich = load_book()
+        rich["rules"]["costEffectiveFrom"] = "2026-11-01"
+        rich["rules"]["slippagePerSidePct"] = 0.05
+        filled, applied = settle.settle_book(
+            rich,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertEqual(self.latest(filled)["status"], "filled")
+        self.assertEqual(self.latest(filled)["fillPrice"], 46.65)
+        self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.12)
+        self.assertEqual(filled["balances"]["cash"], round(1000 - 233.25 - 0.12, 2))
+
+    def test_unfundable_order_before_cost_start_still_expires_on_schedule(self):
+        updated, applied = settle.settle_book(
+            self.book_before_cost_start(cash=10),
+            self.touch_bars(self.DATES),
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertNotIn("fillPrice", latest)
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        expiry = [event for event in updated["events"] if event["type"] == "expiry"]
+        self.assertEqual([event["session"] for event in expiry], ["2026-11-17"])
+
+    def test_replaying_pre_cost_unfundable_session_is_idempotent(self):
+        bars = self.touch_bars(self.DATES)
+        done, applied = settle.settle_book(
+            self.book_before_cost_start(cash=10),
+            bars,
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        self.assertEqual(self.latest(done)["status"], "expired")
+        again, replayed = settle.settle_book(done, bars, at("2026-11-17T17:30:00-05:00"))
+        self.assertEqual(replayed, [])
+        self.assertEqual(again["events"], done["events"])
+        self.assertEqual(again["workingOrders"], done["workingOrders"])
+        self.assertEqual(again["balances"]["cash"], 10)
+        expiry = [event for event in again["events"] if event["type"] == "expiry"]
+        self.assertEqual(len(expiry), 1)
+
+    def test_negative_cash_guard_trips_and_does_not_persist(self):
+        book = self.book_before_cost_start(cash=10)
+        original_fit = settle.fit_shares_to_cash
+
+        def skip_cash_check(shares, price_cents, rate, cash_cents):
+            return int(shares)
+
+        settle.fit_shares_to_cash = skip_cash_check
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "ledger.json"
+                path.write_text(settle.dumps(book), encoding="utf-8")
+                before = path.read_text(encoding="utf-8")
+
+                def bars(_symbols):
+                    return {"ZD": {"2026-11-11": self.TOUCH}}
+
+                with self.assertRaises(settle.SettlementError) as path_raised:
+                    settle.settle_path(path, at("2026-11-11T16:30:00-05:00"), fetch=bars)
+                self.assertIn("fill that would push cash below", str(path_raised.exception))
+                self.assertEqual(path.read_text(encoding="utf-8"), before)
+                written = json.loads(before)
+                self.assertEqual(written["balances"]["cash"], 10)
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+
+class NegativeCashRecoveryTest(unittest.TestCase):
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+    QUIET = bar(47.00, 48.00, 46.80, 47.40)
+    STOP = bar(45.00, 45.50, 40.00, 41.00)
+
+    def negative_filled(self):
+        book = PaperSettlementTest().filled()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = -223.25
+        return book
+
+    def test_negative_ledger_can_still_settle_a_mark_and_a_stop_exit(self):
+        book = self.negative_filled()
+        marked, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-12": self.QUIET}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertTrue(settle.already_marked(marked, date(2026, 11, 12)))
+        self.assertEqual(marked["balances"]["cash"], -223.25)
+        self.assertEqual(marked["openPositions"][0]["mark"], 47.40)
+        self.assertEqual(marked["closedTrades"], [])
+
+        stopped, applied = settle.settle_book(
+            marked,
+            {"ZD": {"2026-11-13": self.STOP}},
+            at("2026-11-13T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-13"])
+        self.assertTrue(settle.already_marked(stopped, date(2026, 11, 13)))
+        self.assertEqual(stopped["openPositions"], [])
+        self.assertEqual(stopped["closedTrades"][0]["exitReason"], "stop")
+        self.assertEqual(stopped["closedTrades"][0]["exitPrice"], 42.75)
+        self.assertEqual(stopped["balances"]["cash"], round(-223.25 + 5 * 42.75, 2))
+
+    def test_negative_ledger_refuses_a_new_fill_that_lowers_cash(self):
+        book = self.negative_filled()
+        order = copy.deepcopy(load_book()["workingOrders"][0])
+        order.update({
+            "id": "w-ABC",
+            "symbol": "ABC",
+            "name": "ABC",
+            "status": "working",
+            "firstEligibleSession": "2026-11-12",
+        })
+        book["workingOrders"].append(order)
+        updated, applied = settle.settle_book(
+            book,
+            {
+                "ZD": {"2026-11-12": self.QUIET},
+                "ABC": {"2026-11-12": self.TOUCH},
+            },
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        held = next(row for row in updated["workingOrders"] if row.get("id") == "w-ABC")
+        self.assertTrue(settle.is_working(held))
+        self.assertNotIn("fillPrice", held)
+        self.assertFalse(any(event.get("type") == "fill" and event.get("orderId") == "w-ABC" for event in updated["events"]))
+        self.assertEqual(updated["balances"]["cash"], -223.25)
+        self.assertEqual(len(updated["openPositions"]), 1)
+
+        original_fit = settle.fit_shares_to_cash
+
+        def skip_cash_check(shares, price_cents, rate, cash_cents):
+            return int(shares)
+
+        settle.fit_shares_to_cash = skip_cash_check
+        try:
+            with self.assertRaises(settle.SettlementError) as raised:
+                settle.settle_book(
+                    book,
+                    {
+                        "ZD": {"2026-11-12": self.QUIET},
+                        "ABC": {"2026-11-12": self.TOUCH},
+                    },
+                    at("2026-11-12T16:30:00-05:00"),
+                )
+            self.assertIn("fill that would push cash below", str(raised.exception))
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+    def test_positive_ledger_fill_that_would_go_negative_is_still_refused(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = 10
+        original_fit = settle.fit_shares_to_cash
+        settle.fit_shares_to_cash = lambda shares, price_cents, rate, cash_cents: int(shares)
+        try:
+            with self.assertRaises(settle.SettlementError) as raised:
+                settle.settle_book(
+                    book,
+                    {"ZD": {"2026-11-11": self.TOUCH}},
+                    at("2026-11-11T16:30:00-05:00"),
+                )
+            self.assertIn("fill that would push cash below", str(raised.exception))
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+        held, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(held["workingOrders"][-1]))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+    def test_normal_books_are_unchanged(self):
+        filled, applied = settle.settle_book(
+            load_book(),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertEqual(filled["workingOrders"][-1]["status"], "filled")
+        self.assertEqual(filled["workingOrders"][-1]["fillPrice"], 46.65)
+        self.assertEqual(filled["balances"]["cash"], 766.75)
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
+
+
+class AppendOnlyOrderRecordTest(unittest.TestCase):
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+
+    def test_working_then_filled_keeps_both_records_and_readers_see_filled(self):
+        filled, applied = settle.settle_book(
+            load_book(),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        records = [row for row in filled["workingOrders"] if row.get("id") == "paper-2026-11-10-ZD"]
+        self.assertEqual([row["status"] for row in records], ["working", "filled"])
+        self.assertEqual(records[0]["status"], "working")
+        self.assertNotIn("fillPrice", records[0])
+        latest = settle.latest_orders(filled)
+        self.assertEqual(len(latest), 1)
+        self.assertEqual(latest[0]["status"], "filled")
+        self.assertEqual(settle.working_orders(filled), [])
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
+
+    def test_committed_ledger_replay_matches_cash_equity_and_positions(self):
+        book = json.loads(PRODUCTION_TEXT)
+        marks = [event["session"] for event in book["events"] if event.get("type") == "mark"]
+        last = marks[-1]
+        updated, applied = settle.settle_book(copy.deepcopy(book), {}, at(last + "T16:30:00-05:00"))
+        self.assertEqual(applied, [])
+        self.assertEqual(updated["balances"]["cash"], book["balances"]["cash"])
+        self.assertEqual(updated["balances"]["equity"], book["balances"]["equity"])
+        self.assertEqual(updated["openPositions"], book["openPositions"])
+        self.assertEqual(
+            [(row.get("id"), row.get("status")) for row in settle.latest_orders(updated)],
+            [(row.get("id"), row.get("status")) for row in settle.latest_orders(book)],
+        )
+
+    def test_replay_is_idempotent_and_does_not_duplicate_appended_records(self):
+        bars = {"ZD": {"2026-11-11": self.TOUCH}}
+        filled, applied = settle.settle_book(load_book(), bars, at("2026-11-11T16:30:00-05:00"))
+        self.assertEqual(applied, ["2026-11-11"])
+        again, replayed = settle.settle_book(filled, bars, at("2026-11-11T17:30:00-05:00"))
+        self.assertEqual(replayed, [])
+        self.assertEqual(again["workingOrders"], filled["workingOrders"])
+        self.assertEqual(
+            len([row for row in again["workingOrders"] if row.get("id") == "paper-2026-11-10-ZD"]),
+            2,
+        )
+        self.assertEqual(again["balances"]["cash"], filled["balances"]["cash"])
+        self.assertEqual(again["openPositions"], filled["openPositions"])
+
+    def test_negative_cash_guard_and_expiry_behavior_are_unchanged(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = 10
+        held, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+        dates = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+        expired, applied = settle.settle_book(
+            book,
+            {"ZD": {day: self.TOUCH for day in dates}},
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, dates)
+        latest = settle.latest_orders(expired)[0]
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertEqual(
+            [row["status"] for row in expired["workingOrders"] if row.get("id") == "paper-2026-11-10-ZD"],
+            ["working", "expired"],
+        )
+        self.assertEqual(expired["balances"]["cash"], 10)
+
+        original_fit = settle.fit_shares_to_cash
+        settle.fit_shares_to_cash = lambda shares, price_cents, rate, cash_cents: int(shares)
+        try:
+            with self.assertRaises(settle.SettlementError) as raised:
+                settle.settle_book(
+                    book,
+                    {"ZD": {"2026-11-11": self.TOUCH}},
+                    at("2026-11-11T16:30:00-05:00"),
+                )
+            self.assertIn("fill that would push cash below", str(raised.exception))
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+
+class SettledRecordPruneTest(unittest.TestCase):
+    def book_with_marks(self, sessions):
+        book = {"events": [], "settledRecordSessions": {"position:p1": list(sessions)}}
+        for session in sessions:
+            book["events"].append({"type": "mark", "session": session})
+        return book
+
+    def test_old_marked_sessions_are_pruned(self):
+        book = self.book_with_marks(["2026-10-01", "2026-11-20"])
+        settle.prune_settled_record_sessions(book, date(2026, 11, 20))
+        self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-11-20"])
+
+    def test_recent_marked_sessions_are_kept(self):
+        book = self.book_with_marks(["2026-11-12", "2026-11-20"])
+        settle.prune_settled_record_sessions(book, date(2026, 11, 20))
+        self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-11-12", "2026-11-20"])
+
+    def test_old_unmarked_due_session_is_kept(self):
+        book = {
+            "events": [{"type": "mark", "session": "2026-10-01"}],
+            "settledRecordSessions": {"position:p1": ["2026-10-01", "2026-10-02"]},
+        }
+        settle.prune_settled_record_sessions(book, date(2026, 11, 20))
+        self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-10-02"])
+        self.assertFalse(settle.already_marked(book, date(2026, 10, 2)))
 
 
 if __name__ == "__main__":

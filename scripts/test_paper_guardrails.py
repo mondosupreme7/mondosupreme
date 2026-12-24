@@ -198,6 +198,28 @@ class GuardrailTests(unittest.TestCase):
         verdict = self._ok(earnings_date="2026-12-26", session="2026-12-24", hold_sessions=8)
         self.assertEqual(verdict["decision"], "NO_TRADE")
         self.assertIn("earnings", verdict["rationale"])
+        self.assertTrue(guard.earnings_in_hold_window("2026-12-26", "2026-12-24", 8))
+
+    def test_after_close_earnings_on_prior_session_block_the_reaction_day(self):
+        # 2026-12-23 after the close: 2026-12-24 is the reaction day.
+        self.assertTrue(guard.earnings_in_hold_window(
+            "2026-12-23", "2026-12-24", 8, timing="after close", prior_session="2026-12-23",
+        ))
+        # No timing field: prior-session date still blocks.
+        self.assertTrue(guard.earnings_in_hold_window(
+            "2026-12-23", "2026-12-24", 8, prior_session="2026-12-23",
+        ))
+        # Before the open on the prior session is not today's reaction day.
+        self.assertFalse(guard.earnings_in_hold_window(
+            "2026-12-23", "2026-12-24", 8, timing="before open", prior_session="2026-12-23",
+        ))
+        verdict = self._ok(
+            earnings_date={"date": "2026-12-23", "timing": "after close"},
+            session="2026-12-24",
+            hold_sessions=8,
+        )
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("earnings", verdict["rationale"])
 
     def test_trend_disagreement_is_no_trade(self):
         indicators = guard.indicators_from_bars(daily_bars())
@@ -240,6 +262,283 @@ class GuardrailTests(unittest.TestCase):
         verdict = self._ok(existing_block="entries paused since 2026-12-11: paused")
         self.assertEqual(verdict["decision"], "NO_TRADE")
         self.assertIn("entries paused", verdict["rationale"])
+
+    def test_partial_today_bar_is_excluded_from_completed_daily_bars(self):
+        bars = daily_bars(days=80)
+        today = datetime(2026, 12, 24, 11, 0, tzinfo=ET)
+        partial = {
+            "dt": datetime(2026, 12, 24, 11, 0, tzinfo=ET),
+            "t": int(datetime(2026, 12, 24, 11, 0, tzinfo=ET).timestamp()),
+            "time": int(datetime(2026, 12, 24, 11, 0, tzinfo=ET).timestamp()),
+            "o": 10.0, "h": 80.0, "l": 9.0, "c": 12.0,
+            "open": 10.0, "high": 80.0, "low": 9.0, "close": 12.0,
+        }
+        mixed = bars + [partial]
+        completed = guard.completed_daily_bars(mixed, today)
+        self.assertEqual(len(completed), len(bars))
+        self.assertNotEqual(completed[-1]["c"], 12.0)
+        with_partial = guard.indicators_from_bars(mixed)
+        without = guard.indicators_from_bars(completed)
+        self.assertNotEqual(with_partial["atr"], without["atr"])
+        self.assertNotEqual(with_partial["last"], without["last"])
+        after_close = guard.completed_daily_bars(mixed, datetime(2026, 12, 24, 16, 5, tzinfo=ET))
+        self.assertEqual(after_close[-1]["c"], 12.0)
+
+    def test_no_trade_swing_pick_is_not_recorded(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        row = {
+            "symbol": "AAA",
+            "name": "Alpha",
+            "price": 50.0,
+            "entryLow": 48.0,
+            "entryHigh": 49.0,
+            "planStyle": "limit",
+            "stop": 46.0,
+            "target": 56.0,
+            "rewardRisk": 2.5,
+            "swingScore": 50,
+            "swingEligible": True,
+            "swingSignals": ["RSI turning up", "Volume reversal"],
+            "above200": True,
+            "sma200Rising": True,
+            "vsSma200": 8.0,
+            "sector": "Health",
+            "industry": "Biotech",
+            "flags": [],
+            "barDate": "2026-12-23",
+            "series": {"c": [50.0] * 30},
+        }
+        market = {"symbol": "SPY", "price": 740.0, "vsSma50": 1.0, "vsSma200": 2.0}
+        with tempfile.TemporaryDirectory() as tmp:
+            picks = Path(tmp) / "picks-history.json"
+            picks.write_text('{"picks":[]}\n', encoding="utf-8")
+            previous = scan.PICKS_PATH
+            scan.PICKS_PATH = picks
+            os.environ["PAPER_DECISION_LOG_DIR"] = tmp
+            try:
+                document = scan.record_picks([row], market, picked_on="2026-12-24", spy_bars=[])
+            finally:
+                scan.PICKS_PATH = previous
+            self.assertEqual(document["picks"], [])
+            log = Path(tmp) / "2026-12-24.jsonl"
+            self.assertTrue(log.exists())
+            rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
+            aaa = [item for item in rows if item.get("ticker") == "AAA"]
+            self.assertTrue(aaa)
+            self.assertEqual(aaa[-1]["decision"], "NO_TRADE")
+
+    def test_partial_today_spy_bar_is_excluded_from_ret21_and_ret63(self):
+        spy = daily_bars(start_price=400.0, days=80, drift=0.2)
+        now = datetime(2026, 12, 24, 11, 0, tzinfo=ET)
+        partial = {
+            "dt": datetime(2026, 12, 24, 11, 0, tzinfo=ET),
+            "t": int(datetime(2026, 12, 24, 11, 0, tzinfo=ET).timestamp()),
+            "time": int(datetime(2026, 12, 24, 11, 0, tzinfo=ET).timestamp()),
+            "o": 100.0, "h": 900.0, "l": 90.0, "c": 120.0,
+            "open": 100.0, "high": 900.0, "low": 90.0, "close": 120.0,
+        }
+        mixed = spy + [partial]
+        completed = guard.completed_daily_bars(mixed, now)
+        self.assertEqual(len(completed), len(spy))
+        with_partial = guard.indicators_from_bars(mixed)
+        without = guard.indicators_from_bars(completed)
+        self.assertNotEqual(with_partial["ret21"], without["ret21"])
+        self.assertNotEqual(with_partial["ret63"], without["ret63"])
+        self.assertEqual(without["ret21"], guard.indicators_from_bars(spy)["ret21"])
+        self.assertEqual(without["ret63"], guard.indicators_from_bars(spy)["ret63"])
+
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        row = {
+            "symbol": "AAA", "price": 50.0, "entryHigh": 49.0, "stop": 46.0, "target": 56.0,
+            "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
+            "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
+            "guardRet21": 0.01, "guardRet63": 0.02, "guardRsi": 40.0,
+        }
+        book = {"balances": {"equity": 1000.0, "cashAvailable": 1000.0}, "rules": {}, "openPositions": [], "workingOrders": []}
+        market = {"symbol": "SPY", "vsSma200": 2.0, "ret21": with_partial["ret21"], "ret63": with_partial["ret63"]}
+        verdict = scan.consider_swing_paper_order(row, book, market, spy_bars=mixed, now=now, log=False)
+        # The partial SPY print must not be the return the guardrail reads.
+        filtered = guard.indicators_from_bars(guard.completed_daily_bars(mixed, now))
+        self.assertEqual(filtered["ret21"], without["ret21"])
+        self.assertEqual(filtered["ret63"], without["ret63"])
+        self.assertIn(verdict["decision"], {"BUY", "NO_TRADE", "HOLD"})
+
+    def test_swing_guard_reads_live_ledger_equity_cash_and_positions(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        row = {
+            "symbol": "AAA", "price": 50.0, "entryHigh": 49.0, "stop": 46.0, "target": 56.0,
+            "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
+            "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
+            "guardRet21": 0.05, "guardRet63": 0.08, "guardRsi": 40.0,
+        }
+        spy = daily_bars(start_price=400.0, days=80, drift=0.2)
+        book = {
+            "balances": {"equity": 2500.0, "cash": 1800.0, "cashAvailable": 1800.0},
+            "rules": {"riskPerTradePct": 0.5, "minRiskPerTradePct": 0.5, "maxRiskPerTradePct": 0.5},
+            "openPositions": [{"symbol": "ZZZ", "side": "long", "entryPrice": 10.0, "shares": 1}],
+            "workingOrders": [],
+        }
+        market = {"symbol": "SPY", "vsSma200": 2.0}
+        verdict = scan.consider_swing_paper_order(
+            row, book, market, spy_bars=spy, now=datetime(2026, 12, 24, 17, 0, tzinfo=ET), log=False,
+        )
+        # Live equity 2500, not a hardcoded 1000. A 1% cap on 2500 is 25 dollars.
+        self.assertNotEqual(book["balances"]["equity"], 1000.0)
+        if verdict.get("_allowed"):
+            self.assertLessEqual(verdict["risk_dollars"], 25.0 + 1e-6)
+        # Three live slots already used would reject even if this row otherwise passes.
+        crowded = dict(book)
+        crowded["openPositions"] = [
+            {"symbol": "A", "side": "long", "entryPrice": 10.0},
+            {"symbol": "B", "side": "long", "entryPrice": 10.0},
+            {"symbol": "C", "side": "long", "entryPrice": 10.0},
+        ]
+        blocked = scan.consider_swing_paper_order(
+            row, crowded, market, spy_bars=spy, now=datetime(2026, 12, 24, 17, 0, tzinfo=ET), log=False,
+        )
+        self.assertEqual(blocked["decision"], "NO_TRADE")
+        self.assertIn("max open positions", blocked["rationale"])
+
+    def _scan(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        return scan
+
+    def test_working_then_filled_counts_zero(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "filled", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_working_then_expired_counts_zero(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "expired", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_two_distinct_working_ids_count_two(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-2", "status": "working", "symbol": "XYZ"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 2)
+
+    def test_same_id_repeated_as_working_counts_one(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_missing_id_working_order_counts(self):
+        scan = self._scan()
+        book = {"workingOrders": [{"status": "working", "symbol": "AAA"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_empty_id_working_order_counts(self):
+        scan = self._scan()
+        book = {"workingOrders": [{"id": "", "status": "working", "symbol": "AAA"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_null_id_working_order_counts(self):
+        scan = self._scan()
+        book = {"workingOrders": [{"id": None, "status": "working", "symbol": "AAA"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def test_two_idless_working_orders_count_individually(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"status": "working", "symbol": "AAA"},
+            {"id": "", "status": "working", "symbol": "BBB"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 2)
+
+    def test_filled_at_working_status_does_not_count(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD", "filledAt": "2026-11-11T16:05:00-05:00"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_non_dict_working_order_is_ignored(self):
+        scan = self._scan()
+        book = {"workingOrders": ["junk", {"id": "paper-1", "status": "working", "symbol": "ZD"}]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
+    def _swing_row(self):
+        return {
+            "symbol": "AAA", "price": 50.0, "entryHigh": 49.0, "stop": 46.0, "target": 56.0,
+            "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
+            "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
+            "guardRet21": 0.05, "guardRet63": 0.08, "guardRsi": 40.0,
+        }
+
+    def _cap_book(self, positions, orders):
+        return {
+            "balances": {"equity": 2500.0, "cash": 1800.0, "cashAvailable": 1800.0},
+            "rules": {"riskPerTradePct": 0.5, "minRiskPerTradePct": 0.5, "maxRiskPerTradePct": 0.5},
+            "openPositions": positions,
+            "workingOrders": orders,
+        }
+
+    def _decide(self, book):
+        scan = self._scan()
+        spy = daily_bars(start_price=400.0, days=80, drift=0.2)
+        return scan.consider_swing_paper_order(
+            self._swing_row(),
+            book,
+            {"symbol": "SPY", "vsSma200": 2.0},
+            spy_bars=spy,
+            now=datetime(2026, 12, 24, 17, 0, tzinfo=ET),
+            log=False,
+        )
+
+    def test_two_positions_plus_idless_working_order_is_no_trade(self):
+        positions = [
+            {"symbol": "A", "side": "long", "entryPrice": 10.0, "shares": 1},
+            {"symbol": "B", "side": "long", "entryPrice": 10.0, "shares": 1},
+        ]
+        for order in (
+            {"status": "working", "side": "buy", "orderType": "limit", "symbol": "CCC"},
+            {"id": "", "status": "working", "side": "buy", "orderType": "limit", "symbol": "CCC"},
+            {"id": None, "status": "working", "side": "buy", "orderType": "limit", "symbol": "CCC"},
+        ):
+            verdict = self._decide(self._cap_book(positions, [order]))
+            self.assertEqual(verdict["decision"], "NO_TRADE", order)
+            self.assertIn("max open positions", verdict["rationale"])
+
+    def test_day_trade_guardrails_stay_disabled(self):
+        text = (Path(__file__).resolve().parents[1] / "stocks" / "day-trade" / "engine" / "scripts" / "intraday_step.py").read_text(encoding="utf-8")
+        self.assertIn("DAY_TRADE_GUARDRAILS_ENABLED = False", text)
 
     def test_spy_200_day_block_is_unchanged(self):
         verdict = self._ok(existing_block="existing swing gate: SPY is under its 200-day")
