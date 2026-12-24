@@ -13,14 +13,17 @@ html[data-theme="harbor"],html[data-theme="harbor"] body.ball-page{background:#0
 .ask-badge{display:inline-block;background:#ff0;color:#111827;font:700 .75rem -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;padding:2px 6px;border:2px solid #000;animation:ask-blink 1s steps(2,end) infinite}
 @keyframes ask-blink{50%{visibility:hidden}}
 .sphere-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
-.ball-stage{display:none;position:relative;width:min(280px,100%);flex-direction:column;align-items:center;gap:10px}
+.ball-stage{display:none;position:relative;width:min(248px,100%);flex-direction:column;align-items:center;gap:8px}
 .ball-stage[hidden]{display:none}
 body.ball-webgl .ball-stage{display:flex}
 body.ball-webgl .sphere,body.ball-webgl .sphere-wrap::before{display:none}
 #ballCanvas{display:block;width:100%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;background:transparent}
 #ballCanvas:active{cursor:grabbing}
 #shakeBall{min-width:88px;min-height:44px;padding:8px 18px;font:700 1rem Inter,ui-sans-serif,sans-serif}
-.swipe-hint{position:absolute;right:10px;top:42%;width:28px;height:28px;border:3px solid rgba(248,250,252,.75);border-left:0;border-bottom:0;transform:rotate(45deg);pointer-events:none}
+.swipe-hint{position:absolute;right:10px;top:42%;width:28px;height:28px;border:3px solid #ffffff;border-left:0;border-bottom:0;transform:rotate(45deg);pointer-events:none;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000)}
+html[data-theme="light"] .swipe-hint,
+html[data-theme="warm"] .swipe-hint,
+html[data-theme="retro"] .swipe-hint{border-color:#ffffff}
 .swipe-hint.is-gone{display:none}
 @media (prefers-reduced-motion:no-preference){
   .swipe-hint{animation:swipe-cue 1.6s ease-in-out infinite}
@@ -143,10 +146,15 @@ html[data-theme] table.log th{background:#000080;color:#fff}
   .ask-badge,.sphere.is-shaking,.bub,.swipe-hint{animation:none}
   .sphere.is-revealed .tri{animation:none;opacity:1;transform:translate(-50%,0) rotate(0deg)}
 }
-@media (max-width:360px){
-  .ball-stage{width:min(210px,100%)}
-  .mystic-word{font-size:1.55rem}
+@media (max-width:420px){
+  .mystic-shell{padding:8px;margin:8px 0 16px}
   .mystic-head{gap:8px}
-  .sphere-wrap{margin:8px 0;gap:8px}
-  .answer-line{font-size:1rem;min-height:2.4em}
+  .mystic-word{font-size:1.55rem}
+  .sphere-wrap{margin:6px 0;gap:6px}
+  .ball-stage{width:min(200px,100%);gap:6px}
+  .answer-line{font-size:1rem;min-height:2.2em}
+}
+@media (max-width:360px){
+  .ball-stage{width:min(184px,100%)}
+  .mystic-word{font-size:1.4rem}
 }

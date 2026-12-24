@@ -486,12 +486,16 @@ Ball3D.prototype.onPointerUp = function (event) {
 
 Ball3D.prototype.requestShake = function () {
   this.hideHint();
+  this.yawVel = 0;
+  this.pitchVel = 0;
   if (window.MONDO_BALL && typeof window.MONDO_BALL.shake === 'function') {
     window.MONDO_BALL.shake();
   }
 };
 
 Ball3D.prototype.showAnswer = function (text, tone, instant) {
+  this.yawVel = 0;
+  this.pitchVel = 0;
   this.answerText = text || '';
   this.tone = tone === 'no' || tone === 'maybe' ? tone : 'yes';
   this.answer.paint(this.answerText, this.tone);
@@ -512,6 +516,8 @@ Ball3D.prototype.showAnswer = function (text, tone, instant) {
 
 Ball3D.prototype.playReveal = function (text, tone) {
   var self = this;
+  this.yawVel = 0;
+  this.pitchVel = 0;
   this.answerText = text || '';
   this.tone = tone === 'no' || tone === 'maybe' ? tone : 'yes';
   this.answer.paint(this.answerText, this.tone);
@@ -566,7 +572,14 @@ Ball3D.prototype._updateParticles = function (dt, time) {
 Ball3D.prototype.update = function (dt, now) {
   var t = now * 0.001;
   this.modeT += dt * 1000;
-  if (!this.dragging && this.mode !== 'shake' && this.mode !== 'turn') {
+  var answering = this.mode === 'rise' || this.mode === 'fade' || this.mode === 'shown';
+  if (answering) {
+    this.yawVel = 0;
+    this.pitchVel = 0;
+    this.yaw += (Math.PI - this.yaw) * Math.min(1, dt * 10);
+    if (Math.abs(this.yaw - Math.PI) < 0.002) this.yaw = Math.PI;
+    this.pitch += (0.04 - this.pitch) * Math.min(1, dt * 10);
+  } else if (!this.dragging && this.mode !== 'shake' && this.mode !== 'turn') {
     this.yaw += this.yawVel * dt;
     this.pitch += this.pitchVel * dt;
     var damp = Math.exp(-TUNE.inertiaDamp * dt);

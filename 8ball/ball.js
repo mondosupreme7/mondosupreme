@@ -32,8 +32,19 @@
   function dayStamp() { return oracle.dayStamp(Date.now()); }
   function status(text) {
     var node = $('ballStatus');
-    if (node) node.textContent = text || '';
-    if (text && window.mondoToast) window.mondoToast(text);
+    var message = text || '';
+    if (window.mondoToast) {
+      if (node) {
+        node.textContent = '';
+        node.setAttribute('aria-hidden', 'true');
+      }
+      if (message) window.mondoToast(message);
+      return;
+    }
+    if (node) {
+      node.removeAttribute('aria-hidden');
+      node.textContent = message;
+    }
   }
   function muted() {
     return !!(window.MONDO_AUDIO && window.MONDO_AUDIO.muted && window.MONDO_AUDIO.muted());
