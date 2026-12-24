@@ -329,7 +329,11 @@
     land.rel = 'noopener noreferrer';
     land.textContent = 'Dataset landing page';
     els.credit.appendChild(land);
-    els.credit.appendChild(document.createTextNode('. ' + source.license));
+    els.credit.appendChild(document.createTextNode(
+      '. License: DEP GIS data is provided as a public service.'
+    ));
+    var disclaimer = document.getElementById('creditDisclaimer');
+    if (disclaimer) disclaimer.textContent = source.license || '';
   }
 
   function bind() {
