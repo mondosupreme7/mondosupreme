@@ -1,0 +1,72 @@
+/* iPhone-specific formatting fixes. Loaded after other styles. */
+
+/* Prevent horizontal overflow */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Safe area padding for notched iPhones */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Ensure touch targets */
+button, a.btn, .home-brief-row, .home-row, input, select, textarea {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prevent zoom on input focus (iOS) */
+@media (max-width: 900px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Tables and grids on small screens */
+@media (max-width: 428px) {
+  table, .score-grid, .deals-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .home-list, .status-grid, .cat-grid {
+    grid-template-columns: 1fr;
+  }
+  .today-card .home-brief-v {
+    white-space: normal;
+    overflow: visible;
+  }
+}
+
+/* Canvas and game containers */
+canvas, .game-canvas, #screen, #world, #view {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Maps */
+.leaflet-container, .pad-map, #shipMap {
+  max-width: 100%;
+  height: 60vh;
+}
+
+/* Footer and dock clearance */
+.site-footer {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+/* Text wrapping */
+p, li, .home-brief-v, .home-row-detail {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Hide ticker on very small if it causes issues */
+@media (max-width: 390px) {
+  .ticker {
+    font-size: 12px;
+  }
+}
