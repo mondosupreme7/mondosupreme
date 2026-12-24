@@ -18,6 +18,9 @@ the existing Yahoo 1-minute aggregate. The settlement log records `yahoo` or
 `alpaca_sip_fallback` per symbol. Market-data keys only. The paper trading
 host is not called and no order is sent. If Alpaca also fails, the run holds,
 marks the ledger stale, and does not exit a position on a bad price.
+A later successful settle with valid Yahoo or Alpaca SIP bars clears that
+symbol's stale flag and reason. The book-level stale flag clears only when
+no open position or working order remains stale.
 
 Sessions
     America/New_York. A session is a weekday that is not an NYSE full-day
@@ -617,6 +620,68 @@ def symbols_in_play(book):
         if isinstance(position, dict) and position.get("symbol") and position["symbol"] not in symbols:
             symbols.append(position["symbol"])
     return symbols
+
+
+def _symbol_records(book, symbol):
+    for position in book.get("openPositions") or []:
+        if isinstance(position, dict) and position.get("symbol") == symbol:
+            yield position
+    for order in book.get("workingOrders") or []:
+        if isinstance(order, dict) and order.get("symbol") == symbol:
+            yield order
+
+
+def mark_symbols_stale(book, symbols, reason):
+    """Flag the named symbols stale. Does not change fills, exits, or orders."""
+    text = str(reason)[:240]
+    for symbol in symbols or []:
+        for record in _symbol_records(book, symbol):
+            record["stale"] = True
+            record["staleReason"] = text
+    return book
+
+
+def clear_symbol_stale(book, symbol):
+    for record in _symbol_records(book, symbol):
+        record.pop("stale", None)
+        record.pop("staleReason", None)
+        record.pop("staleAt", None)
+    return book
+
+
+def book_has_stale_symbol(book):
+    for position in book.get("openPositions") or []:
+        if isinstance(position, dict) and position.get("stale") is True:
+            return True
+    for order in working_orders(book):
+        if order.get("stale") is True:
+            return True
+    return False
+
+
+def clear_settled_stale(book, symbols):
+    """Clear stale on symbols that settled with valid bars.
+
+    Book-level stale, staleReason, and staleAt clear only when no open
+    position or working order remains stale.
+    """
+    import data_freshness
+
+    for symbol in symbols or []:
+        clear_symbol_stale(book, symbol)
+    if book_has_stale_symbol(book):
+        book["stale"] = True
+        remaining = []
+        for position in book.get("openPositions") or []:
+            if isinstance(position, dict) and position.get("stale") is True and position.get("symbol"):
+                remaining.append(position["symbol"])
+        for order in working_orders(book):
+            if order.get("stale") is True and order.get("symbol") and order["symbol"] not in remaining:
+                remaining.append(order["symbol"])
+        if remaining and not book.get("staleReason"):
+            book["staleReason"] = "stale symbols: " + ", ".join(remaining)
+        return book
+    return data_freshness.clear_stale_fields(book)
 
 
 def earliest_activity(book):
@@ -1310,6 +1375,8 @@ def apply_session(book, day, bars):
         require_buy_limit(order)
         if day < parse_day(order["firstEligibleSession"]):
             continue
+        if order.get("symbol") not in (bars or {}):
+            continue  # hold: this symbol has no valid settlement bar
         bar = require_bar(bars, order["symbol"], day)
         limit = to_cents(order["limitPrice"])
         window = rule_int(order, book, "fillWindowTradingDays", "fillWindowTradingDays", 5)
@@ -1342,6 +1409,8 @@ def apply_session(book, day, bars):
             apply_expiry(book, order, day, stamp, window)
     for position in list(book.get("openPositions") or []):
         require_long(position)
+        if position.get("symbol") not in (bars or {}):
+            continue  # hold: never exit on a missing or bad price
         bar = require_bar(bars, position["symbol"], day)
         from_above = filled_from_above.get(position["id"], False)
         reason, price = exit_fill(bar, to_cents(position["stop"]), to_cents(position["target"]), from_above)
@@ -1588,15 +1657,22 @@ def fetch_yahoo(symbols, now=None, due=None, opener=None, alpaca_opener=None, pa
     opener = opener or urllib.request.build_opener()
     found = {}
     for symbol in symbols:
-        bars, source = fetch_symbol(
-            opener,
-            symbol,
-            now=now,
-            due=due,
-            alpaca_opener=alpaca_opener if alpaca_opener is not None else opener,
-            pause=pause,
-            rng=rng,
-        )
+        try:
+            bars, source = fetch_symbol(
+                opener,
+                symbol,
+                now=now,
+                due=due,
+                alpaca_opener=alpaca_opener if alpaca_opener is not None else opener,
+                pause=pause,
+                rng=rng,
+            )
+        except SettlementError as error:
+            print(
+                "settlement source " + symbol + " failed (" + str(error).splitlines()[0][:160] + ")",
+                flush=True,
+            )
+            continue
         found[symbol] = bars
         LAST_SOURCES[symbol] = source
         print("settlement source " + symbol + " " + source, flush=True)
@@ -1713,16 +1789,43 @@ def settle_path(path, now, fetch=None):
     _SETTLE_DUE = due
     LAST_SOURCES = {}
     bars = fetch(symbols) if symbols else {}
+    failed = []
+    good = []
     if symbols:
         import data_freshness
 
+        cleaned = {}
+        for symbol in symbols:
+            series = (bars or {}).get(symbol)
+            if series:
+                cleaned[symbol] = series
+                good.append(symbol)
+            else:
+                failed.append(symbol)
+        bars = cleaned
+        if not good:
+            raise SettlementError("settlement bars are empty")
+        probe = {
+            "openPositions": [
+                position for position in book.get("openPositions") or []
+                if isinstance(position, dict) and position.get("symbol") in good
+            ],
+            "workingOrders": [
+                order for order in book.get("workingOrders") or []
+                if isinstance(order, dict) and order.get("symbol") in good
+            ],
+        }
         try:
-            data_freshness.gate_ledger_marks(book, bars, now)
+            data_freshness.gate_ledger_marks(probe, bars, now)
         except data_freshness.FreshnessError as error:
             raise SettlementError(str(error)) from error
-        if not bars:
-            raise SettlementError("settlement bars are empty")
     updated, applied = settle_book(book, bars, now)
+    if failed:
+        mark_symbols_stale(updated, failed, "quote source failed for " + ", ".join(failed))
+        updated["stale"] = True
+        updated["staleReason"] = ("quote source failed for " + ", ".join(failed))[:240]
+        updated["staleAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    clear_settled_stale(updated, good)
     sources = dict(LAST_SOURCES or getattr(fetch, "last_sources", {}) or {})
     if sources:
         values = set(sources.values())
@@ -1740,14 +1843,24 @@ def settle_path(path, now, fetch=None):
             )
     _log_settlement_decisions(book, updated, bars, applied, now)
     if not applied:
-        print("Sessions already settled.")
+        text = dumps(updated)
+        if text != original:
+            atomic_write(path, text)
+            print("Cleared stale marks after a successful quote check.")
+        else:
+            print("Sessions already settled.")
+        if failed:
+            print("Held stale symbols: " + ", ".join(failed) + ".")
+            return 1
         return 0
     text = dumps(updated)
     if text == original:
         print("Ledger unchanged.")
-        return 0
+        return 1 if failed else 0
     atomic_write(path, text)
     print("Settled " + ", ".join(applied) + ".")
+    if failed:
+        print("Held stale symbols: " + ", ".join(failed) + ".")
     if sources:
         print(
             "Sources "
@@ -1765,7 +1878,7 @@ def settle_path(path, now, fetch=None):
         + str(balances.get("cashReserved"))
         + "."
     )
-    return 0
+    return 1 if failed else 0
 
 
 def main(argv=None):
@@ -1782,6 +1895,12 @@ def main(argv=None):
         import data_freshness
 
         data_freshness.mark_stale(Path(args.ledger), reason, dumps=dumps)
+        try:
+            marked = json.loads(Path(args.ledger).read_text(encoding="utf-8"))
+            mark_symbols_stale(marked, symbols_in_play(marked), reason)
+            Path(args.ledger).write_text(dumps(marked), encoding="utf-8")
+        except (OSError, json.JSONDecodeError, SettlementError):
+            pass
         code = 1
     try:
         import config_drift
