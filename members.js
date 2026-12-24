@@ -128,7 +128,7 @@
           chip.textContent = (letter || 'S').toUpperCase();
         }
       } else btn.textContent = label;
-      btn.setAttribute('aria-label', label === 'Sign In' ? 'Sign in' : label);
+      btn.removeAttribute('aria-label');
       btn.setAttribute('aria-pressed', isMemberUser(user) ? 'true' : 'false');
     });
   }

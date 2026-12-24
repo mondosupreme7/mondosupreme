@@ -171,7 +171,7 @@ function paintList() {
     cal.type = 'button';
     cal.className = 'btn';
     cal.textContent = 'Add to calendar';
-    cal.setAttribute('aria-label', 'Add ' + (row.name || 'launch') + ' to calendar');
+    cal.setAttribute('aria-label', 'Add to calendar: ' + (row.name || 'launch'));
     cal.addEventListener('click', () => saveIcs(row));
     const btn = document.createElement('button');
     btn.type = 'button';

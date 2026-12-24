@@ -506,7 +506,7 @@
     window.MONDO_BEACH.load().then(function (call) {
       text('homeBeachLine', call.line);
       var link = $('homeBeach');
-      if (link) link.setAttribute('aria-label', 'Beach call. ' + call.line);
+      if (link) link.setAttribute('aria-label', 'Beach. ' + call.line);
     }).catch(function () { fail('homeBeachLine', 'Beach call didn’t load.', loadBeach); });
   }
   function loadSky() {
@@ -519,7 +519,7 @@
     window.MONDO_SKY.load().then(function (sky) {
       text('homeSkyLine', sky.line);
       var link = $('homeSky');
-      if (link) link.setAttribute('aria-label', 'Tonight over ' + place.name + '. ' + sky.line);
+      if (link) link.setAttribute('aria-label', 'Sky. Tonight over ' + place.name + '. ' + sky.line);
     }).catch(function () { fail('homeSkyLine', 'The sky didn’t load.', loadSky); });
   }
   function loadTides() {
