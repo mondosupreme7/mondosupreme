@@ -605,21 +605,27 @@
     return ctx;
   }
   function drawMoth(ctx, x, y, bob) {
-    ctx.fillStyle = 'rgba(147, 197, 253, 0.7)';
-    ctx.fillRect(x - 6, y - 6 - bob, 12, 12);
+    var yy = y - bob;
+    ctx.fillStyle = 'rgba(147, 197, 253, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(x - 7, yy, 7, 4, -0.6, 0, Math.PI * 2);
+    ctx.ellipse(x + 7, yy, 7, 4, 0.6, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#1d4ed8';
-    ctx.fillRect(x - 4, y - 4 - bob, 8, 8);
-    ctx.fillStyle = '#60a5fa';
-    ctx.fillRect(x - 6, y - 2 - bob, 3, 4);
-    ctx.fillRect(x + 3, y - 2 - bob, 3, 4);
-    ctx.fillStyle = '#1e3a8a';
-    ctx.fillRect(x - 6, y - 3 - bob, 3, 1);
-    ctx.fillRect(x + 3, y - 3 - bob, 3, 1);
+    ctx.fillRect(x - 3, yy - 5, 6, 9);
     ctx.fillStyle = '#f8fbff';
-    ctx.fillRect(x - 2, y - 3 - bob, 4, 6);
-    ctx.fillStyle = '#1d4ed8';
-    ctx.fillRect(x - 1, y - 2 - bob, 1, 1);
-    ctx.fillRect(x + 1, y - 2 - bob, 1, 1);
+    ctx.fillRect(x - 2, yy - 3, 4, 5);
+    ctx.fillStyle = '#1e3a8a';
+    ctx.fillRect(x - 2, yy - 2, 1, 1);
+    ctx.fillRect(x + 1, yy - 2, 1, 1);
+    ctx.strokeStyle = '#bfdbfe';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x - 1, yy - 5);
+    ctx.lineTo(x - 4, yy - 9);
+    ctx.moveTo(x + 1, yy - 5);
+    ctx.lineTo(x + 4, yy - 9);
+    ctx.stroke();
   }
   function drawWarden(ctx, g, frame) {
     var x = g.x;
@@ -636,6 +642,8 @@
       return;
     }
     var color = blink ? '#f8fafc' : frightened ? '#9ec5ff' : g.color;
+    ctx.fillStyle = 'rgba(0,0,0,.4)';
+    ctx.fillRect(x - 4, y + 3, 8, 2);
     ctx.fillStyle = color;
     if (g.name === 'Veer') {
       ctx.fillRect(x - 3, y - 2, 6, 5);

@@ -746,7 +746,7 @@ document.documentElement.classList.add('cab-root');
       }
     }
   }
-  function strokeVerts(ctx, verts, rot) {
+  function strokeVerts(ctx, verts, rot, fill) {
     ctx.beginPath();
     var i;
     for (i = 0; i < verts.length; i += 2) {
@@ -756,6 +756,7 @@ document.documentElement.classList.add('cab-root');
       else ctx.lineTo(x, y);
     }
     ctx.closePath();
+    if (fill) ctx.fill();
     ctx.stroke();
   }
   function drawShip(ctx, ship, thrust, now) {
@@ -767,7 +768,13 @@ document.documentElement.classList.add('cab-root');
       ctx.lineTo(-4, 0);
       ctx.lineTo(-8, -5.5);
       ctx.closePath();
+      ctx.fillStyle = 'rgba(215, 255, 246, 0.88)';
+      ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.beginPath();
+      ctx.arc(2, 0, 2.2, 0, Math.PI * 2);
+      ctx.fill();
       if (thrust) {
         var flick = reduced() ? 8 : 7 + (Math.floor(now / 40) % 3);
         ctx.fillStyle = '#ffb15a';
@@ -808,9 +815,10 @@ document.documentElement.classList.add('cab-root');
     ctx.lineCap = 'round';
     if (run) {
       run.rocks.forEach(function (rock) {
+        ctx.fillStyle = rock.flash > 0 ? 'rgba(255,255,255,.6)' : 'rgba(183, 198, 255, 0.28)';
         ctx.strokeStyle = rock.flash > 0 ? '#ffffff' : (rock.size === 1 ? '#ffd59a' : (rock.size === 2 ? '#b7c6ff' : '#d7fff6'));
         withWrap(ctx, rock.x, rock.y, rock.r + 2, function () {
-          strokeVerts(ctx, rock.verts, rock.rot);
+          strokeVerts(ctx, rock.verts, rock.rot, true);
         });
       });
       if (run.buoy && run.buoy.hp > 0) {

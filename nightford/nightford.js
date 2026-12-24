@@ -484,18 +484,26 @@
     return ctx;
   }
   function drawCricket(ctx, x, y) {
+    ctx.fillStyle = 'rgba(253, 230, 138, 0.35)';
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#1b1b12';
-    ctx.fillRect(x - 7, y - 1, 3, 2);
-    ctx.fillRect(x + 4, y - 1, 3, 2);
-    ctx.fillRect(x - 6, y + 2, 3, 2);
-    ctx.fillRect(x + 3, y + 2, 3, 2);
+    ctx.fillRect(x - 8, y + 1, 3, 2);
+    ctx.fillRect(x + 5, y + 1, 3, 2);
+    ctx.fillRect(x - 7, y + 4, 3, 2);
+    ctx.fillRect(x + 4, y + 4, 3, 2);
     ctx.fillStyle = '#d6e36a';
-    ctx.fillRect(x - 4, y - 4, 8, 8);
+    ctx.beginPath();
+    ctx.ellipse(x, y + 1, 6, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#fef3c7';
-    ctx.fillRect(x - 1, y - 6, 2, 2);
+    ctx.beginPath();
+    ctx.arc(x, y - 5, 3, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#1b1b12';
-    ctx.fillRect(x - 3, y - 2, 2, 2);
-    ctx.fillRect(x + 1, y - 2, 2, 2);
+    ctx.fillRect(x - 2, y - 1, 1, 2);
+    ctx.fillRect(x + 1, y - 1, 1, 2);
   }
   function draw() {
     var kit = juice();
@@ -530,7 +538,9 @@
       if (isRiver(r)) {
         ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
         var shift = reduce ? 0 : Math.floor(clock * 10 + r * 5) % 24;
-        ctx.fillRect(shift, y + 6, 10, 2);
+        ctx.fillRect(shift, y + 6, 14, 2);
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.35)';
+        ctx.fillRect((shift + 48) % (WORLD_W - 16), y + 14, 10, 2);
       }
     }
     porchCols().forEach(function (col, i) {

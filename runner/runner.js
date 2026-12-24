@@ -252,6 +252,7 @@
     while (x < W + step && n < 40) {
       var h = hMin + ((n * 17) % (hMax - hMin));
       ctx.fillRect(x, base - h, 2, h);
+      ctx.fillRect(x - 1, base - h - 3, 4, 3);
       if (n % 3 === 0) ctx.fillRect(x + 4, base - h * 0.7, 2, h * 0.7);
       x += step;
       n += 1;

@@ -2181,7 +2181,15 @@
     var gw = rows[0].length * s;
     var gh = rows.length * s;
     ctx.translate(-gw * 0.35, -gh);
-    var r, c, ch;
+    var r, c, ch, shade;
+    shade = Math.max(2, Math.round(s * 0.18));
+    ctx.fillStyle = 'rgba(0,0,0,.45)';
+    for (r = 0; r < rows.length; r++) {
+      for (c = 0; c < rows[r].length; c++) {
+        if (!pal[rows[r].charAt(c)]) continue;
+        ctx.fillRect(c * s + shade, r * s + shade, s, s);
+      }
+    }
     for (r = 0; r < rows.length; r++) {
       for (c = 0; c < rows[r].length; c++) {
         ch = rows[r].charAt(c);

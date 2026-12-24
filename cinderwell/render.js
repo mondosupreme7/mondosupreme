@@ -124,6 +124,9 @@
     ctx.fillStyle = leaf;
     ctx.fillRect(sx + (8 + sway) * z, sy + 4 * z, 16 * z, 12 * z);
     ctx.fillRect(sx + (4 + sway) * z, sy + 10 * z, 24 * z, 8 * z);
+    ctx.beginPath();
+    ctx.ellipse(sx + (16 + sway) * z, sy + 9 * z, 11 * z, 8 * z, 0, 0, Math.PI * 2);
+    ctx.fill();
     if (!dim) {
       ctx.fillStyle = '#b7e39a';
       ctx.fillRect(sx + (12 + sway) * z, sy + 6 * z, 3 * z, 2 * z);
