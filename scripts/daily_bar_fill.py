@@ -45,10 +45,13 @@ MINUTE_BUDGET_SECONDS = 60
 DIAG_SAMPLE_CAP = 20
 
 _lock = threading.Lock()
+# Cache keys are (expected session ISO date, Yahoo ticker). A ticker-only key
+# would reuse bars across a session roll, such as 13:15 ET on an early close.
 _sip_cache = {}
 _sip_errors = {}
 _sip_attempted = set()
 _sip_batch = {}
+_sip_session = None
 _misses = []
 _sip_deadline = None
 _minute_deadline = None
@@ -57,16 +60,40 @@ _minute_started = None
 
 def reset_fill_state():
     """Drop cached SIP bars, budgets, and miss diagnostics. Tests call this."""
-    global _sip_deadline, _minute_deadline, _minute_started
+    global _sip_deadline, _minute_deadline, _minute_started, _sip_session
     with _lock:
         _sip_cache.clear()
         _sip_errors.clear()
         _sip_attempted.clear()
         _sip_batch.clear()
         _misses.clear()
+        _sip_session = None
         _sip_deadline = None
         _minute_deadline = None
         _minute_started = None
+
+
+def _session_key(session):
+    if hasattr(session, "isoformat"):
+        return session.isoformat()
+    return str(session)
+
+
+def _sip_key(session, symbol):
+    return (_session_key(session), symbol)
+
+
+def _drop_other_sip_sessions(session_key):
+    """Caller holds _lock. Bars from another expected session are not reused."""
+    global _sip_session
+    for mapping in (_sip_cache, _sip_errors):
+        for key in [item for item in mapping if not (isinstance(item, tuple) and item[0] == session_key)]:
+            mapping.pop(key, None)
+    for key in [item for item in list(_sip_attempted) if not (isinstance(item, tuple) and item[0] == session_key)]:
+        _sip_attempted.discard(key)
+    for key in [item for item in list(_sip_batch) if item != session_key]:
+        _sip_batch.pop(key, None)
+    _sip_session = session_key
 
 
 def _moment(now):
@@ -415,14 +442,17 @@ def prefetch_sip_daily(symbols, now=None, budget_seconds=SIP_BUDGET_SECONDS, ope
     import alpaca_data
 
     expected = freshness.expected_stock_session(_moment(now))
+    session_key = expected.isoformat()
     wanted = []
     for symbol in symbols or []:
         if symbol and symbol not in wanted:
             wanted.append(symbol)
     deadline = time.monotonic() + max(0, float(budget_seconds))
     with _lock:
+        if _sip_session != session_key:
+            _drop_other_sip_sessions(session_key)
         _sip_deadline = deadline
-        _sip_batch[expected.isoformat()] = {
+        _sip_batch[session_key] = {
             "status": "pending",
             "symbols": len(wanted),
         }
@@ -430,15 +460,16 @@ def prefetch_sip_daily(symbols, now=None, budget_seconds=SIP_BUDGET_SECONDS, ope
         return
     if not alpaca_data.configured():
         with _lock:
-            _sip_batch[expected.isoformat()] = {
+            _sip_batch[session_key] = {
                 "status": "creds missing",
                 "credsMissing": True,
                 "symbols": len(wanted),
             }
             for symbol in wanted:
-                _sip_attempted.add(symbol)
-                _sip_cache[symbol] = []
-                _sip_errors[symbol] = {
+                key = _sip_key(session_key, symbol)
+                _sip_attempted.add(key)
+                _sip_cache[key] = []
+                _sip_errors[key] = {
                     "status": "creds missing",
                     "credsMissing": True,
                     "bars": 0,
@@ -471,47 +502,51 @@ def prefetch_sip_daily(symbols, now=None, budget_seconds=SIP_BUDGET_SECONDS, ope
             batch_status = "timeout"
         elif errors and status == "ok" and not found:
             batch_status = _error_status(Exception(next(iter(errors.values()))))
-        _sip_batch[expected.isoformat()] = {
+        _sip_batch[session_key] = {
             "status": batch_status,
             "symbols": len(wanted),
             "returned": len(found),
             "error": error or (next(iter(errors.values())) if errors else None),
         }
         for symbol in wanted:
-            _sip_attempted.add(symbol)
+            key = _sip_key(session_key, symbol)
+            _sip_attempted.add(key)
             if symbol in found:
                 rows = list(found.get(symbol) or [])
-                _sip_cache[symbol] = rows
-                _sip_errors[symbol] = {
+                _sip_cache[key] = rows
+                _sip_errors[key] = {
                     "status": "ok",
                     "bars": len(rows),
                     "latest": _latest_day(rows, _session_day_of_alpaca),
                 }
             elif symbol in errors:
-                _sip_cache[symbol] = []
                 err_status = _error_status(Exception(errors[symbol]))
-                _sip_errors[symbol] = {
-                    "status": err_status,
+                timed_out_error = err_status == "timeout" or "timeout" in str(errors[symbol]).lower()
+                _sip_cache[key] = None if timed_out_error or timed_out else []
+                _sip_errors[key] = {
+                    "status": "timeout" if timed_out_error or timed_out else err_status,
                     "bars": 0,
                     "latest": None,
                 }
             elif timed_out:
-                _sip_cache[symbol] = None
-                _sip_errors[symbol] = {"status": "timeout", "bars": 0, "latest": None}
+                _sip_cache[key] = None
+                _sip_errors[key] = {"status": "timeout", "bars": 0, "latest": None}
             else:
-                _sip_cache[symbol] = []
-                _sip_errors[symbol] = {"status": "ok", "bars": 0, "latest": None}
+                _sip_cache[key] = []
+                _sip_errors[key] = {"status": "ok", "bars": 0, "latest": None}
 
 
-def _cached_sip(symbol, day):
+def _cached_sip(symbol, session):
+    key = _sip_key(session, symbol)
+    session_key = _session_key(session)
     with _lock:
-        if symbol not in _sip_attempted:
+        if _sip_session is not None and _sip_session != session_key:
             return False, None, None
-        rows = _sip_cache.get(symbol)
-        info = dict(_sip_errors.get(symbol) or {})
-        batch = dict(_sip_batch.get(day.isoformat()) or {})
-        if not batch:
-            batch = dict(next(iter(_sip_batch.values()), {}) or {})
+        if key not in _sip_attempted:
+            return False, None, None
+        rows = _sip_cache.get(key)
+        info = dict(_sip_errors.get(key) or {})
+        batch = dict(_sip_batch.get(session_key) or {})
     if rows is None:
         return True, [], {
             "status": "timeout",
@@ -638,6 +673,7 @@ def fill_missing_daily_bars(
     missing = missing_completed_sessions(series, now)
     if not missing:
         return series
+    expected = freshness.expected_stock_session(_moment(now))
     minute_bars = None
     minute_info = None
     for day in missing:
@@ -653,7 +689,7 @@ def fill_missing_daily_bars(
                     "latest": _latest_day(alpaca_rows, _session_day_of_alpaca),
                 }
             else:
-                cached, alpaca_rows, sip_info = _cached_sip(symbol, day)
+                cached, alpaca_rows, sip_info = _cached_sip(symbol, expected)
                 if not cached:
                     alpaca_rows, sip_info = fetch_alpaca_sip_result(
                         symbol, day, opener=alpaca_opener
