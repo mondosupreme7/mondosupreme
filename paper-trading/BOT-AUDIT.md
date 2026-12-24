@@ -10,7 +10,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 - Crypto is price data and paper positions only. No wallets, keys, or orders.
 - No live deployment beyond what already runs (GitHub Actions, GitHub Pages, and the existing Cloudflare cron dispatcher).
 - Secrets never go in the repo, logs, or chat. Workflows pass secret *names* only.
-- A separate guardrails PR (risk caps, `NO_TRADE` data checks, JSON decision log) is in flight. It is pending, not done.
+- Guardrails (`scripts/paper_guardrails.py`) are on `main`. Swing candidate checks in `consider_swing_paper_order` do not write `stocks/paper/ledger.json`. Day-trade guardrails stay off.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 - Schedulers: `.github/workflows/day-trade.yml`, `stock-screener.yml`, `stock-quote-refresh.yml`, `paper-settlement.yml`, `crypto-refresh.yml`, `grade-day-trades.yml`; on-time dispatch in `workers/cron-dispatch/`.
 - Scorecard: `scripts/scorecard.py` → `stocks/scorecard.json`.
 
-**Missing.** No shared runtime across the three books. Crypto has a published sleeve snapshot and rules, but no settlement engine like the swing book. Swing order *placement* is not a repo workflow; settlement only fills orders already on `stocks/paper/ledger.json`.
+**Missing.** No shared runtime across the three books. Crypto has a published sleeve snapshot and rules, but no settlement engine like the swing book. No repo workflow creates a new swing working order on `stocks/paper/ledger.json`. Settlement only fills or expires orders already on that file. The screener sizes and guards candidates and writes `stocks/picks-history.json`, not the paper ledger. See [Swing working orders](#swing-working-orders).
 
 **One fix.** Add a crypto paper settlement script that marks the sleeve from the 00:00 UTC close already written by `scripts/update_crypto.py`, without adding wallets or orders.
 
@@ -38,7 +38,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 
 **Missing.** Live day-trade OHLC is IEX, not SIP. Alpaca Basic real-time coverage is IEX; historical SIP is delayed (see Sources).
 
-**One fix.** Keep swing settlement Yahoo-first. `.github/workflows/paper-settlement.yml` now passes the same market-data secrets as the screener, and a Yahoo miss, stale series, or failed validation reads Alpaca SIP daily bars before the settle fails closed.
+**One fix.** Keep swing settlement Yahoo-first. `.github/workflows/paper-settlement.yml` passes `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` only, and a Yahoo miss, stale series, or failed validation reads Alpaca SIP daily bars from `https://data.alpaca.markets` before the settle fails closed.
 
 ## Strategies
 
@@ -62,19 +62,19 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 - Crypto: 1% default / 2% max, 25% position cap, at most 3 positions (`stocks/crypto.json`).
 - Config drift check: `scripts/config_drift.py`.
 
-**Missing.** The pending guardrails PR (risk caps, `NO_TRADE` data checks, JSON decision log) is not on `main`. Short borrow is not checked (`rules.md`). Crypto has no automated stop / target engine.
+**Missing.** Short borrow is not checked (`rules.md`). Crypto has no automated stop / target engine. Swing guardrails can reject a pick; they still do not place a working order on the paper ledger.
 
-**One fix.** Land the pending guardrails PR as its own change. Do not treat those caps or the decision log as already shipped.
+**One fix.** Keep swing placement as a documented gap until Director decides who writes the next working order. Do not treat a picks-history row as a ledger order.
 
 ## Order execution
 
 **Have.** Simulated fills only. No broker or exchange order API.
 
 - Day-trade (`stocks/day-trade/engine/rules.md`, `intraday_step.py`): completed 1-minute bars; entry at trigger (or the open if it gapped through) plus 0.05% slippage against the book; stops at the stop or the gap open, then 0.05%; flatten at the 3:55 bar open minus 0.05%; targets fill at the target (or better on a gap); same-bar stop and target → stop first. Idempotent replay.
-- Swing (`scripts/paper_settlement.py`): working buy limits only. Fill when the session low is at or below the limit; fill price `min(open, limit)`. Stop `min(open, stop)`; target `max(open, target)`; same bar → stop first. Unfilled limits expire. Settlement does not create orders.
+- Swing (`scripts/paper_settlement.py`): working buy limits only. Fill when the session low is at or below the limit; fill price `min(open, limit)`, including a gap through the limit at the open. Stop `min(open, stop)`; target `max(open, target)` except on a fill bar that opened above the limit, where the target needs the close and the exit is the target. Same bar → stop first. Unfilled limits expire after `fillWindowTradingDays` NYSE sessions. Time stop exits at the close. Settlement does not create or cancel orders. Full lifecycle: [Swing working orders](#swing-working-orders) and `paper-trading/SWING-WORKING-ORDERS.md`.
 - Crypto: daily mark only. No fill model in the repo.
 
-**Missing.** No simulated crypto fills. No partial-fill or queue model (daily / 1-minute bars only).
+**Missing.** No simulated crypto fills. No swing order placer, cancel path, or partial-fill / queue model (daily / 1-minute bars only).
 
 **One fix.** Document and test a crypto paper fill on the 00:00 UTC bar already fetched by `scripts/update_crypto.py`, still with no exchange order.
 
@@ -90,9 +90,9 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 
 **Have.** GitHub Actions on the public repo; Pages deploy from `day-trade.yml` and `pages.yml`. Cloudflare Worker `workers/cron-dispatch/` fires `workflow_dispatch` on New York slots because GitHub `schedule` can delay or drop under load. Backup GitHub crons remain for the day-trade review and settlement. Stale marks on failed publishes. Scorecard after settlement. CI: `.github/workflows/ci.yml` (`ci-gate`). Process reviews: `stocks/day-trade/engine/reviews/`.
 
-**Missing.** Crypto refresh and the screener are not on the Worker (`workers/cron-dispatch/README.md`). No pager beyond a failed workflow and the public stale mark. Guardrails decision log is pending.
+**Missing.** Crypto refresh and the screener are not on the Worker (`workers/cron-dispatch/README.md`). No pager beyond a failed workflow and the public stale mark. The guardrails decision log is written under `paper-trading/logs/`, but the public scorecard does not surface a `NO_TRADE` day.
 
-**One fix.** After the pending guardrails PR lands, point the scorecard or a public status field at that JSON decision log so a `NO_TRADE` day is visible without reading workflow logs.
+**One fix.** Point the scorecard or a public status field at that JSON decision log so a `NO_TRADE` day is visible without reading workflow logs.
 
 ## Security
 
@@ -100,7 +100,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 
 **Missing.** Several data workflows set `permissions: contents: write` at workflow level. No automated secret scan is defined in-repo beyond review rules in `ops/automation.yaml`.
 
-**One fix.** Keep trading-host calls forbidden in tests, and add the settlement Alpaca secrets only as market-data env vars, never as trading credentials.
+**One fix.** Keep trading-host calls forbidden in tests. Settlement already passes `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` as market-data env vars, never as trading credentials.
 
 ## Regulatory notes
 
@@ -110,6 +110,16 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 
 **One fix.** Keep the paper-only banners on the public books, and do not add a live-trading path.
 
+## Swing working orders
+
+Paper swing orders live on `stocks/paper/ledger.json` `workingOrders`. The live file currently holds one expired ZD limit (`paper-2026-11-10-ZD`). Detail and line citations: `paper-trading/SWING-WORKING-ORDERS.md`.
+
+- **Create.** No workflow or script appends a new working order. The ZD order was seeded as JSON in commit `561b9c14`. `scripts/update-oversold-stocks.py` `consider_swing_paper_order` (lines 3130–3191) sizes and guards a candidate and does not write the ledger. `record_picks` writes `stocks/picks-history.json`.
+- **Update / fill / expire.** `.github/workflows/paper-settlement.yml` runs `scripts/paper_settlement.py` after the close (Worker 4:35 p.m. ET, GitHub backup `45 21` UTC weekdays). `apply_session` fills when the session low is at or below the limit at `min(open, limit)`, or expires an untouched limit when the fill window ends. A fill or expiry appends a later record with the same id. Bars are Yahoo-first daily OHLC, with Alpaca SIP when Yahoo cannot supply the session.
+- **Cancel.** No code path cancels a swing working order.
+- **Stops / exits.** After a fill, the same session loop applies stop `min(open, stop)`, target `max(open, target)` (close-only target on a fill-from-above bar), stop-first if both hit, then the time stop at the close.
+- **Failure.** A bad or missing quote marks the ledger stale and leaves working orders unchanged. It does not exit a position.
+
 ## Code pointers
 
 | Area | Path |
@@ -117,7 +127,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 | Day-trade rules / engine | `stocks/day-trade/engine/rules.md`, `stocks/day-trade/engine/scripts/` |
 | Day-trade public book | `stocks/day-trade/book.json` |
 | Swing params / screener | `scripts/swing-params.json`, `scripts/update-oversold-stocks.py` |
-| Swing ledger / settlement | `stocks/paper/ledger.json`, `scripts/paper_settlement.py` |
+| Swing ledger / settlement | `stocks/paper/ledger.json`, `scripts/paper_settlement.py`, `paper-trading/SWING-WORKING-ORDERS.md` |
 | Crypto watchlist | `scripts/update_crypto.py`, `stocks/crypto.json` |
 | Alpaca data client | `scripts/alpaca_data.py` |
 | Daily hole fill / freshness | `scripts/daily_bar_fill.py`, `scripts/data_freshness.py` |
@@ -159,7 +169,7 @@ Checked 2026-12-24. Each URL loaded.
 1. Should swing settlement get the same Alpaca market-data secrets the screener already uses, or stay Yahoo-first with SIP fill only after that secret is added?
 2. Should live day-trade OHLC stay on IEX (Basic real-time) or move to delayed SIP for paper fills, given study 1’s IEX vs SIP gap?
 3. Is the crypto sleeve meant to stay a marked watchlist, or should a paper settlement engine open and close simulated positions under the published rules?
-4. Who places new swing working orders on `stocks/paper/ledger.json` today, and should that stay a bot step outside this repo’s workflows?
-5. After the pending guardrails PR, should `NO_TRADE` also pause swing and crypto marks, or only new paper entries?
+4. Who places new swing working orders on `stocks/paper/ledger.json` today, and should that stay a bot step outside this repo’s workflows? Code on `main` has no placer: the only order was seeded in `561b9c14`, and settlement only fills or expires. Whether a repo workflow should place the next order is still a Director decision.
+5. Should `NO_TRADE` also pause swing and crypto marks, or only new paper entries?
 6. Should Strategy Tester studies stay on the in-repo scripts, or is a library such as vectorbt wanted for later sweeps?
 7. Confirm Robinhood stays research-only and read-only, with no connector in the live refresh jobs.
