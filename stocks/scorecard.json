@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "timezone": "America/New_York",
-  "generatedAt": "2026-12-22T16:35:42-05:00",
+  "generatedAt": "2026-12-23T16:35:57-05:00",
   "disclaimer": "Paper only. Simulated money. Informational only, not financial advice.",
   "books": {
     "swing": {
@@ -20,7 +20,7 @@
         "profitFactor": null,
         "sharpe": null,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 29,
+        "sharpeSessions": 30,
         "status": "unproven",
         "maxDrawdownUsd": 0.0,
         "maxDrawdownPct": 0.0,
@@ -34,46 +34,12 @@
       }
     },
     "day-trade": {
-      "reviewed": true,
-      "equity": 926.56,
-      "dayPnlUsd": 0.0,
+      "reviewed": false,
+      "equity": null,
+      "dayPnlUsd": null,
       "tradesClosed": [],
-      "ideas": [
-        {
-          "symbol": "ALAB",
-          "triggered": false
-        },
-        {
-          "symbol": "COHR",
-          "triggered": false
-        },
-        {
-          "symbol": "CAMT",
-          "triggered": false
-        },
-        {
-          "symbol": "NVMI",
-          "triggered": false
-        },
-        {
-          "symbol": "FORM",
-          "triggered": false
-        },
-        {
-          "symbol": "LRCX",
-          "triggered": false
-        },
-        {
-          "symbol": "CRDO",
-          "triggered": false
-        },
-        {
-          "symbol": "AAOI",
-          "triggered": false
-        }
-      ],
-      "ideasSource": "stocks/day-trade/engine/plans/2026-12-22-preopen.md",
-      "processScore": 10,
+      "ideas": null,
+      "ideasSource": null,
       "riskMetrics": {
         "tradeCount": 11,
         "meanR": -0.3991,
@@ -124,11 +90,24 @@
       "dayPnlUsd": null,
       "tradesClosed": [],
       "openPositions": 0,
-      "asOf": "2026-12-22T01:39:36-05:00",
+      "asOf": "2026-12-23T00:55:13-05:00",
       "note": "The crypto sleeve records no trade or equity history, so day P&L is null."
     }
   },
   "recent": [
+    {
+      "date": "2026-12-23",
+      "swing": {
+        "equity": 1000.0,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      },
+      "day-trade": {
+        "equity": null,
+        "dayPnlUsd": null,
+        "trades": 0
+      }
+    },
     {
       "date": "2026-12-22",
       "swing": {
@@ -365,19 +344,6 @@
     },
     {
       "date": "2026-11-25",
-      "swing": {
-        "equity": 1000.0,
-        "dayPnlUsd": 0.0,
-        "trades": 0
-      },
-      "day-trade": {
-        "equity": null,
-        "dayPnlUsd": null,
-        "trades": 0
-      }
-    },
-    {
-      "date": "2026-11-24",
       "swing": {
         "equity": 1000.0,
         "dayPnlUsd": 0.0,
