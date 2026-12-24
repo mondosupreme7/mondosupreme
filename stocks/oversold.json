@@ -136175,9 +136175,9 @@
   ],
   "stale": true,
   "staleReason": "JONE barDate 2026-12-23 is older than expected session 2026-12-24",
-  "staleAt": "2026-12-24T21:26:16Z",
+  "staleAt": "2026-12-24T22:10:58Z",
   "staleFill": {
-    "missed": 105,
+    "missed": 115,
     "sampleCap": 20,
     "sipBatch": {
       "2026-12-24": {
@@ -136241,10 +136241,10 @@
           "status": "HTTP 403"
         },
         "day": "2026-12-24",
-        "symbol": "AIRT",
+        "symbol": "AKO-A",
         "yahoo1m": {
-          "bars": 60,
-          "latest": "2026-12-23",
+          "bars": 4,
+          "latest": "2026-12-24",
           "status": "HTTP 200"
         }
       },
@@ -136493,7 +136493,7 @@
       "ACCL 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=14 latest=2026-12-23",
       "ADSE 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=81 latest=2026-12-23",
       "AESP 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=9 latest=2026-12-21",
-      "AIRT 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=60 latest=2026-12-23",
+      "AKO-A 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=4 latest=2026-12-24",
       "ALOV 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=46 latest=2026-12-23",
       "ANGH 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m timeout bars=0 latest=none",
       "APMC 2026-12-24 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m timeout bars=0 latest=none",
