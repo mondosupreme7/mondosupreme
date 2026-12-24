@@ -579,8 +579,10 @@
   }
   function ensureGuest() {
     if (!bootFirebase()) return;
+    if (window.__mondoChatOwnsAuth) return;
     clearTimeout(anonTimer);
     anonTimer = setTimeout(function () {
+      if (window.__mondoChatOwnsAuth) return;
       if (firebase.auth().currentUser) return;
       firebase.auth().signInAnonymously().catch(function () {});
     }, 700);

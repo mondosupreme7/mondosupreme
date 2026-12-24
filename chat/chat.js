@@ -248,6 +248,9 @@ async function pump() {
 }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 async function share(item) {
+  const uid = signedInUid();
+  if (!uid) return 'error';
+  myUid = uid;
   const day = midnight(Date.now());
   let seq = 1;
   try {
@@ -438,6 +441,8 @@ function onlineCount(snap) {
   paintBuddies();
 }
 async function setPresence(uid) {
+  const liveUid = signedInUid();
+  if (!liveUid || liveUid !== uid) return;
   if (presenceRef) {
     const old = presenceRef;
     presenceRef = null;
@@ -447,12 +452,14 @@ async function setPresence(uid) {
   presenceRef = firebase.database().ref('chat/presence/' + uid);
   try {
     await presenceRef.onDisconnect().remove();
+    if (signedInUid() !== uid) return;
     await presenceRef.set({ t: firebase.database.ServerValue.TIMESTAMP, name: (loadName() || 'Guest').slice(0, MAX_NAME) });
   } catch { /* presence is optional */ }
   armHeart();
 }
 function pulsePresence() {
-  if (document.hidden || !presenceRef) return;
+  const liveUid = signedInUid();
+  if (document.hidden || !presenceRef || !liveUid || presenceRef.key !== liveUid) return;
   presenceRef.set({ t: firebase.database.ServerValue.TIMESTAMP, name: (loadName() || 'Guest').slice(0, MAX_NAME) }).catch(() => {});
 }
 function armHeart() {
@@ -470,10 +477,16 @@ function updateOwnerUi(user) {
   if (!window.MONDO_MEMBER) $('#owner').textContent = isOwner ? 'Sign out' : 'Owner';
   scheduleRender(nearBottom());
 }
+function signedInUid() {
+  const user = firebase.auth && firebase.auth().currentUser;
+  return user && user.uid ? user.uid : '';
+}
 function connect() {
   const config = window.MONDO_BOARD_CONFIG;
   try { firebase.initializeApp(config); }
   catch { setStatus('On this device only. Live chat is not connected yet.'); return; }
+  // members.js also signs guests in. Claim chat auth so it does not start a second anonymous session.
+  window.__mondoChatOwnsAuth = true;
   firebase.auth().onAuthStateChanged(async user => {
     if (!user) {
       try { await firebase.auth().signInAnonymously(); }

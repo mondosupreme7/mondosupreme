@@ -1,0 +1,13 @@
+{
+  "name": "mondo-chat-rules-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "cp ../../board/database.rules.json database.rules.json && firebase emulators:exec --only database --project demo-mondo-chat-rules \"node chat.rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0",
+    "firebase-tools": "^14.0.0"
+  }
+}
