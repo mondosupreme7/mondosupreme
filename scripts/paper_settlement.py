@@ -1470,8 +1470,13 @@ def apply_session(book, day, bars):
             if rate:
                 fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
                 if fits < 1:
-                    # Touch with no fill: this order is done for the session.
-                    # Leaving it unsettled would block every later session.
+                    # Touch with no fill. Still run the expiry check for this
+                    # session, the same way an untouched limit does. An order
+                    # past its fill window expires; otherwise it stays working.
+                    # Mark the record settled either way so a later session is
+                    # not blocked, matching #408's per-record settlement.
+                    if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
+                        apply_expiry(book, order, day, stamp, window)
                     mark_record_settled_session(book, order_key, day)
                     continue
                 if fits != share_count(order):

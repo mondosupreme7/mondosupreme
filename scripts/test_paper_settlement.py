@@ -1710,6 +1710,105 @@ class SettlementReplayTest(unittest.TestCase):
         self.assertFalse(any(position.get("symbol") == "ZD" for position in updated["openPositions"]))
 
 
+class UnfundableTouchExpiryTest(unittest.TestCase):
+    DATES = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+
+    def unfundable_book(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-11-01"
+        book["rules"]["slippagePerSidePct"] = 0.05
+        book["balances"]["cash"] = 10
+        return book
+
+    def fundable_book(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-11-01"
+        book["rules"]["slippagePerSidePct"] = 0.05
+        return book
+
+    def touch_bars(self, days):
+        return {"ZD": {day: self.TOUCH for day in days}}
+
+    def latest(self, book):
+        return book["workingOrders"][-1]
+
+    def test_unfundable_touch_on_expiry_session_expires_the_order(self):
+        updated, applied = settle.settle_book(
+            self.unfundable_book(),
+            self.touch_bars(self.DATES),
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertEqual(latest["reason"], "Expired unfilled. Not a fill.")
+        self.assertNotIn("fillPrice", latest)
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["closedTrades"], [])
+        expiry = [event for event in updated["events"] if event["type"] == "expiry"]
+        self.assertEqual([event["session"] for event in expiry], ["2026-11-17"])
+        self.assertIn("Not a fill", expiry[0]["detail"])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        self.assertEqual(updated["balances"]["cashReserved"], 0)
+        self.assertTrue(settle.already_marked(updated, date(2026, 11, 17)))
+        self.assertIn("2026-11-17", updated["settledRecordSessions"]["order:paper-2026-11-10-ZD"])
+
+    def test_unfundable_touch_before_expiry_keeps_working_with_no_fill(self):
+        updated, applied = settle.settle_book(
+            self.unfundable_book(),
+            self.touch_bars(self.DATES[:2]),
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES[:2])
+        latest = self.latest(updated)
+        self.assertTrue(settle.is_working(latest))
+        self.assertEqual(latest["status"], "working")
+        self.assertNotIn("fillPrice", latest)
+        self.assertNotIn("expiry", types(updated))
+        self.assertNotIn("fill", types(updated))
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        self.assertEqual(updated["balances"]["cashReserved"], 233.25)
+        self.assertTrue(settle.already_marked(updated, date(2026, 11, 12)))
+        self.assertIn("2026-11-12", updated["settledRecordSessions"]["order:paper-2026-11-10-ZD"])
+
+    def test_fundable_touch_still_fills(self):
+        updated, applied = settle.settle_book(
+            self.fundable_book(),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "filled")
+        self.assertEqual(latest["fillPrice"], 46.65)
+        self.assertEqual(updated["openPositions"][0]["filledOn"], "2026-11-11")
+        self.assertNotIn("expiry", types(updated))
+        self.assertIn("fill", types(updated))
+
+    def test_replaying_unfundable_expiry_session_is_idempotent(self):
+        bars = self.touch_bars(self.DATES)
+        done, applied = settle.settle_book(
+            self.unfundable_book(),
+            bars,
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        self.assertEqual(self.latest(done)["status"], "expired")
+        again, replayed = settle.settle_book(done, bars, at("2026-11-17T17:30:00-05:00"))
+        self.assertEqual(replayed, [])
+        self.assertEqual(again["events"], done["events"])
+        self.assertEqual(again["workingOrders"], done["workingOrders"])
+        self.assertEqual(
+            again["settledRecordSessions"]["order:paper-2026-11-10-ZD"].count("2026-11-17"),
+            1,
+        )
+        expiry = [event for event in again["events"] if event["type"] == "expiry"]
+        self.assertEqual(len(expiry), 1)
+
+
 class SettledRecordPruneTest(unittest.TestCase):
     def book_with_marks(self, sessions):
         book = {"events": [], "settledRecordSessions": {"position:p1": list(sessions)}}
