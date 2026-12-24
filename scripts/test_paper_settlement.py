@@ -1920,10 +1920,6 @@ class PreCostCashCheckTest(unittest.TestCase):
 
     def test_negative_cash_guard_trips_and_does_not_persist(self):
         book = self.book_before_cost_start(cash=10)
-        with self.assertRaises(settle.SettlementError) as raised:
-            settle.write_balances(book, -22325, "2026-11-11T16:05:00-05:00", date(2026, 11, 11))
-        self.assertIn("negative cash", str(raised.exception))
-
         original_fit = settle.fit_shares_to_cash
 
         def skip_cash_check(shares, price_cents, rate, cash_cents):
@@ -1941,12 +1937,135 @@ class PreCostCashCheckTest(unittest.TestCase):
 
                 with self.assertRaises(settle.SettlementError) as path_raised:
                     settle.settle_path(path, at("2026-11-11T16:30:00-05:00"), fetch=bars)
-                self.assertIn("negative cash", str(path_raised.exception))
+                self.assertIn("fill that would push cash below", str(path_raised.exception))
                 self.assertEqual(path.read_text(encoding="utf-8"), before)
                 written = json.loads(before)
                 self.assertEqual(written["balances"]["cash"], 10)
         finally:
             settle.fit_shares_to_cash = original_fit
+
+
+class NegativeCashRecoveryTest(unittest.TestCase):
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+    QUIET = bar(47.00, 48.00, 46.80, 47.40)
+    STOP = bar(45.00, 45.50, 40.00, 41.00)
+
+    def negative_filled(self):
+        book = PaperSettlementTest().filled()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = -223.25
+        return book
+
+    def test_negative_ledger_can_still_settle_a_mark_and_a_stop_exit(self):
+        book = self.negative_filled()
+        marked, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-12": self.QUIET}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertTrue(settle.already_marked(marked, date(2026, 11, 12)))
+        self.assertEqual(marked["balances"]["cash"], -223.25)
+        self.assertEqual(marked["openPositions"][0]["mark"], 47.40)
+        self.assertEqual(marked["closedTrades"], [])
+
+        stopped, applied = settle.settle_book(
+            marked,
+            {"ZD": {"2026-11-13": self.STOP}},
+            at("2026-11-13T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-13"])
+        self.assertTrue(settle.already_marked(stopped, date(2026, 11, 13)))
+        self.assertEqual(stopped["openPositions"], [])
+        self.assertEqual(stopped["closedTrades"][0]["exitReason"], "stop")
+        self.assertEqual(stopped["closedTrades"][0]["exitPrice"], 42.75)
+        self.assertEqual(stopped["balances"]["cash"], round(-223.25 + 5 * 42.75, 2))
+
+    def test_negative_ledger_refuses_a_new_fill_that_lowers_cash(self):
+        book = self.negative_filled()
+        order = copy.deepcopy(load_book()["workingOrders"][0])
+        order.update({
+            "id": "w-ABC",
+            "symbol": "ABC",
+            "name": "ABC",
+            "status": "working",
+            "firstEligibleSession": "2026-11-12",
+        })
+        book["workingOrders"].append(order)
+        updated, applied = settle.settle_book(
+            book,
+            {
+                "ZD": {"2026-11-12": self.QUIET},
+                "ABC": {"2026-11-12": self.TOUCH},
+            },
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        held = next(row for row in updated["workingOrders"] if row.get("id") == "w-ABC")
+        self.assertTrue(settle.is_working(held))
+        self.assertNotIn("fillPrice", held)
+        self.assertFalse(any(event.get("type") == "fill" and event.get("orderId") == "w-ABC" for event in updated["events"]))
+        self.assertEqual(updated["balances"]["cash"], -223.25)
+        self.assertEqual(len(updated["openPositions"]), 1)
+
+        original_fit = settle.fit_shares_to_cash
+
+        def skip_cash_check(shares, price_cents, rate, cash_cents):
+            return int(shares)
+
+        settle.fit_shares_to_cash = skip_cash_check
+        try:
+            with self.assertRaises(settle.SettlementError) as raised:
+                settle.settle_book(
+                    book,
+                    {
+                        "ZD": {"2026-11-12": self.QUIET},
+                        "ABC": {"2026-11-12": self.TOUCH},
+                    },
+                    at("2026-11-12T16:30:00-05:00"),
+                )
+            self.assertIn("fill that would push cash below", str(raised.exception))
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+    def test_positive_ledger_fill_that_would_go_negative_is_still_refused(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = 10
+        original_fit = settle.fit_shares_to_cash
+        settle.fit_shares_to_cash = lambda shares, price_cents, rate, cash_cents: int(shares)
+        try:
+            with self.assertRaises(settle.SettlementError) as raised:
+                settle.settle_book(
+                    book,
+                    {"ZD": {"2026-11-11": self.TOUCH}},
+                    at("2026-11-11T16:30:00-05:00"),
+                )
+            self.assertIn("fill that would push cash below", str(raised.exception))
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+        held, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(held["workingOrders"][-1]))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+    def test_normal_books_are_unchanged(self):
+        filled, applied = settle.settle_book(
+            load_book(),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertEqual(filled["workingOrders"][-1]["status"], "filled")
+        self.assertEqual(filled["workingOrders"][-1]["fillPrice"], 46.65)
+        self.assertEqual(filled["balances"]["cash"], 766.75)
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
 
 
 class SettledRecordPruneTest(unittest.TestCase):
