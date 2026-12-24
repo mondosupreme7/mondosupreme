@@ -158,6 +158,21 @@ def main():
         for t in trades:
             lines.append(f"| {t['symbol']} | {t['side']} | {t['setup']} | {t['qty']} | {t['entry']:.2f} ({t['openedEt'][11:]}) | {t['exit']:.2f} ({t['exitEt'][11:]}) | {t['exitReason']} | {D.money(t['pnl'])} | {t['r']:+.2f} |")
         lines.append("")
+    try:
+        scripts = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "scripts"))
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import paper_guardrails as guard
+
+        loss_flag = guard.average_loss_flag(L.get("closedTrades") or [])
+        concentration = guard.concentration_check(L.get("openPositions") or [])
+        lines += ["## Review flags", "",
+                  "- " + loss_flag["detail"],
+                  "- " + concentration["detail"], ""]
+        if today.weekday() == 4:
+            lines += ["Friday concentration check: " + concentration["detail"], ""]
+    except Exception:
+        pass
     lines += ["## Process (graded separately from P&L)", "",
               f"**Process score: {score}/10** (10 minus 2 per violation). Checks: followed written triggers, "
               f"{D.pct_label(D.sizing_policy(L, today)['risk_pct'])} sizing, stops never widened and honored, "
@@ -256,6 +271,19 @@ def review_recorded(day_text):
         for t in trades:
             lines.append(f"| {t['symbol']} | {t['side']} | {t['setup']} | {t['qty']} | {t['entry']:.2f} ({t['openedEt'][11:]}) | {t['exit']:.2f} ({t['exitEt'][11:]}) | {t['exitReason']} | {D.money(t['pnl'])} | {t['r']:+.2f} |")
         lines.append("")
+    try:
+        scripts = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "scripts"))
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import paper_guardrails as guard
+
+        loss_flag = guard.average_loss_flag(L.get("closedTrades") or [])
+        concentration = guard.concentration_check(L.get("openPositions") or [])
+        lines += ["## Review flags", "",
+                  "- " + loss_flag["detail"],
+                  "- " + concentration["detail"], ""]
+    except Exception:
+        pass
     lines += ["## Process (graded separately from P&L)", "", f"**Process score: {score}/10**.", ""]
     lines += [f"- Violation: {x}" for x in viol] or ["- No violations."]
     os.makedirs(os.path.join(D.BOOK, "reviews"), exist_ok=True)

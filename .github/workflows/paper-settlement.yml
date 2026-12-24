@@ -113,8 +113,14 @@ jobs:
           if [ "$DATA_OUTCOME" = "failure" ]; then
             # Stale mark lives on stocks/paper/ledger.json. Do not add buys or the scorecard.
             git add stocks/paper/ledger.json stocks/config-drift.json stocks/config-drift.md
+            if [ -d paper-trading/logs ]; then
+              git add paper-trading/logs
+            fi
           else
             git add stocks/paper/ledger.json stocks/buys.json stocks/config-drift.json stocks/config-drift.md
+            if [ -d paper-trading/logs ]; then
+              git add paper-trading/logs
+            fi
             if [ -f stocks/scorecard.json ]; then
               git add stocks/scorecard.json
             fi
