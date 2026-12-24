@@ -1292,11 +1292,10 @@ class SettlementSourceFallbackTest(unittest.TestCase):
 
         self._saved = {
             name: os.environ.get(name)
-            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY", "APCA_API_BASE_URL")
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
         }
         os.environ["ALPACA_API_KEY_ID"] = KEY
         os.environ["ALPACA_API_SECRET_KEY"] = SECRET
-        os.environ.pop("APCA_API_BASE_URL", None)
         alpaca_data.reset()
         daily_bar_fill.reset_fill_state()
         settle.LAST_SOURCES = {}
@@ -1449,17 +1448,24 @@ class SettlementSourceFallbackTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         settlement = (root / ".github" / "workflows" / "paper-settlement.yml").read_text(encoding="utf-8")
         screener = (root / ".github" / "workflows" / "stock-screener.yml").read_text(encoding="utf-8")
-        for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY", "APCA_API_BASE_URL"):
+        for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"):
             line = name + ": ${{ secrets." + name + " }}"
             self.assertIn(line, screener)
             self.assertEqual(settlement.count(line), 1, name)
+        self.assertNotIn("APCA_API_BASE_URL", settlement)
         self.assertNotIn("ALPACA_API_KEY_ID", settlement.split("jobs:", 1)[1].split("steps:", 1)[0])
         settle_step = settlement.split("Settle the paper book", 1)[1].split("Write the daily paper scorecard", 1)[0]
         self.assertIn("ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}", settle_step)
+        self.assertIn("ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}", settle_step)
+        self.assertNotIn("APCA_API_BASE_URL", settle_step)
         self.assertNotIn("paper-api.alpaca.markets", settlement)
         client = (root / "scripts" / "alpaca_data.py").read_text(encoding="utf-8")
+        self.assertIn("https://data.alpaca.markets", client)
+        self.assertNotIn("APCA_API_BASE_URL", client)
         self.assertNotIn("paper-api.alpaca.markets", client)
         source = (root / "scripts" / "paper_settlement.py").read_text(encoding="utf-8")
+        self.assertIn("https://data.alpaca.markets", source)
+        self.assertNotIn("APCA_API_BASE_URL", source)
         self.assertNotIn("paper-api.alpaca.markets", source)
         self.assertNotIn("/v2/orders", source)
 
