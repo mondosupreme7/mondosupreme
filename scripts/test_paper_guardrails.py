@@ -300,7 +300,7 @@ class GuardrailTests(unittest.TestCase):
             scan.PICKS_PATH = picks
             os.environ["PAPER_DECISION_LOG_DIR"] = tmp
             try:
-                document = scan.record_picks([row], market, picked_on="2026-12-24")
+                document = scan.record_picks([row], market, picked_on="2026-12-24", spy_bars=[])
             finally:
                 scan.PICKS_PATH = previous
             self.assertEqual(document["picks"], [])
@@ -310,6 +310,48 @@ class GuardrailTests(unittest.TestCase):
             aaa = [item for item in rows if item.get("ticker") == "AAA"]
             self.assertTrue(aaa)
             self.assertEqual(aaa[-1]["decision"], "NO_TRADE")
+
+    def test_partial_today_spy_bar_is_excluded_from_ret21_and_ret63(self):
+        spy = daily_bars(start_price=400.0, days=80, drift=0.2)
+        now = datetime(2026, 12, 24, 11, 0, tzinfo=ET)
+        partial = {
+            "dt": datetime(2026, 12, 24, 11, 0, tzinfo=ET),
+            "t": int(datetime(2026, 12, 24, 11, 0, tzinfo=ET).timestamp()),
+            "time": int(datetime(2026, 12, 24, 11, 0, tzinfo=ET).timestamp()),
+            "o": 100.0, "h": 900.0, "l": 90.0, "c": 120.0,
+            "open": 100.0, "high": 900.0, "low": 90.0, "close": 120.0,
+        }
+        mixed = spy + [partial]
+        completed = guard.completed_daily_bars(mixed, now)
+        self.assertEqual(len(completed), len(spy))
+        with_partial = guard.indicators_from_bars(mixed)
+        without = guard.indicators_from_bars(completed)
+        self.assertNotEqual(with_partial["ret21"], without["ret21"])
+        self.assertNotEqual(with_partial["ret63"], without["ret63"])
+        self.assertEqual(without["ret21"], guard.indicators_from_bars(spy)["ret21"])
+        self.assertEqual(without["ret63"], guard.indicators_from_bars(spy)["ret63"])
+
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        row = {
+            "symbol": "AAA", "price": 50.0, "entryHigh": 49.0, "stop": 46.0, "target": 56.0,
+            "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
+            "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
+            "guardRet21": 0.01, "guardRet63": 0.02, "guardRsi": 40.0,
+        }
+        book = {"balances": {"equity": 1000.0, "cashAvailable": 1000.0}, "rules": {}, "openPositions": [], "workingOrders": []}
+        market = {"symbol": "SPY", "vsSma200": 2.0, "ret21": with_partial["ret21"], "ret63": with_partial["ret63"]}
+        verdict = scan.consider_swing_paper_order(row, book, market, spy_bars=mixed, now=now, log=False)
+        # The partial SPY print must not be the return the guardrail reads.
+        filtered = guard.indicators_from_bars(guard.completed_daily_bars(mixed, now))
+        self.assertEqual(filtered["ret21"], without["ret21"])
+        self.assertEqual(filtered["ret63"], without["ret63"])
+        self.assertIn(verdict["decision"], {"BUY", "NO_TRADE", "HOLD"})
 
     def test_spy_200_day_block_is_unchanged(self):
         verdict = self._ok(existing_block="existing swing gate: SPY is under its 200-day")

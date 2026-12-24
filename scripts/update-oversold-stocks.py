@@ -3142,9 +3142,11 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None,
     sized = settle.size_paper_order(equity, cash, entry, stop, rules=(book or {}).get("rules"))
     clock = now or eastern_now()
     indicators = guard.indicators_from_bars(guard.completed_daily_bars(bars, clock)) if bars else _swing_indicators(row or {})
+    # Relative strength uses completed SPY bars only. Market ret21/ret63 can
+    # still include today's partial bar, so they are not a fallback here.
     spy_ind = guard.indicators_from_bars(guard.completed_daily_bars(spy_bars, clock)) if spy_bars else {
-        "ret21": (market or {}).get("ret21"),
-        "ret63": (market or {}).get("ret63"),
+        "ret21": None,
+        "ret63": None,
     }
     open_positions = (book or {}).get("openPositions") or []
     working = [order for order in (book or {}).get("workingOrders") or [] if str(order.get("status") or "working") == "working"]
@@ -3189,7 +3191,7 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None,
     )
 
 
-def record_picks(rows, market=None, picked_on=None):
+def record_picks(rows, market=None, picked_on=None, spy_bars=None):
     """Append official setups. Names that failed the gates are not backfilled.
 
     A ticker that already has an open pick is not opened again. The rank stored
@@ -3198,6 +3200,8 @@ def record_picks(rows, market=None, picked_on=None):
     document = load_picks()
     open_symbols = {pick.get("symbol") for pick in document["picks"] if pick.get("status") == "open"}
     today = picked_on or eastern_now().date().isoformat()
+    if spy_bars is None:
+        spy_bars = load_spy_bars()
     context = dict(market or {})
     context["regime"] = regime_label(market)
     context["officialSlots"] = regime_slots(market)
@@ -3208,7 +3212,9 @@ def record_picks(rows, market=None, picked_on=None):
         symbol = row.get("symbol")
         if not symbol or symbol in open_symbols or symbol in EXCLUDE or not row.get("swingEligible"):
             continue
-        verdict = consider_swing_paper_order(row, book, market, log=True, now=eastern_now())
+        verdict = consider_swing_paper_order(
+            row, book, market, spy_bars=spy_bars, log=True, now=eastern_now(),
+        )
         if not verdict.get("_allowed"):
             # The logged decision is what happened: a rejected pick is not recorded.
             continue
@@ -3874,7 +3880,7 @@ def run_scan():
         low_price_thin_universe=thin_universe,
         scanned_at=scanned_at,
     )
-    record_picks(published, market)
+    record_picks(published, market, spy_bars=load_spy_bars())
     swing_count = sum(1 for row in published if row.get("swingEligible"))
     print(
         "Saved "
