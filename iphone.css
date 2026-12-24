@@ -3,3 +3,28 @@ body:not(.chat-page):not(.board-page):not(.fps-live) main.wrap {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+
+/* Accessibility and touch improvements */
+button, a, .home-brief-row, .home-row, .shell-tool, .studio-dock a, .studio-dock button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe area bottom for dock */
+body {
+  padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+}
