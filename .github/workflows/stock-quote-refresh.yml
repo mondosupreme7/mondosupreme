@@ -79,15 +79,7 @@ jobs:
           else
             git add stocks/oversold.json stocks/picks-history.json stocks/config-drift.json stocks/config-drift.md
           fi
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Quotes unchanged."
-            exit 0
-          fi
-          git commit -m "Refresh stock quotes"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          bash scripts/commit_and_push.sh "Refresh stock quotes" "Quotes unchanged."
 
       - name: Fail when the quote refresh published nothing new
         if: steps.refresh.outcome == 'failure'

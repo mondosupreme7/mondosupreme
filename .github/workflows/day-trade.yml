@@ -145,8 +145,9 @@ jobs:
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
           if [ "$DATA_OUTCOME" = "failure" ]; then
-            # Stale marks live on book.json and engine/ledger.json. Do not add the rest of the engine tree.
-            git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/config-drift.json stocks/config-drift.md
+            # Stale marks live on book.json, engine/ledger.json, and engine/ledger.md.
+            # Do not add the rest of the engine tree.
+            git add stocks/day-trade/book.json stocks/day-trade/engine/ledger.json stocks/day-trade/engine/ledger.md stocks/config-drift.json stocks/config-drift.md
           else
             git add stocks/day-trade/book.json stocks/day-trade/engine stocks/buys.json stocks/config-drift.json stocks/config-drift.md
             if [ -d stocks/day-trade/stocktwits ]; then
@@ -159,15 +160,7 @@ jobs:
               git add paper-trading/watchlists
             fi
           fi
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Day-trade book unchanged."
-            exit 0
-          fi
-          git commit -m "Update paper day-trade book [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          bash scripts/commit_and_push.sh "Update paper day-trade book [skip ci]" "Day-trade book unchanged."
 
       - name: Configure Pages
         if: steps.commit.outputs.changed == 'true'
