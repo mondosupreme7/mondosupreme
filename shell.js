@@ -1107,8 +1107,7 @@
     var brand = document.createElement('a');
     brand.className = 'studio-brand';
     brand.href = '/';
-    brand.setAttribute('aria-label', 'Mondosupreme');
-    brand.innerHTML = '<span class="studio-mark" aria-hidden="true">M</span><span class="studio-word" aria-hidden="true">Mondosupreme</span>';
+    brand.innerHTML = '<span class="studio-mark" aria-hidden="true">M</span><span class="studio-word">Mondosupreme</span>';
     var links = document.createElement('nav');
     links.className = 'studio-links';
     links.setAttribute('aria-label', 'Primary');
@@ -1133,7 +1132,6 @@
     start.setAttribute('aria-haspopup', 'true');
     start.setAttribute('aria-expanded', 'false');
     start.setAttribute('aria-controls', 'shellMenu');
-    start.setAttribute('aria-label', 'All Apps');
     start.innerHTML = lineSvg('apps', 'nav-ico') + '<span class="nav-label">All Apps</span><kbd>⌘K</kbd>';
     var menu = document.createElement('nav');
     menu.className = 'studio-drawer';
@@ -1179,7 +1177,6 @@
     if (!/^[A-Za-z][A-Za-z0-9_]{1,19}$/.test(cachedName)) cachedName = '';
     var initialLabel = cachedName || 'Sign In';
     var initialLetter = (initialLabel.replace(/[^A-Za-z0-9]/g, '').charAt(0) || 'S').toUpperCase();
-    ownerBtn.setAttribute('aria-label', cachedName ? cachedName : 'Sign in');
     ownerBtn.innerHTML = '<span class="nav-avatar" aria-hidden="true">' + initialLetter + '</span><span class="nav-label">' + initialLabel + '</span>';
     var muteBtn = document.createElement('button');
     muteBtn.type = 'button';
@@ -1351,7 +1348,7 @@
           chip.textContent = (letter || 'S').toUpperCase();
         }
       } else btn.textContent = label;
-      btn.setAttribute('aria-label', label === 'Sign In' ? 'Sign in' : label);
+      btn.removeAttribute('aria-label');
     }
     function paintOwner() {
       if (window.MONDO_MEMBER && typeof window.MONDO_MEMBER.ready === 'function' && !window.MONDO_MEMBER.ready()) {
