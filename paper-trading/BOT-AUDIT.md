@@ -118,7 +118,7 @@ Paper swing orders live on `stocks/paper/ledger.json` `workingOrders`. The live 
 - **Update / fill / expire.** `.github/workflows/paper-settlement.yml` runs `scripts/paper_settlement.py` after the close (Worker 4:35 p.m. ET, GitHub backup `45 21` UTC weekdays). `apply_session` fills when the session low is at or below the limit at `min(open, limit)`, or expires an untouched limit when the fill window ends. A fill or expiry appends a later record with the same id. Bars are Yahoo-first daily OHLC, with Alpaca SIP when Yahoo cannot supply the session.
 - **Cancel.** No code path cancels a swing working order.
 - **Stops / exits.** After a fill, the same session loop applies stop `min(open, stop)`, target `max(open, target)` (close-only target on a fill-from-above bar), stop-first if both hit, then the time stop at the close.
-- **Failure.** A bad or missing quote marks the ledger stale and leaves working orders unchanged. It does not exit a position.
+- **Failure.** A bad or missing quote holds that symbol, marks it and the book stale, and does not exit the position. A later settle with valid Yahoo or Alpaca SIP bars clears that symbol's stale flag. Book-level stale clears only when nothing remains stale.
 
 ## Code pointers
 

@@ -675,7 +675,11 @@ class PaperSettlementTest(unittest.TestCase):
             marked = json.loads(path.read_text(encoding="utf-8"))
             original = json.loads(before.decode("utf-8"))
             self.assertTrue(marked.get("stale"))
-            self.assertEqual(marked.get("workingOrders"), original.get("workingOrders"))
+            self.assertEqual(
+                [{key: value for key, value in order.items() if key not in {"stale", "staleReason", "staleAt"}}
+                 for order in marked.get("workingOrders") or []],
+                original.get("workingOrders"),
+            )
             self.assertEqual(marked.get("events"), original.get("events"))
             self.assertEqual(marked.get("balances"), original.get("balances"))
 
@@ -1430,13 +1434,21 @@ class SettlementSourceFallbackTest(unittest.TestCase):
             self.assertEqual(code, 1)
             marked = json.loads(path.read_text(encoding="utf-8"))
             self.assertTrue(marked.get("stale"))
-            self.assertEqual(marked.get("openPositions"), before.get("openPositions"))
+            self.assertEqual(
+                [{key: value for key, value in position.items() if key not in {"stale", "staleReason", "staleAt"}}
+                 for position in marked.get("openPositions") or []],
+                before.get("openPositions"),
+            )
             self.assertEqual(marked.get("closedTrades"), before.get("closedTrades"))
             self.assertEqual(
                 [event for event in marked.get("events") or [] if event.get("type") == "exit"],
                 [event for event in before.get("events") or [] if event.get("type") == "exit"],
             )
-            self.assertEqual(marked.get("workingOrders"), before.get("workingOrders"))
+            self.assertEqual(
+                [{key: value for key, value in order.items() if key not in {"stale", "staleReason", "staleAt"}}
+                 for order in marked.get("workingOrders") or []],
+                before.get("workingOrders"),
+            )
             output = buf.getvalue()
             self.assertIn("Ledger not written", output)
             self.assertNotIn(KEY, output)
@@ -1468,6 +1480,98 @@ class SettlementSourceFallbackTest(unittest.TestCase):
         self.assertNotIn("APCA_API_BASE_URL", source)
         self.assertNotIn("paper-api.alpaca.markets", source)
         self.assertNotIn("/v2/orders", source)
+
+
+class SettlementStaleClearTest(unittest.TestCase):
+    def stale_book(self, book):
+        book = copy.deepcopy(book)
+        book["stale"] = True
+        book["staleReason"] = "quote source failed (HTTP 503)"
+        book["staleAt"] = "2026-11-11T21:00:00Z"
+        for position in book.get("openPositions") or []:
+            position["stale"] = True
+            position["staleReason"] = book["staleReason"]
+        for order in book.get("workingOrders") or []:
+            if str(order.get("status") or "working") == "working":
+                order["stale"] = True
+                order["staleReason"] = book["staleReason"]
+        return book
+
+    def test_stale_then_good_settlement_clears(self):
+        book = self.stale_book(load_book())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+
+            def good(_symbols):
+                return {"ZD": {"2026-11-11": bar(48.20, 49.00, 46.10, 47.55)}}
+
+            code = settle.settle_path(path, at("2026-11-11T16:30:00-05:00"), fetch=good)
+            self.assertEqual(code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertFalse(written.get("stale"))
+            self.assertNotIn("staleReason", written)
+            self.assertNotIn("staleAt", written)
+            self.assertEqual(written["workingOrders"][-1]["status"], "filled")
+            self.assertFalse(written["workingOrders"][-1].get("stale"))
+            self.assertFalse(written["openPositions"][0].get("stale"))
+            self.assertNotIn("staleReason", written["openPositions"][0])
+
+    def test_stale_then_still_bad_stays_stale(self):
+        opened = PaperSettlementTest().filled()
+        book = self.stale_book(opened)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+            before = json.loads(path.read_text(encoding="utf-8"))
+            real_fetch = settle.fetch_yahoo
+
+            def boom(_symbols):
+                raise settle.SettlementError("quote source failed (HTTP 503)")
+
+            settle.fetch_yahoo = boom
+            try:
+                code = settle.main(["--ledger", str(path), "--now", "2026-11-12T16:30:00-05:00"])
+            finally:
+                settle.fetch_yahoo = real_fetch
+            self.assertEqual(code, 1)
+            marked = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(marked.get("stale"))
+            self.assertTrue(marked.get("staleReason"))
+            self.assertEqual(marked.get("openPositions")[0]["symbol"], "ZD")
+            self.assertTrue(marked["openPositions"][0].get("stale"))
+            self.assertEqual(marked.get("closedTrades"), before.get("closedTrades"))
+            self.assertEqual(
+                [event for event in marked.get("events") or [] if event.get("type") == "exit"],
+                [event for event in before.get("events") or [] if event.get("type") == "exit"],
+            )
+
+    def test_mixed_symbols_keep_book_level_stale(self):
+        opened = PaperSettlementTest().filled()
+        other = copy.deepcopy(opened["openPositions"][0])
+        other["id"] = "paper-test-XYZ"
+        other["symbol"] = "XYZ"
+        other["name"] = "XYZ"
+        opened["openPositions"].append(other)
+        book = self.stale_book(opened)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(book), encoding="utf-8")
+
+            def mixed(_symbols):
+                return {"ZD": {"2026-11-12": bar(47.00, 48.00, 46.80, 47.40)}}
+
+            code = settle.settle_path(path, at("2026-11-12T16:30:00-05:00"), fetch=mixed)
+            self.assertEqual(code, 1)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(written.get("stale"))
+            by_symbol = {position["symbol"]: position for position in written["openPositions"]}
+            self.assertIn("ZD", by_symbol)
+            self.assertIn("XYZ", by_symbol)
+            self.assertFalse(by_symbol["ZD"].get("stale"))
+            self.assertTrue(by_symbol["XYZ"].get("stale"))
+            self.assertEqual(written["closedTrades"], [])
+            self.assertEqual(by_symbol["XYZ"]["mark"], other["mark"])
 
 
 if __name__ == "__main__":
