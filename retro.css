@@ -181,6 +181,39 @@ html[data-theme="retro"] .quote-table .tick{color:#111827}
  html[data-theme="retro"] body.recipes-page .cuisine-group{padding-left:4px;padding-right:4px}
  html[data-theme="retro"] body.recipes-page .recipe-row-title{-webkit-line-clamp:unset;overflow:visible}
 }
+/* Retro contrast tokens. Body ink stays #111827; these restore the ticker
+   green and the light heading colors on the dark retro bars. */
+html[data-theme="retro"]{
+ --retro-ink:#111827;
+ --retro-ticker-ink:#86efac;
+ --retro-heading-on-navy:#ffffff;
+ --retro-heading-on-crt:#fde047;
+ --retro-live-bg:#9a3412;
+ --retro-live-ink:#ffffff;
+ --retro-phase-bg:#1e293b;
+ --retro-phase-ink:#f8fafc;
+}
+html[data-theme="retro"] .ticker,
+html[data-theme="retro"] .ticker p,
+html[data-theme="retro"] .ticker .ticker-track p{
+ color:var(--retro-ticker-ink);
+}
+html[data-theme="retro"] .win h2{
+ color:var(--retro-heading-on-navy) !important;
+}
+html[data-theme="retro"] .wx-screen h3,
+html[data-theme="retro"] .wx-screen .wx-sub,
+html[data-theme="retro"] .wx-star-top h2{
+ color:var(--retro-heading-on-crt) !important;
+}
+html[data-theme="retro"] .wx-live{
+ background:var(--retro-live-bg);
+ color:var(--retro-live-ink);
+}
+html[data-theme="retro"] .wx-phase{
+ background:var(--retro-phase-bg);
+ color:var(--retro-phase-ink);
+}
 @media print{
  .ticker,.era-top,.era-foot,.globe,.flame{display:none!important}
  body{background:#fff!important;color:#111827!important}
