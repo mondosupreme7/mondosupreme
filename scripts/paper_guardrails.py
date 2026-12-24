@@ -452,6 +452,65 @@ def wilder_atr(bars, length=14):
     return atr
 
 
+def _bar_session_date(bar):
+    stamp = _bar_time(bar)
+    if stamp is not None:
+        return stamp.astimezone(EASTERN).date()
+    if isinstance(bar, dict):
+        raw = bar.get("barDate") or bar.get("date")
+        if raw:
+            try:
+                return datetime.fromisoformat(str(raw)[:10]).date()
+            except ValueError:
+                return None
+    return None
+
+
+def session_close_reached(day, now=None):
+    """True when that NYSE session's cash close has already printed."""
+    moment = now or datetime.now(EASTERN)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=EASTERN)
+    moment = moment.astimezone(EASTERN)
+    if moment.date() > day:
+        return True
+    if moment.date() < day:
+        return False
+    close_minutes = 16 * 60
+    try:
+        import paper_settlement as settle
+
+        if day in settle.nyse_early_closes(day.year):
+            close_minutes = 13 * 60
+    except Exception:
+        pass
+    return (moment.hour * 60 + moment.minute) >= close_minutes
+
+
+def completed_daily_bars(bars, now=None):
+    """Drop a bar dated the current session until that session has closed.
+
+    Daily and weekly trend, ATR, and earnings returns must not read today's
+    partial bar.
+    """
+    moment = now or datetime.now(EASTERN)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=EASTERN)
+    moment = moment.astimezone(EASTERN)
+    kept = []
+    for bar in bars or []:
+        day = _bar_session_date(bar)
+        if day is None:
+            kept.append(bar)
+            continue
+        if day > moment.date():
+            continue
+        if day == moment.date() and not session_close_reached(day, moment):
+            continue
+        kept.append(bar)
+    return kept
+
+
 def weekly_closes(bars):
     """Last daily close of each ISO week, oldest first. Needs dated bars."""
     weeks = []
@@ -582,13 +641,58 @@ def parse_earn_day(value):
         return None
 
 
-def earnings_in_hold_window(earnings_date, session, hold_sessions):
+def _prior_session(session_day):
+    """Previous NYSE session, or the previous weekday if the calendar is unavailable."""
+    try:
+        import paper_settlement as settle
+
+        prior = settle.previous_nyse_session(session_day)
+        if prior is not None:
+            return prior
+    except Exception:
+        pass
+    prior = session_day - timedelta(days=1)
+    while prior.weekday() >= 5:
+        prior -= timedelta(days=1)
+    return prior
+
+
+def _earnings_after_close(timing):
+    if timing is None:
+        return None
+    text = str(timing).strip().lower()
+    if not text:
+        return None
+    if text in {"amc", "after close", "after-close", "after_close", "post", "postmarket", "after market close"}:
+        return True
+    if "after" in text and "close" in text:
+        return True
+    if text in {"bmo", "before open", "before-open", "before_open", "pre", "premarket"}:
+        return False
+    return None
+
+
+def earnings_in_hold_window(earnings_date, session, hold_sessions, timing=None, prior_session=None):
+    """True when earnings fall in the hold window, including the prior session's reaction day.
+
+    A report after the close on the prior session makes `session` the reaction day.
+    If the earnings data has no timing field, a report dated the prior session still blocks.
+    """
     day = parse_earn_day(earnings_date)
     start = parse_earn_day(session)
     if day is None or start is None:
         return False
     end = start + timedelta(days=max(1, int(hold_sessions or 1)) * 2)
-    return start <= day <= end
+    if start <= day <= end:
+        return True
+    prior = parse_earn_day(prior_session) if prior_session else _prior_session(start)
+    if prior is None or day != prior:
+        return False
+    after_close = _earnings_after_close(timing)
+    if after_close is False:
+        return False
+    # After-close, or no timing field: treat the prior session as blocking.
+    return True
 
 
 def earnings_date_from_row(row):
@@ -864,7 +968,11 @@ def evaluate_new_entry(
             return finish("NO_TRADE", "weekly and daily trends disagree: close vs 10-week average and vs 20-day average")
 
     earn = earnings_date
-    if earn in {"flagged", "recent"} or earnings_in_hold_window(earn, session or day, hold_sessions):
+    earn_timing = None
+    if isinstance(earnings_date, dict):
+        earn_timing = earnings_date.get("timing") or earnings_date.get("time")
+        earn = earnings_date.get("date") or earnings_date.get("earningsDate")
+    if earn in {"flagged", "recent"} or earnings_in_hold_window(earn, session or day, hold_sessions, timing=earn_timing):
         trails = trail_spy(indicators, spy_indicators)
         extra = ""
         if trails is True:

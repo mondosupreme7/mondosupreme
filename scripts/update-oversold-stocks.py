@@ -1196,6 +1196,20 @@ def analyze(symbol, bars, name, exchange):
         "barDate": trading_date(bars[last]["time"]) if bars[last].get("time") else None,
         "series": {"c": series_c, "u": series_u, "m": series_m, "l": series_l, "r": series_r},
     }
+    # Guardrail trend, ATR, and earnings returns use completed sessions only.
+    # Existing swing gates keep the bar set they already read.
+    import paper_guardrails as guard
+
+    completed = guard.completed_daily_bars(bars, eastern_now())
+    guard_ind = guard.indicators_from_bars(completed)
+    row["guardAtr"] = round_num(guard_ind.get("atr"), 2)
+    row["guardSma20"] = round_num(guard_ind.get("sma20"), 2)
+    row["guardSma10w"] = round_num(guard_ind.get("sma10w"), 2)
+    row["guardLast"] = round_num(guard_ind.get("last"), 2)
+    row["guardWeeklyLast"] = round_num(guard_ind.get("weekly_last"), 2)
+    row["guardRet21"] = round_num(guard_ind.get("ret21"), 4)
+    row["guardRet63"] = round_num(guard_ind.get("ret63"), 4)
+    row["guardRsi"] = round_num(guard_ind.get("rsi"), 1)
     finalize_swing(row)
     return row
 
@@ -3029,15 +3043,32 @@ def _swing_indicators(row):
     import paper_guardrails as guard
 
     indicators = guard.indicators_from_row(row)
-    if finite_number(row.get("atr")):
+    if finite_number(row.get("guardAtr")):
+        indicators["atr"] = float(row["guardAtr"])
+    elif finite_number(row.get("atr")):
         indicators["atr"] = float(row["atr"])
-    if finite_number(row.get("sma10w")):
+    if finite_number(row.get("guardSma20")):
+        indicators["sma20"] = float(row["guardSma20"])
+    if finite_number(row.get("guardSma10w")):
+        indicators["sma10w"] = float(row["guardSma10w"])
+    elif finite_number(row.get("sma10w")):
         indicators["sma10w"] = float(row["sma10w"])
+    if finite_number(row.get("guardLast")):
+        indicators["last"] = float(row["guardLast"])
+    if finite_number(row.get("guardWeeklyLast")):
+        indicators["weekly_last"] = float(row["guardWeeklyLast"])
+    elif indicators.get("sma10w") is not None:
         indicators["weekly_last"] = indicators.get("last")
-    if finite_number(row.get("ret21")):
+    if finite_number(row.get("guardRet21")):
+        indicators["ret21"] = float(row["guardRet21"])
+    elif finite_number(row.get("ret21")):
         indicators["ret21"] = float(row["ret21"])
-    if finite_number(row.get("ret63")):
+    if finite_number(row.get("guardRet63")):
+        indicators["ret63"] = float(row["guardRet63"])
+    elif finite_number(row.get("ret63")):
         indicators["ret63"] = float(row["ret63"])
+    if finite_number(row.get("guardRsi")):
+        indicators["rsi"] = float(row["guardRsi"])
     if finite_number(row.get("rsi")) and indicators.get("rsi") is None:
         # RSI on the row was computed from the same bars. Prefer the series recompute.
         pass
@@ -3093,42 +3124,10 @@ def _log_swing_evaluations(rows, market, today):
                 data_checks_passed=True, timestamp=stamp(now_utc()), day=today, entry_type="LIMIT",
             )
             continue
-        entry = row.get("entryHigh") or row.get("price")
-        stop = row.get("stop")
-        target = row.get("target")
-        thesis, invalidation = guard.thesis_and_invalidation(row.get("planStyle") or "swing limit", "long", stop, entry)
-        guard.evaluate_new_entry(
-            ticker=symbol,
-            side="long",
-            entry=entry,
-            stop=stop,
-            proposed_stop=stop,
-            target=target,
-            shares=1,
-            equity=1000.0,
-            open_count=0,
-            existing_max_open=3,
-            existing_risk_pct=0.005,
-            data_ok=True,
-            entry_type="LIMIT",
-            timestamp=stamp(now_utc()),
-            day=today,
-            thesis=thesis,
-            invalidation_price=invalidation,
-            setup="swing " + str(row.get("planStyle") or "limit"),
-            allowed_tickers=chosen,
-            long_only=True,
-            indicators=_swing_indicators(row),
-            spy_indicators=spy,
-            earnings_date=guard.earnings_date_from_row(row),
-            hold_sessions=8,
-            session=today,
-            require_indicators=True,
-            log=True,
-        )
+        # Official picks are evaluated in record_picks, which also decides recording.
 
 
-def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None):
+def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None, log=False, now=None):
     """Size and guard a new swing paper order. Does not write the ledger."""
     import paper_guardrails as guard
     import paper_settlement as settle
@@ -3141,10 +3140,13 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None)
     entry = (row or {}).get("entryHigh") or (row or {}).get("price")
     stop = (row or {}).get("stop")
     sized = settle.size_paper_order(equity, cash, entry, stop, rules=(book or {}).get("rules"))
-    indicators = guard.indicators_from_bars(bars) if bars else _swing_indicators(row or {})
-    spy_ind = guard.indicators_from_bars(spy_bars) if spy_bars else {
-        "ret21": (market or {}).get("ret21"),
-        "ret63": (market or {}).get("ret63"),
+    clock = now or eastern_now()
+    indicators = guard.indicators_from_bars(guard.completed_daily_bars(bars, clock)) if bars else _swing_indicators(row or {})
+    # Relative strength uses completed SPY bars only. Market ret21/ret63 can
+    # still include today's partial bar, so they are not a fallback here.
+    spy_ind = guard.indicators_from_bars(guard.completed_daily_bars(spy_bars, clock)) if spy_bars else {
+        "ret21": None,
+        "ret63": None,
     }
     open_positions = (book or {}).get("openPositions") or []
     working = [order for order in (book or {}).get("workingOrders") or [] if str(order.get("status") or "working") == "working"]
@@ -3182,11 +3184,14 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None)
         earnings_date=guard.earnings_date_from_row(row or {}),
         hold_sessions=8,
         require_indicators=True,
-        log=False,
+        log=log,
+        day=clock.date().isoformat() if hasattr(clock, "date") else str(clock)[:10],
+        session=clock.date().isoformat() if hasattr(clock, "date") else str(clock)[:10],
+        timestamp=stamp(now_utc()),
     )
 
 
-def record_picks(rows, market=None, picked_on=None):
+def record_picks(rows, market=None, picked_on=None, spy_bars=None):
     """Append official setups. Names that failed the gates are not backfilled.
 
     A ticker that already has an open pick is not opened again. The rank stored
@@ -3195,14 +3200,23 @@ def record_picks(rows, market=None, picked_on=None):
     document = load_picks()
     open_symbols = {pick.get("symbol") for pick in document["picks"] if pick.get("status") == "open"}
     today = picked_on or eastern_now().date().isoformat()
+    if spy_bars is None:
+        spy_bars = load_spy_bars()
     context = dict(market or {})
     context["regime"] = regime_label(market)
     context["officialSlots"] = regime_slots(market)
     added = 0
     _log_swing_evaluations(rows, market, today)
+    book = load_json(ROOT / "stocks" / "paper" / "ledger.json") or {}
     for rank, row in enumerate(official_picks(rows, market), start=1):
         symbol = row.get("symbol")
         if not symbol or symbol in open_symbols or symbol in EXCLUDE or not row.get("swingEligible"):
+            continue
+        verdict = consider_swing_paper_order(
+            row, book, market, spy_bars=spy_bars, log=True, now=eastern_now(),
+        )
+        if not verdict.get("_allowed"):
+            # The logged decision is what happened: a rejected pick is not recorded.
             continue
         signals = list(row.get("swingSignals") or [])
         confirming = [label for label in signals if label not in SWING_CONTEXT]
@@ -3866,7 +3880,7 @@ def run_scan():
         low_price_thin_universe=thin_universe,
         scanned_at=scanned_at,
     )
-    record_picks(published, market)
+    record_picks(published, market, spy_bars=load_spy_bars())
     swing_count = sum(1 for row in published if row.get("swingEligible"))
     print(
         "Saved "
