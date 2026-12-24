@@ -1623,8 +1623,6 @@ let brBg = null;
 let brPlaceW = 0;
 let brPlaceH = 0;
 let brCtx = null;
-let brBW = 0;
-let brBH = 0;
 for (let pi = 0; pi < BR_PART_CAP; pi++) {
   brParts.push({ alive: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, max: 1, size: 3, g: 240, color: '#fff' });
 }
@@ -1895,12 +1893,10 @@ function placeBreakerCanvas() {
   }
   if (!brCtx) brCtx = canvas.getContext('2d', { alpha: false, desynchronized: true });
   ctx = brCtx;
-  if (brBW !== bw || brBH !== bh) {
-    ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    brBW = bw;
-    brBH = bh;
-  }
+  // Width/height assignment resets the context. Another cart can change those
+  // dimensions, so reapply the scale even when the backing size is unchanged.
+  ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+  ctx.imageSmoothingEnabled = false;
   return ctx;
 }
 function drawBreakerBuffBar(x, y, w, h, remain, fill) {
