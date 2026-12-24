@@ -350,4 +350,5 @@ def clear_stale_fields(document):
     document.pop("stale", None)
     document.pop("staleReason", None)
     document.pop("staleAt", None)
+    document.pop("staleFill", None)
     return document
