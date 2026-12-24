@@ -77,7 +77,7 @@ Delisting or data end inside a hold: the position exits at its last available ad
 
 ## 9. Metrics reported per variant
 Formations; names per year; HH mean 12-month return; excess over SPY; excess over random control; control percentile; annual turnover; net excess at 0.05/0.10/0.15%; share of HH weight in the top-5 and top-10 market caps; results excluding the top-5 and top-10 caps; per-year excess.
-Cody's report metrics: total return, CAGR, max drawdown (month-end), win rate by name-hold, average win vs average loss, profit factor, trade count (name-holds), average hold (months), buy-and-hold SPY over the same span. Compounding across the dev formations.
+Report metrics: total return, CAGR, max drawdown (month-end), win rate by name-hold, average win vs average loss, profit factor, trade count (name-holds), average hold (months), buy-and-hold SPY over the same span. Compounding across the dev formations.
 
 ## 10. MDE (before results)
 For k annual holds, MDE of the annual information ratio (mean excess / SD of excess) at 5% two-sided, 80% power = (1.96 + 0.84) / sqrt(k) = 2.80 / sqrt(k). Also the MDE in annual excess return using an assumed 6%/yr tracking error vs SPY for a ~50-name large-cap portfolio (assumption, stated). If the dev MDE IR > 0.8, flag underpowered.

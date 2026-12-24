@@ -82,3 +82,4 @@ The losing streak is counted on monthly portfolio returns. Win rate, average win
 ## Files
 - scratch/extract.py, scratch/signals.py, scratch/mcap_build.py, scratch/returns.py, scratch/portfolio.py, scratch/metrics.py, scratch/extra.py
 - scratch/metrics.json holds all metrics. Large intermediates stay in scratch/.
+- Rules file note: line 80 was redacted after publication to remove the owner name ("Report metrics"); the rule content is unchanged. Current sha256 01716a7056e11e252512404a52c83f07378e5de2e8014e3068b445a9fe0e2156; original pre-registration sha256 e14be5c6110aae0f581a8a110bb93427533b0d89743f2f4fefc40d42c22d0fe3.
