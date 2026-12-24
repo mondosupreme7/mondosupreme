@@ -162352,6 +162352,6 @@
     }
   ],
   "stale": true,
-  "staleReason": "JONE barDate 2026-12-22 is older than expected session 2026-12-23",
-  "staleAt": "2026-12-24T01:14:01Z"
+  "staleReason": "LEN-B barDate 2026-12-22 is older than expected session 2026-12-23",
+  "staleAt": "2026-12-24T02:26:16Z"
 }
