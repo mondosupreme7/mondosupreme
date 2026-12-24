@@ -223,6 +223,19 @@
     PLACE = spot.name;
     return spot;
   }
+  function freshClock() {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'
+    }).format(new Date());
+  }
+  function setFresh(text, busy) {
+    var fresh = document.getElementById('skyFresh');
+    if (!fresh) return null;
+    if (busy) fresh.setAttribute('aria-busy', 'true');
+    else fresh.removeAttribute('aria-busy');
+    fresh.textContent = text;
+    return fresh;
+  }
   function load() {
     var spot = applyPlace();
     if (!spot) return Promise.reject(new Error('place'));
@@ -344,8 +357,7 @@
       if (sky.high && sky.highEl != null) bits.push('Highest ' + clock(sky.high) + ' · ' + Math.round(sky.highEl) + '°');
       passBox.textContent = bits.join(' · ');
     }
-    var fresh = document.getElementById('skyFresh');
-    if (fresh) fresh.removeAttribute('aria-busy');
+    setFresh('Updated ' + freshClock(), false);
   }
   function boot() {
     if (!document.getElementById('skyTitle')) return;
@@ -356,21 +368,16 @@
     if (kicker) kicker.textContent = spot ? 'Tonight over ' + spot.name : "Tonight's sky";
     if (!spot) {
       var whyMissing = document.getElementById('skyWhy');
-      var freshMissing = document.getElementById('skyFresh');
       if (whyMissing) whyMissing.textContent = 'Set your location on the home screen to see tonight’s sky.';
-      if (freshMissing) {
-        freshMissing.removeAttribute('aria-busy');
-        freshMissing.textContent = '';
-      }
+      setFresh('Set your location on the home screen.', false);
       return;
     }
+    setFresh('Loading the night…', true);
     load().then(paint).catch(function () {
       var why = document.getElementById('skyWhy');
-      var fresh = document.getElementById('skyFresh');
       if (why) why.textContent = 'The sky did not load.';
+      var fresh = setFresh('The sky did not load.', false);
       if (fresh) {
-        fresh.removeAttribute('aria-busy');
-        fresh.textContent = '';
         var retry = document.createElement('button');
         retry.type = 'button';
         retry.className = 'btn';
