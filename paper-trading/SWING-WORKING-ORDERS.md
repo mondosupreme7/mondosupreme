@@ -17,7 +17,7 @@ The public page reads the ledger and does not write it (`stocks/paper/paper.js` 
 | Apply stops / targets / time stop | `apply_session` → `exit_fill` / `record_exit` | Same settlement job | No. Removes the open position and appends a closed trade |
 | Mark stale on quote failure | `data_freshness.mark_stale` lines 322–344, called from `paper_settlement.main` lines 1778–1785 | Same settlement job, failure path | No. Sets `stale`, `staleReason`, `staleAt`. Leaves orders, positions, events, and balances as they were |
 | Config drift | `scripts/config_drift.py` lines 4–5, 217–231 | Settlement `main` lines 1786–1791 | No. Writes `stocks/config-drift.json` and `.md` |
-| Cancel | No writer sets `canceled` or `cancelled` | None | No |
+| Cancel | `cancel_working_order` in `scripts/paper_settlement.py`, CLI `scripts/cancel_working_order.py` | Manual. Dry-run writes nothing | Yes. Appends a later `status: canceled` record with the same id |
 
 `latest_orders` (`paper_settlement.py` lines 579–584) keeps the last record for each id. `working_orders` (lines 587–588) then keeps records that `is_working` (lines 570–576) still treats as live: no `fillPrice` / `filledAt` / `filled`, and status not in `TERMINAL` (line 169: `filled`, `partial`, `canceled`, `cancelled`, `expired`, `rejected`, `closed`).
 
@@ -70,7 +70,7 @@ The ZD order’s first eligible session was 2026-11-11. Sessions 11-11, 11-12, 1
 
 ## Cancel
 
-No code path cancels a swing working order. `canceled` / `cancelled` appear only in `TERMINAL` and in `buys_feed.NOT_FILL` (`scripts/buys_feed.py` lines 27–29). A human would have to edit the ledger.
+`cancel_working_order` appends a `status: canceled` copy of the latest working record, with `canceledAt`, `cancelReason`, and `cancelSession`. It refuses an unknown id and a latest record that is already filled, expired, or canceled. Settlement, the screener slot count, `paper.js`, and freshness read that latest record and treat canceled as terminal, so the order does not fill and its reserved cash is released. The CLI is `python3 scripts/cancel_working_order.py <order_id> --reason "..." [--dry-run]`. Dry-run writes nothing. This does not create orders.
 
 ## Stops and exits
 

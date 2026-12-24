@@ -54,8 +54,10 @@ Orders
     Existing working buy limits only. This does not create orders and does not
     change the recorded share count, limit, stop, target, or reserved cash on
     the original record. Any other working order fails the run without writing.
-    The original order record stays. A fill or an expiry appends a later
-    record with the same id.
+    The original order record stays. A fill, an expiry, or a cancel appends a
+    later record with the same id. Settlement itself does not cancel. A
+    canceled latest record is terminal: it is not filled, and its reserved
+    cash is released.
     Do not fill before firstEligibleSession. Do not fill on the signal close.
     A working limit is not a fill.
     Fill when that session's low is at or below the limit. The fill price is
@@ -1041,6 +1043,67 @@ def apply_expiry(book, order, day, stamp, window):
             + ". Not a fill."
         ),
     })
+
+
+class CancelError(SettlementError):
+    """The order cannot be canceled. The ledger stays as it was."""
+
+
+def cancel_working_order(book, order_id, reason, now=None):
+    """Append a canceled copy of the latest working record.
+
+    Refuses when the id is unknown or the latest record is not working.
+    The earlier record stays. Reserved cash and open risk are recomputed
+    from the latest records. This does not create an order.
+    """
+    reason = str(reason or "").strip()
+    if not reason:
+        raise CancelError("cancel reason is required")
+    order_id = str(order_id or "").strip()
+    if not order_id:
+        raise CancelError("unknown order id")
+    latest = None
+    for order in latest_orders(book):
+        if order.get("id") == order_id:
+            latest = order
+            break
+    if latest is None:
+        raise CancelError("unknown order id " + order_id)
+    if not is_working(latest):
+        status = str(latest.get("status") or "working")
+        raise CancelError("order " + order_id + " is not working (" + status + ")")
+    moment = as_eastern(now) if now is not None else eastern_now()
+    stamp = moment.isoformat(timespec="seconds")
+    session = moment.date().isoformat()
+    record = copy.deepcopy(latest)
+    record["status"] = "canceled"
+    record["at"] = stamp
+    record["canceledAt"] = stamp
+    record["cancelReason"] = reason
+    record["cancelSession"] = session
+    record["note"] = "Canceled on " + session + ". Not a fill."
+    book.setdefault("workingOrders", []).append(record)
+    cash = cash_on_hand(book)
+    reserved = reserved_cents(book)
+    balances = book.setdefault("balances", {})
+    balances["cashReserved"] = from_cents(reserved)
+    balances["cashAvailable"] = from_cents(cash - reserved)
+    balances["openRiskUsd"] = from_cents(risk_cents(book))
+    append_event(book, {
+        "at": stamp,
+        "session": session,
+        "type": "cancel",
+        "symbol": record.get("symbol"),
+        "orderId": order_id,
+        "detail": (
+            "Canceled buy limit "
+            + str(record.get("symbol") or order_id)
+            + ". "
+            + reason
+            + " Not a fill. Reserved cash released."
+        ),
+    })
+    return record
 
 
 SCORE_FLOOR = Decimal("36")

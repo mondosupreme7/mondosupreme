@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Cancel path for swing working orders. No network."""
+
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ.setdefault(
+    "BUYS_FEED_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-cancel-working-order-buys.json"),
+)
+
+import paper_settlement as settle
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "cancel_working_order.py"
+ORDER_ID = "paper-test-ZD"
+NOW = datetime.fromisoformat("2026-11-11T12:00:00-05:00")
+TOUCH = {"open": 48.20, "high": 49.00, "low": 46.10, "close": 47.55}
+
+
+def at(text):
+    return datetime.fromisoformat(text)
+
+
+def book():
+    return {
+        "account": {"startingCash": 1000, "openedOn": "2026-11-09", "goalEquity": 1000000},
+        "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
+        "balances": {
+            "cash": 1000,
+            "cashReserved": 233.25,
+            "cashAvailable": 766.75,
+            "openRiskUsd": 19.5,
+        },
+        "workingOrders": [{
+            "id": ORDER_ID,
+            "status": "working",
+            "side": "buy",
+            "symbol": "ZD",
+            "name": "ZD Corp",
+            "orderType": "limit",
+            "limitPrice": 46.65,
+            "stop": 42.75,
+            "target": 55.81,
+            "shares": 5,
+            "reservedCash": 233.25,
+            "riskUsdAtLimit": 19.5,
+            "firstEligibleSession": "2026-11-11",
+            "fillWindowTradingDays": 5,
+            "timeStopTradingDaysAfterFill": 8,
+        }],
+        "openPositions": [],
+        "closedTrades": [],
+        "events": [{
+            "at": "2026-11-10T16:05:00-05:00",
+            "session": "2026-11-10",
+            "type": "mark",
+            "detail": "Marked 2026-11-10.",
+        }],
+    }
+
+
+def load_scan():
+    spec = importlib.util.spec_from_file_location(
+        "update_oversold_stocks", ROOT / "scripts" / "update-oversold-stocks.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class CancelWorkingOrderTest(unittest.TestCase):
+    def test_cancel_working_keeps_both_records_and_latest_is_canceled(self):
+        original = book()
+        record = settle.cancel_working_order(original, ORDER_ID, "Director cancel", now=NOW)
+        self.assertEqual(original["workingOrders"][0]["status"], "working")
+        self.assertEqual(len(original["workingOrders"]), 2)
+        latest = settle.latest_orders(original)[0]
+        self.assertEqual(latest["status"], "canceled")
+        self.assertEqual(latest["canceledAt"], "2026-11-11T12:00:00-05:00")
+        self.assertEqual(latest["cancelReason"], "Director cancel")
+        self.assertEqual(latest["cancelSession"], "2026-11-11")
+        self.assertEqual(record["status"], "canceled")
+        self.assertEqual(settle.working_orders(original), [])
+        self.assertEqual(original["events"][-1]["type"], "cancel")
+
+    def test_cancel_after_filled_expired_or_canceled_is_refused(self):
+        filled, _applied = settle.settle_book(
+            book(), {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
+        )
+        with self.assertRaises(settle.CancelError):
+            settle.cancel_working_order(filled, ORDER_ID, "too late", now=NOW)
+        self.assertEqual(settle.latest_orders(filled)[0]["status"], "filled")
+
+        dates = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+        quiet = {"open": 50, "high": 51, "low": 49, "close": 50}
+        expired, _applied = settle.settle_book(
+            book(),
+            {"ZD": {day: quiet for day in dates}},
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        with self.assertRaises(settle.CancelError):
+            settle.cancel_working_order(expired, ORDER_ID, "too late", now=NOW)
+        self.assertEqual(settle.latest_orders(expired)[0]["status"], "expired")
+
+        canceled = book()
+        settle.cancel_working_order(canceled, ORDER_ID, "first", now=NOW)
+        with self.assertRaises(settle.CancelError):
+            settle.cancel_working_order(canceled, ORDER_ID, "second", now=NOW)
+        self.assertEqual(
+            [row["status"] for row in canceled["workingOrders"] if row.get("id") == ORDER_ID],
+            ["working", "canceled"],
+        )
+
+    def test_unknown_id_is_refused(self):
+        original = book()
+        with self.assertRaises(settle.CancelError):
+            settle.cancel_working_order(original, "missing-id", "no such order", now=NOW)
+        self.assertEqual(len(original["workingOrders"]), 1)
+        self.assertEqual(original["workingOrders"][0]["status"], "working")
+
+    def test_canceled_order_does_not_fill_when_the_limit_is_touched(self):
+        canceled = book()
+        settle.cancel_working_order(canceled, ORDER_ID, "pulled", now=NOW)
+        settled, applied = settle.settle_book(
+            canceled, {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertEqual(settle.latest_orders(settled)[0]["status"], "canceled")
+        self.assertEqual(settled["openPositions"], [])
+        self.assertNotIn("fill", [event["type"] for event in settled["events"]])
+        self.assertEqual(
+            [row["status"] for row in settled["workingOrders"] if row.get("id") == ORDER_ID],
+            ["working", "canceled"],
+        )
+
+    def test_reserved_cash_is_released(self):
+        canceled = book()
+        settle.cancel_working_order(canceled, ORDER_ID, "pulled", now=NOW)
+        self.assertEqual(canceled["balances"]["cash"], 1000)
+        self.assertEqual(canceled["balances"]["cashReserved"], 0)
+        self.assertEqual(canceled["balances"]["cashAvailable"], 1000)
+        self.assertEqual(canceled["balances"]["openRiskUsd"], 0)
+        self.assertEqual(canceled["workingOrders"][0]["reservedCash"], 233.25)
+
+    def test_screener_count_drops(self):
+        scan = load_scan()
+        live = book()
+        self.assertEqual(len(scan.swing_working_orders(live)), 1)
+        settle.cancel_working_order(live, ORDER_ID, "pulled", now=NOW)
+        self.assertEqual(len(scan.swing_working_orders(live)), 0)
+
+    def test_replay_is_idempotent_with_no_duplicate_cancel_records(self):
+        canceled = book()
+        settle.cancel_working_order(canceled, ORDER_ID, "pulled", now=NOW)
+        settled, _applied = settle.settle_book(
+            canceled, {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
+        )
+        again, replayed = settle.settle_book(
+            settled, {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T17:30:00-05:00")
+        )
+        self.assertEqual(replayed, [])
+        self.assertEqual(
+            [row["status"] for row in again["workingOrders"] if row.get("id") == ORDER_ID],
+            ["working", "canceled"],
+        )
+        self.assertEqual(len([event for event in again["events"] if event.get("type") == "cancel"]), 1)
+        with self.assertRaises(settle.CancelError):
+            settle.cancel_working_order(again, ORDER_ID, "again", now=NOW)
+        self.assertEqual(
+            len([row for row in again["workingOrders"] if row.get("status") == "canceled"]),
+            1,
+        )
+
+    def test_dry_run_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(json.dumps(book(), indent=2) + "\n", encoding="utf-8")
+            before = path.read_text(encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPT),
+                    ORDER_ID,
+                    "--reason",
+                    "preview",
+                    "--dry-run",
+                    "--ledger",
+                    str(path),
+                    "--now",
+                    "2026-11-11T12:00:00-05:00",
+                ],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('"status": "canceled"', result.stdout)
+            self.assertIn("Dry run. Ledger not written.", result.stdout)
+            self.assertEqual(path.read_text(encoding="utf-8"), before)
+
+    def test_negative_cash_guard_and_expiry_are_unchanged(self):
+        poor = book()
+        poor["rules"]["costEffectiveFrom"] = "2026-12-14"
+        poor["balances"]["cash"] = 10
+        held, applied = settle.settle_book(
+            poor, {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+        dates = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+        expired, applied = settle.settle_book(
+            poor,
+            {"ZD": {day: TOUCH for day in dates}},
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, dates)
+        latest = settle.latest_orders(expired)[0]
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertEqual(expired["balances"]["cash"], 10)
+
+
+if __name__ == "__main__":
+    unittest.main()
