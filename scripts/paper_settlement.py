@@ -18,9 +18,11 @@ the existing Yahoo 1-minute aggregate. The settlement log records `yahoo` or
 `alpaca_sip_fallback` per symbol. Market-data keys only. The paper trading
 host is not called and no order is sent. If Alpaca also fails, the run holds,
 marks the ledger stale, and does not exit a position on a bad price.
-A session stays due until every in-play symbol has settled it. A good
-symbol is applied once per session. A later good settle clears that
-symbol's stale flag. Book-level stale stays set while any symbol is stale.
+A session stays due until every in-play order and position has settled
+it. Settlement is tracked by order id and position id, so one record
+cannot skip another. A good record is applied once per session. A later
+good settle clears that symbol's stale flag. Book-level stale stays set
+while any symbol is stale.
 
 Sessions
     America/New_York. A session is a weekday that is not an NYSE full-day
@@ -622,36 +624,42 @@ def symbols_in_play(book):
     return symbols
 
 
-def symbols_for_session(book, day):
-    """Symbols that must settle this session before the book-wide mark is written."""
-    symbols = []
+def order_record_key(order):
+    return "order:" + str(order.get("id") or "")
+
+
+def position_record_key(position):
+    return "position:" + str(position.get("id") or "")
+
+
+def records_for_session(book, day):
+    """Order and position records that must settle before the book-wide mark."""
+    keys = []
     for order in working_orders(book):
-        symbol = order.get("symbol")
-        if not symbol or day < parse_day(order["firstEligibleSession"]):
+        if day < parse_day(order["firstEligibleSession"]):
             continue
-        if symbol not in symbols:
-            symbols.append(symbol)
+        keys.append(order_record_key(order))
     for position in book.get("openPositions") or []:
-        if isinstance(position, dict) and position.get("symbol") and position["symbol"] not in symbols:
-            symbols.append(position["symbol"])
-    return symbols
+        if isinstance(position, dict):
+            keys.append(position_record_key(position))
+    return keys
 
 
-def symbol_settled_session(book, symbol, day):
-    rows = ((book or {}).get("settledSymbolSessions") or {}).get(symbol) or []
+def record_settled_session(book, record_key, day):
+    rows = ((book or {}).get("settledRecordSessions") or {}).get(record_key) or []
     return day.isoformat() in rows
 
 
-def mark_symbol_settled_session(book, symbol, day):
-    mapping = book.setdefault("settledSymbolSessions", {})
-    rows = mapping.setdefault(symbol, [])
+def mark_record_settled_session(book, record_key, day):
+    mapping = book.setdefault("settledRecordSessions", {})
+    rows = mapping.setdefault(record_key, [])
     token = day.isoformat()
     if token not in rows:
         rows.append(token)
 
 
-def session_symbols_complete(book, day, needed):
-    return all(symbol_settled_session(book, symbol, day) for symbol in needed)
+def session_records_complete(book, day):
+    return all(record_settled_session(book, key, day) for key in records_for_session(book, day))
 
 
 def _symbol_records(book, symbol):
@@ -765,8 +773,8 @@ def already_marked(book, day):
     """True only when the book-wide session mark exists.
 
     A mixed run does not write that mark, so the session stays due and
-    unsettled symbols are replayed. Per-symbol settlement is tracked in
-    settledSymbolSessions so a good symbol is not applied twice.
+    unsettled records are replayed. Per-record settlement is tracked in
+    settledRecordSessions so a good order or position is not applied twice.
     """
     token = day.isoformat()
     for event in book.get("events") or []:
@@ -1395,14 +1403,14 @@ def apply_session(book, day, bars):
         return
     stamp = session_stamp(day)
     cash = cash_on_hand(book)
-    needed = symbols_for_session(book, day)
     filled_from_above = {}
     for order in list(working_orders(book)):
         require_buy_limit(order)
         if day < parse_day(order["firstEligibleSession"]):
             continue
         symbol = order["symbol"]
-        if symbol_settled_session(book, symbol, day):
+        order_key = order_record_key(order)
+        if record_settled_session(book, order_key, day):
             continue
         if symbol not in (bars or {}):
             continue  # hold: this symbol has no valid settlement bar
@@ -1416,7 +1424,10 @@ def apply_session(book, day, bars):
             if rate:
                 fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
                 if fits < 1:
-                    continue  # one share plus its cost is more than cash: no fill this session
+                    # Touch with no fill: this order is done for the session.
+                    # Leaving it unsettled would block every later session.
+                    mark_record_settled_session(book, order_key, day)
+                    continue
                 if fits != share_count(order):
                     fill_order = dict(order, shares=fits, costTrimmedFromShares=share_count(order))
             equity_before = cash + market_cents(book)
@@ -1434,15 +1445,17 @@ def apply_session(book, day, bars):
                 if filled.get("id") == order.get("id"):
                     filled["bookPctAtEntry"] = position["bookPctAtEntry"]
             filled_from_above[position["id"]] = bar["open"] > limit
+            mark_record_settled_session(book, order_key, day)
         elif session_count(parse_day(order["firstEligibleSession"]), day) >= window:
             apply_expiry(book, order, day, stamp, window)
-            mark_symbol_settled_session(book, symbol, day)
+            mark_record_settled_session(book, order_key, day)
         else:
-            mark_symbol_settled_session(book, symbol, day)
+            mark_record_settled_session(book, order_key, day)
     for position in list(book.get("openPositions") or []):
         require_long(position)
         symbol = position["symbol"]
-        if symbol_settled_session(book, symbol, day):
+        position_key = position_record_key(position)
+        if record_settled_session(book, position_key, day):
             continue
         if symbol not in (bars or {}):
             continue  # hold: never exit on a missing or bad price
@@ -1454,11 +1467,11 @@ def apply_session(book, day, bars):
             reason, price = "time", bar["close"]
         if reason is None:
             mark_position(position, bar["close"], stamp)
-            mark_symbol_settled_session(book, symbol, day)
+            mark_record_settled_session(book, position_key, day)
             continue
         cash = record_exit(book, position, day, stamp, reason, price, bar, from_above, cash)
-        mark_symbol_settled_session(book, symbol, day)
-    complete = session_symbols_complete(book, day, needed)
+        mark_record_settled_session(book, position_key, day)
+    complete = session_records_complete(book, day)
     write_balances(book, cash, stamp, day, write_mark=complete)
 
 

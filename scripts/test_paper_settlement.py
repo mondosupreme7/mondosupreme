@@ -1636,11 +1636,78 @@ class SettlementReplayTest(unittest.TestCase):
             self.assertEqual(len(marks), 1)
             zd = next(position for position in written["openPositions"] if position["symbol"] == "ZD")
             self.assertEqual(zd["mark"], 47.40)
-            self.assertEqual(written["settledSymbolSessions"]["ZD"].count("2026-11-12"), 1)
+            zd_id = next(position["id"] for position in written["openPositions"] if position["symbol"] == "ZD")
+            self.assertEqual(written["settledRecordSessions"]["position:" + zd_id].count("2026-11-12"), 1)
             self.assertEqual(
                 len([event for event in written["events"] if event.get("type") == "exit"]),
                 0,
             )
+
+    def test_same_symbol_working_order_does_not_skip_position_stop(self):
+        book = PaperSettlementTest().filled()
+        order = copy.deepcopy(load_book()["workingOrders"][0])
+        order.update({
+            "id": "w2-ZD",
+            "status": "working",
+            "firstEligibleSession": "2026-11-12",
+            "limitPrice": 30.0,
+            "stop": 28.0,
+        })
+        book["workingOrders"].append(order)
+        updated, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-12": bar(45.00, 45.50, 42.00, 43.00)}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertTrue(settle.already_marked(updated, date(2026, 11, 12)))
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["closedTrades"][0]["exitReason"], "stop")
+        self.assertEqual(updated["closedTrades"][0]["symbol"], "ZD")
+        held = next(row for row in updated["workingOrders"] if row.get("id") == "w2-ZD")
+        self.assertEqual(held["status"], "working")
+
+    def test_two_positions_same_symbol_both_stop(self):
+        book = PaperSettlementTest().filled()
+        other = copy.deepcopy(book["openPositions"][0])
+        other["id"] = "p2"
+        book["openPositions"].append(other)
+        updated, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-12": bar(45.00, 45.50, 42.00, 43.00)}},
+            at("2026-11-12T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(len(updated["closedTrades"]), 2)
+        self.assertEqual({trade["exitReason"] for trade in updated["closedTrades"]}, {"stop"})
+
+    def test_unfundable_limit_touch_does_not_block_later_stop(self):
+        book = PaperSettlementTest().filled()
+        book["rules"]["costEffectiveFrom"] = "2026-11-01"
+        book["rules"]["slippagePerSidePct"] = 0.05
+        book["balances"]["cash"] = 10
+        order = copy.deepcopy(load_book()["workingOrders"][0])
+        order.update({
+            "id": "w-ABC",
+            "symbol": "ABC",
+            "name": "ABC",
+            "status": "working",
+            "firstEligibleSession": "2026-11-12",
+        })
+        book["workingOrders"].append(order)
+        days = ["2026-11-12", "2026-11-13", "2026-11-16"]
+        bars = {
+            "ZD": {day: bar(47.00, 48.00, 46.80, 47.40) for day in days},
+            "ABC": {day: bar(47.00, 48.00, 46.00, 47.40) for day in days},
+        }
+        bars["ZD"]["2026-11-13"] = bar(45.00, 45.50, 40.00, 41.00)
+        updated, applied = settle.settle_book(book, bars, at("2026-11-16T16:30:00-05:00"))
+        self.assertEqual(applied, days)
+        trade = next(row for row in updated["closedTrades"] if row.get("symbol") == "ZD")
+        self.assertEqual(trade["exitReason"], "stop")
+        self.assertEqual(trade.get("exitedOn") or str(trade.get("exitAt") or "")[:10], "2026-11-13")
+        self.assertFalse(any(position.get("symbol") == "ZD" for position in updated["openPositions"]))
 
 
 if __name__ == "__main__":
