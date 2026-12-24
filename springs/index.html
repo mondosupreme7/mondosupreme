@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/shell.css?v=31">
 <link rel="stylesheet" href="/readable.css?v=28">
 <link rel="stylesheet" href="/iphone.css?v=2">
-<link rel="stylesheet" href="springs.css?v=2">
+<link rel="stylesheet" href="springs.css?v=3">
 </head>
 <body class="springs-page">
 <header class="site-header"><div class="wrap hdr">
@@ -54,13 +54,13 @@
 <main class="wrap">
  <header class="springs-hero">
   <h1>Florida springs</h1>
-  <p class="springs-lead">Every spring in the Florida Geological Survey list, with county, magnitude, and a map. Park notes appear only for a few well-known springs.</p>
+  <p class="springs-lead">Every spring in the Florida Geological Survey list, with county, magnitude, and a map. Swimming notes, visitor summaries, and extra sources appear for 34 researched springs.</p>
  </header>
 
  <section class="springs-map" aria-labelledby="mapTitle">
   <h2 id="mapTitle">Map</h2>
   <div id="map" role="region" aria-label="Map of Florida springs"></div>
-  <p class="springs-hint">Tap a cluster to zoom, or tap a spring for its details.</p>
+  <p class="springs-hint">Tap a cluster to zoom, or tap a spring for its details. On a touch screen, one finger scrolls the page. Use two fingers to move the map.</p>
  </section>
 
  <form id="springFilters" class="springs-filters" aria-labelledby="filterTitle">
@@ -74,16 +74,35 @@
   <label>Magnitude
    <select id="magnitude" name="magnitude"><option value="">All magnitudes</option></select>
   </label>
+  <div class="springs-magnitude" id="magnitudeExplainer">
+   <p id="magnitudeExplainerText">Magnitude is the average flow of a spring.</p>
+   <p class="springs-cite-row" id="magnitudeExplainerCite"></p>
+  </div>
   <label class="springs-check">
    <input id="publicAccess" type="checkbox" name="publicAccess">
    <span>In a state park / public access</span>
   </label>
   <p class="springs-note">Limited to known springs with a cited park page.</p>
-  <label class="springs-check">
-   <input id="swimming" type="checkbox" name="swimming">
-   <span>Swimming allowed</span>
-  </label>
-  <p class="springs-note">Limited to known springs with a cited park page.</p>
+  <fieldset class="springs-swim-filter">
+   <legend>Swimming</legend>
+   <label class="springs-check">
+    <input type="checkbox" name="swim" value="Yes">
+    <span>Yes</span>
+   </label>
+   <label class="springs-check">
+    <input type="checkbox" name="swim" value="Seasonal">
+    <span>Seasonal</span>
+   </label>
+   <label class="springs-check">
+    <input type="checkbox" name="swim" value="No">
+    <span>No</span>
+   </label>
+   <label class="springs-check">
+    <input type="checkbox" name="swim" value="Not confirmed">
+    <span>Not confirmed</span>
+   </label>
+   <p class="springs-note">Limited to researched springs. Leave all unchecked to show every spring. Checked Dec 24, 2026, America/New_York.</p>
+  </fieldset>
   <label>Distance from Port St. John
    <select id="distance" name="distance">
     <option value="">Any distance</option>
@@ -138,6 +157,6 @@
 <script src="/members.js?v=8"></script>
 <script src="/shell.js?v=41"></script>
 <script src="/backup.js"></script>
-<script src="springs.js?v=2"></script>
+<script src="springs.js?v=3"></script>
 </body>
 </html>
