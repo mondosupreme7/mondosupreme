@@ -659,9 +659,9 @@
     var box = document.getElementById('credits');
     box.replaceChildren();
     box.append(el('h2', 'Sources'));
-    box.append(el('p', 'The fleet list is taken from the current-fleet tables on the English Wikipedia article Royal Caribbean International. IMO and MMSI numbers come from Wikidata. Ships that have left the fleet are left out, and Hero of the Seas is left out until it enters service.'));
+    box.append(el('p', 'The fleet list is taken from the current-fleet tables on English Wikipedia. IMO and MMSI numbers come from Wikidata. Ships that have left the fleet are left out, and Hero of the Seas is left out until it enters service.'));
     box.append(el('p', 'Live positions are sampled from aisstream.io about every 5 minutes, the shortest schedule GitHub Actions allows, with Open Waters filling in ships that stay quiet. While this tab is visible, the page also asks Open Waters about every 30 seconds and re-reads the saved snapshot every 60 seconds, keeping whichever report was heard later. Polling pauses when the tab is hidden. The aisstream key stays on the server. Destination text is the port code the ship broadcast.'));
-    box.append(el('p', 'Port Canaveral fares come from Royal Caribbean\'s public cruise search for Royal Caribbean International ships leaving Port Canaveral. The saved sheet refreshes about once a day. A failed fetch keeps the previous prices.'));
+    box.append(el('p', 'Port Canaveral fares come from the cruise line\'s public cruise search for ships leaving Port Canaveral. The saved sheet refreshes about once a day. A failed fetch keeps the previous prices.'));
     var lines = [];
     var attr = positions.attribution || {};
     Object.keys(attr).sort().forEach(function (key) {
@@ -1366,12 +1366,12 @@
     var note = document.getElementById('dealsNote');
     if (!note) return;
     note.replaceChildren();
-    note.append('Starting fares are per person, before taxes and fees, from Royal Caribbean International. ');
+    note.append('Starting fares are per person, before taxes and fees, from the cruise line. ');
     var link = document.createElement('a');
     link.href = browseUrl || 'https://www.royalcaribbean.com/cruises?departureCode_PCN=true';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = 'All Port Canaveral sailings on Royal Caribbean';
+    link.textContent = 'All Port Canaveral sailings';
     note.append(link);
     note.append('.');
   }
@@ -1388,7 +1388,7 @@
       } else if (!deals.length) {
         fresh.textContent = 'The Port Canaveral deal sheet has not been fetched yet.';
       } else {
-        fresh.textContent = 'Prices are from the last saved Royal Caribbean search.';
+        fresh.textContent = 'Prices are from the last saved cruise search.';
       }
     }
     renderDeals();
