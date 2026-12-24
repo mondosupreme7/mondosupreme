@@ -644,10 +644,18 @@ def require_long(position):
 
 def symbols_in_play(book):
     symbols = []
-    for order in working_orders(book):
+    marked = last_marked(book)
+    for order in latest_orders(book):
         symbol = order.get("symbol")
-        if symbol and symbol not in symbols:
+        if not symbol or symbol in symbols:
+            continue
+        if is_working(order):
             symbols.append(symbol)
+            continue
+        status = str(order.get("status") or "").lower()
+        if status in {"canceled", "cancelled"} and order.get("cancelSession"):
+            if marked is None or marked < parse_day(order["cancelSession"]):
+                symbols.append(symbol)
     for position in book.get("openPositions") or []:
         if isinstance(position, dict) and position.get("symbol") and position["symbol"] not in symbols:
             symbols.append(position["symbol"])
@@ -665,7 +673,7 @@ def position_record_key(position):
 def records_for_session(book, day):
     """Order and position records that must settle before the book-wide mark."""
     keys = []
-    for order in working_orders(book):
+    for order in orders_for_session(book, day):
         if day < parse_day(order["firstEligibleSession"]):
             continue
         keys.append(order_record_key(order))
@@ -1049,12 +1057,65 @@ class CancelError(SettlementError):
     """The order cannot be canceled. The ledger stays as it was."""
 
 
-def cancel_working_order(book, order_id, reason, now=None):
+def cancel_session_for(moment):
+    """Trading session a cancel applies to. Weekend and holiday map forward."""
+    day = as_eastern(moment).date()
+    if is_nyse_session(day):
+        return day
+    nxt = next_nyse_session(day)
+    if nxt is None:
+        raise CancelError("no trading session for cancel")
+    return nxt
+
+
+def require_settled_for_cancel(book, now):
+    """Cancel only after the last completed session before now is marked."""
+    closed = last_closed_session(now)
+    if closed is None:
+        return
+    marked = last_marked(book)
+    if marked is None or marked < closed:
+        raise CancelError("settle first")
+
+
+def working_record_for(book, order_id):
+    found = None
+    for order in book.get("workingOrders") or []:
+        if isinstance(order, dict) and order.get("id") == order_id and is_working(order):
+            found = order
+    return found
+
+
+def orders_for_session(book, day):
+    """Orders settlement may fill or expire on this session.
+
+    A cancel is honored only on cancelSession and later. An earlier session
+    that has not settled yet still sees the working record.
+    """
+    found = []
+    for latest in latest_orders(book):
+        if is_working(latest):
+            found.append(latest)
+            continue
+        status = str(latest.get("status") or "").lower()
+        if status not in {"canceled", "cancelled"} or not latest.get("cancelSession"):
+            continue
+        if day >= parse_day(latest["cancelSession"]):
+            continue
+        working = working_record_for(book, latest.get("id"))
+        if working is not None:
+            found.append(working)
+    return found
+
+
+def cancel_working_order(book, order_id, reason, now=None, require_settled=True):
     """Append a canceled copy of the latest working record.
 
     Refuses when the id is unknown or the latest record is not working.
-    The earlier record stays. Reserved cash and open risk are recomputed
-    from the latest records. This does not create an order.
+    Also refuses with settle first unless the ledger is settled through the
+    last completed trading session before now. The earlier record stays.
+    Reserved cash and open risk are recomputed from the latest records.
+    This does not create an order.
     """
     reason = str(reason or "").strip()
     if not reason:
@@ -1073,8 +1134,10 @@ def cancel_working_order(book, order_id, reason, now=None):
         status = str(latest.get("status") or "working")
         raise CancelError("order " + order_id + " is not working (" + status + ")")
     moment = as_eastern(now) if now is not None else eastern_now()
+    if require_settled:
+        require_settled_for_cancel(book, moment)
     stamp = moment.isoformat(timespec="seconds")
-    session = moment.date().isoformat()
+    session = cancel_session_for(moment).isoformat()
     record = copy.deepcopy(latest)
     record["status"] = "canceled"
     record["at"] = stamp
@@ -1534,7 +1597,7 @@ def apply_session(book, day, bars):
     cash = cash_on_hand(book)
     session_start_cash = cash
     filled_from_above = {}
-    for order in list(working_orders(book)):
+    for order in list(orders_for_session(book, day)):
         require_buy_limit(order)
         if day < parse_day(order["firstEligibleSession"]):
             continue

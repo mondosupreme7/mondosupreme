@@ -210,6 +210,65 @@ class CancelWorkingOrderTest(unittest.TestCase):
             self.assertIn("Dry run. Ledger not written.", result.stdout)
             self.assertEqual(path.read_text(encoding="utf-8"), before)
 
+    def test_cancel_refused_while_unsettled_and_bypass_still_fills_earlier_touch(self):
+        quiet = {"open": 50, "high": 51, "low": 49, "close": 50}
+        settled, applied = settle.settle_book(
+            book(), {"ZD": {"2026-11-11": quiet}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(settle.latest_orders(settled)[0]))
+        cancel_at = datetime.fromisoformat("2026-11-13T12:00:00-05:00")
+        with self.assertRaises(settle.CancelError) as raised:
+            settle.cancel_working_order(settled, ORDER_ID, "late", now=cancel_at)
+        self.assertIn("settle first", str(raised.exception))
+        self.assertEqual(settle.latest_orders(settled)[0]["status"], "working")
+
+        forced = copy.deepcopy(settled)
+        settle.cancel_working_order(
+            forced, ORDER_ID, "late", now=cancel_at, require_settled=False
+        )
+        self.assertEqual(settle.latest_orders(forced)[0]["cancelSession"], "2026-11-13")
+        caught, applied = settle.settle_book(
+            forced,
+            {"ZD": {"2026-11-12": TOUCH, "2026-11-13": quiet}},
+            at("2026-11-13T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-12", "2026-11-13"])
+        self.assertEqual(caught["openPositions"][0]["filledOn"], "2026-11-12")
+        self.assertEqual(caught["openPositions"][0]["entryPrice"], 46.65)
+        self.assertEqual(settle.latest_orders(caught)[0]["status"], "filled")
+
+    def test_weekend_cancel_session_maps_to_the_next_trading_day(self):
+        quiet = {"open": 50, "high": 51, "low": 49, "close": 50}
+        settled = book()
+        for day in ("2026-11-11", "2026-11-12", "2026-11-13"):
+            settled, applied = settle.settle_book(
+                settled, {"ZD": {day: quiet}}, at(day + "T16:30:00-05:00")
+            )
+            self.assertEqual(applied, [day])
+        saturday = datetime.fromisoformat("2026-11-14T12:00:00-05:00")
+        record = settle.cancel_working_order(settled, ORDER_ID, "weekend", now=saturday)
+        self.assertEqual(record["cancelSession"], "2026-11-16")
+        self.assertNotEqual(record["cancelSession"], "2026-11-14")
+        self.assertEqual(settle.cancel_session_for(saturday).isoformat(), "2026-11-16")
+
+    def test_same_day_cancel_before_settlement_still_wins(self):
+        quiet = {"open": 50, "high": 51, "low": 49, "close": 50}
+        settled, applied = settle.settle_book(
+            book(), {"ZD": {"2026-11-11": quiet}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        cancel_at = datetime.fromisoformat("2026-11-12T12:00:00-05:00")
+        record = settle.cancel_working_order(settled, ORDER_ID, "same day", now=cancel_at)
+        self.assertEqual(record["cancelSession"], "2026-11-12")
+        after, applied = settle.settle_book(
+            settled, {"ZD": {"2026-11-12": TOUCH}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(settle.latest_orders(after)[0]["status"], "canceled")
+        self.assertEqual(after["openPositions"], [])
+        self.assertNotIn("fill", [event["type"] for event in after["events"]])
+
     def test_negative_cash_guard_and_expiry_are_unchanged(self):
         poor = book()
         poor["rules"]["costEffectiveFrom"] = "2026-12-14"
