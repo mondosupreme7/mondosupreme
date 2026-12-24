@@ -1,0 +1,2 @@
+70671c8b43d374b740336541c6f71415961f0f97c27c550d69b77baaea34db44  control_draws.csv (uncompressed; full Addendum C stream, rebalances 2016-01-29..2026-10-30, drawn from eligibility only, no returns)
+c679715ca6e98dad26a1b4de456a9f6bed38f4d5a2b3f1d7d5906f798c9cb0f7  control_draws.csv (uncompressed; dev-only prefix written by the dev run, identical to the first 60 rebalances of the full stream)
