@@ -3,3 +3,35 @@ body:not(.chat-page):not(.board-page):not(.fps-live) main.wrap {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+
+/* Low-specificity focus default. Existing component :focus-visible rules still win. */
+:where(:focus-visible) {
+  outline: 3px solid var(--focus, #2563eb);
+  outline-offset: 2px;
+}
+/* recipes/styles.css paints these outlines #000080, which fails 3:1 on dark and harbor. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--focus, #2563eb);
+}
+/* Retro has no --focus token; #2563eb on the teal page is under 3:1. */
+html[data-theme="retro"] {
+  --focus: #111827;
+}
+
+/* readable.css already gates blink, dialog, and shimmer. Cover the shared motion those blocks miss. */
+@media (prefers-reduced-motion: reduce) {
+  .star-bit { animation: none; }
+  html:not([data-theme="retro"]) .file-tabs,
+  html:not([data-theme="retro"]) .cuisine-chips,
+  html:not([data-theme="retro"]) .source-chips,
+  html:not([data-theme="retro"]) .chip-scroller,
+  html:not([data-theme="retro"]) .wx-presets,
+  html:not([data-theme="retro"]) .gb-stamp-row,
+  html:not([data-theme="retro"]) .quote-scroll {
+    animation: none;
+  }
+}
