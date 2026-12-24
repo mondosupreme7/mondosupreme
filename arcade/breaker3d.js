@@ -73,6 +73,30 @@ function hexColor(hex) {
   return new THREE.Color(hex || '#ffffff');
 }
 
+const BAR_TRACK = '#020617';
+const BAR_WARN_FILL = '#f8fafc';
+// Same mix the 2D bars use for the reduced-motion warning outline:
+// mixHex('#e0f2fe', '#ffffff', 0.35).
+export const BAR_WARN_OUTLINE = '#ebf7fe';
+
+function mixHex(a, b, t) {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const ch = s => Math.round(((pa >> s) & 255) + ((((pb >> s) & 255) - ((pa >> s) & 255)) * t));
+  return '#' + [16, 8, 0].map(s => ch(s).toString(16).padStart(2, '0')).join('');
+}
+
+export function breakerBarStyle(remain, motion, last, base) {
+  const warn = remain > 0 && remain <= 2;
+  const wave = warn && motion ? 0.5 + 0.5 * Math.sin((last || 0) / 110) : 0;
+  const tall = 1 + (warn && motion ? 0.28 + 0.42 * wave : 0);
+  let fill = base;
+  let track = BAR_TRACK;
+  if (warn && motion) fill = mixHex(base, BAR_WARN_FILL, 0.28 + 0.5 * wave);
+  else if (warn) track = BAR_WARN_OUTLINE;
+  return { warn: warn, wave: wave, tall: tall, fill: fill, track: track };
+}
+
 function makeBevelBrick(w, h, d, bevel) {
   const shape = new THREE.Shape();
   const hw = Math.max(0.05, w * 0.5 - bevel);
@@ -262,13 +286,14 @@ export function createBreaker3D(opts) {
   const paddle = new THREE.Mesh(makeBevelBrick(1, 1, 1, 0.18), paddleMat);
   board.add(paddle);
 
-  const barTrackMat = new THREE.MeshBasicMaterial({ color: '#020617' });
+  const wideTrackMat = new THREE.MeshBasicMaterial({ color: BAR_TRACK });
+  const laserTrackMat = new THREE.MeshBasicMaterial({ color: BAR_TRACK });
   const wideMat = new THREE.MeshBasicMaterial({ color: '#4ade80' });
   const laserBarMat = new THREE.MeshBasicMaterial({ color: '#f0abfc' });
   const barGeo = new THREE.BoxGeometry(1, 3.4, 3.2);
-  const wideTrack = new THREE.Mesh(barGeo, barTrackMat);
+  const wideTrack = new THREE.Mesh(barGeo, wideTrackMat);
   const wideFill = new THREE.Mesh(barGeo, wideMat);
-  const laserTrack = new THREE.Mesh(barGeo, barTrackMat);
+  const laserTrack = new THREE.Mesh(barGeo, laserTrackMat);
   const laserFill = new THREE.Mesh(barGeo, laserBarMat);
   board.add(wideTrack, wideFill, laserTrack, laserFill);
 
@@ -492,16 +517,14 @@ export function createBreaker3D(opts) {
     fill.visible = on;
     if (!on) return;
     const frac = Math.max(0, Math.min(1, remain / 8));
-    const warn = remain <= 2;
-    const wave = warn && motion ? 0.5 + 0.5 * Math.sin(last / 110) : 0;
-    const tall = 1 + (warn && motion ? 0.28 + 0.42 * wave : 0);
+    const style = breakerBarStyle(remain, motion, last, base);
     const z = worldZ(py + 20 + yOff);
-    track.scale.set(pw, tall, 1);
+    track.scale.set(pw, style.tall, 1);
     track.position.set(worldX(px + pw * 0.5), TUNE.paddleH + 3.4 + yOff, z);
-    fill.scale.set(Math.max(0.04, pw * frac), tall * 1.04, 1.04);
+    fill.scale.set(Math.max(0.04, pw * frac), style.tall * 1.04, 1.04);
     fill.position.set(worldX(px + (pw * frac) * 0.5), TUNE.paddleH + 3.4 + yOff, z);
-    fill.material.color.set(base);
-    if (warn && motion) fill.material.color.lerp(new THREE.Color('#f8fafc'), 0.28 + 0.5 * wave);
+    fill.material.color.set(style.fill);
+    track.material.color.set(style.track);
   }
 
   function resize() {
