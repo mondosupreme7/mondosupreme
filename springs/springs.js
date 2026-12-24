@@ -313,7 +313,10 @@
     });
     map.addLayer(cluster);
     map.fitBounds([[24.4, -87.7], [31.1, -79.8]], { padding: [12, 12], animate: false });
-    map.whenReady(function () { map.invalidateSize(false); });
+    map.whenReady(function () {
+      map.invalidateSize(false);
+      requestAnimationFrame(function () { map.invalidateSize(false); });
+    });
   }
 
   function writeCredit() {
