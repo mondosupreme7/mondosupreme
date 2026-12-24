@@ -28,7 +28,7 @@
   "researchCount": 587,
   "swingCandidates": 0,
   "lowPriceThinCount": 150,
-  "fetchedAt": "2026-12-24T20:03:45Z",
+  "fetchedAt": "2026-12-24T20:33:22Z",
   "scannedAt": "2026-12-24T17:26:28Z",
   "count": 587,
   "stocks": [
@@ -118279,7 +118279,7 @@
       "range52": 23.9,
       "high52": 1289.76,
       "low52": 1067.67,
-      "volumeRatio": 0.27,
+      "volumeRatio": 0.28,
       "avgDollarVolume": 29339926,
       "hammer": false,
       "uptick": false,
