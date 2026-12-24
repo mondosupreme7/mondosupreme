@@ -463,7 +463,7 @@ Ball3D.prototype.onPointerMove = function (event) {
   this.lastX = event.clientX;
   this.lastY = event.clientY;
   this.travel += Math.abs(dx) + Math.abs(dy);
-  if (this.mode === 'shake' || this.mode === 'turn' || this.mode === 'rise') return;
+  if (this.mode === 'shake' || this.mode === 'turn' || this.mode === 'rise' || this.mode === 'fade' || this.mode === 'shown') return;
   this.yaw += dx * TUNE.dragScale;
   this.pitch += dy * TUNE.dragScale;
   if (this.pitch > 0.7) this.pitch = 0.7;
@@ -477,6 +477,8 @@ Ball3D.prototype.onPointerUp = function (event) {
   if (!this.dragging || (event && event.pointerId !== this.pointerId)) return;
   this.dragging = false;
   this.pointerId = null;
+  this.yawVel = 0;
+  this.pitchVel = 0;
   var dist = Math.hypot((event ? event.clientX : this.lastX) - this.downX, (event ? event.clientY : this.lastY) - this.downY);
   if (dist >= TUNE.swipeShakePx || this.travel >= TUNE.swipeShakePx || dist <= TUNE.tapSlopPx) {
     this.requestShake();
@@ -573,18 +575,12 @@ Ball3D.prototype.update = function (dt, now) {
   var t = now * 0.001;
   this.modeT += dt * 1000;
   var answering = this.mode === 'rise' || this.mode === 'fade' || this.mode === 'shown';
+  this.yawVel = 0;
+  this.pitchVel = 0;
   if (answering) {
-    this.yawVel = 0;
-    this.pitchVel = 0;
-    this.yaw += (Math.PI - this.yaw) * Math.min(1, dt * 10);
-    if (Math.abs(this.yaw - Math.PI) < 0.002) this.yaw = Math.PI;
-    this.pitch += (0.04 - this.pitch) * Math.min(1, dt * 10);
-  } else if (!this.dragging && this.mode !== 'shake' && this.mode !== 'turn') {
-    this.yaw += this.yawVel * dt;
-    this.pitch += this.pitchVel * dt;
-    var damp = Math.exp(-TUNE.inertiaDamp * dt);
-    this.yawVel *= damp;
-    this.pitchVel *= damp;
+    this.yaw = Math.PI;
+    this.pitch = 0.04;
+  } else if (this.dragging && this.mode !== 'shake' && this.mode !== 'turn') {
     if (this.pitch > 0.7) this.pitch = 0.7;
     if (this.pitch < -0.55) this.pitch = -0.55;
   }
@@ -642,14 +638,14 @@ Ball3D.prototype.update = function (dt, now) {
   this.ball.rotation.x = this.pitch + wobbleX;
   this.die.position.y = this.dieY;
   this.face.position.y = this.dieY + 0.06;
-  this.die.rotation.y = t * (this.reduce ? 0 : 0.15);
+  this.die.rotation.y = 0;
   this.dieMat.opacity = this.dieOpacity;
   this.faceMat.opacity = this.dieOpacity;
   this.liquidMat.opacity = 0.55 + this.liquidMix * 0.37;
   this.eight.visible = this.liquidMix < 0.85;
   this._updateParticles(dt, t);
 
-  var moving = this.dragging || Math.abs(this.yawVel) > 0.002 || Math.abs(this.pitchVel) > 0.002;
+  var moving = this.dragging;
   var animating = this.mode === 'shake' || this.mode === 'turn' || this.mode === 'rise' || this.mode === 'fade';
   var bobbing = this.mode === 'shown' && !this.reduce;
   this.needsFrame = moving || animating || bobbing || this.liquidMix > 0.05;
