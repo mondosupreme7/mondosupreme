@@ -29,6 +29,7 @@
 ## Code rules
 
 - [ ] Cache-version `?v=` bumped on every page that loads a changed CSS/JS file
+- [ ] Used `python3 ops/bump_asset_version.py <asset> --exclude cruises/` to bump cache versions
 - [ ] Ran `python3 ops/check_asset_versions.py`
 - [ ] Checked any third-party API redirects against CSP connect-src in WebKit
 - [ ] `/cruises/` left on its pinned versions
