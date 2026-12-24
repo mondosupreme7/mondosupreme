@@ -2068,6 +2068,98 @@ class NegativeCashRecoveryTest(unittest.TestCase):
         self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
 
 
+class AppendOnlyOrderRecordTest(unittest.TestCase):
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+
+    def test_working_then_filled_keeps_both_records_and_readers_see_filled(self):
+        filled, applied = settle.settle_book(
+            load_book(),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        records = [row for row in filled["workingOrders"] if row.get("id") == "paper-2026-11-10-ZD"]
+        self.assertEqual([row["status"] for row in records], ["working", "filled"])
+        self.assertEqual(records[0]["status"], "working")
+        self.assertNotIn("fillPrice", records[0])
+        latest = settle.latest_orders(filled)
+        self.assertEqual(len(latest), 1)
+        self.assertEqual(latest[0]["status"], "filled")
+        self.assertEqual(settle.working_orders(filled), [])
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
+
+    def test_committed_ledger_replay_matches_cash_equity_and_positions(self):
+        book = json.loads(PRODUCTION_TEXT)
+        marks = [event["session"] for event in book["events"] if event.get("type") == "mark"]
+        last = marks[-1]
+        updated, applied = settle.settle_book(copy.deepcopy(book), {}, at(last + "T16:30:00-05:00"))
+        self.assertEqual(applied, [])
+        self.assertEqual(updated["balances"]["cash"], book["balances"]["cash"])
+        self.assertEqual(updated["balances"]["equity"], book["balances"]["equity"])
+        self.assertEqual(updated["openPositions"], book["openPositions"])
+        self.assertEqual(
+            [(row.get("id"), row.get("status")) for row in settle.latest_orders(updated)],
+            [(row.get("id"), row.get("status")) for row in settle.latest_orders(book)],
+        )
+
+    def test_replay_is_idempotent_and_does_not_duplicate_appended_records(self):
+        bars = {"ZD": {"2026-11-11": self.TOUCH}}
+        filled, applied = settle.settle_book(load_book(), bars, at("2026-11-11T16:30:00-05:00"))
+        self.assertEqual(applied, ["2026-11-11"])
+        again, replayed = settle.settle_book(filled, bars, at("2026-11-11T17:30:00-05:00"))
+        self.assertEqual(replayed, [])
+        self.assertEqual(again["workingOrders"], filled["workingOrders"])
+        self.assertEqual(
+            len([row for row in again["workingOrders"] if row.get("id") == "paper-2026-11-10-ZD"]),
+            2,
+        )
+        self.assertEqual(again["balances"]["cash"], filled["balances"]["cash"])
+        self.assertEqual(again["openPositions"], filled["openPositions"])
+
+    def test_negative_cash_guard_and_expiry_behavior_are_unchanged(self):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = 10
+        held, applied = settle.settle_book(
+            book,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+        dates = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+        expired, applied = settle.settle_book(
+            book,
+            {"ZD": {day: self.TOUCH for day in dates}},
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, dates)
+        latest = settle.latest_orders(expired)[0]
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertEqual(
+            [row["status"] for row in expired["workingOrders"] if row.get("id") == "paper-2026-11-10-ZD"],
+            ["working", "expired"],
+        )
+        self.assertEqual(expired["balances"]["cash"], 10)
+
+        original_fit = settle.fit_shares_to_cash
+        settle.fit_shares_to_cash = lambda shares, price_cents, rate, cash_cents: int(shares)
+        try:
+            with self.assertRaises(settle.SettlementError) as raised:
+                settle.settle_book(
+                    book,
+                    {"ZD": {"2026-11-11": self.TOUCH}},
+                    at("2026-11-11T16:30:00-05:00"),
+                )
+            self.assertIn("fill that would push cash below", str(raised.exception))
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+
 class SettledRecordPruneTest(unittest.TestCase):
     def book_with_marks(self, sessions):
         book = {"events": [], "settledRecordSessions": {"position:p1": list(sessions)}}

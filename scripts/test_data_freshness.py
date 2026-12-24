@@ -113,6 +113,16 @@ class GateFailureTest(unittest.TestCase):
         with self.assertRaises(freshness.FreshnessError):
             freshness.gate_ledger_marks(book, {"AAA": {"2026-12-11": {"close": 10}}}, self.now)
 
+    def test_expired_latest_record_does_not_need_a_bar(self):
+        book = {
+            "positions": [],
+            "workingOrders": [
+                {"id": "paper-1", "symbol": "ZD", "status": "working"},
+                {"id": "paper-1", "symbol": "ZD", "status": "expired"},
+            ],
+        }
+        freshness.gate_ledger_marks(book, {}, self.now)
+
     def test_mark_stale_keeps_rows(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "oversold.json"
