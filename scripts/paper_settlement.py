@@ -619,8 +619,34 @@ def latest_orders(book):
     return list(latest.values())
 
 
-def working_orders(book):
-    return [order for order in latest_orders(book) if is_working(order)]
+def is_effectively_working(latest, last_marked_session):
+    """True while the latest record is working, or a cancel is still pending.
+
+    A canceled order stays working until its cancelSession has been settled.
+    last_marked_session is that settled session, or None when nothing is marked.
+    """
+    if is_working(latest):
+        return True
+    if not isinstance(latest, dict):
+        return False
+    status = str(latest.get("status") or "").lower()
+    if status not in {"canceled", "cancelled"} or not latest.get("cancelSession"):
+        return False
+    if last_marked_session is None:
+        return True
+    marked = last_marked_session
+    if not isinstance(marked, date):
+        marked = parse_day(marked)
+    return marked < parse_day(latest["cancelSession"])
+
+
+def working_orders(book, marked=None):
+    if marked is None:
+        marked = last_marked(book)
+    return [
+        order for order in latest_orders(book)
+        if is_effectively_working(order, marked)
+    ]
 
 
 def require_buy_limit(order):
@@ -644,18 +670,10 @@ def require_long(position):
 
 def symbols_in_play(book):
     symbols = []
-    marked = last_marked(book)
-    for order in latest_orders(book):
+    for order in working_orders(book):
         symbol = order.get("symbol")
-        if not symbol or symbol in symbols:
-            continue
-        if is_working(order):
+        if symbol and symbol not in symbols:
             symbols.append(symbol)
-            continue
-        status = str(order.get("status") or "").lower()
-        if status in {"canceled", "cancelled"} and order.get("cancelSession"):
-            if marked is None or marked < parse_day(order["cancelSession"]):
-                symbols.append(symbol)
     for position in book.get("openPositions") or []:
         if isinstance(position, dict) and position.get("symbol") and position["symbol"] not in symbols:
             symbols.append(position["symbol"])
@@ -1105,12 +1123,12 @@ def orders_for_session(book, day):
     that has not settled yet still sees the working record.
     """
     found = []
+    marked = last_marked(book)
     for latest in latest_orders(book):
         if is_working(latest):
             found.append(latest)
             continue
-        status = str(latest.get("status") or "").lower()
-        if status not in {"canceled", "cancelled"} or not latest.get("cancelSession"):
+        if not is_effectively_working(latest, marked):
             continue
         if day >= parse_day(latest["cancelSession"]):
             continue
@@ -1175,7 +1193,7 @@ def cancel_working_order(book, order_id, reason, now=None, require_settled=True)
             + str(record.get("symbol") or order_id)
             + ". "
             + reason
-            + " Not a fill. Reserved cash released."
+            + " Not a fill. Reserved cash stays held until cancelSession settles."
         ),
     })
     return record
@@ -1510,9 +1528,9 @@ def mark_position(position, close, stamp):
     position["unrealizedPnlPct"] = percent
 
 
-def reserved_cents(book):
+def reserved_cents(book, marked=None):
     total = 0
-    for order in working_orders(book):
+    for order in working_orders(book, marked):
         if order.get("reservedCash") is not None:
             total += to_cents(order["reservedCash"])
         else:
@@ -1520,9 +1538,9 @@ def reserved_cents(book):
     return total
 
 
-def risk_cents(book):
+def risk_cents(book, marked=None):
     total = 0
-    for order in working_orders(book):
+    for order in working_orders(book, marked):
         if order.get("riskUsdAtLimit") is not None:
             total += to_cents(order["riskUsdAtLimit"])
         else:
@@ -1543,7 +1561,10 @@ def market_cents(book):
 
 def write_balances(book, cash, stamp, day, write_mark=True):
     balances = book.setdefault("balances", {})
-    reserved = reserved_cents(book)
+    # The mark for this session is written below. Count it as settled so a
+    # cancel whose cancelSession is today releases on this mark.
+    marked = day if write_mark else last_marked(book)
+    reserved = reserved_cents(book, marked)
     market = market_cents(book)
     equity = cash + market
     start = start_cents(book)
@@ -1554,7 +1575,7 @@ def write_balances(book, cash, stamp, day, write_mark=True):
     balances["cashAvailable"] = from_cents(cash - reserved)
     balances["marketValue"] = from_cents(market)
     balances["equity"] = from_cents(equity)
-    balances["openRiskUsd"] = from_cents(risk_cents(book))
+    balances["openRiskUsd"] = from_cents(risk_cents(book, marked))
     balances["versusStartUsd"] = from_cents(equity - start)
     balances["goalProgressPct"] = progress
     if not write_mark:
@@ -1578,7 +1599,7 @@ def write_balances(book, cash, stamp, day, write_mark=True):
         + ", market value "
         + fmt_money(market)
         + ", open risk "
-        + fmt_money(risk_cents(book))
+        + fmt_money(risk_cents(book, marked))
         + ". Versus start "
         + fmt_money(equity - start)
         + ". Goal progress "

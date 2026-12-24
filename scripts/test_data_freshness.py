@@ -123,6 +123,18 @@ class GateFailureTest(unittest.TestCase):
         }
         freshness.gate_ledger_marks(book, {}, self.now)
 
+    def test_pending_cancel_still_needs_a_bar(self):
+        book = {
+            "positions": [],
+            "events": [{"type": "mark", "session": "2026-12-10"}],
+            "workingOrders": [
+                {"id": "paper-1", "symbol": "ZD", "status": "working"},
+                {"id": "paper-1", "symbol": "ZD", "status": "canceled", "cancelSession": "2026-12-14"},
+            ],
+        }
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_ledger_marks(book, {}, self.now)
+
     def test_expired_latest_record_does_not_need_a_bar(self):
         book = {
             "positions": [],
