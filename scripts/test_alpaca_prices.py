@@ -1297,6 +1297,115 @@ class DayTradePriceTest(Isolated):
         self.assertEqual(alpaca_data.redact(KEY + " " + SECRET + " tail"), "[redacted] [redacted] tail")
 
 
+class SipDailyBatchTest(Isolated):
+    def test_multi_maps_class_shares_and_uses_sip(self):
+        self.use_keys()
+        seen = []
+
+        def handler(request, _count):
+            self.assert_data_url(request.full_url)
+            self.assertIn("feed=sip", request.full_url)
+            self.assertNotIn("feed=iex", request.full_url)
+            symbols = query_value(request.full_url, "symbols")
+            seen.append(symbols)
+            self.assertIn("UHAL.B", symbols)
+            self.assertIn("BRK.B", symbols)
+            self.assertNotIn("UHAL-B", symbols)
+            self.assertNotIn("BRK-B", symbols)
+            stamp = "2026-12-22T05:00:00Z"
+            payload = {
+                "bars": {
+                    "UHAL.B": [{"t": stamp, "o": 44.0, "h": 45.0, "l": 43.5, "c": 44.5, "v": 800000}],
+                    "BRK.B": [{"t": stamp, "o": 500.0, "h": 505.0, "l": 498.0, "c": 502.0, "v": 900000}],
+                    "NNI": [{"t": stamp, "o": 10.0, "h": 11.0, "l": 9.5, "c": 10.5, "v": 100000}],
+                }
+            }
+            return json.dumps(payload).encode()
+
+        opener = Opener(handler)
+        start = datetime(2026, 12, 22, tzinfo=timezone.utc)
+        end = datetime(2026, 12, 24, tzinfo=timezone.utc)
+        found = alpaca_data.sip_daily_bars_multi(
+            ["UHAL-B", "BRK-B", "NNI"],
+            start,
+            end,
+            opener=opener,
+            pause=lambda _seconds: None,
+            rng=MidRng(),
+        )
+        self.assertEqual(len(opener.urls), 1)
+        self.assertEqual(seen, ["UHAL.B,BRK.B,NNI"])
+        self.assertEqual(found["UHAL-B"][0]["close"], 44.5)
+        self.assertEqual(found["BRK-B"][0]["close"], 502.0)
+        self.assertEqual(found["NNI"][0]["volume"], 100000)
+        self.assertNotIn("UHAL.B", found)
+        self.assert_clean(json.dumps(found))
+
+    def test_multi_chunks_a_large_symbol_list(self):
+        self.use_keys()
+
+        def handler(request, _count):
+            self.assertIn("feed=sip", request.full_url)
+            symbols = query_value(request.full_url, "symbols").split(",")
+            self.assertLessEqual(len(symbols), alpaca_data.SIP_CHUNK)
+            bars = {
+                symbol: [{"t": "2026-12-22T05:00:00Z", "o": 10, "h": 11, "l": 9, "c": 10.5, "v": 1000}]
+                for symbol in symbols
+            }
+            return json.dumps({"bars": bars}).encode()
+
+        opener = Opener(handler)
+        names = ["S" + str(index) for index in range(alpaca_data.SIP_CHUNK + 5)]
+        found = alpaca_data.sip_daily_bars_multi(
+            names,
+            datetime(2026, 12, 22, tzinfo=timezone.utc),
+            datetime(2026, 12, 24, tzinfo=timezone.utc),
+            opener=opener,
+            pause=lambda _seconds: None,
+            rng=MidRng(),
+        )
+        self.assertEqual(len(opener.urls), 2)
+        self.assertEqual(len(found), len(names))
+
+    def test_multi_deadline_stops_before_the_next_chunk(self):
+        self.use_keys()
+        opener = Opener(lambda request, _count: json.dumps({"bars": {}}).encode())
+        found = alpaca_data.sip_daily_bars_multi(
+            ["NNI", "IBCP"],
+            datetime(2026, 12, 22, tzinfo=timezone.utc),
+            datetime(2026, 12, 24, tzinfo=timezone.utc),
+            opener=opener,
+            pause=lambda _seconds: None,
+            rng=MidRng(),
+            deadline=0,
+        )
+        self.assertEqual(found, {})
+        self.assertEqual(opener.urls, [])
+
+    def test_multi_records_http_error_without_keys(self):
+        self.use_keys()
+
+        def handler(request, _count):
+            return http_error(request, 403, reason=SECRET)
+
+        opener = Opener(handler)
+        errors = {}
+        found = alpaca_data.sip_daily_bars_multi(
+            ["UHAL-B"],
+            datetime(2026, 12, 22, tzinfo=timezone.utc),
+            datetime(2026, 12, 24, tzinfo=timezone.utc),
+            opener=opener,
+            pause=lambda _seconds: None,
+            rng=MidRng(),
+            errors=errors,
+        )
+        self.assertEqual(found, {})
+        self.assertIn("UHAL-B", errors)
+        self.assertIn("403", errors["UHAL-B"])
+        self.assertNotIn(KEY, errors["UHAL-B"])
+        self.assertNotIn(SECRET, errors["UHAL-B"])
+
+
 class WorkflowTest(Isolated):
     def test_crons_are_unchanged_and_secrets_are_on_the_fetch_step_only(self):
         expected = {
