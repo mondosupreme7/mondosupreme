@@ -1,5 +1,8 @@
 import * as THREE from '/vendor/three/r170/three.module.min.js?v=1';
-import { clampForcedDpr, createDprAdapter } from '/fps/fps-dpr.js?v=1';
+
+const dprApi = window.MONDO_FPS_DPR;
+const clampForcedDpr = dprApi && dprApi.clampForcedDpr;
+const createDprAdapter = dprApi && dprApi.createDprAdapter;
 
 const WALL_H = 2.4;
 const EYE = 1.52;
@@ -411,6 +414,10 @@ export function start() {
     forcedDpr = null;
   }
   const deviceDpr = window.devicePixelRatio || 1;
+  if (!createDprAdapter) {
+    window.MONDO_FPS_3D = { active: false, fallback: true };
+    return;
+  }
   const dprAdapt = createDprAdapter({ deviceDpr: deviceDpr, forced: forcedDpr });
   let dpr = dprAdapt.dpr();
   let renderer;

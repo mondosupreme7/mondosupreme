@@ -1,11 +1,27 @@
 import assert from 'node:assert/strict';
-import {
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const require = createRequire(import.meta.url);
+let dprApi;
+try {
+  dprApi = require('../fps/fps-dpr.js');
+} catch (err) {
+  const sandbox = { module: { exports: {} }, exports: {} };
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(readFileSync(new URL('../fps/fps-dpr.js', import.meta.url), 'utf8'), sandbox);
+  dprApi = sandbox.module.exports.MONDO_FPS_DPR || sandbox.module.exports || sandbox.MONDO_FPS_DPR;
+}
+
+const {
   clampForcedDpr,
   createDprAdapter,
   nextDprStep,
   startDpr
-} from '../fps/fps-dpr.js';
+} = dprApi;
 
+assert.equal(typeof createDprAdapter, 'function');
 assert.equal(startDpr(3, null), 2);
 assert.equal(startDpr(1.25, null), 1.25);
 assert.equal(startDpr(3, 2), 2);
@@ -28,12 +44,27 @@ function feed(adapter, interval, frames, startNow) {
   return { dpr, now };
 }
 
+const warmup = createDprAdapter({ deviceDpr: 3 });
+let run = feed(warmup, 40, 30, 0);
+assert.equal(run.now < 1500, true);
+assert.equal(run.dpr, 2, 'slow frames in the first 1.5s do not step DPR down');
+assert.equal(warmup.history.length, 1);
+
+const hitch = createDprAdapter({ deviceDpr: 3 });
+run = feed(hitch, 16, 100, 0);
+assert.equal(run.dpr, 2);
+for (let i = 0; i < 40; i++) {
+  run.now += 120;
+  hitch.noteFrame(120, run.now);
+}
+assert.equal(hitch.dpr(), 2, 'frames over 100ms are ignored');
+
 const slow = createDprAdapter({ deviceDpr: 3 });
 assert.equal(slow.dpr(), 2);
-let run = feed(slow, 40, 50, 0);
-assert.equal(run.dpr, 2, 'does not step before the 2s hold');
-run = feed(slow, 40, 30, run.now);
-assert.equal(run.dpr, 1.5, 'steps to 1.5 after p95 stays high');
+run = feed(slow, 40, 40, 0);
+assert.equal(run.dpr, 2, 'warm-up plus sample fill does not step immediately');
+run = feed(slow, 40, 80, run.now);
+assert.equal(run.dpr, 1.5, 'sustained 40ms frames after warm-up step DPR down');
 run = feed(slow, 40, 80, run.now);
 assert.equal(run.dpr, 1, 'steps to 1 after another hold');
 run = feed(slow, 16, 80, run.now);
@@ -41,11 +72,11 @@ assert.equal(run.dpr, 1, 'never steps back up mid-run');
 assert.deepEqual(slow.history.map((row) => row.dpr), [2, 1.5, 1]);
 
 const fast = createDprAdapter({ deviceDpr: 3 });
-run = feed(fast, 16, 120, 0);
+run = feed(fast, 16, 200, 0);
 assert.equal(run.dpr, 2, 'stays at 2 when p95 is under 33ms');
 
 const forced = createDprAdapter({ deviceDpr: 3, forced: 2 });
-run = feed(forced, 40, 120, 0);
+run = feed(forced, 40, 200, 0);
 assert.equal(run.dpr, 2, 'forced dpr disables adaptation');
 assert.equal(forced.history.length, 1);
 

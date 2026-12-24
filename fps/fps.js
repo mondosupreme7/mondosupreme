@@ -1736,9 +1736,9 @@
       ctx.fillRect(0, h - 4, w, 4);
     }
     for (var f = 0; f < floats.length; f++) {
-      var riseWorld = (0.7 - floats[f].life) * 0.22;
       var fp = null;
-      var height = (floats[f].height == null ? 1.25 : floats[f].height) + 0.28 + riseWorld;
+      var hitHeight = floats[f].height == null ? 1.25 : floats[f].height;
+      var height = Math.min(2.15, hitHeight + 0.18);
       if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.project) {
         fp = window.MONDO_FPS_3D.project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y, height);
       } else {
