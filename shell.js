@@ -86,6 +86,7 @@
     { kind: 'Game', title: 'Half Strike Fortress — 2Fort', href: '/fps/', text: 'fps half strike fortress sentry 2fort' },
     { kind: 'Game', title: 'Phosphor Halls', href: '/phosphor/', text: 'phosphor halls maze lamp moth crumbs wardens cold lamp' },
     { kind: 'Game', title: 'Night Ford', href: '/nightford/', text: 'night ford hopper cricket barges porch lights carts river' },
+    { kind: 'Game', title: 'Pier Lines', href: '/pier/', text: 'pier lines fishing tide trident whiting drum sheepshead cast hook' },
     { kind: 'Game', title: 'Craft', href: '/mmo/', text: 'craft mmo faction class goldhaven realm' },
     { kind: 'Game', title: 'Virtual Pet', href: '/pet/', text: 'virtual pet egg tamagotchi habitat park' },
     { kind: 'Game', title: 'Word Game', href: '/wordle/', text: 'wordle word game daily five letter puzzle' },
@@ -524,11 +525,15 @@
     { group: 'Today', title: 'Beach', href: '/beach/', icon: 'beach', text: 'beach cocoa beach call waves wind swim go stay home lifeguard' },
     { group: 'Today', title: 'Launches', href: '/launches/', icon: 'rocket', text: 'launch launches launch control cape canaveral kennedy rocket falcon artemis starship countdown' },
     { group: 'Today', title: 'Sky', href: '/sky/', icon: 'sky', text: 'sky tonight moon sunset sunrise iss space station stars cocoa' },
+    { group: 'Today', title: 'Porch', href: '/porch/', icon: 'porch', text: 'porch counter clock tide launch moon beach cocoa kitchen' },
+    { group: 'Today', title: 'Launch window', href: '/window/', icon: 'look', text: 'launch window see the rocket cape cloud glow flame cocoa look east' },
+    { group: 'Today', title: 'In season', href: '/season/', icon: 'season', text: 'season turtles manatees scrub jays stone crabs brevard week' },
     { group: 'Today', title: 'Cruises', href: '/cruises/', icon: 'ship', text: 'ships harbor cruise royal caribbean port canaveral sailing' },
     { group: 'Today', title: 'Tropics', href: '/tropics/', icon: 'storm', text: 'tropics tropical hurricane hurricanes storm storms atlantic basin cyclone nhc' },
     { group: 'Today', title: 'Local Guide', href: '/local/', icon: 'pin', text: 'local guide events calendar cocoa merritt island cocoa beach brevard town happening' },
     { group: 'Today', title: 'Planting', href: '/planting/', icon: 'sprout', text: 'planting garden zone 10a 32927 cocoa port st john vegetables herbs flowers fruit calendar' },
     { group: 'Kitchen', title: 'Recipes', href: '/recipes/', icon: 'pot', text: 'kitchen cookbook food cooking pasta dinner' },
+    { group: 'Kitchen', title: "Tonight's plate", href: '/plate/', icon: 'plate', text: 'tonight plate dinner weather recipe grocery pot grill' },
     { group: 'Kitchen', title: 'Grocery List', href: '/grocery/', icon: 'meal', text: 'grocery list shopping aisle servings cart' },
     { group: 'Kitchen', title: 'Recipe TV', href: '/daily-recipe/', icon: 'tv', text: 'daily recipe youtube show realplayer chef television' },
     { group: 'Kitchen', title: 'Stocks', href: '/stocks/', icon: 'chart', text: 'stocks market quote oversold rsi swing screen ticker informational' },
@@ -638,7 +643,12 @@
     flare: '<path d="M12 3c1.2 2 2 3.2 2 4.5a2 2 0 0 1-4 0C10 6.2 10.8 5 12 3z"/><path d="M8 11h8v3H8z"/><path d="M5 14h14l-2 4H7z"/>',
     needle: '<path d="M12 3 16 14 12 12 8 14z"/><path d="M4 18h4M16 18h4M6 21h3M15 21h3"/>',
     lamp: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M8 14.5A4 4 0 1 1 16 14.5c0 1.6-1 2.4-2 3.2V18h-4v-.3c-1-.8-2-1.6-2-3.2z"/>',
-    ford: '<path d="M4 17h16"/><path d="M7 17V10l5-4 5 4v7"/><path d="M11 17v-4h2v4"/>'
+    ford: '<path d="M4 17h16"/><path d="M7 17V10l5-4 5 4v7"/><path d="M11 17v-4h2v4"/>',
+    porch: '<path d="M3 12 12 5l9 7"/><path d="M6 11.2V20h12v-8.8"/><path d="M2 20h20"/>',
+    look: '<path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.4"/>',
+    plate: '<ellipse cx="12" cy="13" rx="8" ry="4.5"/><path d="M8.5 9c.7-1.8 2-2.8 3.5-2.8S15 7.2 15.5 9"/>',
+    season: '<path d="M12 21V9"/><path d="M12 13c-3.4-.4-5.5-2.6-5.5-5.5 3.2.2 5.5 2.4 5.5 5.5z"/><circle cx="16.5" cy="6.5" r="2"/>',
+    hook: '<path d="M9 3.5v8.2a4 4 0 0 0 8 0"/><path d="M17 11.5v2.2"/><circle cx="9" cy="3.5" r=".9" fill="currentColor" stroke="none"/>'
   };
   /* Tile fill plus a dark stroke. Same pair in light and dark so the icon never sits white-on-navy. */
   var ACCENT = {
@@ -684,7 +694,12 @@
     flare: ['#ffedd5', '#9a3412'],
     needle: ['#cffafe', '#155e75'],
     lamp: ['#fef9c3', '#854d0e'],
-    ford: ['#dbeafe', '#1e3a8a']
+    ford: ['#dbeafe', '#1e3a8a'],
+    porch: ['#ffedd5', '#9a3412'],
+    look: ['#e0e7ff', '#312e81'],
+    plate: ['#ffedd5', '#9a3412'],
+    season: ['#dcfce7', '#14532d'],
+    hook: ['#cffafe', '#155e75']
   };
   function lineSvg(name, className) {
     var cls = className ? ' class="' + className + '"' : '';

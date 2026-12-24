@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/theme-boot.js?v=2"></script>
+<script src="/ga.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondosupreme">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hqjicz4PJ00PRg9jpXNAq6AVyWuQDvpAEU34bn6KlA4=' https://www.google.com https://www.gstatic.com https://apis.google.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://ipwho.is https://api-bdc.io https://api.open-meteo.com https://air-quality-api.open-meteo.com https://marine-api.open-meteo.com https://api.weather.gov https://api.tidesandcurrents.noaa.gov https://api.met.no https://api.wheretheiss.at https://ll.thespacedevs.com https://services9.arcgis.com https://mondosupreme-3bf28-default-rtdb.firebaseio.com wss://mondosupreme-3bf28-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://securetoken.google.com https://www.googleapis.com https://*.googleapis.com https://recaptchaenterprise.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://www.google.com https://recaptcha.google.com https://*.firebaseio.com https://*.firebasedatabase.app https://mondosupreme-3bf28-default-rtdb.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Porch — Mondosupreme</title>
+<meta name="description" content="A kitchen-counter clock for Cocoa: the time, the next tide, the next launch, the moon, and the beach call.">
+<link rel="canonical" href="https://mondosupreme.com/porch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mondosupreme">
+<meta property="og:title" content="Porch — Mondosupreme">
+<meta property="og:description" content="A kitchen-counter clock for Cocoa: the time, the next tide, the next launch, the moon, and the beach call.">
+<meta property="og:url" content="https://mondosupreme.com/porch/">
+<meta property="og:image" content="https://mondosupreme.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Porch — Mondosupreme">
+<meta name="twitter:description" content="A kitchen-counter clock for Cocoa: the time, the next tide, the next launch, the moon, and the beach call.">
+<meta name="twitter:image" content="https://mondosupreme.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/recipes/styles.css?v=12">
+<link rel="stylesheet" href="/retro.css?v=7">
+<link rel="stylesheet" href="/retro-theme.css?v=2">
+<link rel="stylesheet" href="/shell.css?v=29">
+<link rel="stylesheet" href="/readable.css?v=28">
+<link rel="stylesheet" href="/today.css?v=3">
+<script src="/beach/call.js?v=1"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap hdr">
+ <a href="/porch/" class="brand">Porch</a>
+ <nav class="site-nav" aria-label="Site"></nav>
+</div></header>
+<main class="wrap today-call">
+ <section class="desk" aria-labelledby="porchCall">
+  <p class="today-kicker">Cocoa · readable from the kitchen</p>
+  <p class="porch-clock" id="porchClock" aria-hidden="true">–:–</p>
+  <p class="porch-date" id="porchDate"></p>
+  <h1 id="porchCall" class="porch-call">Checking the porch</h1>
+  <p id="porchWhy" class="today-why">Wind, tide, launch, and the moon.</p>
+  <div id="porchTape" class="today-tape" hidden></div>
+  <p id="porchSpoken" class="visually-hidden" aria-live="polite"></p>
+ </section>
+ <p class="today-fine">The clock is Eastern Time. The tide is Trident Pier. The launch list is the Cape. The beach call is the same rules as the beach page, and it is still not a lifeguard.</p>
+
+</main>
+<footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/retro-theme.js"></script>
+<script src="/era.js"></script>
+<script src="/members.js?v=6"></script>
+<script src="/shell.js?v=37"></script>
+<script src="porch.js?v=1"></script>
+</body>
+</html>
