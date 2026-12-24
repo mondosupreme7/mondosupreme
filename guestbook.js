@@ -47,10 +47,10 @@
     return text.length >= 1 && text.length <= 280 ? text : '';
   }
   function cleanHome(value) {
-    var text = String(value || '').trim().slice(0, 180);
+    var text = String(value || '').trim();
     if (!text) return '';
-    // Rules allow https:// plus 1 to 180 chars. Cap the whole field at 180 so a write never exceeds that.
-    return /^https:\/\/[^ \t\r\n]{1,180}$/.test(text) && text.length <= 180 ? text : null;
+    // Cap the whole URL, including the https:// prefix, at 180 characters.
+    return /^https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/.test(text) && text.length <= 180 ? text : null;
   }
   function cleanWhere(value) {
     var text = String(value || '').replace(/[\r\n]+/g, ' ').trim();
