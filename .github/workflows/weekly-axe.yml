@@ -1,0 +1,43 @@
+name: Weekly Axe Accessibility Checks
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # Every Monday at 9:00 UTC
+  workflow_dispatch:
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install axe-core CLI
+        run: npm install -g @axe-core/cli
+
+      - name: Run axe on key pages
+        run: |
+          mkdir -p axe-reports
+          pages=(
+            "https://mondosupreme.com/"
+            "https://mondosupreme.com/games/"
+            "https://mondosupreme.com/weather/"
+            "https://mondosupreme.com/launches/"
+            "https://mondosupreme.com/recipes/"
+          )
+          for page in "${pages[@]}"; do
+            slug=$(echo "$page" | sed 's|https://mondosupreme.com||' | sed 's|/|_|g' | sed 's|^_||' || echo "home")
+            axe "$page" --save "axe-reports/${slug:-home}.json" --exit || true
+          done
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-reports
+          path: axe-reports/
+          retention-days: 30
