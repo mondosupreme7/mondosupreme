@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'sha256-g9WGLwUud6tglVXjLhV6OTaY8Vjxc1IKnDD55HFK8wE='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://ipapi.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Page not found — Mondosupreme</title>
 <meta name="description" content="That page is not on Mondosupreme.">
@@ -29,17 +30,24 @@
 <link rel="stylesheet" href="/shell.css?v=31">
 <link rel="stylesheet" href="/readable.css?v=28">
 <link rel="stylesheet" href="/iphone.css?v=2">
+<style>
+main.wrap { max-width: 40rem; padding: 32px 16px 48px; }
+form.search-miss { display: flex; gap: 8px; margin-top: 16px; }
+form.search-miss label { flex: 1; }
+form.search-miss input { width: 100%; min-height: 44px; }
+form.search-miss button { align-self: flex-end; min-height: 44px; }
+</style>
 </head>
 <body>
-<main class="wrap" style="max-width:40rem;padding:32px 16px 48px">
+<main class="wrap">
  <h1>Page not found</h1>
  <p>That address is not on Mondosupreme. Head home, or search the site.</p>
  <p><a class="btn" href="/">Home</a></p>
- <form action="/search/" method="get" style="display:flex;gap:8px;margin-top:16px">
-  <label style="flex:1">Search
-   <input name="q" type="search" placeholder="Recipes, ships, weather…" style="width:100%;min-height:44px">
+ <form class="search-miss" action="/search/" method="get">
+  <label>Search
+   <input name="q" type="search" placeholder="Recipes, ships, weather…">
   </label>
-  <button class="btn primary" type="submit" style="align-self:flex-end;min-height:44px">Search</button>
+  <button class="btn primary" type="submit">Search</button>
  </form>
 </main>
 <script src="/shell.js?v=41"></script>
