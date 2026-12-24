@@ -33,12 +33,12 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 - Stocks (screener and quote refresh): Alpaca IEX daily OHLC when a bar exists, else Yahoo’s public chart. Volume gates stay on Yahoo because IEX volume is not consolidated (`scripts/update-oversold-stocks.py`, `scripts/alpaca_data.py`). A missing latest session is filled from Alpaca SIP daily, then Yahoo 1-minute bars (`scripts/daily_bar_fill.py`). Freshness fails closed (`scripts/data_freshness.py`).
 - Day-trade: Alpaca IEX OHLC over Yahoo volume; Yahoo’s full bar is the fallback. If Yahoo volume is missing, the engine raises rather than using IEX volume (`stocks/day-trade/engine/scripts/dtlib.py` `chart()`).
 - Crypto: Alpaca crypto bars, then Yahoo (`BTC-USD` and peers), then CoinGecko. SHIB and Canton stay on CoinGecko when Alpaca has no pair. The $20M volume gate stays on Yahoo or CoinGecko volume (`scripts/update_crypto.py`).
-- Swing settlement: Yahoo daily chart, then `daily_bar_fill.fill_settlement_bars` for a missing session (`scripts/paper_settlement.py`).
+- Swing settlement: Yahoo-first daily chart. When Yahoo is missing, stale, or fails validation, Alpaca SIP daily bars are the fallback. A missing latest Yahoo session is filled by `daily_bar_fill.fill_settlement_bars` (Alpaca SIP, then Yahoo 1-minute). The settlement log records `yahoo` or `alpaca_sip_fallback` per symbol (`scripts/paper_settlement.py`).
 - Research only: Alpaca SIP history and Robinhood read-only bars (`paper-trading/practice/backtests/`).
 
-**Missing.** `.github/workflows/paper-settlement.yml` does not pass `ALPACA_API_KEY_ID` / `ALPACA_API_SECRET_KEY`, so the SIP fill in `daily_bar_fill.py` is skipped on settlement runs. If the Yahoo chart request itself fails, settlement has no Alpaca series fallback. Live day-trade OHLC is IEX, not SIP. Alpaca Basic real-time coverage is IEX; historical SIP is delayed (see Sources).
+**Missing.** Live day-trade OHLC is IEX, not SIP. Alpaca Basic real-time coverage is IEX; historical SIP is delayed (see Sources).
 
-**One fix.** Pass the existing market-data secrets into `paper-settlement.yml`, and if the Yahoo daily chart fails, read Alpaca daily bars for that symbol before failing the settle.
+**One fix.** Keep swing settlement Yahoo-first. `.github/workflows/paper-settlement.yml` now passes the same market-data secrets as the screener, and a Yahoo miss, stale series, or failed validation reads Alpaca SIP daily bars before the settle fails closed.
 
 ## Strategies
 
@@ -98,7 +98,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 
 **Have.** Market-data keys only in Actions secrets. `scripts/alpaca_data.py` redacts key material. Tests assert the trading host and `/orders` are unused. CI uses `pull_request`, read-only token, no secrets. Actions pinned to commit SHAs. Worker secret `GH_DISPATCH_TOKEN` is a Cloudflare secret, not a repo file (`workers/cron-dispatch/wrangler.toml`). App token for data-bot pushes.
 
-**Missing.** Several data workflows set `permissions: contents: write` at workflow level. `paper-settlement.yml` cannot use Alpaca fill without the secrets (see Market data). No automated secret scan is defined in-repo beyond review rules in `ops/automation.yaml`.
+**Missing.** Several data workflows set `permissions: contents: write` at workflow level. No automated secret scan is defined in-repo beyond review rules in `ops/automation.yaml`.
 
 **One fix.** Keep trading-host calls forbidden in tests, and add the settlement Alpaca secrets only as market-data env vars, never as trading credentials.
 

@@ -1,7 +1,10 @@
 name: Settle paper book
 
 # Weekday settlement of stocks/paper/ledger.json from that session's daily OHLC.
-# Quotes are the same public Yahoo Finance daily chart the screener uses.
+# Quotes stay Yahoo-first, from the same public Yahoo Finance daily chart the
+# screener uses. When Yahoo is missing, stale, or fails validation, settlement
+# reads Alpaca SIP daily bars with the same market-data secrets as the screener.
+# Those secrets are market data only. This workflow never places an order.
 # Crons are UTC so one of them is 4:30 p.m. America/New_York in both EST and EDT:
 # 20:30 UTC is 4:30 p.m. EDT (and 3:30 p.m. EST); 21:30 UTC is 4:30 p.m. EST
 # (and 5:30 p.m. EDT). The script settles a session only at or after 4:30 p.m.
@@ -21,6 +24,9 @@ on:
     paths:
       - scripts/paper_settlement.py
       - scripts/test_paper_settlement.py
+      - scripts/alpaca_data.py
+      - scripts/daily_bar_fill.py
+      - scripts/data_freshness.py
       - scripts/test_paper_pace.mjs
       - stocks/paper/paper.js
       - .github/workflows/paper-settlement.yml
@@ -94,6 +100,10 @@ jobs:
       - name: Settle the paper book
         id: settle
         continue-on-error: true
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
         run: python3 scripts/paper_settlement.py
 
       - name: Write the daily paper scorecard
