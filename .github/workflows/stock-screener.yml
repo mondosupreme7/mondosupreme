@@ -123,15 +123,7 @@ jobs:
           else
             git add stocks/oversold.json stocks/picks-history.json scripts/universe.json stocks/config-drift.json stocks/config-drift.md
           fi
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Screener unchanged."
-            exit 0
-          fi
-          git commit -m "Update oversold stock screener"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          bash scripts/commit_and_push.sh "Update oversold stock screener" "Screener unchanged."
 
       - name: Fail when the scan published nothing new
         if: steps.fetch.outcome == 'failure'
