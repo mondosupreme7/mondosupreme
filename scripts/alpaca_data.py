@@ -908,15 +908,30 @@ def stock_bars(symbol, span):
         return list(_stock.get((span, symbol), []))
 
 
-def sip_daily_bars(symbol, start, end, opener=None, pause=None, rng=None):
+def sip_daily_bars(symbol, start, end, opener=None, pause=None, rng=None, deadline=None):
     """Completed SIP daily bars for one equity. Empty when keys are absent.
 
     Callers use this only to fill a Yahoo daily session that never arrived.
-    The IEX overlay path stays on feed=iex and still drops volume.
+    The IEX overlay path stays on feed=iex and still drops volume. `deadline`
+    is the same hard stop as the batched SIP read: timeout and retry sleep
+    cannot exceed the remaining budget, and a request is not started once
+    that budget is spent. A spent budget raises timeout instead of returning
+    an empty series that could look like a successful miss.
     """
+    if _budget_spent(deadline):
+        raise AlpacaError("timeout")
     found = sip_daily_bars_multi(
-        [symbol], start, end, opener=opener, pause=pause, rng=rng, raise_on_error=True
+        [symbol],
+        start,
+        end,
+        opener=opener,
+        pause=pause,
+        rng=rng,
+        deadline=deadline,
+        raise_on_error=True,
     )
+    if symbol not in found and _budget_spent(deadline):
+        raise AlpacaError("timeout")
     return list(found.get(symbol) or [])
 
 

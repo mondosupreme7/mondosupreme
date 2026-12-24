@@ -6,7 +6,9 @@ though that session's 1-minute bars are already published. This module appends
 that session only when a real source has it:
 
 1. Alpaca SIP daily bars, batched across symbols, when ALPACA_API_KEY_ID and
-   ALPACA_API_SECRET_KEY are set. Missing keys skip this step quietly.
+   ALPACA_API_SECRET_KEY are set. Missing keys skip this step quietly. A
+   ticker that is not in the batched cache uses a single-ticker SIP read
+   under the same hard fill deadline.
 2. Yahoo 1-minute bars aggregated over the regular session (09:30 to 16:00
    Eastern, or 13:00 on an early close).
 
@@ -403,12 +405,23 @@ def _fill_window(expected):
     return start, end
 
 
-def fetch_alpaca_sip_daily(symbol, day, opener=None, pause=None, rng=None):
-    rows, _info = fetch_alpaca_sip_result(symbol, day, opener=opener, pause=pause, rng=rng)
+def _sip_fill_deadline():
+    """Hard SIP fill deadline. Starts the 90s budget if prefetch has not."""
+    global _sip_deadline
+    with _lock:
+        if _sip_deadline is None:
+            _sip_deadline = time.monotonic() + SIP_BUDGET_SECONDS
+        return _sip_deadline
+
+
+def fetch_alpaca_sip_daily(symbol, day, opener=None, pause=None, rng=None, deadline=None):
+    rows, _info = fetch_alpaca_sip_result(
+        symbol, day, opener=opener, pause=pause, rng=rng, deadline=deadline
+    )
     return rows
 
 
-def fetch_alpaca_sip_result(symbol, day, opener=None, pause=None, rng=None):
+def fetch_alpaca_sip_result(symbol, day, opener=None, pause=None, rng=None, deadline=None):
     import alpaca_data
 
     if not alpaca_data.configured():
@@ -418,10 +431,18 @@ def fetch_alpaca_sip_result(symbol, day, opener=None, pause=None, rng=None):
             "bars": 0,
             "latest": None,
         }
+    if deadline is None:
+        deadline = _sip_fill_deadline()
+    if time.monotonic() >= deadline:
+        return [], {
+            "status": "timeout",
+            "bars": 0,
+            "latest": None,
+        }
     start, end = _session_window(day)
     try:
         rows = alpaca_data.sip_daily_bars(
-            symbol, start, end, opener=opener, pause=pause, rng=rng
+            symbol, start, end, opener=opener, pause=pause, rng=rng, deadline=deadline
         )
     except Exception as error:
         return [], {
@@ -692,7 +713,7 @@ def fill_missing_daily_bars(
                 cached, alpaca_rows, sip_info = _cached_sip(symbol, expected)
                 if not cached:
                     alpaca_rows, sip_info = fetch_alpaca_sip_result(
-                        symbol, day, opener=alpaca_opener
+                        symbol, day, opener=alpaca_opener, deadline=_sip_fill_deadline()
                     )
             filled = alpaca_bar_for_session(alpaca_rows, day)
             if filled:
