@@ -1710,5 +1710,32 @@ class SettlementReplayTest(unittest.TestCase):
         self.assertFalse(any(position.get("symbol") == "ZD" for position in updated["openPositions"]))
 
 
+class SettledRecordPruneTest(unittest.TestCase):
+    def book_with_marks(self, sessions):
+        book = {"events": [], "settledRecordSessions": {"position:p1": list(sessions)}}
+        for session in sessions:
+            book["events"].append({"type": "mark", "session": session})
+        return book
+
+    def test_old_marked_sessions_are_pruned(self):
+        book = self.book_with_marks(["2026-10-01", "2026-11-20"])
+        settle.prune_settled_record_sessions(book, date(2026, 11, 20))
+        self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-11-20"])
+
+    def test_recent_marked_sessions_are_kept(self):
+        book = self.book_with_marks(["2026-11-12", "2026-11-20"])
+        settle.prune_settled_record_sessions(book, date(2026, 11, 20))
+        self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-11-12", "2026-11-20"])
+
+    def test_old_unmarked_due_session_is_kept(self):
+        book = {
+            "events": [{"type": "mark", "session": "2026-10-01"}],
+            "settledRecordSessions": {"position:p1": ["2026-10-01", "2026-10-02"]},
+        }
+        settle.prune_settled_record_sessions(book, date(2026, 11, 20))
+        self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-10-02"])
+        self.assertFalse(settle.already_marked(book, date(2026, 10, 2)))
+
+
 if __name__ == "__main__":
     unittest.main()
