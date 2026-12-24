@@ -165,6 +165,26 @@ def step(now=None):
     for T in minutes:
         dt = datetime.fromtimestamp(T, D.ET)
         for p in list(L["openPositions"]):
+            pos_ok, pos_why = data_ok_for(p["symbol"])
+            if not pos_ok:
+                # NO_TRADE is for entries and adds. A bad print must not stop or flatten the position.
+                p["stale"] = True
+                p["staleReason"] = pos_why
+                L["stale"] = True
+                L["staleReason"] = pos_why
+                series = bars.get(p["symbol"]) or []
+                if series and series[-1].get("c"):
+                    p["last"] = round(series[-1]["c"], 4)
+                log_eval(
+                    "HOLD", p["symbol"], dt, shares=p.get("qty") or 0,
+                    stop_loss=p.get("stop") or 0.0, take_profit=p.get("target") or 0.0,
+                    rationale="HOLD open position: " + pos_why + "; no exit on bad prices",
+                    data_checks_passed=False,
+                )
+                continue
+            if p.get("stale"):
+                p.pop("stale", None)
+                p.pop("staleReason", None)
             i = idx.get(p["symbol"], {}).get(T)
             lng = p["side"] == "long"
             if dt >= st["flatten"]:
@@ -397,11 +417,22 @@ def step(now=None):
         day["lastProcessedTs"] = minutes[-1]
         day["lastProcessedBarEt"] = et_str(datetime.fromtimestamp(minutes[-1], D.ET))
     unreal = 0.0
+    any_stale = False
     for p in L["openPositions"]:
+        pos_ok, pos_why = data_ok_for(p["symbol"])
         b = bars.get(p["symbol"])
         if b:
             last = b[-1]["c"]; p["last"] = round(last, 4)
             unreal += (last - p["entry"]) * p["qty"] * (1 if p["side"] == "long" else -1)
+        if not pos_ok:
+            any_stale = True
+            p["stale"] = True
+            p["staleReason"] = pos_why
+            L["stale"] = True
+            L["staleReason"] = pos_why
+    if not any_stale and L.get("stale") and not any(p.get("stale") for p in L["openPositions"]):
+        L["stale"] = False
+        L["staleReason"] = ""
     bal = L["balances"]
     bal["equity"] = round(bal["cash"] + unreal, 2)
     bal["openNotional"] = round(sum(p["qty"] * p["entry"] for p in L["openPositions"]), 2)

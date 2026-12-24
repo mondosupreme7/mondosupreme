@@ -1441,7 +1441,50 @@ def fetch_yahoo(symbols):
     return {symbol: fetch_symbol(opener, symbol) for symbol in symbols}
 
 
-def _log_settlement_decisions(before, after, bars, applied, now):
+def _bars_unusable(book, bars):
+    for symbol in symbols_in_play(book):
+        series = (bars or {}).get(symbol)
+        if not series:
+            return True
+    return False
+
+
+def _last_close(series):
+    if isinstance(series, dict) and series:
+        last_day = sorted(series)[-1]
+        bar = series[last_day]
+        if isinstance(bar, dict) and bar.get("close"):
+            return bar["close"], last_day
+    if isinstance(series, list) and series:
+        last = series[-1]
+        close = last.get("close", last.get("c")) if isinstance(last, dict) else None
+        if close:
+            return close, last.get("barDate") or last.get("date")
+    return None, None
+
+
+def _hold_and_mark_stale(book, bars, now, reason):
+    """Update marks from the last available close, flag stale, and leave positions open."""
+    updated = copy.deepcopy(book)
+    stamp = now.isoformat(timespec="seconds") if hasattr(now, "isoformat") else str(now)
+    updated["stale"] = True
+    updated["staleReason"] = str(reason)[:240]
+    updated["staleAt"] = stamp
+    cash = cash_on_hand(updated)
+    for position in updated.get("openPositions") or []:
+        close, _day = _last_close((bars or {}).get(position.get("symbol")))
+        position["stale"] = True
+        position["staleReason"] = str(reason)[:240]
+        if close:
+            mark_position(position, to_cents(close), stamp)
+    write_balances(updated, cash, stamp, now.date() if hasattr(now, "date") else parse_day(str(now)[:10]))
+    # write_balances appends a mark event. Keep the stale flag on the book.
+    updated["stale"] = True
+    updated["staleReason"] = str(reason)[:240]
+    return updated
+
+
+def _log_settlement_decisions(before, after, bars, applied, now, stale_reason=None):
     """Append HOLD / BUY / SELL / NO_TRADE for the swing paper book. Does not change the ledger."""
     try:
         import paper_guardrails as guard
@@ -1454,6 +1497,22 @@ def _log_settlement_decisions(before, after, bars, applied, now):
     before_working = {o.get("id"): o for o in working_orders(before)}
     after_latest = {o.get("id"): o for o in latest_orders(after)}
     session = applied[-1] if applied else (now.date().isoformat() if hasattr(now, "date") else str(now)[:10])
+    if stale_reason:
+        for order in before_working.values():
+            guard.log_decision(
+                decision="NO_TRADE", ticker=order.get("symbol"),
+                rationale="working order held: " + stale_reason, data_checks_passed=False,
+                entry_type="LIMIT", timestamp=stamp, day=session,
+            )
+        for position in before_open.values():
+            guard.log_decision(
+                decision="HOLD", ticker=position.get("symbol"), shares=int(position.get("shares") or 0),
+                entry_type="LIMIT", stop_loss=float(position.get("stop") or 0),
+                take_profit=float(position.get("target") or 0),
+                rationale="HOLD open position: " + stale_reason + "; no exit on bad prices",
+                data_checks_passed=False, timestamp=stamp, day=session,
+            )
+        return
     for order_id, order in before_working.items():
         latest = after_latest.get(order_id) or order
         status = str(latest.get("status") or "").lower()
@@ -1543,15 +1602,29 @@ def settle_path(path, now, fetch=None):
     symbols = symbols_in_play(book)
     # A flat book has nothing to quote. The mark is the cash snapshot.
     bars = fetch(symbols) if symbols else {}
+    stale_hold = None
     if symbols:
         import data_freshness
 
         try:
             data_freshness.gate_ledger_marks(book, bars, now)
         except data_freshness.FreshnessError as error:
-            raise SettlementError(str(error)) from error
+            # Missing or unusable bars still fail closed. Stale-but-present bars
+            # hold the position, update the mark, and flag stale. No exit on a bad print.
+            if not bars or _bars_unusable(book, bars):
+                raise SettlementError(str(error)) from error
+            stale_hold = str(error)
         if not bars:
             raise SettlementError("settlement bars are empty")
+    if stale_hold:
+        updated = _hold_and_mark_stale(book, bars, now, stale_hold)
+        applied = []
+        _log_settlement_decisions(book, updated, bars, applied, now, stale_reason=stale_hold)
+        text = dumps(updated)
+        if text != original:
+            atomic_write(path, text)
+        print("Stale marks updated; open positions held. " + stale_hold)
+        return 0
     updated, applied = settle_book(book, bars, now)
     _log_settlement_decisions(book, updated, bars, applied, now)
     if not applied:

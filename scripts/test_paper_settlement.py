@@ -1105,6 +1105,27 @@ class PaperSettlementTest(unittest.TestCase):
         self.assertEqual(book["openPositions"][0]["entryPrice"], 46.65)
         return book
 
+    def test_stale_bars_hold_the_open_position_and_update_the_mark(self):
+        opened = self.filled()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(opened), encoding="utf-8")
+
+            def stale(_symbols):
+                # Last bar is 2026-11-11. Settling 2026-11-13 after the close needs 2026-11-13.
+                # The stale low is through the stop; that print must not exit the position.
+                return {"ZD": {"2026-11-11": bar(45, 45.5, 42, 43)}}
+
+            code = settle.settle_path(path, at("2026-11-13T16:30:00-05:00"), fetch=stale)
+            self.assertEqual(code, 0)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved["openPositions"]), 1)
+            self.assertEqual(saved["openPositions"][0]["symbol"], "ZD")
+            self.assertTrue(saved.get("stale"))
+            self.assertTrue(saved["openPositions"][0].get("stale"))
+            self.assertEqual(saved.get("closedTrades") or [], [])
+            self.assertEqual(saved["openPositions"][0]["mark"], 43)
+
 
 
 

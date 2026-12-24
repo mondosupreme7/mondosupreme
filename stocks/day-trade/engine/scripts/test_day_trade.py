@@ -1424,5 +1424,76 @@ class FetchGapReplayTest(unittest.TestCase):
             os.environ.pop("DT_NOW", None)
 
 
+class StaleDataHoldTest(unittest.TestCase):
+    def test_stale_bars_hold_the_open_position_and_do_not_exit(self):
+        day = datetime.date(2026, 12, 4)
+        aaa, spy = [], []
+        for offset in range(40):
+            hour, minute = divmod(9 * 60 + 30 + offset, 60)
+            # A low through the stop would exit if these prices were treated as live.
+            aaa.append(minute_bar(day, hour, minute, 100.2, 100.4, 98.5, 98.8))
+            spy.append(minute_bar(day, hour, minute, 500.0, 500.2, 499.8, 500.1))
+        bars = {"AAA": aaa, "SPY": spy}
+
+        def chart(sym, interval="1m", rng="5d", prepost=False):
+            return {}, bars[sym]
+
+        opened = minute_bar(day, 9, 40, 100.2, 100.4, 100.0, 100.2)
+        ledger = {
+            "account": {
+                "startingEquity": 1000.0, "openedOn": "2026-11-30", "currency": "USD",
+                "createdAt": "2026-12-04T08:00:00-05:00",
+            },
+            "balances": {
+                "cash": 1000.0, "equity": 1000.0, "openNotional": 100.0, "buyingPower": 900.0,
+                "versusStartUsd": 0.0, "versusStartPct": 0.0,
+                "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
+            },
+            "day": {
+                "date": "2026-12-04", "startEquity": 1000.0, "realizedPnl": 0.0, "trades": 1,
+                "wins": 0, "losses": 0, "halted": False, "haltReason": None, "lastProcessedTs": None,
+                "lastProcessedBarEt": None, "tradedSymbols": ["AAA"], "maxConcurrent": 1, "blocked": [],
+            },
+            "openPositions": [{
+                "id": "dt-2026-12-04-AAA-1", "symbol": "AAA", "side": "long", "setup": "ORB", "qty": 1,
+                "trigger": 100.0, "entry": 100.0, "stop": 99.0, "plannedStop": 99.0, "target": 102.0,
+                "initialRiskPerShare": 1.0, "riskUsd": 1.0, "plannedRiskUsd": 5.0, "notional": 100.0,
+                "entryTs": opened["t"], "openedAt": "2026-12-04T09:40:00-05:00",
+                "openedEt": "2026-12-04 9:40 AM ET", "beMoved": False, "planned": True,
+            }],
+            "closedTrades": [], "events": [], "dailyLog": [],
+        }
+        watch = {
+            "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True},
+            "names": [{"symbol": "AAA", "gapPct": 4.0, "rvol": 3.0, "prevClose": 96.0, "rule201PrevDay": False}],
+        }
+        previous = (D.LEDGER, D.WATCHLIST, D.BOOK, D.chart)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                os.environ["BUYS_FEED_PATH"] = os.path.join(tmp, "buys.json")
+                os.environ["PAPER_DECISION_LOG_DIR"] = tmp
+                D.LEDGER = os.path.join(tmp, "ledger.json")
+                D.WATCHLIST = os.path.join(tmp, "watchlist.json")
+                D.BOOK = tmp
+                D.chart = with_daily(chart)
+                D.save_json(D.LEDGER, ledger)
+                D.save_json(D.WATCHLIST, watch)
+                # Last fixture bar is 10:09. At 10:40 those prints are stale.
+                events = step_mod.step(at("2026-12-04T10:40:00-05:00"))
+                saved = D.load_json(D.LEDGER)
+                self.assertEqual(events, [])
+                self.assertEqual(len(saved["openPositions"]), 1)
+                self.assertEqual(saved["openPositions"][0]["symbol"], "AAA")
+                self.assertTrue(saved["openPositions"][0].get("stale"))
+                self.assertTrue(saved.get("stale"))
+                self.assertEqual(saved["closedTrades"], [])
+                self.assertFalse(any(event.get("type") == "exit" for event in saved.get("events") or []))
+                self.assertIsNotNone(saved["openPositions"][0].get("last"))
+        finally:
+            D.LEDGER, D.WATCHLIST, D.BOOK, D.chart = previous
+            os.environ.pop("BUYS_FEED_PATH", None)
+            os.environ.pop("PAPER_DECISION_LOG_DIR", None)
+
+
 if __name__ == "__main__":
     unittest.main()
