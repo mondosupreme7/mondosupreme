@@ -383,6 +383,7 @@ function stepBreaker(dt) {
         b.vx = clamp(hit * 220, -240, 240);
         b.y = p.y - b.r - 1;
         beep(300, 0.03);
+        breakerImpact(2.2, 90);
       }
       for (const brick of run.bricks) {
         if (!brick.alive) continue;
@@ -397,7 +398,7 @@ function stepBreaker(dt) {
         b.y += Math.sign(b.vy || 1) * 1.5;
         run.score += 20 * run.level;
         beep(620 + Math.min(6, run.level) * 24, 0.03);
-        feel('break', brick.x + brick.w / 2, brick.y + brick.h / 2, brick.color);
+        breakerShatter(brick.x + brick.w / 2, brick.y + brick.h / 2, brick.color);
         if (Math.random() < 0.2) {
           const types = ['multi', 'wide', 'laser'];
           run.drops.push({ type: types[Math.floor(Math.random() * 3)], x: brick.x + brick.w / 2, y: brick.y, vy: 90 });
@@ -414,6 +415,7 @@ function stepBreaker(dt) {
         brick.alive = false;
         shot.y = -99;
         run.score += 15;
+        breakerShatter(brick.x + brick.w / 2, brick.y + brick.h / 2, brick.color);
       }
     }
   });
@@ -441,7 +443,7 @@ function stepBreaker(dt) {
     run.lives -= 1;
     run.flash = 0.15;
     beep(90, 0.16, 'sawtooth');
-    feel('hurt');
+    breakerImpact(4.2, 140);
     if (run.lives <= 0) return finish();
     stickBall(run);
   }
@@ -457,7 +459,9 @@ function stepBreaker(dt) {
   }
   run.balls.forEach(b => { if (!b.stuck && Math.abs(b.vx) < 30) b.vx = b.vx < 0 ? -40 : 40; });
   stepPops(dt);
-  const mode = p.laser > 0 ? ' · LASER' : (p.wide > 0 ? ' · WIDE' : '');
+  let mode = '';
+  if (p.wide > 0) mode += ' · WIDE';
+  if (p.laser > 0) mode += ' · LASER';
   setHud('Score ' + run.score + ' · Lives ' + run.lives + ' · Level ' + run.level + mode);
 }
 
@@ -1603,60 +1607,336 @@ function mixHex(a, b, t) {
   const ch = s => Math.round(((pa >> s) & 255) + ((((pb >> s) & 255) - ((pa >> s) & 255)) * t));
   return '#' + [16, 8, 0].map(s => ch(s).toString(16).padStart(2, '0')).join('');
 }
-function drawBreakerBuffBar(x, y, w, remain, fill) {
-  const frac = clamp(remain / 8, 0, 1);
-  ctx.fillStyle = '#020617';
-  ctx.fillRect(x, y, w, 3);
-  ctx.strokeStyle = '#e0f2fe';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x + 0.5, y + 0.5, Math.max(0, w - 1), 2);
-  if (frac <= 0) return;
-  let color = fill;
-  if (remain <= 2 && breakerAllowsMotion()) {
-    const wave = 0.5 + 0.5 * Math.sin(last / 140);
-    color = mixHex(fill, '#f8fafc', 0.18 + 0.28 * wave);
+
+const BR_PART_CAP = 96;
+const BR_TRAIL_CAP = 48;
+const brParts = [];
+const brTrails = [];
+const brGlow = Object.create(null);
+const brShake = { x: 0, y: 0, mag: 0, until: 0, from: 0, dur: 1 };
+const brNoise = new Float32Array(64);
+for (let ni = 0; ni < 64; ni++) brNoise[ni] = Math.random() * 2 - 1;
+let brHitUntil = 0;
+let brTrailHead = 0;
+let brPartCursor = 0;
+let brBg = null;
+let brPlaceW = 0;
+let brPlaceH = 0;
+let brCtx = null;
+let brBW = 0;
+let brBH = 0;
+for (let pi = 0; pi < BR_PART_CAP; pi++) {
+  brParts.push({ alive: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, max: 1, size: 3, g: 240, color: '#fff' });
+}
+for (let ti = 0; ti < BR_TRAIL_CAP; ti++) {
+  brTrails.push({ x: 0, y: 0, a: 0, r: 6 });
+}
+
+function breakerCssScale() {
+  if (!canvas) return 1;
+  const rect = canvas.getBoundingClientRect();
+  return rect.height > 0 ? rect.height / H : 1;
+}
+function breakerBarHeight() {
+  return 4 / Math.max(0.35, breakerCssScale());
+}
+function breakerGlowSprite(color, w, h, pad, round) {
+  const key = color + '|' + w + '|' + h + '|' + pad + '|' + round;
+  if (brGlow[key]) return brGlow[key];
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w + pad * 2);
+  c.height = Math.ceil(h + pad * 2);
+  const g = c.getContext('2d');
+  g.shadowColor = color;
+  g.shadowBlur = pad;
+  g.fillStyle = color;
+  if (round) {
+    g.beginPath();
+    g.arc(pad + w / 2, pad + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
+    g.fill();
+    g.shadowBlur = pad * 0.4;
+    g.fill();
+  } else {
+    g.fillRect(pad, pad, w, h);
+    g.shadowBlur = pad * 0.4;
+    g.fillRect(pad, pad, w, h);
   }
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, Math.max(1, w * frac), 3);
+  brGlow[key] = c;
+  return c;
 }
-function drawBreakerBuffs(p) {
-  const bars = [];
-  if (p.wide > 0) bars.push({ remain: p.wide, fill: '#4ade80' });
-  if (p.laser > 0) bars.push({ remain: p.laser, fill: '#f0abfc' });
-  bars.forEach((bar, i) => drawBreakerBuffBar(p.x, p.y + 14 + i * 5, p.w, bar.remain, bar.fill));
+function breakerShatter(x, y, color) {
+  breakerImpact(2.6, 100);
+  if (breakerAllowsMotion()) brHitUntil = Math.max(brHitUntil, performance.now() + 50);
+  const n = 10;
+  for (let i = 0; i < n; i++) {
+    const p = brParts[brPartCursor];
+    brPartCursor = (brPartCursor + 1) % BR_PART_CAP;
+    const a = (i / n) * Math.PI * 2 + brNoise[i] * 0.4;
+    const s = 70 + (brNoise[(i + 7) & 63] + 1) * 40;
+    p.alive = true;
+    p.x = x;
+    p.y = y;
+    p.vx = Math.cos(a) * s;
+    p.vy = Math.sin(a) * s;
+    p.life = 0.34 + (brNoise[(i + 13) & 63] + 1) * 0.08;
+    p.max = p.life;
+    p.size = 2 + (i & 1);
+    p.g = 240;
+    p.color = color || '#fff';
+  }
 }
-function drawBreaker() {
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
+function breakerImpact(mag, ms) {
+  if (!breakerAllowsMotion()) return;
+  const now = performance.now();
+  brShake.mag = Math.max(brShake.mag * (brShake.until > now ? 1 : 0), mag);
+  brShake.dur = ms;
+  brShake.from = now;
+  brShake.until = now + ms;
+}
+function breakerShakeOffset() {
+  const now = performance.now();
+  if (!breakerAllowsMotion() || now >= brShake.until) {
+    brShake.x = 0;
+    brShake.y = 0;
+    return brShake;
+  }
+  const u = 1 - (now - brShake.from) / brShake.dur;
+  const m = brShake.mag * Math.max(0, u);
+  const i = (now / 16) & 63;
+  brShake.x = brNoise[i] * m;
+  brShake.y = brNoise[(i + 11) & 63] * m;
+  return brShake;
+}
+function stepBreakerFx(dt) {
+  if (!breakerAllowsMotion()) {
+    for (let i = 0; i < BR_PART_CAP; i++) brParts[i].alive = false;
+    for (let i = 0; i < BR_TRAIL_CAP; i++) brTrails[i].a = 0;
+    return;
+  }
+  for (let i = 0; i < BR_PART_CAP; i++) {
+    const p = brParts[i];
+    if (!p.alive) continue;
+    p.life -= dt;
+    if (p.life <= 0) { p.alive = false; continue; }
+    p.vy += p.g * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+  }
+  for (let i = 0; i < BR_TRAIL_CAP; i++) {
+    if (brTrails[i].a > 0) brTrails[i].a -= dt * 3.2;
+  }
+  if (run && phase === 'play') {
+    for (let bi = 0; bi < run.balls.length; bi++) {
+      const b = run.balls[bi];
+      if (b.stuck) continue;
+      const t = brTrails[brTrailHead];
+      brTrailHead = (brTrailHead + 1) % BR_TRAIL_CAP;
+      t.x = b.x;
+      t.y = b.y;
+      t.a = 1;
+      t.r = b.r;
+    }
+  }
+}
+function drawBreakerFx() {
+  if (!breakerAllowsMotion()) return;
+  for (let i = 0; i < BR_TRAIL_CAP; i++) {
+    const t = brTrails[i];
+    if (t.a <= 0) continue;
+    ctx.globalAlpha = t.a * 0.35;
+    ctx.fillStyle = '#93c5fd';
+    ctx.fillRect(t.x - 2, t.y - 2, 4, 4);
+  }
+  for (let i = 0; i < BR_PART_CAP; i++) {
+    const p = brParts[i];
+    if (!p.alive) continue;
+    ctx.globalAlpha = Math.max(0, p.life / p.max);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+}
+function breakerBgSprite() {
+  if (brBg) return brBg;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#020617');
   bg.addColorStop(1, '#1e1b4b');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(99,102,241,.16)';
+  g.lineWidth = 1;
+  g.beginPath();
+  for (let gx = 0; gx <= W; gx += 20) {
+    g.moveTo(gx + 0.5, 0);
+    g.lineTo(gx + 0.5, H);
+  }
+  for (let gy = 0; gy <= H; gy += 22) {
+    g.moveTo(0, gy + 0.5);
+    g.lineTo(W, gy + 0.5);
+  }
+  g.stroke();
   for (let i = 0; i < 28; i++) {
     const sx = (i * 97) % W;
     const sy = (i * 53) % (H * 0.7);
-    ctx.fillStyle = i % 4 === 0 ? '#e0e7ff' : '#312e81';
-    ctx.fillRect(sx, sy, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
+    g.fillStyle = i % 4 === 0 ? '#e0e7ff' : '#312e81';
+    g.fillRect(sx, sy, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
   }
+  brBg = c;
+  return c;
+}
+function breakerBrickSprite(color, w, h) {
+  const key = 'brick|' + color + '|' + w + '|' + h;
+  if (brGlow[key]) return brGlow[key];
+  const pad = 7;
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w + pad * 2);
+  c.height = Math.ceil(h + pad * 2);
+  const g = c.getContext('2d');
+  g.shadowColor = color;
+  g.shadowBlur = pad;
+  g.fillStyle = color;
+  g.fillRect(pad, pad, w - 2, h - 2);
+  g.shadowBlur = 0;
+  const glass = g.createLinearGradient(pad, pad, pad, pad + h - 2);
+  glass.addColorStop(0, '#fff');
+  glass.addColorStop(0.35, color);
+  glass.addColorStop(1, '#020617');
+  g.fillStyle = glass;
+  g.beginPath();
+  const x = pad, y = pad, rw = w - 2, rh = h - 2, r = 4;
+  g.moveTo(x + r, y);
+  g.arcTo(x + rw, y, x + rw, y + rh, r);
+  g.arcTo(x + rw, y + rh, x, y + rh, r);
+  g.arcTo(x, y + rh, x, y, r);
+  g.arcTo(x, y, x + rw, y, r);
+  g.closePath();
+  g.fill();
+  brGlow[key] = c;
+  return c;
+}
+function breakerPaddleSprite(w, laser) {
+  const key = 'paddle|' + w + '|' + (laser ? 1 : 0);
+  if (brGlow[key]) return brGlow[key];
+  const pad = 8;
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w + pad * 2);
+  c.height = 12 + pad * 2;
+  const g = c.getContext('2d');
+  const glow = laser ? '#e879f9' : '#38bdf8';
+  g.shadowColor = glow;
+  g.shadowBlur = pad;
+  g.fillStyle = glow;
+  g.fillRect(pad, pad, w, 12);
+  g.shadowBlur = 0;
+  const paddle = g.createLinearGradient(pad, pad, pad, pad + 12);
+  paddle.addColorStop(0, '#e0f2fe');
+  paddle.addColorStop(1, laser ? '#e879f9' : '#0284c7');
+  g.fillStyle = paddle;
+  g.beginPath();
+  const x = pad, y = pad, h = 12, r = 6;
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+  g.fill();
+  brGlow[key] = c;
+  return c;
+}
+function breakerBallSprite() {
+  const key = 'ball';
+  if (brGlow[key]) return brGlow[key];
+  const pad = 8, r = 6;
+  const c = document.createElement('canvas');
+  c.width = r * 2 + pad * 2;
+  c.height = r * 2 + pad * 2;
+  const g = c.getContext('2d');
+  g.shadowColor = '#7dd3fc';
+  g.shadowBlur = pad;
+  g.fillStyle = '#93c5fd';
+  g.beginPath();
+  g.arc(pad + r, pad + r, r, 0, Math.PI * 2);
+  g.fill();
+  g.shadowBlur = 0;
+  const shine = g.createRadialGradient(pad + r - 2, pad + r - 2, 1, pad + r, pad + r, r);
+  shine.addColorStop(0, '#ffffff');
+  shine.addColorStop(1, '#93c5fd');
+  g.fillStyle = shine;
+  g.beginPath();
+  g.arc(pad + r, pad + r, r, 0, Math.PI * 2);
+  g.fill();
+  brGlow[key] = c;
+  return c;
+}
+function placeBreakerCanvas() {
+  const kit = juice();
+  const host = canvas.parentElement;
+  const hw = host ? host.clientWidth : 0;
+  const hh = host ? host.clientHeight : 0;
+  if (kit && (hw !== brPlaceW || hh !== brPlaceH)) {
+    ctx = kit.placeCanvas(canvas, W, H, host);
+    brPlaceW = hw;
+    brPlaceH = hh;
+  }
+  const cssW = canvas.clientWidth || W;
+  const cssH = canvas.clientHeight || H;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(1, Math.round(cssW * dpr));
+  const bh = Math.max(1, Math.round(cssH * dpr));
+  if (canvas.width !== bw || canvas.height !== bh) {
+    canvas.width = bw;
+    canvas.height = bh;
+    brCtx = null;
+  }
+  if (!brCtx) brCtx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  ctx = brCtx;
+  if (brBW !== bw || brBH !== bh) {
+    ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    brBW = bw;
+    brBH = bh;
+  }
+  return ctx;
+}
+function drawBreakerBuffBar(x, y, w, h, remain, fill) {
+  const frac = clamp(remain / 8, 0, 1);
+  const warn = remain <= 2;
+  const motion = breakerAllowsMotion();
+  const wave = warn && motion ? 0.5 + 0.5 * Math.sin(last / 110) : 0;
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = warn ? mixHex('#e0f2fe', '#ffffff', 0.35 + 0.65 * wave) : '#e0f2fe';
+  ctx.lineWidth = warn && motion ? 1.4 + wave * 1.8 : 1.2;
+  ctx.strokeRect(x + 0.5, y + 0.5, Math.max(0, w - 1), Math.max(0, h - 1));
+  if (frac <= 0) return;
+  ctx.fillStyle = warn && motion ? mixHex(fill, '#f8fafc', 0.28 + 0.5 * wave) : fill;
+  ctx.fillRect(x, y, Math.max(1, w * frac), h);
+}
+function drawBreakerBuffs(p) {
+  const h = breakerBarHeight();
+  const gap = Math.max(2, h * 0.35);
+  if (p.wide > 0) drawBreakerBuffBar(p.x, p.y + 14, p.w, h, p.wide, '#4ade80');
+  if (p.laser > 0) drawBreakerBuffBar(p.x, p.y + 14 + h + gap, p.w, h, p.laser, '#f0abfc');
+}
+function drawBreaker() {
+  const drift = breakerAllowsMotion() ? ((last || 0) * 0.008) % 20 : 0;
+  ctx.drawImage(breakerBgSprite(), drift * 0.15, 0);
+  if (drift) ctx.drawImage(breakerBgSprite(), drift * 0.15 - W, 0);
   const bricks = run ? run.bricks : layoutBricks(1);
   bricks.forEach(b => {
     if (!b.alive) return;
-    const glass = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
-    glass.addColorStop(0, '#fff');
-    glass.addColorStop(0.35, b.color);
-    glass.addColorStop(1, '#020617');
-    ctx.fillStyle = glass;
-    roundBox(b.x + 1, b.y + 1, b.w - 2, b.h - 2, 4);
-    ctx.fill();
+    ctx.drawImage(breakerBrickSprite(b.color, b.w, b.h), b.x - 6, b.y - 6);
   });
-  const p = run ? run.paddle : { x: W / 2 - 32 + Math.sin(last / 450) * 50, y: H - 36, w: 64, laser: 0 };
-  const paddle = ctx.createLinearGradient(p.x, p.y, p.x, p.y + 12);
-  paddle.addColorStop(0, '#e0f2fe');
-  paddle.addColorStop(1, p.laser > 0 ? '#e879f9' : '#0284c7');
-  ctx.fillStyle = paddle;
-  roundBox(p.x, p.y, p.w, 12, 6);
-  ctx.fill();
+  const p = run ? run.paddle : { x: W / 2 - 32 + Math.sin(last / 450) * 50, y: H - 36, w: 64, laser: 0, wide: 0 };
+  ctx.drawImage(breakerPaddleSprite(p.w, p.laser > 0), p.x - 8, p.y - 8);
   if (run) drawBreakerBuffs(p);
   if (run) {
+    drawBreakerFx();
     run.shots.forEach(s => {
       ctx.fillStyle = '#f0abfc';
       ctx.fillRect(s.x - 1.5, s.y - 14, 3, 14);
@@ -1668,13 +1948,7 @@ function drawBreaker() {
       ctx.fill();
     });
     run.balls.forEach(b => {
-      const shine = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, 1, b.x, b.y, b.r);
-      shine.addColorStop(0, '#ffffff');
-      shine.addColorStop(1, '#93c5fd');
-      ctx.fillStyle = shine;
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.drawImage(breakerBallSprite(), b.x - b.r - 8, b.y - b.r - 8);
     });
     if (run.balls.some(ball => ball.stuck) && phase === 'play') {
       ctx.fillStyle = '#4ade80';
@@ -1685,21 +1959,20 @@ function drawBreaker() {
     drawPops();
     if (run.flash > 0) { ctx.fillStyle = 'rgba(255,40,40,.28)'; ctx.fillRect(0, 0, W, H); }
   } else {
-    const shine = ctx.createRadialGradient(W / 2 - 3, H - 90, 1, W / 2, H - 86, 8);
-    shine.addColorStop(0, '#fff');
-    shine.addColorStop(1, '#93c5fd');
-    ctx.fillStyle = shine;
-    ctx.beginPath();
-    ctx.arc(W / 2, H - 86, 8, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.drawImage(breakerBallSprite(), W / 2 - 14, H - 100);
   }
 }
 function draw() {
   if (!canvas) return;
   const kit = juice();
-  if (kit) ctx = kit.placeCanvas(canvas, W, H, canvas.parentElement);
+  if (current === 'breaker') ctx = placeBreakerCanvas();
+  else if (kit) ctx = kit.placeCanvas(canvas, W, H, canvas.parentElement);
   if (!ctx) return;
-  const off = kit ? kit.shakeOffset() : { x: 0, y: 0 };
+  const off = current === 'breaker' ? breakerShakeOffset() : (kit ? kit.shakeOffset() : brShake);
+  if (current !== 'breaker') {
+    brShake.x = off.x;
+    brShake.y = off.y;
+  }
   ctx.clearRect(0, 0, W, H);
   ctx.save();
   ctx.translate(off.x, off.y);
@@ -1707,7 +1980,7 @@ function draw() {
   else if (current === 'kitchen') drawKitchen();
   else if (current === 'breaker') drawBreaker();
   else drawCoil();
-  if (kit) kit.drawParticles(ctx);
+  if (kit && current !== 'breaker') kit.drawParticles(ctx);
   if (phase === 'attract') {
     ctx.fillStyle = 'rgba(0,0,0,.25)';
     ctx.fillRect(0, 0, W, H);
@@ -1718,7 +1991,10 @@ function frame(ts) {
   if (!raf || document.hidden) { raf = 0; return; }
   const raw = Math.min(0.033, last ? (ts - last) / 1000 : 0.016);
   const kit = juice();
-  const dt = kit ? kit.timeScale(raw) : raw;
+  let dt = raw;
+  if (current === 'breaker') {
+    if (breakerAllowsMotion() && performance.now() < brHitUntil) dt = 0;
+  } else if (kit) dt = kit.timeScale(raw);
   last = ts;
   if (phase === 'play' && run) {
     if (current === 'seas') stepSeas(dt);
@@ -1726,8 +2002,9 @@ function frame(ts) {
     else if (current === 'breaker') stepBreaker(dt);
     else stepCoil(dt);
   }
+  if (current === 'breaker') stepBreakerFx(raw);
   fireBuf = Math.max(0, fireBuf - dt);
-  if (kit) kit.stepParticles(raw);
+  if (kit && current !== 'breaker') kit.stepParticles(raw);
   draw();
   raf = requestAnimationFrame(frame);
 }
