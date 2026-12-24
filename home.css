@@ -555,14 +555,14 @@ html[data-theme="dark"] body.home-page:has(.home-brief) .home-visits .counter{
     height:260px;
     pointer-events:none;
     background:
-      radial-gradient(closest-side at 22% 40%, rgb(6 182 212 / .22), transparent 72%),
-      radial-gradient(closest-side at 82% 30%, rgb(139 92 246 / .22), transparent 72%);
+      radial-gradient(closest-side at 22% 40%, rgb(6 182 212 / .30), transparent 72%),
+      radial-gradient(closest-side at 82% 30%, rgb(139 92 246 / .30), transparent 72%);
     filter:blur(28px);
   }
   html[data-theme="dark"] body.home-page:has(.home-brief) .today-card{
     background-image:
-      radial-gradient(120% 80% at 100% 0%, rgb(6 182 212 / .10), transparent 60%),
-      radial-gradient(120% 80% at 0% 100%, rgb(139 92 246 / .10), transparent 60%) !important;
+      radial-gradient(120% 80% at 100% 0%, rgb(6 182 212 / .14), transparent 60%),
+      radial-gradient(120% 80% at 0% 100%, rgb(139 92 246 / .14), transparent 60%) !important;
   }
   html[data-theme="dark"] body.home-page:has(.home-brief) :is(.today-card,.home-row,.home-quote,.home-visits){
     transition:border-color .18s ease, box-shadow .18s ease;
