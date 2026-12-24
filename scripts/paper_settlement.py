@@ -1441,6 +1441,95 @@ def fetch_yahoo(symbols):
     return {symbol: fetch_symbol(opener, symbol) for symbol in symbols}
 
 
+def _log_settlement_decisions(before, after, bars, applied, now):
+    """Append HOLD / BUY / SELL / NO_TRADE for the swing paper book. Does not change the ledger."""
+    try:
+        import paper_guardrails as guard
+    except ImportError:
+        return
+    day = applied[-1] if applied else session_day(now) if "session_day" in globals() else None
+    stamp = now.isoformat(timespec="seconds") if hasattr(now, "isoformat") else str(now)
+    before_open = {p.get("id"): p for p in (before.get("openPositions") or []) if isinstance(p, dict)}
+    after_open = {p.get("id"): p for p in (after.get("openPositions") or []) if isinstance(p, dict)}
+    before_working = {o.get("id"): o for o in working_orders(before)}
+    after_latest = {o.get("id"): o for o in latest_orders(after)}
+    session = applied[-1] if applied else (now.date().isoformat() if hasattr(now, "date") else str(now)[:10])
+    for order_id, order in before_working.items():
+        latest = after_latest.get(order_id) or order
+        status = str(latest.get("status") or "").lower()
+        symbol = order.get("symbol")
+        series = (bars or {}).get(symbol)
+        data_ok = True
+        data_why = ""
+        if series is not None:
+            ok, why = guard.check_daily_data(symbol, bars=_bars_as_list(series), now=now)
+            data_ok, data_why = ok, why or ""
+        if not data_ok:
+            guard.log_decision(
+                decision="NO_TRADE", ticker=symbol, rationale=data_why, data_checks_passed=False,
+                entry_type="LIMIT", timestamp=stamp, day=session,
+            )
+            continue
+        if status == "filled":
+            guard.log_decision(
+                decision="BUY", ticker=symbol, shares=int(latest.get("shares") or order.get("shares") or 0),
+                entry_type="LIMIT", stop_loss=float(order.get("stop") or 0),
+                take_profit=float(order.get("target") or 0),
+                risk_dollars=float(order.get("riskUsdAtLimit") or 0),
+                rationale="working swing limit filled",
+                data_checks_passed=True, timestamp=stamp, day=session,
+                thesis="Swing limit fill of an existing working order",
+                invalidation_price=float(order.get("stop") or 0),
+                bear_case=guard.bear_case_for("swing limit", "long", order.get("stop")),
+            )
+        elif status == "expired":
+            guard.log_decision(
+                decision="NO_TRADE", ticker=symbol, rationale="working limit expired unfilled",
+                data_checks_passed=True, entry_type="LIMIT", timestamp=stamp, day=session,
+            )
+        else:
+            guard.log_decision(
+                decision="HOLD", ticker=symbol, rationale="working limit still unfilled",
+                data_checks_passed=True, entry_type="LIMIT", timestamp=stamp, day=session,
+            )
+    for pos_id, position in before_open.items():
+        symbol = position.get("symbol")
+        if pos_id not in after_open:
+            closed = next((t for t in (after.get("closedTrades") or []) if t.get("id") == pos_id), {})
+            guard.log_decision(
+                decision="SELL", ticker=symbol, shares=int(position.get("shares") or 0),
+                entry_type="MARKET", stop_loss=float(position.get("stop") or 0),
+                take_profit=float(position.get("target") or 0),
+                rationale="swing position closed: " + str(closed.get("reason") or closed.get("exitReason") or "exit"),
+                data_checks_passed=True, timestamp=stamp, day=session,
+            )
+        else:
+            guard.log_decision(
+                decision="HOLD", ticker=symbol, shares=int(position.get("shares") or 0),
+                entry_type="LIMIT", stop_loss=float(position.get("stop") or 0),
+                take_profit=float(position.get("target") or 0),
+                rationale="open swing position held",
+                data_checks_passed=True, timestamp=stamp, day=session,
+            )
+    if not before_working and not before_open:
+        guard.log_decision(
+            decision="HOLD", ticker="", rationale="flat swing paper book; settlement marked cash only",
+            data_checks_passed=True, entry_type="LIMIT", timestamp=stamp, day=session,
+        )
+
+
+def _bars_as_list(series):
+    if isinstance(series, list):
+        return series
+    if isinstance(series, dict):
+        rows = []
+        for day, bar in sorted(series.items()):
+            if isinstance(bar, dict):
+                rows.append(dict(bar, date=day, barDate=day))
+        return rows
+    return []
+
+
 def settle_path(path, now, fetch=None):
     if fetch is None:
         fetch = fetch_yahoo
@@ -1464,6 +1553,7 @@ def settle_path(path, now, fetch=None):
         if not bars:
             raise SettlementError("settlement bars are empty")
     updated, applied = settle_book(book, bars, now)
+    _log_settlement_decisions(book, updated, bars, applied, now)
     if not applied:
         print("Sessions already settled.")
         return 0

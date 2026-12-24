@@ -260,6 +260,7 @@ class WorkflowScheduleTest(unittest.TestCase):
                 "scripts/universe.json",
                 "stocks/config-drift.json",
                 "stocks/config-drift.md",
+                "paper-trading/logs",
             ],
         )
         self.assertIn("if: always()", text)
