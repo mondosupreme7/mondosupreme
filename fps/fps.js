@@ -122,6 +122,7 @@
   var useHeld = false;
   var useLatch = false;
   var look = { on: false, x: 0, y: 0, id: 0 };
+  var stickAnchor = { on: false, x: 0, y: 0, id: 0 };
   var pitch = 0;
   var scopeLevel = 0;
   var flash = 0;
@@ -603,24 +604,8 @@
   }
 
   function syncPlayViewport() {
-    var root = document.documentElement;
-    if (!document.body.classList.contains('fps-live')) {
-      root.style.removeProperty('--vv-top');
-      root.style.removeProperty('--vv-h');
-      root.style.removeProperty('--fps-nav');
-      return;
-    }
-    var vv = window.visualViewport;
-    var top = vv ? vv.offsetTop : 0;
-    var h = vv ? vv.height : window.innerHeight;
-    var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : Math.round;
-    root.style.setProperty('--vv-top', cssPx(top) + 'px');
-    root.style.setProperty('--vv-h', cssPx(h) + 'px');
-    var nav = document.querySelector('.studio-nav');
-    var navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
-    var fromScreen = navH >= 36;
-    if (!fromScreen) navH = 44;
-    root.style.setProperty('--fps-nav', (fromScreen ? cssPx(navH) : navH) + 'px');
+    var stage = $('stage');
+    if (stage && window.MONDO_FPS_3D && window.MONDO_FPS_3D.resize) window.MONDO_FPS_3D.resize();
   }
 
   function setLiveHook(on) {
@@ -758,11 +743,21 @@
     if (ul) ul.textContent = '';
   }
 
-  function floatText(x, y, text, color) {
+  function floatHeight(ent) {
+    if (!ent) return 1.25;
+    if (ent.kind === 'headcrab') return 0.78;
+    if (ent.kind === 'turret' || ent.kind === 'sentry') return 0.58;
+    return 1.48;
+  }
+
+  function floatText(x, y, text, color, height) {
     var p = project(x, y);
     floats.push({
       x: p ? p.x : 160,
       y: p ? p.y : 80,
+      wx: x,
+      wy: y,
+      height: height == null ? 1.25 : height,
       text: text,
       color: color || '#ffd24a',
       life: 0.7
@@ -826,7 +821,7 @@
       ent.hurtUntil = Date.now() + 140;
       if (ent.hp <= 0 && !ent.deadAt) ent.deadAt = Date.now();
       queueHit(ent.uid, dmg);
-      floatText(ent.x, ent.y, String(dmg), '#ffd24a');
+      floatText(ent.x, ent.y, String(dmg), '#ffd24a', floatHeight(ent));
       if (fromPlayer) noteHit(ent.hp <= 0);
       if (ent.hp <= 0 && !ent.credited) {
         ent.credited = true;
@@ -836,7 +831,7 @@
     }
     ent.hp -= dmg;
     ent.hurtUntil = Date.now() + 140;
-    floatText(ent.x, ent.y, String(dmg), ent.team === player.team ? '#7ec8ff' : '#ffd24a');
+    floatText(ent.x, ent.y, String(dmg), ent.team === player.team ? '#7ec8ff' : '#ffd24a', floatHeight(ent));
     if (ent.hp <= 0) {
       ent.hp = 0;
       if (!ent.deadAt) ent.deadAt = Date.now();
@@ -890,7 +885,7 @@
     player.hp -= dmg;
     if (typeof ax === 'number' && typeof ay === 'number') noteHurtArc(ax, ay, hit);
     else hurtFlash = 0.28;
-    floatText(player.x, player.y, String(dmg), '#ff4040');
+    floatText(player.x, player.y, String(dmg), '#ff4040', 1.2);
     noise(0.05, 0.03);
     if (player.hp <= 0) {
       player.hp = 0;
@@ -1046,7 +1041,7 @@
     sentries.forEach(consider);
     remotes.forEach(consider);
     if (best) damageEnt(best, dmg, weapon, true);
-    else floatText(player.x + dx * Math.min(bestT, 4), player.y + dy * Math.min(bestT, 4), '·', '#ffffff');
+    else floatText(player.x + dx * Math.min(bestT, 4), player.y + dy * Math.min(bestT, 4), '·', '#ffffff', 1.2);
     impacts.push({ x: player.x + dx * Math.max(0.4, bestT - 0.05), y: player.y + dy * Math.max(0.4, bestT - 0.05), life: 6 });
     if (impacts.length > 24) impacts.shift();
   }
@@ -1084,7 +1079,7 @@
     bots.forEach(function (e) { splash(e, false); });
     sentries.forEach(function (e) { splash(e, false); });
     remotes.forEach(function (e) { splash(e, false); });
-    floatText(r.x, r.y, 'BOOM', '#ffaa33');
+    floatText(r.x, r.y, 'BOOM', '#ffaa33', 0.8);
     noise(0.2, 0.07);
   }
 
@@ -1592,17 +1587,31 @@
     paintHud();
   }
 
+  var lastHudInfo = '';
+  var lastHudAmmo = '';
+  function setHudText(el, text, slot) {
+    if (!el) return;
+    if (slot === 'info') {
+      if (text === lastHudInfo) return;
+      lastHudInfo = text;
+    } else {
+      if (text === lastHudAmmo) return;
+      lastHudAmmo = text;
+    }
+    el.textContent = text;
+  }
+
   function paintHud() {
     var info = $('matchInfo');
     var ammo = $('ammoLine');
     if (!info || !player) return;
     var hp = Math.max(0, Math.round(player.hp));
     if (state.phase === 'clear' || state.phase === 'roundend') {
-      info.textContent = state.endText || '';
+      setHudText(info, state.endText || '', 'info');
     } else if (state.phase === 'dead') {
-      info.textContent = state.mode === 'cs' ? 'ELIMINATED — wait for the round' : 'You died. Respawning…';
+      setHudText(info, state.mode === 'cs' ? 'ELIMINATED — wait for the round' : 'You died. Respawning…', 'info');
     } else if (state.mode === 'hl') {
-      info.textContent = 'HEALTH ' + hp + ' | SUIT ' + Math.round(player.suit);
+      setHudText(info, 'HEALTH ' + hp + ' | SUIT ' + Math.round(player.suit), 'info');
     } else if (state.mode === 'cs') {
       var clock = Math.max(0, Math.ceil(state.roundTime));
       var mm = Math.floor(clock / 60);
@@ -1613,7 +1622,7 @@
       else if (bomb && bomb.carrier === 'player') line += bomb.planting > 0 ? ' · planting' : ' · bomb';
       else if (bomb && bomb.defusing > 0) line += ' · defusing';
       if (state.buyTime > 0) line += ' · buy ' + Math.ceil(state.buyTime);
-      info.textContent = line;
+      setHudText(info, line, 'info');
     } else {
       var cls = (player.cls || 'soldier').toUpperCase();
       var line2 = 'RED ' + score.red + ' : ' + score.blue + ' BLU | ' + cls + ' | HP ' + hp;
@@ -1621,10 +1630,10 @@
         var enemy = player.team === 'red' ? flags.blue : flags.red;
         if (enemy && enemy.carrier === 'player') line2 += ' | FLAG';
       }
-      info.textContent = line2;
+      setHudText(info, line2, 'info');
     }
-    if (state.phase === 'dead') ammo.textContent = '';
-    else ammo.textContent = ammoText() + (scopeLevel && gun().scope ? '  ' + (scopeLevel === 2 ? '4x' : '2x') : '');
+    if (state.phase === 'dead') setHudText(ammo, '', 'ammo');
+    else setHudText(ammo, ammoText() + (scopeLevel && gun().scope ? '  ' + (scopeLevel === 2 ? '4x' : '2x') : ''), 'ammo');
   }
 
   function ammoText() {
@@ -1681,9 +1690,152 @@
     return base;
   }
 
+  var hudBox = { w: 0, h: 0 };
+  var hudBoxAt = 0;
+  function hudSize() {
+    var now = performance.now();
+    if (hudBox.w && now - hudBoxAt < 250) return hudBox;
+    var stage = $('stage');
+    var box = stage ? stage.getBoundingClientRect() : null;
+    if (!box || box.width < 2 || box.height < 2) return null;
+    var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : function (n) { return Math.round(n); };
+    VIEW_W = Math.max(2, cssPx(box.width));
+    VIEW_H = Math.max(2, cssPx(box.height));
+    hudBox.w = VIEW_W;
+    hudBox.h = VIEW_H;
+    hudBoxAt = now;
+    return hudBox;
+  }
+
+  function drawHudOverlay() {
+    var hud = $('hud');
+    var size = hudSize();
+    if (!hud || !size || !player) return;
+    updateCam();
+    if (hud.width !== size.w || hud.height !== size.h) {
+      hud.width = size.w;
+      hud.height = size.h;
+    }
+    var ctx = hud._fpsCtx || (hud._fpsCtx = hud.getContext('2d'));
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = false;
+    var w = size.w;
+    var h = size.h;
+    var fullClear = floats.length || hurtFlash > 0 || hurtArcs.length || (scopeLevel && gun().scope) || hitMark.until > performance.now() || state.phase === 'roundend' || state.phase === 'dead' || state.phase === 'clear';
+    if (fullClear) ctx.clearRect(0, 0, w, h);
+    else {
+      ctx.clearRect(0, 0, 64, 64);
+      ctx.clearRect(w * 0.5 - 8, h * 0.5 - 8, 16, 16);
+    }
+    drawRadar(ctx);
+    if (hurtFlash > 0 && !reduceMotion) {
+      ctx.fillStyle = 'rgba(180, 0, 0, ' + Math.min(0.45, hurtFlash) + ')';
+      ctx.fillRect(0, 0, 4, h);
+      ctx.fillRect(w - 4, 0, 4, h);
+      ctx.fillRect(0, 0, w, 4);
+      ctx.fillRect(0, h - 4, w, 4);
+    }
+    for (var f = 0; f < floats.length; f++) {
+      var fp = null;
+      var hitHeight = floats[f].height == null ? 1.25 : floats[f].height;
+      var height = Math.min(2.15, hitHeight + 0.18);
+      if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.project) {
+        fp = window.MONDO_FPS_3D.project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y, height);
+      } else {
+        fp = project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y);
+      }
+      var nearSelf = Math.hypot((floats[f].wx != null ? floats[f].wx : player.x) - player.x, (floats[f].wy != null ? floats[f].wy : player.y) - player.y) < 0.45;
+      var tx = fp ? fp.x : floats[f].x;
+      var ty = fp ? fp.y : floats[f].y;
+      if (!fp && nearSelf) {
+        tx = w * 0.5;
+        ty = h * 0.62;
+      }
+      if (!window.MONDO_FPS_3D || !window.MONDO_FPS_3D.project) ty -= (0.7 - floats[f].life) * 18;
+      else if (!fp && nearSelf) ty -= (0.7 - floats[f].life) * 16;
+      if (ty < 28) ty = 28;
+      if (ty > h - 28) ty = h - 28;
+      ctx.globalAlpha = 1;
+      ctx.font = '700 14px monospace';
+      ctx.textAlign = 'center';
+      var label = String(floats[f].text);
+      var tw = Math.max(16, ctx.measureText(label).width);
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(tx - tw * 0.5 - 4, ty - 13, tw + 8, 17);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#0b1220';
+      ctx.strokeText(label, tx, ty);
+      ctx.fillStyle = '#ff5a5a';
+      ctx.fillText(label, tx, ty);
+    }
+    ctx.globalAlpha = 1;
+    if (scopeLevel && gun().scope) {
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.arc(w / 2, h / 2, scopeLevel === 2 ? 58 : 72, 0, Math.PI * 2, true);
+      ctx.fill('evenodd');
+      ctx.strokeStyle = '#d8d8d8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 40, h / 2);
+      ctx.lineTo(w / 2 + 40, h / 2);
+      ctx.moveTo(w / 2, h / 2 - 40);
+      ctx.lineTo(w / 2, h / 2 + 40);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(w / 2 - 5, h / 2, 10, 1);
+      ctx.fillRect(w / 2, h / 2 - 5, 1, 10);
+    }
+    drawHurtArcs(ctx, w, h);
+    if (hitMark.until > performance.now() && !reduceMotion) {
+      var hx = w / 2;
+      var hy2 = h / 2;
+      var gap = hitMark.kill ? 5 : 4;
+      var len = hitMark.kill ? 12 : 8;
+      ctx.strokeStyle = hitMark.kill ? '#ff4040' : '#f8fafc';
+      ctx.lineWidth = hitMark.kill ? 3 : 2;
+      ctx.beginPath();
+      ctx.moveTo(hx - gap - len, hy2 - gap - len);
+      ctx.lineTo(hx - gap, hy2 - gap);
+      ctx.moveTo(hx + gap + len, hy2 - gap - len);
+      ctx.lineTo(hx + gap, hy2 - gap);
+      ctx.moveTo(hx - gap - len, hy2 + gap + len);
+      ctx.lineTo(hx - gap, hy2 + gap);
+      ctx.moveTo(hx + gap + len, hy2 + gap + len);
+      ctx.lineTo(hx + gap, hy2 + gap);
+      ctx.stroke();
+    }
+    if (state.phase === 'roundend' || state.phase === 'dead' || state.phase === 'clear') {
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
+      ctx.fillRect(8, h / 2 - 26, w - 16, 52);
+      ctx.fillStyle = state.phase === 'dead' ? '#fecaca' : '#fde68a';
+      ctx.font = '700 13px sans-serif';
+      ctx.textAlign = 'center';
+      var banner = state.phase === 'dead'
+        ? (state.mode === 'cs' ? 'Eliminated — round still going' : 'You died. Respawning')
+        : (state.endText || 'Round over');
+      var cut = banner.indexOf(' — ');
+      ctx.fillText(cut > 0 ? banner.slice(0, cut) : banner, w / 2, h / 2 - 4);
+      if (cut > 0) ctx.fillText(banner.slice(cut + 3), w / 2, h / 2 + 14);
+    }
+  }
+
   function render() {
     var view = $('view');
     if (!view || !player) return;
+    if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.pending) return;
+    if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.active && window.MONDO_FPS_3D.render) {
+      try {
+        window.MONDO_FPS_3D.render();
+        drawHudOverlay();
+        drawStick();
+        return;
+      } catch (err) {
+        window.MONDO_FPS_3D.active = false;
+      }
+    }
     var stage = $('stage');
     var box = stage ? stage.getBoundingClientRect() : null;
     if (!box || box.width < 2 || box.height < 2) return;
@@ -2231,9 +2383,9 @@
       ctx.fillStyle = color;
       ctx.fillRect(px, py, 2, 2);
     }
-    monsters.forEach(function (m) { if (m.hp > 0) dot(m.x, m.y, '#e0c04a'); });
-    bots.forEach(function (b) { if (b.hp > 0) dot(b.x, b.y, b.team === player.team ? '#7ec8ff' : '#ff5555'); });
-    remotes.forEach(function (r) { if (r.hp > 0) dot(r.x, r.y, '#ffffff'); });
+    for (var mi = 0; mi < monsters.length; mi++) if (monsters[mi].hp > 0) dot(monsters[mi].x, monsters[mi].y, '#e0c04a');
+    for (var bi = 0; bi < bots.length; bi++) if (bots[bi].hp > 0) dot(bots[bi].x, bots[bi].y, bots[bi].team === player.team ? '#7ec8ff' : '#ff5555');
+    for (var ri = 0; ri < remotes.length; ri++) if (remotes[ri].hp > 0) dot(remotes[ri].x, remotes[ri].y, '#ffffff');
     if (bomb && bomb.planted) dot(bomb.x, bomb.y, '#ff9900');
     ctx.fillStyle = '#e2e8f0';
     ctx.beginPath();
@@ -2242,9 +2394,14 @@
     ctx.restore();
   }
 
+  var stickDrawnX = 99;
+  var stickDrawnY = 99;
   function drawStick() {
     var c = $('stick');
     if (!c) return;
+    if (stick.x === stickDrawnX && stick.y === stickDrawnY) return;
+    stickDrawnX = stick.x;
+    stickDrawnY = stick.y;
     if (window.MONDO_JUICE) window.MONDO_JUICE.sharpCanvas(c, 100, 100);
     var g = c.getContext('2d');
     var w = 100;
@@ -2684,7 +2841,15 @@
         return;
       }
       var touchBox = view.getBoundingClientRect();
-      if (e.clientX < touchBox.left + touchBox.width * 0.42) return;
+      if (e.clientX < touchBox.left + touchBox.width * 0.5) {
+        stickAnchor.x = e.clientX;
+        stickAnchor.y = e.clientY;
+        stickAnchor.id = e.pointerId;
+        stickAnchor.on = true;
+        stickFromAnchor(e);
+        try { view.setPointerCapture(e.pointerId); } catch (err) { /* touch already ended */ }
+        return;
+      }
       look.on = true;
       look.x = e.clientX;
       look.y = e.clientY;
@@ -2697,6 +2862,10 @@
       if (document.pointerLockElement === view) {
         player.ang += (e.movementX || 0) * 0.005 * sens;
         pitch = Math.max(-80, Math.min(80, pitch - (e.movementY || 0) * 0.35 * sens));
+        return;
+      }
+      if (stickAnchor.on && e.pointerId === stickAnchor.id) {
+        stickFromAnchor(e);
         return;
       }
       if (!look.on || e.pointerId !== look.id) return;
@@ -2712,9 +2881,10 @@
     });
     view.addEventListener('pointerup', function (e) {
       look.on = false;
+      if (stickAnchor.on && e.pointerId === stickAnchor.id) stickOff();
       if (e.pointerType === 'mouse') fireHeld = false;
     });
-    view.addEventListener('pointercancel', function () { look.on = false; fireHeld = false; });
+    view.addEventListener('pointercancel', function () { look.on = false; fireHeld = false; stickOff(); });
     document.addEventListener('pointerlockchange', function () {
       if (document.pointerLockElement !== view) { fireHeld = false; look.on = false; }
     });
@@ -2739,7 +2909,21 @@
       stickAt(e);
     });
     stickCv.addEventListener('pointermove', function (e) { if (stick.on) stickAt(e); });
-    function stickOff() { stick.on = false; stick.x = 0; stick.y = 0; }
+    function stickOff() {
+      stick.on = false;
+      stick.x = 0;
+      stick.y = 0;
+      stickAnchor.on = false;
+    }
+    function stickFromAnchor(e) {
+      var dx = (e.clientX - stickAnchor.x) / 36;
+      var dy = (e.clientY - stickAnchor.y) / 36;
+      var m = Math.hypot(dx, dy) || 1;
+      if (m > 1) { dx /= m; dy /= m; }
+      stick.x = dx;
+      stick.y = dy;
+      stick.on = true;
+    }
     stickCv.addEventListener('pointerup', stickOff);
     stickCv.addEventListener('pointercancel', stickOff);
     stickCv.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
@@ -2769,10 +2953,17 @@
       if (e.code === 'KeyE') useHeld = false;
     });
     window.addEventListener('blur', function () { keys = {}; fireHeld = false; useHeld = false; stickOff(); });
-    window.addEventListener('resize', syncPlayViewport);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', syncPlayViewport);
-      window.visualViewport.addEventListener('scroll', syncPlayViewport);
+    if (window.ResizeObserver) {
+      var stageEl = $('stage');
+      if (stageEl) {
+        var stageObs = new ResizeObserver(function () { syncPlayViewport(); });
+        stageObs.observe(stageEl);
+      }
+      var playEl = $('play');
+      if (playEl) {
+        var playObs = new ResizeObserver(function () { syncPlayViewport(); });
+        playObs.observe(playEl);
+      }
     }
     $('ownerBtn').addEventListener('click', function () {
       if (net.user && net.user.email) {
@@ -2839,7 +3030,67 @@
   bind();
   bootNet();
 
-  window.MONDO_FPS = {
+  var fpsView = {
+    player: null,
+    state: null,
+    grid: null,
+    doors: null,
+    decals: null,
+    sites: null,
+    flags: null,
+    monsters: null,
+    bots: null,
+    remotes: null,
+    rockets: null,
+    sentries: null,
+    bomb: null,
+    impacts: null,
+    pitch: 0,
+    crouch: false,
+    jumpT: 0,
+    flash: 0,
+    swing: 0,
+    recoil: 0,
+    walkPhase: 0,
+    scopeLevel: 0,
+    reduceMotion: false,
+    gunId: '',
+    gun: null
+  };
+  window.MONDO_FPS_VIEW = {
+    view: function () {
+      fpsView.player = player;
+      fpsView.state = state;
+      fpsView.grid = grid;
+      fpsView.doors = doors;
+      fpsView.decals = decals;
+      fpsView.sites = sites;
+      fpsView.flags = flags;
+      fpsView.monsters = monsters;
+      fpsView.bots = bots;
+      fpsView.remotes = remotes;
+      fpsView.rockets = rockets;
+      fpsView.sentries = sentries;
+      fpsView.bomb = bomb;
+      fpsView.impacts = impacts;
+      fpsView.pitch = pitch;
+      fpsView.crouch = crouch;
+      fpsView.jumpT = jumpT;
+      fpsView.flash = flash;
+      fpsView.swing = swing;
+      fpsView.recoil = recoil;
+      fpsView.walkPhase = walkPhase;
+      fpsView.scopeLevel = scopeLevel;
+      fpsView.reduceMotion = reduceMotion;
+      fpsView.gunId = gunId();
+      fpsView.gun = gun();
+      return fpsView;
+    }
+  };
+
+  var debugOn = false;
+  try { debugOn = new URLSearchParams(window.location.search).get('debug') === '1'; } catch (err) { debugOn = false; }
+  if (debugOn) window.MONDO_FPS = {
     connect: connect,
     deploy: deploy,
     disconnect: disconnect,
@@ -2858,6 +3109,37 @@
     },
     teleport: function (x, y) { if (player) { player.x = x; player.y = y; } },
     face: function (x, y) { if (player) player.ang = Math.atan2(y - player.y, x - player.x); },
-    snapshot: snapshot
+    snapshot: snapshot,
+    view: function () {
+      return {
+        player: player,
+        state: state,
+        grid: grid,
+        doors: doors,
+        decals: decals,
+        sites: sites,
+        flags: flags,
+        monsters: monsters,
+        bots: bots,
+        remotes: remotes,
+        rockets: rockets,
+        sentries: sentries,
+        bomb: bomb,
+        impacts: impacts,
+        pitch: pitch,
+        crouch: crouch,
+        jumpT: jumpT,
+        flash: flash,
+        swing: swing,
+        recoil: recoil,
+        walkPhase: walkPhase,
+        scopeLevel: scopeLevel,
+        reduceMotion: reduceMotion,
+        gunId: gunId(),
+        gun: gun()
+      };
+    },
+    dpr: null,
+    dprHistory: null
   };
 })();
