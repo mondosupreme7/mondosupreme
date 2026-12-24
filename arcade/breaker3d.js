@@ -1,4 +1,4 @@
-import * as THREE from '/vendor/three/r170/three.module.min.js?v=2';
+import * as THREE from '../vendor/three/r170/three.module.min.js?v=2';
 
 const W = 360;
 const H = 520;
@@ -9,13 +9,13 @@ const BALL_CAP = 4;
 const DROP_CAP = 12;
 const SHOT_CAP = 8;
 const FADE_MS = 220;
-const BOARD_TILT = 0.08;
-const CAM_LEAN = 0.035;
+export const BOARD_TILT = 0.06;
+export const CAM_LEAN = 0.02;
 
-const TUNE = {
-  camFov: 40,
-  camY: 545,
-  camZ: 418,
+export const TUNE = {
+  camFov: 46,
+  camY: 640,
+  camZ: 500,
   lookY: 0,
   lookZ: -6,
   brickH: 13,
@@ -27,14 +27,56 @@ const TUNE = {
   shakeScale: 1.15
 };
 
+export function applyBreakerCamera(camera, aspect) {
+  camera.fov = TUNE.camFov;
+  camera.aspect = aspect;
+  camera.near = 8;
+  camera.far = 1800;
+  camera.position.set(0, TUNE.camY, TUNE.camZ);
+  camera.lookAt(0, TUNE.lookY, TUNE.lookZ);
+  camera.rotateX(-CAM_LEAN);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+  return camera;
+}
+
+export function projectBreakerPlayfield(width, height) {
+  const camera = applyBreakerCamera(new THREE.PerspectiveCamera(), width / height);
+  const board = new THREE.Group();
+  board.rotation.x = BOARD_TILT;
+  board.updateMatrixWorld(true);
+  const points = {
+    backLeft: [-W * 0.5, 0, -H * 0.5],
+    backRight: [W * 0.5, 0, -H * 0.5],
+    nearLeft: [-W * 0.5, 0, H * 0.5],
+    nearRight: [W * 0.5, 0, H * 0.5],
+    paddleLeftOuter: [-W * 0.5 + 4, TUNE.paddleH, H * 0.5 - 36 + 12],
+    paddleLeftInner: [-W * 0.5 + 4 + 64, TUNE.paddleH, H * 0.5 - 36 + 12],
+    paddleRightInner: [W * 0.5 - 4 - 64, TUNE.paddleH, H * 0.5 - 36 + 12],
+    paddleRightOuter: [W * 0.5 - 4, TUNE.paddleH, H * 0.5 - 36 + 12]
+  };
+  const projected = {};
+  Object.keys(points).forEach(key => {
+    const p = points[key];
+    const v = new THREE.Vector3(p[0], p[1], p[2]);
+    board.localToWorld(v);
+    v.project(camera);
+    projected[key] = {
+      x: (v.x * 0.5 + 0.5) * width,
+      y: (-v.y * 0.5 + 0.5) * height
+    };
+  });
+  return projected;
+}
+
 function hexColor(hex) {
   return new THREE.Color(hex || '#ffffff');
 }
 
 function makeBevelBrick(w, h, d, bevel) {
   const shape = new THREE.Shape();
-  const hw = w * 0.5;
-  const hd = d * 0.5;
+  const hw = Math.max(0.05, w * 0.5 - bevel);
+  const hd = Math.max(0.05, d * 0.5 - bevel);
   const r = Math.min(bevel, hw * 0.35, hd * 0.35);
   shape.moveTo(-hw + r, -hd);
   shape.lineTo(hw - r, -hd);
@@ -144,10 +186,7 @@ export function createBreaker3D(opts) {
   scene.background = new THREE.Color('#050010');
   scene.fog = new THREE.Fog('#050010', 980, 1500);
 
-  const camera = new THREE.PerspectiveCamera(TUNE.camFov, 360 / 520, 8, 1400);
-  camera.position.set(0, TUNE.camY, TUNE.camZ);
-  camera.lookAt(0, TUNE.lookY, TUNE.lookZ);
-  camera.rotateX(-CAM_LEAN);
+  const camera = applyBreakerCamera(new THREE.PerspectiveCamera(), 360 / 520);
 
   const board = new THREE.Group();
   board.rotation.x = BOARD_TILT;
@@ -226,7 +265,7 @@ export function createBreaker3D(opts) {
   const barTrackMat = new THREE.MeshBasicMaterial({ color: '#020617' });
   const wideMat = new THREE.MeshBasicMaterial({ color: '#4ade80' });
   const laserBarMat = new THREE.MeshBasicMaterial({ color: '#f0abfc' });
-  const barGeo = new THREE.BoxGeometry(1, 1.6, 2.4);
+  const barGeo = new THREE.BoxGeometry(1, 3.4, 3.2);
   const wideTrack = new THREE.Mesh(barGeo, barTrackMat);
   const wideFill = new THREE.Mesh(barGeo, wideMat);
   const laserTrack = new THREE.Mesh(barGeo, barTrackMat);
@@ -447,16 +486,22 @@ export function createBreaker3D(opts) {
     });
   }
 
-  function setBar(track, fill, px, py, pw, remain, yOff) {
+  function setBar(track, fill, px, py, pw, remain, yOff, last, motion, base) {
     const on = remain > 0;
     track.visible = on;
     fill.visible = on;
     if (!on) return;
     const frac = Math.max(0, Math.min(1, remain / 8));
-    track.scale.set(pw, 1, 1);
-    track.position.set(worldX(px + pw * 0.5), TUNE.paddleH + 2.2 + yOff, worldZ(py + 16));
-    fill.scale.set(Math.max(0.04, pw * frac), 1.05, 1.05);
-    fill.position.set(worldX(px + (pw * frac) * 0.5), TUNE.paddleH + 2.2 + yOff, worldZ(py + 16));
+    const warn = remain <= 2;
+    const wave = warn && motion ? 0.5 + 0.5 * Math.sin(last / 110) : 0;
+    const tall = 1 + (warn && motion ? 0.28 + 0.42 * wave : 0);
+    const z = worldZ(py + 20 + yOff);
+    track.scale.set(pw, tall, 1);
+    track.position.set(worldX(px + pw * 0.5), TUNE.paddleH + 3.4 + yOff, z);
+    fill.scale.set(Math.max(0.04, pw * frac), tall * 1.04, 1.04);
+    fill.position.set(worldX(px + (pw * frac) * 0.5), TUNE.paddleH + 3.4 + yOff, z);
+    fill.material.color.set(base);
+    if (warn && motion) fill.material.color.lerp(new THREE.Color('#f8fafc'), 0.28 + 0.5 * wave);
   }
 
   function resize() {
@@ -469,8 +514,7 @@ export function createBreaker3D(opts) {
     cssH = h;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    applyBreakerCamera(camera, w / h);
   }
 
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => resize()) : null;
@@ -486,6 +530,7 @@ export function createBreaker3D(opts) {
   function render(view) {
     if (disposed) return;
     resize();
+    camBase.set(0, TUNE.camY, TUNE.camZ);
     const motion = !!(view && view.motion);
     const dt = Math.min(0.033, (view && view.dt) || 0.016);
     const run = view && view.run;
@@ -511,8 +556,8 @@ export function createBreaker3D(opts) {
     paddle.scale.set(p.w, TUNE.paddleH, 12);
     paddle.position.set(worldX(p.x + p.w * 0.5), TUNE.paddleH * 0.5, worldZ(p.y + 6));
     if (run) {
-      setBar(wideTrack, wideFill, p.x, p.y, p.w, p.wide, 0);
-      setBar(laserTrack, laserFill, p.x, p.y, p.w, p.laser, p.wide > 0 ? 3.4 : 0);
+      setBar(wideTrack, wideFill, p.x, p.y, p.w, p.wide, 0, last, motion, '#4ade80');
+      setBar(laserTrack, laserFill, p.x, p.y, p.w, p.laser, p.wide > 0 ? 4.2 : 0, last, motion, '#f0abfc');
     } else {
       wideTrack.visible = wideFill.visible = laserTrack.visible = laserFill.visible = false;
     }
