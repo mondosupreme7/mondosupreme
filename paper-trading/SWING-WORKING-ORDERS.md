@@ -87,7 +87,7 @@ If neither stop nor target hits, and `session_count(filledOn, day) >= timeStopTr
 
 ## Idempotence and failure
 
-A session that already has a `mark` event is not filled, exited, expired, or marked again (`already_marked`, lines 681–687; `apply_session` lines 1303–1305). The ledger file is replaced only after every due session has been applied. A quote or freshness failure holds the affected symbol, marks it and the book stale, and does not exit that position. A later settle with valid Yahoo or Alpaca SIP bars clears that symbol's stale flag. The book-level stale flag clears only when no open position or working order remains stale.
+A session that already has a `mark` event is not filled, exited, expired, or marked again (`already_marked`, lines 681–687; `apply_session` lines 1303–1305). The ledger file is replaced only after every due session has been applied (`settle_path` lines 1725–1749). A quote or freshness failure raises, `main` marks stale, and working orders stay as they were.
 
 ## Related but separate books
 
