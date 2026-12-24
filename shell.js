@@ -1,20 +1,44 @@
 /* Shared Start menu, Find, and owner chip. One cached file for every section. */
 (function () {
   'use strict';
+  function toastHits(toast, nodes) {
+    var box = toast.getBoundingClientRect();
+    for (var i = 0; i < nodes.length; i++) {
+      var rect = nodes[i].getBoundingClientRect();
+      if (!rect.width || !rect.height) continue;
+      if (!(box.right <= rect.left || box.left >= rect.right || box.bottom <= rect.top || box.top >= rect.bottom)) return true;
+    }
+    return false;
+  }
+  function dialogWatch(dialog) {
+    var nodes = [];
+    var head = dialog.querySelector('.member-head, h1, h2, h3');
+    var closeBtn = dialog.querySelector('.shell-x, .member-close, [aria-label="Close"], [data-close]');
+    if (head) nodes.push(head);
+    if (closeBtn) nodes.push(closeBtn);
+    var controls = dialog.querySelectorAll('input, button, select, textarea, a');
+    for (var i = 0; i < controls.length; i++) nodes.push(controls[i]);
+    return nodes;
+  }
   function placeToast(toast) {
     toast.style.removeProperty('top');
     toast.style.removeProperty('bottom');
     var dialog = document.querySelector('dialog[open]');
     if (!dialog) return;
-    var box = toast.getBoundingClientRect();
+    var watched = dialogWatch(dialog);
+    if (!toastHits(toast, watched)) return;
+    var head = dialog.querySelector('.member-head, h1, h2, h3');
+    var closeBtn = dialog.querySelector('.shell-x, .member-close, [aria-label="Close"], [data-close]');
+    var headerBottom = 0;
+    if (head) headerBottom = Math.max(headerBottom, head.getBoundingClientRect().bottom);
+    if (closeBtn) headerBottom = Math.max(headerBottom, closeBtn.getBoundingClientRect().bottom);
+    var dock = document.querySelector('.studio-dock');
+    var dockTop = dock && getComputedStyle(dock).display !== 'none' ? dock.getBoundingClientRect().top : window.innerHeight;
+    toast.style.setProperty('top', Math.round(headerBottom + 8) + 'px', 'important');
+    toast.style.setProperty('bottom', 'auto', 'important');
+    var placed = toast.getBoundingClientRect();
     var controls = dialog.querySelectorAll('input, button, select, textarea, a');
-    var hit = false;
-    for (var i = 0; i < controls.length; i++) {
-      var rect = controls[i].getBoundingClientRect();
-      if (!rect.width || !rect.height) continue;
-      if (!(box.right < rect.left || box.left > rect.right || box.bottom < rect.top || box.top > rect.bottom)) hit = true;
-    }
-    if (!hit) return;
+    if (!toastHits(toast, controls) && placed.bottom <= dockTop - 8 && placed.top >= 8) return;
     toast.style.setProperty('top', 'auto', 'important');
     toast.style.setProperty('bottom', 'calc(var(--dock-h, 72px) + 12px)', 'important');
   }
