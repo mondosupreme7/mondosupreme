@@ -29,6 +29,10 @@ let quota = { n: 0, day: 0 }, quotaLoaded = false, lastPost = 0, listening = fal
 const remote = { seas: {}, kitchen: {}, breaker: {}, coil: {} };
 let coilHold = false;
 let coilHarness = false;
+let breakerView = null;
+let breakerViewState = 'idle';
+let breakerAttract = null;
+let lastRaw = 0.016;
 
 function loadStore() {
   let s = {};
@@ -1891,7 +1895,7 @@ function placeBreakerCanvas() {
     canvas.height = bh;
     brCtx = null;
   }
-  if (!brCtx) brCtx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  if (!brCtx) brCtx = canvas.getContext('2d', { alpha: true, desynchronized: true });
   ctx = brCtx;
   // Width/height assignment resets the context. Another cart can change those
   // dimensions, so reapply the scale even when the backing size is unchanged.
@@ -1918,6 +1922,56 @@ function drawBreakerBuffs(p) {
   const gap = Math.max(2, h * 0.35);
   if (p.wide > 0) drawBreakerBuffBar(p.x, p.y + 14, p.w, h, p.wide, '#4ade80');
   if (p.laser > 0) drawBreakerBuffBar(p.x, p.y + 14 + h + gap, p.w, h, p.laser, '#f0abfc');
+}
+function breakerWants3D() {
+  try {
+    if (new URLSearchParams(location.search).get('nowebgl') === '1') return false;
+  } catch { /* keep the 3D path */ }
+  return true;
+}
+function hideBreaker3D() {
+  const host = canvas && canvas.parentElement;
+  const gl = $('#screen3d');
+  if (host) host.classList.remove('breaker-3d');
+  if (canvas) canvas.classList.remove('breaker-hud');
+  if (gl) gl.hidden = true;
+  if (breakerView) breakerView.setVisible(false);
+}
+function loadBreaker3D() {
+  if (!breakerWants3D() || breakerViewState === 'loading' || breakerViewState === 'ready' || breakerViewState === 'failed') return;
+  breakerViewState = 'loading';
+  import('./breaker3d.js?v=3').then(mod => {
+    if (!mod || typeof mod.createBreaker3D !== 'function' || !mod.webglAvailable()) {
+      breakerViewState = 'failed';
+      hideBreaker3D();
+      return;
+    }
+    breakerView = mod.createBreaker3D({
+      host: canvas.parentElement,
+      canvas2d: canvas,
+      glCanvas: $('#screen3d')
+    });
+    breakerViewState = breakerView ? 'ready' : 'failed';
+    if (!breakerView) hideBreaker3D();
+  }).catch(() => {
+    breakerViewState = 'failed';
+    hideBreaker3D();
+  });
+}
+function drawBreakerHud() {
+  if (run) {
+    if (run.balls.some(ball => ball.stuck) && phase === 'play') {
+      ctx.fillStyle = '#4ade80';
+      ctx.font = '700 13px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('TAP A TO LAUNCH', W / 2, H - 70);
+    }
+    drawPops();
+    if (run.flash > 0 && breakerAllowsMotion()) {
+      ctx.fillStyle = 'rgba(255,40,40,.28)';
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
 }
 function drawBreaker() {
   const drift = breakerAllowsMotion() ? ((last || 0) * 0.008) % 20 : 0;
@@ -1961,9 +2015,15 @@ function drawBreaker() {
 function draw() {
   if (!canvas) return;
   const kit = juice();
-  if (current === 'breaker') ctx = placeBreakerCanvas();
-  else if (kit) ctx = kit.placeCanvas(canvas, W, H, canvas.parentElement);
+  if (current === 'breaker') {
+    loadBreaker3D();
+    ctx = placeBreakerCanvas();
+  } else {
+    hideBreaker3D();
+    if (kit) ctx = kit.placeCanvas(canvas, W, H, canvas.parentElement);
+  }
   if (!ctx) return;
+  const use3d = current === 'breaker' && breakerView && breakerViewState === 'ready';
   const off = current === 'breaker' ? breakerShakeOffset() : (kit ? kit.shakeOffset() : brShake);
   if (current !== 'breaker') {
     brShake.x = off.x;
@@ -1971,11 +2031,26 @@ function draw() {
   }
   ctx.clearRect(0, 0, W, H);
   ctx.save();
-  ctx.translate(off.x, off.y);
+  if (!use3d) ctx.translate(off.x, off.y);
   if (current === 'seas') drawSeas();
   else if (current === 'kitchen') drawKitchen();
-  else if (current === 'breaker') drawBreaker();
-  else drawCoil();
+  else if (current === 'breaker' && use3d) {
+    if (!breakerAttract) breakerAttract = layoutBricks(1);
+    breakerView.setVisible(true);
+    breakerView.render({
+      run: run,
+      phase: phase,
+      last: last,
+      dt: lastRaw,
+      motion: breakerAllowsMotion(),
+      shake: breakerAllowsMotion() ? off : brShake,
+      attractBricks: breakerAttract
+    });
+    drawBreakerHud();
+  } else if (current === 'breaker') {
+    hideBreaker3D();
+    drawBreaker();
+  } else drawCoil();
   if (kit && current !== 'breaker') kit.drawParticles(ctx);
   if (phase === 'attract') {
     ctx.fillStyle = 'rgba(0,0,0,.25)';
@@ -1986,6 +2061,7 @@ function draw() {
 function frame(ts) {
   if (!raf || document.hidden) { raf = 0; return; }
   const raw = Math.min(0.033, last ? (ts - last) / 1000 : 0.016);
+  lastRaw = raw;
   const kit = juice();
   let dt = raw;
   if (current === 'breaker') {
@@ -1998,7 +2074,7 @@ function frame(ts) {
     else if (current === 'breaker') stepBreaker(dt);
     else stepCoil(dt);
   }
-  if (current === 'breaker') stepBreakerFx(raw);
+  if (current === 'breaker' && !(breakerView && breakerViewState === 'ready')) stepBreakerFx(raw);
   fireBuf = Math.max(0, fireBuf - dt);
   if (kit && current !== 'breaker') kit.stepParticles(raw);
   draw();
@@ -2038,6 +2114,10 @@ function selectCart(id) {
   current = id;
   phase = 'attract';
   run = null;
+  brPlaceW = 0;
+  brPlaceH = 0;
+  if (id === 'breaker') loadBreaker3D();
+  else hideBreaker3D();
   document.querySelectorAll('[data-cart]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cart === id)));
   $('#cabTitle').textContent = NAMES[id];
   $('#how').textContent = HOW[id];
@@ -2229,7 +2309,7 @@ function aimFrom(e) {
 }
 function init() {
   canvas = $('#screen');
-  ctx = canvas.getContext('2d', { alpha: false });
+  ctx = canvas.getContext('2d', { alpha: true });
   const year = $('#yr');
   if (year) year.textContent = String(new Date().getFullYear());
   const saved = loadStore();
@@ -2355,7 +2435,10 @@ function init() {
     const requested = new URLSearchParams(location.search).get('cart');
     if (requested && NAMES[requested]) selectCart(requested);
   } catch { /* keep the opening cartridge */ }
-  if (/[?&]dev=1(?:&|$)/.test(location.search)) window.LANTERN = { beginner: beginnerRuns, sample: sampleRun, snap: coilSnap };
+  if (/[?&]dev=1(?:&|$)/.test(location.search)) {
+    window.LANTERN = { beginner: beginnerRuns, sample: sampleRun, snap: coilSnap };
+    window.BREAKER_SNAP = () => ({ current: current, phase: phase, run: run, view3d: !!(breakerView && breakerViewState === 'ready') });
+  }
   connectArcade();
   raf = 0;
   startArcade();
