@@ -19,7 +19,8 @@ body{zoom:var(--page-scale,1)}
 @supports not (zoom:1){
   html{font-size:calc(100% * var(--page-scale,1))}
 }
-:root{--nav-h:64px;--task-h:0px;--safe-top:calc(env(safe-area-inset-top, 0px) / var(--page-scale, 1));--safe-bot:calc(env(safe-area-inset-bottom, 0px) / var(--page-scale, 1))}
+:root{--nav-h:64px;--task-h:0px;--dock-h:0px;--safe-top:calc(env(safe-area-inset-top, 0px) / var(--page-scale, 1));--safe-bot:calc(env(safe-area-inset-bottom, 0px) / var(--page-scale, 1))}
+body{--find-clear:max(var(--dock-h, 0px), var(--safe-bot, 0px))}
 body{padding-top:calc(var(--nav-h) + var(--safe-top));padding-bottom:28px;scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 8px);scroll-padding-bottom:calc(var(--dock-h, 0px) + 16px)}
 .studio-nav{
   position:fixed;top:0;left:0;right:0;z-index:1200;box-sizing:border-box;
@@ -236,7 +237,7 @@ body.is-playing .crt{height:calc(100% - 168px)}
   .studio-dock button[aria-expanded="true"]{color:var(--link,#1d4ed8);background:none;min-height:44px}
   .studio-dock button[aria-expanded="true"] .dock-glyph{color:var(--link,#1d4ed8)}
   body.is-playing .studio-dock,body.wordle-page .studio-dock{display:none}
-  body.is-playing,body.wordle-page{padding-bottom:0 !important;--dock-h:0px}
+  body.is-playing,body.wordle-page,body.latch-page{padding-bottom:0 !important;--dock-h:0px}
   .studio-drawer{
     inset:auto 8px var(--dock-h, 0px) 8px;top:auto;right:8px;left:8px;width:auto;max-width:none;margin:0;
     max-height:calc(100% - var(--nav-h, 48px) - var(--dock-h, 0px) - (env(safe-area-inset-top, 0px) / var(--page-scale, 1)));
@@ -348,7 +349,18 @@ dialog{max-width:calc((100vw / var(--page-scale, 1)) - 16px);max-height:calc(100
 .shell-find label{display:block;font:700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif}
 .shell-find input,.shell-find textarea,.shell-find select{width:100%;box-sizing:border-box;margin:4px 0 8px}
 #shellFind[open]{display:flex;flex-direction:column;overflow:hidden}
+html body dialog#shellFind.shell-find[open]{
+  position:fixed;
+  top:calc(var(--nav-h, 48px) + var(--safe-top, 0px) + 8px);
+  right:0;bottom:auto;left:0;
+  margin:0 auto;
+  max-height:calc(100% - var(--nav-h, 48px) - var(--safe-top, 0px) - var(--find-clear, 0px) - 16px)
+}
 .shell-results{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;clear:both}
+#shellFindResults.shell-results{
+  padding-bottom:calc(8px + var(--safe-bot, 0px));
+  scroll-padding-bottom:calc(8px + var(--find-clear, 0px))
+}
 .shell-hit{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;margin:0 0 4px;background:transparent;color:inherit;text-align:left;text-decoration:none}
 .shell-hit b{font-size:16px}
 .shell-kind{font:700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827}

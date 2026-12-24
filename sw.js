@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v7';
+var CACHE = 'mondo-shell-v8';
 var SHELL = [
   '/',
   '/manifest.json',
@@ -7,7 +7,7 @@ var SHELL = [
   '/firebase-boot.js',
   '/home.css?v=20',
   '/home.js?v=21',
-  '/shell.css?v=29',
+  '/shell.css?v=30',
   '/shell.js?v=38',
   '/readable.css?v=28',
   '/recipes/styles.css?v=12',
