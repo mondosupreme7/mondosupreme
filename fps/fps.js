@@ -3138,6 +3138,8 @@
         gunId: gunId(),
         gun: gun()
       };
-    }
+    },
+    dpr: null,
+    dprHistory: null
   };
 })();

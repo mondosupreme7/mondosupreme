@@ -1,4 +1,5 @@
 import * as THREE from '/vendor/three/r170/three.module.min.js?v=1';
+import { clampForcedDpr, createDprAdapter } from '/fps/fps-dpr.js?v=1';
 
 const WALL_H = 2.4;
 const EYE = 1.52;
@@ -399,10 +400,19 @@ export function start() {
   const canvas = document.getElementById('view');
   if (!canvas) return;
   const webkit = navigator.vendor === 'Apple Computer, Inc.';
-  const dprCap = webkit ? 1 : 2;
   let debugInfo = false;
-  try { debugInfo = new URLSearchParams(location.search).get('debug') === '1'; } catch (err) { debugInfo = false; }
-  const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+  let forcedDpr = null;
+  try {
+    const params = new URLSearchParams(location.search);
+    debugInfo = params.get('debug') === '1';
+    forcedDpr = clampForcedDpr(params.get('dpr'));
+  } catch (err) {
+    debugInfo = false;
+    forcedDpr = null;
+  }
+  const deviceDpr = window.devicePixelRatio || 1;
+  const dprAdapt = createDprAdapter({ deviceDpr: deviceDpr, forced: forcedDpr });
+  let dpr = dprAdapt.dpr();
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -527,7 +537,13 @@ export function start() {
   let lastW = 0;
   let lastH = 0;
 
-  function resize() {
+  function publishDpr() {
+    if (!debugInfo || !window.MONDO_FPS) return;
+    window.MONDO_FPS.dpr = dpr;
+    window.MONDO_FPS.dprHistory = dprAdapt.history;
+  }
+
+  function applyRendererSize(force) {
     const stage = document.getElementById('stage');
     if (!stage) return;
     const box = stage.getBoundingClientRect();
@@ -535,13 +551,17 @@ export function start() {
     const h = Math.max(2, Math.round(box.height));
     _hudBox.w = w;
     _hudBox.h = h;
-    if (w === lastW && h === lastH) return;
+    if (!force && w === lastW && h === lastH) return;
     lastW = w;
     lastH = h;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+  }
+
+  function resize() {
+    applyRendererSize(false);
   }
 
   function rebuildWorld(view) {
@@ -801,8 +821,17 @@ export function start() {
     const view = api();
     if (!view || !view.player || !view.grid.length) return;
     const now = performance.now();
-    const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
+    const frameMs = lastNow ? now - lastNow : 0;
+    const dt = lastNow ? Math.min(0.05, frameMs / 1000) : 0.016;
     lastNow = now;
+    if (frameMs > 0) {
+      const nextDpr = dprAdapt.noteFrame(frameMs, now);
+      if (nextDpr !== dpr) {
+        dpr = nextDpr;
+        applyRendererSize(true);
+        publishDpr();
+      }
+    }
 
     const key = view.state.mode + ':' + view.grid.length + 'x' + view.grid[0].length + ':' + view.doors.length;
     if (key !== worldKey || lastMode !== view.state.mode) rebuildWorld(view);
@@ -867,6 +896,7 @@ export function start() {
   }
 
   resize();
+  publishDpr();
   window.MONDO_FPS_3D = {
     active: true,
     fallback: false,
