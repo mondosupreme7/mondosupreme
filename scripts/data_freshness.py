@@ -294,8 +294,18 @@ def gate_ledger_marks(book, bars, now=None):
     for position in (book or {}).get("openPositions") or (book or {}).get("positions") or []:
         if isinstance(position, dict) and position.get("symbol") and str(position.get("status") or "open") == "open":
             symbols.append(position["symbol"])
+    latest = {}
+    idless = []
     for order in (book or {}).get("workingOrders") or []:
-        if isinstance(order, dict) and order.get("symbol"):
+        if not isinstance(order, dict):
+            continue
+        order_id = order.get("id")
+        if order_id:
+            latest[order_id] = order
+        else:
+            idless.append(order)
+    for order in list(latest.values()) + idless:
+        if order.get("symbol"):
             status = str(order.get("status") or "working").lower()
             if status in {"working", "open", "pending", ""}:
                 symbols.append(order["symbol"])

@@ -1945,7 +1945,10 @@ def settle_path(path, now, fetch=None):
                 if isinstance(position, dict) and position.get("symbol") in good
             ],
             "workingOrders": [
-                order for order in book.get("workingOrders") or []
+                order for order in latest_orders(book) + [
+                    row for row in book.get("workingOrders") or []
+                    if isinstance(row, dict) and not row.get("id")
+                ]
                 if isinstance(order, dict) and order.get("symbol") in good
             ],
         }
