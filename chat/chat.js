@@ -422,12 +422,16 @@ function armAim() {
   document.addEventListener('pointerdown', arm, { once: true });
   paintBuddies();
 }
+const PRESENCE_FRESH_MS = 180000;
+function presenceFresh(t, now) {
+  return now - Number(t || 0) < PRESENCE_FRESH_MS;
+}
 function onlineCount(snap) {
   const now = Date.now();
   let n = 0;
   const rows = [];
   snap.forEach(ch => {
-    if (now - Number(ch.child('t').val() || 0) >= 180000) return;
+    if (!presenceFresh(ch.child('t').val(), now)) return;
     n += 1;
     const raw = ch.child('name').val();
     rows.push({ name: cleanName(typeof raw === 'string' ? raw : '') || 'Guest', self: ch.key === myUid });
@@ -440,22 +444,38 @@ function onlineCount(snap) {
   refreshStatus();
   paintBuddies();
 }
+let connectedRef = null;
+let presenceUid = '';
+async function clearOwnPresence() {
+  if (heart) { clearInterval(heart); heart = null; }
+  if (!presenceRef) return;
+  const old = presenceRef;
+  presenceRef = null;
+  presenceUid = '';
+  try { await old.onDisconnect().cancel(); } catch { /* already gone */ }
+  try { await old.remove(); } catch { /* already gone */ }
+}
 async function setPresence(uid) {
   const liveUid = signedInUid();
   if (!liveUid || liveUid !== uid) return;
-  if (presenceRef) {
-    const old = presenceRef;
-    presenceRef = null;
-    try { await old.remove(); } catch { /* already gone */ }
-  }
+  if (presenceRef && presenceUid && presenceUid !== uid) await clearOwnPresence();
   if (heart) { clearInterval(heart); heart = null; }
   presenceRef = firebase.database().ref('chat/presence/' + uid);
+  presenceUid = uid;
   try {
+    // Re-register on every connect and reconnect. A drop clears the previous onDisconnect.
     await presenceRef.onDisconnect().remove();
     if (signedInUid() !== uid) return;
     await presenceRef.set({ t: firebase.database.ServerValue.TIMESTAMP, name: (loadName() || 'Guest').slice(0, MAX_NAME) });
   } catch { /* presence is optional */ }
   armHeart();
+}
+function watchConnected(uid) {
+  if (connectedRef) { connectedRef.off(); connectedRef = null; }
+  connectedRef = firebase.database().ref('.info/connected');
+  connectedRef.on('value', snap => {
+    if (snap.val() === true) setPresence(uid);
+  });
 }
 function pulsePresence() {
   const liveUid = signedInUid();
@@ -489,6 +509,7 @@ function connect() {
   window.__mondoChatOwnsAuth = true;
   firebase.auth().onAuthStateChanged(async user => {
     if (!user) {
+      await clearOwnPresence();
       try { await firebase.auth().signInAnonymously(); }
       catch { setStatus('On this device only. Anonymous sign-in is not enabled yet.'); }
       return;
@@ -499,7 +520,7 @@ function connect() {
     offRoom();
     updateOwnerUi(user);
     refreshStatus();
-    await setPresence(user.uid);
+    watchConnected(user.uid);
     presenceListen = firebase.database().ref('chat/presence');
     presenceListen.on('value', onlineCount);
     banListen = firebase.database().ref('chat/bans/' + user.uid);
@@ -527,6 +548,7 @@ async function signInOwner(email, password) {
 }
 async function signOutOwner() {
   offRoom();
+  await clearOwnPresence();
   await firebase.auth().signOut();
   live = false;
   isOwner = false;
@@ -691,6 +713,11 @@ function init() {
     pulsePresence();
     armHeart();
   });
+  window.addEventListener('pagehide', () => { clearOwnPresence(); });
+  window.addEventListener('pageshow', () => {
+    const uid = signedInUid();
+    if (uid) setPresence(uid);
+  });
   render(true);
   armAim();
   document.addEventListener('visibilitychange', () => {
@@ -701,6 +728,6 @@ function init() {
 }
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { blocked, cleanName, cleanText, formatTime, midnight, linkify };
+  module.exports = { blocked, cleanName, cleanText, formatTime, midnight, linkify, presenceFresh };
 }
 })();

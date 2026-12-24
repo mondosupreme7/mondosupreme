@@ -47,9 +47,10 @@
     return text.length >= 1 && text.length <= 280 ? text : '';
   }
   function cleanHome(value) {
-    var text = String(value || '').trim();
+    var text = String(value || '').trim().slice(0, 180);
     if (!text) return '';
-    return /^https:\/\/\S+$/.test(text) && text.length <= 200 ? text : null;
+    // Rules allow https:// plus 1 to 180 chars. Cap the whole field at 180 so a write never exceeds that.
+    return /^https:\/\/[^ \t\r\n]{1,180}$/.test(text) && text.length <= 180 ? text : null;
   }
   function cleanWhere(value) {
     var text = String(value || '').replace(/[\r\n]+/g, ' ').trim();
@@ -467,4 +468,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+  if (typeof module !== 'undefined' && module.exports) module.exports = { cleanHome: cleanHome };
 })();
