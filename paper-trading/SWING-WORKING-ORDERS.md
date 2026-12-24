@@ -60,7 +60,7 @@ A successful fill appends an `openPositions` row (`position_from_fill`, lines 75
 
 ## Partial fills
 
-A limit touch fills `fit_shares_to_cash` whole shares at the shared fill price. If that count is at least 1 and less than the working shares, settlement appends a `status: partial` record with `filledQty` and `remainingQty`, opens or adds to the position, then appends a working remainder with the same id. The remainder keeps its slot and reserved cash. A later touch can fill more of it. If cash covers zero shares, there is no fill, same as before. If the fill window ends, the remainder expires under the existing expiry rule. Cancel of a partial order cancels the working remainder and leaves the filled position open.
+A limit touch fills `fit_shares_to_cash` whole shares at the shared fill price. If that count is at least 1 and less than the working shares, settlement appends a `status: partial` record with `filledQty` and `remainingQty`, opens or adds to the position, then appends a working remainder with the same id. The remainder keeps its slot and reserved cash. A later touch can fill more of it. If cash covers zero shares, there is no fill, same as before. If that partial fill happens on the last window session, the remainder expires in the same session. When the filled slice exits, the remainder is canceled in that same settlement step with cancelReason `partial slice exited`. A partial position and its working remainder count as one slot, and filled shares plus the remainder never exceed the original order size or its original reserved cash. Non-whole share orders keep the earlier trim behavior.
 
 ## Expiry
 

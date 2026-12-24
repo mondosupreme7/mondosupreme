@@ -323,8 +323,18 @@
     if (equity == null) equity = (cash == null ? start : cash) + marketValue;
     var ordersNow = latestOrders(book || {});
     var workingCount = 0;
+    var slotIds = Object.create(null);
+    var slotCount = 0;
+    positions.forEach(function (position) {
+      if (position && position.id) slotIds[String(position.id)] = 1;
+      slotCount += 1;
+    });
     ordersNow.forEach(function (order) {
-      if (isEffectivelyWorking(order, book)) workingCount += 1;
+      if (!isEffectivelyWorking(order, book)) return;
+      workingCount += 1;
+      if (order.id && slotIds[String(order.id)]) return;
+      if (order.id) slotIds[String(order.id)] = 1;
+      slotCount += 1;
     });
     /* Latest status, not balances.openRiskUsd. A stale snapshot still says
        $19.50 after the order has expired. */
@@ -346,6 +356,7 @@
       unrealized: unrealized,
       positionCount: positions.length,
       workingCount: workingCount,
+      slotCount: slotCount,
       openRisk: openRisk,
       asOf: balances.asOf || account.openedAt || '',
       openedAt: account.openedAt || '',
