@@ -1088,6 +1088,15 @@ function drawGarden() {
   ctx.lineTo(W, H);
   ctx.lineTo(0, H);
   ctx.fill();
+  for (let i = 0; i < 6; i++) {
+    const fx = 28 + i * 56;
+    ctx.fillStyle = '#14532d';
+    ctx.fillRect(fx, H - 34, 2, 8);
+    ctx.fillStyle = i % 2 ? '#f472b6' : '#fde68a';
+    ctx.beginPath();
+    ctx.arc(fx + 1, H - 36, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 function drawLamp(x, y, hp, deep) {
   ctx.fillStyle = deep ? '#2e1065' : '#3f3f46';

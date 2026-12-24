@@ -1259,6 +1259,15 @@
     var w = rows[0].length * s;
     ctx.translate(-Math.floor(w / 2), -h);
     var r, c, ch, col;
+    ctx.fillStyle = '#0b1220';
+    for (r = 0; r < rows.length; r++) {
+      for (c = 0; c < rows[r].length; c++) {
+        ch = rows[r].charAt(c);
+        if (ch === '.' || !pal[ch]) continue;
+        ctx.fillRect(c * s - 1, r * s, s + 2, s);
+        ctx.fillRect(c * s, r * s - 1, s, s + 2);
+      }
+    }
     for (r = 0; r < rows.length; r++) {
       for (c = 0; c < rows[r].length; c++) {
         ch = rows[r].charAt(c);
@@ -1349,10 +1358,11 @@
       ctx.fillStyle = '#5c3a1e';
       ctx.fillRect(px + 14, py + 16, 5, 12);
       ctx.fillStyle = molten ? '#7f1d1d' : '#166534';
-      ctx.fillRect(px + 6, py + 8, 20, 10);
-      ctx.fillRect(px + 10, py + 4, 12, 6);
+      ctx.beginPath();
+      ctx.ellipse(px + 16, py + 12, 12, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
       ctx.fillStyle = molten ? '#fb923c' : '#4ade80';
-      ctx.fillRect(px + 8, py + 6, 4, 3);
+      ctx.fillRect(px + 8, py + 8, 4, 3);
       return;
     }
     if (tile === 'portal') {

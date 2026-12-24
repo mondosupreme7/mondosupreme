@@ -761,13 +761,17 @@ document.documentElement.classList.add('cab-root');
     var flap = reduced() ? 0 : ((Math.floor(now / 150) + (m.c || 0)) % 2 ? -2 : 0);
     var wing = m.flash > 0 ? '#fff6e8' : (m.diving ? '#ff5d73' : (m.r % 2 ? '#ffb15a' : '#ffd089'));
     ctx.fillStyle = wing;
-    ctx.fillRect(x - 8, y - 3 + flap, 5, 4);
-    ctx.fillRect(x + 3, y - 3 + flap, 5, 4);
+    ctx.beginPath();
+    ctx.ellipse(x - 6, y - 1 + flap, 6, 3.5, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(x + 6, y - 1 + flap, 6, 3.5, 0.4, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#2a120c';
-    ctx.fillRect(x - 2, y - 1, 4, 5);
+    ctx.beginPath();
+    ctx.ellipse(x, y + 1, 2.4, 3.2, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#fff4d2';
-    ctx.fillRect(x - 1, y - 3, 1, 1);
-    ctx.fillRect(x + 1, y - 3, 1, 1);
+    ctx.fillRect(x - 1, y - 2, 1, 1);
+    ctx.fillRect(x + 1, y - 2, 1, 1);
   }
   function drawShip(ctx, x, y, inv, now) {
     x = Math.round(x);
@@ -795,17 +799,26 @@ document.documentElement.classList.add('cab-root');
       ctx.fillStyle = '#fff6d8';
       ctx.fillRect(input.drag.x - 3, input.drag.y - 2, 6, 4);
     }
+    ctx.fillStyle = 'rgba(255,255,255,.28)';
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y + 4);
+    ctx.quadraticCurveTo(x - 14, y + 12, x, y + 16);
+    ctx.quadraticCurveTo(x + 14, y + 12, x + 4, y + 4);
+    ctx.fill();
     ctx.fillStyle = '#e6c27a';
-    ctx.fillRect(x - 8, y - 2, 16, 5);
+    ctx.beginPath();
+    ctx.moveTo(x - 12, y);
+    ctx.lineTo(x + 12, y);
+    ctx.lineTo(x + 8, y + 6);
+    ctx.lineTo(x - 8, y + 6);
+    ctx.closePath();
+    ctx.fill();
     ctx.fillStyle = '#146e72';
-    ctx.fillRect(x - 5, y - 5, 10, 3);
+    ctx.fillRect(x - 5, y - 5, 10, 5);
     ctx.fillStyle = '#ffb703';
-    ctx.fillRect(x - 1, y - 8, 2, 3);
+    ctx.fillRect(x - 1, y - 9, 2, 4);
     ctx.fillStyle = '#fff6d8';
-    ctx.fillRect(x - 1, y - 9, 2, 1);
-    ctx.fillStyle = '#8d6840';
-    ctx.fillRect(x - 10, y, 3, 3);
-    ctx.fillRect(x + 7, y, 3, 3);
+    ctx.fillRect(x - 1, y - 10, 2, 2);
   }
   function drawBoss(ctx, b) {
     var x = Math.round(b.x);

@@ -988,10 +988,19 @@ function drawRoom() {
     ctx.fillRect(0, FLOOR, W, H - FLOOR);
     return;
   }
-  ctx.fillStyle = '#6b4a86';
+  const wall = ctx.createLinearGradient(0, 0, 0, FLOOR);
+  wall.addColorStop(0, '#3b0764');
+  wall.addColorStop(1, '#6b4a86');
+  ctx.fillStyle = wall;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#c2a06a';
   ctx.fillRect(0, FLOOR - 8, W, H - FLOOR + 8);
+  ctx.fillStyle = '#a16207';
+  ctx.fillRect(0, FLOOR - 8, W, 4);
+  ctx.fillStyle = '#7f1d1d';
+  ctx.beginPath();
+  ctx.ellipse(W / 2, FLOOR + 16, 78, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#d7d0c4';
   ctx.fillRect(18, 150, 54, 28);
   ctx.fillStyle = '#9a3030';
