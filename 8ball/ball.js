@@ -33,6 +33,7 @@
   function status(text) {
     var node = $('ballStatus');
     if (node) node.textContent = text || '';
+    if (text && window.mondoToast) window.mondoToast(text);
   }
   function muted() {
     return !!(window.MONDO_AUDIO && window.MONDO_AUDIO.muted && window.MONDO_AUDIO.muted());
@@ -240,13 +241,19 @@
     paintCustoms();
     paintLog();
   }
+  function ball3d() {
+    return window.MONDO_BALL3D && window.MONDO_BALL3D.active ? window.MONDO_BALL3D : null;
+  }
   function showLast() {
     var last = oracle.load().last;
     if (!last || !last.text) return;
     paintTriangle(last.text);
     paintTone(last.tone);
-    $('sphere').classList.add('is-revealed');
+    var sphere = $('sphere');
+    if (sphere) sphere.classList.add('is-revealed');
     $('answerCaption').textContent = last.text;
+    var view = ball3d();
+    if (view) view.showAnswer(last.text, last.tone, true);
   }
   function paintTone(tone) {
     var sphere = $('sphere');
@@ -285,7 +292,7 @@
     var node = $('answerCaption');
     if (!node) return;
     var gen = captionGen;
-    if (reduceMotion()) {
+    if (reduceMotion() || ball3d()) {
       commitCaption(node, text, gen);
       return;
     }
@@ -515,19 +522,26 @@
   }
   async function reveal(result, question, priv) {
     var sphere = $('sphere');
+    var view = ball3d();
     cancelCaption();
     holdCaption();
-    sphere.classList.remove('is-revealed');
-    sphere.removeAttribute('data-tone');
-    void sphere.offsetWidth;
-    if (!reduceMotion()) sphere.classList.add('is-shaking');
+    if (sphere) {
+      sphere.classList.remove('is-revealed');
+      sphere.removeAttribute('data-tone');
+      void sphere.offsetWidth;
+      if (!reduceMotion() && !view) sphere.classList.add('is-shaking');
+    }
     playSound();
-    await sleep(reduceMotion() ? 40 : 720);
-    sphere.classList.remove('is-shaking');
+    if (view) {
+      await view.playReveal(result.text, result.tone);
+    } else {
+      await sleep(reduceMotion() ? 40 : 720);
+    }
+    if (sphere) sphere.classList.remove('is-shaking');
     paintTriangle(result.text);
     paintTone(result.tone);
     armCaption(result.text);
-    sphere.classList.add('is-revealed');
+    if (sphere) sphere.classList.add('is-revealed');
     rememberLast(result, question);
     var entry = {
       id: uid(),
@@ -814,8 +828,10 @@
     if (oracle.load().motion && window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission !== 'function') {
       startMotion();
     }
+    window.MONDO_BALL = { shake: shake };
     $('askForm').addEventListener('submit', shake);
     $('sphere').addEventListener('click', function () { shake(); });
+    document.addEventListener('mondo-ball3d-ready', function () { showLast(); });
     $('motionBtn').addEventListener('click', enableMotion);
     $('customForm').addEventListener('submit', addCustom);
     $('modeTabs').addEventListener('click', function (event) {
