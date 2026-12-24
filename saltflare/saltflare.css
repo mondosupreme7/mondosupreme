@@ -167,7 +167,7 @@ html[data-theme="retro"] .topbar, html[data-theme="retro"] #pad {
 .kicker {
   margin: 0;
   color: #ffb15a;
-  font: 700 11px/1 Inter, system-ui, sans-serif;
+  font: 700 12px/1 Inter, system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
