@@ -48,8 +48,8 @@ const BEST_KEY = 'hopline.best';
 const DIRS = {
   forward: { dc: 0, dr: 1 },
   back: { dc: 0, dr: -1 },
-  left: { dc: -1, dr: 0 },
-  right: { dc: 1, dr: 0 }
+  left: { dc: 1, dr: 0 },
+  right: { dc: -1, dr: 0 }
 };
 
 const stage = document.getElementById('stage');
