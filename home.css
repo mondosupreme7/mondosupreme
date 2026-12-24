@@ -442,3 +442,143 @@ html[data-theme="retro"] .home-locate{
   color:#111827
 }
 .today-card .home-brief-row{align-items:flex-start;padding-top:8px;padding-bottom:8px}
+
+/* Dark glow home (dark theme only). Guestbook shares body.home-page, so scope to pages with .home-brief. */
+html[data-theme="dark"] body.home-page:has(.home-brief){
+  --home-card:#121215;
+  --home-line:rgba(255,255,255,.10);
+  --home-muted:#a1a1aa;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief{
+  position:relative;
+  isolation:isolate;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief h2{
+  font-family:var(--font-ui);
+  font-size:1.75rem;
+  line-height:1.1;
+  letter-spacing:-.035em;
+  font-weight:650;
+  color:#f4f4f5;
+  padding-top:6px;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-more{
+  letter-spacing:.08em;
+  color:var(--home-muted) !important;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) :is(.home-place,.home-place-status,.home-brief-k,.home-row-detail,.home-quote-foot){
+  color:var(--home-muted) !important;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) :is(.today-card,.home-row,.home-quote){
+  background:var(--home-card) !important;
+  border:1px solid var(--home-line) !important;
+  border-radius:16px;
+  box-shadow:none;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .today-card .home-brief-row + .home-brief-row{
+  border-top-color:var(--home-line);
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-locate{
+  background:var(--home-card);
+  border-color:rgba(255,255,255,.16);
+  color:#f4f4f5;
+  border-radius:999px;
+}
+/* Bento: the More list becomes two columns of tiles. */
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:4px 0 8px;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row{
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:6px;
+  min-height:96px;
+  padding:10px;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row-copy{width:100%}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row b,
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row-detail{
+  overflow-wrap:break-word;
+  white-space:normal;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-quote{
+  padding:12px 14px;
+  margin-top:8px;
+}
+@media (max-width:900px) and (max-height:720px){
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-quote{margin-top:24px}
+}
+@media (max-width:900px) and (min-height:721px) and (max-height:810px){
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-quote{margin-top:24px}
+}
+/* Metrics bar: the existing visitor count, laid out as a horizontal bar. */
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-visits{
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  box-sizing:border-box;
+  background:var(--home-card) !important;
+  border:1px solid var(--home-line) !important;
+  border-radius:16px;
+  color:#f4f4f5;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-visits > .visually-hidden:first-child{
+  position:static !important;
+  width:auto !important;
+  height:auto !important;
+  margin:0 !important;
+  clip:auto !important;
+  overflow:visible !important;
+  color:var(--home-muted);
+  font:650 12px/1.2 var(--font-ui);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+html[data-theme="dark"] body.home-page:has(.home-brief) .home-visits .counter{
+  background:transparent !important;
+  border-color:transparent !important;
+}
+/* Glows and hover, only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference){
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    left:0;
+    right:0;
+    top:-70px;
+    height:260px;
+    pointer-events:none;
+    background:
+      radial-gradient(closest-side at 22% 40%, rgb(6 182 212 / .30), transparent 72%),
+      radial-gradient(closest-side at 82% 30%, rgb(139 92 246 / .30), transparent 72%);
+    filter:blur(28px);
+  }
+  html[data-theme="dark"] body.home-page:has(.home-brief) .today-card{
+    background-image:
+      radial-gradient(120% 80% at 100% 0%, rgb(6 182 212 / .14), transparent 60%),
+      radial-gradient(120% 80% at 0% 100%, rgb(139 92 246 / .14), transparent 60%) !important;
+  }
+  html[data-theme="dark"] body.home-page:has(.home-brief) :is(.today-card,.home-row,.home-quote,.home-visits){
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  @media (hover:hover){
+    html[data-theme="dark"] body.home-page:has(.home-brief) :is(.home-row,.home-quote):hover,
+    html[data-theme="dark"] body.home-page:has(.home-brief) .today-card:hover{
+      border-color:rgb(6 182 212 / .5) !important;
+      box-shadow:0 0 0 1px rgb(6 182 212 / .25), 0 0 24px -6px rgb(6 182 212 / .45);
+    }
+  }
+}
+@media (prefers-contrast: more){
+  html[data-theme="dark"] body.home-page:has(.home-brief) :is(.today-card,.home-row,.home-quote,.home-visits,.home-locate){
+    background:#121215 !important;
+    background-image:none !important;
+    border-color:#a1a1aa !important;
+  }
+}

@@ -1,15 +1,15 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v18';
+var CACHE = 'mondo-shell-v31';
 var SHELL = [
   '/',
   '/manifest.json',
   '/theme-boot.js?v=2',
   '/firebase-boot.js?v=2',
-  '/home.css?v=21',
+  '/home.css?v=23',
   '/home.js?v=22',
   '/shell.css?v=31',
   '/shell.js?v=41',
-  '/readable.css?v=28',
+  '/readable.css?v=29',
   '/recipes/styles.css?v=12',
   '/og.png',
   '/icon-192.png',
@@ -17,8 +17,8 @@ var SHELL = [
   '/apple-touch-icon.png',
   '/favicon.ico',
   '/hopline/',
-  '/hopline/hopline.css?v=3',
-  '/hopline/hopline.js?v=2',
+  '/hopline/hopline.css?v=6',
+  '/hopline/hopline.js?v=7',
   '/vendor/three/r170/three.module.min.js'
 ];
 

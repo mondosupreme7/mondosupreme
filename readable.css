@@ -1445,3 +1445,55 @@ html[data-theme] .studio-dock [aria-current="page"] > span:last-child{
 @media (forced-colors: active){
   .studio-drawer .studio-app[aria-current="page"]{outline:2px solid CanvasText}
 }
+
+/* Dark glow: shared shell (dark theme only). Color, border and blur only; no size or spacing changes. */
+html[data-theme="dark"]{
+  --bg:#09090b;
+  --surface:#121215;
+  --surface-2:#18181b;
+  --paper:#121215;
+  --ink:#f4f4f5;
+  --ink-muted:#a1a1aa;
+  --muted:#a1a1aa;
+  --ink-subtle:#a1a1aa;
+  --line:rgba(255,255,255,.10);
+  --studio-line:rgba(255,255,255,.10);
+  --nav:rgb(9 9 11 / .72);
+  --nav-bg:rgb(9 9 11 / .72);
+  --chip:#1c1c20;
+}
+html[data-theme="dark"] .studio-nav{
+  background:rgb(9 9 11 / .72) !important;
+  border-bottom-color:rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  backdrop-filter:saturate(1.4) blur(14px);
+}
+html[data-theme="dark"] .studio-dock{
+  border-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .studio-drawer{
+  border-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] :is(.box,.card,.quote-box,.gb-box,.hero,.status-card,.cat-card,.detail,.panel){
+  border-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .site-footer{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+html[data-theme="dark"] :is(.studio-footer,.studio-about){
+  color:#a1a1aa !important;
+}
+@media (prefers-contrast: more){
+  html[data-theme="dark"] .studio-nav,
+  html[data-theme="dark"] .studio-dock,
+  html[data-theme="dark"] .studio-drawer{
+    background:#09090b !important;
+    border-color:#a1a1aa !important;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  html[data-theme="dark"] :is(.box,.card,.quote-box,.gb-box,.hero,.status-card,.cat-card,.detail,.panel){
+    background:#121215 !important;
+    border-color:#a1a1aa !important;
+  }
+}
