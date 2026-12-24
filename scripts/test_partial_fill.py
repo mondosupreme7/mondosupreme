@@ -253,7 +253,8 @@ class PartialFillTest(unittest.TestCase):
         self.assertEqual(applied, ["2026-11-12"])
         self.assertEqual(later["closedTrades"][0]["exitReason"], "target")
         self.assertEqual(later["closedTrades"][0]["exitPrice"], 55.81)
-        self.assertEqual(later["closedTrades"][0]["shares"], 5)
+        self.assertEqual(later["closedTrades"][0]["shares"], 2)
+        self.assertEqual(settle.latest_orders(later)[0]["cancelReason"], "partial slice exited")
 
     def test_partial_and_remainder_use_one_slot_and_stay_within_the_original_order(self):
         partial, _applied = settle.settle_book(
@@ -270,6 +271,76 @@ class PartialFillTest(unittest.TestCase):
         )
         self.assertEqual(later["openPositions"][0]["shares"], 5)
         self.assertLessEqual(later["openPositions"][0]["shares"], 5)
+
+    def _partial_then_cash(self):
+        partial, applied = settle.settle_book(
+            book(shares=5, cash=100), {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertEqual(partial["openPositions"][0]["shares"], 2)
+        partial["balances"]["cash"] = 1000
+        return partial
+
+    def test_same_day_stop_exits_only_the_filled_slice(self):
+        partial = self._partial_then_cash()
+        bar = {"open": 45.00, "high": 46.80, "low": 42.00, "close": 43.00}
+        stopped, applied = settle.settle_book(
+            partial, {"ZD": {"2026-11-12": bar}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(stopped["closedTrades"][0]["shares"], 2)
+        self.assertEqual(stopped["closedTrades"][0]["exitReason"], "stop")
+        self.assertEqual(stopped["closedTrades"][0]["exitPrice"], 42.75)
+        latest = settle.latest_orders(stopped)[0]
+        self.assertEqual(latest["status"], "canceled")
+        self.assertEqual(latest["cancelReason"], "partial slice exited")
+        self.assertEqual(stopped["openPositions"], [])
+
+    def test_same_day_stop_with_open_above_the_limit(self):
+        partial = self._partial_then_cash()
+        bar = {"open": 50.00, "high": 50.50, "low": 42.00, "close": 43.00}
+        stopped, applied = settle.settle_book(
+            partial, {"ZD": {"2026-11-12": bar}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(stopped["closedTrades"][0]["shares"], 2)
+        self.assertEqual(stopped["closedTrades"][0]["exitReason"], "stop")
+        self.assertEqual(settle.latest_orders(stopped)[0]["cancelReason"], "partial slice exited")
+        self.assertEqual(stopped["openPositions"], [])
+
+    def test_same_day_time_stop_does_not_fill_the_remainder(self):
+        partial = self._partial_then_cash()
+        # Keep the remainder inside its fill window through the 8-session time stop.
+        for row in partial["workingOrders"]:
+            row["fillWindowTradingDays"] = 10
+        partial["rules"]["fillWindowTradingDays"] = 10
+        dates = ["2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"]
+        bars = {"ZD": {day: QUIET for day in dates}}
+        bars["ZD"]["2026-11-20"] = TOUCH
+        held = partial
+        for day in dates:
+            held, applied = settle.settle_book(
+                held, bars, at(day + "T16:30:00-05:00")
+            )
+            self.assertEqual(applied, [day])
+            self.assertEqual(held["openPositions"][0]["shares"], 2)
+        stopped, applied = settle.settle_book(
+            held, bars, at("2026-11-20T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-20"])
+        self.assertEqual(stopped["closedTrades"][0]["shares"], 2)
+        self.assertEqual(stopped["closedTrades"][0]["exitReason"], "time")
+        self.assertEqual(settle.latest_orders(stopped)[0]["cancelReason"], "partial slice exited")
+        self.assertEqual(stopped["openPositions"], [])
+
+    def test_no_exit_day_still_fills_the_remainder(self):
+        partial = self._partial_then_cash()
+        later, applied = settle.settle_book(
+            partial, {"ZD": {"2026-11-12": TOUCH}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(later["openPositions"][0]["shares"], 5)
+        self.assertEqual(settle.latest_orders(later)[0]["status"], "filled")
 
     def test_committed_ledger_settlement_is_byte_identical(self):
         original = LEDGER.read_text(encoding="utf-8")

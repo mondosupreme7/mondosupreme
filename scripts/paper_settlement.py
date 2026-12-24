@@ -1752,6 +1752,27 @@ def hold_days_for(position, book):
     return rule_int(position, book, "timeStopTradingDaysAfterFill", "timeStopTradingDays", 8)
 
 
+def open_position_for(book, order_id):
+    for position in book.get("openPositions") or []:
+        if isinstance(position, dict) and position.get("id") == order_id:
+            return position
+    return None
+
+
+def position_exits_on_bar(position, book, bar, day):
+    """True when an already-held slice exits on this bar.
+
+    Shares already held do not use the fill-bar close-only target rule.
+    """
+    reason, _price = exit_fill(
+        bar, to_cents(position["stop"]), to_cents(position["target"]), False
+    )
+    if reason:
+        return True
+    filled_on = parse_day(position.get("filledOn") or position.get("entryAt"))
+    return session_count(filled_on, day) >= hold_days_for(position, book)
+
+
 def apply_session(book, day, bars):
     if already_marked(book, day):
         return
@@ -1792,10 +1813,13 @@ def apply_session(book, day, bars):
                 fill_order = dict(order, shares=fits, costTrimmedFromShares=share_count(order))
             equity_before = cash + market_cents(book)
             remaining = shares_of(order) - Decimal(str(fits))
-            held_before = any(
-                isinstance(item, dict) and item.get("id") == order.get("id")
-                for item in book.get("openPositions") or []
-            )
+            held = open_position_for(book, order.get("id"))
+            held_before = held is not None
+            if held_before and position_exits_on_bar(held, book, bar, day):
+                # The open slice leaves on this bar. Do not fill the remainder
+                # first; the exit cancels it in the same step.
+                mark_record_settled_session(book, order_key, day)
+                continue
             prior_fills = sum(
                 1 for event in book.get("events") or []
                 if isinstance(event, dict) and event.get("type") == "fill"
