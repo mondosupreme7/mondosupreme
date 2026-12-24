@@ -16,6 +16,9 @@ if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 import paper_guardrails as G
 
+# Off until a later study passes. Do not turn this on in this change.
+DAY_TRADE_GUARDRAILS_ENABLED = False
+
 R = D.R
 
 
@@ -91,7 +94,7 @@ def step(now=None):
         bars[s] = [x for x in D.session_bars(b, today) if x["t"] + 60 <= now.timestamp()]
         try:
             _, daily_bars = D.chart(s, "1d", "6mo")
-            daily[s] = G.completed_daily_bars(daily_bars or [], now)
+            daily[s] = daily_bars or []
         except Exception:
             daily[s] = []
     if not bars:
@@ -328,6 +331,21 @@ def step(now=None):
                 log_eval("NO_TRADE", s, dt, stop_loss=stop, rationale=why or "skipped: size rounds to 0 shares")
                 continue
             tgt = entry + R["target_r"] * rps if lng else entry - R["target_r"] * rps
+            # Day-trade guardrails stay off. Strategy Tester failed the bundle on
+            # dev 2016-20, and entriesPaused remains the live entry gate.
+            if not DAY_TRADE_GUARDRAILS_ENABLED:
+                p = dict(id=f"dt-{today.isoformat()}-{s}-{len(L['closedTrades']) + len(L['openPositions']) + 1}", symbol=s, side=side,
+                         setup=setup, qty=qty, trigger=trig, entry=round(entry, 4), stop=stop, plannedStop=stop,
+                         target=round(tgt, 4), initialRiskPerShare=round(rps, 4), riskUsd=round(qty * rps, 2),
+                         plannedRiskUsd=round(equity * policy["risk_pct"], 2), notional=round(qty * entry, 2),
+                         entryTs=T, openedAt=iso(dt), openedEt=et_str(dt), beMoved=False, planned=True,
+                         spyVsVwap=round(spy_prev - spy_vw, 3))
+                L["openPositions"].append(p)
+                day["trades"] += 1; day["tradedSymbols"].append(s)
+                day["maxConcurrent"] = max(day["maxConcurrent"], len(L["openPositions"]))
+                ev("entry", dt=dt, symbol=s, side=side, setup=setup, qty=qty, price=p["entry"], stop=stop, target=p["target"], riskUsd=p["riskUsd"])
+                _record_entry(p)
+                continue
             thesis, invalidation = G.thesis_and_invalidation(setup, side, stop, entry)
             stock_ind = G.indicators_from_bars(daily.get(s) or [])
             spy_ind = G.indicators_from_bars(daily.get("SPY") or [])

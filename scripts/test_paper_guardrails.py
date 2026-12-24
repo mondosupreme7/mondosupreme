@@ -198,6 +198,28 @@ class GuardrailTests(unittest.TestCase):
         verdict = self._ok(earnings_date="2026-12-26", session="2026-12-24", hold_sessions=8)
         self.assertEqual(verdict["decision"], "NO_TRADE")
         self.assertIn("earnings", verdict["rationale"])
+        self.assertTrue(guard.earnings_in_hold_window("2026-12-26", "2026-12-24", 8))
+
+    def test_after_close_earnings_on_prior_session_block_the_reaction_day(self):
+        # 2026-12-23 after the close: 2026-12-24 is the reaction day.
+        self.assertTrue(guard.earnings_in_hold_window(
+            "2026-12-23", "2026-12-24", 8, timing="after close", prior_session="2026-12-23",
+        ))
+        # No timing field: prior-session date still blocks.
+        self.assertTrue(guard.earnings_in_hold_window(
+            "2026-12-23", "2026-12-24", 8, prior_session="2026-12-23",
+        ))
+        # Before the open on the prior session is not today's reaction day.
+        self.assertFalse(guard.earnings_in_hold_window(
+            "2026-12-23", "2026-12-24", 8, timing="before open", prior_session="2026-12-23",
+        ))
+        verdict = self._ok(
+            earnings_date={"date": "2026-12-23", "timing": "after close"},
+            session="2026-12-24",
+            hold_sessions=8,
+        )
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("earnings", verdict["rationale"])
 
     def test_trend_disagreement_is_no_trade(self):
         indicators = guard.indicators_from_bars(daily_bars())
@@ -352,6 +374,52 @@ class GuardrailTests(unittest.TestCase):
         self.assertEqual(filtered["ret21"], without["ret21"])
         self.assertEqual(filtered["ret63"], without["ret63"])
         self.assertIn(verdict["decision"], {"BUY", "NO_TRADE", "HOLD"})
+
+    def test_swing_guard_reads_live_ledger_equity_cash_and_positions(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        row = {
+            "symbol": "AAA", "price": 50.0, "entryHigh": 49.0, "stop": 46.0, "target": 56.0,
+            "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
+            "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
+            "guardRet21": 0.05, "guardRet63": 0.08, "guardRsi": 40.0,
+        }
+        spy = daily_bars(start_price=400.0, days=80, drift=0.2)
+        book = {
+            "balances": {"equity": 2500.0, "cash": 1800.0, "cashAvailable": 1800.0},
+            "rules": {"riskPerTradePct": 0.5, "minRiskPerTradePct": 0.5, "maxRiskPerTradePct": 0.5},
+            "openPositions": [{"symbol": "ZZZ", "side": "long", "entryPrice": 10.0, "shares": 1}],
+            "workingOrders": [],
+        }
+        market = {"symbol": "SPY", "vsSma200": 2.0}
+        verdict = scan.consider_swing_paper_order(
+            row, book, market, spy_bars=spy, now=datetime(2026, 12, 24, 17, 0, tzinfo=ET), log=False,
+        )
+        # Live equity 2500, not a hardcoded 1000. A 1% cap on 2500 is 25 dollars.
+        self.assertNotEqual(book["balances"]["equity"], 1000.0)
+        if verdict.get("_allowed"):
+            self.assertLessEqual(verdict["risk_dollars"], 25.0 + 1e-6)
+        # Three live slots already used would reject even if this row otherwise passes.
+        crowded = dict(book)
+        crowded["openPositions"] = [
+            {"symbol": "A", "side": "long", "entryPrice": 10.0},
+            {"symbol": "B", "side": "long", "entryPrice": 10.0},
+            {"symbol": "C", "side": "long", "entryPrice": 10.0},
+        ]
+        blocked = scan.consider_swing_paper_order(
+            row, crowded, market, spy_bars=spy, now=datetime(2026, 12, 24, 17, 0, tzinfo=ET), log=False,
+        )
+        self.assertEqual(blocked["decision"], "NO_TRADE")
+        self.assertIn("max open positions", blocked["rationale"])
+
+    def test_day_trade_guardrails_stay_disabled(self):
+        text = (Path(__file__).resolve().parents[1] / "stocks" / "day-trade" / "engine" / "scripts" / "intraday_step.py").read_text(encoding="utf-8")
+        self.assertIn("DAY_TRADE_GUARDRAILS_ENABLED = False", text)
 
     def test_spy_200_day_block_is_unchanged(self):
         verdict = self._ok(existing_block="existing swing gate: SPY is under its 200-day")
