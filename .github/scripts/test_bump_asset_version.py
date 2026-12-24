@@ -197,7 +197,7 @@ class LiveDryRun(unittest.TestCase):
         self.assertIn("index.html", lines)
         self.assertIn("sw.js", lines)
         self.assertNotIn("cruises/index.html", lines)
-        self.assertIn("info (cruises pinned, ignored):", result.stdout)
+        self.assertIn("Asset versions match", result.stdout)
 
 
 if __name__ == "__main__":
