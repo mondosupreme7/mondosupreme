@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 9 * * 1'  # Every Monday at 9:00 UTC
   workflow_dispatch:
+  # Temporary: workflow_dispatch cannot run until this file exists on main.
+  pull_request:
+    paths:
+      - .github/workflows/weekly-axe.yml
 
 permissions:
   contents: read
