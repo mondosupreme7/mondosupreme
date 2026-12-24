@@ -123,6 +123,9 @@ jobs:
           else
             git add stocks/oversold.json stocks/picks-history.json scripts/universe.json stocks/config-drift.json stocks/config-drift.md
           fi
+          if [ -d paper-trading/logs ]; then
+            git add paper-trading/logs
+          fi
           bash scripts/commit_and_push.sh "Update oversold stock screener" "Screener unchanged."
 
       - name: Fail when the scan published nothing new

@@ -1,0 +1,4 @@
+scratch/
+results/raw/
+*.pkl
+*.parquet
