@@ -137,7 +137,7 @@
           "note": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 280" },
           "author": { ".validate": "newData.isString() && newData.val() === auth.uid" },
           "stamp": { ".validate": "newData.isString() && newData.val().matches(/^(sun|alien|ship|chef|flame|cat|moon|star|heart|fish|palm|rocket)$/)" },
-          "homepage": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^https:\\/\\/[^ \\t\\r\\n]{1,180}$/))" },
+          "homepage": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length <= 180 && newData.val().matches(/^https:\\/\\/[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%-]+$/)))" },
           "location": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "mood": { ".validate": "newData.isString() && newData.val().matches(/^(chill|hype|cozy|wow)$/)" },
           "createdAt": { ".validate": "newData.isNumber()" },
