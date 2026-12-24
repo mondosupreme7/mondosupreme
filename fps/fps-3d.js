@@ -8,16 +8,22 @@ const DECAL_N = 24;
 const ENEMY_N = 24;
 const PROP_N = 32;
 const SHADOW_N = 24;
+const HUMAN_SCALE = 1.28;
 
 const _c = new THREE.Color();
 const _m = new THREE.Matrix4();
 const _p = new THREE.Vector3();
+const _n = new THREE.Vector3();
 const _q = new THREE.Quaternion();
 const _s = new THREE.Vector3();
 const _e = new THREE.Euler();
 const _enemyList = [];
 const _proj = new THREE.Vector3();
 const _camQ = new THREE.Quaternion();
+const _off = { x: 0, z: 0 };
+const _projOut = { x: 0, y: 0 };
+const _info = { calls: 0, triangles: 0, geometries: 0, textures: 0, programs: 0 };
+const _hudBox = { w: 0, h: 0 };
 
 function api() {
   if (window.MONDO_FPS_VIEW && window.MONDO_FPS_VIEW.view) return window.MONDO_FPS_VIEW.view();
@@ -45,7 +51,7 @@ function palette(mode) {
   return { wall: 0x4d7380, wall2: 0x1f3a44, floor: 0x2a3338, ceil: 0x16324a, trim: 0x8aa0aa, fog: 0x0b1722 };
 }
 
-function pushBox(pos, nrm, col, uv, x, y, z, sx, sy, sz, color, shade, uvScale) {
+function pushBox(pos, nrm, col, uv, x, y, z, sx, sy, sz, color, shade, uvScale, faceMask) {
   const hx = sx * 0.5;
   const hy = sy * 0.5;
   const hz = sz * 0.5;
@@ -61,6 +67,7 @@ function pushBox(pos, nrm, col, uv, x, y, z, sx, sy, sz, color, shade, uvScale) 
   _c.setHex(color);
   const tri = [0, 1, 2, 0, 2, 3];
   for (let f = 0; f < faces.length; f++) {
+    if (faceMask && !faceMask[f]) continue;
     const face = faces[f];
     const shadeMul = shade ? face.s : 1;
     const r = _c.r * shadeMul;
@@ -99,7 +106,6 @@ function makeWallTexture() {
   g.fillStyle = '#64748b';
   g.fillRect(0, 8, 128, 3);
   g.fillRect(0, 117, 128, 3);
-  g.fillStyle = '#f8fafc';
   const rivets = [];
   for (let y = 18; y <= 110; y += 23) {
     for (let x = 16; x <= 112; x += 24) rivets.push([x, y]);
@@ -120,6 +126,7 @@ function makeWallTexture() {
   tex.magFilter = THREE.NearestFilter;
   tex.minFilter = THREE.NearestFilter;
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = false;
   return tex;
 }
 
@@ -136,6 +143,7 @@ function makeGlowTexture() {
   g.fillRect(0, 0, 64, 64);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = false;
   return tex;
 }
 
@@ -152,6 +160,7 @@ function makePoolTexture() {
   g.fillRect(0, 0, 64, 64);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = false;
   return tex;
 }
 
@@ -187,15 +196,6 @@ function setInstance(mesh, i, x, y, z, sx, sy, sz, yaw) {
   mesh.setMatrixAt(i, _m);
 }
 
-function setTilt(mesh, i, x, y, z, sx, sy, sz, yaw, pitch, roll) {
-  _p.set(x, y, z);
-  _e.set(pitch, yaw, roll);
-  _q.setFromEuler(_e);
-  _s.set(sx, sy, sz);
-  _m.compose(_p, _q, _s);
-  mesh.setMatrixAt(i, _m);
-}
-
 function setFlat(mesh, i, x, y, z, sx, sz) {
   _p.set(x, y, z);
   _e.set(-Math.PI / 2, 0, 0);
@@ -209,40 +209,210 @@ function makeInstanced(geo, mat, n) {
   const mesh = new THREE.InstancedMesh(geo, mat, n);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   mesh.frustumCulled = false;
+  mesh.matrixAutoUpdate = false;
+  mesh.count = 0;
+  mesh.visible = false;
   return mesh;
 }
 
-function hideRest(mesh, from, total) {
-  mesh.count = Math.max(0, Math.min(from, total));
-  mesh.instanceMatrix.needsUpdate = true;
-}
-
-function addBox(group, mat, w, h, d, x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  mesh.position.set(x, y, z);
-  group.add(mesh);
-  return mesh;
+function hideRest(mesh, from) {
+  const n = Math.max(0, from);
+  mesh.count = n;
+  mesh.visible = n > 0;
+  if (n > 0) mesh.instanceMatrix.needsUpdate = true;
 }
 
 function yawOffset(x, z, lx, lz, yaw) {
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);
-  return { x: x + lx * c + lz * s, z: z - lx * s + lz * c };
+  _off.x = x + lx * c + lz * s;
+  _off.z = z - lx * s + lz * c;
+  return _off;
+}
+
+function geomFrom(dst) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(dst.pos, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(dst.nrm, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(dst.col, 3));
+  if (dst.uv.length) geo.setAttribute('uv', new THREE.Float32BufferAttribute(dst.uv, 2));
+  return geo;
+}
+
+function appendGeo(dst, geo, matrix, color) {
+  const src = geo.index ? geo.toNonIndexed() : geo;
+  const pos = src.getAttribute('position');
+  const nrm = src.getAttribute('normal');
+  _c.setHex(color);
+  for (let i = 0; i < pos.count; i++) {
+    _p.fromBufferAttribute(pos, i).applyMatrix4(matrix);
+    dst.pos.push(_p.x, _p.y, _p.z);
+    if (nrm) {
+      _n.fromBufferAttribute(nrm, i).transformDirection(matrix);
+      dst.nrm.push(_n.x, _n.y, _n.z);
+    } else {
+      dst.nrm.push(0, 1, 0);
+    }
+    dst.col.push(_c.r, _c.g, _c.b);
+  }
+  if (src !== geo) src.dispose();
+}
+
+function addPart(dst, geo, color, x, y, z, sx, sy, sz, yaw, pitch, roll) {
+  _p.set(x, y, z);
+  _e.set(pitch || 0, yaw || 0, roll || 0);
+  _q.setFromEuler(_e);
+  _s.set(sx == null ? 1 : sx, sy == null ? 1 : sy, sz == null ? 1 : sz);
+  _m.compose(_p, _q, _s);
+  appendGeo(dst, geo, _m, color);
+}
+
+function makeHumanGeometry(tintBody) {
+  const dst = { pos: [], nrm: [], col: [], uv: [] };
+  const s = HUMAN_SCALE;
+  const torso = new THREE.BoxGeometry(0.46, 0.58, 0.28);
+  const head = new THREE.SphereGeometry(0.18, 7, 6);
+  const visor = new THREE.BoxGeometry(0.22, 0.07, 0.08);
+  const arm = new THREE.BoxGeometry(0.13, 0.5, 0.13);
+  const leg = new THREE.BoxGeometry(0.15, 0.52, 0.15);
+  addPart(dst, torso, tintBody ? 0xffffff : 0xd9f99d, 0, 0.92, 0, s, s, s);
+  addPart(dst, head, 0xffe0bd, 0, 1.46, 0, s, s, s);
+  addPart(dst, visor, 0x0f172a, 0, 1.46, 0.16, s, s, s);
+  addPart(dst, arm, tintBody ? 0xffffff : 0x86efac, 0.34, 0.88, 0, s, s, s);
+  addPart(dst, arm, tintBody ? 0xffffff : 0x86efac, -0.34, 0.88, 0, s, s, s);
+  addPart(dst, leg, tintBody ? 0xffffff : 0x86efac, 0.13, 0.32, 0, s, s, s);
+  addPart(dst, leg, tintBody ? 0xffffff : 0x86efac, -0.13, 0.32, 0, s, s, s);
+  torso.dispose();
+  head.dispose();
+  visor.dispose();
+  arm.dispose();
+  leg.dispose();
+  return geomFrom(dst);
+}
+
+function makeCrabGeometry(tintBody) {
+  const dst = { pos: [], nrm: [], col: [], uv: [] };
+  const body = new THREE.SphereGeometry(0.36, 8, 6);
+  const leg = new THREE.BoxGeometry(0.09, 0.42, 0.09);
+  addPart(dst, body, tintBody ? 0xffffff : 0xfde047, 0, 0.36, 0, 0.92, 0.7, 0.92);
+  const offs = [[0.46, 0.24, 0.95], [-0.46, 0.24, -0.95], [0.46, -0.24, 0.95], [-0.46, -0.24, -0.95]];
+  for (let k = 0; k < 4; k++) {
+    addPart(dst, leg, tintBody ? 0xffffff : 0xf59e0b, offs[k][0], 0.2, offs[k][1], 1.2, 1.45, 1.2, 0, 0.62, offs[k][2]);
+  }
+  body.dispose();
+  leg.dispose();
+  return geomFrom(dst);
+}
+
+function makeTurretGeometry() {
+  const dst = { pos: [], nrm: [], col: [], uv: [] };
+  const base = new THREE.CylinderGeometry(0.26, 0.32, 0.32, 7);
+  const gun = new THREE.BoxGeometry(0.1, 0.1, 0.52);
+  addPart(dst, base, 0xf8fafc, 0, 0.2, 0, 1.15, 1.15, 1.15);
+  addPart(dst, gun, 0x334155, 0, 0.4, 0.22, 1.15, 1.15, 1.15);
+  base.dispose();
+  gun.dispose();
+  return geomFrom(dst);
+}
+
+function makeFlashGeometry(kind) {
+  const dst = { pos: [], nrm: [], col: [], uv: [] };
+  if (kind === 'crab') {
+    const body = new THREE.SphereGeometry(0.36, 8, 6);
+    const leg = new THREE.BoxGeometry(0.09, 0.42, 0.09);
+    addPart(dst, body, 0xffffff, 0, 0.36, 0, 0.92, 0.7, 0.92);
+    const offs = [[0.46, 0.24, 0.95], [-0.46, 0.24, -0.95], [0.46, -0.24, 0.95], [-0.46, -0.24, -0.95]];
+    for (let k = 0; k < 4; k++) addPart(dst, leg, 0xffffff, offs[k][0], 0.2, offs[k][1], 1.2, 1.45, 1.2, 0, 0.62, offs[k][2]);
+    body.dispose();
+    leg.dispose();
+  } else if (kind === 'turret') {
+    const base = new THREE.CylinderGeometry(0.26, 0.32, 0.32, 7);
+    const gun = new THREE.BoxGeometry(0.1, 0.1, 0.52);
+    addPart(dst, base, 0xffffff, 0, 0.2, 0, 1.15, 1.15, 1.15);
+    addPart(dst, gun, 0xffffff, 0, 0.4, 0.22, 1.15, 1.15, 1.15);
+    base.dispose();
+    gun.dispose();
+  } else {
+    const s = HUMAN_SCALE;
+    const torso = new THREE.BoxGeometry(0.46, 0.58, 0.28);
+    const head = new THREE.SphereGeometry(0.18, 7, 6);
+    const visor = new THREE.BoxGeometry(0.22, 0.07, 0.08);
+    const arm = new THREE.BoxGeometry(0.13, 0.5, 0.13);
+    const leg = new THREE.BoxGeometry(0.15, 0.52, 0.15);
+    addPart(dst, torso, 0xffffff, 0, 0.92, 0, s, s, s);
+    addPart(dst, head, 0xffffff, 0, 1.46, 0, s, s, s);
+    addPart(dst, visor, 0xffffff, 0, 1.46, 0.16, s, s, s);
+    addPart(dst, arm, 0xffffff, 0.34, 0.88, 0, s, s, s);
+    addPart(dst, arm, 0xffffff, -0.34, 0.88, 0, s, s, s);
+    addPart(dst, leg, 0xffffff, 0.13, 0.32, 0, s, s, s);
+    addPart(dst, leg, 0xffffff, -0.13, 0.32, 0, s, s, s);
+    torso.dispose();
+    head.dispose();
+    visor.dispose();
+    arm.dispose();
+    leg.dispose();
+  }
+  return geomFrom(dst);
+}
+
+function makeWeaponGeometry(id) {
+  const dst = { pos: [], nrm: [], col: [], uv: [] };
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  function part(color, w, h, d, x, y, z) {
+    addPart(dst, box, color, x, y, z, w, h, d);
+  }
+  if (id === 'crowbar') {
+    part(0x94a3b8, 0.07, 0.07, 0.78, 0, 0, -0.18);
+    part(0xe2e8f0, 0.05, 0.05, 0.7, 0.012, 0.012, -0.16);
+    part(0x94a3b8, 0.07, 0.22, 0.07, 0, 0.1, -0.58);
+    part(0xe2e8f0, 0.2, 0.07, 0.07, 0.08, 0.2, -0.58);
+    part(0x94a3b8, 0.07, 0.12, 0.07, 0.16, 0.12, -0.58);
+    part(0xb91c1c, 0.09, 0.09, 0.24, 0, 0, 0.28);
+    part(0x1f2937, 0.1, 0.1, 0.05, 0, 0, 0.16);
+  } else if (id === 'knife' || id === 'wrench') {
+    part(0xe2e8f0, 0.04, 0.1, 0.48, 0, 0.02, -0.18);
+    part(0x1f2937, 0.06, 0.06, 0.16, 0, 0, 0.14);
+  } else if (id === 'tau') {
+    part(0x1f2937, 0.12, 0.14, 0.42, 0, 0, -0.08);
+    part(0xf59e0b, 0.07, 0.07, 0.32, 0, 0.04, -0.38);
+    part(0x94a3b8, 0.05, 0.16, 0.1, 0, -0.12, 0.08);
+  } else if (id === 'shot' || id === 'rocket' || id === 'mini') {
+    part(0x1f2937, 0.14, 0.14, 0.56, 0, 0, -0.12);
+    part(0xe2e8f0, 0.06, 0.06, 0.4, 0, 0.05, -0.48);
+    part(0x7c2d12, 0.1, 0.2, 0.14, 0, -0.12, 0.1);
+    part(0x94a3b8, 0.08, 0.08, 0.12, 0, 0.1, -0.02);
+  } else if (id === 'pistol' || id === 'deagle') {
+    part(0x1f2937, 0.09, 0.12, 0.28, 0, 0.02, -0.08);
+    part(0xe2e8f0, 0.05, 0.05, 0.22, 0, 0.05, -0.3);
+    part(0x7c2d12, 0.07, 0.18, 0.1, 0, -0.12, 0.04);
+  } else {
+    part(0x1f2937, 0.1, 0.12, 0.46, 0, 0, -0.1);
+    part(0xe2e8f0, 0.05, 0.05, 0.34, 0, 0.04, -0.42);
+    part(0x7c2d12, 0.08, 0.18, 0.12, 0, -0.12, 0.08);
+    part(0x94a3b8, 0.04, 0.08, 0.08, 0, 0.1, -0.04);
+  }
+  box.dispose();
+  return geomFrom(dst);
 }
 
 export function start() {
   const canvas = document.getElementById('view');
   if (!canvas) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const webkit = navigator.vendor === 'Apple Computer, Inc.';
+  const dprCap = webkit ? 1 : 2;
+  let debugInfo = false;
+  try { debugInfo = new URLSearchParams(location.search).get('debug') === '1'; } catch (err) { debugInfo = false; }
+  const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas: canvas,
-      antialias: dpr < 2,
+      antialias: false,
       alpha: false,
       powerPreference: 'high-performance',
       stencil: false,
-      depth: true
+      depth: true,
+      precision: webkit ? 'mediump' : 'highp'
     });
   } catch (err) {
     window.MONDO_FPS_3D = { active: false, fallback: true };
@@ -256,6 +426,7 @@ export function start() {
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = false;
+  renderer.debug.checkShaderErrors = false;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(72, 1, 0.08, 48);
@@ -270,35 +441,18 @@ export function start() {
   const doorMesh = makeInstanced(new THREE.BoxGeometry(0.92, WALL_H, 0.12), new THREE.MeshBasicMaterial({ color: 0xc4a574 }), 8);
   scene.add(doorMesh);
 
-  const enemyMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const limbMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const visorMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-  const torsoMesh = makeInstanced(new THREE.BoxGeometry(0.46, 0.58, 0.28), enemyMat, ENEMY_N);
-  const headMesh = makeInstanced(new THREE.SphereGeometry(0.18, 7, 6), enemyMat, ENEMY_N);
-  const visorMesh = makeInstanced(new THREE.BoxGeometry(0.22, 0.07, 0.08), visorMat, ENEMY_N);
-  const armMesh = makeInstanced(new THREE.BoxGeometry(0.13, 0.5, 0.13), limbMat, ENEMY_N * 2);
-  const legMesh = makeInstanced(new THREE.BoxGeometry(0.15, 0.52, 0.15), limbMat, ENEMY_N * 2);
-  const crabBody = makeInstanced(new THREE.SphereGeometry(0.36, 8, 6), enemyMat, ENEMY_N);
-  const crabLeg = makeInstanced(new THREE.BoxGeometry(0.09, 0.42, 0.09), limbMat, ENEMY_N * 4);
-  const turretBase = makeInstanced(new THREE.CylinderGeometry(0.26, 0.32, 0.32, 7), enemyMat, ENEMY_N);
-  const turretGun = makeInstanced(new THREE.BoxGeometry(0.1, 0.1, 0.52), limbMat, ENEMY_N);
-  scene.add(torsoMesh, headMesh, visorMesh, armMesh, legMesh, crabBody, crabLeg, turretBase, turretGun);
-  const torsoColors = new Float32Array(ENEMY_N * 3);
-  const headColors = new Float32Array(ENEMY_N * 3);
-  const armColors = new Float32Array(ENEMY_N * 6);
-  const legColors = new Float32Array(ENEMY_N * 6);
-  const crabColors = new Float32Array(ENEMY_N * 3);
-  const crabLegColors = new Float32Array(ENEMY_N * 12);
-  const turretColors = new Float32Array(ENEMY_N * 3);
-  const turretGunColors = new Float32Array(ENEMY_N * 3);
-  torsoMesh.instanceColor = new THREE.InstancedBufferAttribute(torsoColors, 3);
-  headMesh.instanceColor = new THREE.InstancedBufferAttribute(headColors, 3);
-  armMesh.instanceColor = new THREE.InstancedBufferAttribute(armColors, 3);
-  legMesh.instanceColor = new THREE.InstancedBufferAttribute(legColors, 3);
-  crabBody.instanceColor = new THREE.InstancedBufferAttribute(crabColors, 3);
-  crabLeg.instanceColor = new THREE.InstancedBufferAttribute(crabLegColors, 3);
-  turretBase.instanceColor = new THREE.InstancedBufferAttribute(turretColors, 3);
-  turretGun.instanceColor = new THREE.InstancedBufferAttribute(turretGunColors, 3);
+  const enemyMat = new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true });
+  let tintBodies = false;
+  let humanMesh = makeInstanced(makeHumanGeometry(false), enemyMat, ENEMY_N);
+  let crabMesh = makeInstanced(makeCrabGeometry(false), enemyMat, ENEMY_N);
+  const turretMesh = makeInstanced(makeTurretGeometry(), enemyMat, ENEMY_N);
+  const humanFlash = makeInstanced(makeFlashGeometry('human'), enemyMat, ENEMY_N);
+  const crabFlash = makeInstanced(makeFlashGeometry('crab'), enemyMat, ENEMY_N);
+  const turretFlash = makeInstanced(makeFlashGeometry('turret'), enemyMat, ENEMY_N);
+  scene.add(humanMesh, crabMesh, turretMesh, humanFlash, crabFlash, turretFlash);
+  humanMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(ENEMY_N * 3), 3);
+  crabMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(ENEMY_N * 3), 3);
+  turretMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(ENEMY_N * 3), 3);
 
   const propMesh = makeInstanced(new THREE.BoxGeometry(0.28, 0.28, 0.28), new THREE.MeshBasicMaterial({ color: 0xffffff }), PROP_N);
   propMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(PROP_N * 3), 3);
@@ -330,8 +484,14 @@ export function start() {
   scene.add(glowMesh);
 
   const lightPool = new THREE.Mesh(
-    new THREE.CircleGeometry(1.7, 20),
-    new THREE.MeshBasicMaterial({ map: makePoolTexture(), transparent: true, opacity: 0.85, depthWrite: false })
+    new THREE.PlaneGeometry(3.4, 3.4),
+    new THREE.MeshBasicMaterial({
+      map: makePoolTexture(),
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    })
   );
   lightPool.rotation.x = -Math.PI / 2;
   scene.add(lightPool);
@@ -340,54 +500,23 @@ export function start() {
   const flashSprite = new THREE.Sprite(flashMat);
   flashSprite.scale.set(0.28, 0.28, 0.28);
   flashSprite.position.set(0.22, -0.16, -0.72);
+  flashSprite.visible = false;
   camera.add(flashSprite);
 
-  const metal = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
-  const steel = new THREE.MeshBasicMaterial({ color: 0x94a3b8 });
-  const dark = new THREE.MeshBasicMaterial({ color: 0x1f2937 });
-  const wood = new THREE.MeshBasicMaterial({ color: 0x7c2d12 });
-  const grip = new THREE.MeshBasicMaterial({ color: 0xb91c1c });
-  const glow = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+  const weaponMat = new THREE.MeshBasicMaterial({ vertexColors: true });
   const weapons = {};
   function weaponGroup(id) {
-    const g = new THREE.Group();
+    const mesh = new THREE.Mesh(makeWeaponGeometry(id), weaponMat);
+    mesh.visible = false;
     if (id === 'crowbar') {
-      addBox(g, steel, 0.07, 0.07, 0.78, 0, 0, -0.18);
-      addBox(g, metal, 0.05, 0.05, 0.7, 0.012, 0.012, -0.16);
-      addBox(g, steel, 0.07, 0.22, 0.07, 0, 0.1, -0.58);
-      addBox(g, metal, 0.2, 0.07, 0.07, 0.08, 0.2, -0.58);
-      addBox(g, steel, 0.07, 0.12, 0.07, 0.16, 0.12, -0.58);
-      addBox(g, grip, 0.09, 0.09, 0.24, 0, 0, 0.28);
-      addBox(g, dark, 0.1, 0.1, 0.05, 0, 0, 0.16);
-      g.rotation.z = -0.72;
-      g.rotation.x = 0.18;
+      mesh.rotation.z = -0.72;
+      mesh.rotation.x = 0.18;
     } else if (id === 'knife' || id === 'wrench') {
-      addBox(g, metal, 0.04, 0.1, 0.48, 0, 0.02, -0.18);
-      addBox(g, dark, 0.06, 0.06, 0.16, 0, 0, 0.14);
-      g.rotation.z = -0.55;
-    } else if (id === 'tau') {
-      addBox(g, dark, 0.12, 0.14, 0.42, 0, 0, -0.08);
-      addBox(g, glow, 0.07, 0.07, 0.32, 0, 0.04, -0.38);
-      addBox(g, steel, 0.05, 0.16, 0.1, 0, -0.12, 0.08);
-    } else if (id === 'shot' || id === 'rocket' || id === 'mini') {
-      addBox(g, dark, 0.14, 0.14, 0.56, 0, 0, -0.12);
-      addBox(g, metal, 0.06, 0.06, 0.4, 0, 0.05, -0.48);
-      addBox(g, wood, 0.1, 0.2, 0.14, 0, -0.12, 0.1);
-      addBox(g, steel, 0.08, 0.08, 0.12, 0, 0.1, -0.02);
-    } else if (id === 'pistol' || id === 'deagle') {
-      addBox(g, dark, 0.09, 0.12, 0.28, 0, 0.02, -0.08);
-      addBox(g, metal, 0.05, 0.05, 0.22, 0, 0.05, -0.3);
-      addBox(g, wood, 0.07, 0.18, 0.1, 0, -0.12, 0.04);
-    } else {
-      addBox(g, dark, 0.1, 0.12, 0.46, 0, 0, -0.1);
-      addBox(g, metal, 0.05, 0.05, 0.34, 0, 0.04, -0.42);
-      addBox(g, wood, 0.08, 0.18, 0.12, 0, -0.12, 0.08);
-      addBox(g, steel, 0.04, 0.08, 0.08, 0, 0.1, -0.04);
+      mesh.rotation.z = -0.55;
     }
-    g.visible = false;
-    camera.add(g);
-    weapons[id] = g;
-    return g;
+    camera.add(mesh);
+    weapons[id] = mesh;
+    return mesh;
   }
   ['crowbar', 'knife', 'wrench', 'pistol', 'deagle', 'mp5', 'mp5n', 'shot', 'tau', 'ak', 'm4', 'awp', 'rocket', 'mini'].forEach(weaponGroup);
   let shownWeapon = '';
@@ -395,7 +524,6 @@ export function start() {
   let lastFlash = 0;
   let lastMode = '';
   let lastNow = 0;
-  let lastInfo = { calls: 0, triangles: 0, geometries: 0, textures: 0, programs: 0 };
   let lastW = 0;
   let lastH = 0;
 
@@ -405,10 +533,12 @@ export function start() {
     const box = stage.getBoundingClientRect();
     const w = Math.max(2, Math.round(box.width));
     const h = Math.max(2, Math.round(box.height));
+    _hudBox.w = w;
+    _hudBox.h = h;
     if (w === lastW && h === lastH) return;
     lastW = w;
     lastH = h;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -432,7 +562,20 @@ export function start() {
         if (ch === 'D') continue;
         if (!solidChar(ch, view.doors, x, y) && ch !== 'C') continue;
         const color = ch === 'C' ? 0x8a5a30 : ch === '=' ? 0x8ea0b0 : ((x + y) & 1 ? pal.wall : pal.wall2);
-        pushBox(pos, nrm, col, uv, x + 0.5, WALL_H * 0.5, y + 0.5, 1, WALL_H, 1, color, true, 1.15);
+        const solidAt = function (cx, cy) {
+          if (cy < 0 || cx < 0 || cy >= h || cx >= w) return true;
+          const nch = grid[cy][cx];
+          return nch !== 'D' && (solidChar(nch, view.doors, cx, cy) || nch === 'C');
+        };
+        const mask = [
+          !solidAt(x + 1, y),
+          !solidAt(x - 1, y),
+          false,
+          false,
+          !solidAt(x, y + 1),
+          !solidAt(x, y - 1)
+        ];
+        pushBox(pos, nrm, col, uv, x + 0.5, WALL_H * 0.5, y + 0.5, 1, WALL_H, 1, color, true, 1.15, mask);
       }
     }
     const geo = new THREE.BufferGeometry();
@@ -450,6 +593,20 @@ export function start() {
     scene.background = new THREE.Color(pal.fog);
     worldKey = view.state.mode + ':' + h + 'x' + w + ':' + view.doors.length;
     lastMode = view.state.mode;
+    const wantTint = view.state.mode !== 'hl';
+    if (wantTint !== tintBodies) {
+      tintBodies = wantTint;
+      scene.remove(humanMesh);
+      scene.remove(crabMesh);
+      humanMesh.geometry.dispose();
+      crabMesh.geometry.dispose();
+      humanMesh = makeInstanced(makeHumanGeometry(tintBodies), enemyMat, ENEMY_N);
+      crabMesh = makeInstanced(makeCrabGeometry(tintBodies), enemyMat, ENEMY_N);
+      humanMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(ENEMY_N * 3), 3);
+      crabMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(ENEMY_N * 3), 3);
+      scene.add(humanMesh);
+      scene.add(crabMesh);
+    }
   }
 
   function burstSparks(x, y, z, n) {
@@ -480,8 +637,7 @@ export function start() {
       if (door.open) continue;
       setInstance(doorMesh, n++, door.x + 0.5, WALL_H * 0.5, door.y + 0.5, 1, 1, 1, 0);
     }
-    hideRest(doorMesh, n, 8);
-    doorMesh.count = Math.max(n, 0);
+    hideRest(doorMesh, n);
   }
 
   function paint(colors, i, hex) {
@@ -504,19 +660,18 @@ export function start() {
     for (let i = 0; i < view.remotes.length; i++) take(view.remotes[i]);
     for (let i = 0; i < view.sentries.length; i++) take(view.sentries[i]);
     const n = Math.min(_enemyList.length, ENEMY_N);
-    let arms = 0;
-    let legs = 0;
-    let crabLegs = 0;
     let humans = 0;
     let crabs = 0;
     let turrets = 0;
+    let humanFlashN = 0;
+    let crabFlashN = 0;
+    let turretFlashN = 0;
     camera.getWorldQuaternion(_camQ);
     for (let i = 0; i < n; i++) {
       const ent = _enemyList[i];
       const hurt = ent.hurtUntil && now < ent.hurtUntil;
       const flash = hurt && !view.reduceMotion;
       const col = flash ? 0xffffff : teamColor(ent);
-      const limbs = flash ? 0xffffff : limbColor(ent);
       let ox = 0;
       let oz = 0;
       if (hurt && view.player) {
@@ -530,72 +685,48 @@ export function start() {
       const yOff = ent.hp <= 0 ? -0.2 : 0;
       const x = ent.x + ox;
       const z = ent.y + oz;
-      const scale = 1.28;
       setFlat(shadowMesh, i, x, 0.02, z, 1.15, 1.15);
       _p.set(x, yOff + (ent.kind === 'headcrab' ? 0.42 : 1.05), z);
       _s.set(ent.kind === 'headcrab' ? 1.15 : 1.7, ent.kind === 'headcrab' ? 0.82 : 2.05, 1);
       _m.compose(_p, _camQ, _s);
       glowMesh.setMatrixAt(i, _m);
-      paint(glowMesh.instanceColor.array, i, flash ? 0xffffff : col);
+      paint(glowMesh.instanceColor.array, i, col);
       if (ent.kind === 'headcrab') {
-        paint(crabColors, crabs, col);
-        setInstance(crabBody, crabs, x, yOff + 0.36, z, 0.92, 0.7, 0.92, yaw);
-        const offs = [[0.46, 0.24, 0.95], [-0.46, 0.24, -0.95], [0.46, -0.24, 0.95], [-0.46, -0.24, -0.95]];
-        for (let k = 0; k < 4; k++) {
-          const p = yawOffset(x, z, offs[k][0], offs[k][1], yaw);
-          paint(crabLegColors, crabLegs, limbs);
-          setTilt(crabLeg, crabLegs++, p.x, yOff + 0.2, p.z, 1.2, 1.45, 1.2, yaw, 0.62, offs[k][2]);
+        if (flash) {
+          setInstance(crabFlash, crabFlashN++, x, yOff, z, 1, 1, 1, yaw);
+        } else {
+          paint(crabMesh.instanceColor.array, crabs, tintBodies ? col : 0xffffff);
+          setInstance(crabMesh, crabs, x, yOff, z, 1, 1, 1, yaw);
+          crabs += 1;
         }
-        crabs += 1;
       } else if (ent.kind === 'turret' || ent.kind === 'sentry') {
-        paint(turretColors, turrets, col);
-        paint(turretGunColors, turrets, 0x334155);
-        setInstance(turretBase, turrets, x, yOff + 0.2, z, 1.15, 1.15, 1.15, yaw);
-        const gun = yawOffset(x, z, 0, 0.22, yaw);
-        setInstance(turretGun, turrets, gun.x, yOff + 0.4, gun.z, 1.15, 1.15, 1.15, yaw);
-        turrets += 1;
+        if (flash) {
+          setInstance(turretFlash, turretFlashN++, x, yOff, z, 1, 1, 1, yaw);
+        } else {
+          paint(turretMesh.instanceColor.array, turrets, 0xffffff);
+          setInstance(turretMesh, turrets, x, yOff, z, 1, 1, 1, yaw);
+          turrets += 1;
+        }
+      } else if (flash) {
+        setInstance(humanFlash, humanFlashN++, x, yOff, z, 1, 1, 1, yaw);
       } else {
-        paint(torsoColors, humans, col);
-        paint(headColors, humans, flash ? 0xffffff : 0xffe0bd);
-        setInstance(torsoMesh, humans, x, yOff + 0.92, z, scale, scale, scale, yaw);
-        setInstance(headMesh, humans, x, yOff + 1.46, z, scale, scale, scale, yaw);
-        const vis = yawOffset(x, z, 0, 0.16, yaw);
-        setInstance(visorMesh, humans, vis.x, yOff + 1.46, vis.z, scale, scale, scale, yaw);
-        const la = yawOffset(x, z, 0.34, 0, yaw);
-        const ra = yawOffset(x, z, -0.34, 0, yaw);
-        paint(armColors, arms, limbs);
-        setInstance(armMesh, arms++, la.x, yOff + 0.88, la.z, scale, scale, scale, yaw);
-        paint(armColors, arms, limbs);
-        setInstance(armMesh, arms++, ra.x, yOff + 0.88, ra.z, scale, scale, scale, yaw);
-        const ll = yawOffset(x, z, 0.13, 0, yaw);
-        const rl = yawOffset(x, z, -0.13, 0, yaw);
-        paint(legColors, legs, limbs);
-        setInstance(legMesh, legs++, ll.x, yOff + 0.32, ll.z, scale, scale, scale, yaw);
-        paint(legColors, legs, limbs);
-        setInstance(legMesh, legs++, rl.x, yOff + 0.32, rl.z, scale, scale, scale, yaw);
+        paint(humanMesh.instanceColor.array, humans, tintBodies ? col : 0xffffff);
+        setInstance(humanMesh, humans, x, yOff, z, 1, 1, 1, yaw);
         humans += 1;
       }
     }
-    hideRest(shadowMesh, n, SHADOW_N);
-    hideRest(glowMesh, n, ENEMY_N);
-    glowMesh.instanceColor.needsUpdate = true;
-    hideRest(torsoMesh, humans, ENEMY_N);
-    hideRest(headMesh, humans, ENEMY_N);
-    hideRest(visorMesh, humans, ENEMY_N);
-    hideRest(armMesh, arms, ENEMY_N * 2);
-    hideRest(legMesh, legs, ENEMY_N * 2);
-    hideRest(crabBody, crabs, ENEMY_N);
-    hideRest(crabLeg, crabLegs, ENEMY_N * 4);
-    hideRest(turretBase, turrets, ENEMY_N);
-    hideRest(turretGun, turrets, ENEMY_N);
-    torsoMesh.instanceColor.needsUpdate = true;
-    headMesh.instanceColor.needsUpdate = true;
-    armMesh.instanceColor.needsUpdate = true;
-    legMesh.instanceColor.needsUpdate = true;
-    crabBody.instanceColor.needsUpdate = true;
-    crabLeg.instanceColor.needsUpdate = true;
-    turretBase.instanceColor.needsUpdate = true;
-    turretGun.instanceColor.needsUpdate = true;
+    hideRest(shadowMesh, n);
+    hideRest(glowMesh, n);
+    if (n > 0) glowMesh.instanceColor.needsUpdate = true;
+    hideRest(humanMesh, humans);
+    hideRest(crabMesh, crabs);
+    hideRest(turretMesh, turrets);
+    hideRest(humanFlash, humanFlashN);
+    hideRest(crabFlash, crabFlashN);
+    hideRest(turretFlash, turretFlashN);
+    if (humans > 0) humanMesh.instanceColor.needsUpdate = true;
+    if (crabs > 0) crabMesh.instanceColor.needsUpdate = true;
+    if (turrets > 0) turretMesh.instanceColor.needsUpdate = true;
   }
 
   function syncProps(view) {
@@ -616,35 +747,31 @@ export function start() {
     if (view.bomb && (view.bomb.planted || !view.bomb.carrier)) put(view.bomb.x, view.bomb.y, 0xff6600, 0.16);
     if (view.flags.red) put(view.flags.red.x, view.flags.red.y, 0xe02020, 0.55);
     if (view.flags.blue) put(view.flags.blue.x, view.flags.blue.y, 0x2060e8, 0.55);
-    hideRest(propMesh, n, PROP_N);
-    propMesh.instanceColor.needsUpdate = true;
+    hideRest(propMesh, n);
+    if (n > 0) propMesh.instanceColor.needsUpdate = true;
   }
 
   function syncFx(dt) {
+    let sparkN = 0;
     for (let i = 0; i < SPARK_N; i++) {
       const s = sparks[i];
-      if (s.life <= 0) {
-        setInstance(sparkMesh, i, 0, -20, 0, 0, 0, 0, 0);
-        continue;
-      }
+      if (s.life <= 0) continue;
       s.life -= dt;
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.z += s.vz * dt;
       s.vy -= 4 * dt;
-      setInstance(sparkMesh, i, s.x, s.y, s.z, 1, 1, 1, 0);
+      setInstance(sparkMesh, sparkN++, s.x, s.y, s.z, 1, 1, 1, 0);
     }
-    sparkMesh.instanceMatrix.needsUpdate = true;
+    hideRest(sparkMesh, sparkN);
+    let decalN = 0;
     for (let i = 0; i < DECAL_N; i++) {
       const d = decals[i];
-      if (d.life <= 0) {
-        setInstance(decalMesh, i, 0, -20, 0, 0, 0, 0, 0);
-        continue;
-      }
+      if (d.life <= 0) continue;
       d.life -= dt;
-      setFlat(decalMesh, i, d.x, d.y, d.z, 1, 1);
+      setFlat(decalMesh, decalN++, d.x, 0.03, d.z, 1, 1);
     }
-    decalMesh.instanceMatrix.needsUpdate = true;
+    hideRest(decalMesh, decalN);
   }
 
   function showWeapon(id) {
@@ -662,12 +789,11 @@ export function start() {
     _proj.set(wx, height == null ? 1.25 : height, wy);
     _proj.project(camera);
     if (_proj.z < -1 || _proj.z > 1) return null;
-    const stage = document.getElementById('stage');
-    const box = stage ? stage.getBoundingClientRect() : { width: lastW, height: lastH };
-    return {
-      x: (box.width * 0.5) * (_proj.x + 1),
-      y: (box.height * 0.5) * (1 - _proj.y)
-    };
+    const w = _hudBox.w || lastW;
+    const h = _hudBox.h || lastH;
+    _projOut.x = (w * 0.5) * (_proj.x + 1);
+    _projOut.y = (h * 0.5) * (1 - _proj.y);
+    return _projOut;
   }
 
   function render() {
@@ -713,10 +839,12 @@ export function start() {
 
     if (view.flash > lastFlash && !view.reduceMotion) {
       flashMat.opacity = 1;
+      flashSprite.visible = true;
       burstSparks(p.x + Math.cos(p.ang) * 0.7, eye - 0.1, p.y + Math.sin(p.ang) * 0.7, 4);
     }
     lastFlash = view.flash;
     flashMat.opacity = Math.max(0, flashMat.opacity - dt * 8);
+    flashSprite.visible = flashMat.opacity > 0.02;
 
     if (view.impacts.length > lastImpactN) {
       const mark = view.impacts[view.impacts.length - 1];
@@ -729,13 +857,13 @@ export function start() {
     syncEnemies(view);
     syncProps(view);
     renderer.render(scene, camera);
-    lastInfo = {
-      calls: renderer.info.render.calls,
-      triangles: renderer.info.render.triangles,
-      geometries: renderer.info.memory.geometries,
-      textures: renderer.info.memory.textures,
-      programs: renderer.info.programs ? renderer.info.programs.length : 0
-    };
+    if (debugInfo) {
+      _info.calls = renderer.info.render.calls;
+      _info.triangles = renderer.info.render.triangles;
+      _info.geometries = renderer.info.memory.geometries;
+      _info.textures = renderer.info.memory.textures;
+      _info.programs = renderer.info.programs ? renderer.info.programs.length : 0;
+    }
   }
 
   resize();
@@ -745,6 +873,13 @@ export function start() {
     render: render,
     resize: resize,
     project: project,
-    info: function () { return lastInfo; }
+    info: function () {
+      _info.calls = renderer.info.render.calls;
+      _info.triangles = renderer.info.render.triangles;
+      _info.geometries = renderer.info.memory.geometries;
+      _info.textures = renderer.info.memory.textures;
+      _info.programs = renderer.info.programs ? renderer.info.programs.length : 0;
+      return _info;
+    }
   };
 }

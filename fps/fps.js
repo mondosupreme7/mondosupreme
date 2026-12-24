@@ -1587,17 +1587,31 @@
     paintHud();
   }
 
+  var lastHudInfo = '';
+  var lastHudAmmo = '';
+  function setHudText(el, text, slot) {
+    if (!el) return;
+    if (slot === 'info') {
+      if (text === lastHudInfo) return;
+      lastHudInfo = text;
+    } else {
+      if (text === lastHudAmmo) return;
+      lastHudAmmo = text;
+    }
+    el.textContent = text;
+  }
+
   function paintHud() {
     var info = $('matchInfo');
     var ammo = $('ammoLine');
     if (!info || !player) return;
     var hp = Math.max(0, Math.round(player.hp));
     if (state.phase === 'clear' || state.phase === 'roundend') {
-      info.textContent = state.endText || '';
+      setHudText(info, state.endText || '', 'info');
     } else if (state.phase === 'dead') {
-      info.textContent = state.mode === 'cs' ? 'ELIMINATED — wait for the round' : 'You died. Respawning…';
+      setHudText(info, state.mode === 'cs' ? 'ELIMINATED — wait for the round' : 'You died. Respawning…', 'info');
     } else if (state.mode === 'hl') {
-      info.textContent = 'HEALTH ' + hp + ' | SUIT ' + Math.round(player.suit);
+      setHudText(info, 'HEALTH ' + hp + ' | SUIT ' + Math.round(player.suit), 'info');
     } else if (state.mode === 'cs') {
       var clock = Math.max(0, Math.ceil(state.roundTime));
       var mm = Math.floor(clock / 60);
@@ -1608,7 +1622,7 @@
       else if (bomb && bomb.carrier === 'player') line += bomb.planting > 0 ? ' · planting' : ' · bomb';
       else if (bomb && bomb.defusing > 0) line += ' · defusing';
       if (state.buyTime > 0) line += ' · buy ' + Math.ceil(state.buyTime);
-      info.textContent = line;
+      setHudText(info, line, 'info');
     } else {
       var cls = (player.cls || 'soldier').toUpperCase();
       var line2 = 'RED ' + score.red + ' : ' + score.blue + ' BLU | ' + cls + ' | HP ' + hp;
@@ -1616,10 +1630,10 @@
         var enemy = player.team === 'red' ? flags.blue : flags.red;
         if (enemy && enemy.carrier === 'player') line2 += ' | FLAG';
       }
-      info.textContent = line2;
+      setHudText(info, line2, 'info');
     }
-    if (state.phase === 'dead') ammo.textContent = '';
-    else ammo.textContent = ammoText() + (scopeLevel && gun().scope ? '  ' + (scopeLevel === 2 ? '4x' : '2x') : '');
+    if (state.phase === 'dead') setHudText(ammo, '', 'ammo');
+    else setHudText(ammo, ammoText() + (scopeLevel && gun().scope ? '  ' + (scopeLevel === 2 ? '4x' : '2x') : ''), 'ammo');
   }
 
   function ammoText() {
@@ -1676,14 +1690,21 @@
     return base;
   }
 
+  var hudBox = { w: 0, h: 0 };
+  var hudBoxAt = 0;
   function hudSize() {
+    var now = performance.now();
+    if (hudBox.w && now - hudBoxAt < 250) return hudBox;
     var stage = $('stage');
     var box = stage ? stage.getBoundingClientRect() : null;
     if (!box || box.width < 2 || box.height < 2) return null;
     var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : function (n) { return Math.round(n); };
     VIEW_W = Math.max(2, cssPx(box.width));
     VIEW_H = Math.max(2, cssPx(box.height));
-    return { w: VIEW_W, h: VIEW_H };
+    hudBox.w = VIEW_W;
+    hudBox.h = VIEW_H;
+    hudBoxAt = now;
+    return hudBox;
   }
 
   function drawHudOverlay() {
@@ -1691,12 +1712,21 @@
     var size = hudSize();
     if (!hud || !size || !player) return;
     updateCam();
-    if (window.MONDO_JUICE && window.MONDO_JUICE.sharpCanvas) window.MONDO_JUICE.sharpCanvas(hud, size.w, size.h);
-    var ctx = hud.getContext('2d');
+    if (hud.width !== size.w || hud.height !== size.h) {
+      hud.width = size.w;
+      hud.height = size.h;
+    }
+    var ctx = hud._fpsCtx || (hud._fpsCtx = hud.getContext('2d'));
     if (!ctx) return;
+    ctx.imageSmoothingEnabled = false;
     var w = size.w;
     var h = size.h;
-    ctx.clearRect(0, 0, w, h);
+    var fullClear = floats.length || hurtFlash > 0 || hurtArcs.length || (scopeLevel && gun().scope) || hitMark.until > performance.now() || state.phase === 'roundend' || state.phase === 'dead' || state.phase === 'clear';
+    if (fullClear) ctx.clearRect(0, 0, w, h);
+    else {
+      ctx.clearRect(0, 0, 64, 64);
+      ctx.clearRect(w * 0.5 - 8, h * 0.5 - 8, 16, 16);
+    }
     drawRadar(ctx);
     if (hurtFlash > 0 && !reduceMotion) {
       ctx.fillStyle = 'rgba(180, 0, 0, ' + Math.min(0.45, hurtFlash) + ')';
@@ -2353,9 +2383,9 @@
       ctx.fillStyle = color;
       ctx.fillRect(px, py, 2, 2);
     }
-    monsters.forEach(function (m) { if (m.hp > 0) dot(m.x, m.y, '#e0c04a'); });
-    bots.forEach(function (b) { if (b.hp > 0) dot(b.x, b.y, b.team === player.team ? '#7ec8ff' : '#ff5555'); });
-    remotes.forEach(function (r) { if (r.hp > 0) dot(r.x, r.y, '#ffffff'); });
+    for (var mi = 0; mi < monsters.length; mi++) if (monsters[mi].hp > 0) dot(monsters[mi].x, monsters[mi].y, '#e0c04a');
+    for (var bi = 0; bi < bots.length; bi++) if (bots[bi].hp > 0) dot(bots[bi].x, bots[bi].y, bots[bi].team === player.team ? '#7ec8ff' : '#ff5555');
+    for (var ri = 0; ri < remotes.length; ri++) if (remotes[ri].hp > 0) dot(remotes[ri].x, remotes[ri].y, '#ffffff');
     if (bomb && bomb.planted) dot(bomb.x, bomb.y, '#ff9900');
     ctx.fillStyle = '#e2e8f0';
     ctx.beginPath();
@@ -2364,9 +2394,14 @@
     ctx.restore();
   }
 
+  var stickDrawnX = 99;
+  var stickDrawnY = 99;
   function drawStick() {
     var c = $('stick');
     if (!c) return;
+    if (stick.x === stickDrawnX && stick.y === stickDrawnY) return;
+    stickDrawnX = stick.x;
+    stickDrawnY = stick.y;
     if (window.MONDO_JUICE) window.MONDO_JUICE.sharpCanvas(c, 100, 100);
     var g = c.getContext('2d');
     var w = 100;
@@ -2995,35 +3030,61 @@
   bind();
   bootNet();
 
+  var fpsView = {
+    player: null,
+    state: null,
+    grid: null,
+    doors: null,
+    decals: null,
+    sites: null,
+    flags: null,
+    monsters: null,
+    bots: null,
+    remotes: null,
+    rockets: null,
+    sentries: null,
+    bomb: null,
+    impacts: null,
+    pitch: 0,
+    crouch: false,
+    jumpT: 0,
+    flash: 0,
+    swing: 0,
+    recoil: 0,
+    walkPhase: 0,
+    scopeLevel: 0,
+    reduceMotion: false,
+    gunId: '',
+    gun: null
+  };
   window.MONDO_FPS_VIEW = {
     view: function () {
-      return {
-        player: player,
-        state: state,
-        grid: grid,
-        doors: doors,
-        decals: decals,
-        sites: sites,
-        flags: flags,
-        monsters: monsters,
-        bots: bots,
-        remotes: remotes,
-        rockets: rockets,
-        sentries: sentries,
-        bomb: bomb,
-        impacts: impacts,
-        pitch: pitch,
-        crouch: crouch,
-        jumpT: jumpT,
-        flash: flash,
-        swing: swing,
-        recoil: recoil,
-        walkPhase: walkPhase,
-        scopeLevel: scopeLevel,
-        reduceMotion: reduceMotion,
-        gunId: gunId(),
-        gun: gun()
-      };
+      fpsView.player = player;
+      fpsView.state = state;
+      fpsView.grid = grid;
+      fpsView.doors = doors;
+      fpsView.decals = decals;
+      fpsView.sites = sites;
+      fpsView.flags = flags;
+      fpsView.monsters = monsters;
+      fpsView.bots = bots;
+      fpsView.remotes = remotes;
+      fpsView.rockets = rockets;
+      fpsView.sentries = sentries;
+      fpsView.bomb = bomb;
+      fpsView.impacts = impacts;
+      fpsView.pitch = pitch;
+      fpsView.crouch = crouch;
+      fpsView.jumpT = jumpT;
+      fpsView.flash = flash;
+      fpsView.swing = swing;
+      fpsView.recoil = recoil;
+      fpsView.walkPhase = walkPhase;
+      fpsView.scopeLevel = scopeLevel;
+      fpsView.reduceMotion = reduceMotion;
+      fpsView.gunId = gunId();
+      fpsView.gun = gun();
+      return fpsView;
     }
   };
 
