@@ -343,6 +343,7 @@ function boot() {
   let raf = 0;
   let camX = 0;
   let camZ = 0;
+  let viewHalfW = CFG.orthoHalfH;
   const ptr = { id: null, x: 0, y: 0, t: 0 };
 
   function laneCount() {
@@ -935,11 +936,20 @@ function boot() {
     mats.warn.opacity = 0.34 + t * 0.4;
   }
 
+  function cameraTargetX() {
+    /* Keep the board centered while the hopper fits; pan only enough to keep an edge column on screen. */
+    const margin = 0.58;
+    const maxOffset = Math.max(0.35, viewHalfW - margin);
+    if (playerX > maxOffset) return playerX - maxOffset;
+    if (playerX < -maxOffset) return playerX + maxOffset;
+    return 0;
+  }
+
   function updateCamera(dt) {
     const follow = 1 - Math.exp(-CFG.camFollow * dt);
-    camX = lerp(camX, playerX * 0.35, follow);
+    camX = lerp(camX, cameraTargetX(), follow);
     camZ = lerp(camZ, playerZ, follow);
-    camera.position.set(camX + 5.4, CFG.camHeight, camZ - CFG.camBack);
+    camera.position.set(camX, CFG.camHeight, camZ - CFG.camBack);
     camera.lookAt(camX, 0.2, camZ + CFG.camLookAhead);
     sun.target.position.set(playerX, 0, playerZ);
     sun.position.set(playerX + 6, 14, playerZ - 4);
@@ -953,6 +963,7 @@ function boot() {
     const aspect = w / h;
     const halfH = CFG.orthoHalfH;
     const halfW = halfH * aspect;
+    viewHalfW = halfW;
     camera.left = -halfW;
     camera.right = halfW;
     camera.top = halfH;
