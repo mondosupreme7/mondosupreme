@@ -1,0 +1,29 @@
+{
+ "label": "REAL point-in-time panel",
+ "draws_sha256": "c679715ca6e98dad26a1b4de456a9f6bed38f4d5a2b3f1d7d5906f798c9cb0f7",
+ "bounded_months": [],
+ "bounded_rule_months_touched": {
+  "dev": 0,
+  "test": 0
+ },
+ "dev_checks": {
+  "sec3_cagr_ge_spy_minus_1pt": true,
+  "sec3_sharpe_ge_spy": false,
+  "addA3_net_excess_vs_random_median_pos": false
+ },
+ "dev_pass": false,
+ "mde": {
+  "dev_TE_vs_spy": 0.013286192939708629,
+  "mde_vs_spy_test": 0.015293962990116074,
+  "mde_vs_spy_dev": 0.016636945122205104,
+  "ctrl_dispersion_dev": 0.018025103961270498,
+  "mde_vs_ctrl_test": 0.020749004182586503
+ },
+ "verdict": "FAIL",
+ "stage": "dev",
+ "header": [
+  "Random-control percentile (dev 2016-01..2020-12; stopped at dev, test not run, 0.10%/side): CAGR 45.1, Sharpe 66.7 | P0 net excess over random-control median at 0.10%/side: -0.23%/yr | FAIL",
+  "Coverage (Addendum B same-source recount, eligible = price and NI / members): dev min 93.5% (avg 96.4%), test min nan% (avg nan%), Jul 2025-Nov 2026 min nan%; months <90%: 0; no loser bound needed; bounded rule months touched: dev 0, test 0",
+  "Secondary, UNDERPOWERED (vs SPY, 2016-01..2020-12, 0.10%/side): P0 CAGR 15.83% vs SPY 16.16%; P0 Sharpe 0.88 vs SPY 0.91"
+ ]
+}
