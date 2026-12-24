@@ -93,7 +93,6 @@ def is_cruises(page):
 
 def check_shell_against_pages(versions, pages):
     mismatches = []
-    cruises_notes = []
     for path in pages:
         page = rel(path)
         for url in page_urls(path):
@@ -106,14 +105,12 @@ def check_shell_against_pages(versions, pages):
             expected = versions[asset]
             if ver != expected:
                 shown = ver if ver is not None else "(none)"
-                line = "%s loads %s?v=%s; sw.js SHELL has %s?v=%s" % (
-                    page, asset, shown, asset, expected
+                mismatches.append(
+                    "%s loads %s?v=%s; sw.js SHELL has %s?v=%s" % (
+                        page, asset, shown, asset, expected
+                    )
                 )
-                if is_cruises(page):
-                    cruises_notes.append(line)
-                else:
-                    mismatches.append(line)
-    return mismatches, cruises_notes
+    return mismatches
 
 
 def check_shell_versions(pages):
@@ -121,8 +118,6 @@ def check_shell_versions(pages):
     seen = {"/shell.js": {}, "/shell.css": {}}
     for path in pages:
         page = rel(path)
-        if is_cruises(page):
-            continue
         for url in page_urls(path):
             parsed = split_asset(url)
             if not parsed:
@@ -138,25 +133,21 @@ def check_shell_versions(pages):
         for ver in sorted(groups, key=lambda item: (item is None, str(item))):
             shown = ver if ver is not None else "(none)"
             detail.append("v=%s on %s" % (shown, ", ".join(groups[ver])))
-        mismatches.append("%s versions differ outside /cruises/: %s" % (asset, "; ".join(detail)))
+        mismatches.append("%s versions differ: %s" % (asset, "; ".join(detail)))
     return mismatches
 
 
 def main():
     versions = shell_versions()
     pages = html_files()
-    mismatches, cruises_notes = check_shell_against_pages(versions, pages)
+    mismatches = check_shell_against_pages(versions, pages)
     mismatches.extend(check_shell_versions(pages))
-    if cruises_notes:
-        print("info (cruises pinned, ignored):")
-        for line in cruises_notes:
-            print("  " + line)
     if mismatches:
         print("Asset version mismatches:")
         for line in mismatches:
             print("  " + line)
         return 1
-    print("Asset versions match sw.js SHELL, and shell.js/shell.css agree outside /cruises/.")
+    print("Asset versions match sw.js SHELL, and shell.js/shell.css agree on every page.")
     return 0
 
 

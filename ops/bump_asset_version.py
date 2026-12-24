@@ -18,9 +18,7 @@ the asset file's own content.
 
 Matching follows ops/check_asset_versions.py: skip http(s), protocol-relative
 and data: URLs; strip a URL hash; strip a leading ./; read ?v= up to the next
-&. /cruises/ is pinned in the checker (mismatches are notes, and shell.js /
-shell.css agreement is measured outside /cruises/). Pass --exclude cruises/ to
-leave those files unchanged.
+&. Pass --exclude cruises/ to leave those files unchanged.
 """
 from __future__ import print_function
 
