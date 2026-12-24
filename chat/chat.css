@@ -3,6 +3,8 @@ body.chat-page{display:flex;flex-direction:column;background:var(--bg,#f4f3ef);c
   flex:1;
   height:auto;
   min-height:0;
+  min-width:0;
+  width:100%;
   max-width:880px;
   margin:0 auto;
   display:flex;
@@ -152,6 +154,8 @@ body.is-owner .bubble .msg-actions{display:inline-flex}
 .chat-compose{
   flex:0 1 auto;
   min-height:0;
+  min-width:0;
+  max-width:100%;
   display:flex;
   flex-direction:column;
   padding:8px 12px 8px;
@@ -171,10 +175,11 @@ body.is-owner .bubble .msg-actions{display:inline-flex}
   text-decoration:underline;
 }
 .trust-note{min-height:0;overflow:auto}
-.compose-row{display:flex;gap:8px;align-items:center;flex:none}
+.compose-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:none;min-width:0;width:100%;max-width:100%}
 .compose-row input{
-  flex:1;
+  flex:1 1 0;
   min-width:0;
+  width:0;
   height:44px;
   min-height:44px;
   font-size:16px;
@@ -184,7 +189,7 @@ body.is-owner .bubble .msg-actions{display:inline-flex}
   background:var(--bg,#f4f3ef);
   color:var(--ink,#0f172a);
 }
-.compose-row .btn{min-height:44px;flex:none;padding:0 16px}
+.compose-row .btn{min-height:44px;min-width:44px;flex:0 0 auto;padding:0 16px;font-size:max(12px,.95rem)}
 .chat-bans{margin-top:8px;color:var(--muted,#334155);font-size:.9rem}
 .chat-bans ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .chat-bans li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
