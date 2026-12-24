@@ -1,0 +1,69 @@
+/* WCAG 2.1 AA improvements. Loaded last. */
+
+/* Stronger focus indicators (2.4.7, 1.4.11) */
+:focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Ensure links and buttons have sufficient contrast */
+a {
+  text-underline-offset: 0.15em;
+}
+a:not(.btn):hover, a:not(.btn):focus-visible {
+  text-decoration: underline;
+}
+
+/* Form elements: visible borders for non-text contrast (1.4.11) */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border: 2px solid #64748b !important;
+  background: #fff;
+  color: #0f172a;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: #2563eb !important;
+}
+
+/* Skip to main content link (2.4.1) */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #0f172a;
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 10000;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* High contrast for muted text where possible */
+.meta, .ink-muted, .studio-muted, .home-row-detail {
+  color: #334155 !important; /* darker for 4.5:1 on white */
+}
+
+/* Ensure buttons have clear borders or sufficient contrast */
+button, .btn {
+  border: 1px solid #64748b !important;
+}
+
+/* Landmark and structure helpers */
+main {
+  outline: none;
+}
+
+/* Reduce motion support already present; reinforce */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
