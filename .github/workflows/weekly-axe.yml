@@ -1,0 +1,113 @@
+name: Weekly Axe Accessibility Checks
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # Every Monday at 9:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install axe-core CLI and matching ChromeDriver
+        run: |
+          set -euo pipefail
+          npm install -g @axe-core/cli@4.14.1
+          npx --yes browser-driver-manager@2.0.1 install chrome
+          npx --yes browser-driver-manager@2.0.1 version chrome
+
+      - name: Run axe on key pages
+        run: |
+          set -euo pipefail
+          mkdir -p axe-reports
+
+          set -a
+          # Paths written by browser-driver-manager after `install chrome`.
+          source "$HOME/.browser-driver-manager/.env"
+          set +a
+
+          if [[ ! -x "${CHROME_TEST_PATH:-}" || ! -x "${CHROMEDRIVER_TEST_PATH:-}" ]]; then
+            echo "Chrome or ChromeDriver is missing after browser-driver-manager install" >&2
+            exit 1
+          fi
+
+          pages=(
+            "home|https://mondosupreme.com/"
+            "games|https://mondosupreme.com/games/"
+            "weather|https://mondosupreme.com/weather/"
+            "launches|https://mondosupreme.com/launches/"
+            "recipes|https://mondosupreme.com/recipes/"
+            "stocks|https://mondosupreme.com/stocks/"
+            "chat|https://mondosupreme.com/chat/"
+          )
+
+          for entry in "${pages[@]}"; do
+            slug="${entry%%|*}"
+            url="${entry#*|}"
+            axe "$url" \
+              --save "${slug}.json" \
+              --dir axe-reports \
+              --chromedriver-path "$CHROMEDRIVER_TEST_PATH" \
+              --chrome-path "$CHROME_TEST_PATH" \
+              --chrome-options "no-sandbox,disable-dev-shm-usage" \
+              --timeout 90
+          done
+
+          missing=0
+          {
+            echo "## Weekly axe accessibility checks"
+            echo
+            echo "| Page | Serious | Critical |"
+            echo "| --- | ---: | ---: |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for entry in "${pages[@]}"; do
+            slug="${entry%%|*}"
+            report="axe-reports/${slug}.json"
+            if [[ ! -s "$report" ]]; then
+              echo "Missing or empty report: $report" >&2
+              missing=1
+              echo "| ${slug} | missing | missing |" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+
+            counts="$(node -e '
+              const fs = require("fs");
+              const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              const results = Array.isArray(data) ? data : [data];
+              let serious = 0;
+              let critical = 0;
+              for (const result of results) {
+                for (const violation of result.violations || []) {
+                  if (violation.impact === "serious") serious += 1;
+                  if (violation.impact === "critical") critical += 1;
+                }
+              }
+              process.stdout.write(String(serious) + " " + String(critical));
+            ' "$report")"
+            serious="${counts%% *}"
+            critical="${counts##* }"
+            echo "| ${slug} | ${serious} | ${critical} |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          if [[ "$missing" -ne 0 ]]; then
+            echo "One or more expected axe reports were missing or empty" >&2
+            exit 1
+          fi
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-reports
+          path: axe-reports/
+          retention-days: 30
