@@ -10,8 +10,11 @@ import re
 import sys
 import tempfile
 import unittest
+import urllib.error
+from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
+from io import StringIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -1204,6 +1207,267 @@ class SwingCostsTest(unittest.TestCase):
         book = cost_book(); book["rules"]["slippagePerSidePct"] = 0.10
         book = run_cost_sessions(book, [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
         self.assertEqual(book["openPositions"][0]["entryCostUsd"], 0.93)  # 933.00 * 0.001
+
+
+KEY = "TESTALPACAKEY000111222"
+SECRET = "TESTALPACASECRET333444555"
+SETTLE_NOW = at("2026-11-11T16:30:00-05:00")
+SETTLE_DAY = date(2026, 11, 11)
+
+
+class Response:
+    def __init__(self, body):
+        self.body = body
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+class Opener:
+    def __init__(self, handler):
+        self.handler = handler
+        self.urls = []
+
+    def open(self, request, timeout=30):
+        self.urls.append(request.full_url)
+        result = self.handler(request, len(self.urls))
+        if isinstance(result, Exception):
+            raise result
+        return Response(result)
+
+
+def http_error(request, code, reason="missing"):
+    return urllib.error.HTTPError(request.full_url, code, reason, None, None)
+
+
+def yahoo_chart_bytes(day, opened, high, low, close):
+    stamp = int(datetime(day.year, day.month, day.day, 9, 30, tzinfo=EASTERN).timestamp())
+    payload = {
+        "chart": {
+            "result": [{
+                "meta": {"currency": "USD"},
+                "timestamp": [stamp],
+                "indicators": {"quote": [{
+                    "open": [opened],
+                    "high": [high],
+                    "low": [low],
+                    "close": [close],
+                }]},
+            }]
+        }
+    }
+    return json.dumps(payload).encode()
+
+
+def alpaca_sip_bytes(symbol, day, opened, high, low, close):
+    stamp = datetime(day.year, day.month, day.day, 5, 0, tzinfo=ZoneInfo("UTC")).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
+    payload = {
+        "bars": {
+            symbol: [{
+                "t": stamp,
+                "o": opened,
+                "h": high,
+                "l": low,
+                "c": close,
+                "v": 1_000_000,
+            }]
+        },
+        "next_page_token": None,
+    }
+    return json.dumps(payload).encode()
+
+
+class SettlementSourceFallbackTest(unittest.TestCase):
+    def setUp(self):
+        import alpaca_data
+        import daily_bar_fill
+
+        self._saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = KEY
+        os.environ["ALPACA_API_SECRET_KEY"] = SECRET
+        alpaca_data.reset()
+        daily_bar_fill.reset_fill_state()
+        settle.LAST_SOURCES = {}
+
+    def tearDown(self):
+        import alpaca_data
+        import daily_bar_fill
+
+        for name, value in self._saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+        alpaca_data.reset()
+        daily_bar_fill.reset_fill_state()
+        settle.LAST_SOURCES = {}
+
+    def fetch_with(self, opener):
+        def fetch(symbols):
+            return settle.fetch_yahoo(
+                symbols,
+                now=SETTLE_NOW,
+                due=[SETTLE_DAY],
+                opener=opener,
+                alpaca_opener=opener,
+                pause=lambda _seconds: None,
+            )
+
+        return fetch
+
+    def test_yahoo_ok_uses_yahoo(self):
+        yahoo = yahoo_chart_bytes(SETTLE_DAY, 48.20, 49.00, 46.10, 47.55)
+
+        def handler(request, _n):
+            if "data.alpaca.markets" in request.full_url:
+                raise AssertionError("Yahoo succeeded, so Alpaca must not be called")
+            if "finance.yahoo.com" in request.full_url:
+                return yahoo
+            raise AssertionError(request.full_url)
+
+        opener = Opener(handler)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(load_book()), encoding="utf-8")
+            buf = StringIO()
+            with redirect_stdout(buf):
+                code = settle.settle_path(path, SETTLE_NOW, fetch=self.fetch_with(opener))
+            self.assertEqual(code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(written["workingOrders"][-1]["status"], "filled")
+            self.assertEqual(written["workingOrders"][-1]["fillPrice"], 46.65)
+            self.assertEqual(written["openPositions"][0]["mark"], 47.55)
+            self.assertEqual(settle.LAST_SOURCES.get("ZD"), "yahoo")
+            output = buf.getvalue()
+            self.assertIn("settlement source ZD yahoo", output)
+            self.assertNotIn("alpaca_sip_fallback", output)
+            self.assertNotIn(KEY, output)
+            self.assertNotIn(SECRET, output)
+            self.assertTrue(any("finance.yahoo.com" in url for url in opener.urls))
+            self.assertFalse(any("data.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("paper-api.alpaca.markets" in url for url in opener.urls))
+
+    def test_yahoo_missing_uses_alpaca(self):
+        alpaca = alpaca_sip_bytes("ZD", SETTLE_DAY, 48.20, 49.00, 46.10, 47.80)
+
+        def handler(request, _n):
+            if "finance.yahoo.com" in request.full_url:
+                return http_error(request, 404)
+            if "data.alpaca.markets" in request.full_url:
+                self.assertIn("feed=sip", request.full_url)
+                return alpaca
+            raise AssertionError(request.full_url)
+
+        opener = Opener(handler)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(load_book()), encoding="utf-8")
+            buf = StringIO()
+            with redirect_stdout(buf):
+                code = settle.settle_path(path, SETTLE_NOW, fetch=self.fetch_with(opener))
+            self.assertEqual(code, 0)
+            written = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(written["workingOrders"][-1]["status"], "filled")
+            self.assertEqual(written["workingOrders"][-1]["fillPrice"], 46.65)
+            self.assertEqual(written["openPositions"][0]["mark"], 47.80)
+            self.assertEqual(settle.LAST_SOURCES.get("ZD"), "alpaca_sip_fallback")
+            self.assertIn("Alpaca SIP", written["balances"]["markSource"])
+            output = buf.getvalue()
+            self.assertIn("settlement source ZD alpaca_sip_fallback", output)
+            self.assertNotIn(KEY, output)
+            self.assertNotIn(SECRET, output)
+            self.assertTrue(any("finance.yahoo.com" in url for url in opener.urls))
+            self.assertTrue(any("data.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("paper-api.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("/v2/orders" in url for url in opener.urls))
+
+    def test_yahoo_and_alpaca_fail_holds_and_flags_stale(self):
+        opened = PaperSettlementTest().filled()
+        self.assertEqual(opened["openPositions"][0]["symbol"], "ZD")
+
+        def handler(request, _n):
+            if "finance.yahoo.com" in request.full_url:
+                return http_error(request, 404)
+            if "data.alpaca.markets" in request.full_url:
+                return http_error(request, 403, "forbidden")
+            raise AssertionError(request.full_url)
+
+        opener = Opener(handler)
+        real_fetch = settle.fetch_yahoo
+
+        def mocked(symbols, **_kwargs):
+            return real_fetch(
+                symbols,
+                now=at("2026-11-12T16:30:00-05:00"),
+                due=[date(2026, 11, 12)],
+                opener=opener,
+                alpaca_opener=opener,
+                pause=lambda _seconds: None,
+            )
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            path.write_text(settle.dumps(opened), encoding="utf-8")
+            before = json.loads(path.read_text(encoding="utf-8"))
+            settle.fetch_yahoo = mocked
+            buf = StringIO()
+            try:
+                with redirect_stdout(buf):
+                    code = settle.main(["--ledger", str(path), "--now", "2026-11-12T16:30:00-05:00"])
+            finally:
+                settle.fetch_yahoo = real_fetch
+            self.assertEqual(code, 1)
+            marked = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(marked.get("stale"))
+            self.assertEqual(marked.get("openPositions"), before.get("openPositions"))
+            self.assertEqual(marked.get("closedTrades"), before.get("closedTrades"))
+            self.assertEqual(
+                [event for event in marked.get("events") or [] if event.get("type") == "exit"],
+                [event for event in before.get("events") or [] if event.get("type") == "exit"],
+            )
+            self.assertEqual(marked.get("workingOrders"), before.get("workingOrders"))
+            output = buf.getvalue()
+            self.assertIn("Ledger not written", output)
+            self.assertNotIn(KEY, output)
+            self.assertNotIn(SECRET, output)
+            self.assertFalse(any("paper-api.alpaca.markets" in url for url in opener.urls))
+            self.assertFalse(any("/v2/orders" in url for url in opener.urls))
+
+    def test_paper_settlement_workflow_passes_screener_market_data_secrets_only(self):
+        root = Path(__file__).resolve().parents[1]
+        settlement = (root / ".github" / "workflows" / "paper-settlement.yml").read_text(encoding="utf-8")
+        screener = (root / ".github" / "workflows" / "stock-screener.yml").read_text(encoding="utf-8")
+        for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"):
+            line = name + ": ${{ secrets." + name + " }}"
+            self.assertIn(line, screener)
+            self.assertEqual(settlement.count(line), 1, name)
+        self.assertNotIn("APCA_API_BASE_URL", settlement)
+        self.assertNotIn("ALPACA_API_KEY_ID", settlement.split("jobs:", 1)[1].split("steps:", 1)[0])
+        settle_step = settlement.split("Settle the paper book", 1)[1].split("Write the daily paper scorecard", 1)[0]
+        self.assertIn("ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}", settle_step)
+        self.assertIn("ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}", settle_step)
+        self.assertNotIn("APCA_API_BASE_URL", settle_step)
+        self.assertNotIn("paper-api.alpaca.markets", settlement)
+        client = (root / "scripts" / "alpaca_data.py").read_text(encoding="utf-8")
+        self.assertIn("https://data.alpaca.markets", client)
+        self.assertNotIn("APCA_API_BASE_URL", client)
+        self.assertNotIn("paper-api.alpaca.markets", client)
+        source = (root / "scripts" / "paper_settlement.py").read_text(encoding="utf-8")
+        self.assertIn("https://data.alpaca.markets", source)
+        self.assertNotIn("APCA_API_BASE_URL", source)
+        self.assertNotIn("paper-api.alpaca.markets", source)
+        self.assertNotIn("/v2/orders", source)
 
 
 if __name__ == "__main__":

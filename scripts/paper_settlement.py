@@ -2,13 +2,22 @@
 """Settle stocks/paper/ledger.json from regular-session daily OHLC.
 
 Paper / simulated book only. This does not place live orders, does not talk to
-a brokerage, and is not financial advice. Quotes come from the same public
-Yahoo Finance daily chart the screener and the quote refresh already use:
+a brokerage, and is not financial advice. Quotes stay Yahoo-first, from the
+same public Yahoo Finance daily chart the screener and the quote refresh
+already use:
 
     https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d&includePrePost=false
 
 No key. includePrePost=false keeps the regular session. Prices are rounded
 half-up to cents before any comparison.
+
+When Yahoo is missing, stale, or fails OHLC validation, settlement reads
+Alpaca SIP daily bars from https://data.alpaca.markets as a fallback. A
+missing latest Yahoo session is filled the same way: Alpaca SIP first, then
+the existing Yahoo 1-minute aggregate. The settlement log records `yahoo` or
+`alpaca_sip_fallback` per symbol. Market-data keys only. The paper trading
+host is not called and no order is sent. If Alpaca also fails, the run holds,
+marks the ledger stale, and does not exit a position on a bad price.
 
 Sessions
     America/New_York. A session is a weekday that is not an NYSE full-day
@@ -28,11 +37,13 @@ Sessions
     date. A regular cash session ends at 16:00 and an early close ends at
     13:00; 16:30 leaves room for the daily bar on either day.
     Holidays are skipped and do not count toward a fill window or a time stop.
-    If the chart request fails, or a symbol that must be settled has no usable
-    OHLC on a session being settled, the run stops and does not write the
-    ledger. Usable OHLC means open, high, low, and close are present and
-    positive, the high is at least the open, close, and low, and the low is
-    at most the open and the close.
+    If Yahoo is missing, stale, or fails validation, Alpaca SIP daily bars are
+    tried for that symbol. If both sources fail, or a symbol that must be
+    settled has no usable OHLC on a session being settled, the run stops and
+    does not write the ledger. Usable OHLC means open, high, low, and close
+    are present and positive, the high is at least the open, close, and low,
+    and the low is at most the open and the close. A failed quote holds every
+    open position; it never exits on a bad price.
 
 Orders
     Existing working buy limits only. This does not create orders and does not
@@ -138,7 +149,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -161,6 +172,12 @@ PENNY = Decimal("1")
 # 0.05% per side, the cost the day-trade book applies as slippage. Percent units.
 DEFAULT_COST_PER_SIDE_PCT = Decimal("0.05")
 COST_EFFECTIVE_FROM = date(2026, 12, 14)
+SOURCE_YAHOO = "yahoo"
+SOURCE_ALPACA_SIP = "alpaca_sip_fallback"
+SIP_LOOKBACK_DAYS = 420
+LAST_SOURCES = {}
+_SETTLE_NOW = None
+_SETTLE_DUE = None
 
 
 class SettlementError(RuntimeError):
@@ -1389,7 +1406,32 @@ def read_chart(opener, url):
     raise SettlementError("quote source failed (" + last + ")")
 
 
-def fetch_symbol(opener, symbol):
+def settlement_bars_ready(bars, symbol, now, due=None):
+    """True when every due session has usable OHLC and the series is not stale."""
+    if not isinstance(bars, dict) or not bars:
+        return False
+    try:
+        for day_key, raw in bars.items():
+            day = parse_day(day_key)
+            normalize_bar(raw, symbol, day)
+        import data_freshness
+
+        expected = data_freshness.expected_stock_session(now)
+        newest = max(parse_day(day_key) for day_key in bars)
+        if newest < expected:
+            return False
+        needed = list(due or [])
+        if expected not in needed:
+            needed.append(expected)
+        for day in needed:
+            require_bar({symbol: bars}, symbol, day if isinstance(day, date) else parse_day(day))
+    except (SettlementError, ValueError, TypeError):
+        return False
+    return True
+
+
+def yahoo_daily_bars(opener, symbol):
+    """Parse the Yahoo daily chart. Raises SettlementError when Yahoo cannot supply bars."""
     url = CHART.format(symbol=urllib.parse.quote(symbol, safe=""))
     try:
         payload = json.loads(read_chart(opener, url))
@@ -1431,14 +1473,138 @@ def fetch_symbol(opener, symbol):
         }
     if not bars:
         raise SettlementError("quote source failed (no daily bars for " + symbol + ")")
+    return bars
+
+
+def sip_rows_to_settlement_bars(rows, symbol):
+    bars = {}
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        moment = row.get("time", row.get("t"))
+        day = None
+        if isinstance(moment, (int, float)) and not isinstance(moment, bool):
+            day = datetime.fromtimestamp(int(moment), EASTERN).date()
+        elif row.get("barDate") or row.get("date"):
+            day = parse_day(row.get("barDate") or row.get("date"))
+        if day is None:
+            continue
+        raw = {
+            "open": row.get("open", row.get("o")),
+            "high": row.get("high", row.get("h")),
+            "low": row.get("low", row.get("l")),
+            "close": row.get("close", row.get("c")),
+        }
+        try:
+            normalize_bar(raw, symbol, day)
+        except SettlementError:
+            continue
+        bars[day.isoformat()] = {
+            "open": from_cents(to_cents(raw["open"])),
+            "high": from_cents(to_cents(raw["high"])),
+            "low": from_cents(to_cents(raw["low"])),
+            "close": from_cents(to_cents(raw["close"])),
+        }
+    return bars
+
+
+def fetch_alpaca_sip_symbol(symbol, now, opener=None, pause=None, rng=None):
+    """Completed Alpaca SIP daily bars keyed by session date. Market data only."""
+    import alpaca_data
+
+    if not alpaca_data.configured():
+        raise SettlementError("quote source failed (Alpaca SIP keys not set for " + symbol + ")")
+    moment = as_eastern(now)
+    end = moment.astimezone(timezone.utc) + timedelta(days=1)
+    start = end - timedelta(days=SIP_LOOKBACK_DAYS)
+    try:
+        rows = alpaca_data.sip_daily_bars(
+            symbol, start, end, opener=opener, pause=pause, rng=rng
+        )
+    except Exception as error:
+        message = alpaca_data.redact(str(error)).splitlines()[0][:160]
+        raise SettlementError(
+            "quote source failed (Alpaca SIP " + message + " for " + symbol + ")"
+        ) from None
+    bars = sip_rows_to_settlement_bars(rows, symbol)
+    if not bars:
+        raise SettlementError("quote source failed (no Alpaca SIP daily bars for " + symbol + ")")
+    return bars
+
+
+def _sip_filled_symbol(symbol):
     import daily_bar_fill
 
-    return daily_bar_fill.fill_settlement_bars(symbol, bars, eastern_now())
+    return any(
+        item.get("symbol") == symbol and item.get("source") == "alpaca-sip"
+        for item in daily_bar_fill.fill_records()
+    )
 
 
-def fetch_yahoo(symbols):
-    opener = urllib.request.build_opener()
-    return {symbol: fetch_symbol(opener, symbol) for symbol in symbols}
+def fetch_symbol(opener, symbol, now=None, due=None, alpaca_opener=None, pause=None, rng=None):
+    """Yahoo-first daily bars, with Alpaca SIP when Yahoo cannot settle the symbol.
+
+    Returns (bars, source) where source is yahoo or alpaca_sip_fallback.
+    """
+    moment = now or _SETTLE_NOW or eastern_now()
+    needed = due if due is not None else _SETTLE_DUE
+    yahoo_error = None
+    yahoo_bars = None
+    try:
+        yahoo_bars = yahoo_daily_bars(opener, symbol)
+    except SettlementError as error:
+        yahoo_error = error
+    if yahoo_bars:
+        import daily_bar_fill
+
+        filled = daily_bar_fill.fill_settlement_bars(symbol, yahoo_bars, moment)
+        if settlement_bars_ready(filled, symbol, moment, needed):
+            source = SOURCE_ALPACA_SIP if _sip_filled_symbol(symbol) else SOURCE_YAHOO
+            return filled, source
+        yahoo_error = SettlementError(
+            "quote source failed (Yahoo bars missing, stale, or invalid for " + symbol + ")"
+        )
+    try:
+        alpaca_bars = fetch_alpaca_sip_symbol(
+            symbol, moment, opener=alpaca_opener, pause=pause, rng=rng
+        )
+    except SettlementError as error:
+        if yahoo_error is not None:
+            raise SettlementError(str(yahoo_error).splitlines()[0][:160]) from error
+        raise
+    if settlement_bars_ready(alpaca_bars, symbol, moment, needed):
+        return alpaca_bars, SOURCE_ALPACA_SIP
+    raise SettlementError(
+        "quote source failed (Alpaca SIP bars missing, stale, or invalid for " + symbol + ")"
+    )
+
+
+def fetch_yahoo(symbols, now=None, due=None, opener=None, alpaca_opener=None, pause=None, rng=None):
+    global LAST_SOURCES
+    LAST_SOURCES = {}
+    import daily_bar_fill
+
+    daily_bar_fill.reset_fill_state()
+    opener = opener or urllib.request.build_opener()
+    found = {}
+    for symbol in symbols:
+        bars, source = fetch_symbol(
+            opener,
+            symbol,
+            now=now,
+            due=due,
+            alpaca_opener=alpaca_opener if alpaca_opener is not None else opener,
+            pause=pause,
+            rng=rng,
+        )
+        found[symbol] = bars
+        LAST_SOURCES[symbol] = source
+        print("settlement source " + symbol + " " + source, flush=True)
+    fetch_yahoo.last_sources = dict(LAST_SOURCES)
+    return found
+
+
+fetch_yahoo.last_sources = {}
 
 
 def _log_settlement_decisions(before, after, bars, applied, now):
@@ -1531,6 +1697,7 @@ def _bars_as_list(series):
 
 
 def settle_path(path, now, fetch=None):
+    global _SETTLE_NOW, _SETTLE_DUE, LAST_SOURCES
     if fetch is None:
         fetch = fetch_yahoo
     path = Path(path)
@@ -1542,6 +1709,9 @@ def settle_path(path, now, fetch=None):
         return 0
     symbols = symbols_in_play(book)
     # A flat book has nothing to quote. The mark is the cash snapshot.
+    _SETTLE_NOW = now
+    _SETTLE_DUE = due
+    LAST_SOURCES = {}
     bars = fetch(symbols) if symbols else {}
     if symbols:
         import data_freshness
@@ -1553,6 +1723,21 @@ def settle_path(path, now, fetch=None):
         if not bars:
             raise SettlementError("settlement bars are empty")
     updated, applied = settle_book(book, bars, now)
+    sources = dict(LAST_SOURCES or getattr(fetch, "last_sources", {}) or {})
+    if sources:
+        values = set(sources.values())
+        if values == {SOURCE_YAHOO}:
+            updated.setdefault("balances", {})["markSource"] = (
+                "Yahoo Finance public daily chart, regular session"
+            )
+        elif values == {SOURCE_ALPACA_SIP}:
+            updated.setdefault("balances", {})["markSource"] = (
+                "Alpaca SIP daily bars (fallback), regular session"
+            )
+        else:
+            updated.setdefault("balances", {})["markSource"] = (
+                "Yahoo Finance daily chart with Alpaca SIP fallback, regular session"
+            )
     _log_settlement_decisions(book, updated, bars, applied, now)
     if not applied:
         print("Sessions already settled.")
@@ -1563,6 +1748,13 @@ def settle_path(path, now, fetch=None):
         return 0
     atomic_write(path, text)
     print("Settled " + ", ".join(applied) + ".")
+    if sources:
+        print(
+            "Sources "
+            + ", ".join(symbol + "=" + sources[symbol] for symbol in symbols if symbol in sources)
+            + ".",
+            flush=True,
+        )
     balances = updated.get("balances") or {}
     print(
         "Equity "
