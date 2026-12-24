@@ -19,6 +19,40 @@ def at(text):
     return datetime.datetime.fromisoformat(text).astimezone(ET)
 
 
+def daily_fixture(last=100.0):
+    """Eighty weekday daily bars in an uptrend so 10-week and 20-day averages agree."""
+    bars = []
+    day = datetime.datetime(2026, 8, 3, 16, 0, tzinfo=ET)
+    price = float(last) - 20.0
+    while len(bars) < 80:
+        if day.weekday() < 5:
+            bars.append({
+                "dt": day, "t": int(day.timestamp()),
+                "o": price, "h": price + 0.4, "l": price - 0.4, "c": price, "v": 1_000_000,
+            })
+            price += 0.25
+        day += datetime.timedelta(days=1)
+    return bars
+
+
+def with_daily(chart):
+    def wrapped(sym, interval="1m", rng="5d", prepost=False):
+        if interval == "1d":
+            return {}, daily_fixture()
+        return chart(sym, interval, rng, prepost)
+    return wrapped
+
+
+SIZING = {
+    "riskPct": 0.005,
+    "buyingPowerMultiple": 1,
+    "effectiveFrom": "2026-12-11",
+    "cashOnly": True,
+    "priorRiskPct": 0.005,
+    "priorBuyingPowerMultiple": 1,
+}
+
+
 class FreshnessGateTests(unittest.TestCase):
     def test_empty_daily_bars_fail_closed(self):
         import data_freshness
@@ -382,11 +416,11 @@ class DuplicateTriggerTest(unittest.TestCase):
         for offset in range(90):
             hour, minute = divmod(9 * 60 + 30 + offset, 60)
             if offset < 5:
-                aaa.append(one_minute(hour, minute, 100.10, 100.40, 100.00, 100.20))
+                aaa.append(one_minute(hour, minute, 100.10, 101.20, 99.00, 100.20))
             elif offset == 5:
-                aaa.append(one_minute(hour, minute, 100.30, 100.70, 100.25, 100.55))
+                aaa.append(one_minute(hour, minute, 101.10, 101.70, 101.05, 101.40))
             else:
-                aaa.append(one_minute(hour, minute, 100.50, 100.80, 100.30, 100.60))
+                aaa.append(one_minute(hour, minute, 101.40, 101.80, 101.20, 101.50))
             base = 500 + offset * 0.15
             spy.append(one_minute(hour, minute, base, base + 0.10, base - 0.05, base + 0.08))
 
@@ -408,6 +442,7 @@ class DuplicateTriggerTest(unittest.TestCase):
                     "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
                 },
                 "openPositions": [], "closedTrades": [], "events": [], "dailyLog": [],
+                "sizing": dict(SIZING),
             }
             watch = {
                 "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True},
@@ -417,7 +452,7 @@ class DuplicateTriggerTest(unittest.TestCase):
             D.LEDGER = os.path.join(tmp, "ledger.json")
             D.WATCHLIST = os.path.join(tmp, "watchlist.json")
             D.BOOK = tmp
-            D.chart = chart
+            D.chart = with_daily(chart)
             D.save_json(D.LEDGER, ledger)
             D.save_json(D.WATCHLIST, watch)
             try:
@@ -584,10 +619,10 @@ class CloseReviewRepeatTest(unittest.TestCase):
 
         def bbb(_day, hour, minute, offset):
             if offset < 5:
-                return minute_bar(_day, hour, minute, 50.0, 50.20, 49.90, 50.10)
+                return minute_bar(_day, hour, minute, 50.0, 50.60, 49.40, 50.10)
             if offset == 5:
-                return minute_bar(_day, hour, minute, 50.25, 50.80, 50.20, 50.70)
-            return minute_bar(_day, hour, minute, 50.70, 50.90, 50.60, 50.75)
+                return minute_bar(_day, hour, minute, 50.55, 51.10, 50.50, 50.90)
+            return minute_bar(_day, hour, minute, 50.90, 51.20, 50.70, 51.00)
 
         def spy(_day, hour, minute, offset):
             base = 500 + offset * 0.01
@@ -612,6 +647,7 @@ class CloseReviewRepeatTest(unittest.TestCase):
                     "asOf": "2026-12-04T08:00:00-05:00", "asOfEt": "2026-12-04 8:00 AM ET",
                 },
                 "openPositions": [], "closedTrades": [], "events": [], "dailyLog": [],
+                "sizing": dict(SIZING),
             }
             watch = {
                 "date": "2026-12-04", "phase": "open", "spy": {"priorTrendUp": True}, "screenedOut": [],
@@ -625,7 +661,7 @@ class CloseReviewRepeatTest(unittest.TestCase):
             D.WATCHLIST = os.path.join(tmp, "watchlist.json")
             D.BOOK = tmp
             D.PUBLIC_BOOK = os.path.join(tmp, "book.json")
-            D.chart = chart
+            D.chart = with_daily(chart)
             shadow.SHADOW = os.environ["DT_SHADOW"]
             E.BASE = tmp
             D.save_json(D.LEDGER, ledger)
@@ -678,11 +714,11 @@ class IntradayHaltTest(unittest.TestCase):
             else:
                 aaa.append(minute_bar(day, hour, minute, 100.2, 100.4, 100.0, 100.2))
             if offset < 5:
-                ccc.append(minute_bar(day, hour, minute, 50.05, 50.20, 50.00, 50.10))
+                ccc.append(minute_bar(day, hour, minute, 50.05, 50.60, 49.40, 50.10))
             elif offset == 5:
-                ccc.append(minute_bar(day, hour, minute, 50.25, 50.80, 50.20, 50.70))
+                ccc.append(minute_bar(day, hour, minute, 50.55, 51.10, 50.50, 50.90))
             else:
-                ccc.append(minute_bar(day, hour, minute, 50.70, 50.90, 50.60, 50.75))
+                ccc.append(minute_bar(day, hour, minute, 50.90, 51.20, 50.70, 51.00))
             base = 500 + offset * 0.20
             spy.append(minute_bar(day, hour, minute, base, base + 0.10, base - 0.02, base + 0.08))
         return {"AAA": aaa, "CCC": ccc, "SPY": spy}
@@ -694,7 +730,7 @@ class IntradayHaltTest(unittest.TestCase):
         D.LEDGER = os.path.join(tmp, "ledger.json")
         D.WATCHLIST = os.path.join(tmp, "watchlist.json")
         D.BOOK = tmp
-        D.chart = chart
+        D.chart = with_daily(chart)
         D.save_json(D.LEDGER, ledger)
         D.save_json(D.WATCHLIST, watch)
 
@@ -728,6 +764,7 @@ class IntradayHaltTest(unittest.TestCase):
                         "lastProcessedBarEt": None, "tradedSymbols": [], "maxConcurrent": 0, "blocked": [],
                     },
                     "openPositions": [], "closedTrades": [], "events": [], "dailyLog": [],
+                    "sizing": dict(SIZING),
                 }, watch)
                 events = step_mod.step(at("2026-12-04T10:15:00-05:00"))
                 self.assertTrue(events)
@@ -823,6 +860,7 @@ class DayTradeWorkflowTest(unittest.TestCase):
         self.assertIn("[ -f stocks/day-trade/shadow.json ]", text)
         self.assertIn("premarket_plan.py --archive-written", text)
         self.assertIn("git add paper-trading/watchlists", text)
+        self.assertIn("git add paper-trading/logs", text)
         self.assertIn("paper-trading/watchlists/YYYY-MM-DD.json", text)
         self.assertNotIn("archive-watchlist.yml", text)
         self.assertNotIn("git add stocks/.rerun", text)
@@ -944,10 +982,10 @@ def minute_series(day, build):
 def breakout_minutes(day):
     def build(_day, hour, minute, offset):
         if offset < 5:
-            return minute_bar(_day, hour, minute, 100.10, 100.40, 100.00, 100.20)
+            return minute_bar(_day, hour, minute, 100.10, 101.20, 99.00, 100.20)
         if offset == 5:
-            return minute_bar(_day, hour, minute, 100.30, 100.70, 100.25, 100.55)
-        return minute_bar(_day, hour, minute, 100.50, 100.80, 100.30, 100.60)
+            return minute_bar(_day, hour, minute, 101.10, 101.70, 101.05, 101.40)
+        return minute_bar(_day, hour, minute, 101.40, 101.80, 101.20, 101.50)
     return minute_series(day, build)
 
 
@@ -972,7 +1010,7 @@ class EntryGateTests(unittest.TestCase):
         D.LEDGER = os.path.join(tmp, "ledger.json")
         D.WATCHLIST = os.path.join(tmp, "watchlist.json")
         D.BOOK = tmp
-        D.chart = chart
+        D.chart = with_daily(chart)
         D.save_json(D.LEDGER, ledger)
         D.save_json(D.WATCHLIST, watch)
 
@@ -991,6 +1029,7 @@ class EntryGateTests(unittest.TestCase):
             "closedTrades": trades or [],
             "events": [],
             "dailyLog": [],
+            "sizing": dict(SIZING),
         }
         if paused:
             ledger["entriesPaused"] = {
@@ -1276,7 +1315,7 @@ class FetchGapReplayTest(unittest.TestCase):
         D.LEDGER = os.path.join(tmp, "ledger.json")
         D.WATCHLIST = os.path.join(tmp, "watchlist.json")
         D.BOOK = tmp
-        D.chart = chart
+        D.chart = with_daily(chart)
         shadow.SHADOW = os.environ["DT_SHADOW"]
         D.save_json(D.LEDGER, ledger)
         D.save_json(D.WATCHLIST, watch)
