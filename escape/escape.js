@@ -206,7 +206,13 @@ const motes = Array.from({ length: 18 }, () => ({
 
 const $ = s => document.querySelector(s);
 function has(id) { return state.solved.includes(id); }
-function say(text) { $('#status').textContent = text; }
+function say(text) {
+  $('#status').textContent = text;
+  if (text && window.mondoToast) window.mondoToast(text, 2200);
+}
+function using3d() {
+  return document.body.classList.contains('latch-3d');
+}
 function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function reduced() {
   if (window.MONDO_JUICE && MONDO_JUICE.reduced) return MONDO_JUICE.reduced();
@@ -493,20 +499,22 @@ function openSheet(content) {
 
 function syncViewport() {
   const root = document.documentElement;
-  const vv = window.visualViewport;
-  const top = vv ? vv.offsetTop : 0;
-  const h = vv ? vv.height : window.innerHeight;
-  var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : Math.round;
-  root.style.setProperty('--vv-top', cssPx(top) + 'px');
-  root.style.setProperty('--vv-h', cssPx(h) + 'px');
   const nav = document.querySelector('.studio-nav');
-  let navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
-  const fromScreen = navH >= 36;
-  if (!fromScreen) {
+  let navH = 0;
+  if (nav && getComputedStyle(nav).display !== 'none') {
+    navH = Math.ceil(nav.getBoundingClientRect().height);
+  }
+  if (navH < 36 && !document.body.classList.contains('cinder-live')) {
     const css = parseFloat(getComputedStyle(root).getPropertyValue('--nav-h'));
     navH = css || 48;
   }
-  root.style.setProperty('--latch-nav', (fromScreen ? cssPx(navH) : Math.round(navH)) + 'px');
+  root.style.setProperty('--latch-nav', Math.round(navH) + 'px');
+  const dock = document.querySelector('.studio-dock');
+  let dockH = 0;
+  if (dock && getComputedStyle(dock).display !== 'none') {
+    dockH = Math.ceil(dock.getBoundingClientRect().height);
+  }
+  root.style.setProperty('--latch-dock', dockH + 'px');
 }
 
 function fill(ctx, x, y, w, h, color) {
@@ -813,6 +821,7 @@ function visibleScene() {
   return { canvas: $('#splashArt'), scene: 'threshold' };
 }
 function paintVisible(now) {
+  if (using3d() && !$('#play').hidden) return;
   const view = visibleScene();
   paintCanvas(view.canvas, view.scene, now || performance.now());
 }
@@ -918,7 +927,7 @@ function applyShake() {
     y = off.y || 0;
   }
   document.querySelectorAll('.crt').forEach(el => {
-    el.style.translate = (x || y) ? (x.toFixed(1) + 'px ' + y.toFixed(1) + 'px') : '0 0';
+    el.classList.toggle('is-shaken', !!(x || y) && !reduced());
   });
 }
 function wake() {
@@ -1032,6 +1041,12 @@ function render() {
   }
   syncTip();
   paintHints();
+  const back = $('#backBtn');
+  if (back) {
+    const zoomed = !!(using3d() && window.CINDERLATCH3D && CINDERLATCH3D.zoomed && CINDERLATCH3D.zoomed());
+    back.hidden = !zoomed;
+  }
+  if (window.CINDERLATCH3D && CINDERLATCH3D.sync) CINDERLATCH3D.sync();
   wake();
 }
 function showPlay() {
@@ -1131,6 +1146,13 @@ function resetAll() {
   wake();
 }
 
+async function submitLock(puzzle, digits) {
+  const widths = { cupboard: 3, safe: 3, gallery: 4, final: 6 };
+  padPuzzle = puzzle;
+  padValue = String(digits || '');
+  $('#pad').dataset.width = String(widths[puzzle] || padValue.length);
+  await tryPad();
+}
 function openPad(puzzle, title, width) {
   padPuzzle = puzzle;
   padValue = '';
@@ -1188,6 +1210,7 @@ async function tryPad() {
   chime();
   save();
   render();
+  if (window.CINDERLATCH3D && CINDERLATCH3D.lockOpened) CINDERLATCH3D.lockOpened(padPuzzle);
 }
 
 function examine(id) {
@@ -1593,11 +1616,33 @@ function boot() {
     if (audio && audio.ctx && audio.ctx.resume) audio.ctx.resume();
     wake();
   });
-  window.addEventListener('resize', syncViewport);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncViewport);
-    window.visualViewport.addEventListener('scroll', syncViewport);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => { syncViewport(); });
+    ro.observe(document.documentElement);
+    const nav = document.querySelector('.studio-nav');
+    if (nav) ro.observe(nav);
+    const dock = document.querySelector('.studio-dock');
+    if (dock) ro.observe(dock);
   }
+  window.CINDERLATCH = {
+    state,
+    has,
+    examine,
+    useItem,
+    tapSconce,
+    reduced,
+    say,
+    save,
+    render,
+    idleMs,
+    currentPuzzle,
+    puzzleOf,
+    submitLock,
+    getSeq: () => seq.slice(),
+    selected: () => state.selected,
+    room: () => state.room,
+    paintings: () => state.paintings
+  };
   if (raw && raw.finale) { showEnding(); return; }
   clearEndingCopy();
   bootSplash(raw);
