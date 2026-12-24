@@ -116,7 +116,7 @@
     var canvas = $('world');
     var map = $('cwMap');
     if (!stage || !canvas) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+    var dpr = 1;
     viewW = Math.max(1, stage.clientWidth);
     viewH = Math.max(1, stage.clientHeight);
     canvas.style.width = viewW + 'px';

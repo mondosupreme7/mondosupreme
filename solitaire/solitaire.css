@@ -70,7 +70,9 @@ body.sol-page {
   touch-action: none;
   display: flex !important;
   flex-direction: column !important;
-  background: var(--felt) !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 5px),
+    var(--felt) !important;
   color: var(--felt-ink) !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }

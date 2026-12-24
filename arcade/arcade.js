@@ -1324,6 +1324,10 @@ function drawShip(x, y, inv) {
   ctx.save();
   ctx.translate(x, y);
   ctx.globalAlpha = inv > 0 && Math.sin(inv * 30) > 0 ? 0.35 : 1;
+  ctx.fillStyle = 'rgba(8,30,48,.35)';
+  ctx.beginPath();
+  ctx.ellipse(0, 36, 16, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.38)';
   ctx.beginPath();
   ctx.moveTo(-7, 24);
@@ -1342,6 +1346,8 @@ function drawShip(x, y, inv) {
   ctx.quadraticCurveTo(-18, -8, 0, -36);
   ctx.closePath();
   ctx.fill();
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(-12, 18, 24, 8);
   ctx.fillStyle = '#1d4e89';
   ctx.fillRect(-13, 4, 26, 7);
   ctx.fillStyle = '#0f172a';
@@ -1403,6 +1409,8 @@ function drawSeas() {
   g.addColorStop(1, '#082f49');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(8,47,73,.16)';
+  for (let band = 8; band < H; band += 4) ctx.fillRect(0, band, W, 1);
   const sun = ctx.createRadialGradient(W * 0.74, 42, 2, W * 0.74, 42, 28);
   sun.addColorStop(0, '#fff7c2');
   sun.addColorStop(1, 'rgba(255,247,194,0)');
@@ -1478,6 +1486,8 @@ function drawBite(it) {
     ctx.beginPath();
     ctx.ellipse(x, y - 7, 6, 3, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.fillRect(x - 4, y - 2, 3, 2);
   } else if (it.kind === 'noodle') {
     ctx.strokeStyle = '#fde047';
     ctx.lineWidth = 3;
@@ -1540,6 +1550,8 @@ function drawKitchen() {
   counter.addColorStop(1, '#7c2d12');
   ctx.fillStyle = counter;
   ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(124,45,18,.18)';
+  for (let plank = 70; plank < H; plank += 18) ctx.fillRect(0, plank, W, 2);
   ctx.fillStyle = '#1c1917';
   ctx.fillRect(0, 0, W, 58);
   ctx.fillStyle = '#fde047';

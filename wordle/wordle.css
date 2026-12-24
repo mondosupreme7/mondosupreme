@@ -57,7 +57,7 @@ body.wordle-page main.word-main{
   height:calc(6 * var(--cell) + 5 * var(--gap));
   margin:0 auto
 }
-.tile{position:relative;width:100%;height:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--surface,#fff);color:var(--ink,#0f172a);border:2px solid #7c8799;border-radius:8px;font:700 calc(var(--cell) * .46) Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.55);box-sizing:border-box}
+.tile{position:relative;width:100%;height:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--surface,#fff);color:var(--ink,#0f172a);border:2px solid #7c8799;border-radius:8px;font:700 calc(var(--cell) * .46) Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(15,23,42,.2);box-sizing:border-box}
 .tile.is-filled{border-top-color:#404040;border-left-color:#404040;border-right-color:#fff;border-bottom-color:#fff}
 .tile[data-state="correct"]{background:#3d7a38;color:#fff;border:3px solid #214d1e}
 .tile[data-state="present"]{background:#c9b458;color:#111;border:3px dashed #6a5610}

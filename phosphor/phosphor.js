@@ -591,7 +591,7 @@
       canvas.style.width = cssW + 'px';
       canvas.style.height = cssH + 'px';
     }
-    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var dpr = 1;
     var mul = Math.max(1, Math.round(scale * dpr));
     var bw = logicalW * mul;
     var bh = logicalH * mul;

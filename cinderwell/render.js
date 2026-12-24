@@ -119,6 +119,8 @@
     var leaf2 = dim ? '#16301c' : '#163f22';
     ctx.fillStyle = trunk;
     ctx.fillRect(sx + 13 * z, sy + 16 * z, 6 * z, 14 * z);
+    ctx.fillStyle = dim ? '#6a4a30' : '#c4895a';
+    ctx.fillRect(sx + 13 * z, sy + 16 * z, 2 * z, 14 * z);
     ctx.fillStyle = leaf2;
     ctx.fillRect(sx + (6 + sway) * z, sy + 8 * z, 20 * z, 14 * z);
     ctx.fillStyle = leaf;

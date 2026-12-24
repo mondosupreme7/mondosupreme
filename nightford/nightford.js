@@ -470,7 +470,7 @@
       canvas.style.width = cssW + 'px';
       canvas.style.height = cssH + 'px';
     }
-    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var dpr = 1;
     var mul = Math.max(1, Math.round(scale * dpr));
     var bw = logicalW * mul;
     var bh = logicalH * mul;
@@ -575,6 +575,8 @@
           ctx.fillRect(it.x - 1, y0 + 4, it.w + 2, 14);
           ctx.fillStyle = lane.color;
           ctx.fillRect(it.x, y0 + 5, it.w, 11);
+          ctx.fillStyle = 'rgba(255,255,255,.28)';
+          ctx.fillRect(it.x + 2, y0 + 6, it.w - 4, 3);
           ctx.fillStyle = '#0b1220';
           ctx.fillRect(it.x + 4, y0 + 7, Math.max(4, Math.floor(it.w * 0.4)), 4);
           var nose = lane.dir > 0 ? it.x + it.w - 3 : it.x + 1;
