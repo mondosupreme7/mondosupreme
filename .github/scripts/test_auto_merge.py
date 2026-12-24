@@ -19,6 +19,12 @@ class Guards(unittest.TestCase):
             "cinderwell/sim.js",
             "arcade/arcade.js",
             "mondo-juice.js",
+            "hopline/hopline.js",
+            "vendor/three/r170/three.module.min.js",
+            "paper-trading/engine.py",
+            "stocks/day-trade/engine/scripts/intraday_step.py",
+            "scripts/paper_guardrails.py",
+            "scripts/update-oversold-stocks.py",
         ):
             self.assertIsNotNone(am.protected_reason(path), path)
 
@@ -30,6 +36,9 @@ class Guards(unittest.TestCase):
             "README.md",
             "games.css",
             "gamestuff/readme.txt",
+            "paper-trading/practice/backtests/x/study.py",
+            "paper-trading/logs/decisions/2026-12-24.jsonl",
+            "scripts/update-weather.py",
         ):
             self.assertIsNone(am.protected_reason(path), path)
 

@@ -42,9 +42,13 @@ PROTECTED_BASENAMES = {"swing-params.json", "rules.md"}
 # The game-studio folders. Director plays a game PR through before it merges.
 GAME_DIRS = (
     "8ball", "arcade", "cinderwell", "connections", "crossword", "escape", "fps",
-    "games", "ladder", "mmo", "needlewake", "nightford", "pet", "phosphor",
-    "runner", "saltflare", "solitaire", "tidepool", "town", "wordle",
+    "games", "hopline", "ladder", "mmo", "needlewake", "nightford", "pet", "phosphor",
+    "runner", "saltflare", "solitaire", "tidepool", "town", "vendor", "wordle",
 )
+# Trading code: rule changes need Strategy Tester's pass (Director, 2026-12-24).
+TRADING_PREFIXES = ("paper-trading/", "stocks/day-trade/engine/")
+TRADING_EXEMPT = ("paper-trading/practice/", "paper-trading/logs/")
+TRADING_SCRIPT_WORDS = ("paper", "swing", "trade", "guardrail", "oversold")
 GAME_FILES = {"mondo-juice.js"}
 
 OK_CONCLUSIONS = {"success", "neutral", "skipped"}
@@ -67,6 +71,11 @@ def protected_reason(path):
         return f"{top}/ (game)"
     if low in GAME_FILES:
         return f"{low} (game)"
+    if low.endswith((".py", ".js")):
+        if low.startswith(TRADING_PREFIXES) and not low.startswith(TRADING_EXEMPT):
+            return f"{top}/ (trading code)"
+        if top == "scripts" and any(w in os.path.basename(low) for w in TRADING_SCRIPT_WORDS):
+            return "scripts/ (trading code)"
     return None
 
 
