@@ -82,8 +82,8 @@ class FixtureBump(unittest.TestCase):
               '<html><body><script src="shell.js?v=39"></script>'
               '<script src="./shell.js?v=39"></script></body></html>\n')
         write(self.root / "cruises" / "index.html",
-              '<html><body><link rel="stylesheet" href="/shell.css?v=26">'
-              '<script src="/shell.js?v=37"></script></body></html>\n')
+              '<html><body><link rel="stylesheet" href="/shell.css?v=30">'
+              '<script src="/shell.js?v=39"></script></body></html>\n')
         write(self.root / "page.css", "/* /shell.js?v=1 */\n")
 
     def tearDown(self):
@@ -123,13 +123,12 @@ class FixtureBump(unittest.TestCase):
 
     def test_to_and_exclude_cruises(self):
         result = self.run_bump("shell.js", "--to", "41", "--exclude", "cruises/")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("cruises/index.html", result.stdout.splitlines())
-        self.assertIn("/shell.js?v=37", (self.root / "cruises" / "index.html").read_text())
+        self.assertIn("/shell.js?v=39", (self.root / "cruises" / "index.html").read_text())
         self.assertIn("/shell.js?v=41", (self.root / "index.html").read_text())
         self.assertIn("/shell.js?v=41", (self.root / "sw.js").read_text())
-        self.assertIn("info (cruises pinned, ignored):", result.stdout)
-        self.assertIn("cruises/index.html loads /shell.js?v=37; sw.js SHELL has /shell.js?v=41", result.stdout)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("cruises/index.html loads /shell.js?v=39; sw.js SHELL has /shell.js?v=41", result.stdout)
 
     def test_dry_run_writes_nothing(self):
         before = {
@@ -162,7 +161,7 @@ class FixtureBump(unittest.TestCase):
             target.write_text('/* /shell.js?v=39 */\n', encoding="utf-8")
             link = self.root / "escape.js"
             os.symlink(str(target), str(link))
-            result = self.run_bump("shell.js", "--to", "42", "--exclude", "cruises/")
+            result = self.run_bump("shell.js", "--to", "42")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(target.read_text(), '/* /shell.js?v=39 */\n')
             self.assertNotIn("escape.js", result.stdout.splitlines())
@@ -177,7 +176,7 @@ class FixtureBump(unittest.TestCase):
         self.assertIn("forced fail", result.stdout)
 
     def test_css_reference_is_updated(self):
-        result = self.run_bump("shell.js", "--to", "40", "--exclude", "cruises/")
+        result = self.run_bump("shell.js", "--to", "40")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("/shell.js?v=40", (self.root / "page.css").read_text())
 

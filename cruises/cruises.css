@@ -149,3 +149,5 @@ html[data-theme="light"] #countCaption,
 html[data-theme="light"] .count-form label,
 html[data-theme="warm"] #countCaption,
 html[data-theme="warm"] .count-form label{color:#14532d !important}
+html[data-theme="retro"] .countdown h2{color:#ffcc33 !important}
+html[data-theme="retro"] .ship .is-stale{color:#7a3f0e}
