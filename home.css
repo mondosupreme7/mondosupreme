@@ -287,7 +287,15 @@ body.home-page .gb-box{margin-top:4px}
 /* Guestbook. Compact on the phone; Win98 chrome stays on the retro theme. */
 body.home-page #guestbook{
   content-visibility:auto;contain-intrinsic-size:auto 440px;
-  scroll-margin-top:calc(var(--nav-h, 48px) + (env(safe-area-inset-top, 0px) / var(--page-scale, 1)) + 8px)
+  scroll-margin-top:calc(var(--nav-h, 48px) + (env(safe-area-inset-top, 0px) / var(--page-scale, 1)) + 8px);
+  scroll-margin-bottom:calc(var(--dock-h, 0px) + 16px)
+}
+/* html is the scroll container; --dock-h already includes the bottom safe area. */
+html:has(body.home-page){
+  scroll-padding-bottom:calc(var(--dock-h, 0px) + 16px)
+}
+body.home-page :is(.gb-stamp, .gb-stamp-row, .gb-mark){
+  scroll-margin-bottom:calc(var(--dock-h, 0px) + 16px)
 }
 body.home-page .gb-box{margin-top:4px}
 body.home-page #gbNote{

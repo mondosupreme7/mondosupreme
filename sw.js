@@ -5,7 +5,7 @@ var SHELL = [
   '/manifest.json',
   '/theme-boot.js?v=2',
   '/firebase-boot.js',
-  '/home.css?v=20',
+  '/home.css?v=21',
   '/home.js?v=22',
   '/shell.css?v=31',
   '/shell.js?v=41',
