@@ -17,3 +17,19 @@ html[data-theme="dark"] .today-stat.is-down .today-stat-value,html[data-theme="h
 .today-fresh{margin:0 0 8px;font:600 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#475569)}
 .today-fine{margin:8px 0 0;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#475569)}
 html[data-theme="retro"] .today-stat{border-radius:0}
+.porch-clock{margin:8px 0 0;font:700 clamp(72px,22vw,128px)/.9 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)}
+.porch-date{margin:4px 0 10px;font:600 20px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.today-call h1.porch-call{font-size:clamp(28px,8vw,44px)}
+.plate-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.season-list{display:flex;flex-direction:column;gap:8px;margin:0}
+.season-card{padding:12px 14px;border:1px solid var(--line,#cbd5e1);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#0f172a)}
+.season-card h2{margin:0;font:700 18px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.season-status{margin:2px 0 4px;font:700 15px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.season-status.is-in{color:#166534}
+.season-status.is-out{color:#991b1b}
+.season-status.is-mid{color:#92400e}
+html[data-theme="dark"] .season-status.is-in,html[data-theme="harbor"] .season-status.is-in{color:#86efac}
+html[data-theme="dark"] .season-status.is-out,html[data-theme="harbor"] .season-status.is-out{color:#fca5a5}
+html[data-theme="dark"] .season-status.is-mid,html[data-theme="harbor"] .season-status.is-mid{color:#fcd34d}
+.season-card p{margin:0;font:600 15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+html[data-theme="retro"] .season-card{border-radius:0}

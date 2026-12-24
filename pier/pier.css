@@ -1,0 +1,5 @@
+.pier-stage{display:flex;justify-content:center;background:#0b1220;border:8px ridge #808080;overflow:hidden}
+.pier-stage canvas{display:block;width:min(100%,420px);height:auto;background:#0b1220;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
+.pier-actions{display:flex;gap:8px;margin-top:10px}
+.pier-actions .btn{flex:1}
+.pier-actions .btn:disabled{opacity:1;color:#111827;background:#e7e5e4}
