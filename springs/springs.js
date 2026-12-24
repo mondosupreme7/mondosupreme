@@ -313,7 +313,10 @@
     });
     map.addLayer(cluster);
     map.fitBounds([[24.4, -87.7], [31.1, -79.8]], { padding: [12, 12], animate: false });
-    map.whenReady(function () { map.invalidateSize(false); });
+    map.whenReady(function () {
+      map.invalidateSize(false);
+      requestAnimationFrame(function () { map.invalidateSize(false); });
+    });
   }
 
   function writeCredit() {
@@ -329,7 +332,11 @@
     land.rel = 'noopener noreferrer';
     land.textContent = 'Dataset landing page';
     els.credit.appendChild(land);
-    els.credit.appendChild(document.createTextNode('. ' + source.license));
+    els.credit.appendChild(document.createTextNode(
+      '. License: DEP GIS data is provided as a public service.'
+    ));
+    var disclaimer = document.getElementById('creditDisclaimer');
+    if (disclaimer) disclaimer.textContent = source.license || '';
   }
 
   function bind() {
