@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-24T12:00:49-05:00",
-    "asOfEt": "2026-12-24 12:00 PM ET"
+    "asOf": "2026-12-24T12:55:42-05:00",
+    "asOfEt": "2026-12-24 12:55 PM ET"
   },
   "day": {
     "date": "2026-12-24",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1798131540,
-    "lastProcessedBarEt": "2026-12-24 11:59 AM ET",
+    "lastProcessedTs": 1798134840,
+    "lastProcessedBarEt": "2026-12-24 12:54 PM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -57,6 +57,13 @@
         "at": "2026-12-24T10:42:00-05:00",
         "symbol": "GLNG",
         "setup": "ORB",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "GLNG:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-24T12:15:00-05:00",
+        "symbol": "GLNG",
+        "setup": "VWAP reclaim",
         "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
       }
     ]
