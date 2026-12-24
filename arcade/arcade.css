@@ -9,6 +9,11 @@
   .crt{height:min((38dvh / var(--page-scale, 1)),340px);min-height:180px}
 }
 .crt canvas{display:block;max-width:100%;max-height:100%;background:#050010;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
+.crt canvas.breaker-gl{display:none;position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:360/520;background:#050010;image-rendering:auto;pointer-events:none;z-index:0}
+.crt.breaker-3d canvas.breaker-gl{display:block}
+.crt.breaker-3d canvas#screen,
+.crt.breaker-3d canvas.breaker-gl{width:auto !important;height:100% !important;max-width:100% !important;aspect-ratio:360/520}
+.crt canvas#screen.breaker-hud{position:relative;z-index:1;background:transparent}
 .scan{pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
 .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:#000080;z-index:2}
 .overlay[hidden]{display:none!important}
