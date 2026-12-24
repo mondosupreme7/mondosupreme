@@ -1,5 +1,5 @@
 /* 3D Mystic 8-Ball. Falls back silently when WebGL or Three.js is unavailable. */
-const THREE_URL = '/vendor/three/r170/three.module.min.js?v=2';
+const THREE_URL = '/vendor/three/r170/three.module.min.js?v=3';
 
 const TUNE = {
   pixelRatioCap: 2,

@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v18';
+var CACHE = 'mondo-shell-v19';
 var SHELL = [
   '/',
   '/manifest.json',
@@ -19,7 +19,7 @@ var SHELL = [
   '/hopline/',
   '/hopline/hopline.css?v=3',
   '/hopline/hopline.js?v=2',
-  '/vendor/three/r170/three.module.min.js'
+  '/vendor/three/r170/three.module.min.js?v=3'
 ];
 
 self.addEventListener('install', function (event) {
