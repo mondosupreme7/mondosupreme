@@ -36,6 +36,11 @@ def git(cwd, *args, check=True):
     return run(["git", *args], cwd, check=check)
 
 
+def set_identity(cwd, name, email):
+    git(cwd, "config", "user.name", name)
+    git(cwd, "config", "user.email", email)
+
+
 class CommitAndPushTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -46,14 +51,14 @@ class CommitAndPushTest(unittest.TestCase):
         git(self.base, "init", "--bare", str(self.origin))
         git(self.base, "clone", str(self.origin), str(self.seed))
         git(self.seed, "checkout", "-b", "main")
+        set_identity(self.seed, "seed", "seed@example.com")
         (self.seed / "output.json").write_text('{"v": 1}\n', encoding="utf-8")
         (self.seed / "unrelated.txt").write_text("clean\n", encoding="utf-8")
         git(self.seed, "add", "output.json", "unrelated.txt")
         git(self.seed, "commit", "-m", "seed")
         git(self.seed, "push", "-u", "origin", "main")
         git(self.base, "clone", "--branch", "main", str(self.origin), str(self.work))
-        git(self.work, "config", "user.name", "test")
-        git(self.work, "config", "user.email", "test@example.com")
+        set_identity(self.work, "test", "test@example.com")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -64,8 +69,7 @@ class CommitAndPushTest(unittest.TestCase):
             git(other, "pull", "origin", "main")
         else:
             git(self.base, "clone", "--branch", "main", str(self.origin), str(other))
-            git(other, "config", "user.name", "other")
-            git(other, "config", "user.email", "other@example.com")
+            set_identity(other, "other", "other@example.com")
         target = other / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
