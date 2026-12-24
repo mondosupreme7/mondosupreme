@@ -8,7 +8,8 @@
 .game-list li:first-child .game-link{border-top:0}
 .game-link img{
   display:block;width:108px;height:auto;aspect-ratio:4/3;flex:0 0 auto;
-  border-radius:8px;object-fit:cover;background:var(--bg,#0b1220)
+  border-radius:10px;object-fit:cover;background:var(--bg,#0b1220);
+  box-shadow:0 1px 0 rgba(15,23,42,.18)
 }
 .game-copy{
   display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
