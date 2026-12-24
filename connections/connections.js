@@ -595,7 +595,7 @@
     var hashed = puzzleFromHash();
     var stored = '';
     try { stored = sessionStorage.getItem('mondosupreme.puzzle-tab') || ''; } catch (e) {}
-    showPuzzle(hashed || (stored === 'sudo' ? 'sudo' : 'conn'), !hashed);
+    showPuzzle(hashed || (stored === 'sudo' ? 'sudo' : 'conn'));
     if ($('tabConn')) $('tabConn').addEventListener('click', function () { showPuzzle('conn', true); });
     if ($('tabSudo')) $('tabSudo').addEventListener('click', function () { showPuzzle('sudo', true); });
     window.addEventListener('hashchange', function () {
