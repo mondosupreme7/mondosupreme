@@ -225,7 +225,7 @@
   }
   function freshClock() {
     return new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'
+      timeZone: TZ, hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
     }).format(new Date());
   }
   function setFresh(text, busy) {
@@ -369,14 +369,14 @@
     if (!spot) {
       var whyMissing = document.getElementById('skyWhy');
       if (whyMissing) whyMissing.textContent = 'Set your location on the home screen to see tonight’s sky.';
-      setFresh('Set your location on the home screen.', false);
+      setFresh('', false);
       return;
     }
     setFresh('Loading the night…', true);
     load().then(paint).catch(function () {
       var why = document.getElementById('skyWhy');
       if (why) why.textContent = 'The sky did not load.';
-      var fresh = setFresh('The sky did not load.', false);
+      var fresh = setFresh('', false);
       if (fresh) {
         var retry = document.createElement('button');
         retry.type = 'button';
