@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "tickers": [
     "AAPL",
     "ALAB",
@@ -7,16 +7,14 @@
     "AMZN",
     "ASST",
     "AVGO",
-    "AXTI",
     "BRK.B",
     "CAMT",
     "CDNS",
     "COHR",
     "COIN",
     "CRDO",
-    "FLEX",
     "FORM",
-    "GILD",
+    "GLNG",
     "GOOGL",
     "HOOD",
     "IWM",
@@ -28,7 +26,6 @@
     "MP",
     "MSFT",
     "MSTR",
-    "MXL",
     "NVDA",
     "NVMI",
     "QQQ",
@@ -65,13 +62,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 5
+      "count": 1
     },
     {
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-22.json",
       "found": true,
-      "count": 6
+      "count": 7
     },
     {
       "name": "cli",
