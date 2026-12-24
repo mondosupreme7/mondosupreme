@@ -8,7 +8,7 @@ body.tide-page {
   --tide-link: #0c4f4a;
   --tide-select: #0f5c56;
   --tide-focus: #0f5c56;
-  --tide-hint: #0b4f4a;
+  --tide-hint: #c2410c;
   --tide-float: #102f35;
   --star-bg: #fff1e6;
   --star-ink: #9a3412;
@@ -343,9 +343,13 @@ html[data-theme] .tide-app button.tile.is-selected {
 }
 .tile.is-hint,
 html[data-theme] .tide-app button.tile.is-hint {
-  outline: 3px solid var(--tide-hint);
+  outline: 3px dashed var(--tide-hint);
   outline-offset: -3px;
   z-index: 1;
+}
+html[data-theme="dark"] .tide-app button.tile.is-hint,
+html[data-theme="harbor"] .tide-app button.tile.is-hint {
+  outline-style: solid;
 }
 @media (prefers-reduced-motion: no-preference) {
   .tile.is-hint,
@@ -413,8 +417,12 @@ html[data-theme] .tide-app .float { color: var(--tide-bg) !important; }
   .tile.is-hint,
   html[data-theme] .tide-app button.tile.is-hint {
     animation: none;
-    outline: 3px solid var(--tide-hint);
+    outline: 3px dashed var(--tide-hint);
     outline-offset: -3px;
+  }
+  html[data-theme="dark"] .tide-app button.tile.is-hint,
+  html[data-theme="harbor"] .tide-app button.tile.is-hint {
+    outline-style: solid;
   }
 }
 
