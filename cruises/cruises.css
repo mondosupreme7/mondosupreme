@@ -13,7 +13,7 @@
 .fleet-status{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;scroll-margin-top:calc(var(--nav-h, 56px) + 10px)}
 .fleet-status .live-pill{flex:1 1 auto;min-width:0}
 .fleet-status #liveStatus{overflow:visible;text-overflow:clip;white-space:normal}
-.ship-hint{margin:8px 0 0;color:var(--ink-muted,#334155);font-size:.9rem}
+.ship-hint{margin:8px 0 0;color:var(--ink-muted,#334155);font-size:.9rem;scroll-margin-bottom:calc(var(--dock-h, 0px) + 8px)}
 .refresh-icon{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .refresh-icon svg{width:22px;height:22px;display:block}
 .about-data{width:100%;margin:0 0 16px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#0f172a)}
@@ -30,7 +30,7 @@ html[data-theme] .live-pill{color:var(--ink,#111827)}
 .freshness-row .btn{flex:0 0 auto;min-height:44px}
 .cruise-note{background:#ffffcc;color:#111827;border:3px ridge #dfdfdf;padding:10px 12px;margin:0 0 14px}
 .radar-kicker{margin:0;font:600 13px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted,#334155);text-transform:uppercase}
-.ship-map{margin:0 0 16px;padding:12px;background:var(--paper,#fff);color:var(--ink,#0f172a);border:1px solid var(--line,#e2e8f0);border-radius:16px;box-shadow:0 8px 24px -12px rgba(15,23,42,.35)}
+.ship-map{margin:0 0 16px;padding:12px;padding-bottom:calc(12px + var(--dock-h, 0px));background:var(--paper,#fff);color:var(--ink,#0f172a);border:1px solid var(--line,#e2e8f0);border-radius:16px;box-shadow:0 8px 24px -12px rgba(15,23,42,.35)}
 .hero h1,#mapTitle{scroll-margin-top:calc(var(--nav-h, 64px) + 10px)}
 .ship-map h2{margin:0 0 10px;font:600 1.15rem Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
 #map{height:min((62dvh / var(--page-scale, 1)),560px);min-height:300px;border:0;overflow:hidden;margin:0;background:var(--chip,#f1f5f9);position:relative;z-index:0;border-radius:12px}
@@ -44,14 +44,14 @@ html[data-theme] .live-pill{color:var(--ink,#111827)}
 }
 html[data-theme] .ship-map{background:var(--paper);color:var(--ink);border-color:var(--line)}
 html[data-theme] .ship-map h2{background:transparent;color:var(--ink)}
-.leaflet-control-attribution{font-size:11px;max-width:58%;margin-bottom:2px !important}
+.leaflet-control-attribution{font-size:12px;max-width:58%;margin-bottom:2px !important}
 #map .leaflet-bottom.leaflet-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:0 6px 4px 0}
 #map .leaflet-bottom.leaflet-right .leaflet-control{float:none;clear:none;margin:0}
 #map .leaflet-control-zoom{order:1;border:0;box-shadow:0 1px 3px rgba(15,23,42,.28)}
 #map .leaflet-control-attribution{order:2}
 #map .leaflet-control-zoom a{
-  width:36px !important;height:36px !important;min-height:36px !important;
-  line-height:34px !important;font-size:18px !important
+  width:44px !important;height:44px !important;min-height:44px !important;
+  line-height:44px !important;font-size:22px !important
 }
 .toolbar input,.toolbar select{font-size:16px}
 .toolbar .btn{min-height:44px}
@@ -107,7 +107,7 @@ html[data-theme="dark"] .popup-pick,html[data-theme="harbor"] .popup-pick{backgr
 .deals-table tr.is-value{background:#e8ffe8}
 .deal-ship{font:700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827}
 .deal-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.deal-badge{display:inline-block;padding:1px 6px;border:2px solid #000;font:700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;box-shadow:2px 2px 0 #000}
+.deal-badge{display:inline-block;max-width:100%;padding:1px 6px;border:2px solid #000;font:700 12px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;box-shadow:2px 2px 0 #000}
 .deal-badge.is-value{background:#39ff14;color:#111827}
 .deal-badge.is-hot{background:#ff3300;color:#fff}
 .deal-price{font:700 16px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;color:#111827}
@@ -132,6 +132,18 @@ html[data-theme="dark"] .popup-pick,html[data-theme="harbor"] .popup-pick{backgr
  .hero,.ship-map{scroll-margin-top:calc(var(--nav-h, 64px) + 8px)}
  .hero{padding:28px 0 12px}
  #map{height:min((36svh / var(--page-scale, 1)),340px);min-height:240px}
+}
+@media (max-width:900px){
+ html[data-theme="retro"] body .ship-map #map{
+  height:calc(200px - var(--dock-h, 52px) - 12px) !important;
+  min-height:128px !important
+ }
+}
+@media (max-width:360px){
+ html body .ship-map #map{
+  height:calc(200px - var(--dock-h, 52px) - 12px) !important;
+  min-height:128px !important
+ }
 }
 html[data-theme="light"] #countCaption,
 html[data-theme="light"] .count-form label,
