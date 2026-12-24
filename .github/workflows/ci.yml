@@ -37,3 +37,9 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python3 .github/scripts/ci_gate.py
+
+      - name: Require CACHE bump when SHELL assets change
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin main
+          python3 ops/check_asset_versions.py --base origin/main
