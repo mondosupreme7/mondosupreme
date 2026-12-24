@@ -1,0 +1,11 @@
+{
+ "signals": 92,
+ "comparable": 83,
+ "trend_decision_flips": 23,
+ "prior_disagree": 10,
+ "partial_disagree": 17,
+ "missing_prior": 9,
+ "missing_partial": 8,
+ "atr_rel_change_median": 0.05868793544021522,
+ "atr_rel_change_p90": 0.22481907984077049
+}
