@@ -921,6 +921,66 @@ class DailyBarFillTest(unittest.TestCase):
         with self.assertRaises(freshness.FreshnessError):
             freshness.gate_daily_bars(ibcp, NOW, label="IBCP")
 
+    def test_slow_single_ticker_fallback_stays_inside_budget_and_reports_stale(self):
+        import alpaca_data
+
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+        budget = 0.4
+        tolerance = 0.35
+        seen_timeouts = []
+        seen_urls = []
+
+        class SlowOpener:
+            def open(self, request, timeout=30):
+                seen_timeouts.append(timeout)
+                seen_urls.append(request.full_url)
+                # Honor the capped timeout, but never hang CI if a regression
+                # leaves the default 30s timeout in place.
+                time.sleep(min(float(timeout), 2.0))
+                raise TimeoutError("slow sip fallback")
+
+        started = time.monotonic()
+        try:
+            # Empty prefetch starts the fill deadline without caching NNI, so
+            # fill takes the single-ticker SIP fallback.
+            fill.prefetch_sip_daily([], NOW, budget_seconds=budget)
+            buf = StringIO()
+            with redirect_stdout(buf):
+                filled = fill.fill_missing_daily_bars(
+                    "NNI",
+                    self.yahoo_through_dec_21(),
+                    NOW,
+                    alpaca_opener=SlowOpener(),
+                    yahoo_minute_fetch=lambda _symbol: [],
+                )
+            elapsed = time.monotonic() - started
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertTrue(seen_timeouts)
+        self.assertTrue(any("symbols=NNI" in url and "feed=sip" in url for url in seen_urls), seen_urls)
+        self.assertLessEqual(seen_timeouts[0], budget + 0.05)
+        self.assertEqual(len(seen_urls), 1)
+        self.assertLessEqual(elapsed, budget + tolerance)
+        self.assertEqual(fill.last_session_day(filled).isoformat(), "2026-12-21")
+        self.assertEqual(len(filled), len(self.yahoo_through_dec_21()))
+        line = buf.getvalue()
+        self.assertIn("daily bar 2026-12-22 NNI unfilled:", line)
+        self.assertIn("alpaca-sip timeout bars=0 latest=none", line)
+        self.assertNotIn("TESTALPACAKEY", line)
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_daily_bars(filled, NOW, label="NNI")
+
 
 if __name__ == "__main__":
     unittest.main()
