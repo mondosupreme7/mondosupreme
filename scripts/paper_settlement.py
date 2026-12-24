@@ -164,6 +164,8 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import swing_fill_price
+
 EASTERN = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LEDGER = ROOT / "stocks" / "paper" / "ledger.json"
@@ -910,15 +912,7 @@ def share_count(record):
 
 def exit_fill(bar, stop, target, from_above):
     """Stop wins when both prices are touched. See the module rules."""
-    hit_stop = bar["low"] <= stop
-    hit_target = bar["close"] >= target if from_above else bar["high"] >= target
-    if hit_stop:
-        return "stop", min(bar["open"], stop)
-    if hit_target:
-        if from_above:
-            return "target", target
-        return "target", max(bar["open"], target)
-    return None, None
+    return swing_fill_price.exit_fill(bar, stop, target, from_above)
 
 
 def position_from_fill(order, price, day, stamp, hold_days):
@@ -1490,8 +1484,8 @@ def apply_session(book, day, bars):
         bar = require_bar(bars, symbol, day)
         limit = to_cents(order["limitPrice"])
         window = rule_int(order, book, "fillWindowTradingDays", "fillWindowTradingDays", 5)
-        if bar["low"] <= limit:
-            price = min(bar["open"], limit)
+        price = swing_fill_price.limit_fill_price(bar, limit)
+        if price is not None:
             rate = cost_rate(book, day)
             fill_order = order
             fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
