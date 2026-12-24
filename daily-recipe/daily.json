@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-23T18:58:38Z",
+ "fetchedAt": "2026-12-24T18:43:33Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -27,6 +27,20 @@
     "Watch the full method in the video."
    ],
    "blurb": "Curious how a Japanese gyuto stacks up against a Western-style chef’s knife? Adam Ried joins Julia Collin Davison to test nine 210-millimeter gyuto knives ranging in price from $50 to $226. Learn what sets a gyuto apart, like its asymmetrical, double-beveled blade geometry and flatter cutting edge built for push-pull slicing, to its lighter weight and harder Rockwell steel ratings. Adam explains which tasks these precision blades excel at, and which models earned our top winner and best buy ratings. The Best Gyuto:  Discover more recipes through the America’s Test Kitchen App:  Get exclusive a"
+  },
+  {
+   "videoId": "Yspb6osD21k",
+   "title": "My Zuppa Toscana - The Recipe Olive Garden Can't Make | Food Wishes",
+   "channel": "Food Wishes",
+   "handle": "foodwishes",
+   "published": "2026-12-23",
+   "thumbnail": "https://i.ytimg.com/vi/Yspb6osD21k/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Yspb6osD21k",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "This amazing potato, sausage and kale soup was created at Olive Garden, but I’m going to show you how we can make it so much better at home. If you liked this comforting, satisfying soup there, you will LOVE it here. Enjoy! For the fully formatted, printable, written recipe, follow this link:  To become a Member of Food Wishes, and read Chef John’s post about Chef John’s Zuppa Toscana, follow this link:  You can also find more of Chef John’s content on Allrecipes:"
   },
   {
    "videoId": "Om5tZxVw3D8",
@@ -72,7 +86,7 @@
   },
   {
    "videoId": "TL9Jo_j4mG0",
-   "title": "For Prime Rib That’s Medium-Rare with a Perfect Crust, Watch This | America’s Test Kitchen",
+   "title": "The Secret to Perfect Prime Rib? Turn Your Oven Off | America’s Test Kitchen",
    "channel": "America's Test Kitchen",
    "handle": "AmericasTestKitchen",
    "published": "2026-12-21",
@@ -1829,20 +1843,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "I teamed up with my pal @ChrisYoungCooks to answer your most pressing turkey questions before Thanksgiving Day! You can also watch this video ad-free, and get all my Warm & Koji Thanksgiving recipes, for free over on my Patreon:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, a"
-  },
-  {
-   "videoId": "778HQ_BW36E",
-   "title": "We challenged Andy Baraghani to host a Thanksgiving dinner in NYC on a $100 budget, with a few rules",
-   "channel": "NYT Cooking",
-   "handle": "nytcooking",
-   "published": "2026-11-20",
-   "thumbnail": "https://i.ytimg.com/vi/778HQ_BW36E/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=778HQ_BW36E",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Download the Cooking app for daily dinner picks, helpful tools, and even more videos:  VISIT NYT COOKING:  SUBSCRIBE to NYT COOKING:  A paid subscription gets you full access to our recipes, daily inspiration and a digital Recipe Box. YOUTUBE:  INSTAGRAM:  FACEBOOK:  PINTEREST:  About NYT Cooking: All the food that’s fit to eat (yes, it’s an official New York Times production)."
   }
  ]
 }

@@ -428,6 +428,19 @@ def build(root: Path, now: datetime | None = None) -> dict:
     books = books_for(latest)
     books["swing"]["riskMetrics"] = swing_risk(swing, root)
     books["day-trade"]["riskMetrics"] = day_trade_risk(dt, root)
+    try:
+        import paper_guardrails as guard
+
+        books["swing"]["reviewFlags"] = {
+            "averageLossVsWin": guard.average_loss_flag(swing.get("closedTrades") or []),
+            "concentration": guard.concentration_check(swing.get("openPositions") or []),
+        }
+        books["day-trade"]["reviewFlags"] = {
+            "averageLossVsWin": guard.average_loss_flag(dt.get("closedTrades") or []),
+            "concentration": guard.concentration_check(dt.get("openPositions") or []),
+        }
+    except Exception:
+        pass
     cb = crypto_book(crypto)
     if cb is not None:
         books["crypto"] = cb

@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Guardrail and decision-log tests. No network, no orders."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paper_guardrails as guard
+
+ET = ZoneInfo("America/New_York")
+
+
+def daily_bars(start_price=100.0, days=80, drift=0.4, start=None):
+    start = start or datetime(2026, 8, 3, 16, 0, tzinfo=ET)
+    bars = []
+    price = start_price
+    day = start
+    while len(bars) < days:
+        if day.weekday() < 5:
+            bars.append({
+                "dt": day,
+                "t": int(day.timestamp()),
+                "time": int(day.timestamp()),
+                "o": price,
+                "h": price + 1.0,
+                "l": price - 1.0,
+                "c": price,
+                "close": price,
+                "high": price + 1.0,
+                "low": price - 1.0,
+                "open": price,
+            })
+            price += drift
+        day += timedelta(days=1)
+    return bars
+
+
+class GuardrailTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        os.environ["PAPER_DECISION_LOG_DIR"] = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+        os.environ.pop("PAPER_DECISION_LOG_DIR", None)
+
+    def _ok(self, **extra):
+        bars = daily_bars()
+        indicators = guard.indicators_from_bars(bars)
+        spy = guard.indicators_from_bars(daily_bars(start_price=400.0, drift=0.2))
+        payload = dict(
+            ticker="AAA",
+            side="long",
+            entry=100.0,
+            stop=97.5,
+            proposed_stop=97.5,
+            target=105.0,
+            shares=4,
+            equity=1000.0,
+            start_equity=1000.0,
+            current_equity=1000.0,
+            open_count=0,
+            existing_max_open=3,
+            data_ok=True,
+            entry_type="LIMIT",
+            thesis="Swing long: structure holds while price stays above 97.50",
+            invalidation_price=97.5,
+            setup="swing limit",
+            allowed_tickers={"AAA"},
+            long_only=True,
+            indicators=indicators,
+            spy_indicators=spy,
+            require_indicators=True,
+            log=True,
+            day="2026-12-24",
+        )
+        payload.update(extra)
+        return guard.evaluate_new_entry(**payload)
+
+    def test_original_keys_stay_exact(self):
+        record = guard.decision_record("HOLD", "AAA", rationale="wait")
+        self.assertEqual(tuple(k for k in record if k in guard.DECISION_KEYS), guard.DECISION_KEYS)
+        for key in guard.DECISION_KEYS:
+            self.assertIn(key, record)
+
+    def test_risk_over_one_percent_is_rejected(self):
+        verdict = self._ok(shares=10, stop=98.0, require_indicators=False, indicators=None)  # 10 * 2 = 20 > 1% of 1000
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("1.0%", verdict["rationale"])
+        self.assertFalse(verdict["_allowed"])
+
+    def test_fourth_position_is_rejected(self):
+        verdict = self._ok(open_count=3, existing_max_open=3)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("max open positions", verdict["rationale"])
+
+    def test_day_trade_keeps_the_stricter_two_open_cap(self):
+        self.assertEqual(guard.stricter_max_open(2), 2)
+        verdict = self._ok(open_count=2, existing_max_open=2, long_only=False, allowed_tickers=None)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+
+    def test_daily_loss_circuit_breaker(self):
+        verdict = self._ok(start_equity=1000.0, current_equity=979.0)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("daily loss circuit breaker", verdict["rationale"])
+
+    def test_existing_four_percent_halt_stays_available(self):
+        halted, why = guard.daily_loss_halted(1000.0, 990.0, existing_limit=-0.04)
+        self.assertFalse(halted)
+        halted, why = guard.daily_loss_halted(1000.0, 960.0, existing_limit=-0.04)
+        self.assertTrue(halted)
+
+    def test_notional_over_25_percent_is_rejected(self):
+        verdict = self._ok(shares=3, entry=100.0, stop=99.0, require_indicators=False, indicators=None)  # notional 300 > 250
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("25%", verdict["rationale"])
+
+    def test_missing_stop_is_rejected(self):
+        verdict = self._ok(stop=None, invalidation_price=None)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("stop is missing", verdict["rationale"])
+
+    def test_stale_missing_halted_data_is_no_trade(self):
+        now = datetime(2026, 12, 24, 11, 0, tzinfo=ET)
+        ok, why = guard.check_intraday_data("AAA", [], now=now)
+        self.assertFalse(ok)
+        stale = [{"c": 10.0, "dt": now - timedelta(minutes=30), "t": int((now - timedelta(minutes=30)).timestamp())}]
+        ok, why = guard.check_intraday_data("AAA", stale, now=now)
+        self.assertFalse(ok)
+        self.assertIn("stale", why)
+        ok, why = guard.check_intraday_data("AAA", stale, meta={"halted": True}, now=now)
+        self.assertFalse(ok)
+        self.assertIn("halted", why)
+        verdict = self._ok(data_ok=False, data_reason="AAA market data is missing")
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertFalse(verdict["data_checks_passed"])
+
+    def test_stop_tightening_is_rejected(self):
+        with self.assertRaises(guard.GuardrailReject):
+            guard.assert_sized_from_structural_stop(1000, 0.01, 100.0, 95.0, 98.0, 20, "long")
+        verdict = self._ok(proposed_stop=99.0, stop=97.5)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("stop tightening", verdict["rationale"])
+        wide = guard.shares_from_stop(1000, 0.01, 100.0, 95.0)
+        tight = guard.shares_from_stop(1000, 0.01, 100.0, 98.0)
+        self.assertGreater(tight, wide)
+
+    def test_existing_half_percent_risk_stays_stricter(self):
+        self.assertEqual(guard.stricter_risk_pct(0.005), 0.005)
+        self.assertEqual(guard.stricter_risk_pct(0.02), 0.01)
+
+    def test_buy_requires_thesis_and_losing_side_invalidation(self):
+        verdict = self._ok()
+        self.assertEqual(verdict["decision"], "BUY")
+        self.assertTrue(verdict["thesis"])
+        self.assertLess(verdict["invalidation_price"], 100.0)
+        self.assertIn("bear_case", verdict)
+        bad = self._ok(invalidation_price=101.0)
+        self.assertEqual(bad["decision"], "NO_TRADE")
+        self.assertIn("invalidation_price", bad["rationale"])
+
+    def test_pre_order_rejects_short_in_long_only_and_unknown_ticker(self):
+        short = self._ok(side="short", stop=102.5, proposed_stop=102.5, invalidation_price=102.5, long_only=True)
+        self.assertEqual(short["decision"], "NO_TRADE")
+        self.assertIn("long-only", short["rationale"])
+        unknown = self._ok(ticker="ZZZ", allowed_tickers={"AAA"})
+        self.assertEqual(unknown["decision"], "NO_TRADE")
+        self.assertIn("allowed list", unknown["rationale"])
+
+    def test_no_averaging_down_and_no_same_session_reentry(self):
+        down = self._ok(
+            open_positions=[{"symbol": "AAA", "side": "long", "entry": 101.0}],
+            last_price=100.0,
+        )
+        self.assertEqual(down["decision"], "NO_TRADE")
+        self.assertIn("averaging down", down["rationale"])
+        again = self._ok(closed_symbols_today=["AAA"])
+        self.assertEqual(again["decision"], "NO_TRADE")
+        self.assertIn("re-entry", again["rationale"])
+
+    def test_gap_through_stop_shrinks_shares(self):
+        bars = daily_bars()
+        indicators = guard.indicators_from_bars(bars)
+        fitted, why = guard.shrink_for_gap(20, 100.0, 97.5, indicators["atr"], 1000.0)
+        self.assertLess(fitted, 20)
+        self.assertGreaterEqual(fitted, 1)
+        self.assertIn("shrunk", why)
+
+    def test_earnings_in_hold_window_is_no_trade(self):
+        verdict = self._ok(earnings_date="2026-12-26", session="2026-12-24", hold_sessions=8)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("earnings", verdict["rationale"])
+
+    def test_trend_disagreement_is_no_trade(self):
+        indicators = guard.indicators_from_bars(daily_bars())
+        indicators["last"] = indicators["sma20"] - 1
+        indicators["weekly_last"] = indicators["sma10w"] + 1
+        self.assertTrue(guard.trends_disagree(indicators))
+        verdict = self._ok(indicators=indicators)
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("trends disagree", verdict["rationale"])
+
+    def test_missing_indicator_is_no_trade(self):
+        verdict = self._ok(indicators={"rsi": None, "atr": None, "sma20": None, "sma10w": None})
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("indicator missing", verdict["rationale"])
+        self.assertFalse(verdict["data_checks_passed"])
+
+    def test_concentration_and_average_loss_flag(self):
+        report = guard.concentration_check([
+            {"symbol": "AAA", "sector": "Energy"},
+            {"symbol": "BBB", "sector": "Energy"},
+        ])
+        self.assertIn("Energy", report["detail"])
+        flag = guard.average_loss_flag([
+            {"pnl": 10.0},
+            {"pnl": -25.0},
+        ])
+        self.assertTrue(flag["flag"])
+        quiet = guard.average_loss_flag([{"pnl": 10.0}, {"pnl": -5.0}])
+        self.assertFalse(quiet["flag"])
+
+    def test_decision_log_appends_jsonl(self):
+        self._ok()
+        path = Path(self.tmp.name) / "2026-12-24.jsonl"
+        self.assertTrue(path.exists())
+        row = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+        for key in guard.DECISION_KEYS:
+            self.assertIn(key, row)
+
+    def test_existing_pause_reason_wins(self):
+        verdict = self._ok(existing_block="entries paused since 2026-12-11: paused")
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("entries paused", verdict["rationale"])
+
+    def test_spy_200_day_block_is_unchanged(self):
+        verdict = self._ok(existing_block="existing swing gate: SPY is under its 200-day")
+        self.assertEqual(verdict["decision"], "NO_TRADE")
+        self.assertIn("200-day", verdict["rationale"])
+
+
+if __name__ == "__main__":
+    unittest.main()
