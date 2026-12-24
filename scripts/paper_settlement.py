@@ -1057,10 +1057,22 @@ class CancelError(SettlementError):
     """The order cannot be canceled. The ledger stays as it was."""
 
 
+OPEN_MINUTES = 9 * 60 + 30
+
+
 def cancel_session_for(moment):
-    """Trading session a cancel applies to. Weekend and holiday map forward."""
-    day = as_eastern(moment).date()
-    if is_nyse_session(day):
+    """Trading session a cancel applies to.
+
+    A weekend or holiday maps to the next trading session. On a trading day,
+    a cancel at or after the 09:30 ET open maps to the next session, because
+    a daily bar cannot say whether the limit was touched before the cancel.
+    A pre-open cancel applies that same session. Early-close days still open
+    at 09:30, so a cancel after that open rolls the same way.
+    """
+    moment = as_eastern(moment)
+    day = moment.date()
+    minutes = moment.hour * 60 + moment.minute
+    if is_nyse_session(day) and minutes < OPEN_MINUTES:
         return day
     nxt = next_nyse_session(day)
     if nxt is None:

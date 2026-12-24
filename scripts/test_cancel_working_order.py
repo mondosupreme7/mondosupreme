@@ -25,8 +25,27 @@ import paper_settlement as settle
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "cancel_working_order.py"
 ORDER_ID = "paper-test-ZD"
-NOW = datetime.fromisoformat("2026-11-11T12:00:00-05:00")
+NOW = datetime.fromisoformat("2026-11-11T09:29:00-05:00")
 TOUCH = {"open": 48.20, "high": 49.00, "low": 46.10, "close": 47.55}
+QUIET = {"open": 50, "high": 51, "low": 49, "close": 50}
+
+
+def settle_through(book, now):
+    """Mark every completed session before now, with no limit touch."""
+    closed = settle.last_closed_session(now)
+    marked = settle.last_marked(book)
+    if closed is None or (marked is not None and marked >= closed):
+        return book
+    start = settle.next_nyse_session(marked) if marked is not None else closed
+    day = start
+    while day is not None and day <= closed:
+        book, applied = settle.settle_book(
+            book, {"ZD": {day.isoformat(): QUIET}}, at(day.isoformat() + "T16:30:00-05:00")
+        )
+        if applied != [day.isoformat()]:
+            raise AssertionError("could not settle " + day.isoformat())
+        day = settle.next_nyse_session(day)
+    return book
 
 
 def at(text):
@@ -82,13 +101,13 @@ def load_scan():
 
 class CancelWorkingOrderTest(unittest.TestCase):
     def test_cancel_working_keeps_both_records_and_latest_is_canceled(self):
-        original = book()
+        original = settle_through(book(), NOW)
         record = settle.cancel_working_order(original, ORDER_ID, "Director cancel", now=NOW)
         self.assertEqual(original["workingOrders"][0]["status"], "working")
         self.assertEqual(len(original["workingOrders"]), 2)
         latest = settle.latest_orders(original)[0]
         self.assertEqual(latest["status"], "canceled")
-        self.assertEqual(latest["canceledAt"], "2026-11-11T12:00:00-05:00")
+        self.assertEqual(latest["canceledAt"], "2026-11-11T09:29:00-05:00")
         self.assertEqual(latest["cancelReason"], "Director cancel")
         self.assertEqual(latest["cancelSession"], "2026-11-11")
         self.assertEqual(record["status"], "canceled")
@@ -114,7 +133,7 @@ class CancelWorkingOrderTest(unittest.TestCase):
             settle.cancel_working_order(expired, ORDER_ID, "too late", now=NOW)
         self.assertEqual(settle.latest_orders(expired)[0]["status"], "expired")
 
-        canceled = book()
+        canceled = settle_through(book(), NOW)
         settle.cancel_working_order(canceled, ORDER_ID, "first", now=NOW)
         with self.assertRaises(settle.CancelError):
             settle.cancel_working_order(canceled, ORDER_ID, "second", now=NOW)
@@ -124,14 +143,14 @@ class CancelWorkingOrderTest(unittest.TestCase):
         )
 
     def test_unknown_id_is_refused(self):
-        original = book()
+        original = settle_through(book(), NOW)
         with self.assertRaises(settle.CancelError):
             settle.cancel_working_order(original, "missing-id", "no such order", now=NOW)
         self.assertEqual(len(original["workingOrders"]), 1)
         self.assertEqual(original["workingOrders"][0]["status"], "working")
 
     def test_canceled_order_does_not_fill_when_the_limit_is_touched(self):
-        canceled = book()
+        canceled = settle_through(book(), NOW)
         settle.cancel_working_order(canceled, ORDER_ID, "pulled", now=NOW)
         settled, applied = settle.settle_book(
             canceled, {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
@@ -146,7 +165,7 @@ class CancelWorkingOrderTest(unittest.TestCase):
         )
 
     def test_reserved_cash_is_released(self):
-        canceled = book()
+        canceled = settle_through(book(), NOW)
         settle.cancel_working_order(canceled, ORDER_ID, "pulled", now=NOW)
         self.assertEqual(canceled["balances"]["cash"], 1000)
         self.assertEqual(canceled["balances"]["cashReserved"], 0)
@@ -156,13 +175,13 @@ class CancelWorkingOrderTest(unittest.TestCase):
 
     def test_screener_count_drops(self):
         scan = load_scan()
-        live = book()
+        live = settle_through(book(), NOW)
         self.assertEqual(len(scan.swing_working_orders(live)), 1)
         settle.cancel_working_order(live, ORDER_ID, "pulled", now=NOW)
         self.assertEqual(len(scan.swing_working_orders(live)), 0)
 
     def test_replay_is_idempotent_with_no_duplicate_cancel_records(self):
-        canceled = book()
+        canceled = settle_through(book(), NOW)
         settle.cancel_working_order(canceled, ORDER_ID, "pulled", now=NOW)
         settled, _applied = settle.settle_book(
             canceled, {"ZD": {"2026-11-11": TOUCH}}, at("2026-11-11T16:30:00-05:00")
@@ -186,7 +205,7 @@ class CancelWorkingOrderTest(unittest.TestCase):
     def test_dry_run_writes_nothing(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "ledger.json"
-            path.write_text(json.dumps(book(), indent=2) + "\n", encoding="utf-8")
+            path.write_text(json.dumps(settle_through(book(), NOW), indent=2) + "\n", encoding="utf-8")
             before = path.read_text(encoding="utf-8")
             result = subprocess.run(
                 [
@@ -199,7 +218,7 @@ class CancelWorkingOrderTest(unittest.TestCase):
                     "--ledger",
                     str(path),
                     "--now",
-                    "2026-11-11T12:00:00-05:00",
+                    "2026-11-11T09:29:00-05:00",
                 ],
                 check=False,
                 capture_output=True,
@@ -227,7 +246,7 @@ class CancelWorkingOrderTest(unittest.TestCase):
         settle.cancel_working_order(
             forced, ORDER_ID, "late", now=cancel_at, require_settled=False
         )
-        self.assertEqual(settle.latest_orders(forced)[0]["cancelSession"], "2026-11-13")
+        self.assertEqual(settle.latest_orders(forced)[0]["cancelSession"], "2026-11-16")
         caught, applied = settle.settle_book(
             forced,
             {"ZD": {"2026-11-12": TOUCH, "2026-11-13": quiet}},
@@ -258,7 +277,7 @@ class CancelWorkingOrderTest(unittest.TestCase):
             book(), {"ZD": {"2026-11-11": quiet}}, at("2026-11-11T16:30:00-05:00")
         )
         self.assertEqual(applied, ["2026-11-11"])
-        cancel_at = datetime.fromisoformat("2026-11-12T12:00:00-05:00")
+        cancel_at = datetime.fromisoformat("2026-11-12T09:29:00-05:00")
         record = settle.cancel_working_order(settled, ORDER_ID, "same day", now=cancel_at)
         self.assertEqual(record["cancelSession"], "2026-11-12")
         after, applied = settle.settle_book(
@@ -268,6 +287,78 @@ class CancelWorkingOrderTest(unittest.TestCase):
         self.assertEqual(settle.latest_orders(after)[0]["status"], "canceled")
         self.assertEqual(after["openPositions"], [])
         self.assertNotIn("fill", [event["type"] for event in after["events"]])
+
+    def test_cancel_at_1629_still_fills_the_touched_session(self):
+        settled, applied = settle.settle_book(
+            book(), {"ZD": {"2026-11-11": QUIET}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        cancel_at = datetime.fromisoformat("2026-11-12T16:29:00-05:00")
+        record = settle.cancel_working_order(settled, ORDER_ID, "after the touch", now=cancel_at)
+        self.assertEqual(record["cancelSession"], "2026-11-13")
+        after, applied = settle.settle_book(
+            settled, {"ZD": {"2026-11-12": TOUCH}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(after["openPositions"][0]["filledOn"], "2026-11-12")
+        self.assertEqual(settle.latest_orders(after)[0]["status"], "filled")
+
+    def test_cancel_at_1559_still_fills_a_morning_touch(self):
+        settled, applied = settle.settle_book(
+            book(), {"ZD": {"2026-11-11": QUIET}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        cancel_at = datetime.fromisoformat("2026-11-12T15:59:00-05:00")
+        record = settle.cancel_working_order(settled, ORDER_ID, "afternoon", now=cancel_at)
+        self.assertEqual(record["cancelSession"], "2026-11-13")
+        after, applied = settle.settle_book(
+            settled, {"ZD": {"2026-11-12": TOUCH}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(after["openPositions"][0]["filledOn"], "2026-11-12")
+        self.assertEqual(after["openPositions"][0]["entryPrice"], 46.65)
+
+    def test_preopen_cancel_applies_the_same_day_and_does_not_fill(self):
+        settled, applied = settle.settle_book(
+            book(), {"ZD": {"2026-11-11": QUIET}}, at("2026-11-11T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        cancel_at = datetime.fromisoformat("2026-11-12T09:29:00-05:00")
+        record = settle.cancel_working_order(settled, ORDER_ID, "pre-open", now=cancel_at)
+        self.assertEqual(record["cancelSession"], "2026-11-12")
+        after, applied = settle.settle_book(
+            settled, {"ZD": {"2026-11-12": TOUCH}}, at("2026-11-12T16:30:00-05:00")
+        )
+        self.assertEqual(applied, ["2026-11-12"])
+        self.assertEqual(settle.latest_orders(after)[0]["status"], "canceled")
+        self.assertEqual(after["openPositions"], [])
+        self.assertNotIn("fill", [event["type"] for event in after["events"]])
+
+    def test_early_close_cancel_after_the_open_rolls_to_the_next_session(self):
+        self.assertIn(settle.date(2026, 11, 27), settle.nyse_early_closes(2026))
+        settled = book()
+        for day in ("2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17",
+                    "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24",
+                    "2026-11-25"):
+            settled, applied = settle.settle_book(
+                settled, {"ZD": {day: QUIET}}, at(day + "T16:30:00-05:00")
+            )
+            self.assertEqual(applied, [day])
+        # The fill window is 5 sessions from 11-11, so this book would expire
+        # before 11-27. Use a fresh eligible session and settle the prior day.
+        live = book()
+        live["workingOrders"][0]["firstEligibleSession"] = "2026-11-27"
+        live["events"][0]["session"] = "2026-11-25"
+        live["events"][0]["at"] = "2026-11-25T16:05:00-05:00"
+        live, applied = settle.settle_book(
+            live, {"ZD": {"2026-11-25": QUIET}}, at("2026-11-25T16:30:00-05:00")
+        )
+        # 11-25 is already the mark, and 11-26 is Thanksgiving, so the book is
+        # settled through the last completed session before 11-27 10:00.
+        cancel_at = datetime.fromisoformat("2026-11-27T10:00:00-05:00")
+        record = settle.cancel_working_order(live, ORDER_ID, "early close", now=cancel_at)
+        self.assertEqual(record["cancelSession"], "2026-11-30")
+        self.assertNotEqual(record["cancelSession"], "2026-11-27")
 
     def test_negative_cash_guard_and_expiry_are_unchanged(self):
         poor = book()
