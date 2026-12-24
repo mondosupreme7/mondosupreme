@@ -135,7 +135,11 @@ Marks and accounting
     shares that fit (costTrimmedFromShares records the order's share count);
     cash never goes negative. The closed trade keeps grossPnlUsd, costUsd and
     a net realizedPnlUsd. A session before costEffectiveFrom pays no cost, so a
-    replay of an older session matches the recorded ledger.
+    replay of an older session matches the recorded ledger. The cash check
+    still runs on that earlier session: an order is fundable when cash covers
+    the notional. After the cost start date, cash must cover notional plus
+    cost. An unfundable touch does not fill. Settlement refuses to write a
+    negative cash balance.
     Events, the original order records, and closed trades are append-only.
     Balances are the current snapshot. An open position's mark is current
     state; each session's mark event is the history. A closed position leaves
@@ -285,13 +289,25 @@ def leg_cost_cents(notional_cents, rate):
 
 
 def fit_shares_to_cash(shares, price_cents, rate, cash_cents):
-    """Most shares up to `shares` whose notional plus fill cost fits in cash. Costs cannot make cash negative."""
+    """Most shares up to `shares` whose notional plus fill cost fits in cash.
+
+    The cash check always runs. Before the cost start date the rate is 0, so
+    the order is fundable when cash covers the notional. After that date,
+    cash must cover notional plus cost. Costs cannot make cash negative.
+    """
     count = int(shares) if Decimal(shares) == Decimal(shares).to_integral_value() else shares
-    if not rate or not isinstance(count, int):
-        return count
+    if not isinstance(count, int):
+        needed = cash_for(count, price_cents) + leg_cost_cents(cash_for(count, price_cents), rate)
+        return count if needed <= cash_cents else 0
     while count > 0 and cash_for(count, price_cents) + leg_cost_cents(cash_for(count, price_cents), rate) > cash_cents:
         count -= 1
     return count
+
+
+def require_non_negative_cash(cash_cents):
+    """Refuse a settlement write that would persist negative cash."""
+    if int(cash_cents) < 0:
+        raise SettlementError("settlement refused to write negative cash")
 
 
 def fmt_money(cents):
@@ -1384,6 +1400,7 @@ def market_cents(book):
 
 
 def write_balances(book, cash, stamp, day, write_mark=True):
+    require_non_negative_cash(cash)
     balances = book.setdefault("balances", {})
     reserved = reserved_cents(book)
     market = market_cents(book)
@@ -1467,20 +1484,19 @@ def apply_session(book, day, bars):
             price = min(bar["open"], limit)
             rate = cost_rate(book, day)
             fill_order = order
-            if rate:
-                fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
-                if fits < 1:
-                    # Touch with no fill. Still run the expiry check for this
-                    # session, the same way an untouched limit does. An order
-                    # past its fill window expires; otherwise it stays working.
-                    # Mark the record settled either way so a later session is
-                    # not blocked, matching #408's per-record settlement.
-                    if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
-                        apply_expiry(book, order, day, stamp, window)
-                    mark_record_settled_session(book, order_key, day)
-                    continue
-                if fits != share_count(order):
-                    fill_order = dict(order, shares=fits, costTrimmedFromShares=share_count(order))
+            fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
+            if fits < 1:
+                # Touch with no fill. Still run the expiry check for this
+                # session, the same way an untouched limit does. An order
+                # past its fill window expires; otherwise it stays working.
+                # Mark the record settled either way so a later session is
+                # not blocked, matching #408's per-record settlement.
+                if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
+                    apply_expiry(book, order, day, stamp, window)
+                mark_record_settled_session(book, order_key, day)
+                continue
+            if fits != share_count(order):
+                fill_order = dict(order, shares=fits, costTrimmedFromShares=share_count(order))
             equity_before = cash + market_cents(book)
             prior_fills = sum(
                 1 for event in book.get("events") or []
@@ -1488,6 +1504,7 @@ def apply_session(book, day, bars):
             )
             spent, position = apply_fill(book, fill_order, bar, day, stamp, price, rate)
             cash -= spent + leg_cost_cents(spent, rate)
+            require_non_negative_cash(cash)
             if prior_fills == 0:
                 maybe_start_stretch(book, day, stamp, equity_before)
             if equity_before > 0:
@@ -1521,6 +1538,7 @@ def apply_session(book, day, bars):
             mark_record_settled_session(book, position_key, day)
             continue
         cash = record_exit(book, position, day, stamp, reason, price, bar, from_above, cash)
+        require_non_negative_cash(cash)
         mark_record_settled_session(book, position_key, day)
     complete = session_records_complete(book, day)
     write_balances(book, cash, stamp, day, write_mark=complete)
@@ -1949,6 +1967,9 @@ def settle_path(path, now, fetch=None):
                 "Yahoo Finance daily chart with Alpaca SIP fallback, regular session"
             )
     _log_settlement_decisions(book, updated, bars, applied, now)
+    cash_written = (updated.get("balances") or {}).get("cash")
+    if cash_written is not None:
+        require_non_negative_cash(to_cents(cash_written))
     if not applied:
         text = dumps(updated)
         if text != original:

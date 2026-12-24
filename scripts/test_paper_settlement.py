@@ -1809,6 +1809,146 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
         self.assertEqual(len(expiry), 1)
 
 
+class PreCostCashCheckTest(unittest.TestCase):
+    DATES = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]
+    TOUCH = bar(48.20, 49.00, 46.10, 47.55)
+
+    def book_before_cost_start(self, cash=1000):
+        book = load_book()
+        book["rules"]["costEffectiveFrom"] = "2026-12-14"
+        book["balances"]["cash"] = cash
+        return book
+
+    def touch_bars(self, days):
+        return {"ZD": {day: self.TOUCH for day in days}}
+
+    def latest(self, book):
+        return book["workingOrders"][-1]
+
+    def test_ten_dollar_book_before_cost_start_cannot_fill_the_zd_order(self):
+        updated, applied = settle.settle_book(
+            self.book_before_cost_start(cash=10),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        latest = self.latest(updated)
+        self.assertTrue(settle.is_working(latest))
+        self.assertEqual(latest["status"], "working")
+        self.assertNotIn("fillPrice", latest)
+        self.assertNotIn("fill", types(updated))
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        self.assertGreaterEqual(updated["balances"]["cash"], 0)
+
+    def test_exactly_fundable_order_before_cost_start_fills_with_zero_cost(self):
+        updated, applied = settle.settle_book(
+            self.book_before_cost_start(cash=233.25),
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "filled")
+        self.assertEqual(latest["fillPrice"], 46.65)
+        self.assertNotIn("entryCostUsd", latest)
+        self.assertNotIn("entryCostUsd", updated["openPositions"][0])
+        self.assertEqual(updated["openPositions"][0]["shares"], 5)
+        self.assertEqual(updated["balances"]["cash"], 0)
+
+    def test_after_cost_start_unfundable_and_fundable_behavior_is_unchanged(self):
+        poor = load_book()
+        poor["rules"]["costEffectiveFrom"] = "2026-11-01"
+        poor["rules"]["slippagePerSidePct"] = 0.05
+        poor["balances"]["cash"] = 10
+        held, applied = settle.settle_book(
+            poor,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertTrue(settle.is_working(self.latest(held)))
+        self.assertEqual(held["balances"]["cash"], 10)
+        self.assertEqual(held["openPositions"], [])
+
+        rich = load_book()
+        rich["rules"]["costEffectiveFrom"] = "2026-11-01"
+        rich["rules"]["slippagePerSidePct"] = 0.05
+        filled, applied = settle.settle_book(
+            rich,
+            {"ZD": {"2026-11-11": self.TOUCH}},
+            at("2026-11-11T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-11-11"])
+        self.assertEqual(self.latest(filled)["status"], "filled")
+        self.assertEqual(self.latest(filled)["fillPrice"], 46.65)
+        self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.12)
+        self.assertEqual(filled["balances"]["cash"], round(1000 - 233.25 - 0.12, 2))
+
+    def test_unfundable_order_before_cost_start_still_expires_on_schedule(self):
+        updated, applied = settle.settle_book(
+            self.book_before_cost_start(cash=10),
+            self.touch_bars(self.DATES),
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        latest = self.latest(updated)
+        self.assertEqual(latest["status"], "expired")
+        self.assertEqual(latest["expiredOn"], "2026-11-17")
+        self.assertNotIn("fillPrice", latest)
+        self.assertEqual(updated["openPositions"], [])
+        self.assertEqual(updated["balances"]["cash"], 10)
+        expiry = [event for event in updated["events"] if event["type"] == "expiry"]
+        self.assertEqual([event["session"] for event in expiry], ["2026-11-17"])
+
+    def test_replaying_pre_cost_unfundable_session_is_idempotent(self):
+        bars = self.touch_bars(self.DATES)
+        done, applied = settle.settle_book(
+            self.book_before_cost_start(cash=10),
+            bars,
+            at("2026-11-17T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, self.DATES)
+        self.assertEqual(self.latest(done)["status"], "expired")
+        again, replayed = settle.settle_book(done, bars, at("2026-11-17T17:30:00-05:00"))
+        self.assertEqual(replayed, [])
+        self.assertEqual(again["events"], done["events"])
+        self.assertEqual(again["workingOrders"], done["workingOrders"])
+        self.assertEqual(again["balances"]["cash"], 10)
+        expiry = [event for event in again["events"] if event["type"] == "expiry"]
+        self.assertEqual(len(expiry), 1)
+
+    def test_negative_cash_guard_trips_and_does_not_persist(self):
+        book = self.book_before_cost_start(cash=10)
+        with self.assertRaises(settle.SettlementError) as raised:
+            settle.write_balances(book, -22325, "2026-11-11T16:05:00-05:00", date(2026, 11, 11))
+        self.assertIn("negative cash", str(raised.exception))
+
+        original_fit = settle.fit_shares_to_cash
+
+        def skip_cash_check(shares, price_cents, rate, cash_cents):
+            return int(shares)
+
+        settle.fit_shares_to_cash = skip_cash_check
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "ledger.json"
+                path.write_text(settle.dumps(book), encoding="utf-8")
+                before = path.read_text(encoding="utf-8")
+
+                def bars(_symbols):
+                    return {"ZD": {"2026-11-11": self.TOUCH}}
+
+                with self.assertRaises(settle.SettlementError) as path_raised:
+                    settle.settle_path(path, at("2026-11-11T16:30:00-05:00"), fetch=bars)
+                self.assertIn("negative cash", str(path_raised.exception))
+                self.assertEqual(path.read_text(encoding="utf-8"), before)
+                written = json.loads(before)
+                self.assertEqual(written["balances"]["cash"], 10)
+        finally:
+            settle.fit_shares_to_cash = original_fit
+
+
 class SettledRecordPruneTest(unittest.TestCase):
     def book_with_marks(self, sessions):
         book = {"events": [], "settledRecordSessions": {"position:p1": list(sessions)}}
