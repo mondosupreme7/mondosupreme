@@ -91,7 +91,7 @@ def step(now=None):
         bars[s] = [x for x in D.session_bars(b, today) if x["t"] + 60 <= now.timestamp()]
         try:
             _, daily_bars = D.chart(s, "1d", "6mo")
-            daily[s] = daily_bars or []
+            daily[s] = G.completed_daily_bars(daily_bars or [], now)
         except Exception:
             daily[s] = []
     if not bars:

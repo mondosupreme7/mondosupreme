@@ -452,6 +452,65 @@ def wilder_atr(bars, length=14):
     return atr
 
 
+def _bar_session_date(bar):
+    stamp = _bar_time(bar)
+    if stamp is not None:
+        return stamp.astimezone(EASTERN).date()
+    if isinstance(bar, dict):
+        raw = bar.get("barDate") or bar.get("date")
+        if raw:
+            try:
+                return datetime.fromisoformat(str(raw)[:10]).date()
+            except ValueError:
+                return None
+    return None
+
+
+def session_close_reached(day, now=None):
+    """True when that NYSE session's cash close has already printed."""
+    moment = now or datetime.now(EASTERN)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=EASTERN)
+    moment = moment.astimezone(EASTERN)
+    if moment.date() > day:
+        return True
+    if moment.date() < day:
+        return False
+    close_minutes = 16 * 60
+    try:
+        import paper_settlement as settle
+
+        if day in settle.nyse_early_closes(day.year):
+            close_minutes = 13 * 60
+    except Exception:
+        pass
+    return (moment.hour * 60 + moment.minute) >= close_minutes
+
+
+def completed_daily_bars(bars, now=None):
+    """Drop a bar dated the current session until that session has closed.
+
+    Daily and weekly trend, ATR, and earnings returns must not read today's
+    partial bar.
+    """
+    moment = now or datetime.now(EASTERN)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=EASTERN)
+    moment = moment.astimezone(EASTERN)
+    kept = []
+    for bar in bars or []:
+        day = _bar_session_date(bar)
+        if day is None:
+            kept.append(bar)
+            continue
+        if day > moment.date():
+            continue
+        if day == moment.date() and not session_close_reached(day, moment):
+            continue
+        kept.append(bar)
+    return kept
+
+
 def weekly_closes(bars):
     """Last daily close of each ISO week, oldest first. Needs dated bars."""
     weeks = []
