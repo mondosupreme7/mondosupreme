@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime, timedelta
 from io import StringIO
@@ -756,6 +757,169 @@ class DailyBarFillTest(unittest.TestCase):
         self.assertIn("alpaca-sip timeout bars=0 latest=none", buf.getvalue())
         with self.assertRaises(freshness.FreshnessError):
             freshness.gate_daily_bars(filled, NOW, label="NNI")
+
+    def test_prefetch_across_session_roll_refetches_new_session_bar(self):
+        import alpaca_data
+
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+        before_roll = datetime(2026, 12, 24, 13, 0, tzinfo=EASTERN)
+        after_roll = datetime(2026, 12, 24, 13, 15, tzinfo=EASTERN)
+        self.assertEqual(freshness.expected_stock_session(before_roll).isoformat(), "2026-12-23")
+        self.assertEqual(freshness.expected_stock_session(after_roll).isoformat(), "2026-12-24")
+        calls = []
+
+        class Response:
+            def __init__(self, body):
+                self.body = body
+
+            def read(self):
+                return self.body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        class Opener:
+            def open(self, request, timeout=30):
+                calls.append(request.full_url)
+                if len(calls) == 1:
+                    stamp = "2026-12-23T05:00:00Z"
+                    close = 10.5
+                else:
+                    stamp = "2026-12-24T05:00:00Z"
+                    close = 12.75
+                body = {
+                    "bars": {
+                        "NNI": [{
+                            "t": stamp,
+                            "o": close - 0.5,
+                            "h": close + 0.5,
+                            "l": close - 1,
+                            "c": close,
+                            "v": 100000,
+                        }]
+                    }
+                }
+                return Response(json.dumps(body).encode())
+
+        yahoo_before = self.yahoo_through_dec_21() + [daily(datetime(2026, 12, 22).date(), close=103)]
+        yahoo_after = yahoo_before + [daily(datetime(2026, 12, 23).date(), close=104)]
+        try:
+            fill.prefetch_sip_daily(
+                ["NNI"], before_roll, budget_seconds=5, opener=Opener(), pause=lambda _seconds: None
+            )
+            buf = StringIO()
+            with redirect_stdout(buf):
+                first = fill.fill_missing_daily_bars(
+                    "NNI",
+                    yahoo_before,
+                    before_roll,
+                    yahoo_minute_fetch=lambda _symbol: (_ for _ in ()).throw(
+                        AssertionError("Yahoo 1m should not run after the first SIP prefetch")
+                    ),
+                )
+                fill.prefetch_sip_daily(
+                    ["NNI"], after_roll, budget_seconds=5, opener=Opener(), pause=lambda _seconds: None
+                )
+                second = fill.fill_missing_daily_bars(
+                    "NNI",
+                    yahoo_after,
+                    after_roll,
+                    yahoo_minute_fetch=lambda _symbol: (_ for _ in ()).throw(
+                        AssertionError("Yahoo 1m should not run after the session-roll SIP prefetch")
+                    ),
+                )
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(fill.last_session_day(first).isoformat(), "2026-12-23")
+        self.assertEqual(first[-1]["close"], 10.5)
+        self.assertEqual(fill.last_session_day(second).isoformat(), "2026-12-24")
+        self.assertEqual(second[-1]["close"], 12.75)
+        self.assertNotEqual(second[-1]["close"], first[-1]["close"])
+        freshness.gate_daily_bars(first, before_roll, label="NNI")
+        freshness.gate_daily_bars(second, after_roll, label="NNI")
+
+    def test_slow_sip_response_stays_inside_budget_and_reports_stale(self):
+        import alpaca_data
+
+        saved = {
+            name: os.environ.get(name)
+            for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY")
+        }
+        os.environ["ALPACA_API_KEY_ID"] = "TESTALPACAKEY000111222"
+        os.environ["ALPACA_API_SECRET_KEY"] = "TESTALPACASECRET333444555"
+        alpaca_data.reset()
+        budget = 0.4
+        tolerance = 0.35
+        seen_timeouts = []
+
+        class SlowOpener:
+            def open(self, request, timeout=30):
+                seen_timeouts.append(timeout)
+                # Honor the capped timeout, but never hang CI if a regression
+                # leaves the default 30s timeout in place.
+                time.sleep(min(float(timeout), 2.0))
+                raise TimeoutError("slow sip")
+
+        started = time.monotonic()
+        try:
+            fill.prefetch_sip_daily(
+                ["NNI", "IBCP"],
+                NOW,
+                budget_seconds=budget,
+                opener=SlowOpener(),
+                pause=lambda _seconds: None,
+            )
+            elapsed = time.monotonic() - started
+            buf = StringIO()
+            with redirect_stdout(buf):
+                nni = fill.fill_missing_daily_bars(
+                    "NNI",
+                    self.yahoo_through_dec_21(),
+                    NOW,
+                    yahoo_minute_fetch=lambda _symbol: [],
+                )
+                ibcp = fill.fill_missing_daily_bars(
+                    "IBCP",
+                    self.yahoo_through_dec_21(),
+                    NOW,
+                    yahoo_minute_fetch=lambda _symbol: [],
+                )
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            alpaca_data.reset()
+        self.assertTrue(seen_timeouts)
+        self.assertLessEqual(seen_timeouts[0], budget + 0.05)
+        self.assertLessEqual(elapsed, budget + tolerance)
+        self.assertEqual(fill.last_session_day(nni).isoformat(), "2026-12-21")
+        self.assertEqual(fill.last_session_day(ibcp).isoformat(), "2026-12-21")
+        line = buf.getvalue()
+        self.assertIn("alpaca-sip timeout bars=0 latest=none", line)
+        self.assertIn("daily bar 2026-12-22 NNI unfilled:", line)
+        self.assertIn("daily bar 2026-12-22 IBCP unfilled:", line)
+        self.assertNotIn("TESTALPACAKEY", line)
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_daily_bars(nni, NOW, label="NNI")
+        with self.assertRaises(freshness.FreshnessError):
+            freshness.gate_daily_bars(ibcp, NOW, label="IBCP")
 
 
 if __name__ == "__main__":

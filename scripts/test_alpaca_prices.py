@@ -1405,6 +1405,50 @@ class SipDailyBatchTest(Isolated):
         self.assertNotIn(KEY, errors["UHAL-B"])
         self.assertNotIn(SECRET, errors["UHAL-B"])
 
+    def test_deadline_caps_request_timeout_and_skips_retry_when_spent(self):
+        import time
+
+        self.use_keys()
+        seen = []
+
+        def handler(request, _count):
+            seen.append(True)
+            time.sleep(0.25)
+            raise TimeoutError("slow")
+
+        opener = Opener(handler)
+        # Opener.open ignores timeout in this helper, so wrap it.
+        original_open = opener.open
+
+        def open_with_timeout(request, timeout=30):
+            opener.timeouts = getattr(opener, "timeouts", [])
+            opener.timeouts.append(timeout)
+            return original_open(request, timeout)
+
+        opener.open = open_with_timeout
+        deadline = time.monotonic() + 0.2
+        started = time.monotonic()
+        errors = {}
+        found = alpaca_data.sip_daily_bars_multi(
+            ["NNI"],
+            datetime(2026, 12, 22, tzinfo=timezone.utc),
+            datetime(2026, 12, 24, tzinfo=timezone.utc),
+            opener=opener,
+            pause=lambda _seconds: None,
+            rng=MidRng(),
+            deadline=deadline,
+            errors=errors,
+        )
+        elapsed = time.monotonic() - started
+        self.assertEqual(found, {})
+        self.assertTrue(opener.timeouts)
+        self.assertLessEqual(opener.timeouts[0], 0.25)
+        self.assertEqual(len(opener.urls), 1)
+        self.assertLess(elapsed, 0.7)
+        self.assertIn("NNI", errors)
+        self.assertNotIn(KEY, errors["NNI"])
+        self.assertNotIn(SECRET, errors["NNI"])
+
 
 class WorkflowTest(Isolated):
     def test_crons_are_unchanged_and_secrets_are_on_the_fetch_step_only(self):

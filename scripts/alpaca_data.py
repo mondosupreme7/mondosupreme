@@ -35,6 +35,7 @@ DATA_BASE = "https://data.alpaca.markets"
 STOCK_BARS = "/v2/stocks/bars"
 CRYPTO_BARS = "/v1beta3/crypto/us/bars"
 ATTEMPTS = 3
+REQUEST_TIMEOUT = 30
 CHUNK = 40
 # SIP daily fill only needs a few sessions, so a larger chunk keeps a
 # ~5,000-name scan inside the time budget. IEX history stays on CHUNK.
@@ -486,16 +487,43 @@ def _crypto_query(pairs, start, end):
     ]
 
 
-def _pace(pause):
+def _remaining(deadline):
+    if deadline is None:
+        return None
+    return deadline - time.monotonic()
+
+
+def _budget_spent(deadline):
+    remaining = _remaining(deadline)
+    return remaining is not None and remaining <= 0
+
+
+def _request_timeout(deadline, timeout=REQUEST_TIMEOUT):
+    remaining = _remaining(deadline)
+    if remaining is None:
+        return timeout
+    if remaining <= 0:
+        raise TimeoutError("timeout")
+    return min(float(timeout), remaining)
+
+
+def _pace(pause, deadline=None):
     global _next_at
     with _lock:
         now = time.monotonic()
         wait = _next_at - now
         if wait < 0:
             wait = 0.0
+        remaining = None if deadline is None else deadline - now
+        if remaining is not None and remaining <= 0:
+            raise TimeoutError("timeout")
+        if remaining is not None and wait >= remaining:
+            raise TimeoutError("timeout")
         _next_at = max(now, _next_at) + MIN_GAP
     if wait > 0:
         pause(wait)
+    if _budget_spent(deadline):
+        raise TimeoutError("timeout")
 
 
 def _close(error):
@@ -523,10 +551,13 @@ def _retry_headers(error):
     return safe
 
 
-def _read(url, opener, pause):
+def _read(url, opener, pause, deadline=None):
     """GET one data URL. The error that escapes has no headers and no key."""
+    if _budget_spent(deadline):
+        raise TimeoutError("timeout")
     if pause is time.sleep:
-        _pace(pause)
+        _pace(pause, deadline=deadline)
+    timeout = _request_timeout(deadline)
     key, secret = _credentials()
     request = urllib.request.Request(
         url,
@@ -538,7 +569,7 @@ def _read(url, opener, pause):
         method="GET",
     )
     try:
-        with opener.open(request, timeout=30) as response:
+        with opener.open(request, timeout=timeout) as response:
             return response.read()
     except urllib.error.HTTPError as error:
         code = int(getattr(error, "code", 0) or 0)
@@ -549,8 +580,56 @@ def _read(url, opener, pause):
         raise urllib.error.URLError("request failed") from None
 
 
-def _request(url, opener, pause, rng):
+def _retry_wait(attempt, error, rng):
     import update_crypto as crypto
+
+    retry_after = None
+    if isinstance(error, urllib.error.HTTPError):
+        retry_after = crypto.retry_after_seconds(error)
+    return crypto.backoff_seconds(attempt, retry_after, rng)
+
+
+def _request_with_deadline(url, opener, pause, rng, deadline):
+    """Retry a SIP read without crossing `deadline`.
+
+    Each attempt's timeout and the wait before the next try are capped at the
+    remaining budget. A retry is not started once the budget is spent.
+    """
+    import update_crypto as crypto
+
+    last_label = "timeout"
+    for attempt in range(ATTEMPTS):
+        if _budget_spent(deadline):
+            raise AlpacaError("timeout")
+        try:
+            return _read(url, opener, pause, deadline=deadline)
+        except urllib.error.HTTPError as error:
+            _close(error)
+            if error.code not in crypto.RETRYABLE_HTTP:
+                raise AlpacaError("quote source failed (HTTP " + str(error.code) + ")") from None
+            last_label = "429" if error.code == 429 else "HTTP " + str(error.code)
+            if attempt + 1 >= ATTEMPTS:
+                raise AlpacaError(last_label + " after " + str(attempt + 1) + " tries") from None
+            wait = _retry_wait(attempt, error, rng)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            last_label = "timeout"
+            if attempt + 1 >= ATTEMPTS:
+                raise AlpacaError("timeout after " + str(attempt + 1) + " tries") from None
+            wait = _retry_wait(attempt, None, rng)
+        remaining = _remaining(deadline)
+        if remaining is None or remaining <= 0:
+            raise AlpacaError("timeout")
+        pause(min(float(wait), remaining))
+        if _budget_spent(deadline):
+            raise AlpacaError("timeout")
+    raise AlpacaError(last_label)
+
+
+def _request(url, opener, pause, rng, deadline=None):
+    import update_crypto as crypto
+
+    if deadline is not None:
+        return _request_with_deadline(url, opener, pause, rng, deadline)
 
     def operation(_attempt):
         return _read(url, opener, pause)
@@ -638,7 +717,7 @@ def _pages(path, pairs, opener, pause, rng, deadline=None):
         if token:
             query.append(("page_token", token))
         url = DATA_BASE + path + "?" + _encode(query)
-        body = _request(url, opener, pause, rng)
+        body = _request(url, opener, pause, rng, deadline=deadline)
         try:
             payload = json.loads(body, parse_float=Decimal)
         except json.JSONDecodeError as error:
@@ -852,13 +931,15 @@ def sip_daily_bars_multi(
     errors=None,
     raise_on_error=False,
 ):
-    """Batched SIP daily bars. Stops starting new chunks after `deadline`.
+    """Batched SIP daily bars. `deadline` is a hard stop for the whole read.
 
-    Yahoo class shares such as UHAL-B and BRK-B are requested as UHAL.B and
-    BRK.B. Results stay keyed by the Yahoo symbol. A later timeout leaves the
-    rest unset so the caller can fail closed instead of waiting out the scan.
-    Chunk errors are recorded in `errors` when that dict is passed; a single
-    failed chunk does not drop bars already returned for earlier chunks.
+    Each request timeout and retry sleep is capped at the remaining budget,
+    and a retry is not started once that budget is spent. Yahoo class shares
+    such as UHAL-B and BRK-B are requested as UHAL.B and BRK.B. Results stay
+    keyed by the Yahoo symbol. A later timeout leaves the rest unset so the
+    caller can fail closed instead of waiting out the scan. Chunk errors are
+    recorded in `errors` when that dict is passed; a single failed chunk does
+    not drop bars already returned for earlier chunks.
     """
     symbols = _unique(symbols)
     if not symbols or not configured():
