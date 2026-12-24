@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Study A: time-series trend-following across 16 liquid futures, volatility-targeted.
 
-Rules are locked in PREREG.md (incl. Amendment 1). Nothing is computed unless a mode is requested:
+Rules are locked in PREREG.md (incl. Amendments 1 and 2). Nothing is computed unless a mode is requested:
 
   python study.py --check                 load data and print coverage only (no returns)
   python study.py --roll-qa               rebuild the dev roll log and compare with rolls_dev_log.csv
@@ -33,7 +33,7 @@ HOLDOUT_START = pd.Timestamp("2016-01-01")
 DEV = (pd.Timestamp("2001-01-01"), pd.Timestamp("2015-12-31"))
 TEST = (pd.Timestamp("2016-01-01"), pd.Timestamp("2026-11-30"))
 RECENT = (pd.Timestamp("2025-07-01"), pd.Timestamp("2026-11-30"))
-PREREG_SHA256 = "3d0bc3026bcdbbcd71532ffcbe877f5ed87ed67c955287ebaf45b54555387ac7"
+PREREG_SHA256 = "f8eb8608232e19b91d01e64517142c4c82abf74c59ae7fe385317c02f99f61ea"  # incl. Amendment 2
 
 UNIVERSE = ["ES=F", "NQ=F", "YM=F", "ZN=F", "ZB=F", "CL=F", "NG=F", "GC=F",
             "SI=F", "HG=F", "ZC=F", "ZS=F", "ZW=F", "6E=F", "6J=F", "6B=F"]
@@ -67,6 +67,10 @@ VOL_DAYS = 60
 ANN = 252.0
 RANDOM_SIGN_DRAWS = 1000
 RANDOM_SEED = 20261222
+RANDOM_SIGN_BAR_PCT = 95  # Amendment 2: beat the 95th percentile of the draws (median reported only)
+# Amendment 2: 60-day annualized vol floor (5%), applied before dividing in A5 scaling and in
+# section 6 position sizing. The 40/90-day neighbor windows and the 63-day A6 overlay are not floored.
+VOL_FLOOR_ANN = 0.05
 
 # PREREG section 8. Only A1 is judged against the pass bar; A2-A6 are reported, not promoted.
 VARIANTS = {
@@ -455,9 +459,10 @@ def signal_at(adj: pd.Series, dates: pd.DatetimeIndex, kind: str, lookbacks, sig
         with np.errstate(invalid="ignore", divide="ignore"):
             ret = np.where(past > 0, now / past - 1.0, np.nan)
         if kind == "volscaled":
-            # A5 (scaling not specified in the PREREG): 12-month return divided by the 60-day annualized
-            # volatility, clipped to [-1, 1].
+            # A5 (Amendment 2): 12-month return divided by the 60-day annualized volatility, clipped to
+            # [-1, 1]; the volatility is floored at VOL_FLOOR_ANN (5%) before dividing.
             sig = sigma_ann.reindex(dates).values
+            sig = np.where(np.isnan(sig), np.nan, np.maximum(sig, VOL_FLOOR_ANN))
             with np.errstate(invalid="ignore", divide="ignore"):
                 z = ret / np.where(sig > 0, sig * np.sqrt(lb / 12.0), np.nan)
             parts.append(np.clip(z, -1.0, 1.0))
@@ -671,6 +676,9 @@ def run_variant(panel: dict, spec: dict, span, costs: dict = COSTS, targets_over
     sig_adj = panel['adj'].ffill()
     ends = period_ends(cal, spec['freq'])
     sg_asof = sigma_ann(panel['rets'], vol_days).ffill()
+    if vol_days == VOL_DAYS:
+        # Amendment 2: floor the 60-day vol used for section 6 sizing (and A5) at 5% annualized.
+        sg_asof = sg_asof.clip(lower=VOL_FLOOR_ANN)
     if targets_override is None:
         S = pd.DataFrame({s: signal_at(sig_adj[s], ends, spec['signal'], spec['lookbacks'], sg_asof[s])
                           for s in panel['adj'].columns})
@@ -728,15 +736,21 @@ def run_random_sign(panel: dict, span, draws: int = RANDOM_SIGN_DRAWS, seed: int
         r = run_variant(panel, VARIANTS['A1'], span, costs={'base': COSTS['base']}, targets_override=S)
         sharpes.append(r['sharpe_base'])
     sh = np.array(sharpes, dtype=float)
-    return dict(draws=int(draws), median=float(np.nanmedian(sh)), p95=float(np.nanpercentile(sh, 95)),
+    return dict(draws=int(draws), median=float(np.nanmedian(sh)), p95=float(np.nanpercentile(sh, RANDOM_SIGN_BAR_PCT)),
                 _sharpes=sh)
 
 
+def beats_random_sign(primary_sharpe: float, rs: dict) -> bool:
+    """Amendment 2: the primary beats the random-sign control only if its net Sharpe is strictly above
+    the 95th percentile of the draws. The median is reported, not used as the bar."""
+    bar = rs['p95']
+    return bool(np.isfinite(primary_sharpe) and np.isfinite(bar) and primary_sharpe > bar)
+
+
 def amendment1_check(primary_by_window: dict, shifted_by_window: dict) -> dict:
-    """Amendment 1: FAIL if the sign of net Sharpe (and net mean excess return) flips in either shifted
-    run, in any window where the primary passes. Reading used here: in any scored window where the
-    primary's net Sharpe at the 0.10% floor is positive, a shifted run whose net Sharpe at 0.10% or whose
-    net mean excess return at 0.10% is not positive counts as a sign flip -> FAIL."""
+    """Amendment 1, as clarified by Amendment 2: FAIL if, in either the -1-day or the +1-day shifted run,
+    in any scored window where the primary passes, either the net Sharpe or the net mean excess return
+    is <= 0. Reading used here: scored at the 0.10% verdict floor; a non-finite value counts as a flip."""
     flips = []
     for wname, p in primary_by_window.items():
         if not (p['sharpe_stress'] > 0):
@@ -756,7 +770,7 @@ def run_study(mode: str, allow_test: bool, src: Path = SRC, draws: int = RANDOM_
     if mode == 'test' and not allow_test:
         raise HoldoutError('the test run needs --test')
     if not prereg_ok():
-        raise RuntimeError('PREREG.md hash does not match the locked Amendment 1 hash; refusing to run')
+        raise RuntimeError('PREREG.md hash does not match the locked Amendment 2 hash; refusing to run')
     data = load_market_data(allow_test, src)
     last = TEST[1] if allow_test else DEV[1]
     rolls = build_rolls(data, DEV[0], last, 'detect')
@@ -804,7 +818,7 @@ def run_study(mode: str, allow_test: bool, src: Path = SRC, draws: int = RANDOM_
                 '4_positive_at_0.10pct': a1['total_stress'] > 0,
                 '5_most_quarters_positive': a1['quarters_positive'] > a1['quarters'] / 2,
                 '7_beats_controls': (a1['sharpe_base'] > w['control_long_only']['sharpe_base']
-                                      and a1['sharpe_base'] > rs['median']
+                                      and beats_random_sign(a1['sharpe_base'], rs)
                                       and a1['sharpe_base'] > w['control_6040']['sharpe_base']),
                 '8_halves_positive': all(h > 0 for h in a1['halves_total']),
                 '8_neighbors_positive': all(w[k]['total_base'] > 0 for k in NEIGHBORS),

@@ -230,5 +230,102 @@ class TestBacktest(unittest.TestCase):
         self.assertLessEqual(r["lb95_day"], r["mean_daily_base"])
 
 
+class TestAmendment2(unittest.TestCase):
+    """Amendment 2 (Director-approved 2026-12-24 11:08 AM ET). Synthetic data only."""
+
+    def test_prereg_lock_refuses_old_or_edited_prereg(self):
+        import hashlib
+        import tempfile
+        self.assertTrue(study.prereg_ok())
+        self.assertEqual(study.PREREG_SHA256,
+                         hashlib.sha256((Path(study.__file__).parent / "PREREG.md").read_bytes()).hexdigest())
+        with tempfile.TemporaryDirectory() as d:
+            old = Path(d) / "PREREG.md"
+            cur = (Path(study.__file__).parent / "PREREG.md").read_bytes()
+            old.write_bytes(cur.split(b"\n## Amendment 2")[0])  # text before Amendment 2
+            self.assertFalse(study.prereg_ok(old))
+            old.write_bytes(cur + b"x")
+            self.assertFalse(study.prereg_ok(old))
+
+    def test_vol_floor_value(self):
+        self.assertEqual(study.VOL_FLOOR_ANN, 0.05)
+
+    def test_a5_signal_floors_60d_vol(self):
+        cal = pd.bdate_range("2005-01-03", periods=400)
+        adj = pd.Series(100.0 * np.exp(np.linspace(0, 0.02, len(cal))), index=cal)  # +2% over the path
+        dates = pd.DatetimeIndex([cal[-1]])
+        tiny = pd.Series(0.001, index=cal)
+        got = study.signal_at(adj, dates, "volscaled", (12,), tiny).iloc[0]
+        now = study._asof(adj, dates)[0]
+        past = study._asof(adj, dates - pd.DateOffset(months=12))[0]
+        ret = now / past - 1.0
+        self.assertAlmostEqual(got, float(np.clip(ret / 0.05, -1, 1)), places=12)
+        self.assertLess(abs(got), 1.0)  # unfloored, 0.001 vol would clip to 1
+        big = pd.Series(0.20, index=cal)
+        got_big = study.signal_at(adj, dates, "volscaled", (12,), big).iloc[0]
+        self.assertAlmostEqual(got_big, float(np.clip(ret / 0.20, -1, 1)), places=12)
+
+    def _capture_sizing_sigma(self, panel, spec):
+        seen = []
+        orig = study.position_weights
+
+        def spy(signals, sigma_ann, *a, **k):
+            seen.append(sigma_ann.copy())
+            return orig(signals, sigma_ann, *a, **k)
+        study.position_weights = spy
+        try:
+            study.run_variant(panel, spec, SPAN, costs={"base": 0.0}, ticks=False)
+        finally:
+            study.position_weights = orig
+        return seen[0]
+
+    def test_sizing_floors_60d_vol_only(self):
+        p = make_panel("rw", 11, vol_ann=0.01)  # 1%/yr vol: every 60-day estimate is far below 5%
+        raw60 = study.sigma_ann(p["rets"], 60).ffill()
+        self.assertLess(float(np.nanmax(raw60.values)), 0.05)
+        used = self._capture_sizing_sigma(p, study.VARIANTS["A1"])
+        self.assertTrue((used.fillna(0.05) >= 0.05 - 1e-15).all().all())
+        used5 = self._capture_sizing_sigma(p, study.VARIANTS["A5"])
+        self.assertTrue((used5.fillna(0.05) >= 0.05 - 1e-15).all().all())
+        # 40/90-day neighbor windows are not 60-day divisions: left unfloored
+        for k in ("A1_vol40", "A1_vol90"):
+            u = self._capture_sizing_sigma(p, study.NEIGHBORS[k])
+            self.assertLess(float(np.nanmax(u.values)), 0.05, k)
+
+    def test_sizing_floor_leaves_normal_vol_unchanged(self):
+        p = make_panel("rw", 12, vol_ann=0.20)
+        raw60 = study.sigma_ann(p["rets"], 60).ffill()
+        used = self._capture_sizing_sigma(p, study.VARIANTS["A1"])
+        ends = study.period_ends(p["cal"], "M")
+        exp = raw60.reindex(ends)
+        np.testing.assert_allclose(used.where(exp >= 0.05).values, exp.where(exp >= 0.05).values,
+                                   equal_nan=True)
+
+    def test_random_sign_bar_is_95th_percentile(self):
+        rs = dict(median=0.10, p95=0.60)
+        self.assertFalse(study.beats_random_sign(0.30, rs))  # beats median, not the 95th percentile
+        self.assertFalse(study.beats_random_sign(0.60, rs))  # equal is not strictly above
+        self.assertTrue(study.beats_random_sign(0.61, rs))
+        self.assertFalse(study.beats_random_sign(float("nan"), rs))
+        self.assertEqual(study.RANDOM_SIGN_BAR_PCT, 95)
+
+    def test_amendment1_flip_if_either_metric_nonpositive(self):
+        prim = {"dev": dict(sharpe_stress=0.5)}
+        ok = dict(sharpe_stress=0.3, mean_daily_stress=0.001)
+        cases = {
+            "sharpe_zero": dict(sharpe_stress=0.0, mean_daily_stress=0.001),
+            "mean_zero": dict(sharpe_stress=0.3, mean_daily_stress=0.0),
+            "sharpe_neg": dict(sharpe_stress=-0.1, mean_daily_stress=0.001),
+            "mean_neg": dict(sharpe_stress=0.3, mean_daily_stress=-0.001),
+        }
+        self.assertTrue(study.amendment1_check(prim, {"dev": {-1: ok, 1: ok}})["passes"])
+        for name, bad in cases.items():
+            for shift in (-1, 1):
+                shifted = {-1: ok, 1: ok, shift: bad}
+                res = study.amendment1_check(prim, {"dev": shifted})
+                self.assertFalse(res["passes"], (name, shift))
+                self.assertEqual(res["flips"], [("dev", shift)])
+
+
 if __name__ == "__main__":
     unittest.main()
