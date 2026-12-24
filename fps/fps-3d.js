@@ -532,19 +532,19 @@ export function start() {
       const z = ent.y + oz;
       const scale = 1.28;
       setFlat(shadowMesh, i, x, 0.02, z, 1.15, 1.15);
-      _p.set(x, yOff + (ent.kind === 'headcrab' ? 0.62 : 1.05), z);
-      _s.set(ent.kind === 'headcrab' ? 1.7 : 1.7, ent.kind === 'headcrab' ? 1.25 : 2.05, 1);
+      _p.set(x, yOff + (ent.kind === 'headcrab' ? 0.42 : 1.05), z);
+      _s.set(ent.kind === 'headcrab' ? 1.15 : 1.7, ent.kind === 'headcrab' ? 0.82 : 2.05, 1);
       _m.compose(_p, _camQ, _s);
       glowMesh.setMatrixAt(i, _m);
       paint(glowMesh.instanceColor.array, i, flash ? 0xffffff : col);
       if (ent.kind === 'headcrab') {
         paint(crabColors, crabs, col);
-        setInstance(crabBody, crabs, x, yOff + 0.62, z, 1.55, 1.05, 1.55, yaw);
-        const offs = [[0.62, 0.34, 0.7], [-0.62, 0.34, -0.7], [0.62, -0.34, 0.7], [-0.62, -0.34, -0.7]];
+        setInstance(crabBody, crabs, x, yOff + 0.36, z, 0.92, 0.7, 0.92, yaw);
+        const offs = [[0.46, 0.24, 0.95], [-0.46, 0.24, -0.95], [0.46, -0.24, 0.95], [-0.46, -0.24, -0.95]];
         for (let k = 0; k < 4; k++) {
           const p = yawOffset(x, z, offs[k][0], offs[k][1], yaw);
           paint(crabLegColors, crabLegs, limbs);
-          setTilt(crabLeg, crabLegs++, p.x, yOff + 0.28, p.z, 1.45, 1.85, 1.45, yaw, 0.2, offs[k][2]);
+          setTilt(crabLeg, crabLegs++, p.x, yOff + 0.2, p.z, 1.2, 1.45, 1.2, yaw, 0.62, offs[k][2]);
         }
         crabs += 1;
       } else if (ent.kind === 'turret' || ent.kind === 'sentry') {

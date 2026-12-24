@@ -27,7 +27,7 @@
     return;
   }
 
-  import('/fps/fps-3d.js?v=14').then(function (mod) {
+  import('/fps/fps-3d.js?v=15').then(function (mod) {
     if (mod && typeof mod.start === 'function') mod.start();
     if (!window.MONDO_FPS_3D || !window.MONDO_FPS_3D.active) {
       window.MONDO_FPS_3D = { active: false, fallback: true, pending: false };

@@ -1708,7 +1708,7 @@
     for (var f = 0; f < floats.length; f++) {
       var riseWorld = (0.7 - floats[f].life) * 0.22;
       var fp = null;
-      var height = (floats[f].height == null ? 1.25 : floats[f].height) + riseWorld;
+      var height = (floats[f].height == null ? 1.25 : floats[f].height) + 0.28 + riseWorld;
       if (window.MONDO_FPS_3D && window.MONDO_FPS_3D.project) {
         fp = window.MONDO_FPS_3D.project(floats[f].wx != null ? floats[f].wx : player.x, floats[f].wy != null ? floats[f].wy : player.y, height);
       } else {
@@ -1725,14 +1725,18 @@
       else if (!fp && nearSelf) ty -= (0.7 - floats[f].life) * 16;
       if (ty < 28) ty = 28;
       if (ty > h - 28) ty = h - 28;
-      ctx.globalAlpha = Math.max(0, floats[f].life);
+      ctx.globalAlpha = 1;
       ctx.font = '700 14px monospace';
       ctx.textAlign = 'center';
-      ctx.lineWidth = 4;
+      var label = String(floats[f].text);
+      var tw = Math.max(16, ctx.measureText(label).width);
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(tx - tw * 0.5 - 4, ty - 13, tw + 8, 17);
+      ctx.lineWidth = 3;
       ctx.strokeStyle = '#0b1220';
-      ctx.strokeText(floats[f].text, tx, ty);
-      ctx.fillStyle = '#ff2d2d';
-      ctx.fillText(floats[f].text, tx, ty);
+      ctx.strokeText(label, tx, ty);
+      ctx.fillStyle = '#ff5a5a';
+      ctx.fillText(label, tx, ty);
     }
     ctx.globalAlpha = 1;
     if (scopeLevel && gun().scope) {
