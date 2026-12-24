@@ -17,7 +17,7 @@ The public page reads the ledger and does not write it (`stocks/paper/paper.js` 
 | Apply stops / targets / time stop | `apply_session` → `exit_fill` / `record_exit` | Same settlement job | No. Removes the open position and appends a closed trade |
 | Mark stale on quote failure | `data_freshness.mark_stale` lines 322–344, called from `paper_settlement.main` lines 1778–1785 | Same settlement job, failure path | No. Sets `stale`, `staleReason`, `staleAt`. Leaves orders, positions, events, and balances as they were |
 | Config drift | `scripts/config_drift.py` lines 4–5, 217–231 | Settlement `main` lines 1786–1791 | No. Writes `stocks/config-drift.json` and `.md` |
-| Cancel | No writer sets `canceled` or `cancelled` | None | No |
+| Cancel | `cancel_working_order` in `scripts/paper_settlement.py`, CLI `scripts/cancel_working_order.py` | Manual. Dry-run writes nothing | Yes. Appends a later `status: canceled` record with the same id |
 
 `latest_orders` (`paper_settlement.py` lines 579–584) keeps the last record for each id. `working_orders` (lines 587–588) then keeps records that `is_working` (lines 570–576) still treats as live: no `fillPrice` / `filledAt` / `filled`, and status not in `TERMINAL` (line 169: `filled`, `partial`, `canceled`, `cancelled`, `expired`, `rejected`, `closed`).
 
@@ -70,7 +70,7 @@ The ZD order’s first eligible session was 2026-11-11. Sessions 11-11, 11-12, 1
 
 ## Cancel
 
-No code path cancels a swing working order. `canceled` / `cancelled` appear only in `TERMINAL` and in `buys_feed.NOT_FILL` (`scripts/buys_feed.py` lines 27–29). A human would have to edit the ledger.
+`cancel_working_order` appends a `status: canceled` copy of the latest working record, with `canceledAt`, `cancelReason`, and `cancelSession`. It refuses an unknown id, a latest record that is already filled, expired, or canceled, and a ledger that is not settled through the last completed trading session before now (`settle first`). `cancelSession` is a trading session. A weekend or holiday cancel maps to the next session. On a trading day, a cancel at or after the 09:30 ET open maps to the next session, including on an early-close day. A pre-open cancel applies that same session. Settlement honors the cancel only on `cancelSession` and later, so a touch on an earlier session still fills. Until `cancelSession` has been settled, `is_effectively_working` treats that canceled order as still working for settlement, the screener slot count, reserved cash, freshness, and `paper.js`. The slot and reserved cash release when `cancelSession` settles. The CLI is `python3 scripts/cancel_working_order.py <order_id> --reason "..." [--dry-run]`. Dry-run writes nothing. This does not create orders.
 
 ## Stops and exits
 

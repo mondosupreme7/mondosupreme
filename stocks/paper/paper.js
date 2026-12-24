@@ -101,6 +101,29 @@
     return !TERMINAL[status];
   }
 
+  function lastMarkedSession(book) {
+    var found = '';
+    var events = book && Array.isArray(book.events) ? book.events : [];
+    events.forEach(function (event) {
+      if (!event || event.type !== 'mark' || !event.session) return;
+      var session = String(event.session);
+      if (session > found) found = session;
+    });
+    return found;
+  }
+
+  /* Same rule as settlement's is_effectively_working: a cancel stays working
+     until its cancelSession has been settled. */
+  function isEffectivelyWorking(order, book) {
+    if (isWorking(order)) return true;
+    if (!order || typeof order !== 'object') return false;
+    var status = String(order.status || '').toLowerCase();
+    if (status !== 'canceled' && status !== 'cancelled') return false;
+    if (!order.cancelSession) return false;
+    var marked = lastMarkedSession(book);
+    return !marked || marked < String(order.cancelSession);
+  }
+
   function workingLabel(order) {
     var status = String(order.status || 'working').toLowerCase();
     if (!status || status === 'working' || status === 'open' || status === 'pending' || status === 'unfilled' || status === 'live' || status === 'new') {
@@ -156,8 +179,8 @@
     return groupOrders(orderLog(book || {})).map(latestOrder);
   }
 
-  function orderOpenRisk(order) {
-    if (!isWorking(order)) return 0;
+  function orderOpenRisk(order, book) {
+    if (!isEffectivelyWorking(order, book)) return 0;
     var recorded = num(order.riskUsdAtLimit);
     if (recorded != null) return recorded;
     var limit = num(order.limitPrice);
@@ -182,7 +205,7 @@
   function openRiskOf(book) {
     var total = 0;
     latestOrders(book).forEach(function (order) {
-      total += orderOpenRisk(order);
+      total += orderOpenRisk(order, book);
     });
     var positions = book && Array.isArray(book.openPositions) ? book.openPositions : [];
     positions.forEach(function (position) {
@@ -301,7 +324,7 @@
     var ordersNow = latestOrders(book || {});
     var workingCount = 0;
     ordersNow.forEach(function (order) {
-      if (isWorking(order)) workingCount += 1;
+      if (isEffectivelyWorking(order, book)) workingCount += 1;
     });
     /* Latest status, not balances.openRiskUsd. A stale snapshot still says
        $19.50 after the order has expired. */
@@ -1004,7 +1027,7 @@
       if (seen[group.id]) return;
       var order = latestOrder(group);
       var status = String(order.status || 'working').toLowerCase();
-      var working = isWorking(order);
+      var working = isEffectivelyWorking(order, book);
       var label = working ? 'Working \u00b7 unfilled' : recordLabel(order);
       var ended = '';
       var reason = order.reason ? String(order.reason) : '';
@@ -1111,6 +1134,7 @@
     stripMeta: stripMeta,
     closedBlurb: closedBlurb,
     isWorking: isWorking,
+    isEffectivelyWorking: isEffectivelyWorking,
     workingLabel: workingLabel,
     formatWhen: formatWhen,
     formatDay: formatDay,
@@ -1257,9 +1281,9 @@
     return rows;
   }
 
-  function renderOrder(group) {
+  function renderOrder(group, book) {
     var current = latestOrder(group);
-    var working = isWorking(current);
+    var working = isEffectivelyWorking(current, book);
     var card = el('article', 'paper-card');
     var title = el('h3');
     title.appendChild(document.createTextNode(current.symbol || 'Order'));
@@ -1872,14 +1896,14 @@
     section.id = 'paperOrders';
     section.appendChild(el('h2', '', 'Orders'));
     var groups = groupOrders(orderLog(book || {})).filter(function (group) {
-      return isWorking(latestOrder(group));
+      return isEffectivelyWorking(latestOrder(group), book);
     });
     if (!groups.length) {
       section.appendChild(el('p', 'paper-lead', 'No working orders.'));
     } else {
       section.appendChild(el('p', 'paper-lead', 'Only orders that are still working are listed here.'));
       groups.forEach(function (group) {
-        section.appendChild(renderOrder(group));
+        section.appendChild(renderOrder(group, book));
       });
     }
     return section;

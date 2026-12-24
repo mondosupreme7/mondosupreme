@@ -54,8 +54,10 @@ Orders
     Existing working buy limits only. This does not create orders and does not
     change the recorded share count, limit, stop, target, or reserved cash on
     the original record. Any other working order fails the run without writing.
-    The original order record stays. A fill or an expiry appends a later
-    record with the same id.
+    The original order record stays. A fill, an expiry, or a cancel appends a
+    later record with the same id. Settlement itself does not cancel. A
+    canceled latest record is terminal: it is not filled, and its reserved
+    cash is released.
     Do not fill before firstEligibleSession. Do not fill on the signal close.
     A working limit is not a fill.
     Fill when that session's low is at or below the limit. The fill price is
@@ -617,8 +619,34 @@ def latest_orders(book):
     return list(latest.values())
 
 
-def working_orders(book):
-    return [order for order in latest_orders(book) if is_working(order)]
+def is_effectively_working(latest, last_marked_session):
+    """True while the latest record is working, or a cancel is still pending.
+
+    A canceled order stays working until its cancelSession has been settled.
+    last_marked_session is that settled session, or None when nothing is marked.
+    """
+    if is_working(latest):
+        return True
+    if not isinstance(latest, dict):
+        return False
+    status = str(latest.get("status") or "").lower()
+    if status not in {"canceled", "cancelled"} or not latest.get("cancelSession"):
+        return False
+    if last_marked_session is None:
+        return True
+    marked = last_marked_session
+    if not isinstance(marked, date):
+        marked = parse_day(marked)
+    return marked < parse_day(latest["cancelSession"])
+
+
+def working_orders(book, marked=None):
+    if marked is None:
+        marked = last_marked(book)
+    return [
+        order for order in latest_orders(book)
+        if is_effectively_working(order, marked)
+    ]
 
 
 def require_buy_limit(order):
@@ -663,7 +691,7 @@ def position_record_key(position):
 def records_for_session(book, day):
     """Order and position records that must settle before the book-wide mark."""
     keys = []
-    for order in working_orders(book):
+    for order in orders_for_session(book, day):
         if day < parse_day(order["firstEligibleSession"]):
             continue
         keys.append(order_record_key(order))
@@ -1043,6 +1071,134 @@ def apply_expiry(book, order, day, stamp, window):
     })
 
 
+class CancelError(SettlementError):
+    """The order cannot be canceled. The ledger stays as it was."""
+
+
+OPEN_MINUTES = 9 * 60 + 30
+
+
+def cancel_session_for(moment):
+    """Trading session a cancel applies to.
+
+    A weekend or holiday maps to the next trading session. On a trading day,
+    a cancel at or after the 09:30 ET open maps to the next session, because
+    a daily bar cannot say whether the limit was touched before the cancel.
+    A pre-open cancel applies that same session. Early-close days still open
+    at 09:30, so a cancel after that open rolls the same way.
+    """
+    moment = as_eastern(moment)
+    day = moment.date()
+    minutes = moment.hour * 60 + moment.minute
+    if is_nyse_session(day) and minutes < OPEN_MINUTES:
+        return day
+    nxt = next_nyse_session(day)
+    if nxt is None:
+        raise CancelError("no trading session for cancel")
+    return nxt
+
+
+def require_settled_for_cancel(book, now):
+    """Cancel only after the last completed session before now is marked."""
+    closed = last_closed_session(now)
+    if closed is None:
+        return
+    marked = last_marked(book)
+    if marked is None or marked < closed:
+        raise CancelError("settle first")
+
+
+def working_record_for(book, order_id):
+    found = None
+    for order in book.get("workingOrders") or []:
+        if isinstance(order, dict) and order.get("id") == order_id and is_working(order):
+            found = order
+    return found
+
+
+def orders_for_session(book, day):
+    """Orders settlement may fill or expire on this session.
+
+    A cancel is honored only on cancelSession and later. An earlier session
+    that has not settled yet still sees the working record.
+    """
+    found = []
+    marked = last_marked(book)
+    for latest in latest_orders(book):
+        if is_working(latest):
+            found.append(latest)
+            continue
+        if not is_effectively_working(latest, marked):
+            continue
+        if day >= parse_day(latest["cancelSession"]):
+            continue
+        working = working_record_for(book, latest.get("id"))
+        if working is not None:
+            found.append(working)
+    return found
+
+
+def cancel_working_order(book, order_id, reason, now=None, require_settled=True):
+    """Append a canceled copy of the latest working record.
+
+    Refuses when the id is unknown or the latest record is not working.
+    Also refuses with settle first unless the ledger is settled through the
+    last completed trading session before now. The earlier record stays.
+    Reserved cash and open risk are recomputed from the latest records.
+    This does not create an order.
+    """
+    reason = str(reason or "").strip()
+    if not reason:
+        raise CancelError("cancel reason is required")
+    order_id = str(order_id or "").strip()
+    if not order_id:
+        raise CancelError("unknown order id")
+    latest = None
+    for order in latest_orders(book):
+        if order.get("id") == order_id:
+            latest = order
+            break
+    if latest is None:
+        raise CancelError("unknown order id " + order_id)
+    if not is_working(latest):
+        status = str(latest.get("status") or "working")
+        raise CancelError("order " + order_id + " is not working (" + status + ")")
+    moment = as_eastern(now) if now is not None else eastern_now()
+    if require_settled:
+        require_settled_for_cancel(book, moment)
+    stamp = moment.isoformat(timespec="seconds")
+    session = cancel_session_for(moment).isoformat()
+    record = copy.deepcopy(latest)
+    record["status"] = "canceled"
+    record["at"] = stamp
+    record["canceledAt"] = stamp
+    record["cancelReason"] = reason
+    record["cancelSession"] = session
+    record["note"] = "Canceled on " + session + ". Not a fill."
+    book.setdefault("workingOrders", []).append(record)
+    cash = cash_on_hand(book)
+    reserved = reserved_cents(book)
+    balances = book.setdefault("balances", {})
+    balances["cashReserved"] = from_cents(reserved)
+    balances["cashAvailable"] = from_cents(cash - reserved)
+    balances["openRiskUsd"] = from_cents(risk_cents(book))
+    append_event(book, {
+        "at": stamp,
+        "session": session,
+        "type": "cancel",
+        "symbol": record.get("symbol"),
+        "orderId": order_id,
+        "detail": (
+            "Canceled buy limit "
+            + str(record.get("symbol") or order_id)
+            + ". "
+            + reason
+            + " Not a fill. Reserved cash stays held until cancelSession settles."
+        ),
+    })
+    return record
+
+
 SCORE_FLOOR = Decimal("36")
 SCORE_CEILING = Decimal("100")
 
@@ -1372,9 +1528,9 @@ def mark_position(position, close, stamp):
     position["unrealizedPnlPct"] = percent
 
 
-def reserved_cents(book):
+def reserved_cents(book, marked=None):
     total = 0
-    for order in working_orders(book):
+    for order in working_orders(book, marked):
         if order.get("reservedCash") is not None:
             total += to_cents(order["reservedCash"])
         else:
@@ -1382,9 +1538,9 @@ def reserved_cents(book):
     return total
 
 
-def risk_cents(book):
+def risk_cents(book, marked=None):
     total = 0
-    for order in working_orders(book):
+    for order in working_orders(book, marked):
         if order.get("riskUsdAtLimit") is not None:
             total += to_cents(order["riskUsdAtLimit"])
         else:
@@ -1405,7 +1561,10 @@ def market_cents(book):
 
 def write_balances(book, cash, stamp, day, write_mark=True):
     balances = book.setdefault("balances", {})
-    reserved = reserved_cents(book)
+    # The mark for this session is written below. Count it as settled so a
+    # cancel whose cancelSession is today releases on this mark.
+    marked = day if write_mark else last_marked(book)
+    reserved = reserved_cents(book, marked)
     market = market_cents(book)
     equity = cash + market
     start = start_cents(book)
@@ -1416,7 +1575,7 @@ def write_balances(book, cash, stamp, day, write_mark=True):
     balances["cashAvailable"] = from_cents(cash - reserved)
     balances["marketValue"] = from_cents(market)
     balances["equity"] = from_cents(equity)
-    balances["openRiskUsd"] = from_cents(risk_cents(book))
+    balances["openRiskUsd"] = from_cents(risk_cents(book, marked))
     balances["versusStartUsd"] = from_cents(equity - start)
     balances["goalProgressPct"] = progress
     if not write_mark:
@@ -1440,7 +1599,7 @@ def write_balances(book, cash, stamp, day, write_mark=True):
         + ", market value "
         + fmt_money(market)
         + ", open risk "
-        + fmt_money(risk_cents(book))
+        + fmt_money(risk_cents(book, marked))
         + ". Versus start "
         + fmt_money(equity - start)
         + ". Goal progress "
@@ -1471,7 +1630,7 @@ def apply_session(book, day, bars):
     cash = cash_on_hand(book)
     session_start_cash = cash
     filled_from_above = {}
-    for order in list(working_orders(book)):
+    for order in list(orders_for_session(book, day)):
         require_buy_limit(order)
         if day < parse_day(order["firstEligibleSession"]):
             continue

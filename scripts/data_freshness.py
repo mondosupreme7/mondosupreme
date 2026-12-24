@@ -304,11 +304,12 @@ def gate_ledger_marks(book, bars, now=None):
             latest[order_id] = order
         else:
             idless.append(order)
+    import paper_settlement as settle
+
+    marked = settle.last_marked(book or {})
     for order in list(latest.values()) + idless:
-        if order.get("symbol"):
-            status = str(order.get("status") or "working").lower()
-            if status in {"working", "open", "pending", ""}:
-                symbols.append(order["symbol"])
+        if order.get("symbol") and settle.is_effectively_working(order, marked):
+            symbols.append(order["symbol"])
     if not symbols:
         return expected
     if not isinstance(bars, dict) or not bars:
