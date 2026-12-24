@@ -3303,34 +3303,36 @@ def session_day(bar):
 
 
 def planned_fill(bar, entry_low, entry_high, style):
-    """Fill price on a bar after the signal. None when the plan is not touched."""
+    """Fill price on a bar after the signal. None when the plan is not touched.
+
+    Limit picks use the same rule as ledger settlement: fill when the low is
+    at or below entryHigh, at min(open, entryHigh). entryLow is the published
+    zone floor and does not change that fill. Confirm picks still fill on a
+    break of entryHigh.
+    """
     if style == "confirm":
         if bar["high"] < entry_high:
             return None
         if bar["open"] >= entry_high:
             return bar["open"]
         return entry_high
-    if bar["high"] < entry_low or bar["low"] > entry_high:
-        return None
-    if bar["open"] <= entry_high:
-        return bar["open"]
-    return entry_high
+    import swing_fill_price
+
+    return swing_fill_price.limit_fill_price(bar, entry_high)
 
 
 def bar_exit(bar, stop, target, from_above):
-    """Stop first when both could fill. A limit-from-above bar does not use its high."""
-    if from_above:
-        hit_stop = bar["low"] <= stop
-        hit_target = bar["close"] >= target
-    else:
-        hit_stop = bar["low"] <= stop
-        hit_target = bar["high"] >= target
-    if hit_stop:
-        exit_price = bar["open"] if bar["open"] <= stop else stop
-        return "stopped out", exit_price
-    if hit_target:
-        exit_price = bar["open"] if bar["open"] >= target else target
-        return "target hit", exit_price
+    """Stop first when both could fill. A limit-from-above bar does not use its high.
+
+    Prices come from the same helper ledger settlement uses.
+    """
+    import swing_fill_price
+
+    reason, price = swing_fill_price.exit_fill(bar, stop, target, from_above)
+    if reason == "stop":
+        return "stopped out", price
+    if reason == "target":
+        return "target hit", price
     return None, None
 
 

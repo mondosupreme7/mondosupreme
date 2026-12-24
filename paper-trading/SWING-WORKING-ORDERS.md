@@ -91,4 +91,4 @@ A session that already has a `mark` event is not filled, exited, expired, or mar
 
 ## Related but separate books
 
-`evaluate_picks` uses a different fill rule (`planned_fill`, `update-oversold-stocks.py` lines 3284–3296): a limit pick fills when the bar overlaps `[entryLow, entryHigh]`, at the open if the open is at or below `entryHigh`, else at `entryHigh`. That journal is `stocks/picks-history.json`. It does not fill or expire `stocks/paper/ledger.json` working orders.
+`evaluate_picks` uses the same fill and exit prices as ledger settlement, through `scripts/swing_fill_price.py`. A limit pick fills when the session low is at or below `entryHigh`, at `min(open, entryHigh)`. Stop and target exits use the settlement prices, including a gap through the open. Slippage stays a separate ledger cash cost and does not change the recorded price. That journal is `stocks/picks-history.json`. It does not fill or expire `stocks/paper/ledger.json` working orders.
