@@ -417,6 +417,48 @@ class GuardrailTests(unittest.TestCase):
         self.assertEqual(blocked["decision"], "NO_TRADE")
         self.assertIn("max open positions", blocked["rationale"])
 
+    def _scan(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "update_oversold_stocks", Path(__file__).resolve().parent / "update-oversold-stocks.py"
+        )
+        scan = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scan)
+        return scan
+
+    def test_working_then_filled_counts_zero(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "filled", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_working_then_expired_counts_zero(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "expired", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 0)
+
+    def test_two_distinct_working_ids_count_two(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-2", "status": "working", "symbol": "XYZ"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 2)
+
+    def test_same_id_repeated_as_working_counts_one(self):
+        scan = self._scan()
+        book = {"workingOrders": [
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+            {"id": "paper-1", "status": "working", "symbol": "ZD"},
+        ]}
+        self.assertEqual(len(scan.swing_working_orders(book)), 1)
+
     def test_day_trade_guardrails_stay_disabled(self):
         text = (Path(__file__).resolve().parents[1] / "stocks" / "day-trade" / "engine" / "scripts" / "intraday_step.py").read_text(encoding="utf-8")
         self.assertIn("DAY_TRADE_GUARDRAILS_ENABLED = False", text)
