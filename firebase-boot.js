@@ -8,7 +8,9 @@
     '/board/vendor/firebase/firebase-app-compat.js',
     '/board/vendor/firebase/firebase-auth-compat.js',
     '/board/vendor/firebase/firebase-database-compat.js',
-    '/board/config.js'
+    '/board/vendor/firebase/firebase-app-check-compat.js',
+    '/board/config.js',
+    '/appcheck.js?v=2'
   ];
   var i = 0;
   function next() {
