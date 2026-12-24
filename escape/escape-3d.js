@@ -478,10 +478,11 @@ function boot3d() {
     for (let s = 0; s < 5; s++) {
       box(stair, mats.wood, 0, 0.12 + s * 0.18, -s * 0.22, 0.9, 0.08, 0.28, true);
     }
-    const st0 = makeDial(stair, 'stair', 0, 0.1, 0.85, 0.35, Math.PI);
-    const st1 = makeDial(stair, 'stair', 1, 0.28, 0.85, 0.35, Math.PI);
-    const st2 = makeDial(stair, 'stair', 2, 0.46, 0.85, 0.35, Math.PI);
-    const st3 = makeDial(stair, 'stair', 3, 0.64, 0.85, 0.35, Math.PI);
+    // Close-up looks toward +Z, so larger local X is screen-left. Index 0 is the first digit.
+    const st0 = makeDial(stair, 'stair', 0, 0.64, 0.85, 0.35, Math.PI);
+    const st1 = makeDial(stair, 'stair', 1, 0.46, 0.85, 0.35, Math.PI);
+    const st2 = makeDial(stair, 'stair', 2, 0.28, 0.85, 0.35, Math.PI);
+    const st3 = makeDial(stair, 'stair', 3, 0.1, 0.85, 0.35, Math.PI);
     const stTry = box(stair, mats.brass, 0.37, 0.62, 0.38, 0.28, 0.08, 0.04, false);
     part(stTry, 'stair', 'try');
     hitVolume(root, 'stair', 2.5, 0.9, 2.3, 1.2, 1.6, 1.2);
@@ -512,21 +513,30 @@ function boot3d() {
     glowTargets.push({ id: 'plate', mesh: plate, puzzle: 'final' });
 
     const lantern = new THREE.Group();
-    lantern.position.set(0.2, 0, 0);
+    lantern.position.set(0, 0, -1.55);
     root.add(lantern);
-    cyl(lantern, mats.iron, 0, 2.55, 0, 0.06, 0.7, 0.06, false);
-    box(lantern, mats.brass, 0, 1.85, 0, 0.55, 0.7, 0.55, true);
-    box(lantern, mats.glass, 0, 1.85, 0, 0.42, 0.5, 0.42, false);
-    const l0 = makeDial(lantern, 'lantern', 0, 0, 1.35, 0.32, 0);
-    const l1 = makeDial(lantern, 'lantern', 1, 0.16, 1.35, 0.32, 0);
-    const l2 = makeDial(lantern, 'lantern', 2, 0.32, 1.35, 0.32, 0);
-    const l3 = makeDial(lantern, 'lantern', 3, -0.16, 1.35, 0.32, 0);
-    const l4 = makeDial(lantern, 'lantern', 4, -0.32, 1.35, 0.32, 0);
-    const l5 = makeDial(lantern, 'lantern', 5, 0, 1.18, 0.32, 0);
-    const lTry = box(lantern, mats.brass, 0, 1.02, 0.34, 0.28, 0.08, 0.04, false);
+    cyl(lantern, mats.iron, 0, 2.62, 0, 0.05, 0.55, 0.05, false);
+    box(lantern, mats.iron, 0, 2.28, 0, 0.42, 0.08, 0.42, true);
+    box(lantern, mats.brass, 0, 1.92, 0, 0.62, 0.62, 0.5, true);
+    const glass = box(lantern, mats.glass, 0, 1.92, 0.02, 0.46, 0.42, 0.46, false);
+    glass.material = mats.glow.clone();
+    glass.material.emissive.setHex(0xffe2a8);
+    glass.material.emissiveIntensity = 1.4;
+    box(lantern, mats.brass, 0, 1.58, 0, 0.7, 0.08, 0.56, true);
+    box(lantern, mats.woodDark, 0, 1.22, 0.02, 0.78, 0.62, 0.42, true);
+    box(lantern, mats.iron, -0.28, 1.22, 0.24, 0.06, 0.5, 0.04, false);
+    box(lantern, mats.iron, 0.28, 1.22, 0.24, 0.06, 0.5, 0.04, false);
+    box(lantern, mats.wood, 0, 0.78, 0, 0.84, 0.16, 0.5, true);
+    const l0 = makeDial(lantern, 'lantern', 0, -0.3, 1.34, 0.26, 0);
+    const l1 = makeDial(lantern, 'lantern', 1, -0.18, 1.34, 0.26, 0);
+    const l2 = makeDial(lantern, 'lantern', 2, -0.06, 1.34, 0.26, 0);
+    const l3 = makeDial(lantern, 'lantern', 3, 0.06, 1.34, 0.26, 0);
+    const l4 = makeDial(lantern, 'lantern', 4, 0.18, 1.34, 0.26, 0);
+    const l5 = makeDial(lantern, 'lantern', 5, 0.3, 1.34, 0.26, 0);
+    const lTry = box(lantern, mats.brass, 0, 1.08, 0.26, 0.28, 0.08, 0.04, false);
     part(lTry, 'lantern', 'try');
-    hitVolume(root, 'lantern', 0.2, 1.7, 0, 0.9, 1.8, 0.9);
-    glowTargets.push({ id: 'lantern', mesh: lantern.children[1], puzzle: 'final' });
+    hitVolume(root, 'lantern', 0, 1.55, -1.55, 1.0, 1.9, 0.9);
+    glowTargets.push({ id: 'lantern', mesh: glass, puzzle: 'final' });
 
     box(root, mats.wood, -2.4, 1.2, 3.4, 0.8, 2.2, 0.08, true);
     hitVolume(root, 'back-gallery', -2.4, 1.2, 3.2, 0.95, 2.3, 0.45);
@@ -535,7 +545,7 @@ function boot3d() {
     scene.add(root);
     hotspots.lantern = {
       plate: { pos: [-1.6, 1.5, -2.2], target: [-1.6, 1.55, -3.25] },
-      lantern: { pos: [0.2, 1.55, 1.15], target: [0.2, 1.7, 0] },
+      lantern: { pos: [0, 1.42, -0.35], target: [0, 1.38, -1.45] },
       'back-gallery': { pos: [-2.4, 1.35, 2.25], target: [-2.4, 1.2, 3.35] }
     };
   }
@@ -561,6 +571,9 @@ function boot3d() {
   const bounce = new THREE.PointLight(0xffb060, 10, 8, 1.8);
   bounce.position.set(2.2, 1.6, 1.2);
   scene.add(bounce);
+  const lanternGlow = new THREE.PointLight(0xffe2a8, 16, 5.5, 1.4);
+  lanternGlow.position.set(0, 1.95, -1.45);
+  scene.add(lanternGlow);
   const bulb = cyl(scene, mats.ember, 0.35, 2.42, 0.15, 0.16, 0.18, 0.16, false);
   cyl(scene, mats.iron, 0.35, 2.78, 0.15, 0.04, 0.55, 0.04, false);
 
@@ -821,10 +834,11 @@ function boot3d() {
     Object.keys(rooms).forEach(id => {
       rooms[id].root.visible = id === room;
     });
+    lanternGlow.intensity = room === 'lantern' ? 16 : 0;
     if (builtRoom !== room) {
       builtRoom = room;
-      look.yaw = room === 'gallery' ? 3.14 : room === 'study' ? 0.05 : room === 'lantern' ? 0.2 : 0.55;
-      look.pitch = room === 'study' ? -0.22 : -0.06;
+      look.yaw = room === 'gallery' ? 3.14 : room === 'study' ? 0.05 : room === 'lantern' ? 0 : 0.55;
+      look.pitch = room === 'study' ? -0.22 : room === 'lantern' ? -0.08 : -0.06;
       cam.mode = 'look';
       cam.zoomId = null;
       applyLook();
@@ -1048,6 +1062,30 @@ function boot3d() {
       };
     },
     stats: () => ({ room: builtRoom, zoom: cam.zoomId, mode: cam.mode }),
+    setWheel(hot, index, value) {
+      const key = dialKey(hot);
+      if (!dialState[key] || index < 0 || index >= dialState[key].length) return;
+      dialState[key][index] = ((value % 10) + 10) % 10;
+      const pack = rooms[game() ? game().room() : ''];
+      const dial = pack && pack.dials && pack.dials[index];
+      if (dial) setDial(dial, dialState[key][index]);
+      needs = true;
+      kick();
+    },
+    wheelSubmit(hot) {
+      const key = dialKey(hot);
+      return (dialState[key] || []).join('');
+    },
+    screenOrder(hot) {
+      const pack = rooms[game() ? game().room() : ''];
+      if (!pack || !pack.dials) return [];
+      return pack.dials.map((dial, index) => {
+        const world = new THREE.Vector3();
+        dial.getWorldPosition(world);
+        world.project(camera);
+        return { index: index, x: world.x };
+      }).sort((a, b) => a.x - b.x).map(item => item.index);
+    },
     resetPerf() { perf.js.length = 0; perf.raf.length = 0; perf.lastRaf = 0; },
     perf() {
       const pct = (arr, p) => {

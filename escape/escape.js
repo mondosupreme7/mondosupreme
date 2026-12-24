@@ -1153,9 +1153,11 @@ async function submitLock(puzzle, digits) {
   $('#pad').dataset.width = String(widths[puzzle] || padValue.length);
   await tryPad();
 }
+let padOpenedAt = 0;
 function openPad(puzzle, title, width) {
   padPuzzle = puzzle;
   padValue = '';
+  padOpenedAt = performance.now();
   $('#padTitle').textContent = title;
   $('#padDigits').textContent = '·'.repeat(width);
   $('#pad').dataset.width = String(width);
@@ -1529,6 +1531,7 @@ function onClick(e) {
 function onPad(e) {
   const key = e.target.closest('[data-key]');
   if (!key) return;
+  if (performance.now() - padOpenedAt < 300) return;
   note(padFocus());
   const width = Number($('#pad').dataset.width || 0);
   if (key.dataset.key === 'back') padValue = padValue.slice(0, -1);
