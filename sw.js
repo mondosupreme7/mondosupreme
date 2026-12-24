@@ -9,7 +9,7 @@ var SHELL = [
   '/home.js?v=22',
   '/shell.css?v=31',
   '/shell.js?v=41',
-  '/readable.css?v=29',
+  '/readable.css?v=30',
   '/recipes/styles.css?v=12',
   '/og.png',
   '/icon-192.png',

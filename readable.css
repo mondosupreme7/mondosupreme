@@ -1375,7 +1375,11 @@ html[data-theme] .key[data-state="absent"]::after{color:inherit}
 .privacy-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
 .privacy-toc a{min-height:44px;display:inline-flex;align-items:center}
 .pet-fold{margin:8px auto;max-width:680px}
-.pet-fold summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer}
+.pet-fold summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;list-style:none}
+.pet-fold summary::-webkit-details-marker{display:none}
+.pet-fold summary::after{content:"";flex:none;width:12px;height:12px;margin-left:auto;background:currentColor;clip-path:polygon(18% 32%, 50% 64%, 82% 32%, 82% 48%, 50% 80%, 18% 48%)}
+.pet-fold[open]>summary::after{transform:rotate(180deg)}
+@media (prefers-reduced-motion: no-preference){.pet-fold summary::after{transition:transform 150ms}}
 .puzzle-switch{display:flex;gap:8px;margin:0 0 12px}
 .puzzle-switch button{flex:1;min-height:44px}
 .puzzle-switch button[aria-selected="true"]{background:var(--ink,#0f172a) !important;color:var(--surface,#fff) !important}
