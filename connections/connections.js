@@ -568,7 +568,14 @@
       firebase.database().ref('puzzles/' + path + '/' + user.uid).set(Object.assign({ t: Date.now(), name: 'Guest' }, extra)).catch(function () {});
     } catch (e) {}
   }
-  function showPuzzle(which) {
+  function puzzleFromHash() {
+    var hash = '';
+    try { hash = String(location.hash || '').replace(/^#/, '').toLowerCase(); } catch (e) { return null; }
+    if (hash === 'sudoku' || hash === 'sudo') return 'sudo';
+    if (hash === 'connections' || hash === 'conn') return 'conn';
+    return null;
+  }
+  function showPuzzle(which, syncHash) {
     var connPanel = $('connPanel');
     var sudoPanel = $('sudoPanel');
     if (!connPanel || !sudoPanel) return;
@@ -580,11 +587,21 @@
     if (tabConn) tabConn.setAttribute('aria-selected', sudoku ? 'false' : 'true');
     if (tabSudo) tabSudo.setAttribute('aria-selected', sudoku ? 'true' : 'false');
     try { sessionStorage.setItem('mondosupreme.puzzle-tab', sudoku ? 'sudo' : 'conn'); } catch (e) {}
+    if (syncHash) {
+      try { history.replaceState(null, '', sudoku ? '#sudoku' : '#connections'); } catch (e) {}
+    }
   }
   function boot() {
-    showPuzzle((function () { try { return sessionStorage.getItem('mondosupreme.puzzle-tab'); } catch (e) { return ''; } })() === 'sudo' ? 'sudo' : 'conn');
-    if ($('tabConn')) $('tabConn').addEventListener('click', function () { showPuzzle('conn'); });
-    if ($('tabSudo')) $('tabSudo').addEventListener('click', function () { showPuzzle('sudo'); });
+    var hashed = puzzleFromHash();
+    var stored = '';
+    try { stored = sessionStorage.getItem('mondosupreme.puzzle-tab') || ''; } catch (e) {}
+    showPuzzle(hashed || (stored === 'sudo' ? 'sudo' : 'conn'), !hashed);
+    if ($('tabConn')) $('tabConn').addEventListener('click', function () { showPuzzle('conn', true); });
+    if ($('tabSudo')) $('tabSudo').addEventListener('click', function () { showPuzzle('sudo', true); });
+    window.addEventListener('hashchange', function () {
+      var next = puzzleFromHash();
+      if (next) showPuzzle(next);
+    });
     $('connDate').textContent = today;
     $('connSubmit').addEventListener('click', submitConn);
     $('connShare').addEventListener('click', shareConn);
