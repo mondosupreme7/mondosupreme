@@ -8,7 +8,8 @@ sys.argv_saved = sys.argv[:]
 import importlib.util
 spec = importlib.util.spec_from_file_location("replay_case", Path(__file__).with_name("test_replay_case.py"))
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
-rc.SCRIPTS = sys.argv_saved[1] if len(sys.argv_saved) > 1 else ""
+_scripts_arg = sys.argv_saved[1] if len(sys.argv_saved) > 1 else ""
+rc.SCRIPTS = _scripts_arg if _scripts_arg and Path(_scripts_arg).is_dir() else ""
 
 
 class SideEffects(unittest.TestCase):
