@@ -461,7 +461,7 @@ html body.mmo-page.is-playing #questDialog[hidden]{display:none !important}
     text-align:left;
   }
   html body.mmo-page:not(.is-playing) #create .pick small{
-    font-size:11px;
+    font-size:12px;
     line-height:1.15;
   }
   html body.mmo-page:not(.is-playing) #create .blurb{
