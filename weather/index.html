@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="/retro.css?v=7">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=31">
-<link rel="stylesheet" href="weather.css?v=10">
+<link rel="stylesheet" href="weather.css?v=11">
 <link rel="stylesheet" href="/readable.css?v=28">
 <link rel="stylesheet" href="/iphone.css?v=2">
 </head>
@@ -117,8 +117,8 @@
   </div>
   <p id="wxRadarNote" class="wx-note">The loop plays past, now, and future when the source has a forecast. Otherwise it loops past to now.</p>
  </section>
- <h3 class="wx-sub">Next hours</h3>
- <div class="wx-hourly" id="wxHourly"></div>
+ <h2 class="wx-sub">Next hours</h2>
+ <div class="wx-hourly" id="wxHourly" tabindex="0" role="region" aria-label="Hourly forecast"></div>
  <form id="wxSearch" class="wx-search">
   <label for="wxQuery">ZIP code or city</label>
   <div class="wx-search-row">
@@ -135,7 +135,7 @@
   </div>
   <div class="wx-screen">
    <h3 class="wx-sub">7-day forecast</h3>
-   <div class="wx-days" id="wxDays"></div>
+   <div class="wx-days" id="wxDays" tabindex="0" role="region" aria-label="Daily forecast"></div>
    <h3 class="wx-sub">Marine</h3>
    <div class="wx-marine" id="wxMarine">Reading the seas…</div>
   </div>
