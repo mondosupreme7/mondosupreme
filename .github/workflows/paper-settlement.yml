@@ -14,7 +14,8 @@ name: Settle paper book
 # every open record has settled it. A failed symbol holds, is flagged stale,
 # and is never exited on a bad price. The next run replays that session for
 # the records that did not settle. A run where every quote fails exits
-# non-zero and does not apply the session.
+# non-zero. The ledger is still written with stale flags, and the session
+# stays due.
 # A flat book (no working order and no open position) still gets a cash mark
 # for each completed session after the last mark. No quote is fetched then.
 # Push does not settle. The first live session is the scheduled run, or a
