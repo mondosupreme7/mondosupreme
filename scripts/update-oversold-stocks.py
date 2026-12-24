@@ -3128,10 +3128,22 @@ def _log_swing_evaluations(rows, market, today):
 
 
 def swing_working_orders(book):
-    """Working swing orders after the latest record per order id."""
+    """Working swing orders after the latest record per order id.
+
+    Settlement ignores a record with no id. The slot cap still counts each
+    id-less record that settlement's is_working accepts, so a missing, empty,
+    or null id cannot free a slot.
+    """
     import paper_settlement as settle
 
-    return settle.working_orders(book or {})
+    book = book or {}
+    working = list(settle.working_orders(book))
+    for order in book.get("workingOrders") or []:
+        if not isinstance(order, dict) or order.get("id"):
+            continue
+        if settle.is_working(order):
+            working.append(order)
+    return working
 
 
 def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None, log=False, now=None):
