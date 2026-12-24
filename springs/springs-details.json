@@ -1,0 +1,1782 @@
+{
+  "checked": "2026-12-24",
+  "checkedLabel": "Dec 24, 2026",
+  "checkedTimeZone": "America/New_York",
+  "magnitudeExplainer": {
+    "text": "Magnitude tells you how much water a spring pours out, measured as its average flow. On the scale used by the Florida Geological Survey (adapted from Meinzer, 1927), a 1st-magnitude spring averages at least 100 cubic feet per second (about 64.6 million gallons a day), a 2nd-magnitude spring averages 10 to 100 cfs, and a 3rd-magnitude spring averages 1 to 10 cfs, with smaller classes down to 8th. Flow changes over time, so a spring's magnitude can shift.",
+    "sources": [
+      {
+        "title": "FGS Classification of Springs (Bulletin 66 excerpt): flow-based classification adapted from Meinzer (1927)",
+        "url": "https://publicfiles.dep.state.fl.us/FGS/WEB/springs/classification_of_springs.pdf"
+      },
+      {
+        "title": "SJRWMD springs page: magnitude table (1 = 100 cfs or more; 100 cfs = 64.6 mgd)",
+        "url": "https://www.sjrwmd.com/waterways/springs/"
+      },
+      {
+        "title": "Springs | Florida DEP (FGS manages the springs dataset)",
+        "url": "https://floridadep.gov/fgs/fgs/content/springs"
+      }
+    ]
+  },
+  "swimmingStatusCounts": {
+    "Yes": 25,
+    "Seasonal": 3,
+    "No": 5,
+    "Not confirmed": 1
+  },
+  "curatedOnly": [
+    {
+      "id": "devil",
+      "name": "Devil's Den Prehistoric Spring",
+      "county": "Levy",
+      "magnitude": null,
+      "lat": null,
+      "lon": null
+    }
+  ],
+  "springs": {
+    "2223": {
+      "key": "blue",
+      "name": "Blue Spring (Volusia Blue Spring)",
+      "park": "Blue Spring State Park",
+      "county": "Volusia",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park",
+      "fdepId": 2223,
+      "swimming": {
+        "status": "Seasonal",
+        "rule": "Swimming is listed among park experiences, but during manatee season (began Nov 15, 2026 for 2026-27) the spring run is closed to swimming, paddling and other water activities; visitors watch manatees from the boardwalk. Reopening is reported for about April 1 and can shift with manatee numbers.",
+        "sources": [
+          {
+            "title": "Blue Spring State Park (lists Swimming)",
+            "url": "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park"
+          },
+          {
+            "title": "WFTV: Manatee season begins at Blue Spring State Park",
+            "url": "https://www.wftv.com/news/local/manatee-season-begins-blue-spring-state-park/3Z3GPM4HUBDC5NNGN6XAOCAB6I/"
+          },
+          {
+            "title": "Florida Dive Company: Blue Spring swim season closes November 14, 2026 (unofficial; reopening date)",
+            "url": "https://floridadivecompany.com/blogs/blue-spring-park-updates/blue-spring-swim-season-closes-november-14-2026"
+          }
+        ],
+        "caveat": "Not stated on the park page; reported by WFTV. The about-April 1 reopening comes from an unofficial tour operator."
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Blue Spring State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park"
+        },
+        {
+          "title": "Manatees at Blue Spring State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park/manatees-blue-spring-state-park"
+        },
+        {
+          "title": "SJRWMD: Volusia Blue Spring minimum flow regime",
+          "url": "https://www.sjrwmd.com/springs/blue-spring/"
+        },
+        {
+          "title": "Blue Spring day-use reservation FAQ | Florida State Parks",
+          "url": "https://www.floridastateparks.org/learn/frequently-asked-questions-blue-spring-day-use"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise winter manatee viewing from the boardwalk, clear summer swimming water, the easy paths, and the low vehicle fee. Complaints mention entrance lines, a need to book day use ahead, campsite upkeep, and the cafe.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34511-d185193-Reviews-Blue_Spring_State_Park-Orange_City_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/blue-spring-state-park-orange-city",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1726": {
+      "key": "ichetucknee",
+      "name": "Ichetucknee Springs",
+      "park": "Ichetucknee Springs State Park",
+      "county": "Suwannee (FDEP dataset; Columbia County per some listings)",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park",
+      "fdepId": 1726,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming among its experiences; Blue Hole stays a constant 72 F year-round. Tubing is the signature warm-weather activity (concession: summer tubing season runs the Saturday before Memorial Day through Labor Day).",
+        "sources": [
+          {
+            "title": "Ichetucknee Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park"
+          },
+          {
+            "title": "Ichetucknee River concession: tubing season",
+            "url": "http://www.ichetuckneeriver.com/tubing.html"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st (spring group)",
+      "sources": [
+        {
+          "title": "Ichetucknee Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park"
+        },
+        {
+          "title": "Ichetucknee River concession tubing page",
+          "url": "http://www.ichetuckneeriver.com/tubing.html"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the clear, cool river, the split between a swimming entrance and a tubing entrance, and helpful rangers. Complaints mention the closed midpoint tube launch, rental check-in lines, storms, and ticks on trails.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34235-d1552382-Reviews-Ichetucknee_Springs_State_Park-Fort_White_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/ichetucknee-springs-state-park-fort-white-4",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1767": {
+      "key": "rainbow",
+      "name": "Rainbow Springs",
+      "park": "Rainbow Springs State Park",
+      "county": "Marion",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park",
+      "fdepId": 1767,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming and snorkeling; describes swimmers dipping in the springs. One reviewer reports swimming closes an hour before sunset (not stated on the park page fetched).",
+        "sources": [
+          {
+            "title": "Rainbow Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Rainbow Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park"
+        },
+        {
+          "title": "Rainbow Springs State Park Hours & Fees | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park/hours-fees"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the clear cold water, gardens, waterfalls, trails, and kayaking. Complaints mention a deep swimming area with little place to stand, reservation and gate frustrations, and swimming ending before sunset.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34188-d2249383-Reviews-Rainbow_Springs_State_Park-Dunnellon_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/rainbow-springs-state-park-dunnellon-2",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1851": {
+      "key": "wekiwa",
+      "name": "Wekiwa Springs",
+      "park": "Wekiwa Springs State Park",
+      "county": "Orange",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/wekiwa-springs-state-park",
+      "fdepId": 1851,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming and says visitors can swim in the spring where the water is a refreshing 72 degrees year-round.",
+        "sources": [
+          {
+            "title": "Wekiwa Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/wekiwa-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Wekiwa Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/wekiwa-springs-state-park"
+        },
+        {
+          "title": "SJRWMD: Wekiwa Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/wekiwa/"
+        },
+        {
+          "title": "DEP Final Order: Wekiwa Spring and Rock Springs BMAP",
+          "url": "https://floridadep.gov/sites/default/files/25-1049.pdf"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the clear spring near Orlando, wildlife on kayak trips, and family value. Complaints mention the reservation system, crowds and capacity limits, and restroom or water-clarity upkeep.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g29171-d145739-Reviews-Wekiwa_Springs_State_Park-Apopka_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/wekiwa-springs-state-park-apopka-2",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2168": {
+      "key": "silver",
+      "name": "Silver Springs",
+      "park": "Silver Springs State Park",
+      "county": "Marion",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park",
+      "fdepId": 2168,
+      "swimming": {
+        "status": "No",
+        "rule": "\"As of now, swimming is not permitted at Silver Springs.\" Boating, kayaking and canoeing are offered instead. The state park page does not list swimming among experiences.",
+        "sources": [
+          {
+            "title": "Park Rules - Silver Springs State Park (park concession site)",
+            "url": "https://silversprings.com/park-rules/"
+          },
+          {
+            "title": "FAQ - Silver Springs State Park (park concession site)",
+            "url": "https://silversprings.com/frequently-asked-questions/"
+          },
+          {
+            "title": "Silver Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Silver Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park"
+        },
+        {
+          "title": "Park Rules - Silver Springs State Park",
+          "url": "https://silversprings.com/park-rules/"
+        },
+        {
+          "title": "SJRWMD: Silver Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/silver/"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the glass-bottom boat tours, clear water, wildlife, and the large park with trails and a museum. Complaints mention weekend crowds, food prices, and people arriving expecting to enter the water. Swimming is not permitted.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34637-d108806-Reviews-Silver_Springs_State_Park-Silver_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/silver-springs-state-park-silver-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1850": {
+      "key": "weeki",
+      "name": "Weeki Wachee Springs",
+      "park": "Weeki Wachee Springs State Park",
+      "county": "Hernando",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/weeki-wachee-springs-state-park",
+      "fdepId": 1850,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming; the Buccaneer Bay page says beach and swimming are open daily (kiddie pool closed for renovations).",
+        "sources": [
+          {
+            "title": "Weeki Wachee Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/weeki-wachee-springs-state-park"
+          },
+          {
+            "title": "Buccaneer Bay - Weeki Wachee Springs State Park",
+            "url": "https://weekiwachee.com/buccaneer-bay/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Weeki Wachee Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/weeki-wachee-springs-state-park"
+        },
+        {
+          "title": "Buccaneer Bay - Weeki Wachee Springs State Park",
+          "url": "https://weekiwachee.com/buccaneer-bay/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the mermaid show, clear-water paddling, manatee sightings, and park-pass value. Complaints mention holiday crowds, waits for the show, the park filling for the day, and mixed reactions to the show.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34722-d108282-Reviews-Weeki_Wachee_Springs-Weeki_Wachee_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/weeki-wachee-springs-spring-hill",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2655": {
+      "key": "ginnie",
+      "name": "Ginnie Springs",
+      "park": "Ginnie Springs Outdoors (private)",
+      "county": "Gilchrist",
+      "manager": "Private (Ginnie Springs Outdoors)",
+      "officialUrl": "https://ginniespringsoutdoors.com/",
+      "fdepId": 2655,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Operator: \"you can camp, swim, and enjoy all that Ginnie Springs has to offer\"; seven springs at 72 degrees year-round. Open year-round.",
+        "sources": [
+          {
+            "title": "Admission & Pricing - Ginnie Springs Outdoors",
+            "url": "https://ginniespringsoutdoors.com/plan-your-visit/admission-pricing/"
+          },
+          {
+            "title": "Ginnie Springs Outdoors home",
+            "url": "https://ginniespringsoutdoors.com/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": "Magnitude is not confirmed. The FDEP dataset lists Unknown.",
+      "magnitudeValue": "Not confirmed",
+      "sources": [
+        {
+          "title": "Ginnie Springs Outdoors",
+          "url": "https://ginniespringsoutdoors.com/"
+        },
+        {
+          "title": "Admission & Pricing - Ginnie Springs Outdoors",
+          "url": "https://ginniespringsoutdoors.com/plan-your-visit/admission-pricing/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise cave diving and clear water in a relaxed setting. Complaints mention staff treatment, party noise, trash and upkeep, and ejections over rules.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34287-d123103-Reviews-Ginnie_Springs-High_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/ginnie-spring-high-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2549": {
+      "key": "alexander",
+      "name": "Alexander Springs",
+      "park": "Alexander Springs Recreation Area (Ocala National Forest)",
+      "county": "Lake",
+      "manager": "USDA Forest Service (concessionaire Naventure)",
+      "officialUrl": "https://www.fs.usda.gov/r08/florida/recreation/alexander-springs-recreation-area",
+      "fdepId": 2549,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Forest Service lists swimming: \"one of the best swimming holes in the Ocala National Forest\", gently sloped spring basin, constant 72 F.",
+        "sources": [
+          {
+            "title": "Alexander Springs Recreation Area | Forest Service",
+            "url": "https://www.fs.usda.gov/r08/florida/recreation/alexander-springs-recreation-area"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Alexander Springs Recreation Area | Forest Service",
+          "url": "https://www.fs.usda.gov/r08/florida/recreation/alexander-springs-recreation-area"
+        },
+        {
+          "title": "SJRWMD: Alexander Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/alexander/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise clear water with shallow areas, paddling plus swimming, and the campground. Complaints mention entrance fees, weekday concession closures, limited water access, and boardwalk repairs.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g29163-d146918-Reviews-Alexander_Springs-Altoona_Lake_County_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/alexander-springs-altoona",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1939": {
+      "key": "juniper",
+      "name": "Juniper Springs",
+      "park": "Juniper Springs Recreation Area (Ocala National Forest)",
+      "county": "Marion",
+      "manager": "USDA Forest Service (concessionaire Naventure)",
+      "officialUrl": "https://www.fs.usda.gov/r08/florida/recreation/juniper-springs-recreation-area",
+      "fdepId": 1939,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Forest Service describes the swimming pool (shallow at one end, deep enough to jump at the other). Its restrictions list also says \"No wading in the spring or runs\", which appears aimed at protecting vegetation; confirm locally.",
+        "sources": [
+          {
+            "title": "Juniper Springs Recreation Area | Forest Service",
+            "url": "https://www.fs.usda.gov/r08/florida/recreation/juniper-springs-recreation-area"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Juniper Springs Recreation Area | Forest Service",
+          "url": "https://www.fs.usda.gov/r08/florida/recreation/juniper-springs-recreation-area"
+        },
+        {
+          "title": "SJRWMD: Juniper Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/juniper/"
+        },
+        {
+          "title": "Only In Ocala: Juniper Springs Recreation Area fees, hours (secondary)",
+          "url": "https://onlyinocala.com/juniper-springs-ocala"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the spring pool, the Juniper Run paddle, and the historic setting. Complaints mention the per-person fee, closed or worn boardwalks and trails, and strict staff.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34637-d3326717-Reviews-Juniper_Springs_Recreation_Area-Silver_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/juniper-springs-recreation-area-silver-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2709": {
+      "key": "fanning",
+      "name": "Fanning Springs",
+      "park": "Fanning Springs State Park",
+      "county": "Levy",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/fanning-springs-state-park",
+      "fdepId": 2709,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming; BUT notice effective Dec 22, 2026: \"There is currently no swimming available at Fanning Springs State Park.\" Treat as temporarily closed until the park lifts the notice.",
+        "sources": [
+          {
+            "title": "Fanning Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/fanning-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd (currently)",
+      "sources": [
+        {
+          "title": "Fanning Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/fanning-springs-state-park"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "closure": {
+        "notice": "Closed to swimming as of Dec 22, 2026",
+        "detail": "The park notice says there is currently no swimming available at Fanning Springs State Park.",
+        "sourceTitle": "Fanning Springs State Park",
+        "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/fanning-springs-state-park",
+        "effective": "2026-12-22"
+      },
+      "visitors": {
+        "summary": "Visitors praise the spring under cypress, the low fee, picnic areas, and the boardwalk. Complaints mention a steep slippery way into the water, cold water for small children, and a smaller spring than nearby Manatee Springs.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g2333156-d601055-Reviews-Fanning_Springs_State_Park-Fanning_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/fanning-springs-state-park-fanning-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2194": {
+      "key": "manatee",
+      "name": "Manatee Springs",
+      "park": "Manatee Springs State Park",
+      "county": "Levy",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/manatee-springs-state-park",
+      "fdepId": 2194,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming; calls it a popular cooling-off spot. No closure notice on the page fetched Dec 24, 2026.",
+        "sources": [
+          {
+            "title": "Manatee Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/manatee-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Manatee Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/manatee-springs-state-park"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the cypress boardwalk, clear cool water, turtles, winter manatees, and quiet camping. Complaints mention showers and septic issues, tent and cabin condition, and no EV charging.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34131-d117334-Reviews-Manatee_Springs_State_Park-Chiefland_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/manatee-springs-state-park-chiefland",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2605": {
+      "key": "madison",
+      "name": "Madison Blue Spring",
+      "park": "Madison Blue Spring State Park",
+      "county": "Madison",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/madison-blue-spring-state-park",
+      "fdepId": 2605,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming; BUT notice effective Dec 15, 2026: \"The spring at Madison Blue Springs State Park is closed to swimming.\" Temporary closure.",
+        "sources": [
+          {
+            "title": "Madison Blue Spring State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/madison-blue-spring-state-park"
+          },
+          {
+            "title": "Swimming and Diving at Madison Blue | Florida State Parks",
+            "url": "https://www.floridastateparks.org/learn/swimming-and-diving-madison-blue"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Madison Blue Spring State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/madison-blue-spring-state-park"
+        },
+        {
+          "title": "Swimming and Diving at Madison Blue | Florida State Parks",
+          "url": "https://www.floridastateparks.org/learn/swimming-and-diving-madison-blue"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "closure": {
+        "notice": "Closed to swimming as of Dec 15, 2026",
+        "detail": "The park notice says the spring at Madison Blue Spring State Park is closed to swimming.",
+        "sourceTitle": "Madison Blue Spring State Park",
+        "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/madison-blue-spring-state-park",
+        "effective": "2026-12-15"
+      },
+      "visitors": {
+        "summary": "Visitors praise the clear spring and caves, the fee, and picnic facilities. Complaints mention being turned away at capacity, cold or murky water, swimming closures, and limited accessibility.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34387-d4355094-Reviews-Madison_Blue_Springs_State_Park-Lee_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/madison-blue-springs-state-park-lee",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1859": {
+      "key": "wakulla",
+      "name": "Wakulla Springs",
+      "park": "Edward Ball Wakulla Springs State Park",
+      "county": "Wakulla",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/edward-ball-wakulla-springs-state-park",
+      "fdepId": 1859,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming and says visitors can swim where mastodons once roamed. Lodge concession: swimming area open dawn to dusk, lifeguards in summer, high dive.",
+        "sources": [
+          {
+            "title": "Edward Ball Wakulla Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/edward-ball-wakulla-springs-state-park"
+          },
+          {
+            "title": "Swimming - The Lodge at Wakulla Springs (park concession)",
+            "url": "https://thelodgeatwakullasprings.com/swimming/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Edward Ball Wakulla Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/edward-ball-wakulla-springs-state-park"
+        },
+        {
+          "title": "Swimming - The Lodge at Wakulla Springs",
+          "url": "https://thelodgeatwakullasprings.com/swimming/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the narrated river boat tour, wildlife, the historic lodge, clear water, and value. Complaints mention boat-tour booking problems and occasional service issues.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34713-d6485983-Reviews-Edward_Ball_Wakulla_Springs_State_Park-Wakulla_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/edward-ball-wakulla-springs-state-park-wakulla-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1934": {
+      "key": "homosassa",
+      "name": "Homosassa Springs",
+      "park": "Ellie Schiller Homosassa Springs Wildlife State Park",
+      "county": "Citrus",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/ellie-schiller-homosassa-springs-wildlife-state-park",
+      "fdepId": 1934,
+      "swimming": {
+        "status": "No",
+        "rule": "Wildlife park; swimming is not listed among experiences (birding, boat tours, hiking, picnicking, tours, wildlife viewing). Visitors view the spring from the underwater observatory.",
+        "sources": [
+          {
+            "title": "Ellie Schiller Homosassa Springs Wildlife State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/ellie-schiller-homosassa-springs-wildlife-state-park"
+          }
+        ],
+        "caveat": "Inferred: swimming is not listed among the park experiences. The park page does not explicitly say that swimming is prohibited."
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Ellie Schiller Homosassa Springs Wildlife State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/ellie-schiller-homosassa-springs-wildlife-state-park"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise close views of manatees and rescued wildlife, friendly staff, and the underwater observatory. Complaints mention hurricane damage, closed buildings, and parking or entry logistics. This is a wildlife park; swimming is not listed.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34301-d130408-Reviews-Ellie_Schiller_Homosassa_Springs_Wildlife_State_Park-Homosassa_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/ellie-schiller-homosassa-springs-wildlife-state-park-homosassa-2",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2417": {
+      "key": "deleon",
+      "name": "De Leon Springs",
+      "park": "De Leon Springs State Park",
+      "county": "Volusia",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/de-leon-springs-state-park",
+      "fdepId": 2417,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park describes a recreational swimming area with refreshing 72-degree spring water, depths from 18 inches to 30 feet at the boil.",
+        "sources": [
+          {
+            "title": "De Leon Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/de-leon-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "De Leon Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/de-leon-springs-state-park"
+        },
+        {
+          "title": "SJRWMD: De Leon Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/de-leon/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the swimming area, the pancake house at the Old Sugar Mill, boat rides, trails, and history. Complaints mention a re-entry incident and restaurant prices.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34174-d7396548-Reviews-De_Leon_Springs_State_Park-De_Leon_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/deleon-spring-state-park-de-leon-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2108": {
+      "key": "gilchrist",
+      "name": "Gilchrist Blue Springs",
+      "park": "Ruth B. Kirby Gilchrist Blue Springs State Park",
+      "county": "Gilchrist",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/gilchrist-blue-springs-state-park",
+      "fdepId": 2108,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park says paddling, snorkeling and swimming are popular; BUT since Oct 1, 2026 \"the park currently has no day-use access due to the construction\" (camping only).",
+        "sources": [
+          {
+            "title": "Ruth B. Kirby Gilchrist Blue Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/gilchrist-blue-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Ruth B. Kirby Gilchrist Blue Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/gilchrist-blue-springs-state-park"
+        },
+        {
+          "title": "Florida Forever Plan 2026: Florida's First Magnitude Springs (notes Gilchrist Blue is second-magnitude)",
+          "url": "https://floridadep.gov/sites/default/files/FLDEP_DSL_OES_FF_2026_FloridasFirstMagnitudeSprings.pdf"
+        }
+      ],
+      "closure": {
+        "notice": "Closed to swimming as of Oct 1, 2026",
+        "detail": "The park currently has no day-use access due to construction, so swimming is not available to day visitors.",
+        "sourceTitle": "Gilchrist Blue Springs State Park",
+        "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/gilchrist-blue-springs-state-park",
+        "effective": "2026-10-01"
+      },
+      "visitors": {
+        "summary": "Visitors praise the clear blue water, kayaking, snorkeling, and manatees in cooler months. Complaints mention upkeep during the management transition, shared bathrooms, a slippery launch, and construction barricades.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34287-d2225747-Reviews-Blue_Springs_Park-High_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://es.yelp.com/biz/gilchrist-blue-springs-state-park-high-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1888": {
+      "key": "poe",
+      "name": "Poe Springs",
+      "park": "Poe Springs Park (Alachua County)",
+      "county": "Alachua",
+      "manager": "Alachua County Parks and Open Space",
+      "officialUrl": "https://alachuacounty.us/Depts/Parks/Pages/Details.aspx?park=Poe+Springs+Park",
+      "fdepId": 1888,
+      "swimming": {
+        "status": "Yes",
+        "rule": "County lists swimming among park features; BUT \"Water Area is Closed off until further notice\" (county news July 15, 2026 cited poor water clarity; park page now cites water level).",
+        "sources": [
+          {
+            "title": "Poe Springs Park | Alachua County",
+            "url": "https://alachuacounty.us/Depts/Parks/Pages/Details.aspx?park=Poe+Springs+Park"
+          },
+          {
+            "title": "Poe Springs Swimming Area Temporarily Closed | Alachua County",
+            "url": "https://alachuacounty.us/news/Article/Pages/Poe-Springs-Swimming-Area-Temporarily-Closed.aspx"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Poe Springs Park | Alachua County",
+          "url": "https://alachuacounty.us/Depts/Parks/Pages/Details.aspx?park=Poe+Springs+Park"
+        },
+        {
+          "title": "Poe Springs Swimming Area Temporarily Closed | Alachua County",
+          "url": "https://alachuacounty.us/news/Article/Pages/Poe-Springs-Swimming-Area-Temporarily-Closed.aspx"
+        },
+        {
+          "title": "SRWMD Governing Board agenda Oct 14, 2025 (priority list with magnitudes)",
+          "url": "https://www.mysuwanneeriver.com/ArchiveCenter/ViewFile/Item/1714"
+        }
+      ],
+      "closure": {
+        "notice": "Closed to swimming as of Jul 15, 2026",
+        "detail": "Alachua County says the water area is closed until further notice. County news on Jul 15, 2026 cited poor water clarity; the park page now cites water level.",
+        "sourceTitle": "Poe Springs swimming area temporarily closed",
+        "sourceUrl": "https://alachuacounty.us/news/Article/Pages/Poe-Springs-Swimming-Area-Temporarily-Closed.aspx",
+        "effective": "2026-07-15"
+      },
+      "visitors": {
+        "summary": "Visitors praise clear water, a quiet family setting, a lower fee than nearby private parks, picnic areas, and paddling. Complaints mention stairs to the water, construction, and summer crowds.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34287-d4476358-Reviews-Poe_Springs_Park-High_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/poe-springs-park-high-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "devil": {
+      "key": "devil",
+      "name": "Devil's Den Prehistoric Spring",
+      "park": "Devil's Den Spring (private)",
+      "county": "Levy",
+      "manager": "Private",
+      "officialUrl": "https://devilsden.com/",
+      "fdepId": null,
+      "swimming": {
+        "status": "No",
+        "rule": "\"Spring access is limited to snorkelers and scuba divers only\"; \"We do not allow general swimming in the den\" but non-certified visitors may snorkel. Reservations required to snorkel.",
+        "sources": [
+          {
+            "title": "Devil's Den Spring (official site)",
+            "url": "https://devilsden.com/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": "Magnitude is not listed. Devil's Den is not in the FDEP springs dataset.",
+      "magnitudeValue": "Not listed",
+      "sources": [
+        {
+          "title": "Devil's Den Spring (official site)",
+          "url": "https://devilsden.com/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the underground spring cave, clean grounds, friendly staff, and snorkeling without dive certification. Complaints mention a dark cave, cold water, and dive orientation. General swimming is not allowed.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34740-d123106-Reviews-Devil_s_Den-Williston_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/devils-den-prehistoric-spring-williston-2",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1736": {
+      "key": "threesisters",
+      "name": "Three Sisters Springs",
+      "park": "Three Sisters Springs unit, Crystal River National Wildlife Refuge",
+      "county": "Citrus",
+      "manager": "U.S. Fish and Wildlife Service (land access managed with City of Crystal River)",
+      "officialUrl": "https://www.fws.gov/refuge/crystal-river",
+      "fdepId": 1736,
+      "swimming": {
+        "status": "Seasonal",
+        "rule": "Swimming/paddling is only from the water (no water access from land). Paddle craft allowed inside Three Sisters Springs April 1 to November 14. From Nov 15 to Mar 31 winter manatee sanctuaries are in effect, and the springs may be temporarily closed to in-water access when manatees are inside.",
+        "sources": [
+          {
+            "title": "Crystal River National Wildlife Refuge | FWS",
+            "url": "https://www.fws.gov/refuge/crystal-river"
+          },
+          {
+            "title": "Crystal River NWR visitor tearsheet (PDF) | FWS",
+            "url": "https://www.fws.gov/sites/default/files/documents/CrystalRiverTearsheet16.pdf"
+          },
+          {
+            "title": "50 CFR 17.108 manatee protection areas (eCFR)",
+            "url": "https://www.ecfr.gov/current/title-50/chapter-I/subchapter-B/part-17/subpart-J/section-17.108"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Crystal River National Wildlife Refuge | FWS",
+          "url": "https://www.fws.gov/refuge/crystal-river"
+        },
+        {
+          "title": "Ticket Information | City of Crystal River",
+          "url": "https://www.crystalriverfl.org/1327/Ticket-Information"
+        },
+        {
+          "title": "Crystal River NWR visitor tearsheet (PDF)",
+          "url": "https://www.fws.gov/sites/default/files/documents/CrystalRiverTearsheet16.pdf"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise winter manatee viewing, clear springs, and the boardwalk. Complaints mention land-entry fees, the shuttle schedule, and fewer manatees outside winter.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34162-d2556234-Reviews-Three_Sisters_Springs-Crystal_River_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/three-sisters-springs-crystal-river-2",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1605": {
+      "key": "kingsbay",
+      "name": "Crystal River / King's Bay",
+      "park": "Crystal River National Wildlife Refuge (Kings Bay); King's Bay Park (city)",
+      "county": "Citrus",
+      "manager": "U.S. Fish and Wildlife Service; City of Crystal River",
+      "officialUrl": "https://www.fws.gov/refuge/crystal-river",
+      "fdepId": 1605,
+      "swimming": {
+        "status": "Seasonal",
+        "rule": "Visitors snorkel and swim in Kings Bay; except areas closed as winter manatee sanctuaries, the refuge waters are open. Seven sanctuaries are in effect Nov 15-Mar 31 and restrict all activities including human entry. Kings Bay springs discharge constant 72 F water.",
+        "sources": [
+          {
+            "title": "Crystal River National Wildlife Refuge | FWS",
+            "url": "https://www.fws.gov/refuge/crystal-river"
+          },
+          {
+            "title": "Crystal River NWR visitor tearsheet (PDF) | FWS",
+            "url": "https://www.fws.gov/sites/default/files/documents/CrystalRiverTearsheet16.pdf"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st (springs group)",
+      "sources": [
+        {
+          "title": "Crystal River National Wildlife Refuge | FWS",
+          "url": "https://www.fws.gov/refuge/crystal-river"
+        },
+        {
+          "title": "Crystal River NWR visitor tearsheet (PDF)",
+          "url": "https://www.fws.gov/sites/default/files/documents/CrystalRiverTearsheet16.pdf"
+        },
+        {
+          "title": "50 CFR 17.108 (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-50/chapter-I/subchapter-B/part-17/subpart-J/section-17.108"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise kayak launching and picnicking near the springs, plus manatee sightings. Complaints mention paid parking, tickets, and bathroom cleanliness.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34162-d13297872-Reviews-King_s_Bay_Park-Crystal_River_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          }
+        ]
+      }
+    },
+    "1864": {
+      "key": "warm",
+      "name": "Warm Mineral Springs",
+      "park": "Warm Mineral Springs Park (City of North Port)",
+      "county": "Sarasota",
+      "manager": "City of North Port",
+      "officialUrl": "https://www.northportfl.gov/Community-Recreation/Parks-Facilities/Warm-Mineral-Springs-Park",
+      "fdepId": 1864,
+      "swimming": {
+        "status": "Yes",
+        "rule": "City park for soaking/swimming with lifeguards; family swimwear required; scuba not permitted; children under 11 must be with an adult 18+.",
+        "sources": [
+          {
+            "title": "Warm Mineral Springs Park - North Port, FL",
+            "url": "https://www.northportfl.gov/Community-Recreation/Parks-Facilities/Warm-Mineral-Springs-Park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": "Magnitude is not confirmed. The FDEP dataset lists Unknown.",
+      "magnitudeValue": "Not confirmed",
+      "sources": [
+        {
+          "title": "Warm Mineral Springs Park - North Port, FL",
+          "url": "https://www.northportfl.gov/Community-Recreation/Parks-Facilities/Warm-Mineral-Springs-Park"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the warm water and old-Florida feel of a soak. Complaints mention missing showers after hurricane damage, admission price for the current condition, rules enforcement, accessibility, and skin irritation.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34488-d2041972-Reviews-Warm_Mineral_Springs-North_Port_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/warm-mineral-springs-park-north-port",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2384": {
+      "key": "morrison",
+      "name": "Morrison Springs",
+      "park": "Morrison Springs County Park",
+      "county": "Walton",
+      "manager": "Walton County (state-owned, leased to county)",
+      "officialUrl": "https://www.mywaltonfl.gov/523/Morrison-Springs",
+      "fdepId": 2384,
+      "swimming": {
+        "status": "Not confirmed",
+        "rule": "County page describes Morrison as a popular diving spot with a diving dock and boat ramp, but does not explicitly mention swimming. Visitor reviews describe swimming, rope swings and a small beach.",
+        "sources": [
+          {
+            "title": "Morrison Springs | Walton County",
+            "url": "https://www.mywaltonfl.gov/523/Morrison-Springs"
+          }
+        ],
+        "caveat": "Not confirmed. The county page describes a diving spot and does not mention swimming."
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Morrison Springs | Walton County",
+          "url": "https://www.mywaltonfl.gov/523/Morrison-Springs"
+        },
+        {
+          "title": "DEP ARC: Morrison Springs management plan item",
+          "url": "https://publicfiles.dep.state.fl.us/DSL/OES/ARC/Agendas/December_2026/December11_CouncilMeeting/Item12_MorrisonSprings_MP.pdf"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise very clear water, the diving dock, rope swings, cheap entry, and quiet weekdays. Complaints mention crowds, trash, dirty restrooms, and cold water. The county page describes diving and does not confirm swimming.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g28930-d672192-Reviews-Morrison_Springs_County_Park-Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/morrison-springs-ponce-de-leon",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2688": {
+      "key": "ponce",
+      "name": "Ponce de Leon Springs",
+      "park": "Ponce de Leon Springs State Park",
+      "county": "Holmes",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/ponce-de-leon-springs-state-park",
+      "fdepId": 2688,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming and snorkeling among experiences.",
+        "sources": [
+          {
+            "title": "Ponce de Leon Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/ponce-de-leon-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Ponce de Leon Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/ponce-de-leon-springs-state-park"
+        },
+        {
+          "title": "SpringsWatch: Panhandle Springs - Florida Springs Institute",
+          "url": "https://floridaspringsinstitute.org/springswatch-panhandle-springs/"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise crystal-clear water, clean facilities, a shallow area for small children, and cheap entry. Complaints mention cold water and slippery rocks.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34572-d2225554-Reviews-Ponce_de_Leon_Springs_State_Park-Ponce_de_Leon_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/ponce-de-leon-springs-state-park-ponce-de-leon",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2224": {
+      "key": "vortex",
+      "name": "Vortex Spring",
+      "park": "Vortex Spring Adventures (private)",
+      "county": "Holmes",
+      "manager": "Private",
+      "officialUrl": "https://vortexspring.com/",
+      "fdepId": 2224,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Operator lists swimming in 68-degree spring water; day admission covers the swim area. Waiver required before swimming.",
+        "sources": [
+          {
+            "title": "Vortex Spring Adventures (official site)",
+            "url": "https://vortexspring.com/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Vortex Spring Adventures",
+          "url": "https://vortexspring.com/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise dive training and the cave. Complaints mention bathrooms, trash, noise from camping and trail riders, and poor visibility on some dive trips.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34572-d1840488-Reviews-Vortex_Springs-Ponce_de_Leon_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/vortex-spring-adventures-ponce-de-leon",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2256": {
+      "key": "peacock",
+      "name": "Peacock Springs",
+      "park": "Wes Skiles Peacock Springs State Park",
+      "county": "Suwannee",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/wes-skiles-peacock-springs-state-park",
+      "fdepId": 2256,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park: \"Swimming in Peacock Springs and Orange Grove Sink are popular activities during the summer.\" Only certified scuba divers may explore the caverns.",
+        "sources": [
+          {
+            "title": "Wes Skiles Peacock Springs State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/wes-skiles-peacock-springs-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Wes Skiles Peacock Springs State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/wes-skiles-peacock-springs-state-park"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise snorkeling, cave diving, and the nature trail. Complaints mention the dirt access road, portable toilets, duckweed, and ticks.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34394-d3947896-Reviews-Wes_Skiles_Peacock_Springs_State_Park-Live_Oak_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/wes-skiles-peacock-springs-state-park-live-oak-2",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2283": {
+      "key": "troy",
+      "name": "Troy Spring",
+      "park": "Troy Spring State Park",
+      "county": "Lafayette",
+      "manager": "Florida State Parks (FDEP)",
+      "officialUrl": "https://www.floridastateparks.org/parks-and-trails/troy-spring-state-park",
+      "fdepId": 2283,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Park lists swimming; BUT notice effective Dec 15, 2026: \"The spring at Troy Spring State Park is currently closed to swimming.\" Only open-water scuba with certification; no solo diving.",
+        "sources": [
+          {
+            "title": "Troy Spring State Park | Florida State Parks",
+            "url": "https://www.floridastateparks.org/parks-and-trails/troy-spring-state-park"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Troy Spring State Park | Florida State Parks",
+          "url": "https://www.floridastateparks.org/parks-and-trails/troy-spring-state-park"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "closure": {
+        "notice": "Closed to swimming as of Dec 15, 2026",
+        "detail": "The park notice says the spring at Troy Spring State Park is currently closed to swimming.",
+        "sourceTitle": "Troy Spring State Park",
+        "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/troy-spring-state-park",
+        "effective": "2026-12-15"
+      },
+      "visitors": {
+        "summary": "Visitors praise the clear deep spring, the sunken steamboat, and quiet clean facilities. Complaints mention the quick drop-off, flooding that shrinks the beach, and no park map.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34100-d3947914-Reviews-Troy_Spring_State_Park-Branford_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/troy-spring-state-park-branford",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2162": {
+      "key": "royal",
+      "name": "Royal Springs",
+      "park": "Royal Springs (Suwannee County park)",
+      "county": "Suwannee",
+      "manager": "Suwannee County Parks & Recreation",
+      "officialUrl": "https://suwanneeparks.com/royal-springs/",
+      "fdepId": 2162,
+      "swimming": {
+        "status": "Yes",
+        "rule": "County: large spring boil popular with swimmers and divers; amenities include swimming, snorkeling and a diving platform.",
+        "sources": [
+          {
+            "title": "Royal Springs - Suwannee Parks & Recreation",
+            "url": "https://suwanneeparks.com/royal-springs/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "3rd",
+      "sources": [
+        {
+          "title": "Royal Springs - Suwannee Parks & Recreation",
+          "url": "https://suwanneeparks.com/royal-springs/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the jumping platform and clear cool water. Complaints mention dogs being turned away and portable toilets only.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34673-d17804750-Reviews-Royal_Springs_Park-Suwannee_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/royal-springs-o-brien",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1941": {
+      "key": "littleriver",
+      "name": "Little River Springs",
+      "park": "Little River Springs (Suwannee County park)",
+      "county": "Suwannee",
+      "manager": "Suwannee County Parks & Recreation",
+      "officialUrl": "https://suwanneeparks.com/little-river-springs/",
+      "fdepId": 1941,
+      "swimming": {
+        "status": "Yes",
+        "rule": "County: popular destination for swimming, snorkeling, canoeing and kayaking; 72-degree water.",
+        "sources": [
+          {
+            "title": "Little River Springs - Suwannee Parks & Recreation",
+            "url": "https://suwanneeparks.com/little-river-springs/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Little River Springs - Suwannee Parks & Recreation",
+          "url": "https://suwanneeparks.com/little-river-springs/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ]
+    },
+    "1792": {
+      "key": "kelly",
+      "name": "Rock Springs (Kelly Park)",
+      "park": "Kelly Park / Rock Springs (Orange County)",
+      "county": "Orange",
+      "manager": "Orange County Parks and Recreation",
+      "officialUrl": "https://www.ocfl.net/CultureParks/Parks.aspx?m=dtlvw&d=22",
+      "fdepId": 1792,
+      "swimming": {
+        "status": "Yes",
+        "rule": "County: tubing and swimming at Kelly Rock Springs; natural spring 68 degrees year round. Swimming area closes one hour before park closing and during lightning.",
+        "sources": [
+          {
+            "title": "Parks - Kelly Park/Rock Springs | Orange County",
+            "url": "https://www.ocfl.net/CultureParks/Parks.aspx?m=dtlvw&d=22"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Parks - Kelly Park/Rock Springs | Orange County",
+          "url": "https://www.ocfl.net/CultureParks/Parks.aspx?m=dtlvw&d=22"
+        },
+        {
+          "title": "SJRWMD: Rock Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/rock/"
+        },
+        {
+          "title": "DEP Final Order: Wekiwa Spring and Rock Springs BMAP",
+          "url": "https://floridadep.gov/sites/default/files/25-1049.pdf"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the spring and tubing run for families, plus value. Complaints mention vehicle limits, early lines, crowds, murky water when busy, and online ticket signup.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g29171-d116904-Reviews-Kelly_Park-Apopka_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/kelly-park-apopka",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1801": {
+      "key": "salt",
+      "name": "Salt Springs (Marion)",
+      "park": "Salt Springs Recreation Area (Ocala National Forest)",
+      "county": "Marion",
+      "manager": "USDA Forest Service (concessionaire Naventure)",
+      "officialUrl": "https://www.fs.usda.gov/r08/florida/recreation/salt-springs-recreation-area",
+      "fdepId": 1801,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Forest Service lists swimming in the springs among activities; swimmers enjoy the clear waters of Salt Springs Run nearest its source.",
+        "sources": [
+          {
+            "title": "Salt Springs Recreation Area | Forest Service",
+            "url": "https://www.fs.usda.gov/r08/florida/recreation/salt-springs-recreation-area"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Salt Springs Recreation Area | Forest Service",
+          "url": "https://www.fs.usda.gov/r08/florida/recreation/salt-springs-recreation-area"
+        },
+        {
+          "title": "SJRWMD: Salt Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/salt/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise shallow kid-friendly areas, crabs and fish, clean grounds, and picnic spots. Complaints mention the per-person fee, a small swim area, and the site working better as a camping base.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34609-d4266437-Reviews-Salt_Springs_Recreation_Area-Salt_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/salt-springs-recreation-area-fort-mc-coy",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "1890": {
+      "key": "silverglen",
+      "name": "Silver Glen Springs",
+      "park": "Silver Glen Springs Recreation Area (Ocala National Forest)",
+      "county": "Marion",
+      "manager": "USDA Forest Service (concessionaire Naventure)",
+      "officialUrl": "https://www.fs.usda.gov/r08/florida/recreation/silver-glen-springs-recreation-area",
+      "fdepId": 1890,
+      "swimming": {
+        "status": "Yes",
+        "rule": "Forest Service: popular swimming hole; stay within marked swimming boundaries; no diving or SCUBA.",
+        "sources": [
+          {
+            "title": "Silver Glen Springs Recreation Area | Forest Service",
+            "url": "https://www.fs.usda.gov/r08/florida/recreation/silver-glen-springs-recreation-area"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "1st",
+      "sources": [
+        {
+          "title": "Silver Glen Springs Recreation Area | Forest Service",
+          "url": "https://www.fs.usda.gov/r08/florida/recreation/silver-glen-springs-recreation-area"
+        },
+        {
+          "title": "SJRWMD: Silver Glen Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/silver-glen/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise clear shallow water for swimming and snorkeling. Complaints mention the per-person fee, strict staff, loud music, boats near the spring, and weekend capacity.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34609-d3501776-Reviews-Silver_Glen_Springs_Recreation_Area-Salt_Springs_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/silver-glen-springs-salt-springs",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2576": {
+      "key": "gemini",
+      "name": "Gemini Springs",
+      "park": "Gemini Springs Park (Volusia County)",
+      "county": "Volusia",
+      "manager": "Volusia County",
+      "officialUrl": "https://www.volusia.org/services/community-services/parks-recreation-and-culture/parks-and-trails/park-facilities-and-locations/ecological-nature-parks/gemini-springs-park.stml",
+      "fdepId": 2576,
+      "swimming": {
+        "status": "No",
+        "rule": "\"Swimming is not permitted until further notice.\" Fences surround the water.",
+        "sources": [
+          {
+            "title": "Gemini Springs Park | Volusia County",
+            "url": "https://www.volusia.org/services/community-services/parks-recreation-and-culture/parks-and-trails/park-facilities-and-locations/ecological-nature-parks/gemini-springs-park.stml"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": "Magnitude is conflicting: 2nd according to SJRWMD, 3rd in the FDEP dataset.",
+      "magnitudeValue": "2nd (SJRWMD) / 3rd (FDEP dataset)",
+      "sources": [
+        {
+          "title": "Gemini Springs Park | Volusia County",
+          "url": "https://www.volusia.org/services/community-services/parks-recreation-and-culture/parks-and-trails/park-facilities-and-locations/ecological-nature-parks/gemini-springs-park.stml"
+        },
+        {
+          "title": "SJRWMD: Gemini Springs",
+          "url": "https://www.sjrwmd.com/waterways/springs/gemini/"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise free well-kept trails, picnic areas, and wildlife. Complaints mention that swimming is closed and that the water can look impaired or murky.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34175-d2548415-Reviews-Gemini_Springs_Park-DeBary_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/gemini-springs-park-debary",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2175": {
+      "key": "hart",
+      "name": "Hart Springs",
+      "park": "Hart Springs Park & Campground (Gilchrist County)",
+      "county": "Gilchrist",
+      "manager": "Gilchrist County",
+      "officialUrl": "https://hartsprings.com/",
+      "fdepId": 2175,
+      "swimming": {
+        "status": "Yes",
+        "rule": "County park site: swimming in the spring-fed swimming area; jump dock, stairs and ADA ramp. No lifeguard on duty.",
+        "sources": [
+          {
+            "title": "Activities - Hart Springs",
+            "url": "https://hartsprings.com/activities/"
+          },
+          {
+            "title": "Hart Springs (official site)",
+            "url": "https://hartsprings.com/"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "2nd",
+      "sources": [
+        {
+          "title": "Hart Springs (official site)",
+          "url": "https://hartsprings.com/"
+        },
+        {
+          "title": "Activities - Hart Springs",
+          "url": "https://hartsprings.com/activities/"
+        },
+        {
+          "title": "Hart Springs rates (PDF)",
+          "url": "https://hartsprings.com/wp-content/uploads/Hart-Springs-Rates-Approved-at-04.06.26-BOCC-Meeting.pdf"
+        },
+        {
+          "title": "Gilchrist County Parks and Recreation",
+          "url": "https://gilchrist.fl.us/parks-and-recreation/"
+        }
+      ],
+      "visitors": {
+        "summary": "Visitors praise the large swimming area, off-season upkeep, and the family campground. Complaints mention campground management, flood or brown-water closures, and no hot water in bathrooms.",
+        "links": [
+          {
+            "site": "TripAdvisor",
+            "url": "https://www.tripadvisor.com/Attraction_Review-g34078-d12556312-Reviews-Hart_Springs-Bell_Florida.html",
+            "label": "Reviews on TripAdvisor"
+          },
+          {
+            "site": "Yelp",
+            "url": "https://www.yelp.com/biz/hart-springs-park-bell",
+            "label": "Reviews on Yelp"
+          }
+        ]
+      }
+    },
+    "2661": {
+      "key": "green",
+      "name": "Green Spring",
+      "park": "Green Springs Park (Volusia County)",
+      "county": "Volusia",
+      "manager": "Volusia County",
+      "officialUrl": "https://www.volusia.org/services/community-services/parks-recreation-and-culture/parks-and-trails/park-facilities-and-locations/ecological-nature-parks/green-spring-park.stml",
+      "fdepId": 2661,
+      "swimming": {
+        "status": "No",
+        "rule": "\"Swimming and fishing are not permitted.\"",
+        "sources": [
+          {
+            "title": "Green Springs Park | Volusia County",
+            "url": "https://www.volusia.org/services/community-services/parks-recreation-and-culture/parks-and-trails/park-facilities-and-locations/ecological-nature-parks/green-spring-park.stml"
+          }
+        ],
+        "caveat": null
+      },
+      "magnitudeNote": null,
+      "magnitudeValue": "3rd",
+      "sources": [
+        {
+          "title": "Green Springs Park | Volusia County",
+          "url": "https://www.volusia.org/services/community-services/parks-recreation-and-culture/parks-and-trails/park-facilities-and-locations/ecological-nature-parks/green-spring-park.stml"
+        },
+        {
+          "title": "Florida Springs dataset (FDEP Open Data)",
+          "url": "https://geodata.dep.state.fl.us/datasets/florida-springs"
+        }
+      ]
+    }
+  }
+}
