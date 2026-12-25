@@ -610,6 +610,48 @@
     input.required = type !== 'text' || autocomplete === 'nickname';
     return input;
   }
+  function errNode(id) {
+    var node = document.createElement('p');
+    node.className = 'member-err';
+    node.id = id;
+    node.setAttribute('role', 'alert');
+    return node;
+  }
+  function linkErr(input, err, on) {
+    if (!input || !err) return;
+    var ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    var at = ids.indexOf(err.id);
+    if (on && at < 0) ids.push(err.id);
+    if (!on && at >= 0) ids.splice(at, 1);
+    if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+    else input.removeAttribute('aria-describedby');
+  }
+  function markInvalid(err, inputs, on) {
+    (inputs || []).forEach(function (input) {
+      if (!input) return;
+      if (on) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      linkErr(input, err, on);
+    });
+  }
+  function clearErr(err, inputs) {
+    err.textContent = '';
+    markInvalid(err, inputs, false);
+  }
+  function showErr(err, text, inputs) {
+    err.textContent = '';
+    markInvalid(err, inputs, !!(inputs && inputs.length));
+    var apply = function () { err.textContent = text; };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
+    else setTimeout(apply, 0);
+  }
+  function watchInvalid(input, isOk) {
+    input.addEventListener('input', function () {
+      var ok = isOk ? isOk() : input.checkValidity();
+      if (!ok) return;
+      input.removeAttribute('aria-invalid');
+    });
+  }
   function stayControl() {
     var label = document.createElement('label');
     label.className = 'member-stay';
@@ -646,9 +688,10 @@
     email.spellcheck = false;
     var pass = makeInput('password', 'current-password');
     pass.name = 'password';
-    var signErr = document.createElement('p');
-    signErr.className = 'member-err';
-    signErr.hidden = true;
+    var signErr = errNode('memberSignErr');
+    var signFields = [email, pass];
+    watchInvalid(email);
+    watchInvalid(pass);
     var signRow = document.createElement('div');
     signRow.className = 'member-row';
     var signBtn = document.createElement('button');
@@ -702,9 +745,11 @@
       });
       picker.appendChild(btn);
     });
-    var joinErr = document.createElement('p');
-    joinErr.className = 'member-err';
-    joinErr.hidden = true;
+    var joinErr = errNode('memberJoinErr');
+    var joinFields = [jEmail, jPass, jHandle];
+    watchInvalid(jEmail);
+    watchInvalid(jPass);
+    watchInvalid(jHandle, function () { return !!cleanHandle(jHandle.value); });
     var joinBtn = document.createElement('button');
     joinBtn.type = 'submit';
     joinBtn.className = 'shell-tool';
@@ -731,39 +776,37 @@
     show('sign');
     signForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      signErr.hidden = true;
-      if (!bootFirebase()) { signErr.textContent = 'Sign-in is not available on this page.'; signErr.hidden = false; return; }
+      clearErr(signErr, signFields);
+      if (!bootFirebase()) { showErr(signErr, 'Sign-in is not available on this page.'); return; }
       signBtn.disabled = true;
       applyPersistence(signStay.box.checked).then(function () {
         return firebase.auth().signInWithEmailAndPassword(email.value.trim(), pass.value);
       }).then(function () {
         pass.value = '';
+        clearErr(signErr, signFields);
         dlg.close();
       }, function (err) {
         pass.value = '';
-        signErr.textContent = authError(err);
-        signErr.hidden = false;
+        showErr(signErr, authError(err), signFields);
       }).then(function () { signBtn.disabled = false; });
     });
     forgot.addEventListener('click', function () {
-      signErr.hidden = true;
+      clearErr(signErr, signFields);
       var to = email.value.trim();
-      if (!to) { signErr.textContent = 'Type the email first, then ask for the reset note.'; signErr.hidden = false; return; }
+      if (!to) { showErr(signErr, 'Type the email first, then ask for the reset note.', [email]); return; }
       if (!bootFirebase()) return;
       firebase.auth().sendPasswordResetEmail(to).then(function () {
-        signErr.textContent = 'Check that inbox for a password reset note.';
-        signErr.hidden = false;
+        showErr(signErr, 'Check that inbox for a password reset note.');
       }).catch(function (err) {
-        signErr.textContent = authError(err);
-        signErr.hidden = false;
+        showErr(signErr, authError(err), [email]);
       });
     });
     joinForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      joinErr.hidden = true;
+      clearErr(joinErr, joinFields);
       var handle = cleanHandle(jHandle.value);
-      if (!handle) { joinErr.textContent = 'Use a handle of 2 to 20 letters, numbers, and underscores. Start with a letter.'; joinErr.hidden = false; return; }
-      if (!bootFirebase()) { joinErr.textContent = 'Accounts are not available on this page.'; joinErr.hidden = false; return; }
+      if (!handle) { showErr(joinErr, 'Use a handle of 2 to 20 letters, numbers, and underscores. Start with a letter.', [jHandle]); return; }
+      if (!bootFirebase()) { showErr(joinErr, 'Accounts are not available on this page.'); return; }
       saving = true;
       joinBtn.disabled = true;
       applyPersistence(joinStay.box.checked).then(function () {
@@ -772,12 +815,12 @@
         jPass.value = '';
         return saveProfile({ handle: handle, avatar: chosen, status: jStatus.value });
       }).then(function () {
+        clearErr(joinErr, joinFields);
         dlg.close();
       }, function (err) {
         saving = false;
         jPass.value = '';
-        joinErr.textContent = authError(err);
-        joinErr.hidden = false;
+        showErr(joinErr, authError(err), joinFields);
       }).then(function () { joinBtn.disabled = false; });
     });
     dlg.append(title, tabs, signForm, joinForm);
@@ -834,9 +877,8 @@
       });
       picker.appendChild(btn);
     });
-    var err = document.createElement('p');
-    err.className = 'member-err';
-    err.hidden = true;
+    var err = errNode('memberProfileErr');
+    watchInvalid(handle, function () { return !!cleanHandle(handle.value); });
     var row = document.createElement('div');
     row.className = 'member-row';
     var save = document.createElement('button');
@@ -851,14 +893,14 @@
     form.append(field('Display name', handle), field('Status', status), picker, err, row);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      err.hidden = true;
+      clearErr(err, [handle]);
       var next = cleanHandle(handle.value);
-      if (!next) { err.textContent = 'Use 2 to 20 letters, numbers, and underscores.'; err.hidden = false; return; }
+      if (!next) { showErr(err, 'Use 2 to 20 letters, numbers, and underscores.', [handle]); return; }
       saveProfile({ handle: next, avatar: chosen, status: status.value }).then(function () {
+        clearErr(err, [handle]);
         dlg.close();
       }).catch(function () {
-        err.textContent = 'The profile stayed on this device. Publish the latest database rules, then save again.';
-        err.hidden = false;
+        showErr(err, 'The profile stayed on this device. Publish the latest database rules, then save again.', [handle]);
       });
     });
     out.addEventListener('click', function () {
@@ -875,7 +917,7 @@
       picker.querySelectorAll('button').forEach(function (node) {
         node.setAttribute('aria-pressed', node.dataset.avatar === chosen ? 'true' : 'false');
       });
-      err.hidden = true;
+      clearErr(err, [handle]);
     };
     document.body.appendChild(dlg);
     armClose(dlg);
