@@ -47,11 +47,19 @@
   var JUMP_BURST = { n: 3, color: '#b7fff0', speed: 34, life: 0.18, gravity: 48, size: 2 };
   var LAND_BURST = { n: 3, color: '#c4a574', speed: 30, life: 0.18, gravity: 70, size: 2 };
   var COIN_BURST = { n: 3, color: '#ffd15c', speed: 38, life: 0.18, gravity: 16, size: 2 };
+  var RIBBON_N = 10;
+  var ribbonDist = new Float32Array(RIBBON_N);
+  var ribbonY = new Float32Array(RIBBON_N);
+  var ribbonHead = 0;
+  var ribbonCount = 0;
+  var freezeUntil = 0;
+  var RIBBON_STROKE = 'rgba(255, 193, 77, 0.42)';
   var dprApi = window.MONDO_FPS_DPR || null;
   var forcedDpr = null;
   var dprAdapt = null;
   try {
     forcedDpr = dprApi && dprApi.clampForcedDpr(new URLSearchParams(location.search).get('dpr'));
+    if (forcedDpr != null) forcedDpr = Math.min(forcedDpr, 2);
   } catch (e) {
     forcedDpr = null;
   }
@@ -291,12 +299,40 @@
     ctx.fillStyle = '#243028';
     ctx.fillRect(0, GROUND + 2, W, 10);
   }
+  function pushRibbon(distance, feetY) {
+    if (reduced()) return;
+    ribbonDist[ribbonHead] = distance;
+    ribbonY[ribbonHead] = feetY - 12;
+    ribbonHead = (ribbonHead + 1) % RIBBON_N;
+    if (ribbonCount < RIBBON_N) ribbonCount += 1;
+  }
+  function drawRibbon(ctx, distance) {
+    var i, idx, sx, first;
+    if (reduced() || ribbonCount < 2) return;
+    ctx.strokeStyle = RIBBON_STROKE;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    first = true;
+    for (i = 0; i < ribbonCount; i++) {
+      idx = ribbonHead - ribbonCount + i;
+      if (idx < 0) idx += RIBBON_N;
+      sx = PLAYER_X + 10 - (distance - ribbonDist[idx]);
+      if (first) {
+        ctx.moveTo(sx, ribbonY[idx]);
+        first = false;
+      } else {
+        ctx.lineTo(sx, ribbonY[idx]);
+      }
+    }
+    ctx.stroke();
+  }
   function drawBeetle(ctx, feetY, phase, vy, now) {
     var x = PLAYER_X;
     var lift = GROUND - feetY;
     var sx = 1.28;
     var sy = 1.28;
     var k;
+    if (run) drawRibbon(ctx, run.distance);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
     ctx.fillRect(x + 5, GROUND - 2, 12 + Math.min(8, lift * 0.05), 2);
     if (!reduced() && squashUntil > now) {
@@ -535,7 +571,11 @@
     announce((fresh ? 'New best. ' : '') + 'Score ' + comma(run.score) + '. ' + reason);
     if (!soft && !reduced()) {
       var kit = juice();
-      if (kit) kit.shake(3, 140);
+      if (kit) {
+        kit.shake(3, 140);
+        kit.hitstop(45);
+      }
+      freezeUntil = performance.now() + 45;
     }
     if (!soft) blip('hurt', { pitch: 110, dur: 0.16 });
   }
@@ -572,6 +612,9 @@
   function resetFeel() {
     squashUntil = 0;
     squashKind = 0;
+    ribbonHead = 0;
+    ribbonCount = 0;
+    freezeUntil = 0;
   }
 
   function frame(now) {
@@ -600,8 +643,14 @@
       noteScore();
       if (run.t > 4.2 || (run.jumped || 0) > 0) tapHint.hidden = true;
       if (run.dead) finish('Hit a ' + (run.deathKind || 'reed') + '.');
+      else pushRibbon(run.distance, GROUND - run.height);
       paintHud();
     }
+    if (freezeUntil && now < freezeUntil && !reduced()) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    freezeUntil = 0;
     var kit = juice();
     if (kit && !reduced()) kit.stepParticles(dt > 0.05 ? 0.05 : dt);
     draw();
