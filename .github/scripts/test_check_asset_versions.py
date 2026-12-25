@@ -124,6 +124,37 @@ class CacheBumpGuard(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("no SHELL files or ?v= keys changed", result.stdout)
 
+    def test_sw_js_changed_with_same_cache_fails(self):
+        write(self.root / "sw.js", SW + "/* cache name only */\n")
+        self.commit_all("edit sw.js without bumping CACHE")
+        result = self.run_check("--base", "main")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("sw.js changed against main", result.stdout)
+        self.assertIn("CACHE must be strictly greater", result.stdout)
+        self.assertIn("main CACHE: mondo-shell-v11", result.stdout)
+        self.assertIn("PR CACHE: mondo-shell-v11", result.stdout)
+        self.assertIn("equal to main CACHE", result.stdout)
+        self.assertIn("bump CACHE to v12", result.stdout)
+
+    def test_sw_js_changed_with_higher_cache_passes(self):
+        write(self.root / "sw.js", SW.replace("mondo-shell-v11", "mondo-shell-v12")
+              + "/* bumped with the file change */\n")
+        self.commit_all("edit sw.js and bump CACHE")
+        result = self.run_check("--base", "main")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PR CACHE mondo-shell-v12 is greater than main CACHE mondo-shell-v11",
+                      result.stdout)
+
+    def test_sw_js_changed_with_lower_cache_fails(self):
+        write(self.root / "sw.js", SW.replace("mondo-shell-v11", "mondo-shell-v10"))
+        self.commit_all("edit sw.js and lower CACHE")
+        result = self.run_check("--base", "main")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("sw.js changed against main", result.stdout)
+        self.assertIn("PR CACHE mondo-shell-v10 is behind main CACHE mondo-shell-v11",
+                      result.stdout)
+        self.assertIn("bump CACHE to v12", result.stdout)
+
     def test_main_moved_ahead_after_branch_cut_fails(self):
         write(self.root / "shell.js", "window.SHELL = 2;\n")
         write(self.root / "sw.js", SW.replace("mondo-shell-v11", "mondo-shell-v12"))
