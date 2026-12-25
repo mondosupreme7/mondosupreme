@@ -11,11 +11,13 @@ asset must use the SHELL ?v= key, and shell.js / shell.css must agree on
 every page.
 
 With --base <ref>, also require a CACHE bump when the PR changes a SHELL
-file or a ?v= key. Changed files come from
-`git diff --name-only <merge-base>...HEAD`. The numeric CACHE version in
-the working tree sw.js (`var CACHE = 'mondo-shell-vN'`) must be greater
-than the CACHE version on the tip of <ref>, not the merge-base. A missing
-base, a first commit, or no changes passes with a clear message.
+file, a ?v= key, or sw.js itself. Changed files come from
+`git diff --name-only <merge-base>...HEAD`. Whenever sw.js differs from
+the merge-base, the CACHE value is always compared. The numeric CACHE
+version in the working tree sw.js (`var CACHE = 'mondo-shell-vN'`) must
+be strictly greater than the CACHE version on the tip of <ref>, not the
+merge-base. A missing base, a first commit, or no changes passes with a
+clear message.
 
 Exit 0 when every check passes, 1 when any mismatch is found.
 """
@@ -265,7 +267,7 @@ def skip_cache_check(message):
 
 
 def check_cache_bump(base_ref):
-    """Fail when SHELL files or ?v= keys changed and CACHE is not ahead of base."""
+    """Fail when SHELL files, ?v= keys, or sw.js changed and CACHE is not ahead of base."""
     probe = git_run("rev-parse", "--verify", base_ref)
     if probe.returncode != 0:
         return skip_cache_check(
@@ -345,7 +347,9 @@ def check_cache_bump(base_ref):
                     )
                 )
 
-    if not changed_shell_files and not changed_keys:
+    sw_changed = ("sw.js" in changed) or (head_sw != base_sw_at_merge)
+
+    if not changed_shell_files and not changed_keys and not sw_changed:
         print(
             "CACHE bump check passed: no SHELL files or ?v= keys changed against %s."
             % base_ref
@@ -366,7 +370,13 @@ def check_cache_bump(base_ref):
         return 0
 
     next_version = 1 if main_cache is None else main_cache + 1
-    print("SHELL CACHE bump required.")
+    print("CACHE bump required.")
+    if sw_changed:
+        print(
+            "  sw.js changed against %s; CACHE must be strictly greater "
+            "than %s CACHE."
+            % (base_ref, base_ref)
+        )
     if changed_shell_files:
         print("  changed SHELL files: %s" % ", ".join(changed_shell_files))
     if changed_keys:
@@ -375,6 +385,20 @@ def check_cache_bump(base_ref):
             print("    " + line)
     print("  %s CACHE: %s" % (base_ref, cache_label(main_cache)))
     print("  PR CACHE: %s" % cache_label(pr_cache))
+    if pr_cache is None:
+        print("  PR sw.js is missing a numeric CACHE (mondo-shell-vN).")
+    elif main_cache is None:
+        print("  %s sw.js is missing a numeric CACHE (mondo-shell-vN)." % base_ref)
+    elif pr_cache == main_cache:
+        print(
+            "  PR CACHE %s is equal to %s CACHE; it must be strictly greater."
+            % (cache_label(pr_cache), base_ref)
+        )
+    elif pr_cache < main_cache:
+        print(
+            "  PR CACHE %s is behind %s CACHE %s; it must be strictly greater."
+            % (cache_label(pr_cache), base_ref, cache_label(main_cache))
+        )
     print(
         "  Run python3 ops/bump_asset_version.py and bump CACHE to v%d."
         % next_version
@@ -389,7 +413,7 @@ def parse_args(argv):
     parser.add_argument(
         "--base",
         default=None,
-        help="git ref whose CACHE version a SHELL-changing PR must exceed, e.g. origin/main",
+        help="git ref whose CACHE version a SHELL- or sw.js-changing PR must exceed, e.g. origin/main",
     )
     return parser.parse_args(argv)
 

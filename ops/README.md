@@ -53,7 +53,7 @@ runs it. It records the final state after each migration PR.
 - every tracked `*.html` file has a doctype, `<html>` and `</body>`, and balanced tags
 - every tracked `*.js` and `*.mjs` file passes `node --check`
 
-On `pull_request` only, a following step fetches `origin/main` and runs `python3 ops/check_asset_versions.py --base origin/main`. If the PR changes a file listed in `sw.js` SHELL, or a `?v=` key in a SHELL entry or in HTML that loads a SHELL asset, the numeric CACHE version in the PR `sw.js` must be greater than CACHE on the tip of `origin/main`. A missing base, a first commit, or no changes passes. `workflow_dispatch` skips that step.
+On `pull_request` only, a following step fetches `origin/main` and runs `python3 ops/check_asset_versions.py --base origin/main`. If the PR changes a file listed in `sw.js` SHELL, a `?v=` key in a SHELL entry or in HTML that loads a SHELL asset, or `sw.js` itself, the numeric CACHE version in the PR `sw.js` must be strictly greater than CACHE on the tip of `origin/main`. A missing base, a first commit, or no changes passes. `workflow_dispatch` skips that step.
 
 Every step runs and reports, so one failure does not hide another. The whole gate takes a few seconds.
 
