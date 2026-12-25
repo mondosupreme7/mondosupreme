@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "timezone": "America/New_York",
-  "generatedAt": "2026-12-23T16:35:57-05:00",
+  "generatedAt": "2026-12-24T16:35:46-05:00",
   "disclaimer": "Paper only. Simulated money. Informational only, not financial advice.",
   "books": {
     "swing": {
@@ -20,7 +20,7 @@
         "profitFactor": null,
         "sharpe": null,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 30,
+        "sharpeSessions": 31,
         "status": "unproven",
         "maxDrawdownUsd": 0.0,
         "maxDrawdownPct": 0.0,
@@ -31,15 +31,28 @@
         "minTradesToJudge": 150,
         "enoughTrades": false,
         "note": "Only 0 closed trades. Under 150, a mean R and its gap to the backtest are not evidence either way."
+      },
+      "reviewFlags": {
+        "averageLossVsWin": {
+          "flag": false,
+          "avgWin": null,
+          "avgLoss": null,
+          "detail": "Average loss vs average win is not flagged: need at least one win and one loss."
+        },
+        "concentration": {
+          "biggestRisk": null,
+          "detail": "No open positions."
+        }
       }
     },
     "day-trade": {
-      "reviewed": false,
-      "equity": null,
-      "dayPnlUsd": null,
+      "reviewed": true,
+      "equity": 926.56,
+      "dayPnlUsd": 0.0,
       "tradesClosed": [],
       "ideas": null,
       "ideasSource": null,
+      "processScore": 10,
       "riskMetrics": {
         "tradeCount": 11,
         "meanR": -0.3991,
@@ -50,9 +63,9 @@
         "ciMethod": "day-clustered bootstrap, 2000 draws, seed 20261130; whole days redrawn",
         "clusterDays": 7,
         "profitFactor": 0.469,
-        "sharpe": -3.043,
+        "sharpe": -2.955,
         "sharpeBasis": "annualised (252) mean/stdev of per-session returns, risk-free 0, sessions with a recorded equity change or trade",
-        "sharpeSessions": 16,
+        "sharpeSessions": 17,
         "status": "unproven",
         "maxDrawdownUsd": 83.58,
         "maxDrawdownPct": 8.27,
@@ -83,6 +96,18 @@
             "status": "unproven"
           }
         }
+      },
+      "reviewFlags": {
+        "averageLossVsWin": {
+          "flag": false,
+          "avgWin": 24.5867,
+          "avgLoss": 18.4,
+          "detail": "Average loss 18.40 vs average win 24.59."
+        },
+        "concentration": {
+          "biggestRisk": null,
+          "detail": "No open positions."
+        }
       }
     },
     "crypto": {
@@ -90,11 +115,24 @@
       "dayPnlUsd": null,
       "tradesClosed": [],
       "openPositions": 0,
-      "asOf": "2026-12-23T00:55:13-05:00",
+      "asOf": "2026-12-24T00:58:16-05:00",
       "note": "The crypto sleeve records no trade or equity history, so day P&L is null."
     }
   },
   "recent": [
+    {
+      "date": "2026-12-24",
+      "swing": {
+        "equity": 1000.0,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      },
+      "day-trade": {
+        "equity": 926.56,
+        "dayPnlUsd": 0.0,
+        "trades": 0
+      }
+    },
     {
       "date": "2026-12-23",
       "swing": {
@@ -331,19 +369,6 @@
     },
     {
       "date": "2026-11-27",
-      "swing": {
-        "equity": 1000.0,
-        "dayPnlUsd": 0.0,
-        "trades": 0
-      },
-      "day-trade": {
-        "equity": null,
-        "dayPnlUsd": null,
-        "trades": 0
-      }
-    },
-    {
-      "date": "2026-11-25",
       "swing": {
         "equity": 1000.0,
         "dayPnlUsd": 0.0,

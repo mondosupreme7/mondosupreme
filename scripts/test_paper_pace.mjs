@@ -335,6 +335,17 @@ const canceled = paper.summarize({
 assert.equal(canceled.workingCount, 0);
 assert.equal(canceled.openRisk, 0);
 
+const pendingCancel = paper.summarize({
+  balances: { openRiskUsd: 0 },
+  events: [{ type: 'mark', session: '2026-11-12' }],
+  workingOrders: [
+    { id: 'c', status: 'working', symbol: 'CCC', shares: 1, limitPrice: 10, stop: 6, riskUsdAtLimit: 4 },
+    { id: 'c', status: 'canceled', symbol: 'CCC', shares: 1, limitPrice: 10, stop: 6, riskUsdAtLimit: 4, cancelSession: '2026-11-16' }
+  ]
+});
+assert.equal(pendingCancel.workingCount, 1);
+assert.equal(pendingCancel.openRisk, 4);
+
 const filled = paper.summarize({
   balances: { openRiskUsd: 99 },
   workingOrders: [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:32:39Z",
+ "updated": "2026-12-25T09:04:12Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -23,7 +23,7 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 3
+   "count": 1
   },
   {
    "name": "City of Titusville",
@@ -59,19 +59,19 @@
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 19
+   "count": 18
   },
   {
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events",
    "ok": true,
-   "count": 8
+   "count": 5
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 28
+   "count": 30
   },
   {
    "name": "Launch Library 2",
@@ -81,104 +81,6 @@
   }
  ],
  "events": [
-  {
-   "id": "38509cad0cc3b8e6",
-   "title": "Christmas Eve Eve Tiki Party at Intracoastal Brewing Company",
-   "start": "2026-12-23T16:00:00Z",
-   "end": "2026-12-24T03:00:00Z",
-   "town": "Melbourne",
-   "venue": "Intracoastal Brewing Company",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/intracoastal-brewing-company-christmas-eve-eve-eve-party/",
-   "description": "Our favorite holiday tiki tradition is back! Our Christmas Eve Eve Tiki Party at Intracoastal Brewing Company is crashing into the holidays with ALL the holiday cheer and just the right amount of mayhem. Wednesday December 23rd || 11am \u2013 10pm Here\u2019s what\u2019s going down: Live Music from SkyClub 2-5pm & HOT PINK 7-10pm Double Tiki Beer Release! Christmas Tree Toss 6pm (registration 5pm) Festive Fun Ru",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "8601920913f9b0de",
-   "title": "Youth Volleyball at Walter Butler Community Center",
-   "start": "2026-12-23T22:30:00Z",
-   "end": "2026-12-24T01:00:00Z",
-   "town": "Port St. John",
-   "venue": "Walter Butler Community Center",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "The gym is open to the youth for volleyball practice with Coach Fred. Free",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "3de038d5be6212e1",
-   "title": "Disney Wish in port",
-   "start": "2026-12-24T11:00:00Z",
-   "end": "2026-12-24T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT10",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "e129fa18c0e4b77b",
-   "title": "Utopia of the Seas in port",
-   "start": "2026-12-24T11:30:00Z",
-   "end": "2026-12-24T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "76f170d19b5fd332",
-   "title": "Carnival Glory in port",
-   "start": "2026-12-24T12:00:00Z",
-   "end": "2026-12-24T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "4a3a7d2ac1e1832a",
-   "title": "Surfing Santas",
-   "start": "2026-12-24T12:30:00Z",
-   "end": "2026-12-25T04:59:00Z",
-   "town": "Cocoa Beach",
-   "venue": "- Cocoa Beach FL 32932",
-   "category": "Sports",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9794",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9794",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "9b1ac48a4bd92317",
-   "title": "Surfin Mingle - Cocoa Beach Main Street",
-   "start": "2026-12-24T13:00:00Z",
-   "end": "2026-12-24T19:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "- Cocoa Beach FL 32932",
-   "category": "Sports",
-   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9799",
-   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9799",
-   "source": "City of Cocoa Beach",
-   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
-   "kind": "event"
-  },
   {
    "id": "68531eed15948552",
    "title": "City Hall Closed - Christmas Holiday (Observance)",
@@ -191,20 +93,6 @@
    "description": "https://www.titusville.com/calendar.aspx?EID=2490",
    "source": "City of Titusville",
    "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "819c63402d89440d",
-   "title": "Surfin\u2019 Mingle Cocoa Beach",
-   "start": "2026-12-24T13:00:00Z",
-   "end": "2026-12-24T18:00:00Z",
-   "town": "Cocoa Beach",
-   "venue": "DOWNTOWN COCOA BEACH",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/surfin-mingle-street-party/",
-   "description": "A free, family friendly street party. A perfect opportunity to hang out downtown after Surfing Santa\u2019s on the beach. Unique vendors for those very last minute shoppers, food trucks and a Bloody Mary tent. A perfect way to start your day.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
    "kind": "event"
   },
   {
@@ -1088,6 +976,76 @@
    "source": "City of Cocoa",
    "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
    "kind": "event"
+  },
+  {
+   "id": "b4d16dc46a9fd704",
+   "title": "Disney Fantasy in port",
+   "start": "2027-01-03T11:00:00Z",
+   "end": "2027-01-03T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "d1413258dc901562",
+   "title": "Star of the Seas in port",
+   "start": "2027-01-03T11:00:00Z",
+   "end": "2027-01-03T21:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "4e8f2198b29a7ba1",
+   "title": "Carnival Venezia in port",
+   "start": "2027-01-03T11:00:00Z",
+   "end": "2027-01-03T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT3",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "3e58c27d88a85bbe",
+   "title": "Carnival Vista in port",
+   "start": "2027-01-03T12:00:00Z",
+   "end": "2027-01-03T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "43042b4411931383",
+   "title": "Norwegian Epic in port",
+   "start": "2027-01-03T12:00:00Z",
+   "end": "2027-01-03T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
   }
  ]
 }

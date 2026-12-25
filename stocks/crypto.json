@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-24T00:58:16-05:00",
+  "updatedAt": "2026-12-25T00:54:54-05:00",
   "sleeve": {
     "start": "2026-11-21",
     "equity": 1000,
     "cash": 1000,
     "positions": []
   },
-  "status": "No coin is eligible. Bitcoin is 31% under a falling 200-day.",
+  "status": "No coin is eligible. Bitcoin is 28% under a falling 200-day.",
   "rules": [
     "Bitcoin must close above its 200-day before any buy.",
     "Each coin must also be above its own rising 200-day.",
@@ -20,13 +20,13 @@
     "Daily marks at the 00:00 UTC close."
   ],
   "watchlist": [
-    {"symbol": "BTC", "name": "Bitcoin", "price": 47006.86, "chg30d": -23, "vs200d": -31, "ma200": 68582.64, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "ETH", "name": "Ethereum", "price": 1524.4, "chg30d": -11, "vs200d": -25, "ma200": 2036.39, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "SOL", "name": "Solana", "price": 59.17, "chg30d": -18, "vs200d": -30, "ma200": 85.01, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "XRP", "name": "XRP", "price": 0.7741, "chg30d": -18, "vs200d": -33, "ma200": 1.16, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "ADA", "name": "Cardano", "price": 0.1274, "chg30d": -14, "vs200d": -31, "ma200": 0.1837, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.0497, "chg30d": -12, "vs200d": -33, "ma200": 0.0744, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.000003185, "chg30d": -13, "vs200d": -31, "ma200": 0.000004600975, "note": "", "barDate": "2026-12-24"},
-    {"symbol": "CC", "name": "Canton Coin", "price": 0.079, "chg30d": 1, "vs200d": -28, "ma200": 0.1102, "note": "under the $20M volume minimum.", "barDate": "2026-12-24"}
+    {"symbol": "BTC", "name": "Bitcoin", "price": 49182.25, "chg30d": -18, "vs200d": -28, "ma200": 68512.02, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "ETH", "name": "Ethereum", "price": 1560.04, "chg30d": -7, "vs200d": -23, "ma200": 2035.73, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "SOL", "name": "Solana", "price": 61.18, "chg30d": -12, "vs200d": -28, "ma200": 84.98, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "XRP", "name": "XRP", "price": 0.8109, "chg30d": -12, "vs200d": -30, "ma200": 1.16, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "ADA", "name": "Cardano", "price": 0.131, "chg30d": -9, "vs200d": -29, "ma200": 0.1835, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.0502, "chg30d": -9, "vs200d": -32, "ma200": 0.0742, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.000003225, "chg30d": -9, "vs200d": -30, "ma200": 0.0000045935, "note": "", "barDate": "2026-12-25"},
+    {"symbol": "CC", "name": "Canton Coin", "price": 0.0824, "chg30d": 10, "vs200d": -25, "ma200": 0.1098, "note": "under the $20M volume minimum.", "barDate": "2026-12-25"}
   ]
 }
