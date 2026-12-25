@@ -409,6 +409,8 @@
       preferCanvas: true,
       zoomControl: false,
       fadeAnimation: false,
+      zoomSnap: 0.25,
+      zoomDelta: 1,
       dragging: !touch,
       tap: true,
       touchZoom: true
