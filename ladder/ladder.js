@@ -262,6 +262,8 @@
   }
   function paint() {
     var list = $('rungs');
+    var board = document.querySelector('main.ladder');
+    if (board) board.classList.toggle('is-done', done());
     list.textContent = '';
     var shown = day().status === 'revealed' && day().reveal && day().reveal.length ? day().reveal : chain();
     shown.forEach(function (word, index) {
@@ -277,6 +279,7 @@
     if (day().status === 'play' && current() !== goal) {
       addRung(list, 'Goal', goal, '', { placeholder: true });
     }
+    if (!done()) list.scrollTop = list.scrollHeight;
     fresh = false;
 
     var pad = $('pad');

@@ -66,7 +66,11 @@ html[data-theme] .ladder button:disabled{color:var(--ink) !important;background:
   .ladder-how,.ladder-msg,.ladder-pad-label{margin:.04rem 0;line-height:1.25}
   .ladder-how{font-size:.875rem}
   .ladder-board{max-width:none;margin:.22rem 0 0}
-  .rungs{gap:6px}
+  .rungs{
+    gap:6px;box-sizing:border-box;max-height:118px;overflow-y:auto;
+    overscroll-behavior:contain;padding:6px 4px 3px
+  }
+  .ladder.is-done .rungs{max-height:none;overflow-y:visible}
   .rung{gap:6px}
   .ladder-letter,.ladder-slot{
     aspect-ratio:auto;height:48px;max-height:48px;max-width:56px;font-size:1.2rem
@@ -77,17 +81,21 @@ html[data-theme] .ladder button:disabled{color:var(--ink) !important;background:
   .ladder-actions{margin:.16rem 0}
 }
 @media (max-width:359px){
-  .ladder h1{font-size:1.25rem}
-  .ladder-meta{font-size:.8125rem}
-  .rung{grid-template-columns:2.6rem minmax(0,1fr);gap:4px}
+  body:not(.chat-page):not(.board-page):not(.fps-live) main.wrap.ladder{padding:4px 0 72px}
+  .ladder h1{font-size:1.25rem;margin:0;padding:0 8px}
+  .ladder-meta,.ladder-how,.ladder-msg,.ladder-pad-label,.ladder-actions,.ladder-result{padding-left:8px;padding-right:8px}
+  .ladder-board{padding:0}
+  .ladder-meta{font-size:.75rem;margin:0;line-height:1.2;gap:.02rem .4rem}
+  .rung{grid-template-columns:2.6rem minmax(0,1fr);gap:6px}
   .ladder-letter,.ladder-slot{min-width:44px;height:44px;max-height:44px;font-size:1.15rem}
-  .rung-letters,.ladder-pad{gap:4px}
-  .rungs{gap:4px}
-  .ladder-board{margin:.12rem 0 0}
-  .ladder-how,.ladder-pad-label{font-size:.75rem}
-  .ladder-pad{margin:.1rem 0 .12rem}
-  .ladder-msg{font-size:.875rem}
-  .ladder-actions{margin:.1rem 0}
+  .rung-letters{gap:4px}
+  .ladder-pad{gap:1px;margin:.04rem 0 .06rem;padding:0;justify-content:center}
+  .ladder-key{flex:0 0 44px;width:44px;max-width:44px;min-width:44px;min-height:44px}
+  .rungs{gap:4px;max-height:106px;padding:6px 8px 3px}
+  .ladder-board{margin:.04rem 0 0}
+  .ladder-how,.ladder-pad-label,.ladder-msg{margin:0;font-size:.75rem;line-height:1.2}
+  .ladder-msg{min-height:1.2em}
+  .ladder-actions{margin:.04rem 0}
 }
 @media (prefers-reduced-motion:reduce){
   .rung.is-new{animation:none}
