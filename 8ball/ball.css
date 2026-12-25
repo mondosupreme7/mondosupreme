@@ -6,7 +6,7 @@ html[data-theme="harbor"],html[data-theme="harbor"] body.ball-page{background:#0
 .ball-page{background:#0b1220}
 body.ball-page #toast{
   top:auto !important;
-  bottom:calc(var(--dock-h, 72px) + 12px) !important;
+  bottom:calc(var(--find-clear, 0px) + 12px) !important;
 }
 .mystic-shell{background:#d4d0c8;color:#111827;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #404040;border-bottom:2px solid #404040;padding:12px;margin:12px 0 28px}
 .mystic-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
