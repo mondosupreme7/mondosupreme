@@ -22,14 +22,14 @@
   "universeSource": "Nasdaq Trader symbol directories: https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt ; https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt.",
   "universe": "US common stocks on Nasdaq, NYSE, and NYSE American",
   "universeCount": 5081,
-  "priced": 5045,
-  "lowPriceThinUniverse": 1008,
+  "priced": 5042,
+  "lowPriceThinUniverse": 1007,
   "candidates": 594,
   "researchCount": 594,
   "swingCandidates": 0,
   "lowPriceThinCount": 150,
-  "fetchedAt": "2026-12-25T03:27:38Z",
-  "scannedAt": "2026-12-25T03:27:38Z",
+  "fetchedAt": "2026-12-25T04:10:22Z",
+  "scannedAt": "2026-12-25T04:10:22Z",
   "count": 594,
   "stocks": [
     {
@@ -79549,7 +79549,7 @@
     },
     {
       "symbol": "EOT",
-      "name": "Eaton Vance Municipal Income Tr",
+      "name": "Eaton Vance National Municipal Opportunities Trust",
       "price": 14.93,
       "dayChange": 0.95,
       "rsi": 38.3,
@@ -79775,7 +79775,7 @@
         "Below the 200-day",
         "Downtrend"
       ],
-      "why": "Eaton Vance Municipal Income Tr (EOT) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.3 and the last close turned up. The last close is 2.2% above the lower Bollinger Band. Price is 3.4% under the 50-day average and 9.8% under the 200-day average. The move is +0.6% over 5 sessions and -3.9% over 21 sessions. Volume is 0.5\u00d7 the prior 20-session average. Using ATR(14) of $0.15, the sketched entry zone is $14.72 to $14.78, under the last close, a stop sketch $14.49 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $15.10, the upper band at $15.61, about 1.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
+      "why": "Eaton Vance National Municipal Opportunities Trust (EOT) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.3 and the last close turned up. The last close is 2.2% above the lower Bollinger Band. Price is 3.4% under the 50-day average and 9.8% under the 200-day average. The move is +0.6% over 5 sessions and -3.9% over 21 sessions. Volume is 0.5\u00d7 the prior 20-session average. Using ATR(14) of $0.15, the sketched entry zone is $14.72 to $14.78, under the last close, a stop sketch $14.49 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $15.10, the upper band at $15.61, about 1.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.3 \u00b7 turning up \u00b7 below 200-day",
@@ -142542,7 +142542,7 @@
     },
     {
       "symbol": "VPV",
-      "name": "Invesco Pennsylvania Value Muni",
+      "name": "Invesco Pennsylvania Value Municipal Income Trust",
       "price": 9.35,
       "dayChange": 0.11,
       "rsi": 23.5,
@@ -143081,18 +143081,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "YFOR",
-      "name": "YYForce Inc.",
-      "price": 0.96,
-      "dayChange": 0.78,
-      "rsi": 24.3,
-      "score": 40,
-      "avgDollarVolume": 487154,
-      "reason": "both",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "YMAT",
       "name": "J-Star Holding Co., Ltd.",
       "price": 1.08,
@@ -143106,7 +143094,7 @@
     },
     {
       "symbol": "RGT",
-      "name": "Royce Global Value Trust, Inc.",
+      "name": "Royce Global Trust, Inc.",
       "price": 11.67,
       "dayChange": 0.91,
       "rsi": 24.5,
@@ -144300,6 +144288,18 @@
       "rsi": 39.2,
       "score": 28,
       "avgDollarVolume": 1832088,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "NECB",
+      "name": "NorthEast Community Bancorp, In",
+      "price": 26.12,
+      "dayChange": 1.44,
+      "rsi": 39.5,
+      "score": 28,
+      "avgDollarVolume": 1920081,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
