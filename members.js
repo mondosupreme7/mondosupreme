@@ -634,13 +634,32 @@
       linkErr(input, err, on);
     });
   }
+  function setTone(err, tone) {
+    if (tone === 'ok') {
+      err.setAttribute('data-tone', 'ok');
+      err.setAttribute('role', 'status');
+    } else {
+      err.removeAttribute('data-tone');
+      err.setAttribute('role', 'alert');
+    }
+  }
   function clearErr(err, inputs) {
     err.textContent = '';
     markInvalid(err, inputs, false);
+    setTone(err, 'err');
   }
   function showErr(err, text, inputs) {
     err.textContent = '';
     markInvalid(err, inputs, !!(inputs && inputs.length));
+    setTone(err, 'err');
+    var apply = function () { err.textContent = text; };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
+    else setTimeout(apply, 0);
+  }
+  function showOk(err, text) {
+    err.textContent = '';
+    markInvalid(err, [], false);
+    setTone(err, 'ok');
     var apply = function () { err.textContent = text; };
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
     else setTimeout(apply, 0);
@@ -796,7 +815,7 @@
       if (!to) { showErr(signErr, 'Type the email first, then ask for the reset note.', [email]); return; }
       if (!bootFirebase()) return;
       firebase.auth().sendPasswordResetEmail(to).then(function () {
-        showErr(signErr, 'Check that inbox for a password reset note.');
+        showOk(signErr, 'Check that inbox for a password reset note.');
       }).catch(function (err) {
         showErr(signErr, authError(err), [email]);
       });
