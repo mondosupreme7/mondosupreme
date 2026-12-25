@@ -178,9 +178,46 @@
     return list;
   }
 
+  function sma200Known(row) {
+    return typeof row.vsSma200 === 'number';
+  }
+  function visibleFlags(row) {
+    var flags = row.flags || [];
+    if (sma200Known(row)) return flags;
+    return flags.filter(function (flag) {
+      return flag !== 'Below the 200-day' && flag !== 'Downtrend';
+    });
+  }
+  function visibleChipText(row, text) {
+    if (!text || sma200Known(row)) return text;
+    return String(text)
+      .replace(/\s*·\s*(above|below) 200-day/g, '')
+      .replace(/(above|below) 200-day\s*·\s*/g, '')
+      .replace(/\s*·\s*Below the 200-day/g, '')
+      .replace(/Below the 200-day\s*·\s*/g, '')
+      .replace(/\s*·\s*Downtrend/g, '')
+      .replace(/Downtrend\s*·\s*/g, '')
+      .replace(/^(above|below) 200-day$/, '')
+      .replace(/^Below the 200-day$/, '')
+      .replace(/^Downtrend$/, '');
+  }
+  function visibleWhy(row) {
+    var text = row.why || why(row);
+    if (!text || sma200Known(row)) return text;
+    return String(text)
+      .replace(/ and [0-9.]+% (under|above) the 200-day average/g, '')
+      .replace(/Price is [0-9.]+% (under|above) the 200-day average\.\s*/g, '')
+      .replace(/ Still above the 200-day average\./g, '')
+      .replace(/ Under the 200-day average\./g, '')
+      .replace(/Caution: Below the 200-day; /g, 'Caution: ')
+      .replace(/ Caution: Below the 200-day\./g, '')
+      .replace(/Caution: Downtrend; /g, 'Caution: ')
+      .replace(/; Downtrend\./g, '.')
+      .replace(/ Caution: Downtrend\./g, '');
+  }
   function badges(row) {
     var box = el('span', null, 'badge-row');
-    (row.flags || []).slice(0, 2).forEach(function (flag) {
+    visibleFlags(row).slice(0, 2).forEach(function (flag) {
       box.appendChild(el('span', flag, 'qbadge is-caution'));
     });
     return box.childNodes.length ? box : null;
@@ -299,7 +336,7 @@
     box.replaceChildren();
     if (row.chips) {
       var chips = el('div', null, 'why-chips');
-      [['Value', row.chips.value], ['Setup', row.chips.setup], ['Risk', row.chips.risk]].forEach(function (pair) {
+      [['Value', row.chips.value], ['Setup', visibleChipText(row, row.chips.setup)], ['Risk', visibleChipText(row, row.chips.risk)]].forEach(function (pair) {
         if (!pair[1]) return;
         var chip = el('span', null, 'why-chip');
         chip.appendChild(el('b', pair[0]));
@@ -326,13 +363,13 @@
       });
       box.appendChild(flags);
     }
-    box.appendChild(el('p', row.why || why(row), 'why-note'));
+    box.appendChild(el('p', visibleWhy(row), 'why-note'));
   }
 
   function ruleNotes(row) {
     var notes = [];
-    var flags = row.flags || [];
-    if (row.above200 === false || flags.indexOf('Below the 200-day') !== -1) {
+    var flags = visibleFlags(row);
+    if (typeof row.vsSma200 === 'number' && (row.above200 === false || flags.indexOf('Below the 200-day') !== -1)) {
       notes.push({ href: '#rule-1', text: 'Below the 200-day · Rule 1' });
     }
     if (row.shock || flags.indexOf('Falling knife') !== -1) {
@@ -444,7 +481,6 @@
     var bits = [];
     if (row.above200 === true && typeof row.vsSma200 === 'number') bits.push(Math.abs(row.vsSma200).toFixed(1).replace(/\.0$/, '') + '% above the 200-day');
     else if (row.above200 === false && typeof row.vsSma200 === 'number') bits.push(Math.abs(row.vsSma200).toFixed(1).replace(/\.0$/, '') + '% under the 200-day');
-    else if (row.above200 === false) bits.push('under the 200-day');
     var signals = confirmingSignals(row);
     if (signals.length) bits.push(signals.slice(0, 3).join(', '));
     if (earningsSoon(row)) bits.push('earnings inside 7 days');
@@ -610,7 +646,7 @@
     var known = fundamentalsKnown(row);
     var rules = el('div', null, 'rule-strip');
     [
-      ['Rule 1', row.above200 === true, 'Trend'],
+      ['Rule 1', typeof row.vsSma200 === 'number' ? row.above200 === true : null, 'Trend'],
       ['Rule 2', signals.length >= 2, 'Setup'],
       ['Rule 3', earningsSoon(row) ? false : (known ? true : null), 'Earnings'],
       ['Rule 5', typeof row.rewardRisk === 'number' ? row.rewardRisk >= 2 : null, '2:1']
@@ -621,7 +657,7 @@
     });
     box.appendChild(rules);
     var trend = [
-      factRow(row.above200 === true, '200-day', row.above200 === true ? 'Above ' + (typeof row.vsSma200 === 'number' ? pctSigned(row.vsSma200) : '') : 'Below ' + (typeof row.vsSma200 === 'number' ? pctSigned(row.vsSma200) : '')),
+      typeof row.vsSma200 === 'number' ? factRow(row.above200 === true, '200-day', row.above200 === true ? 'Above ' + pctSigned(row.vsSma200) : 'Below ' + pctSigned(row.vsSma200)) : null,
       typeof row.vsSma50 === 'number' ? factRow(row.above200 === true && row.vsSma50 < 0, '50-day', (row.vsSma50 < 0 ? 'Pullback ' : 'Above ') + pctSigned(row.vsSma50)) : null,
       typeof row.drop5 === 'number' ? factRow(null, '5-day', pctSigned(row.drop5)) : null,
       typeof row.drop21 === 'number' ? factRow(null, '1-month', pctSigned(row.drop21)) : null
@@ -639,7 +675,7 @@
     var earnDetail = earningsSoon(row) ? 'Inside 7 days' : (known ? 'Not inside 7 days' : 'Date not in this pass');
     var fundRows = [factRow(earnState, 'Earnings', earnDetail)];
     if (row.chips && row.chips.value) fundRows.push(factRow(null, 'Sheet', row.chips.value));
-    (row.flags || []).forEach(function (flag) {
+    visibleFlags(row).forEach(function (flag) {
       if (flag === 'Earnings within 7 days' || flag === 'Below the 200-day') return;
       fundRows.push(factRow(false, 'Flag', flag));
     });
@@ -1312,7 +1348,7 @@
       var meta = el('span', null, 'research-meta');
       var bits = [row.price == null ? '—' : money(row.price)];
       if (typeof row.dayChange === 'number') bits.push(dayText(row.dayChange));
-      bits.push(row.above200 === true ? 'above 200-day' : 'below 200-day');
+      if (typeof row.vsSma200 === 'number') bits.push(row.above200 === true ? 'above 200-day' : 'below 200-day');
       meta.textContent = bits.join(' · ');
       button.appendChild(meta);
       button.addEventListener('click', function () { openDetail(row.symbol); });
@@ -1446,7 +1482,7 @@
     return value < 0 ? 'down' : 'up';
   }
   function missLine(row) {
-    if (row.above200 !== true) return 'Under the 200-day';
+    if (typeof row.vsSma200 === 'number' && row.above200 !== true) return 'Under the 200-day';
     if (row.shock || shockFromSeries(row)) return 'Shock bar';
     if (earningsSoon(row)) return 'Earnings inside 7 days';
     if (typeof row.avgDollarVolume === 'number' && row.avgDollarVolume < PROMOTED_DOLLAR) return 'Under $20M a day';
