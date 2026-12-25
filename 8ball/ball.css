@@ -1,4 +1,9 @@
-.ball-page{background:#1a140c url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect width='8' height='8' fill='%231a140c'/><rect width='1' height='1' fill='%23241812'/></svg>")}
+html[data-theme="light"],html[data-theme="light"] body.ball-page{background:#f4f3ef}
+html[data-theme="warm"],html[data-theme="warm"] body.ball-page{background:#f6f1e7}
+html[data-theme="retro"],html[data-theme="retro"] body.ball-page{background:#008080}
+html[data-theme="dark"],html[data-theme="dark"] body.ball-page{background:#0b1220}
+html[data-theme="harbor"],html[data-theme="harbor"] body.ball-page{background:#0c1a1d}
+.ball-page{background:#0b1220}
 .mystic-shell{background:#d4d0c8;color:#111827;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #404040;border-bottom:2px solid #404040;padding:12px;margin:12px 0 28px}
 .mystic-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .mystic-word{font:900 2rem -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;letter-spacing:.02em;margin:0;line-height:1}
@@ -8,6 +13,25 @@
 .ask-badge{display:inline-block;background:#ff0;color:#111827;font:700 .75rem -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;padding:2px 6px;border:2px solid #000;animation:ask-blink 1s steps(2,end) infinite}
 @keyframes ask-blink{50%{visibility:hidden}}
 .sphere-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
+.ball-stage{display:none;position:relative;width:min(248px,100%);flex-direction:column;align-items:center;gap:8px}
+.ball-stage[hidden]{display:none}
+body.ball-webgl .ball-stage{display:flex}
+body.ball-webgl .sphere,body.ball-webgl .sphere-wrap::before{display:none}
+#ballCanvas{display:block;width:100%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;background:transparent}
+#ballCanvas:active{cursor:grabbing}
+#shakeBall{min-width:88px;min-height:44px;padding:8px 18px;font:700 1rem Inter,ui-sans-serif,sans-serif}
+.swipe-hint{position:absolute;right:10px;top:42%;width:28px;height:28px;border:3px solid #ffffff;border-left:0;border-bottom:0;transform:rotate(45deg);pointer-events:none;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000)}
+html[data-theme="light"] .swipe-hint,
+html[data-theme="warm"] .swipe-hint,
+html[data-theme="retro"] .swipe-hint{border-color:#ffffff}
+.swipe-hint.is-gone{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .swipe-hint{animation:swipe-cue 1.6s ease-in-out infinite}
+}
+@keyframes swipe-cue{
+  0%,100%{transform:rotate(45deg) translateX(-4px);opacity:.3}
+  50%{transform:rotate(45deg) translateX(6px);opacity:.9}
+}
 .sphere-wrap::before{content:"";position:absolute;left:8%;top:46%;width:84%;height:22px;border-radius:8px;background:linear-gradient(#c4895a,#5c3318);box-shadow:inset 0 2px 0 rgba(255,228,190,.45);pointer-events:none}
 .sphere{position:relative;width:min(280px,(78vw / var(--page-scale, 1)));height:min(280px,(78vw / var(--page-scale, 1)));border-radius:50%;border:0;padding:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:radial-gradient(circle at 30% 24%,#fff 0 2%,rgba(255,255,255,.55) 3%,#4b5563 12%,#111827 42%,#020617 72%);box-shadow:inset -18px -22px 36px rgba(0,0,0,.8),0 18px 40px rgba(15,23,42,.28);touch-action:manipulation}
 dialog{border:2px solid #000;background:#d4d0c8;color:#111827;padding:12px;max-width:min(420px,(92vw / var(--page-scale, 1)))}
@@ -119,6 +143,18 @@ html[data-theme] table.log th{background:#000080;color:#fff}
   html:not([data-theme]) table.log td::before{color:#0f172a}
 }
 @media (prefers-reduced-motion:reduce){
-  .ask-badge,.sphere.is-shaking,.bub{animation:none}
+  .ask-badge,.sphere.is-shaking,.bub,.swipe-hint{animation:none}
   .sphere.is-revealed .tri{animation:none;opacity:1;transform:translate(-50%,0) rotate(0deg)}
+}
+@media (max-width:420px){
+  .mystic-shell{padding:8px;margin:8px 0 16px}
+  .mystic-head{gap:8px}
+  .mystic-word{font-size:1.55rem}
+  .sphere-wrap{margin:6px 0;gap:6px}
+  .ball-stage{width:min(200px,100%);gap:6px}
+  .answer-line{font-size:1rem;min-height:2.2em}
+}
+@media (max-width:360px){
+  .ball-stage{width:min(184px,100%)}
+  .mystic-word{font-size:1.4rem}
 }
