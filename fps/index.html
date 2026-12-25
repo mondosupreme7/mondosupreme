@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/recipes/styles.css?v=12">
-<link rel="stylesheet" href="fps.css?v=17">
+<link rel="stylesheet" href="fps.css?v=21">
 <link rel="stylesheet" href="/retro.css?v=8">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=31">
@@ -171,6 +171,10 @@
    <button type="button" id="btnNext">Swap</button>
   </div>
  </section>
+ <aside id="perfOverlay" class="perf-overlay" hidden>
+  <p id="perfStats" class="perf-stats">Waiting for frames</p>
+  <button type="button" id="perfCopy" class="perf-copy">Copy</button>
+ </aside>
  <p id="toast" popover="manual" role="status" hidden></p>
 </main>
 <footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme.com · Half Strike Fortress is a fan arena. Be decent. · <a href="/privacy/">Privacy</a></div></footer>
@@ -194,9 +198,9 @@
 <script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="/appcheck.js?v=2"></script>
 <script src="/mondo-juice.js?v=2"></script>
-<script src="fps.js?v=25"></script>
-<script src="fps-dpr.js?v=2"></script>
-<script src="fps-3d-boot.js?v=26"></script>
+<script src="fps.js?v=27"></script>
+<script src="fps-dpr.js?v=3"></script>
+<script src="fps-3d-boot.js?v=27"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=8"></script>

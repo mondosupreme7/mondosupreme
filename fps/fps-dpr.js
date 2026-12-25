@@ -10,6 +10,7 @@
   var DPR_MAX_FRAME_MS = 100;
   var DPR_WINDOW = 60;
   var DPR_MIN_SAMPLES = 24;
+  var PERF_WINDOW = 300;
 
   function clampForcedDpr(raw) {
     if (raw == null || raw === '') return null;
@@ -33,7 +34,7 @@
     return Math.min(current, device);
   }
 
-  function percentile95(samples, count, scratch) {
+  function percentile(samples, count, scratch, p) {
     var n = Math.min(count, samples.length);
     if (n <= 0) return 0;
     for (var i = 0; i < n; i++) scratch[i] = samples[i];
@@ -46,7 +47,12 @@
       }
       scratch[j + 1] = v;
     }
-    return scratch[Math.min(n - 1, Math.max(0, Math.round(0.95 * (n - 1))))];
+    var rank = Math.min(n - 1, Math.max(0, Math.round((p / 100) * (n - 1))));
+    return scratch[rank];
+  }
+
+  function percentile95(samples, count, scratch) {
+    return percentile(samples, count, scratch, 95);
   }
 
   function createDprAdapter(opts) {
@@ -104,6 +110,33 @@
     };
   }
 
+  function createPerfSampler() {
+    var samples = new Float32Array(PERF_WINDOW);
+    var scratch = new Float32Array(PERF_WINDOW);
+    var cursor = 0;
+    var filled = 0;
+    var startedAt = 0;
+
+    function noteFrame(intervalMs, nowMs) {
+      if (!startedAt) startedAt = nowMs;
+      if (nowMs - startedAt < DPR_WARMUP_MS) return;
+      if (!(intervalMs > 0) || intervalMs > DPR_MAX_FRAME_MS) return;
+      samples[cursor] = intervalMs;
+      cursor = (cursor + 1) % PERF_WINDOW;
+      if (filled < PERF_WINDOW) filled += 1;
+    }
+
+    function stats() {
+      return {
+        samples: filled,
+        p50: filled ? percentile(samples, filled, scratch, 50) : 0,
+        p95: filled ? percentile(samples, filled, scratch, 95) : 0
+      };
+    }
+
+    return { noteFrame: noteFrame, stats: stats };
+  }
+
   return {
     DPR_STEPS: DPR_STEPS,
     DPR_P95_MS: DPR_P95_MS,
@@ -112,10 +145,13 @@
     DPR_MAX_FRAME_MS: DPR_MAX_FRAME_MS,
     DPR_WINDOW: DPR_WINDOW,
     DPR_MIN_SAMPLES: DPR_MIN_SAMPLES,
+    PERF_WINDOW: PERF_WINDOW,
     clampForcedDpr: clampForcedDpr,
     startDpr: startDpr,
     nextDprStep: nextDprStep,
+    percentile: percentile,
     percentile95: percentile95,
-    createDprAdapter: createDprAdapter
+    createDprAdapter: createDprAdapter,
+    createPerfSampler: createPerfSampler
   };
 });

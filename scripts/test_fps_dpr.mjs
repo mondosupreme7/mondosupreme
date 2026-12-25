@@ -17,7 +17,9 @@ try {
 const {
   clampForcedDpr,
   createDprAdapter,
+  createPerfSampler,
   nextDprStep,
+  percentile,
   startDpr
 } = dprApi;
 
@@ -79,5 +81,32 @@ const forced = createDprAdapter({ deviceDpr: 3, forced: 2 });
 run = feed(forced, 40, 200, 0);
 assert.equal(run.dpr, 2, 'forced dpr disables adaptation');
 assert.equal(forced.history.length, 1);
+
+const scratch = new Float32Array(8);
+const series = new Float32Array([10, 20, 30, 40, 50]);
+assert.equal(percentile(series, 5, scratch, 50), 30);
+assert.equal(percentile(series, 5, scratch, 95), 50);
+assert.equal(percentile(series, 0, scratch, 50), 0);
+
+const perf = createPerfSampler();
+let t = 0;
+for (let i = 0; i < 20; i++) {
+  t += 40;
+  perf.noteFrame(40, t);
+}
+assert.equal(perf.stats().samples, 0, 'perf sampler skips the first 1.5s');
+for (let i = 0; i < 40; i++) {
+  t += 120;
+  perf.noteFrame(120, t);
+}
+assert.equal(perf.stats().samples, 0, 'perf sampler ignores frames over 100ms');
+for (let i = 0; i < 10; i++) {
+  t += 20;
+  perf.noteFrame(20, t);
+}
+const perfStats = perf.stats();
+assert.equal(perfStats.samples, 10);
+assert.equal(perfStats.p50, 20);
+assert.equal(perfStats.p95, 20);
 
 console.log('fps dpr step-down ok');

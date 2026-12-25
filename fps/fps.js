@@ -1831,6 +1831,7 @@
         window.MONDO_FPS_3D.render();
         drawHudOverlay();
         drawStick();
+        drawPerfOverlay();
         return;
       } catch (err) {
         window.MONDO_FPS_3D.active = false;
@@ -2101,6 +2102,7 @@
       ctx.fillText(cut > 0 ? banner.slice(0, cut) : banner, w / 2, h / 2 - 4);
       if (cut > 0) ctx.fillText(banner.slice(cut + 3), w / 2, h / 2 + 14);
     }
+    drawPerfOverlay();
     shells.forEach(function (shell) {
       ctx.globalAlpha = Math.max(0, shell.life * 2);
       ctx.fillStyle = '#fbbf24';
@@ -2109,6 +2111,7 @@
     ctx.globalAlpha = 1;
     pitch = heldPitch;
     drawStick();
+    drawPerfOverlay();
   }
   function blitFigure(ctx, ent, teamColor, x0, y0, spriteW, spriteH, zbuf, ty, w, flashing) {
     var step = reduceMotion ? 0 : (Math.floor(Date.now() / 160) % 2);
@@ -3087,6 +3090,60 @@
       return fpsView;
     }
   };
+
+  var perfOn = false;
+  try { perfOn = new URLSearchParams(window.location.search).get('perf') === '1'; } catch (err) { perfOn = false; }
+  var perfCopyLine = '';
+  var perfDrawn = '';
+  function perfSnapshot() {
+    var viewW = Math.round(window.innerWidth || 0);
+    var viewH = Math.round(window.innerHeight || 0);
+    var screenDpr = window.devicePixelRatio || 1;
+    var renderDpr = window.MONDO_FPS_3D && window.MONDO_FPS_3D.dpr ? window.MONDO_FPS_3D.dpr() : screenDpr;
+    var stats = window.MONDO_FPS_3D && window.MONDO_FPS_3D.perf ? window.MONDO_FPS_3D.perf() : { p50: 0, p95: 0, samples: 0 };
+    return {
+      renderDpr: renderDpr,
+      screenDpr: screenDpr,
+      viewW: viewW,
+      viewH: viewH,
+      p50: stats.p50,
+      p95: stats.p95,
+      samples: stats.samples
+    };
+  }
+  function formatPerfLine(snap) {
+    return navigator.userAgent + ' | ' + snap.viewW + 'x' + snap.viewH + ' | dpr ' + snap.renderDpr + ' | p50 ' + snap.p50.toFixed(1) + 'ms | p95 ' + snap.p95.toFixed(1) + 'ms';
+  }
+  function drawPerfOverlay() {
+    if (!perfOn) return;
+    var box = $('perfOverlay');
+    var statsEl = $('perfStats');
+    if (!box || !statsEl) return;
+    var snap = perfSnapshot();
+    var text = 'DPR ' + snap.renderDpr + ' · p50 ' + snap.p50.toFixed(1) + ' · p95 ' + snap.p95.toFixed(1) + ' · ' + snap.viewW + 'x' + snap.viewH + ' · screen ' + snap.screenDpr;
+    if (text !== perfDrawn) {
+      perfDrawn = text;
+      statsEl.textContent = text;
+    }
+    perfCopyLine = formatPerfLine(snap);
+  }
+  function copyPerfLine() {
+    var line = perfCopyLine || formatPerfLine(perfSnapshot());
+    function fallback() {
+      if (window.mondoToast) window.mondoToast(line, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(function () {
+        if (window.mondoToast) window.mondoToast('Copied perf line', 1600);
+      }).catch(fallback);
+    } else fallback();
+  }
+  if (perfOn) {
+    var overlay = $('perfOverlay');
+    var copyBtn = $('perfCopy');
+    if (overlay) overlay.hidden = false;
+    if (copyBtn) copyBtn.addEventListener('click', copyPerfLine);
+  }
 
   var debugOn = false;
   try { debugOn = new URLSearchParams(window.location.search).get('debug') === '1'; } catch (err) { debugOn = false; }

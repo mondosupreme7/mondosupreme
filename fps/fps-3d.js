@@ -3,6 +3,7 @@ import * as THREE from '/vendor/three/r170/three.module.min.js?v=1';
 const dprApi = window.MONDO_FPS_DPR;
 const clampForcedDpr = dprApi && dprApi.clampForcedDpr;
 const createDprAdapter = dprApi && dprApi.createDprAdapter;
+const createPerfSampler = dprApi && dprApi.createPerfSampler;
 
 const WALL_H = 2.4;
 const EYE = 1.52;
@@ -405,13 +406,16 @@ export function start() {
   const webkit = navigator.vendor === 'Apple Computer, Inc.';
   let debugInfo = false;
   let forcedDpr = null;
+  let perfOn = false;
   try {
     const params = new URLSearchParams(location.search);
     debugInfo = params.get('debug') === '1';
     forcedDpr = clampForcedDpr(params.get('dpr'));
+    perfOn = params.get('perf') === '1';
   } catch (err) {
     debugInfo = false;
     forcedDpr = null;
+    perfOn = false;
   }
   const deviceDpr = window.devicePixelRatio || 1;
   if (!createDprAdapter) {
@@ -419,6 +423,7 @@ export function start() {
     return;
   }
   const dprAdapt = createDprAdapter({ deviceDpr: deviceDpr, forced: forcedDpr });
+  const perfSampler = perfOn && createPerfSampler ? createPerfSampler() : null;
   let dpr = dprAdapt.dpr();
   let renderer;
   try {
@@ -838,6 +843,7 @@ export function start() {
         applyRendererSize(true);
         publishDpr();
       }
+      if (perfSampler) perfSampler.noteFrame(frameMs, now);
     }
 
     const key = view.state.mode + ':' + view.grid.length + 'x' + view.grid[0].length + ':' + view.doors.length;
@@ -910,6 +916,11 @@ export function start() {
     render: render,
     resize: resize,
     project: project,
+    dpr: function () { return dpr; },
+    perf: function () {
+      const stats = perfSampler ? perfSampler.stats() : { samples: 0, p50: 0, p95: 0 };
+      return { dpr: dpr, p50: stats.p50, p95: stats.p95, samples: stats.samples };
+    },
     info: function () {
       _info.calls = renderer.info.render.calls;
       _info.triangles = renderer.info.render.triangles;
