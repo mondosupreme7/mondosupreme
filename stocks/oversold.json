@@ -136175,9 +136175,9 @@
   ],
   "stale": true,
   "staleReason": "JONE barDate 2026-12-23 is older than expected session 2026-12-24",
-  "staleAt": "2026-12-24T22:55:19Z",
+  "staleAt": "2026-12-25T01:07:16Z",
   "staleFill": {
-    "missed": 115,
+    "missed": 116,
     "sampleCap": 20,
     "sipBatch": {
       "2026-12-24": {
