@@ -5,7 +5,7 @@
   "rows": [
     {
       "ticker": "AAPL",
-      "fetchedAt": "2026-12-25T20:55:44Z",
+      "fetchedAt": "2026-12-25T21:10:47Z",
       "posts": 30,
       "bullish": 6,
       "bearish": 1,
@@ -16,7 +16,7 @@
     },
     {
       "ticker": "ALAB",
-      "fetchedAt": "2026-12-25T20:55:45Z",
+      "fetchedAt": "2026-12-25T21:10:49Z",
       "posts": 30,
       "bullish": 4,
       "bearish": 0,
@@ -27,7 +27,7 @@
     },
     {
       "ticker": "AMRZ",
-      "fetchedAt": "2026-12-25T20:55:47Z",
+      "fetchedAt": "2026-12-25T21:10:50Z",
       "posts": 30,
       "bullish": 3,
       "bearish": 0,
@@ -38,7 +38,7 @@
     },
     {
       "ticker": "AMZN",
-      "fetchedAt": "2026-12-25T20:55:48Z",
+      "fetchedAt": "2026-12-25T21:10:51Z",
       "posts": 30,
       "bullish": 3,
       "bearish": 1,
@@ -49,7 +49,7 @@
     },
     {
       "ticker": "ASST",
-      "fetchedAt": "2026-12-25T20:55:49Z",
+      "fetchedAt": "2026-12-25T21:10:53Z",
       "posts": 30,
       "bullish": 13,
       "bearish": 1,
@@ -60,18 +60,18 @@
     },
     {
       "ticker": "AVGO",
-      "fetchedAt": "2026-12-25T20:55:50Z",
+      "fetchedAt": "2026-12-25T21:10:54Z",
       "posts": 30,
       "bullish": 6,
       "bearish": 1,
       "untagged": 23,
       "newestPost": "2026-12-25T20:30:00Z",
       "oldestPost": "2026-12-24T21:40:35Z",
-      "watchlistCount": 79749
+      "watchlistCount": 79748
     },
     {
       "ticker": "BRK.B",
-      "fetchedAt": "2026-12-25T20:55:51Z",
+      "fetchedAt": "2026-12-25T21:10:55Z",
       "posts": 30,
       "bullish": 17,
       "bearish": 3,
@@ -82,18 +82,18 @@
     },
     {
       "ticker": "CAMT",
-      "fetchedAt": "2026-12-25T20:55:52Z",
+      "fetchedAt": "2026-12-25T21:10:56Z",
       "posts": 30,
       "bullish": 17,
       "bearish": 9,
       "untagged": 4,
       "newestPost": "2026-12-25T09:08:35Z",
       "oldestPost": "2026-12-24T09:10:13Z",
-      "watchlistCount": 2629
+      "watchlistCount": 2630
     },
     {
       "ticker": "CDNS",
-      "fetchedAt": "2026-12-25T20:55:53Z",
+      "fetchedAt": "2026-12-25T21:10:58Z",
       "posts": 30,
       "bullish": 3,
       "bearish": 2,
@@ -104,29 +104,29 @@
     },
     {
       "ticker": "COHR",
-      "fetchedAt": "2026-12-25T20:55:55Z",
+      "fetchedAt": "2026-12-25T21:10:59Z",
       "posts": 30,
       "bullish": 11,
       "bearish": 3,
       "untagged": 16,
-      "newestPost": "2026-12-25T20:34:02Z",
-      "oldestPost": "2026-12-23T16:44:41Z",
+      "newestPost": "2026-12-25T20:56:11Z",
+      "oldestPost": "2026-12-23T16:57:18Z",
       "watchlistCount": 12611
     },
     {
       "ticker": "COIN",
-      "fetchedAt": "2026-12-25T20:55:56Z",
+      "fetchedAt": "2026-12-25T21:11:00Z",
       "posts": 30,
       "bullish": 4,
       "bearish": 5,
       "untagged": 21,
-      "newestPost": "2026-12-25T20:40:55Z",
-      "oldestPost": "2026-12-25T09:29:18Z",
+      "newestPost": "2026-12-25T21:08:43Z",
+      "oldestPost": "2026-12-25T10:10:06Z",
       "watchlistCount": 139423
     },
     {
       "ticker": "CRDO",
-      "fetchedAt": "2026-12-25T20:55:57Z",
+      "fetchedAt": "2026-12-25T21:11:01Z",
       "posts": 30,
       "bullish": 1,
       "bearish": 5,
@@ -137,7 +137,7 @@
     },
     {
       "ticker": "FORM",
-      "fetchedAt": "2026-12-25T20:55:58Z",
+      "fetchedAt": "2026-12-25T21:11:03Z",
       "posts": 30,
       "bullish": 20,
       "bearish": 1,
@@ -148,7 +148,7 @@
     },
     {
       "ticker": "GLNG",
-      "fetchedAt": "2026-12-25T20:55:59Z",
+      "fetchedAt": "2026-12-25T21:11:04Z",
       "posts": 30,
       "bullish": 7,
       "bearish": 0,
@@ -159,7 +159,7 @@
     },
     {
       "ticker": "GOOGL",
-      "fetchedAt": "2026-12-25T20:56:00Z",
+      "fetchedAt": "2026-12-25T21:11:05Z",
       "posts": 30,
       "bullish": 9,
       "bearish": 0,
@@ -170,7 +170,7 @@
     },
     {
       "ticker": "HOOD",
-      "fetchedAt": "2026-12-25T20:56:02Z",
+      "fetchedAt": "2026-12-25T21:11:06Z",
       "posts": 30,
       "bullish": 10,
       "bearish": 1,
@@ -181,7 +181,7 @@
     },
     {
       "ticker": "IWM",
-      "fetchedAt": "2026-12-25T20:56:03Z",
+      "fetchedAt": "2026-12-25T21:11:08Z",
       "posts": 30,
       "bullish": 0,
       "bearish": 0,
@@ -192,7 +192,7 @@
     },
     {
       "ticker": "JPM",
-      "fetchedAt": "2026-12-25T20:56:04Z",
+      "fetchedAt": "2026-12-25T21:11:09Z",
       "posts": 30,
       "bullish": 7,
       "bearish": 2,
@@ -203,7 +203,7 @@
     },
     {
       "ticker": "KBH",
-      "fetchedAt": "2026-12-25T20:56:05Z",
+      "fetchedAt": "2026-12-25T21:11:10Z",
       "posts": 30,
       "bullish": 1,
       "bearish": 6,
@@ -214,18 +214,18 @@
     },
     {
       "ticker": "KLAC",
-      "fetchedAt": "2026-12-25T20:56:06Z",
+      "fetchedAt": "2026-12-25T21:11:11Z",
       "posts": 30,
       "bullish": 5,
       "bearish": 4,
       "untagged": 21,
       "newestPost": "2026-12-25T17:19:52Z",
       "oldestPost": "2026-12-22T10:39:02Z",
-      "watchlistCount": 6925
+      "watchlistCount": 6926
     },
     {
       "ticker": "LRCX",
-      "fetchedAt": "2026-12-25T20:56:07Z",
+      "fetchedAt": "2026-12-25T21:11:13Z",
       "posts": 30,
       "bullish": 10,
       "bearish": 1,
@@ -236,7 +236,7 @@
     },
     {
       "ticker": "META",
-      "fetchedAt": "2026-12-25T20:56:09Z",
+      "fetchedAt": "2026-12-25T21:11:14Z",
       "posts": 30,
       "bullish": 2,
       "bearish": 1,
@@ -247,18 +247,18 @@
     },
     {
       "ticker": "MP",
-      "fetchedAt": "2026-12-25T20:56:10Z",
+      "fetchedAt": "2026-12-25T21:11:15Z",
       "posts": 30,
       "bullish": 11,
       "bearish": 2,
       "untagged": 17,
       "newestPost": "2026-12-25T20:47:24Z",
       "oldestPost": "2026-12-24T23:41:41Z",
-      "watchlistCount": 37268
+      "watchlistCount": 37269
     },
     {
       "ticker": "MSFT",
-      "fetchedAt": "2026-12-25T20:56:11Z",
+      "fetchedAt": "2026-12-25T21:11:16Z",
       "posts": 30,
       "bullish": 9,
       "bearish": 0,
@@ -269,29 +269,29 @@
     },
     {
       "ticker": "MSTR",
-      "fetchedAt": "2026-12-25T20:56:12Z",
+      "fetchedAt": "2026-12-25T21:11:18Z",
       "posts": 30,
       "bullish": 5,
-      "bearish": 4,
-      "untagged": 21,
-      "newestPost": "2026-12-25T20:49:28Z",
-      "oldestPost": "2026-12-25T14:52:40Z",
+      "bearish": 3,
+      "untagged": 22,
+      "newestPost": "2026-12-25T20:58:36Z",
+      "oldestPost": "2026-12-25T15:10:04Z",
       "watchlistCount": 85432
     },
     {
       "ticker": "NVDA",
-      "fetchedAt": "2026-12-25T20:56:13Z",
+      "fetchedAt": "2026-12-25T21:11:19Z",
       "posts": 30,
-      "bullish": 8,
+      "bullish": 9,
       "bearish": 3,
-      "untagged": 19,
-      "newestPost": "2026-12-25T20:54:42Z",
-      "oldestPost": "2026-12-25T19:52:53Z",
+      "untagged": 18,
+      "newestPost": "2026-12-25T21:04:01Z",
+      "oldestPost": "2026-12-25T20:04:15Z",
       "watchlistCount": 706008
     },
     {
       "ticker": "NVMI",
-      "fetchedAt": "2026-12-25T20:56:14Z",
+      "fetchedAt": "2026-12-25T21:11:20Z",
       "posts": 30,
       "bullish": 6,
       "bearish": 0,
@@ -302,51 +302,51 @@
     },
     {
       "ticker": "QQQ",
-      "fetchedAt": "2026-12-25T20:56:16Z",
+      "fetchedAt": "2026-12-25T21:11:21Z",
       "posts": 30,
       "bullish": 4,
       "bearish": 1,
       "untagged": 25,
-      "newestPost": "2026-12-25T20:50:17Z",
-      "oldestPost": "2026-12-25T17:46:26Z",
+      "newestPost": "2026-12-25T21:10:14Z",
+      "oldestPost": "2026-12-25T18:17:28Z",
       "watchlistCount": 285630
     },
     {
       "ticker": "SPY",
-      "fetchedAt": "2026-12-25T20:56:17Z",
+      "fetchedAt": "2026-12-25T21:11:23Z",
       "posts": 30,
-      "bullish": 7,
-      "bearish": 2,
-      "untagged": 21,
-      "newestPost": "2026-12-25T20:54:03Z",
-      "oldestPost": "2026-12-25T19:24:43Z",
-      "watchlistCount": 642321
+      "bullish": 5,
+      "bearish": 3,
+      "untagged": 22,
+      "newestPost": "2026-12-25T21:10:30Z",
+      "oldestPost": "2026-12-25T19:45:17Z",
+      "watchlistCount": 642322
     },
     {
       "ticker": "TSLA",
-      "fetchedAt": "2026-12-25T20:56:18Z",
+      "fetchedAt": "2026-12-25T21:11:24Z",
       "posts": 30,
       "bullish": 5,
       "bearish": 7,
       "untagged": 18,
       "newestPost": "2026-12-25T20:51:31Z",
       "oldestPost": "2026-12-25T15:53:21Z",
-      "watchlistCount": 1079966
+      "watchlistCount": 1079967
     },
     {
       "ticker": "USAR",
-      "fetchedAt": "2026-12-25T20:56:19Z",
+      "fetchedAt": "2026-12-25T21:11:25Z",
       "posts": 30,
       "bullish": 12,
       "bearish": 0,
       "untagged": 18,
       "newestPost": "2026-12-25T20:47:24Z",
       "oldestPost": "2026-12-25T04:20:15Z",
-      "watchlistCount": 22022
+      "watchlistCount": 22023
     },
     {
       "ticker": "XLB",
-      "fetchedAt": "2026-12-25T20:56:20Z",
+      "fetchedAt": "2026-12-25T21:11:26Z",
       "posts": 30,
       "bullish": 3,
       "bearish": 0,
@@ -357,7 +357,7 @@
     },
     {
       "ticker": "XLC",
-      "fetchedAt": "2026-12-25T20:56:21Z",
+      "fetchedAt": "2026-12-25T21:11:28Z",
       "posts": 30,
       "bullish": 3,
       "bearish": 0,
@@ -368,7 +368,7 @@
     },
     {
       "ticker": "XLE",
-      "fetchedAt": "2026-12-25T20:56:22Z",
+      "fetchedAt": "2026-12-25T21:11:29Z",
       "posts": 30,
       "bullish": 11,
       "bearish": 0,
@@ -379,7 +379,7 @@
     },
     {
       "ticker": "XLF",
-      "fetchedAt": "2026-12-25T20:56:24Z",
+      "fetchedAt": "2026-12-25T21:11:30Z",
       "posts": 30,
       "bullish": 4,
       "bearish": 1,
@@ -390,7 +390,7 @@
     },
     {
       "ticker": "XLI",
-      "fetchedAt": "2026-12-25T20:56:25Z",
+      "fetchedAt": "2026-12-25T21:11:32Z",
       "posts": 30,
       "bullish": 4,
       "bearish": 0,
@@ -401,7 +401,7 @@
     },
     {
       "ticker": "XLK",
-      "fetchedAt": "2026-12-25T20:56:26Z",
+      "fetchedAt": "2026-12-25T21:11:33Z",
       "posts": 30,
       "bullish": 2,
       "bearish": 1,
@@ -412,7 +412,7 @@
     },
     {
       "ticker": "XLP",
-      "fetchedAt": "2026-12-25T20:56:27Z",
+      "fetchedAt": "2026-12-25T21:11:34Z",
       "posts": 30,
       "bullish": 10,
       "bearish": 0,
@@ -423,7 +423,7 @@
     },
     {
       "ticker": "XLRE",
-      "fetchedAt": "2026-12-25T20:56:28Z",
+      "fetchedAt": "2026-12-25T21:11:35Z",
       "posts": 30,
       "bullish": 0,
       "bearish": 0,
@@ -434,7 +434,7 @@
     },
     {
       "ticker": "XLU",
-      "fetchedAt": "2026-12-25T20:56:29Z",
+      "fetchedAt": "2026-12-25T21:11:37Z",
       "posts": 30,
       "bullish": 10,
       "bearish": 0,
@@ -445,7 +445,7 @@
     },
     {
       "ticker": "XLV",
-      "fetchedAt": "2026-12-25T20:56:31Z",
+      "fetchedAt": "2026-12-25T21:11:38Z",
       "posts": 30,
       "bullish": 7,
       "bearish": 1,
@@ -456,7 +456,7 @@
     },
     {
       "ticker": "XLY",
-      "fetchedAt": "2026-12-25T20:56:32Z",
+      "fetchedAt": "2026-12-25T21:11:39Z",
       "posts": 30,
       "bullish": 3,
       "bearish": 2,
