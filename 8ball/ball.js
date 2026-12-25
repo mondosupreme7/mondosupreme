@@ -632,6 +632,9 @@
   }
   async function shake(event) {
     if (event) event.preventDefault();
+    if (window.MONDO_BALL3D && typeof window.MONDO_BALL3D.hideHint === 'function') {
+      window.MONDO_BALL3D.hideHint();
+    }
     if (busy) return;
     var nameCheck = cleanName($('askName').value);
     if (!nameCheck) {

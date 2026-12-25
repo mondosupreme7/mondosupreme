@@ -729,6 +729,7 @@ async function start() {
     active: true,
     playReveal: function (text, tone) { return app.playReveal(text, tone); },
     showAnswer: function (text, tone, instant) { app.showAnswer(text, tone, instant); },
+    hideHint: function () { app.hideHint(); },
     app: app
   };
   document.dispatchEvent(new CustomEvent('mondo-ball3d-ready'));
