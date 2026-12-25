@@ -375,6 +375,8 @@ html[data-shell-paused="1"] *{animation-play-state:paused!important}
 .member-row .shell-tool{min-height:44px}
 .member-err{color:var(--danger,#800);font-weight:700}
 html[data-theme="retro"] .member-err{color:var(--danger,#800)}
+.member-err[data-tone="ok"]{color:var(--success,#047857)}
+html[data-theme="retro"] .member-err[data-tone="ok"]{color:#064e3b}
 .member-err:empty{margin:0;min-height:0;padding:0}
 .member-dialog label{margin:0}
 .member-dialog input{font-size:16px;margin:2px 0 4px}
