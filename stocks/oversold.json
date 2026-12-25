@@ -28,7 +28,7 @@
   "researchCount": 595,
   "swingCandidates": 0,
   "lowPriceThinCount": 150,
-  "fetchedAt": "2026-12-25T19:43:06Z",
+  "fetchedAt": "2026-12-25T20:03:46Z",
   "scannedAt": "2026-12-25T19:43:06Z",
   "count": 595,
   "stocks": [
@@ -2668,7 +2668,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 39.7 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 26
@@ -12968,7 +12968,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 27.2 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 14
@@ -26398,7 +26398,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 44.9 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 4
@@ -28311,7 +28311,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 40.5 \u00b7 turning up \u00b7 lower band \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 2
@@ -29276,7 +29276,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 43.1 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 2
@@ -30469,7 +30469,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 17.5 \u00b7 not turned up \u00b7 lower band \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -42021,7 +42021,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 27.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -43705,7 +43705,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 26.3 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -50426,7 +50426,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 32.3 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -53789,7 +53789,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 25.4 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -54028,7 +54028,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 34.6 \u00b7 not turned up",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -61249,7 +61249,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 30.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -62940,7 +62940,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 31.9 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -69203,7 +69203,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 32.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -71615,7 +71615,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 30.7 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -77385,7 +77385,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.7 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -78345,7 +78345,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.5 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -79770,7 +79770,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 30.1 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -86449,7 +86449,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.9 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -88128,7 +88128,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.9 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -93909,7 +93909,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.1 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -95837,7 +95837,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.3 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -108605,7 +108605,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 36.6 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -112210,7 +112210,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.8 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -117493,7 +117493,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.1 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -126040,7 +126040,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.3 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -126515,7 +126515,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.9 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -128200,7 +128200,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 39.6 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -128679,7 +128679,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.0 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -128919,7 +128919,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.1 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -132510,7 +132510,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.7 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -135143,7 +135143,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.9 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -135381,7 +135381,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.0 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -136566,7 +136566,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 45.8 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -141296,7 +141296,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 42.7 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -142719,7 +142719,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 45.4 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife"
+        "risk": "Falling knife \u00b7 Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
