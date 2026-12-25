@@ -1559,6 +1559,29 @@
     document.addEventListener('mondo-member', once);
   }
 
+  /* Mirror :user-invalid onto aria-invalid for AT that miss the CSS pseudo.
+     Choice: remove aria-invalid only when this handler set it, or when the
+     field changed and checkValidity() is true. A blur of an HTML-valid field
+     leaves a members.js server-error aria-invalid in place. */
+  (function () {
+    var supported = false;
+    try { supported = !!(window.CSS && CSS.supports && CSS.supports('selector(:user-invalid)')); } catch (e) {}
+    if (!supported) return;
+    var ours = typeof WeakSet === 'function' ? new WeakSet() : null;
+    function syncInvalid(event) {
+      var el = event.target;
+      if (!el || !el.matches || !el.matches('input,select,textarea')) return;
+      try {
+        if (el.matches(':user-invalid')) { el.setAttribute('aria-invalid', 'true'); if (ours) ours.add(el); }
+        else if (el.getAttribute('aria-invalid') === 'true' && ((ours && ours.has(el)) || ((event.type === 'input' || event.type === 'change') && el.checkValidity()))) {
+          el.removeAttribute('aria-invalid'); if (ours) ours.delete(el);
+        }
+      } catch (err) {}
+    }
+    document.addEventListener('focusout', syncInvalid, true);
+    document.addEventListener('input', syncInvalid, true);
+    document.addEventListener('change', syncInvalid, true);
+  })();
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});

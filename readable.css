@@ -822,6 +822,7 @@ html[data-theme="retro"] {
   --accent: #000080;
   --accent-ink: #ffffff;
   --chip: #ffffcc;
+  --danger: #7f1d1d;
   --studio-bg: #008080;
   --studio-paper: #d4d0c8;
   --studio-ink: #111827;
@@ -1099,7 +1100,7 @@ select, textarea{
 textarea{padding:var(--space-3);min-height:96px;field-sizing:content;max-height:15em}
 input::placeholder,textarea::placeholder{color:var(--ink-subtle);opacity:1}
 :is(input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
-:is(input,select,textarea):user-invalid{border-color:var(--danger)}
+:is(input,select,textarea):is(:user-invalid,[aria-invalid="true"]){border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
 label{font:var(--fw-semibold) var(--text-sm)/1.3 var(--font-ui);color:var(--ink)}
 .card,.status-card,.cat-card,.box{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
