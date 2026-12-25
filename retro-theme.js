@@ -20,19 +20,22 @@
   }
   function apply(mode) {
     var theme = resolve(mode);
-    var colors = { light: '#f4f3ef', dark: '#0b1220', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
+    var colors = window.MONDO_THEME_COLORS || { light: '#f4f3ef', dark: '#09090b', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
     var color = colors[theme] || colors.light;
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-theme-mode', mode);
     document.documentElement.style.colorScheme = (theme === 'dark' || theme === 'harbor') ? 'dark' : 'light';
     document.documentElement.dataset.themeColor = color;
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (node) {
-      node.parentNode.removeChild(node);
-    });
-    var meta = document.createElement('meta');
-    meta.setAttribute('name', 'theme-color');
-    meta.setAttribute('content', color);
-    document.head.appendChild(meta);
+    if (window.MONDO_SET_THEME_COLOR) window.MONDO_SET_THEME_COLOR(theme);
+    else {
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (node) {
+        node.parentNode.removeChild(node);
+      });
+      var meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      meta.setAttribute('content', color);
+      document.head.appendChild(meta);
+    }
     var select = document.getElementById('themeSelect');
     if (select && select.value !== mode) select.value = mode;
   }
