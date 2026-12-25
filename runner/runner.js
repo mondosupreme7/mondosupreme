@@ -44,9 +44,23 @@
   var squashUntil = 0;
   var squashKind = 0;
   var FEEL_MS = 120;
-  var JUMP_BURST = { n: 4, color: ['#b7fff0', '#9ff3df', '#f6e7c1'], speed: 34, life: 0.22, gravity: 48, size: 2 };
-  var LAND_BURST = { n: 5, color: ['#3d8f55', '#c4a574', '#f6e7c1'], speed: 30, life: 0.24, gravity: 70, size: 2 };
-  var COIN_BURST = { n: 5, color: ['#ffd15c', '#fff6d4', '#fbbf24'], speed: 38, life: 0.26, gravity: 16, size: 2 };
+  var JUMP_BURST = { n: 3, color: '#b7fff0', speed: 34, life: 0.18, gravity: 48, size: 2 };
+  var LAND_BURST = { n: 3, color: '#c4a574', speed: 30, life: 0.18, gravity: 70, size: 2 };
+  var COIN_BURST = { n: 3, color: '#ffd15c', speed: 38, life: 0.18, gravity: 16, size: 2 };
+  var dprApi = window.MONDO_FPS_DPR || null;
+  var forcedDpr = null;
+  var dprAdapt = null;
+  try {
+    forcedDpr = dprApi && dprApi.clampForcedDpr(new URLSearchParams(location.search).get('dpr'));
+  } catch (e) {
+    forcedDpr = null;
+  }
+  if (dprApi && dprApi.createDprAdapter) {
+    dprAdapt = dprApi.createDprAdapter({
+      deviceDpr: window.devicePixelRatio || 1,
+      forced: forcedDpr
+    });
+  }
 
   function $(id) { return document.getElementById(id); }
   function juice() { return window.MONDO_JUICE || null; }
@@ -146,8 +160,13 @@
     paintHud();
   }
 
+  function currentDpr() {
+    if (dprAdapt) return dprAdapt.dpr();
+    if (forcedDpr != null) return forcedDpr;
+    return Math.min(window.devicePixelRatio || 1, 2);
+  }
   function fitCanvas() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = currentDpr();
     var availW = stage.clientWidth;
     var availH = stage.clientHeight;
     if (availW < 8 || availH < 8) return null;
@@ -445,7 +464,7 @@
     } else {
       drawBeetle(ctx, GROUND, distance * 0.45, 0, now);
     }
-    if (kit) kit.drawParticles(ctx);
+    if (kit && !reduced()) kit.drawParticles(ctx);
     ctx.restore();
   }
 
@@ -559,6 +578,7 @@
     if (!last) last = now;
     var dt = (now - last) / 1000;
     last = now;
+    if (dprAdapt) dprAdapt.noteFrame(dt * 1000, now);
     if (document.hidden && phase === 'play') pauseGame();
     if (phase === 'play' && run && !run.dead && !document.hidden) {
       var hadGate = run.checkpoint;
@@ -583,7 +603,7 @@
       paintHud();
     }
     var kit = juice();
-    if (kit) kit.stepParticles(dt > 0.05 ? 0.05 : dt);
+    if (kit && !reduced()) kit.stepParticles(dt > 0.05 ? 0.05 : dt);
     draw();
     requestAnimationFrame(frame);
   }
@@ -696,7 +716,9 @@
       getRun: function () { return run; },
       getPhase: function () { return phase; },
       getMode: function () { return mode; },
-      setHold: function (down) { holding = !!down; }
+      setHold: function (down) { holding = !!down; },
+      getDpr: function () { return currentDpr(); },
+      getDprHistory: function () { return dprAdapt ? dprAdapt.history.slice() : []; }
     };
   }
   requestAnimationFrame(frame);
