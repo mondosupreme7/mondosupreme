@@ -1271,6 +1271,29 @@
     }
     parkTheme();
     setTimeout(parkTheme, 0);
+    function paintThemeColor() {
+      var theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (window.MONDO_SET_THEME_COLOR) {
+        window.MONDO_SET_THEME_COLOR(theme);
+        return;
+      }
+      var colors = window.MONDO_THEME_COLORS || { light: '#f4f3ef', dark: '#09090b', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
+      var color = colors[theme] || colors.light;
+      var nodes = document.querySelectorAll('meta[name="theme-color"]');
+      var plain = null;
+      var i;
+      for (i = 0; i < nodes.length; i++) {
+        nodes[i].setAttribute('content', color);
+        if (!nodes[i].getAttribute('media')) plain = nodes[i];
+      }
+      if (!plain && document.head) {
+        plain = document.createElement('meta');
+        plain.setAttribute('name', 'theme-color');
+        document.head.appendChild(plain);
+      }
+      if (plain) plain.setAttribute('content', color);
+    }
+    paintThemeColor();
     var clockQuery = window.matchMedia('(min-width:901px)');
     var clockTimer = 0;
     function syncClock() {

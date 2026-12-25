@@ -14,11 +14,32 @@
   } catch (e) {}
   var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   var theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
-  var colors = { light: '#f4f3ef', dark: '#0b1220', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
+  var colors = { light: '#f4f3ef', dark: '#09090b', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
+  function setThemeColor(nextTheme) {
+    var color = colors[nextTheme] || colors.light;
+    var head = document.head || document.getElementsByTagName('head')[0];
+    if (!head) return color;
+    var nodes = document.querySelectorAll('meta[name="theme-color"]');
+    var plain = null;
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute('content', color);
+      if (!nodes[i].getAttribute('media')) plain = nodes[i];
+    }
+    if (!plain) {
+      plain = document.createElement('meta');
+      plain.setAttribute('name', 'theme-color');
+      head.appendChild(plain);
+    }
+    plain.setAttribute('content', color);
+    return color;
+  }
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.setAttribute('data-theme-mode', mode);
   document.documentElement.style.colorScheme = (theme === 'dark' || theme === 'harbor') ? 'dark' : 'light';
-  document.documentElement.dataset.themeColor = colors[theme] || colors.light;
+  window.MONDO_THEME_COLORS = colors;
+  window.MONDO_SET_THEME_COLOR = setThemeColor;
+  setThemeColor(theme);
   var scaleKey = 'mondosupreme.pageScale.v1';
   var scaleOk = { '80': 0.8, '90': 0.9, '100': 1, '110': 1.1, '125': 1.25 };
   var scaleId = '100';
