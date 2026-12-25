@@ -52,8 +52,7 @@
     },
     {
       "name": "ideas",
-      "via": "github-api",
-      "ref": "day-trade-ideas",
+      "via": "local",
       "path": "stocks/day-trade/ideas/2026-12-23.json",
       "found": true,
       "count": 10
