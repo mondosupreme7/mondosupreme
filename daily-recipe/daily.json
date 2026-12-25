@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-24T18:43:33Z",
+ "fetchedAt": "2026-12-25T18:42:28Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,34 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "tpJ4XEQ9kt8",
+   "title": "How to Make Creamy, Frothy Coquito (Caribbean Coconut Holiday Cocktail) | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-25",
+   "thumbnail": "https://i.ytimg.com/vi/tpJ4XEQ9kt8/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=tpJ4XEQ9kt8",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Eggnog isn't the only creamy holiday cocktail worth making this holiday season. Today, Christie Morrison shows Bridget Lancaster how to make coquito, the beloved Caribbean holiday drink made with cream of coconut, coconut milk, evaporated milk, aged gold rum, vanilla, cinnamon, and freshly grated nutmeg. This cocktail is bright, spiced, and makes perfectly frothy batches for holiday parties. Coquito Recipe:  Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Buy our Complete America's Test Kitchen TV Sh"
+  },
+  {
+   "videoId": "fo4z9JKjC4A",
+   "title": "Amazing Caramel Cake Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-24",
+   "thumbnail": "https://i.ytimg.com/vi/fo4z9JKjC4A/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=fo4z9JKjC4A",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "This caramel cake recipe makes three moist, buttery cake layers filled and covered with rich, brown-sugar icing. It serves 12, making it a beautiful dessert for holidays, birthdays, or any celebration that calls for a little caramel. If caramel intimidates you, don’t worry. The frosting gets a shortcut so you don’t actually have to caramelize sugar from scratch! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
+  },
   {
    "videoId": "pZ7Kna0uOFc",
    "title": "Before Buying a Japanese Chef’s Knife, Watch This | America’s Test Kitchen",
@@ -1815,34 +1843,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including this Miso Caramel Apple Tarte Tatin!"
-  },
-  {
-   "videoId": "zQngb7fk_w8",
-   "title": "The Butter Upgrade for More Flavorful Sides",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-20",
-   "thumbnail": "https://i.ytimg.com/vi/zQngb7fk_w8/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=zQngb7fk_w8",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Easy to make, browned butter adds rich, nutty flavor and a hint of sweetness to your favorite Thanksgiving sides. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and insp"
-  },
-  {
-   "videoId": "OMPxEDeOyMk",
-   "title": "Turkey Talk with Chris Young: Your Nerdiest Turkey Questions Answered",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-20",
-   "thumbnail": "https://i.ytimg.com/vi/OMPxEDeOyMk/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=OMPxEDeOyMk",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "I teamed up with my pal @ChrisYoungCooks to answer your most pressing turkey questions before Thanksgiving Day! You can also watch this video ad-free, and get all my Warm & Koji Thanksgiving recipes, for free over on my Patreon:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, a"
   }
  ]
 }
