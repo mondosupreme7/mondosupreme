@@ -22,15 +22,15 @@
   "universeSource": "Nasdaq Trader symbol directories: https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt ; https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt.",
   "universe": "US common stocks on Nasdaq, NYSE, and NYSE American",
   "universeCount": 5081,
-  "priced": 5042,
-  "lowPriceThinUniverse": 1007,
-  "candidates": 594,
-  "researchCount": 594,
+  "priced": 5041,
+  "lowPriceThinUniverse": 1008,
+  "candidates": 595,
+  "researchCount": 595,
   "swingCandidates": 0,
   "lowPriceThinCount": 150,
-  "fetchedAt": "2026-12-25T19:33:48Z",
-  "scannedAt": "2026-12-25T04:10:22Z",
-  "count": 594,
+  "fetchedAt": "2026-12-25T19:43:06Z",
+  "scannedAt": "2026-12-25T19:43:06Z",
+  "count": 595,
   "stocks": [
     {
       "symbol": "ERIE",
@@ -46,9 +46,9 @@
       "sma20": 265.26,
       "sma50": 264.43,
       "sma200": 243.52,
-      "sma10w": 266.87,
-      "ret21": -0.0802,
-      "ret63": 0.1392,
+      "sma10w": 266.5,
+      "ret21": -0.0935,
+      "ret63": 0.1227,
       "vsSma20": -5.62,
       "vsSma50": -5.32,
       "vsSma200": 2.81,
@@ -252,23 +252,23 @@
           36.4
         ]
       },
-      "guardAtr": 5.43,
-      "guardSma20": 265.44,
-      "guardSma10w": 266.87,
-      "guardLast": 254.04,
-      "guardWeeklyLast": 254.04,
-      "guardRet21": -0.0802,
-      "guardRet63": 0.1392,
-      "guardRsi": 41.1,
+      "guardAtr": 5.11,
+      "guardSma20": 265.26,
+      "guardSma10w": 266.5,
+      "guardLast": 250.36,
+      "guardWeeklyLast": 250.36,
+      "guardRet21": -0.0935,
+      "guardRet63": 0.1227,
+      "guardRsi": 36.4,
       "flags": [],
-      "why": "Erie Indemnity Company (ERIE) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 41.1 and the last close turned up. The last close is 4.5% above the lower Bollinger Band. Price is 4.0% under the 50-day average and 2.8% above the 200-day average. The move is +0.6% over 5 sessions and -8.0% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $5.43, the sketched entry zone is $247.32 to $248.55, under the last close, a stop sketch $239.92 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $265.44, the upper band at $287.86, about 2.0:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "Erie Indemnity Company (ERIE) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 36.4 and the last close did not turn up. The last close is 3.3% above the lower Bollinger Band. Price is 5.3% under the 50-day average and 2.8% above the 200-day average. The move is -0.9% over 5 sessions and -9.3% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $5.11, the sketched entry zone is $247.41 to $248.55, under the last close, a stop sketch $240.59 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $265.26, the upper band at $288.10, about 2.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 41.1 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "stop $239.92 \u00b7 2.0:1"
+        "setup": "RSI 36.4 \u00b7 not turned up \u00b7 above 200-day",
+        "risk": "stop $240.59 \u00b7 2.1:1"
       },
       "qualityScore": null,
-      "rankScore": 16
+      "rankScore": 36
     },
     {
       "symbol": "MSEX",
@@ -2668,7 +2668,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 39.7 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 26
@@ -12968,7 +12968,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 27.2 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 14
@@ -26398,7 +26398,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 44.9 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 4
@@ -28311,7 +28311,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 40.5 \u00b7 turning up \u00b7 lower band \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 2
@@ -28816,9 +28816,9 @@
       "sma20": 183.14,
       "sma50": 190.51,
       "sma200": 175.21,
-      "sma10w": 188.27,
-      "ret21": -0.049,
-      "ret63": 0.0413,
+      "sma10w": 188.12,
+      "ret21": -0.0567,
+      "ret63": 0.0328,
       "vsSma20": -1.98,
       "vsSma50": -5.77,
       "vsSma200": 2.46,
@@ -29022,23 +29022,23 @@
           38.5
         ]
       },
-      "guardAtr": 2.7,
-      "guardSma20": 183.22,
-      "guardSma10w": 188.27,
-      "guardLast": 181.0,
-      "guardWeeklyLast": 181.0,
-      "guardRet21": -0.049,
-      "guardRet63": 0.0413,
-      "guardRsi": 42.1,
+      "guardAtr": 2.5,
+      "guardSma20": 183.14,
+      "guardSma10w": 188.12,
+      "guardLast": 179.52,
+      "guardWeeklyLast": 179.52,
+      "guardRet21": -0.0567,
+      "guardRet63": 0.0328,
+      "guardRsi": 38.5,
       "flags": [],
-      "why": "HCI Group, Inc. (HCI) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 42.1 and the last close turned up. The last close is 1.3% above the lower Bollinger Band. Price is 5.0% under the 50-day average and 2.5% above the 200-day average. The move is -0.0% over 5 sessions and -4.9% over 21 sessions. Volume is 0.5\u00d7 the prior 20-session average. Using ATR(14) of $2.70, the sketched entry zone is $178.80 to $179.52, under the last close, a stop sketch $175.08 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $183.22, the upper band at $187.70, about 0.8:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "HCI Group, Inc. (HCI) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.5 and the last close did not turn up. The last close is 0.6% above the lower Bollinger Band. Price is 5.8% under the 50-day average and 2.5% above the 200-day average. The move is -0.9% over 5 sessions and -5.7% over 21 sessions. Volume is 0.5\u00d7 the prior 20-session average. Using ATR(14) of $2.50, the sketched entry zone is $177.76 to $178.48, under the last close, a stop sketch $174.34 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $183.14, the upper band at $187.81, about 1.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 42.1 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "stop $175.08 \u00b7 0.8:1"
+        "setup": "RSI 38.5 \u00b7 not turned up \u00b7 lower band \u00b7 above 200-day",
+        "risk": "stop $174.34 \u00b7 1.1:1"
       },
       "qualityScore": null,
-      "rankScore": 32
+      "rankScore": 2
     },
     {
       "symbol": "FOSL",
@@ -29276,7 +29276,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 43.1 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 2
@@ -30469,7 +30469,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 17.5 \u00b7 not turned up \u00b7 lower band \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -38669,9 +38669,9 @@
       "sma20": 39.89,
       "sma50": 43.87,
       "sma200": 44.68,
-      "sma10w": 43.05,
-      "ret21": -0.1686,
-      "ret63": -0.2228,
+      "sma10w": 43.01,
+      "ret21": -0.1762,
+      "ret63": -0.23,
       "vsSma20": -7.88,
       "vsSma50": -16.23,
       "vsSma200": -17.74,
@@ -38871,23 +38871,23 @@
           10.3
         ]
       },
-      "guardAtr": 0.53,
-      "guardSma20": 39.91,
-      "guardSma10w": 43.05,
-      "guardLast": 37.09,
-      "guardWeeklyLast": 37.09,
-      "guardRet21": -0.1686,
-      "guardRet63": -0.2228,
-      "guardRsi": 16.0,
+      "guardAtr": 0.5,
+      "guardSma20": 39.89,
+      "guardSma10w": 43.01,
+      "guardLast": 36.75,
+      "guardWeeklyLast": 36.75,
+      "guardRet21": -0.1762,
+      "guardRet63": -0.23,
+      "guardRsi": 10.3,
       "flags": [
         "Below the 200-day",
         "Downtrend"
       ],
-      "why": "First Community Bankshares, Inc (FCBC) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 16.0 and the last close turned up. The last close is 6.9% above the lower Bollinger Band. Price is 15.5% under the 50-day average and 17.7% under the 200-day average. The move is -1.2% over 5 sessions and -16.9% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.53, the sketched entry zone is $36.53 to $36.68, under the last close, a stop sketch $35.76 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $39.91, about 3.5:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
+      "why": "First Community Bankshares, Inc (FCBC) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 10.3 and the last close did not turn up. The last close is 6.1% above the lower Bollinger Band. Price is 16.2% under the 50-day average and 17.7% under the 200-day average. The move is -2.1% over 5 sessions and -17.6% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.50, the sketched entry zone is $36.42 to $36.57, under the last close, a stop sketch $35.70 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $39.89, about 3.8:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 16.0 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $35.76 \u00b7 3.5:1 \u00b7 Below the 200-day \u00b7 Downtrend"
+        "setup": "RSI 10.3 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $35.70 \u00b7 3.8:1 \u00b7 Below the 200-day \u00b7 Downtrend"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -42021,7 +42021,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 27.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -43705,7 +43705,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 26.3 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -46126,9 +46126,9 @@
       "sma20": 63.43,
       "sma50": 68.11,
       "sma200": 64.77,
-      "sma10w": 67.41,
-      "ret21": -0.1578,
-      "ret63": -0.1519,
+      "sma10w": 67.42,
+      "ret21": -0.1565,
+      "ret63": -0.1506,
       "vsSma20": -6.66,
       "vsSma50": -13.07,
       "vsSma200": -8.58,
@@ -46328,22 +46328,22 @@
           14.8
         ]
       },
-      "guardAtr": 0.69,
+      "guardAtr": 0.64,
       "guardSma20": 63.43,
-      "guardSma10w": 67.41,
-      "guardLast": 59.12,
-      "guardWeeklyLast": 59.12,
-      "guardRet21": -0.1578,
-      "guardRet63": -0.1519,
-      "guardRsi": 14.6,
+      "guardSma10w": 67.42,
+      "guardLast": 59.21,
+      "guardWeeklyLast": 59.21,
+      "guardRet21": -0.1565,
+      "guardRet63": -0.1506,
+      "guardRsi": 14.8,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Peoples Financial Services Corp (PFIS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 14.6 and the last close did not turn up. The last close is 6.5% above the lower Bollinger Band. Price is 13.2% under the 50-day average and 8.6% under the 200-day average. The move is -1.1% over 5 sessions and -15.8% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.69, the sketched entry zone is $58.59 to $58.82, under the last close, a stop sketch $57.47 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $63.43, about 3.4:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Peoples Financial Services Corp (PFIS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 14.8 and the last close did not turn up. The last close is 6.7% above the lower Bollinger Band. Price is 13.1% under the 50-day average and 8.6% under the 200-day average. The move is -0.9% over 5 sessions and -15.7% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.64, the sketched entry zone is $58.68 to $58.91, under the last close, a stop sketch $57.65 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $63.43, about 3.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 14.6 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "stop $57.47 \u00b7 3.4:1 \u00b7 Below the 200-day"
+        "setup": "RSI 14.8 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $57.65 \u00b7 3.6:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -49491,9 +49491,9 @@
       "sma20": 28.18,
       "sma50": 29.78,
       "sma200": 30.51,
-      "sma10w": 29.5,
-      "ret21": -0.1107,
-      "ret63": -0.1231,
+      "sma10w": 29.45,
+      "ret21": -0.1274,
+      "ret63": -0.1396,
       "vsSma20": -5.7,
       "vsSma50": -10.77,
       "vsSma200": -12.91,
@@ -49693,23 +49693,23 @@
           21.2
         ]
       },
-      "guardAtr": 0.42,
-      "guardSma20": 28.2,
-      "guardSma10w": 29.5,
-      "guardLast": 27.08,
-      "guardWeeklyLast": 27.08,
-      "guardRet21": -0.1107,
-      "guardRet63": -0.1231,
-      "guardRsi": 31.9,
+      "guardAtr": 0.36,
+      "guardSma20": 28.18,
+      "guardSma10w": 29.45,
+      "guardLast": 26.57,
+      "guardWeeklyLast": 26.57,
+      "guardRet21": -0.1274,
+      "guardRet63": -0.1396,
+      "guardRsi": 21.2,
       "flags": [
         "Below the 200-day",
         "Downtrend"
       ],
-      "why": "BayCom Corp (BCML) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 31.9 and the last close turned up. The last close is 7.4% above the lower Bollinger Band. Price is 9.1% under the 50-day average and 12.9% under the 200-day average. The move is +1.0% over 5 sessions and -11.1% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.42, the sketched entry zone is $26.45 to $26.57, under the last close, a stop sketch $25.76 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $28.20, the upper band at $31.20, about 2.0:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
+      "why": "BayCom Corp (BCML) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 21.2 and the last close did not turn up. The last close is 5.7% above the lower Bollinger Band. Price is 10.8% under the 50-day average and 12.9% under the 200-day average. The move is -0.9% over 5 sessions and -12.7% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.36, the sketched entry zone is $26.33 to $26.44, under the last close, a stop sketch $25.73 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $28.18, the upper band at $31.22, about 2.5:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 31.9 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $25.76 \u00b7 2.0:1 \u00b7 Below the 200-day \u00b7 Downtrend"
+        "setup": "RSI 21.2 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $25.73 \u00b7 2.5:1 \u00b7 Below the 200-day \u00b7 Downtrend"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -49728,9 +49728,9 @@
       "sma20": 73.28,
       "sma50": 79.56,
       "sma200": 74.26,
-      "sma10w": 78.8,
-      "ret21": -0.1333,
-      "ret63": -0.1547,
+      "sma10w": 78.82,
+      "ret21": -0.1315,
+      "ret63": -0.153,
       "vsSma20": -5.1,
       "vsSma50": -12.59,
       "vsSma200": -6.36,
@@ -49930,22 +49930,22 @@
           20.5
         ]
       },
-      "guardAtr": 0.88,
-      "guardSma20": 73.27,
-      "guardSma10w": 78.8,
-      "guardLast": 69.4,
-      "guardWeeklyLast": 69.4,
-      "guardRet21": -0.1333,
-      "guardRet63": -0.1547,
-      "guardRsi": 20.2,
+      "guardAtr": 0.76,
+      "guardSma20": 73.28,
+      "guardSma10w": 78.82,
+      "guardLast": 69.54,
+      "guardWeeklyLast": 69.54,
+      "guardRet21": -0.1315,
+      "guardRet63": -0.153,
+      "guardRsi": 20.5,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Chemung Financial Corp (CHMG) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 20.2 and the last close did not turn up. The last close is 5.2% above the lower Bollinger Band. Price is 12.8% under the 50-day average and 6.4% under the 200-day average. The move is -1.8% over 5 sessions and -13.3% over 21 sessions. Volume is 0.9\u00d7 the prior 20-session average. Using ATR(14) of $0.88, the sketched entry zone is $65.70 to $65.98, under the last close, a stop sketch $64.25 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $73.27, the upper band at $80.56, about 4.2:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Chemung Financial Corp (CHMG) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 20.5 and the last close did not turn up. The last close is 5.4% above the lower Bollinger Band. Price is 12.6% under the 50-day average and 6.4% under the 200-day average. The move is -1.6% over 5 sessions and -13.2% over 21 sessions. Volume is 0.9\u00d7 the prior 20-session average. Using ATR(14) of $0.76, the sketched entry zone is $65.72 to $66.00, under the last close, a stop sketch $64.45 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $73.28, the upper band at $80.56, about 4.7:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 20.2 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "stop $64.25 \u00b7 4.2:1 \u00b7 Below the 200-day"
+        "setup": "RSI 20.5 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $64.45 \u00b7 4.7:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -50426,7 +50426,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 32.3 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -50445,9 +50445,9 @@
       "sma20": 68.22,
       "sma50": 71.37,
       "sma200": 65.01,
-      "sma10w": 71.09,
-      "ret21": -0.0928,
-      "ret63": -0.0767,
+      "sma10w": 71.06,
+      "ret21": -0.0973,
+      "ret63": -0.0813,
       "vsSma20": -4.72,
       "vsSma50": -8.92,
       "vsSma200": -0.01,
@@ -50650,25 +50650,25 @@
           26.2
         ]
       },
-      "guardAtr": 0.88,
-      "guardSma20": 68.23,
-      "guardSma10w": 71.09,
-      "guardLast": 65.33,
-      "guardWeeklyLast": 65.33,
-      "guardRet21": -0.0928,
-      "guardRet63": -0.0767,
-      "guardRsi": 29.2,
+      "guardAtr": 0.76,
+      "guardSma20": 68.22,
+      "guardSma10w": 71.06,
+      "guardLast": 65.0,
+      "guardWeeklyLast": 65.0,
+      "guardRet21": -0.0973,
+      "guardRet63": -0.0813,
+      "guardRsi": 26.2,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "First Business Financial Servic (FBIZ) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 29.2 and the last close turned up. The last close is 4.9% above the lower Bollinger Band. Price is 8.5% under the 50-day average and 0.0% under the 200-day average. The move is -0.5% over 5 sessions and -9.3% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.88, the sketched entry zone is $64.74 to $65.00, under the last close, a stop sketch $63.21 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $68.23, the upper band at $74.19, about 1.8:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "First Business Financial Servic (FBIZ) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 26.2 and the last close did not turn up. The last close is 4.5% above the lower Bollinger Band. Price is 8.9% under the 50-day average and 0.0% under the 200-day average. The move is -1.0% over 5 sessions and -9.7% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.76, the sketched entry zone is $64.41 to $64.67, under the last close, a stop sketch $63.07 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $68.22, the upper band at $74.21, about 2.2:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 29.2 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $63.21 \u00b7 1.8:1 \u00b7 Below the 200-day"
+        "setup": "RSI 26.2 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $63.07 \u00b7 2.2:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
-      "rankScore": 16
+      "rankScore": 0
     },
     {
       "symbol": "FIG",
@@ -50926,9 +50926,9 @@
       "sma20": 62.23,
       "sma50": 70.1,
       "sma200": 67.36,
-      "sma10w": 68.68,
-      "ret21": -0.1742,
-      "ret63": -0.3514,
+      "sma10w": 68.53,
+      "ret21": -0.1954,
+      "ret63": -0.3681,
       "vsSma20": -9.14,
       "vsSma50": -19.33,
       "vsSma200": -16.06,
@@ -51128,22 +51128,22 @@
           26.3
         ]
       },
-      "guardAtr": 1.75,
-      "guardSma20": 62.31,
-      "guardSma10w": 68.68,
-      "guardLast": 58.04,
-      "guardWeeklyLast": 58.04,
-      "guardRet21": -0.1742,
-      "guardRet63": -0.3514,
-      "guardRsi": 32.6,
+      "guardAtr": 1.62,
+      "guardSma20": 62.23,
+      "guardSma10w": 68.53,
+      "guardLast": 56.55,
+      "guardWeeklyLast": 56.55,
+      "guardRet21": -0.1954,
+      "guardRet63": -0.3681,
+      "guardRsi": 26.3,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Flexsteel Industries, Inc. (FLXS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 32.6 and the last close turned up. The last close is 8.0% above the lower Bollinger Band. Price is 17.2% under the 50-day average and 16.1% under the 200-day average. The move is +0.6% over 5 sessions and -17.4% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $1.75, the sketched entry zone is $56.14 to $56.55, under the last close, a stop sketch $53.72 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $62.31, about 2.0:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Flexsteel Industries, Inc. (FLXS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 26.3 and the last close did not turn up. The last close is 5.7% above the lower Bollinger Band. Price is 19.3% under the 50-day average and 16.1% under the 200-day average. The move is -2.0% over 5 sessions and -19.5% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $1.62, the sketched entry zone is $55.34 to $55.70, under the last close, a stop sketch $53.15 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $62.23, about 2.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 32.6 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $53.72 \u00b7 2.0:1 \u00b7 Below the 200-day"
+        "setup": "RSI 26.3 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $53.15 \u00b7 2.6:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -51162,9 +51162,9 @@
       "sma20": 44.76,
       "sma50": 48.09,
       "sma200": 47.04,
-      "sma10w": 47.65,
-      "ret21": -0.1311,
-      "ret63": -0.142,
+      "sma10w": 47.61,
+      "ret21": -0.1393,
+      "ret63": -0.15,
       "vsSma20": -5.57,
       "vsSma50": -12.1,
       "vsSma200": -10.14,
@@ -51368,25 +51368,25 @@
           21.5
         ]
       },
-      "guardAtr": 0.65,
-      "guardSma20": 44.78,
-      "guardSma10w": 47.65,
-      "guardLast": 42.67,
-      "guardWeeklyLast": 42.67,
-      "guardRet21": -0.1311,
-      "guardRet63": -0.142,
-      "guardRsi": 26.8,
+      "guardAtr": 0.61,
+      "guardSma20": 44.76,
+      "guardSma10w": 47.61,
+      "guardLast": 42.27,
+      "guardWeeklyLast": 42.27,
+      "guardRet21": -0.1393,
+      "guardRet63": -0.15,
+      "guardRsi": 21.5,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "First Mid Bancshares, Inc. (FMBH) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 26.8 and the last close turned up. The last close is 7.1% above the lower Bollinger Band. Price is 11.3% under the 50-day average and 10.1% under the 200-day average. The move is +2.1% over 5 sessions and -13.1% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.65, the sketched entry zone is $42.05 to $42.22, under the last close, a stop sketch $41.04 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $44.78, the upper band at $49.72, about 2.2:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "First Mid Bancshares, Inc. (FMBH) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 21.5 and the last close did not turn up. The last close is 6.2% above the lower Bollinger Band. Price is 12.1% under the 50-day average and 10.1% under the 200-day average. The move is +1.2% over 5 sessions and -13.9% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.61, the sketched entry zone is $41.60 to $41.77, under the last close, a stop sketch $40.66 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $44.76, the upper band at $49.74, about 2.7:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 26.8 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $41.04 \u00b7 2.2:1 \u00b7 Below the 200-day"
+        "setup": "RSI 21.5 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $40.66 \u00b7 2.7:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
-      "rankScore": 4
+      "rankScore": 0
     },
     {
       "symbol": "GEF",
@@ -51644,9 +51644,9 @@
       "sma20": 92.25,
       "sma50": 100.42,
       "sma200": 95.74,
-      "sma10w": 98.14,
-      "ret21": -0.0797,
-      "ret63": -0.1975,
+      "sma10w": 98.08,
+      "ret21": -0.0868,
+      "ret63": -0.2037,
       "vsSma20": -6.75,
       "vsSma50": -14.34,
       "vsSma200": -10.15,
@@ -51849,22 +51849,22 @@
           25.6
         ]
       },
-      "guardAtr": 1.68,
-      "guardSma20": 92.28,
-      "guardSma10w": 98.14,
-      "guardLast": 86.69,
-      "guardWeeklyLast": 86.69,
-      "guardRet21": -0.0797,
-      "guardRet63": -0.1975,
-      "guardRsi": 28.7,
+      "guardAtr": 1.58,
+      "guardSma20": 92.25,
+      "guardSma10w": 98.08,
+      "guardLast": 86.02,
+      "guardWeeklyLast": 86.02,
+      "guardRet21": -0.0868,
+      "guardRet63": -0.2037,
+      "guardRsi": 25.6,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Greif, Inc. Corporation (GEF-B) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 28.7 and the last close turned up. The last close is 4.7% above the lower Bollinger Band. Price is 13.7% under the 50-day average and 10.2% under the 200-day average. The move is -2.5% over 5 sessions and -8.0% over 21 sessions. Volume is 0.4\u00d7 the prior 20-session average. Using ATR(14) of $1.68, the sketched entry zone is $85.67 to $86.02, under the last close, a stop sketch $83.61 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $92.28, the upper band at $101.78, about 2.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Greif, Inc. Corporation (GEF-B) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 25.6 and the last close did not turn up. The last close is 4.1% above the lower Bollinger Band. Price is 14.3% under the 50-day average and 10.2% under the 200-day average. The move is -3.2% over 5 sessions and -8.7% over 21 sessions. Volume is 0.4\u00d7 the prior 20-session average. Using ATR(14) of $1.58, the sketched entry zone is $83.31 to $83.65, under the last close, a stop sketch $81.67 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $92.25, about 4.3:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 28.7 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $83.61 \u00b7 2.6:1 \u00b7 Below the 200-day"
+        "setup": "RSI 25.6 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $81.67 \u00b7 4.3:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -53789,7 +53789,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 25.4 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -54028,7 +54028,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 34.6 \u00b7 not turned up",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -54289,9 +54289,9 @@
       "sma20": 89.33,
       "sma50": 95.34,
       "sma200": 91.82,
-      "sma10w": 94.34,
-      "ret21": -0.1187,
-      "ret63": -0.1433,
+      "sma10w": 94.27,
+      "ret21": -0.1263,
+      "ret63": -0.1507,
       "vsSma20": -5.45,
       "vsSma50": -11.41,
       "vsSma200": -8.02,
@@ -54494,22 +54494,22 @@
           20.1
         ]
       },
-      "guardAtr": 1.1,
-      "guardSma20": 89.36,
-      "guardSma10w": 94.34,
-      "guardLast": 85.2,
-      "guardWeeklyLast": 85.2,
-      "guardRet21": -0.1187,
-      "guardRet63": -0.1433,
-      "guardRsi": 25.6,
+      "guardAtr": 1.03,
+      "guardSma20": 89.33,
+      "guardSma10w": 94.27,
+      "guardLast": 84.46,
+      "guardWeeklyLast": 84.46,
+      "guardRet21": -0.1263,
+      "guardRet63": -0.1507,
+      "guardRsi": 20.1,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Tompkins Financial Corporation (TMP) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 25.6 and the last close turned up. The last close is 6.2% above the lower Bollinger Band. Price is 10.7% under the 50-day average and 8.0% under the 200-day average. The move is +0.5% over 5 sessions and -11.9% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $1.10, the sketched entry zone is $83.50 to $83.84, under the last close, a stop sketch $81.75 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $89.36, the upper band at $98.51, about 2.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Tompkins Financial Corporation (TMP) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 20.1 and the last close did not turn up. The last close is 5.4% above the lower Bollinger Band. Price is 11.4% under the 50-day average and 8.0% under the 200-day average. The move is -0.3% over 5 sessions and -12.6% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $1.03, the sketched entry zone is $83.51 to $83.84, under the last close, a stop sketch $81.86 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $89.33, the upper band at $98.54, about 2.8:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 25.6 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $81.75 \u00b7 2.6:1 \u00b7 Below the 200-day"
+        "setup": "RSI 20.1 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $81.86 \u00b7 2.8:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -61249,7 +61249,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 30.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -62940,7 +62940,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 31.9 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -69203,7 +69203,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 32.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -71615,7 +71615,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 30.7 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -77385,7 +77385,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.7 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -78345,7 +78345,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.5 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -79770,7 +79770,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 30.1 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -80270,9 +80270,9 @@
       "sma20": 52.89,
       "sma50": 55.95,
       "sma200": 49.84,
-      "sma10w": 55.68,
-      "ret21": -0.0991,
-      "ret63": -0.0854,
+      "sma10w": 55.66,
+      "ret21": -0.1017,
+      "ret63": -0.0881,
       "vsSma20": -3.69,
       "vsSma50": -8.95,
       "vsSma200": 2.21,
@@ -80472,20 +80472,20 @@
           30.6
         ]
       },
-      "guardAtr": 0.66,
-      "guardSma20": 52.9,
-      "guardSma10w": 55.68,
-      "guardLast": 51.09,
-      "guardWeeklyLast": 51.09,
-      "guardRet21": -0.0991,
-      "guardRet63": -0.0854,
-      "guardRsi": 32.2,
+      "guardAtr": 0.61,
+      "guardSma20": 52.89,
+      "guardSma10w": 55.66,
+      "guardLast": 50.94,
+      "guardWeeklyLast": 50.94,
+      "guardRet21": -0.1017,
+      "guardRet63": -0.0881,
+      "guardRsi": 30.6,
       "flags": [],
-      "why": "Bank7 Corp. (BSVN) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 32.2 and the last close turned up. The last close is 5.1% above the lower Bollinger Band. Price is 8.7% under the 50-day average and 2.2% above the 200-day average. The move is +0.0% over 5 sessions and -9.9% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.66, the sketched entry zone is $50.63 to $50.83, under the last close, a stop sketch $49.50 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $52.90, the upper band at $57.20, about 1.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "Bank7 Corp. (BSVN) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 30.6 and the last close did not turn up. The last close is 4.9% above the lower Bollinger Band. Price is 8.9% under the 50-day average and 2.2% above the 200-day average. The move is -0.3% over 5 sessions and -10.2% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.61, the sketched entry zone is $49.88 to $50.08, under the last close, a stop sketch $48.81 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $52.89, the upper band at $57.21, about 2.2:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 32.2 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "stop $49.50 \u00b7 1.6:1"
+        "setup": "RSI 30.6 \u00b7 not turned up \u00b7 above 200-day",
+        "risk": "stop $48.81 \u00b7 2.2:1"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -80504,9 +80504,9 @@
       "sma20": 54.58,
       "sma50": 56.57,
       "sma200": 53.85,
-      "sma10w": 56.48,
-      "ret21": -0.0622,
-      "ret63": -0.0676,
+      "sma10w": 56.39,
+      "ret21": -0.0779,
+      "ret63": -0.0832,
       "vsSma20": -2.92,
       "vsSma50": -6.35,
       "vsSma200": -1.62,
@@ -80709,25 +80709,25 @@
           34.3
         ]
       },
-      "guardAtr": 0.79,
-      "guardSma20": 54.62,
-      "guardSma10w": 56.48,
-      "guardLast": 53.88,
-      "guardWeeklyLast": 53.88,
-      "guardRet21": -0.0622,
-      "guardRet63": -0.0676,
-      "guardRsi": 42.2,
+      "guardAtr": 0.7,
+      "guardSma20": 54.58,
+      "guardSma10w": 56.39,
+      "guardLast": 52.98,
+      "guardWeeklyLast": 52.98,
+      "guardRet21": -0.0779,
+      "guardRet63": -0.0832,
+      "guardRsi": 34.3,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Camden National Corporation (CAC) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 42.2 and the last close turned up. The last close is 4.5% above the lower Bollinger Band. Price is 4.8% under the 50-day average and 1.6% under the 200-day average. The move is +0.4% over 5 sessions and -6.2% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.79, the sketched entry zone is $52.76 to $52.98, under the last close, a stop sketch $51.55 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $54.62, the upper band at $57.69, about 1.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "Camden National Corporation (CAC) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 34.3 and the last close did not turn up. The last close is 3.0% above the lower Bollinger Band. Price is 6.3% under the 50-day average and 1.6% under the 200-day average. The move is -1.2% over 5 sessions and -7.8% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.70, the sketched entry zone is $52.27 to $52.48, under the last close, a stop sketch $51.20 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $54.58, the upper band at $57.72, about 1.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 42.2 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $51.55 \u00b7 1.1:1 \u00b7 Below the 200-day"
+        "setup": "RSI 34.3 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $51.20 \u00b7 1.6:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
-      "rankScore": 40
+      "rankScore": 0
     },
     {
       "symbol": "EBF",
@@ -80980,9 +80980,9 @@
       "sma20": 121.83,
       "sma50": 124.67,
       "sma200": 117.87,
-      "sma10w": 124.94,
-      "ret21": -0.0966,
-      "ret63": -0.0559,
+      "sma10w": 124.8,
+      "ret21": -0.1081,
+      "ret63": -0.0678,
       "vsSma20": -6.33,
       "vsSma50": -8.47,
       "vsSma200": -3.19,
@@ -81185,22 +81185,22 @@
           33.0
         ]
       },
-      "guardAtr": 2.44,
-      "guardSma20": 121.9,
-      "guardSma10w": 124.94,
-      "guardLast": 115.58,
-      "guardWeeklyLast": 115.58,
-      "guardRet21": -0.0966,
-      "guardRet63": -0.0559,
-      "guardRsi": 37.4,
+      "guardAtr": 2.29,
+      "guardSma20": 121.83,
+      "guardSma10w": 124.8,
+      "guardLast": 114.11,
+      "guardWeeklyLast": 114.11,
+      "guardRet21": -0.1081,
+      "guardRet63": -0.0678,
+      "guardRsi": 33.0,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Esquire Financial Holdings, Inc (ESQ) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 37.4 and the last close turned up. The last close is 9.9% above the lower Bollinger Band. Price is 7.3% under the 50-day average and 3.2% under the 200-day average. The move is +0.6% over 5 sessions and -9.7% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $2.44, the sketched entry zone is $113.13 to $113.74, under the last close, a stop sketch $109.49 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $121.90, about 1.9:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Esquire Financial Holdings, Inc (ESQ) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 33.0 and the last close did not turn up. The last close is 8.7% above the lower Bollinger Band. Price is 8.5% under the 50-day average and 3.2% under the 200-day average. The move is -0.7% over 5 sessions and -10.8% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $2.29, the sketched entry zone is $113.02 to $113.54, under the last close, a stop sketch $109.86 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $121.83, about 2.2:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 37.4 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $109.49 \u00b7 1.9:1 \u00b7 Below the 200-day"
+        "setup": "RSI 33.0 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $109.86 \u00b7 2.2:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -82636,6 +82636,247 @@
       "rankScore": 0
     },
     {
+      "symbol": "NBN",
+      "name": "Northeast Bank",
+      "price": 113.89,
+      "dayChange": 0.0,
+      "rsi": 33.8,
+      "zone": "watch",
+      "bbLower": 107.36,
+      "bbMid": 118.31,
+      "bbUpper": 129.27,
+      "bbDistancePct": 6.09,
+      "sma20": 118.31,
+      "sma50": 123.66,
+      "sma200": 125.04,
+      "sma10w": 122.12,
+      "ret21": -0.0865,
+      "ret63": -0.1255,
+      "vsSma20": -3.73,
+      "vsSma50": -7.89,
+      "vsSma200": -8.92,
+      "above200": false,
+      "sma200Rising": true,
+      "drop5": -0.38,
+      "drop21": -8.65,
+      "range52": 30.7,
+      "high52": 139.16,
+      "low52": 102.71,
+      "volumeRatio": 0.25,
+      "avgDollarVolume": 11354762,
+      "hammer": false,
+      "uptick": false,
+      "score": 22,
+      "swingBase": 18,
+      "swingScore": 0,
+      "swingSignals": [
+        "MACD rising",
+        "Near 52w low",
+        "Pullback from high"
+      ],
+      "swingEligible": false,
+      "strongBounce": false,
+      "ready": false,
+      "pullback": false,
+      "shock": false,
+      "shockPct": -1.15,
+      "planStyle": "limit",
+      "planNote": "Limit under the close, at the nearest structure.",
+      "atr": 2.01,
+      "entryLow": 110.82,
+      "entryHigh": 111.31,
+      "stop": 107.87,
+      "target": 118.31,
+      "targetLabel": "the 20-day average",
+      "target2": 129.27,
+      "rewardRisk": 2.03,
+      "yahoo": "https://finance.yahoo.com/quote/NBN",
+      "tradingview": "https://www.tradingview.com/chart/?symbol=NASDAQ:NBN",
+      "barDate": "2026-12-24",
+      "series": {
+        "c": [
+          127.4,
+          126.67,
+          124.94,
+          123.97,
+          124.56,
+          122.48,
+          121.34,
+          124.01,
+          124.68,
+          124.81,
+          128.07,
+          127.01,
+          127.01,
+          125.47,
+          124.34,
+          123.42,
+          119.89,
+          120.19,
+          118.61,
+          116.64,
+          114.49,
+          112.64,
+          112.61,
+          112.28,
+          114.33,
+          113.95,
+          114.0,
+          113.53,
+          113.89,
+          113.89
+        ],
+        "u": [
+          133.99,
+          133.92,
+          133.91,
+          134.12,
+          134.23,
+          134.42,
+          134.72,
+          134.28,
+          133.86,
+          133.34,
+          133.36,
+          133.41,
+          133.16,
+          133.03,
+          132.43,
+          132.43,
+          132.65,
+          131.09,
+          129.77,
+          129.8,
+          130.14,
+          130.6,
+          130.93,
+          131.18,
+          130.98,
+          130.93,
+          130.89,
+          130.54,
+          129.97,
+          129.27
+        ],
+        "m": [
+          128.67,
+          128.74,
+          128.74,
+          128.55,
+          128.43,
+          128.09,
+          127.74,
+          127.36,
+          127.05,
+          126.73,
+          126.74,
+          126.87,
+          126.74,
+          126.61,
+          126.28,
+          126.15,
+          125.81,
+          125.1,
+          124.37,
+          123.78,
+          123.13,
+          122.43,
+          121.81,
+          121.23,
+          120.72,
+          120.29,
+          119.92,
+          119.4,
+          118.86,
+          118.31
+        ],
+        "l": [
+          123.36,
+          123.55,
+          123.56,
+          122.99,
+          122.63,
+          121.75,
+          120.76,
+          120.44,
+          120.23,
+          120.12,
+          120.13,
+          120.33,
+          120.31,
+          120.19,
+          120.12,
+          119.87,
+          118.97,
+          119.1,
+          118.97,
+          117.75,
+          116.12,
+          114.26,
+          112.69,
+          111.27,
+          110.45,
+          109.65,
+          108.95,
+          108.26,
+          107.75,
+          107.36
+        ],
+        "r": [
+          48.0,
+          46.9,
+          44.3,
+          42.9,
+          44.0,
+          40.8,
+          39.2,
+          44.9,
+          46.2,
+          46.5,
+          53.1,
+          50.9,
+          50.9,
+          47.6,
+          45.3,
+          43.4,
+          37.2,
+          38.0,
+          35.4,
+          32.4,
+          29.4,
+          27.1,
+          27.1,
+          26.7,
+          33.7,
+          33.0,
+          33.2,
+          32.4,
+          33.8,
+          33.8
+        ]
+      },
+      "guardAtr": 2.01,
+      "guardSma20": 118.31,
+      "guardSma10w": 122.12,
+      "guardLast": 113.89,
+      "guardWeeklyLast": 113.89,
+      "guardRet21": -0.0865,
+      "guardRet63": -0.1255,
+      "guardRsi": 33.8,
+      "flags": [
+        "Below the 200-day",
+        "Downtrend"
+      ],
+      "why": "Northeast Bank (NBN) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 33.8 and the last close did not turn up. The last close is 6.1% above the lower Bollinger Band. Price is 7.9% under the 50-day average and 8.9% under the 200-day average. The move is -0.4% over 5 sessions and -8.7% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $2.01, the sketched entry zone is $110.82 to $111.31, under the last close, a stop sketch $107.87 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $118.31, the upper band at $129.27, about 2.0:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
+      "chips": {
+        "value": "Fundamentals sheet missing this pass",
+        "setup": "RSI 33.8 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $107.87 \u00b7 2.0:1 \u00b7 Below the 200-day \u00b7 Downtrend"
+      },
+      "qualityScore": null,
+      "rankScore": 0
+    },
+    {
       "symbol": "PENN",
       "name": "PENN Entertainment, Inc.",
       "price": 17.44,
@@ -83130,9 +83371,9 @@
       "sma20": 30.36,
       "sma50": 33.08,
       "sma200": 34.87,
-      "sma10w": 32.67,
-      "ret21": -0.1178,
-      "ret63": -0.0528,
+      "sma10w": 32.63,
+      "ret21": -0.1285,
+      "ret63": -0.0642,
       "vsSma20": -4.75,
       "vsSma50": -12.58,
       "vsSma200": -17.08,
@@ -83332,23 +83573,23 @@
           35.0
         ]
       },
-      "guardAtr": 0.74,
-      "guardSma20": 30.37,
-      "guardSma10w": 32.67,
-      "guardLast": 29.27,
-      "guardWeeklyLast": 29.27,
-      "guardRet21": -0.1178,
-      "guardRet63": -0.0528,
-      "guardRsi": 38.1,
+      "guardAtr": 0.69,
+      "guardSma20": 30.36,
+      "guardSma10w": 32.63,
+      "guardLast": 28.91,
+      "guardWeeklyLast": 28.91,
+      "guardRet21": -0.1285,
+      "guardRet63": -0.0642,
+      "guardRsi": 35.0,
       "flags": [
         "Below the 200-day",
         "Downtrend"
       ],
-      "why": "Regional Management Corp. (RM) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.1 and the last close turned up. The last close is 6.0% above the lower Bollinger Band. Price is 11.5% under the 50-day average and 17.1% under the 200-day average. The move is +0.7% over 5 sessions and -11.8% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.74, the sketched entry zone is $28.72 to $28.91, under the last close, a stop sketch $27.56 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $30.37, the upper band at $33.15, about 1.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
+      "why": "Regional Management Corp. (RM) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 35.0 and the last close did not turn up. The last close is 5.0% above the lower Bollinger Band. Price is 12.6% under the 50-day average and 17.1% under the 200-day average. The move is -0.6% over 5 sessions and -12.8% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.69, the sketched entry zone is $27.87 to $28.05, under the last close, a stop sketch $26.82 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $30.36, the upper band at $33.16, about 1.9:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 38.1 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $27.56 \u00b7 1.1:1 \u00b7 Below the 200-day \u00b7 Downtrend"
+        "setup": "RSI 35.0 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $26.82 \u00b7 1.9:1 \u00b7 Below the 200-day \u00b7 Downtrend"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -83367,9 +83608,9 @@
       "sma20": 55.03,
       "sma50": 57.18,
       "sma200": 51.02,
-      "sma10w": 56.41,
-      "ret21": -0.1201,
-      "ret63": -0.0692,
+      "sma10w": 56.35,
+      "ret21": -0.1309,
+      "ret63": -0.0806,
       "vsSma20": -7.72,
       "vsSma50": -11.19,
       "vsSma200": -0.46,
@@ -83573,25 +83814,25 @@
           33.0
         ]
       },
-      "guardAtr": 1.31,
-      "guardSma20": 55.06,
-      "guardSma10w": 56.41,
-      "guardLast": 51.41,
-      "guardWeeklyLast": 51.41,
-      "guardRet21": -0.1201,
-      "guardRet63": -0.0692,
-      "guardRsi": 36.1,
+      "guardAtr": 1.21,
+      "guardSma20": 55.03,
+      "guardSma10w": 56.35,
+      "guardLast": 50.78,
+      "guardWeeklyLast": 50.78,
+      "guardRet21": -0.1309,
+      "guardRet63": -0.0806,
+      "guardRsi": 33.0,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Rush Enterprises, Inc. (RUSHB) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 36.1 and the last close turned up. The last close is 5.0% above the lower Bollinger Band. Price is 10.1% under the 50-day average and 0.5% under the 200-day average. The move is -0.6% over 5 sessions and -12.0% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $1.31, the sketched entry zone is $49.82 to $50.13, under the last close, a stop sketch $47.96 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $55.06, about 2.3:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "Rush Enterprises, Inc. (RUSHB) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 33.0 and the last close did not turn up. The last close is 3.9% above the lower Bollinger Band. Price is 11.2% under the 50-day average and 0.5% under the 200-day average. The move is -1.8% over 5 sessions and -13.1% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $1.21, the sketched entry zone is $49.85 to $50.13, under the last close, a stop sketch $48.15 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $55.03, about 2.5:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 36.1 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $47.96 \u00b7 2.3:1 \u00b7 Below the 200-day"
+        "setup": "RSI 33.0 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $48.15 \u00b7 2.5:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
-      "rankScore": 46
+      "rankScore": 0
     },
     {
       "symbol": "SNDX",
@@ -84089,9 +84330,9 @@
       "sma20": 54.06,
       "sma50": 56.15,
       "sma200": 55.96,
-      "sma10w": 56.04,
-      "ret21": -0.0632,
-      "ret63": -0.0476,
+      "sma10w": 56.0,
+      "ret21": -0.0712,
+      "ret63": -0.0558,
       "vsSma20": -2.07,
       "vsSma50": -5.72,
       "vsSma200": -5.4,
@@ -84291,22 +84532,22 @@
           32.5
         ]
       },
-      "guardAtr": 0.56,
-      "guardSma20": 54.08,
-      "guardSma10w": 56.04,
-      "guardLast": 53.4,
-      "guardWeeklyLast": 53.4,
-      "guardRet21": -0.0632,
-      "guardRet63": -0.0476,
-      "guardRsi": 38.8,
+      "guardAtr": 0.5,
+      "guardSma20": 54.06,
+      "guardSma10w": 56.0,
+      "guardLast": 52.94,
+      "guardWeeklyLast": 52.94,
+      "guardRet21": -0.0712,
+      "guardRet63": -0.0558,
+      "guardRsi": 32.5,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "Unity Bancorp, Inc. (UNTY) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.8 and the last close turned up. The last close is 5.0% above the lower Bollinger Band. Price is 4.9% under the 50-day average and 5.4% under the 200-day average. The move is +1.5% over 5 sessions and -6.3% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.56, the sketched entry zone is $52.58 to $52.80, under the last close, a stop sketch $51.65 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $54.08, the upper band at $57.30, about 1.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "Unity Bancorp, Inc. (UNTY) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 32.5 and the last close did not turn up. The last close is 4.2% above the lower Bollinger Band. Price is 5.7% under the 50-day average and 5.4% under the 200-day average. The move is +0.7% over 5 sessions and -7.1% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.50, the sketched entry zone is $52.46 to $52.68, under the last close, a stop sketch $51.64 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $54.06, the upper band at $57.30, about 1.3:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 38.8 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $51.65 \u00b7 1.1:1 \u00b7 Below the 200-day"
+        "setup": "RSI 32.5 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $51.64 \u00b7 1.3:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -85276,9 +85517,9 @@
       "sma20": 25.78,
       "sma50": 28.76,
       "sma200": 26.71,
-      "sma10w": 28.11,
-      "ret21": -0.0517,
-      "ret63": -0.1284,
+      "sma10w": 28.1,
+      "ret21": -0.0571,
+      "ret63": -0.1334,
       "vsSma20": -2.09,
       "vsSma50": -12.22,
       "vsSma200": -5.47,
@@ -85480,22 +85721,22 @@
           37.6
         ]
       },
-      "guardAtr": 0.68,
-      "guardSma20": 25.79,
-      "guardSma10w": 28.11,
-      "guardLast": 25.39,
-      "guardWeeklyLast": 25.39,
-      "guardRet21": -0.0517,
-      "guardRet63": -0.1284,
-      "guardRsi": 39.3,
+      "guardAtr": 0.65,
+      "guardSma20": 25.78,
+      "guardSma10w": 28.1,
+      "guardLast": 25.25,
+      "guardWeeklyLast": 25.25,
+      "guardRet21": -0.0571,
+      "guardRet63": -0.1334,
+      "guardRsi": 37.6,
       "flags": [
         "Below the 200-day"
       ],
-      "why": "HealthStream, Inc. (HSTM) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 39.3 and the last close turned up. The last close is 2.5% above the lower Bollinger Band. Price is 11.7% under the 50-day average and 5.5% under the 200-day average. The move is -2.2% over 5 sessions and -5.2% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.68, the sketched entry zone is $25.06 to $25.20, under the last close, a stop sketch $24.20 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $25.79, the upper band at $26.82, about 0.6:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
+      "why": "HealthStream, Inc. (HSTM) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 37.6 and the last close did not turn up. The last close is 2.0% above the lower Bollinger Band. Price is 12.2% under the 50-day average and 5.5% under the 200-day average. The move is -2.8% over 5 sessions and -5.7% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.65, the sketched entry zone is $24.76 to $24.89, under the last close, a stop sketch $23.95 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $25.78, the upper band at $26.83, about 0.9:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 39.3 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $24.20 \u00b7 0.6:1 \u00b7 Below the 200-day"
+        "setup": "RSI 37.6 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $23.95 \u00b7 0.9:1 \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -86208,7 +86449,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.9 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -87887,7 +88128,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.9 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -93668,7 +93909,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.1 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -95596,7 +95837,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.3 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -104995,242 +105236,6 @@
       "rankScore": 0
     },
     {
-      "symbol": "NWAX",
-      "name": "New America Acquisition I Corp.",
-      "price": 10.2,
-      "dayChange": 0.0,
-      "rsi": 92.6,
-      "zone": "",
-      "bbLower": 10.15,
-      "bbMid": 10.19,
-      "bbUpper": 10.23,
-      "bbDistancePct": 0.51,
-      "sma20": 10.19,
-      "sma50": 10.11,
-      "sma200": 10.11,
-      "sma10w": 10.11,
-      "ret21": 0.004,
-      "ret63": 0.0059,
-      "vsSma20": 0.11,
-      "vsSma50": 0.92,
-      "vsSma200": 0.9,
-      "above200": true,
-      "sma200Rising": true,
-      "drop5": 0.0,
-      "drop21": 0.89,
-      "range52": 52.5,
-      "high52": 10.39,
-      "low52": 9.99,
-      "volumeRatio": 0.01,
-      "avgDollarVolume": 4771509,
-      "hammer": false,
-      "uptick": false,
-      "score": 18,
-      "swingBase": 6,
-      "swingScore": 0,
-      "swingSignals": [
-        "Near 52w low"
-      ],
-      "swingEligible": false,
-      "strongBounce": false,
-      "ready": false,
-      "pullback": false,
-      "shock": false,
-      "shockPct": 0.0,
-      "planStyle": "limit",
-      "planNote": "Limit under the close, at the nearest structure.",
-      "atr": 0.0,
-      "entryLow": 10.11,
-      "entryHigh": 10.15,
-      "stop": 10.1,
-      "target": 10.19,
-      "targetLabel": "the 20-day average",
-      "target2": null,
-      "rewardRisk": 0.9,
-      "yahoo": "https://finance.yahoo.com/quote/NWAX",
-      "tradingview": "https://www.tradingview.com/chart/?symbol=NYSE:NWAX",
-      "barDate": "2026-12-24",
-      "series": {
-        "c": [
-          10.05,
-          10.06,
-          10.06,
-          10.06,
-          10.06,
-          10.06,
-          10.06,
-          10.1,
-          10.11,
-          10.12,
-          10.13,
-          10.13,
-          10.18,
-          10.19,
-          10.19,
-          10.19,
-          10.19,
-          10.19,
-          10.19,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2,
-          10.2
-        ],
-        "u": [
-          10.06,
-          10.06,
-          10.06,
-          10.06,
-          10.07,
-          10.07,
-          10.07,
-          10.08,
-          10.09,
-          10.11,
-          10.12,
-          10.13,
-          10.15,
-          10.17,
-          10.19,
-          10.2,
-          10.21,
-          10.22,
-          10.23,
-          10.24,
-          10.25,
-          10.25,
-          10.26,
-          10.26,
-          10.26,
-          10.25,
-          10.24,
-          10.24,
-          10.23,
-          10.23
-        ],
-        "m": [
-          10.04,
-          10.04,
-          10.04,
-          10.04,
-          10.04,
-          10.05,
-          10.05,
-          10.05,
-          10.05,
-          10.06,
-          10.06,
-          10.07,
-          10.08,
-          10.08,
-          10.09,
-          10.1,
-          10.11,
-          10.11,
-          10.12,
-          10.13,
-          10.13,
-          10.14,
-          10.15,
-          10.15,
-          10.16,
-          10.17,
-          10.18,
-          10.18,
-          10.19,
-          10.19
-        ],
-        "l": [
-          10.02,
-          10.02,
-          10.02,
-          10.02,
-          10.02,
-          10.02,
-          10.02,
-          10.02,
-          10.01,
-          10.01,
-          10.01,
-          10.01,
-          10.0,
-          9.99,
-          9.99,
-          9.99,
-          10.0,
-          10.0,
-          10.0,
-          10.01,
-          10.02,
-          10.03,
-          10.04,
-          10.05,
-          10.07,
-          10.09,
-          10.11,
-          10.12,
-          10.14,
-          10.15
-        ],
-        "r": [
-          49.1,
-          57.4,
-          57.4,
-          57.4,
-          57.4,
-          57.4,
-          57.4,
-          78.9,
-          81.4,
-          84.4,
-          85.3,
-          85.3,
-          91.0,
-          91.7,
-          91.7,
-          91.7,
-          91.7,
-          91.7,
-          91.7,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6,
-          92.6
-        ]
-      },
-      "guardAtr": 0.01,
-      "guardSma20": 10.19,
-      "guardSma10w": 10.11,
-      "guardLast": 10.15,
-      "guardWeeklyLast": 10.15,
-      "guardRet21": 0.004,
-      "guardRet63": 0.0059,
-      "guardRsi": 43.5,
-      "flags": [],
-      "why": "New America Acquisition I Corp. (NWAX) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 43.5 and the last close did not turn up. The last close is 0.1% above the lower Bollinger Band. Price is 0.4% above the 50-day average and 0.9% above the 200-day average. The move is -0.5% over 5 sessions and +0.4% over 21 sessions. Volume is 0.0\u00d7 the prior 20-session average. No entry away from the close.. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
-      "chips": {
-        "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 43.5 \u00b7 not turned up \u00b7 lower band \u00b7 above 200-day",
-        "risk": "No extra caution flag"
-      },
-      "qualityScore": null,
-      "rankScore": 4
-    },
-    {
       "symbol": "NX",
       "name": "Quanex Building Products Corpor",
       "price": 15.56,
@@ -108600,7 +108605,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 36.6 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -112205,7 +112210,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.8 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -117488,7 +117493,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.1 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -123899,9 +123904,9 @@
       "sma20": 112.26,
       "sma50": 115.72,
       "sma200": 97.47,
-      "sma10w": 114.88,
-      "ret21": -0.072,
-      "ret63": 0.0573,
+      "sma10w": 114.85,
+      "ret21": -0.0745,
+      "ret63": 0.0543,
       "vsSma20": -6.33,
       "vsSma50": -9.13,
       "vsSma200": 7.88,
@@ -124105,23 +124110,23 @@
           37.8
         ]
       },
-      "guardAtr": 3.17,
-      "guardSma20": 112.27,
-      "guardSma10w": 114.88,
-      "guardLast": 105.44,
-      "guardWeeklyLast": 105.44,
-      "guardRet21": -0.072,
-      "guardRet63": 0.0573,
-      "guardRsi": 38.5,
+      "guardAtr": 3.06,
+      "guardSma20": 112.26,
+      "guardSma10w": 114.85,
+      "guardLast": 105.15,
+      "guardWeeklyLast": 105.15,
+      "guardRet21": -0.0745,
+      "guardRet63": 0.0543,
+      "guardRsi": 37.8,
       "flags": [],
-      "why": "Agilysys, Inc. (AGYS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.5 and the last close turned up. The last close is 4.3% above the lower Bollinger Band. Price is 8.9% under the 50-day average and 7.9% above the 200-day average. The move is +0.0% over 5 sessions and -7.2% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $3.17, the sketched entry zone is $103.98 to $104.77, under the last close, a stop sketch $99.25 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $112.27, the upper band at $123.50, about 1.4:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "Agilysys, Inc. (AGYS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 37.8 and the last close did not turn up. The last close is 4.1% above the lower Bollinger Band. Price is 9.1% under the 50-day average and 7.9% above the 200-day average. The move is -0.2% over 5 sessions and -7.5% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $3.06, the sketched entry zone is $103.86 to $104.62, under the last close, a stop sketch $99.28 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $112.26, the upper band at $123.52, about 1.4:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 38.5 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "stop $99.25 \u00b7 1.4:1"
+        "setup": "RSI 37.8 \u00b7 not turned up \u00b7 above 200-day",
+        "risk": "stop $99.28 \u00b7 1.4:1"
       },
       "qualityScore": null,
-      "rankScore": 16
+      "rankScore": 0
     },
     {
       "symbol": "AMBA",
@@ -126035,7 +126040,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.3 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -126054,9 +126059,9 @@
       "sma20": 100.6,
       "sma50": 103.97,
       "sma200": 87.39,
-      "sma10w": 103.23,
-      "ret21": -0.072,
-      "ret63": 0.0247,
+      "sma10w": 103.33,
+      "ret21": -0.0623,
+      "ret63": 0.0354,
       "vsSma20": -3.79,
       "vsSma50": -6.91,
       "vsSma200": 10.74,
@@ -126256,20 +126261,20 @@
           37.6
         ]
       },
-      "guardAtr": 1.43,
-      "guardSma20": 100.55,
-      "guardSma10w": 103.23,
-      "guardLast": 95.78,
-      "guardWeeklyLast": 95.78,
-      "guardRet21": -0.072,
-      "guardRet63": 0.0247,
-      "guardRsi": 35.4,
+      "guardAtr": 1.25,
+      "guardSma20": 100.6,
+      "guardSma10w": 103.33,
+      "guardLast": 96.78,
+      "guardWeeklyLast": 96.78,
+      "guardRet21": -0.0623,
+      "guardRet63": 0.0354,
+      "guardRsi": 37.6,
       "flags": [],
-      "why": "C&F Financial Corporation (CFFI) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 35.4 and the last close did not turn up. The last close is 3.7% above the lower Bollinger Band. Price is 7.9% under the 50-day average and 10.7% above the 200-day average. The move is -1.0% over 5 sessions and -7.2% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $1.43, the sketched entry zone is $93.92 to $94.30, under the last close, a stop sketch $92.66 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $100.55, the upper band at $108.77, about 3.8:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "C&F Financial Corporation (CFFI) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 37.6 and the last close did not turn up. The last close is 4.7% above the lower Bollinger Band. Price is 6.9% under the 50-day average and 10.7% above the 200-day average. The move is +0.0% over 5 sessions and -6.2% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $1.25, the sketched entry zone is $93.91 to $94.30, under the last close, a stop sketch $92.96 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $100.60, the upper band at $108.71, about 4.7:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 35.4 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "stop $92.66 \u00b7 3.8:1"
+        "setup": "RSI 37.6 \u00b7 not turned up \u00b7 above 200-day",
+        "risk": "stop $92.96 \u00b7 4.7:1"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -126510,7 +126515,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 35.9 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -128195,7 +128200,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 39.6 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -128452,9 +128457,9 @@
       "sma20": 6.85,
       "sma50": 21.85,
       "sma200": 1270.43,
-      "sma10w": 15.6,
-      "ret21": -0.5399,
-      "ret63": -0.9695,
+      "sma10w": 15.59,
+      "ret21": -0.5526,
+      "ret63": -0.9703,
       "vsSma20": -17.43,
       "vsSma50": -74.09,
       "vsSma200": -99.55,
@@ -128657,24 +128662,24 @@
           38.0
         ]
       },
-      "guardAtr": 3.25,
-      "guardSma20": 6.86,
-      "guardSma10w": 15.6,
-      "guardLast": 5.82,
-      "guardWeeklyLast": 5.82,
-      "guardRet21": -0.5399,
-      "guardRet63": -0.9695,
-      "guardRsi": 38.3,
+      "guardAtr": 3.22,
+      "guardSma20": 6.85,
+      "guardSma10w": 15.59,
+      "guardLast": 5.66,
+      "guardWeeklyLast": 5.66,
+      "guardRet21": -0.5526,
+      "guardRet63": -0.9703,
+      "guardRsi": 38.0,
       "flags": [
         "Falling knife",
         "Below the 200-day",
         "Downtrend"
       ],
-      "why": "Jaguar Health, Inc. (JAGX) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.3 and the last close turned up. The last close is 52.9% above the lower Bollinger Band. Price is 73.4% under the 50-day average and 99.5% under the 200-day average. The move is +3.5% over 5 sessions and -54.0% over 21 sessions. Volume is 0.0\u00d7 the prior 20-session average. Recent shock bar. No pullback plan until the range rebuilds.. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Falling knife; Below the 200-day; Downtrend.",
+      "why": "Jaguar Health, Inc. (JAGX) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.0 and the last close did not turn up. The last close is 49.4% above the lower Bollinger Band. Price is 74.1% under the 50-day average and 99.5% under the 200-day average. The move is +0.6% over 5 sessions and -55.3% over 21 sessions. Volume is 0.0\u00d7 the prior 20-session average. Recent shock bar. No pullback plan until the range rebuilds.. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Falling knife; Below the 200-day; Downtrend.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 38.3 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "setup": "RSI 38.0 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -128914,7 +128919,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.1 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -130609,9 +130614,9 @@
       "sma20": 83.58,
       "sma50": 89.39,
       "sma200": 102.64,
-      "sma10w": 86.88,
-      "ret21": -0.0513,
-      "ret63": -0.3185,
+      "sma10w": 86.84,
+      "ret21": -0.0562,
+      "ret63": -0.322,
       "vsSma20": -2.78,
       "vsSma50": -9.1,
       "vsSma200": -20.83,
@@ -130813,23 +130818,23 @@
           36.2
         ]
       },
-      "guardAtr": 1.39,
-      "guardSma20": 83.6,
-      "guardSma10w": 86.88,
-      "guardLast": 81.68,
-      "guardWeeklyLast": 81.68,
-      "guardRet21": -0.0513,
-      "guardRet63": -0.3185,
-      "guardRsi": 38.0,
+      "guardAtr": 1.29,
+      "guardSma20": 83.58,
+      "guardSma10w": 86.84,
+      "guardLast": 81.26,
+      "guardWeeklyLast": 81.26,
+      "guardRet21": -0.0562,
+      "guardRet63": -0.322,
+      "guardRsi": 36.2,
       "flags": [
         "Below the 200-day",
         "Downtrend"
       ],
-      "why": "Oppenheimer Holdings, Inc. (OPY) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 38.0 and the last close turned up. The last close is 3.7% above the lower Bollinger Band. Price is 8.6% under the 50-day average and 20.8% under the 200-day average. The move is +0.7% over 5 sessions and -5.1% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $1.39, the sketched entry zone is $80.93 to $81.26, under the last close, a stop sketch $79.42 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $83.60, the upper band at $88.40, about 1.3:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
+      "why": "Oppenheimer Holdings, Inc. (OPY) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 36.2 and the last close did not turn up. The last close is 3.2% above the lower Bollinger Band. Price is 9.1% under the 50-day average and 20.8% under the 200-day average. The move is +0.1% over 5 sessions and -5.6% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $1.29, the sketched entry zone is $79.78 to $80.11, under the last close, a stop sketch $78.43 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $83.58, the upper band at $88.42, about 2.1:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data. Caution: Below the 200-day; Downtrend.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 38.0 \u00b7 turning up \u00b7 below 200-day",
-        "risk": "stop $79.42 \u00b7 1.3:1 \u00b7 Below the 200-day \u00b7 Downtrend"
+        "setup": "RSI 36.2 \u00b7 not turned up \u00b7 below 200-day",
+        "risk": "stop $78.43 \u00b7 2.1:1 \u00b7 Below the 200-day \u00b7 Downtrend"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -132505,7 +132510,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.7 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -135138,7 +135143,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 37.9 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -135376,7 +135381,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 38.0 \u00b7 not turned up \u00b7 below 200-day",
-        "risk": "Falling knife \u00b7 Falling knife \u00b7 Below the 200-day"
+        "risk": "Falling knife \u00b7 Below the 200-day"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -136561,7 +136566,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 45.8 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -139656,9 +139661,9 @@
       "sma20": 30.96,
       "sma50": 33.19,
       "sma200": 29.76,
-      "sma10w": 32.55,
-      "ret21": -0.0515,
-      "ret63": -0.071,
+      "sma10w": 32.53,
+      "ret21": -0.0567,
+      "ret63": -0.0761,
       "vsSma20": -0.8,
       "vsSma50": -7.46,
       "vsSma200": 3.18,
@@ -139860,23 +139865,23 @@
           43.8
         ]
       },
-      "guardAtr": 0.68,
-      "guardSma20": 30.97,
-      "guardSma10w": 32.55,
-      "guardLast": 30.88,
-      "guardWeeklyLast": 30.88,
-      "guardRet21": -0.0515,
-      "guardRet63": -0.071,
-      "guardRsi": 45.3,
+      "guardAtr": 0.65,
+      "guardSma20": 30.96,
+      "guardSma10w": 32.53,
+      "guardLast": 30.71,
+      "guardWeeklyLast": 30.71,
+      "guardRet21": -0.0567,
+      "guardRet63": -0.0761,
+      "guardRsi": 43.8,
       "flags": [],
-      "why": "Heritage Insurance Holdings, In (HRTG) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 45.3 and the last close turned up. The last close is 5.2% above the lower Bollinger Band. Price is 7.0% under the 50-day average and 3.2% above the 200-day average. The move is +1.9% over 5 sessions and -5.2% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.68, the sketched entry zone is $30.54 to $30.71, under the last close, a stop sketch $29.55 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $30.97, the upper band at $32.59, about 0.2:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "why": "Heritage Insurance Holdings, In (HRTG) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 43.8 and the last close did not turn up. The last close is 4.7% above the lower Bollinger Band. Price is 7.5% under the 50-day average and 3.2% above the 200-day average. The move is +1.4% over 5 sessions and -5.7% over 21 sessions. Volume is 0.2\u00d7 the prior 20-session average. Using ATR(14) of $0.65, the sketched entry zone is $29.17 to $29.33, under the last close, a stop sketch $28.21 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $30.96, the upper band at $32.58, about 1.5:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
       "chips": {
         "value": "Fundamentals sheet missing this pass",
-        "setup": "RSI 45.3 \u00b7 turning up \u00b7 above 200-day",
-        "risk": "stop $29.55 \u00b7 0.2:1"
+        "setup": "RSI 43.8 \u00b7 not turned up \u00b7 above 200-day",
+        "risk": "stop $28.21 \u00b7 1.5:1"
       },
       "qualityScore": null,
-      "rankScore": 18
+      "rankScore": 0
     },
     {
       "symbol": "HST",
@@ -140111,6 +140116,240 @@
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 40.4 \u00b7 not turned up \u00b7 above 200-day",
         "risk": "stop $23.04 \u00b7 1.1:1"
+      },
+      "qualityScore": null,
+      "rankScore": 0
+    },
+    {
+      "symbol": "KINS",
+      "name": "Kingstone Companies, Inc",
+      "price": 20.05,
+      "dayChange": 0.0,
+      "rsi": 44.5,
+      "zone": "",
+      "bbLower": 18.91,
+      "bbMid": 20.5,
+      "bbUpper": 22.08,
+      "bbDistancePct": 6.04,
+      "sma20": 20.5,
+      "sma50": 20.61,
+      "sma200": 18.4,
+      "sma10w": 20.67,
+      "ret21": -0.0687,
+      "ret63": 0.098,
+      "vsSma20": -2.17,
+      "vsSma50": -2.74,
+      "vsSma200": 8.96,
+      "above200": true,
+      "sma200Rising": true,
+      "drop5": 3.89,
+      "drop21": -6.87,
+      "range52": 64.5,
+      "high52": 23.39,
+      "low52": 13.99,
+      "volumeRatio": 0.3,
+      "avgDollarVolume": 2572716,
+      "hammer": false,
+      "uptick": false,
+      "score": 4,
+      "swingBase": 0.0,
+      "swingScore": 0,
+      "swingSignals": [],
+      "swingEligible": false,
+      "strongBounce": false,
+      "ready": false,
+      "pullback": true,
+      "shock": false,
+      "shockPct": -1.58,
+      "planStyle": "limit",
+      "planNote": "Limit under the close, at the nearest structure.",
+      "atr": 0.44,
+      "entryLow": 19.09,
+      "entryHigh": 19.2,
+      "stop": 18.42,
+      "target": 20.5,
+      "targetLabel": "the 20-day average",
+      "target2": 22.08,
+      "rewardRisk": 1.67,
+      "yahoo": "https://finance.yahoo.com/quote/KINS",
+      "tradingview": "https://www.tradingview.com/chart/?symbol=NASDAQ:KINS",
+      "barDate": "2026-12-24",
+      "series": {
+        "c": [
+          23.25,
+          22.65,
+          22.67,
+          21.94,
+          22.09,
+          21.39,
+          21.2,
+          21.27,
+          21.53,
+          21.07,
+          21.04,
+          21.28,
+          21.32,
+          21.54,
+          21.17,
+          21.46,
+          21.22,
+          21.38,
+          21.35,
+          20.71,
+          19.95,
+          19.68,
+          19.37,
+          19.36,
+          19.3,
+          19.74,
+          19.9,
+          20.06,
+          20.05,
+          20.05
+        ],
+        "u": [
+          22.78,
+          23.06,
+          23.34,
+          23.45,
+          23.57,
+          23.61,
+          23.63,
+          23.64,
+          23.64,
+          23.6,
+          23.58,
+          23.57,
+          23.56,
+          23.52,
+          23.46,
+          23.13,
+          23.06,
+          23.04,
+          22.9,
+          22.81,
+          22.59,
+          22.53,
+          22.44,
+          22.45,
+          22.39,
+          22.35,
+          22.31,
+          22.25,
+          22.14,
+          22.08
+        ],
+        "m": [
+          20.32,
+          20.52,
+          20.68,
+          20.8,
+          20.93,
+          21.0,
+          21.06,
+          21.13,
+          21.23,
+          21.3,
+          21.35,
+          21.41,
+          21.46,
+          21.54,
+          21.59,
+          21.72,
+          21.76,
+          21.74,
+          21.67,
+          21.58,
+          21.41,
+          21.26,
+          21.1,
+          20.97,
+          20.83,
+          20.75,
+          20.68,
+          20.62,
+          20.55,
+          20.5
+        ],
+        "l": [
+          17.86,
+          17.98,
+          18.01,
+          18.16,
+          18.29,
+          18.39,
+          18.49,
+          18.62,
+          18.81,
+          19.01,
+          19.13,
+          19.25,
+          19.36,
+          19.56,
+          19.73,
+          20.32,
+          20.46,
+          20.43,
+          20.43,
+          20.34,
+          20.23,
+          20.0,
+          19.75,
+          19.48,
+          19.27,
+          19.14,
+          19.05,
+          18.99,
+          18.95,
+          18.91
+        ],
+        "r": [
+          72.8,
+          66.7,
+          66.8,
+          59.6,
+          60.5,
+          54.3,
+          52.7,
+          53.3,
+          55.3,
+          51.0,
+          50.7,
+          52.9,
+          53.3,
+          55.3,
+          51.2,
+          54.1,
+          51.4,
+          53.1,
+          52.7,
+          45.4,
+          38.5,
+          36.4,
+          34.1,
+          34.0,
+          33.5,
+          40.2,
+          42.4,
+          44.6,
+          44.5,
+          44.5
+        ]
+      },
+      "guardAtr": 0.44,
+      "guardSma20": 20.5,
+      "guardSma10w": 20.67,
+      "guardLast": 20.05,
+      "guardWeeklyLast": 20.05,
+      "guardRet21": -0.0687,
+      "guardRet63": 0.098,
+      "guardRsi": 44.5,
+      "flags": [],
+      "why": "Kingstone Companies, Inc (KINS) is on the oversold research list on this pass, not a swing setup and not a guarantee. RSI(14) is 44.5 and the last close did not turn up. The last close is 6.0% above the lower Bollinger Band. Price is 2.7% under the 50-day average and 9.0% above the 200-day average. The move is +3.9% over 5 sessions and -6.9% over 21 sessions. Volume is 0.3\u00d7 the prior 20-session average. Using ATR(14) of $0.44, the sketched entry zone is $19.09 to $19.20, under the last close, a stop sketch $18.42 (1.5\u00d7 capped ATR under the planned entry), the 20-day average at $20.50, the upper band at $22.08, about 1.7:1 reward to risk versus that first target. Neither Yahoo nor Nasdaq returned a fundamentals sheet on this pass, so this note stays with the price data.",
+      "chips": {
+        "value": "Fundamentals sheet missing this pass",
+        "setup": "RSI 44.5 \u00b7 not turned up \u00b7 above 200-day",
+        "risk": "stop $18.42 \u00b7 1.7:1"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -141057,7 +141296,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 42.7 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -142480,7 +142719,7 @@
       "chips": {
         "value": "Fundamentals sheet missing this pass",
         "setup": "RSI 45.4 \u00b7 not turned up \u00b7 above 200-day",
-        "risk": "Falling knife \u00b7 Falling knife"
+        "risk": "Falling knife"
       },
       "qualityScore": null,
       "rankScore": 0
@@ -142500,13 +142739,37 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "JONE",
+      "name": "Jones Ventures INTL Acquisition",
+      "price": 9.82,
+      "dayChange": 0.0,
+      "rsi": 10.3,
+      "score": 65,
+      "avgDollarVolume": 261310,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "XFLH",
+      "name": "XFLH Capital Corporation",
+      "price": 10.18,
+      "dayChange": 0.0,
+      "rsi": 16.7,
+      "score": 65,
+      "avgDollarVolume": 396002,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "GIBO",
       "name": "GIBO Holdings Limited",
-      "price": 62.0,
-      "dayChange": -5.52,
-      "rsi": 17.6,
+      "price": 65.62,
+      "dayChange": 0.0,
+      "rsi": 19.1,
       "score": 65,
-      "avgDollarVolume": 392770,
+      "avgDollarVolume": 415703,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -142596,18 +142859,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "ATLO",
-      "name": "Ames National Corporation",
-      "price": 27.72,
-      "dayChange": 2.06,
-      "rsi": 23.6,
-      "score": 52,
-      "avgDollarVolume": 659043,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "GDHG",
       "name": "Golden Heaven Group Holdings Lt",
       "price": 1.05,
@@ -142620,13 +142871,25 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "GCBC",
+      "name": "Greene Bancorp, Inc.",
+      "price": 31.37,
+      "dayChange": 0.0,
+      "rsi": 14.5,
+      "score": 50,
+      "avgDollarVolume": 737195,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "BVFL",
       "name": "BV Financial, Inc.",
-      "price": 19.96,
-      "dayChange": 0.4,
-      "rsi": 24.1,
+      "price": 19.88,
+      "dayChange": 0.0,
+      "rsi": 16.9,
       "score": 50,
-      "avgDollarVolume": 374549,
+      "avgDollarVolume": 373048,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -142651,18 +142914,6 @@
       "rsi": 26.4,
       "score": 50,
       "avgDollarVolume": 1009513,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "HNVR",
-      "name": "Hanover Bancorp, Inc.",
-      "price": 19.01,
-      "dayChange": -1.07,
-      "rsi": 26.4,
-      "score": 50,
-      "avgDollarVolume": 405673,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -142752,6 +143003,30 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "CCCT",
+      "name": "Columbus Circle Capital Corp II",
+      "price": 9.83,
+      "dayChange": 0.0,
+      "rsi": 34.1,
+      "score": 47,
+      "avgDollarVolume": 299569,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "GTEN",
+      "name": "Gores Holdings X, Inc.",
+      "price": 10.45,
+      "dayChange": 0.0,
+      "rsi": 34.7,
+      "score": 47,
+      "avgDollarVolume": 291938,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "EQ",
       "name": "Equillium, Inc.",
       "price": 0.93,
@@ -142772,18 +143047,6 @@
       "score": 45,
       "avgDollarVolume": 4052179,
       "reason": "under $3",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "SCNX",
-      "name": "Scienture Holdings, Inc.",
-      "price": 1.29,
-      "dayChange": -5.49,
-      "rsi": 23.4,
-      "score": 44,
-      "avgDollarVolume": 789783,
-      "reason": "both",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -142820,6 +143083,18 @@
       "score": 42,
       "avgDollarVolume": 22023027,
       "reason": "under $3",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "HNVR",
+      "name": "Hanover Bancorp, Inc.",
+      "price": 19.21,
+      "dayChange": 0.0,
+      "rsi": 28.0,
+      "score": 42,
+      "avgDollarVolume": 410048,
+      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -142884,6 +143159,18 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "ATLO",
+      "name": "Ames National Corporation",
+      "price": 27.16,
+      "dayChange": 0.0,
+      "rsi": 13.5,
+      "score": 40,
+      "avgDollarVolume": 645729,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "CDT",
       "name": "CDT Equity Inc.",
       "price": 0.7,
@@ -142910,11 +143197,11 @@
     {
       "symbol": "ZYN",
       "name": "PTL LTD",
-      "price": 2.22,
-      "dayChange": -5.93,
-      "rsi": 14.1,
+      "price": 2.36,
+      "dayChange": 0.0,
+      "rsi": 14.2,
       "score": 40,
-      "avgDollarVolume": 27592514,
+      "avgDollarVolume": 29332582,
       "reason": "under $3",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -142934,11 +143221,23 @@
     {
       "symbol": "OVBC",
       "name": "Ohio Valley Banc Corp.",
-      "price": 37.5,
-      "dayChange": -0.12,
-      "rsi": 15.5,
+      "price": 37.55,
+      "dayChange": 0.0,
+      "rsi": 15.6,
       "score": 40,
-      "avgDollarVolume": 449438,
+      "avgDollarVolume": 449977,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "FNWD",
+      "name": "Finward Bancorp",
+      "price": 35.45,
+      "dayChange": 0.0,
+      "rsi": 16.4,
+      "score": 40,
+      "avgDollarVolume": 1274782,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -142946,11 +143245,11 @@
     {
       "symbol": "TRNR",
       "name": "Interactive Strength Inc.",
-      "price": 1.23,
-      "dayChange": -3.15,
-      "rsi": 16.7,
+      "price": 1.27,
+      "dayChange": 0.0,
+      "rsi": 16.8,
       "score": 40,
-      "avgDollarVolume": 388710,
+      "avgDollarVolume": 401351,
       "reason": "both",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -142958,23 +143257,11 @@
     {
       "symbol": "FUNC",
       "name": "First",
-      "price": 38.2,
-      "dayChange": -1.01,
-      "rsi": 18.5,
+      "price": 38.59,
+      "dayChange": 0.0,
+      "rsi": 19.9,
       "score": 40,
-      "avgDollarVolume": 698105,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "MNSB",
-      "name": "MainStreet Bancshares, Inc.",
-      "price": 15.89,
-      "dayChange": -1.03,
-      "rsi": 19.6,
-      "score": 40,
-      "avgDollarVolume": 847573,
+      "avgDollarVolume": 705232,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -143076,18 +143363,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "RGT",
-      "name": "Royce Global Trust, Inc.",
-      "price": 11.67,
-      "dayChange": 0.91,
-      "rsi": 24.5,
-      "score": 40,
-      "avgDollarVolume": 797469,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "SDOT",
       "name": "Sadot Group Inc.",
       "price": 1.08,
@@ -143096,18 +143371,6 @@
       "score": 40,
       "avgDollarVolume": 2659187,
       "reason": "under $3",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "FNWD",
-      "name": "Finward Bancorp",
-      "price": 35.99,
-      "dayChange": 1.52,
-      "rsi": 25.0,
-      "score": 40,
-      "avgDollarVolume": 1294200,
-      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143208,18 +143471,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "FNLC",
-      "name": "First Bancorp, Inc (ME)",
-      "price": 31.33,
-      "dayChange": 0.85,
-      "rsi": 27.6,
-      "score": 40,
-      "avgDollarVolume": 1072411,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "CRDF",
       "name": "Cardiff Oncology, Inc.",
       "price": 0.55,
@@ -143228,18 +143479,6 @@
       "score": 40,
       "avgDollarVolume": 321229,
       "reason": "both",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "GCBC",
-      "name": "Greene Bancorp, Inc.",
-      "price": 31.93,
-      "dayChange": 1.79,
-      "rsi": 28.5,
-      "score": 40,
-      "avgDollarVolume": 750355,
-      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143288,18 +143527,6 @@
       "score": 40,
       "avgDollarVolume": 1943790,
       "reason": "both",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "VABK",
-      "name": "Virginia National Bankshares Co",
-      "price": 45.05,
-      "dayChange": 0.45,
-      "rsi": 29.4,
-      "score": 40,
-      "avgDollarVolume": 661109,
-      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143448,6 +143675,18 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "MNSB",
+      "name": "MainStreet Bancshares, Inc.",
+      "price": 16.05,
+      "dayChange": 0.0,
+      "rsi": 20.6,
+      "score": 32,
+      "avgDollarVolume": 856374,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "AUUD",
       "name": "Auddia Inc.",
       "price": 0.56,
@@ -143484,18 +143723,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "LARK",
-      "name": "Landmark Bancorp Inc.",
-      "price": 27.69,
-      "dayChange": -1.84,
-      "rsi": 21.5,
-      "score": 32,
-      "avgDollarVolume": 443040,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "IVA",
       "name": "Inventiva S.A. - American Depos",
       "price": 0.62,
@@ -143508,13 +143735,37 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "NKSH",
-      "name": "National Bankshares, Inc.",
-      "price": 32.89,
-      "dayChange": -1.72,
+      "symbol": "RGT",
+      "name": "Royce Global Trust, Inc.",
+      "price": 11.56,
+      "dayChange": 0.0,
+      "rsi": 21.9,
+      "score": 32,
+      "avgDollarVolume": 790294,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "UFG",
+      "name": "Uni-Fuels Holdings Limited",
+      "price": 0.85,
+      "dayChange": 0.0,
+      "rsi": 22.6,
+      "score": 32,
+      "avgDollarVolume": 1836910,
+      "reason": "both",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "FNLC",
+      "name": "First Bancorp, Inc (ME)",
+      "price": 31.06,
+      "dayChange": 0.0,
       "rsi": 23.1,
       "score": 32,
-      "avgDollarVolume": 929965,
+      "avgDollarVolume": 1063339,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -143528,6 +143779,18 @@
       "score": 32,
       "avgDollarVolume": 549981,
       "reason": "both",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "OVLY",
+      "name": "Oak Valley Bancorp (CA)",
+      "price": 29.69,
+      "dayChange": 0.0,
+      "rsi": 23.8,
+      "score": 32,
+      "avgDollarVolume": 671439,
+      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143556,14 +143819,38 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "WEYS",
-      "name": "Weyco Group, Inc.",
-      "price": 41.93,
-      "dayChange": -1.69,
+      "symbol": "LARK",
+      "name": "Landmark Bancorp Inc.",
+      "price": 28.21,
+      "dayChange": 0.0,
       "rsi": 24.4,
       "score": 32,
-      "avgDollarVolume": 1499836,
+      "avgDollarVolume": 451360,
       "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "VESI",
+      "name": "Vesicor Therapeutics Holdings,",
+      "price": 0.51,
+      "dayChange": 0.0,
+      "rsi": 24.6,
+      "score": 32,
+      "avgDollarVolume": 1693259,
+      "reason": "both",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "SCNX",
+      "name": "Scienture Holdings, Inc.",
+      "price": 1.36,
+      "dayChange": 0.0,
+      "rsi": 24.8,
+      "score": 32,
+      "avgDollarVolume": 835701,
+      "reason": "both",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143592,6 +143879,30 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "NKSH",
+      "name": "National Bankshares, Inc.",
+      "price": 33.47,
+      "dayChange": 0.0,
+      "rsi": 26.0,
+      "score": 32,
+      "avgDollarVolume": 946223,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "WEYS",
+      "name": "Weyco Group, Inc.",
+      "price": 42.65,
+      "dayChange": 0.0,
+      "rsi": 26.1,
+      "score": 32,
+      "avgDollarVolume": 1525590,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "GTM",
       "name": "ZoomInfo Technologies Inc.",
       "price": 2.26,
@@ -143599,18 +143910,6 @@
       "rsi": 26.6,
       "score": 32,
       "avgDollarVolume": 11895985,
-      "reason": "under $3",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "NXL",
-      "name": "Nexalin Technology, Inc.",
-      "price": 0.61,
-      "dayChange": -8.02,
-      "rsi": 26.7,
-      "score": 32,
-      "avgDollarVolume": 2168742,
       "reason": "under $3",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -143628,25 +143927,49 @@
       "barDate": "2026-12-24"
     },
     {
+      "symbol": "VABK",
+      "name": "Virginia National Bankshares Co",
+      "price": 44.85,
+      "dayChange": 0.0,
+      "rsi": 26.8,
+      "score": 32,
+      "avgDollarVolume": 658174,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
       "symbol": "NRSN",
       "name": "NeuroSense Therapeutics Ltd.",
-      "price": 0.71,
-      "dayChange": -1.01,
-      "rsi": 27.0,
+      "price": 0.72,
+      "dayChange": 0.0,
+      "rsi": 27.2,
       "score": 32,
-      "avgDollarVolume": 3176677,
+      "avgDollarVolume": 3209110,
       "reason": "under $3",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "COOK",
-      "name": "Traeger, Inc.",
-      "price": 36.56,
-      "dayChange": -7.23,
-      "rsi": 28.0,
+      "symbol": "NXL",
+      "name": "Nexalin Technology, Inc.",
+      "price": 0.66,
+      "dayChange": 0.0,
+      "rsi": 27.6,
       "score": 32,
-      "avgDollarVolume": 1170651,
+      "avgDollarVolume": 2357794,
+      "reason": "under $3",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "CBK",
+      "name": "Commercial Bancgroup, Inc.",
+      "price": 29.61,
+      "dayChange": 0.0,
+      "rsi": 28.2,
+      "score": 32,
+      "avgDollarVolume": 1294993,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -143664,30 +143987,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "TRUG",
-      "name": "TruGolf Holdings, Inc.",
-      "price": 0.55,
-      "dayChange": -3.34,
-      "rsi": 28.7,
-      "score": 32,
-      "avgDollarVolume": 3688525,
-      "reason": "under $3",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "FXNC",
-      "name": "First National Corporation",
-      "price": 25.97,
-      "dayChange": -0.42,
-      "rsi": 28.8,
-      "score": 32,
-      "avgDollarVolume": 904665,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "CAPR",
       "name": "Capricor Therapeutics, Inc.",
       "price": 1.4,
@@ -143695,6 +143994,30 @@
       "rsi": 28.9,
       "score": 32,
       "avgDollarVolume": 6633270,
+      "reason": "under $3",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "CBFV",
+      "name": "CB Financial Services, Inc.",
+      "price": 35.41,
+      "dayChange": 0.0,
+      "rsi": 28.9,
+      "score": 32,
+      "avgDollarVolume": 462035,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "TRUG",
+      "name": "TruGolf Holdings, Inc.",
+      "price": 0.57,
+      "dayChange": 0.0,
+      "rsi": 28.9,
+      "score": 32,
+      "avgDollarVolume": 3815923,
       "reason": "under $3",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -143720,6 +144043,18 @@
       "score": 32,
       "avgDollarVolume": 867986,
       "reason": "both",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "FXNC",
+      "name": "First National Corporation",
+      "price": 26.08,
+      "dayChange": 0.0,
+      "rsi": 29.6,
+      "score": 32,
+      "avgDollarVolume": 908497,
+      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143856,18 +144191,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "CBFV",
-      "name": "CB Financial Services, Inc.",
-      "price": 35.69,
-      "dayChange": 0.8,
-      "rsi": 32.1,
-      "score": 30,
-      "avgDollarVolume": 465754,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "TSBK",
       "name": "Timberland Bancorp, Inc.",
       "price": 40.86,
@@ -143876,18 +144199,6 @@
       "score": 30,
       "avgDollarVolume": 1677099,
       "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "ISPC",
-      "name": "iSpecimen Inc.",
-      "price": 1.48,
-      "dayChange": 3.5,
-      "rsi": 32.4,
-      "score": 30,
-      "avgDollarVolume": 813097,
-      "reason": "both",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143912,18 +144223,6 @@
       "score": 30,
       "avgDollarVolume": 2090256,
       "reason": "under $3",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "CFBK",
-      "name": "CF Bankshares Inc.",
-      "price": 30.7,
-      "dayChange": 0.39,
-      "rsi": 32.6,
-      "score": 30,
-      "avgDollarVolume": 1185020,
-      "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -143972,30 +144271,6 @@
       "score": 30,
       "avgDollarVolume": 407362,
       "reason": "both",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "CBK",
-      "name": "Commercial Bancgroup, Inc.",
-      "price": 29.84,
-      "dayChange": 0.78,
-      "rsi": 33.4,
-      "score": 30,
-      "avgDollarVolume": 1305052,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "UFG",
-      "name": "Uni-Fuels Holdings Limited",
-      "price": 1.04,
-      "dayChange": 21.67,
-      "rsi": 33.4,
-      "score": 30,
-      "avgDollarVolume": 2234892,
-      "reason": "under $3",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
@@ -144060,18 +144335,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "INBK",
-      "name": "First Internet Bancorp",
-      "price": 20.6,
-      "dayChange": 0.86,
-      "rsi": 34.2,
-      "score": 30,
-      "avgDollarVolume": 1570132,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "WNEB",
       "name": "Western New England Bancorp, In",
       "price": 12.12,
@@ -144103,18 +144366,6 @@
       "rsi": 34.8,
       "score": 30,
       "avgDollarVolume": 703785,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "OVLY",
-      "name": "Oak Valley Bancorp (CA)",
-      "price": 30.22,
-      "dayChange": 1.77,
-      "rsi": 34.8,
-      "score": 30,
-      "avgDollarVolume": 683312,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -144156,18 +144407,6 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "XFLH",
-      "name": "XFLH Capital Corporation",
-      "price": 10.24,
-      "dayChange": 0.59,
-      "rsi": 40.9,
-      "score": 30,
-      "avgDollarVolume": 398336,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
       "symbol": "ARTNA",
       "name": "Artesian Resources Corporation",
       "price": 31.64,
@@ -144187,6 +144426,30 @@
       "rsi": 42.5,
       "score": 29,
       "avgDollarVolume": 626846,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "PXLW",
+      "name": "Pixelworks, Inc.",
+      "price": 6.41,
+      "dayChange": 0.0,
+      "rsi": 43.8,
+      "score": 29,
+      "avgDollarVolume": 262041,
+      "reason": "under $2M ADV",
+      "swingEligible": false,
+      "barDate": "2026-12-24"
+    },
+    {
+      "symbol": "CEPV",
+      "name": "Cantor Equity Partners V, Inc.",
+      "price": 10.21,
+      "dayChange": 0.0,
+      "rsi": 44.3,
+      "score": 29,
+      "avgDollarVolume": 995577,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
@@ -144240,49 +144503,25 @@
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "ACU",
-      "name": "Acme",
-      "price": 63.51,
-      "dayChange": -2.48,
-      "rsi": 37.3,
+      "symbol": "CAES",
+      "name": "Cantor Equity Partners VII, Inc",
+      "price": 10.05,
+      "dayChange": 0.0,
+      "rsi": 37.6,
       "score": 28,
-      "avgDollarVolume": 1769071,
+      "avgDollarVolume": 647672,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
     },
     {
-      "symbol": "IGI",
-      "name": "Western Asset Investment Grade",
-      "price": 14.94,
-      "dayChange": -0.6,
-      "rsi": 37.8,
+      "symbol": "ACNT",
+      "name": "Ascent Industries Co.",
+      "price": 12.11,
+      "dayChange": 0.0,
+      "rsi": 38.7,
       "score": 28,
-      "avgDollarVolume": 293795,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "FORR",
-      "name": "Forrester Research, Inc.",
-      "price": 8.68,
-      "dayChange": 0.35,
-      "rsi": 39.2,
-      "score": 28,
-      "avgDollarVolume": 1832088,
-      "reason": "under $2M ADV",
-      "swingEligible": false,
-      "barDate": "2026-12-24"
-    },
-    {
-      "symbol": "NECB",
-      "name": "NorthEast Community Bancorp, In",
-      "price": 26.12,
-      "dayChange": 1.44,
-      "rsi": 39.5,
-      "score": 28,
-      "avgDollarVolume": 1920081,
+      "avgDollarVolume": 440017,
       "reason": "under $2M ADV",
       "swingEligible": false,
       "barDate": "2026-12-24"
