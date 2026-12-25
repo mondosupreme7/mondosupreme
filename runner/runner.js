@@ -41,6 +41,26 @@
   var previousBest = 0;
   var starCache = {};
   var announced = '';
+  var squashUntil = 0;
+  var squashKind = 0;
+  var FEEL_MS = 120;
+  var JUMP_BURST = { n: 3, color: '#b7fff0', speed: 34, life: 0.18, gravity: 48, size: 2 };
+  var LAND_BURST = { n: 3, color: '#c4a574', speed: 30, life: 0.18, gravity: 70, size: 2 };
+  var COIN_BURST = { n: 3, color: '#ffd15c', speed: 38, life: 0.18, gravity: 16, size: 2 };
+  var dprApi = window.MONDO_FPS_DPR || null;
+  var forcedDpr = null;
+  var dprAdapt = null;
+  try {
+    forcedDpr = dprApi && dprApi.clampForcedDpr(new URLSearchParams(location.search).get('dpr'));
+  } catch (e) {
+    forcedDpr = null;
+  }
+  if (dprApi && dprApi.createDprAdapter) {
+    dprAdapt = dprApi.createDprAdapter({
+      deviceDpr: window.devicePixelRatio || 1,
+      forced: forcedDpr
+    });
+  }
 
   function $(id) { return document.getElementById(id); }
   function juice() { return window.MONDO_JUICE || null; }
@@ -140,8 +160,13 @@
     paintHud();
   }
 
+  function currentDpr() {
+    if (dprAdapt) return dprAdapt.dpr();
+    if (forcedDpr != null) return forcedDpr;
+    return Math.min(window.devicePixelRatio || 1, 2);
+  }
   function fitCanvas() {
-    var dpr = 1;
+    var dpr = currentDpr();
     var availW = stage.clientWidth;
     var availH = stage.clientHeight;
     if (availW < 8 || availH < 8) return null;
@@ -169,7 +194,7 @@
     }
     var ctx = screen.getContext('2d');
     ctx.setTransform(screen.width / W, 0, 0, screen.height / H, 0, 0);
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     return ctx;
   }
 
@@ -269,11 +294,25 @@
   function drawBeetle(ctx, feetY, phase, vy, now) {
     var x = PLAYER_X;
     var lift = GROUND - feetY;
+    var sx = 1.28;
+    var sy = 1.28;
+    var k;
     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
     ctx.fillRect(x + 5, GROUND - 2, 12 + Math.min(8, lift * 0.05), 2);
+    if (!reduced() && squashUntil > now) {
+      k = (squashUntil - now) / FEEL_MS;
+      if (k > 1) k = 1;
+      if (squashKind === 1) {
+        sx = 1.28 * (1 - 0.10 * k);
+        sy = 1.28 * (1 + 0.14 * k);
+      } else if (squashKind === 2) {
+        sx = 1.28 * (1 + 0.14 * k);
+        sy = 1.28 * (1 - 0.12 * k);
+      }
+    }
     ctx.save();
     ctx.translate(x + 10, feetY - 14);
-    ctx.scale(1.28, 1.28);
+    ctx.scale(sx, sy);
     ctx.translate(-(x + 10), -(feetY - 14));
     var swing = reduced() ? 0 : Math.sin(phase) * (vy === 0 ? 4 : 1.5);
     ctx.strokeStyle = '#b7fff0';
@@ -425,7 +464,7 @@
     } else {
       drawBeetle(ctx, GROUND, distance * 0.45, 0, now);
     }
-    if (kit) kit.drawParticles(ctx);
+    if (kit && !reduced()) kit.drawParticles(ctx);
     ctx.restore();
   }
 
@@ -455,6 +494,7 @@
     keyHold = false;
     pointers = {};
     last = 0;
+    resetFeel();
     show('play');
     paintMeta();
     var label = mode === 'daily' ? 'Daily run ' + store.tries : 'Endless run';
@@ -505,20 +545,57 @@
     var kit = juice();
     if (kit && !reduced()) kit.burst(PLAYER_X + 20, GROUND - 90, { n: 10, color: ['#ffd98a', '#fff6d4', '#fbbf24'], speed: 50, life: 0.45, gravity: 20, size: 2 });
   }
+  function feelBurst(x, y, opts) {
+    var kit;
+    if (reduced()) return;
+    kit = juice();
+    if (kit) kit.burst(x, y, opts);
+  }
+  function feelJump() {
+    if (!reduced()) {
+      squashKind = 1;
+      squashUntil = performance.now() + FEEL_MS;
+    }
+    feelBurst(PLAYER_X + 10, GROUND - (run ? run.height : 0), JUMP_BURST);
+  }
+  function feelLand() {
+    if (!reduced()) {
+      squashKind = 2;
+      squashUntil = performance.now() + FEEL_MS;
+    }
+    feelBurst(PLAYER_X + 10, GROUND - 2, LAND_BURST);
+  }
+  function feelCoin() {
+    var feet = run ? run.height : 0;
+    feelBurst(PLAYER_X + 10, GROUND - feet - 12, COIN_BURST);
+  }
+  function resetFeel() {
+    squashUntil = 0;
+    squashKind = 0;
+  }
 
   function frame(now) {
     if (!last) last = now;
     var dt = (now - last) / 1000;
     last = now;
+    if (dprAdapt) dprAdapt.noteFrame(dt * 1000, now);
     if (document.hidden && phase === 'play') pauseGame();
     if (phase === 'play' && run && !run.dead && !document.hidden) {
       var hadGate = run.checkpoint;
       var coins = run.coins;
       var jumps = run.jumped || 0;
+      var airborne = run.height > 0.0001;
       R.step(run, dt, holding || tapLatch);
       tapLatch = false;
-      if ((run.jumped || 0) > jumps) blip('launch', { pitch: 520, dur: 0.05 });
-      if (run.coins > coins) blip('coin', { pitch: 880, dur: 0.05 });
+      if ((run.jumped || 0) > jumps) {
+        blip('launch', { pitch: 520, dur: 0.05 });
+        feelJump();
+      }
+      if (airborne && run.height <= 0.0001 && !run.dead) feelLand();
+      if (run.coins > coins) {
+        blip('coin', { pitch: 880, dur: 0.05 });
+        feelCoin();
+      }
       if (!hadGate && run.checkpoint) onCheckpoint();
       noteScore();
       if (run.t > 4.2 || (run.jumped || 0) > 0) tapHint.hidden = true;
@@ -526,7 +603,7 @@
       paintHud();
     }
     var kit = juice();
-    if (kit) kit.stepParticles(dt > 0.05 ? 0.05 : dt);
+    if (kit && !reduced()) kit.stepParticles(dt > 0.05 ? 0.05 : dt);
     draw();
     requestAnimationFrame(frame);
   }
@@ -607,6 +684,7 @@
   $('again').addEventListener('click', function () { start(mode); });
   $('backTitle').addEventListener('click', function () {
     run = null;
+    resetFeel();
     show('title');
     announce('Choose daily or endless');
   });
@@ -638,7 +716,9 @@
       getRun: function () { return run; },
       getPhase: function () { return phase; },
       getMode: function () { return mode; },
-      setHold: function (down) { holding = !!down; }
+      setHold: function (down) { holding = !!down; },
+      getDpr: function () { return currentDpr(); },
+      getDprHistory: function () { return dprAdapt ? dprAdapt.history.slice() : []; }
     };
   }
   requestAnimationFrame(frame);
