@@ -89,6 +89,15 @@ MAX_AGE_HOURS = 0.4
 MIN_PRICED_RATIO = 0.65
 UNIVERSE_MAX_AGE_DAYS = 7
 SERIES = 30
+# Quote refresh recomputes sma200 / vsSma200 / sma200Rising. Those need 200
+# sessions (220 to compare the average with 20 sessions earlier). Yahoo
+# range=6mo is only about 126 sessions, so the refresh uses the same 2y
+# window as the full scan.
+QUOTE_SPAN = "2y"
+QUOTE_MIN_BARS = 60
+SMA200_BARS = 200
+SMA200_RISING_BARS = 220
+TREND_QUOTE_FIELDS = ("sma200", "vsSma200", "above200", "sma200Rising")
 PUBLISH_CAP = 700
 FUND_CAP = 80
 THIN_FLOOR_PRICE = 0.50
@@ -1792,7 +1801,7 @@ def build_flags(row, facts):
     flags = []
     if row.get("shock"):
         flags.append("Falling knife")
-    if row["sma200"] and not row["above200"]:
+    if row.get("vsSma200") is not None and not row["above200"]:
         flags.append("Below the 200-day")
     if row["sma50"] and row["sma200"] and row["price"] < row["sma50"] and row["sma50"] < row["sma200"]:
         flags.append("Downtrend")
@@ -1973,7 +1982,8 @@ def build_copy(row, facts):
         setup_bits.append("not turned up")
     if distance <= 1:
         setup_bits.append("lower band")
-    setup_bits.append("above 200-day" if row["above200"] else "below 200-day")
+    if row.get("vsSma200") is not None:
+        setup_bits.append("above 200-day" if row["above200"] else "below 200-day")
     risk_bits = []
     if row["stop"] is not None:
         risk_bits.append("stop " + money(row["stop"]))
@@ -2392,6 +2402,10 @@ def self_test():
     assert "not a guarantee" in sample["why"]
     assert "revenue" not in sample["why"].lower()
     assert "Fundamentals sheet missing" in sample["chips"]["value"]
+    assert sample["sma200"] is None and sample["vsSma200"] is None
+    assert "200-day average" not in sample["why"]
+    assert "Below the 200-day" not in sample["flags"]
+    assert "200-day" not in sample["chips"]["setup"]
     assert isinstance(sample["flags"], list)
     assert sample["swingEligible"] is False
     assert sample["rankScore"] == sample["swingScore"]
@@ -2401,6 +2415,18 @@ def self_test():
         assert sample["entryHigh"] > sample["price"]
     else:
         assert sample["target"] is None
+    long_bars = [
+        {"time": index, "open": 50 + index * 0.1, "high": 51 + index * 0.1, "low": 49 + index * 0.1, "close": 50 + index * 0.1, "volume": 2000}
+        for index in range(220)
+    ]
+    long_row = analyze("LONG", long_bars, "Long Co", "NMS")
+    manual = sum(bar["close"] for bar in long_bars[-200:]) / 200
+    assert long_row["sma200"] == round(manual, 2)
+    assert long_row["vsSma200"] is not None
+    assert long_row["sma200Rising"] is True
+    build_copy(long_row, {})
+    cited = format(abs(long_row["vsSma200"]), ".1f") + "% " + ("under" if long_row["vsSma200"] < 0 else "above") + " the 200-day average"
+    assert cited in long_row["why"]
     rich = dict(sample)
     build_copy(rich, {
         "sector": "Technology",
@@ -3691,6 +3717,69 @@ QUOTE_FIELDS = (
 )
 
 
+def apply_quote_fields(row, fresh, bars):
+    """Copy a quote-refresh analysis onto a published row.
+
+    A window shorter than 200 sessions cannot recompute the 200-day average.
+    Keep the published sma200 fields in that case so a short fetch cannot
+    blank a value the full scan already stored.
+    """
+    short_trend = not isinstance(bars, list) or len(bars) < SMA200_BARS
+    for key in QUOTE_FIELDS:
+        if short_trend and key in TREND_QUOTE_FIELDS:
+            continue
+        if key in fresh:
+            row[key] = fresh[key]
+    return row
+
+
+def refresh_trend_copy(row):
+    """Keep 200-day flags and chips aligned with this row's vsSma200."""
+    kept = []
+    for flag in row.get("flags") or []:
+        if flag in ("High debt-to-equity", earnings_flag_label(), "Earnings within 7 days"):
+            kept.append(flag)
+    facts = {}
+    if earnings_flag_label() in kept or "Earnings within 7 days" in kept:
+        facts["earningsSoon"] = True
+    flags = build_flags(row, facts)
+    for flag in kept:
+        if flag not in flags:
+            flags.append(flag)
+    row["flags"] = flags
+    chips = dict(row.get("chips") or {})
+    setup = chips.get("setup") or ""
+    setup = re.sub(r"(?: · )?(?:above|below) 200-day", "", setup).strip(" ·")
+    if row.get("vsSma200") is not None:
+        bit = "above 200-day" if row.get("above200") else "below 200-day"
+        setup = (setup + " · " + bit) if setup else bit
+    chips["setup"] = setup
+    risk = chips.get("risk") or ""
+    risk = re.sub(r"(?: · )?(?:Below the 200-day|Downtrend)", "", risk).strip(" ·")
+    extra = [flag for flag in flags if flag in ("Below the 200-day", "Downtrend", "Falling knife", earnings_flag_label())]
+    if extra:
+        risk = (risk + " · " if risk else "") + " · ".join(extra[:2])
+    chips["risk"] = risk or "No extra caution flag"
+    if chips:
+        row["chips"] = chips
+    why = row.get("why") or ""
+    if why and row.get("vsSma200") is None:
+        why = re.sub(r" and [0-9.]+% (?:under|above) the 200-day average", "", why)
+        why = re.sub(r"Price is [0-9.]+% (?:under|above) the 200-day average\.\s*", "", why)
+        why = why.replace("Caution: Below the 200-day; ", "Caution: ")
+        why = why.replace(" Caution: Below the 200-day.", "")
+        why = why.replace("Caution: Below the 200-day.", "")
+        row["why"] = why
+    elif why and row.get("vsSma200") is not None:
+        cited = format(abs(row["vsSma200"]), ".1f") + "% " + (
+            "under" if row["vsSma200"] < 0 else "above"
+        ) + " the 200-day average"
+        if "the 200-day average" in why:
+            why = re.sub(r"[0-9.]+% (?:under|above) the 200-day average", cited, why, count=1)
+        row["why"] = why
+    return row
+
+
 def refuse_publish(reason):
     import daily_bar_fill
     import data_freshness
@@ -3720,7 +3809,7 @@ def refresh_published_quotes():
     published = [row.get("symbol") for row in stocks if row.get("symbol")]
     print("Refreshing " + str(len(published)) + " published rows from daily bars.", flush=True)
     try:
-        found, failures = pull_bars(published, "6mo", 60, price_only=False)
+        found, failures = pull_bars(published, QUOTE_SPAN, QUOTE_MIN_BARS, price_only=False)
     except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as error:
         return refuse_publish("quote fetch failed (" + str(error).splitlines()[0][:80] + ")")
     updated = 0
@@ -3737,9 +3826,8 @@ def refresh_published_quotes():
         except (RuntimeError, KeyError, ZeroDivisionError, ValueError, TypeError):
             rebuilt.append(row)
             continue
-        for key in QUOTE_FIELDS:
-            if key in fresh:
-                row[key] = fresh[key]
+        apply_quote_fields(row, fresh, bars)
+        refresh_trend_copy(row)
         finalize_swing(row)
         rebuilt.append(row)
         updated += 1

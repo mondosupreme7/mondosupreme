@@ -363,5 +363,96 @@ class ScanFlagTest(unittest.TestCase):
             self.assertEqual(output_path.read_text(encoding="utf-8"), expected)
 
 
+def ohlc_bars(count, start=40.0, step=0.25):
+    rows = []
+    for index in range(count):
+        close = start + index * step
+        rows.append({
+            "time": 1_700_000_000 + index * 86400,
+            "open": close,
+            "high": close + 1.0,
+            "low": close - 1.0,
+            "close": close,
+            "volume": 1_500_000,
+        })
+    return rows
+
+
+class Sma200HistoryTest(unittest.TestCase):
+    def test_two_hundred_bars_match_a_manual_mean(self):
+        bars = ohlc_bars(220)
+        row = screener.analyze("LONG", bars, "Long Co", "NMS")
+        closes = [bar["close"] for bar in bars]
+        manual = sum(closes[-200:]) / 200
+        self.assertEqual(row["sma200"], round(manual, 2))
+        self.assertIsNotNone(row["vsSma200"])
+        self.assertEqual(row["vsSma200"], round((closes[-1] / manual - 1.0) * 100, 2))
+        self.assertIs(row["sma200Rising"], True)
+        self.assertEqual(row["above200"], closes[-1] > manual)
+        screener.build_copy(row, {})
+        cited = format(abs(row["vsSma200"]), ".1f") + "% " + (
+            "under" if row["vsSma200"] < 0 else "above"
+        ) + " the 200-day average"
+        self.assertIn(cited, row["why"])
+        self.assertIn("the 200-day average", row["why"])
+
+    def test_short_history_omits_the_200_day_phrase(self):
+        bars = ohlc_bars(199)
+        row = screener.analyze("SHORT", bars, "Short Co", "NMS")
+        self.assertIsNone(row["sma200"])
+        self.assertIsNone(row["vsSma200"])
+        self.assertIsNone(row["sma200Rising"])
+        self.assertFalse(row["above200"])
+        screener.build_copy(row, {})
+        self.assertNotIn("200-day average", row["why"])
+        self.assertNotIn("Below the 200-day", row["flags"])
+        self.assertNotIn("200-day", row["chips"]["setup"])
+        self.assertNotIn("Below the 200-day", row["why"])
+
+    def test_why_200_day_percent_equals_vs_sma200(self):
+        bars = ohlc_bars(220, start=80.0, step=-0.15)
+        row = screener.analyze("DOWN", bars, "Down Co", "NMS")
+        screener.build_copy(row, {})
+        self.assertIsNotNone(row["vsSma200"])
+        cited = format(abs(row["vsSma200"]), ".1f") + "% " + (
+            "under" if row["vsSma200"] < 0 else "above"
+        ) + " the 200-day average"
+        self.assertIn(cited, row["why"])
+        self.assertNotEqual(
+            format(abs(row["vsSma50"]), ".1f"),
+            format(abs(row["vsSma200"]), ".1f"),
+        )
+
+    def test_quote_refresh_keeps_sma200_when_the_window_is_short(self):
+        published = screener.analyze("KEEP", ohlc_bars(220), "Keep Co", "NMS")
+        screener.build_copy(published, {})
+        kept = published["sma200"]
+        short = ohlc_bars(126)
+        fresh = screener.analyze("KEEP", short, "Keep Co", "NMS")
+        self.assertIsNone(fresh["sma200"])
+        screener.apply_quote_fields(published, fresh, short)
+        self.assertEqual(published["sma200"], kept)
+        self.assertIsNotNone(published["vsSma200"])
+        self.assertEqual(screener.QUOTE_SPAN, "2y")
+        self.assertGreaterEqual(screener.SMA200_BARS, 200)
+        self.assertGreaterEqual(screener.SMA200_RISING_BARS, 219)
+
+    def test_refresh_copy_omits_200_day_when_vs_sma200_is_null(self):
+        row = screener.analyze("SHORT", ohlc_bars(80), "Short Co", "NMS")
+        row["why"] = (
+            "Short Co (SHORT) is on the oversold research list. "
+            "Price is 4.0% under the 50-day average and 4.0% under the 200-day average. "
+            "Caution: Below the 200-day."
+        )
+        row["flags"] = ["Below the 200-day"]
+        row["chips"] = {"setup": "RSI 30.0 · below 200-day", "risk": "Below the 200-day"}
+        screener.refresh_trend_copy(row)
+        self.assertIsNone(row["vsSma200"])
+        self.assertNotIn("200-day average", row["why"])
+        self.assertNotIn("Below the 200-day", row["flags"])
+        self.assertNotIn("200-day", row["chips"]["setup"])
+        self.assertNotIn("Below the 200-day", row["chips"].get("risk") or "")
+
+
 if __name__ == "__main__":
     unittest.main()
