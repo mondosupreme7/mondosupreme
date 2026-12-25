@@ -41,6 +41,12 @@
   var previousBest = 0;
   var starCache = {};
   var announced = '';
+  var squashUntil = 0;
+  var squashKind = 0;
+  var FEEL_MS = 120;
+  var JUMP_BURST = { n: 4, color: ['#b7fff0', '#9ff3df', '#f6e7c1'], speed: 34, life: 0.22, gravity: 48, size: 2 };
+  var LAND_BURST = { n: 5, color: ['#3d8f55', '#c4a574', '#f6e7c1'], speed: 30, life: 0.24, gravity: 70, size: 2 };
+  var COIN_BURST = { n: 5, color: ['#ffd15c', '#fff6d4', '#fbbf24'], speed: 38, life: 0.26, gravity: 16, size: 2 };
 
   function $(id) { return document.getElementById(id); }
   function juice() { return window.MONDO_JUICE || null; }
@@ -141,7 +147,7 @@
   }
 
   function fitCanvas() {
-    var dpr = 1;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var availW = stage.clientWidth;
     var availH = stage.clientHeight;
     if (availW < 8 || availH < 8) return null;
@@ -169,7 +175,7 @@
     }
     var ctx = screen.getContext('2d');
     ctx.setTransform(screen.width / W, 0, 0, screen.height / H, 0, 0);
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     return ctx;
   }
 
@@ -269,11 +275,25 @@
   function drawBeetle(ctx, feetY, phase, vy, now) {
     var x = PLAYER_X;
     var lift = GROUND - feetY;
+    var sx = 1.28;
+    var sy = 1.28;
+    var k;
     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
     ctx.fillRect(x + 5, GROUND - 2, 12 + Math.min(8, lift * 0.05), 2);
+    if (!reduced() && squashUntil > now) {
+      k = (squashUntil - now) / FEEL_MS;
+      if (k > 1) k = 1;
+      if (squashKind === 1) {
+        sx = 1.28 * (1 - 0.10 * k);
+        sy = 1.28 * (1 + 0.14 * k);
+      } else if (squashKind === 2) {
+        sx = 1.28 * (1 + 0.14 * k);
+        sy = 1.28 * (1 - 0.12 * k);
+      }
+    }
     ctx.save();
     ctx.translate(x + 10, feetY - 14);
-    ctx.scale(1.28, 1.28);
+    ctx.scale(sx, sy);
     ctx.translate(-(x + 10), -(feetY - 14));
     var swing = reduced() ? 0 : Math.sin(phase) * (vy === 0 ? 4 : 1.5);
     ctx.strokeStyle = '#b7fff0';
@@ -455,6 +475,7 @@
     keyHold = false;
     pointers = {};
     last = 0;
+    resetFeel();
     show('play');
     paintMeta();
     var label = mode === 'daily' ? 'Daily run ' + store.tries : 'Endless run';
@@ -505,6 +526,34 @@
     var kit = juice();
     if (kit && !reduced()) kit.burst(PLAYER_X + 20, GROUND - 90, { n: 10, color: ['#ffd98a', '#fff6d4', '#fbbf24'], speed: 50, life: 0.45, gravity: 20, size: 2 });
   }
+  function feelBurst(x, y, opts) {
+    var kit;
+    if (reduced()) return;
+    kit = juice();
+    if (kit) kit.burst(x, y, opts);
+  }
+  function feelJump() {
+    if (!reduced()) {
+      squashKind = 1;
+      squashUntil = performance.now() + FEEL_MS;
+    }
+    feelBurst(PLAYER_X + 10, GROUND - (run ? run.height : 0), JUMP_BURST);
+  }
+  function feelLand() {
+    if (!reduced()) {
+      squashKind = 2;
+      squashUntil = performance.now() + FEEL_MS;
+    }
+    feelBurst(PLAYER_X + 10, GROUND - 2, LAND_BURST);
+  }
+  function feelCoin() {
+    var feet = run ? run.height : 0;
+    feelBurst(PLAYER_X + 10, GROUND - feet - 12, COIN_BURST);
+  }
+  function resetFeel() {
+    squashUntil = 0;
+    squashKind = 0;
+  }
 
   function frame(now) {
     if (!last) last = now;
@@ -515,10 +564,18 @@
       var hadGate = run.checkpoint;
       var coins = run.coins;
       var jumps = run.jumped || 0;
+      var airborne = run.height > 0.0001;
       R.step(run, dt, holding || tapLatch);
       tapLatch = false;
-      if ((run.jumped || 0) > jumps) blip('launch', { pitch: 520, dur: 0.05 });
-      if (run.coins > coins) blip('coin', { pitch: 880, dur: 0.05 });
+      if ((run.jumped || 0) > jumps) {
+        blip('launch', { pitch: 520, dur: 0.05 });
+        feelJump();
+      }
+      if (airborne && run.height <= 0.0001 && !run.dead) feelLand();
+      if (run.coins > coins) {
+        blip('coin', { pitch: 880, dur: 0.05 });
+        feelCoin();
+      }
       if (!hadGate && run.checkpoint) onCheckpoint();
       noteScore();
       if (run.t > 4.2 || (run.jumped || 0) > 0) tapHint.hidden = true;
@@ -607,6 +664,7 @@
   $('again').addEventListener('click', function () { start(mode); });
   $('backTitle').addEventListener('click', function () {
     run = null;
+    resetFeel();
     show('title');
     announce('Choose daily or endless');
   });
