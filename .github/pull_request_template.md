@@ -12,7 +12,8 @@
 ## Approval
 
 - [ ] Labelled `needs-director`, OR `tiny-self-merge`
-- [ ] Tiny means copy, markup or small CSS: 30 changed lines or fewer, no JS logic, no stocks/trading/paper files, no workflows, nothing on `/cruises/`. The author may squash-merge a tiny fix after CI is green and report it to Director afterward.
+- [ ] about 60 changed lines or fewer (including /cruises/), plus finished Strategy Tester study records. Excludes JS logic, stocks/trading/paper files and workflows.
+- [ ] ops/bump_asset_version.py handles the sw.js CACHE and ?v= bumps for SHELL files; non-SHELL assets like stocks.css/stocks.js don't need a CACHE bump (check_asset_versions.py decides).
 - [ ] Sent Director the PR link as soon as CI is green
 
 ## Phone checks
