@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:38:37Z",
+ "updated": "2026-12-26T01:49:15Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "name": "City of Titusville",
@@ -81,20 +81,6 @@
   }
  ],
  "events": [
-  {
-   "id": "68531eed15948552",
-   "title": "City Hall Closed - Christmas Holiday (Observance)",
-   "start": "2026-12-24T13:00:00Z",
-   "end": "2026-12-25T22:00:00Z",
-   "town": "Titusville",
-   "venue": "City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2490",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2490",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
-  },
   {
    "id": "38f57b799510c19f",
    "title": "Disney Treasure in port",
