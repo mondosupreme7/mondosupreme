@@ -181,6 +181,9 @@ body.is-owner .bubble .msg-actions{display:inline-flex}
   text-decoration:underline;
 }
 .trust-note{min-height:0;overflow:auto}
+@media (max-width:899px){
+  .chat-app:has(#whoPanel:not([hidden])) .trust-note{display:none}
+}
 .compose-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:none;min-width:0;width:100%;max-width:100%}
 .compose-row input{
   flex:1 1 0;
