@@ -64,6 +64,19 @@ html[data-theme] .filter-row button[aria-pressed="true"]{background:#0f172a!impo
  #connPanel .coast-hero h1{font-size:1.25rem}
  #connPanel .row-actions .btn{padding:8px 8px;font-size:13px}
 }
+/* Phone Connections: unused padding was pushing Privacy under the dock. */
+@media (max-width:900px){
+ body:has(#connPanel) main.wrap{padding-top:8px;padding-bottom:6px}
+ body:has(#connPanel) .puzzle-switch{margin-bottom:6px}
+ body:has(#connPanel) .site-footer{margin-top:4px;padding:4px 16px 4px}
+ #connPanel .coast-hero{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:0;margin:0 0 4px}
+ #connPanel .coast-hero h1,
+ #connPanel .coast-lead{flex:1 1 100%}
+ #connPanel #connLives,
+ #connPanel #connStreak{margin:.08rem 0 0}
+ #connPanel .row-actions{margin:4px 0}
+ #connPanel #connMsg{margin:.12rem 0}
+}
 @media (prefers-reduced-motion:reduce){
  .conn-tile{transition:none}
 }
