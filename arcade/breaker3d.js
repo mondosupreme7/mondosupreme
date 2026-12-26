@@ -78,6 +78,21 @@ const BAR_WARN_FILL = '#f8fafc';
 // Same mix the 2D bars use for the reduced-motion warning outline:
 // mixHex('#e0f2fe', '#ffffff', 0.35).
 export const BAR_WARN_OUTLINE = '#ebf7fe';
+// 2.4 flashes per second stays under the 3-per-second limit.
+export const BAR_PULSE_HZ = 2.4;
+export const PADDLE_GLOW = 0.7;
+export const PADDLE_GLOW_PULSE = 0.85;
+
+export function breakerWarnWave(remain, motion, last) {
+  if (!(remain > 0 && remain <= 2) || !motion) return 0;
+  return 0.5 + 0.5 * Math.sin(((last || 0) / 1000) * BAR_PULSE_HZ * Math.PI * 2);
+}
+
+export function breakerPaddleGlow(wide, laser, motion, last) {
+  const remain = wide > 0 && laser > 0 ? Math.min(wide, laser) : (wide > 0 ? wide : laser);
+  const wave = breakerWarnWave(remain, motion, last);
+  return PADDLE_GLOW + PADDLE_GLOW_PULSE * wave;
+}
 
 function mixHex(a, b, t) {
   const pa = parseInt(a.slice(1), 16);
@@ -88,7 +103,7 @@ function mixHex(a, b, t) {
 
 export function breakerBarStyle(remain, motion, last, base) {
   const warn = remain > 0 && remain <= 2;
-  const wave = warn && motion ? 0.5 + 0.5 * Math.sin((last || 0) / 110) : 0;
+  const wave = breakerWarnWave(remain, motion, last);
   const tall = 1 + (warn && motion ? 0.28 + 0.42 * wave : 0);
   let fill = base;
   let track = BAR_TRACK;
@@ -576,6 +591,7 @@ export function createBreaker3D(opts) {
       wide: 0
     };
     paddle.material = p.laser > 0 ? paddleLaserMat : paddleMat;
+    paddle.material.emissiveIntensity = breakerPaddleGlow(p.wide, p.laser, motion, last);
     paddle.scale.set(p.w, TUNE.paddleH, 12);
     paddle.position.set(worldX(p.x + p.w * 0.5), TUNE.paddleH * 0.5, worldZ(p.y + 6));
     if (run) {
