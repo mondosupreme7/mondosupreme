@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:49:15Z",
+ "updated": "2026-12-26T08:42:28Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 2
+   "count": 4
   },
   {
    "name": "City of Titusville",
@@ -53,13 +53,13 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 10
+   "count": 13
   },
   {
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 18
+   "count": 22
   },
   {
    "name": "Visit Space Coast",
@@ -71,7 +71,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 30
+   "count": 35
   },
   {
    "name": "Launch Library 2",
@@ -1032,6 +1032,202 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
+  },
+  {
+   "id": "e58ec4915cb8be50",
+   "title": "Disney Wish in port",
+   "start": "2027-01-04T11:00:00Z",
+   "end": "2027-01-04T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "8dd0ebba6f8f064d",
+   "title": "Utopia of the Seas in port",
+   "start": "2027-01-04T11:30:00Z",
+   "end": "2027-01-04T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "e986f3d7bfcb81bf",
+   "title": "One Day Fun Day at PSJCC",
+   "start": "2027-01-04T12:00:00Z",
+   "end": "2027-01-04T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "52d24eae203f8910",
+   "title": "Sky Princess in port",
+   "start": "2027-01-04T12:00:00Z",
+   "end": "2027-01-04T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "96429716fdfba8e0",
+   "title": "Explorer of the Seas in port",
+   "start": "2027-01-04T12:00:00Z",
+   "end": "2027-01-04T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "aa54b0991765a82c",
+   "title": "Carnival Glory in port",
+   "start": "2027-01-04T12:00:00Z",
+   "end": "2027-01-04T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT3",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "7d3e4cebe67e5602",
+   "title": "Read Your Way to K: Little Laptime",
+   "start": "2027-01-04T14:30:00Z",
+   "end": "2027-01-04T15:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Short stories and nursery rhymes for babies ages 1 and under. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "9560d027645f43b5",
+   "title": "Seniors At Lunch",
+   "start": "2027-01-04T15:00:00Z",
+   "end": "2027-01-04T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "b75d8360f54dfff7",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2027-01-04T15:00:00Z",
+   "end": "2027-01-04T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "56574caa3395afae",
+   "title": "Historic Preservation Board",
+   "start": "2027-01-04T18:00:00Z",
+   "end": "2027-01-05T04:59:00Z",
+   "town": "Titusville",
+   "venue": "Council Chambers at City Hall - 555 South Washington Avenue Titusville FL 32796",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=2791",
+   "description": "https://www.titusville.com/calendar.aspx?EID=2791",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "4d59e030ba5dddaf",
+   "title": "Community Support Advocate",
+   "start": "2027-01-04T18:30:00Z",
+   "end": "2027-01-04T22:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Community Support Advocate will be at the Port St John Public Library. The community support advocate assists with housing, SNAP, social security, healthcare and insurance, and senior resources. Appointments and walk-ins are accepted. See the Reference desk for details.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "3d97680e35b015f1",
+   "title": "North Brevard County Hospital District Board",
+   "start": "2027-01-04T19:00:00Z",
+   "end": "2027-01-05T04:59:00Z",
+   "town": "Titusville",
+   "venue": "<p style=\"margin-left:0in;\" data-pasted=\"true\">Parrish Medical Center&nbsp;</p><p style=\"margin-left:0in;\">951 N. Washin",
+   "category": "Family",
+   "url": "https://www.titusville.com/calendar.aspx?EID=2888",
+   "description": "https://www.titusville.com/calendar.aspx?EID=2888",
+   "source": "City of Titusville",
+   "sourceUrl": "https://www.titusville.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "7f2288c420170677",
+   "title": "Family Movie Night",
+   "start": "2027-01-04T21:00:00Z",
+   "end": "2027-01-04T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Free popcorn and family-friendly fun with G or PG-rated movies. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "6bf50391d195faa2",
+   "title": "Evening Open Gym at Walter Butler Community Center",
+   "start": "2027-01-04T23:00:00Z",
+   "end": "2027-01-05T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Open Gym is available to the public at no cost. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
   }
  ]
 }
