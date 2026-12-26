@@ -1924,10 +1924,10 @@ function breakerBuffWave(remain) {
 function drawBreakerBuffs(p) {
   const h = breakerBarHeight();
   const gap = Math.max(2, h * 0.35);
-  let y = p.y - 11 - h;
+  let y = p.y + 14;
   if (p.wide > 0) {
     drawBreakerBuffBar(p.x, y, p.w, h, p.wide, '#4ade80');
-    y -= h + gap;
+    y += h + gap;
   }
   if (p.laser > 0) drawBreakerBuffBar(p.x, y, p.w, h, p.laser, '#f0abfc');
   const warnRemain = p.wide > 0 && p.laser > 0 ? Math.min(p.wide, p.laser) : (p.wide > 0 ? p.wide : p.laser);
