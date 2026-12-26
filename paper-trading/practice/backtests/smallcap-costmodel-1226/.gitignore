@@ -1,0 +1,6 @@
+*.parquet
+*.csv
+*.json
+*.zip
+data/
+scratch/
