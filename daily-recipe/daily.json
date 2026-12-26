@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-25T18:42:28Z",
+ "fetchedAt": "2026-12-26T17:39:44Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -15,8 +15,22 @@
  "count": 120,
  "videos": [
   {
+   "videoId": "RCqjne1B5Vc",
+   "title": "The Simple Technique for Tender, Juicy Meat Every Time | Techniquely with Lan Lam",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-26",
+   "thumbnail": "https://i.ytimg.com/vi/RCqjne1B5Vc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=RCqjne1B5Vc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Ever wonder how restaurant stir-fries turn tough cuts of meat into plush, silky-tender bites over roaring wok flames? Lan Lam breaks down the technique of velveting, using a recipe for beef ho fun to show how simple kitchen chemistry and smart prep transform flank steak. Learn why par-freezing steak for 15 minutes makes slicing against the grain effortless, how alkaline bases (like baking soda and egg whites) helps meat proteins retain moisture, why cornstarch creates a glossy coating, and how parcooking in oil, water, or a lightly oiled wok preserves high heat for prized wok hei flavor. Beef "
+  },
+  {
    "videoId": "tpJ4XEQ9kt8",
-   "title": "How to Make Creamy, Frothy Coquito (Caribbean Coconut Holiday Cocktail) | America’s Test Kitchen",
+   "title": "Tired of Eggnog? Try This Caribbean Coconut Holiday Cocktail Instead | America’s Test Kitchen",
    "channel": "America's Test Kitchen",
    "handle": "AmericasTestKitchen",
    "published": "2026-12-25",
@@ -1829,20 +1843,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Chris and I asked for your nerdiest turkey questions before Thanksgiving Day!"
-  },
-  {
-   "videoId": "9eKKQCnP3xU",
-   "title": "Recipe: Miso Caramel Apple Tarte Tatin",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-21",
-   "thumbnail": "https://i.ytimg.com/vi/9eKKQCnP3xU/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=9eKKQCnP3xU",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including this Miso Caramel Apple Tarte Tatin!"
   }
  ]
 }
