@@ -129,7 +129,9 @@
         }
       } else btn.textContent = label;
       btn.removeAttribute('aria-label');
-      btn.setAttribute('aria-pressed', isMemberUser(user) ? 'true' : 'false');
+      var role = btn.getAttribute('role') || '';
+      if (role.indexOf('menuitem') === 0) btn.removeAttribute('aria-pressed');
+      else btn.setAttribute('aria-pressed', isMemberUser(user) ? 'true' : 'false');
     });
   }
   function refreshMarks() {

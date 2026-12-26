@@ -683,14 +683,14 @@ function init() {
   $('#owner').onclick = () => {
     const user = firebase.auth().currentUser;
     if (isAdminNow()) { signOutOwner(); return; }
-    $('#ownerError').hidden = true;
+    $('#ownerError').textContent = '';
     $('#ownerPass').value = '';
         $('#ownerDialog').showModal();
   };
   $('#ownerCancel').onclick = () => $('#ownerDialog').close();
   $('#ownerForm').addEventListener('submit', async e => {
     e.preventDefault();
-    $('#ownerError').hidden = true;
+    $('#ownerError').textContent = '';
     try {
       await signInOwner($('#ownerEmail').value.trim(), $('#ownerPass').value);
       $('#ownerPass').value = '';
@@ -701,7 +701,6 @@ function init() {
       $('#ownerError').textContent = code.indexOf('invalid-credential') >= 0 || code.indexOf('wrong-password') >= 0 || code.indexOf('user-not-found') >= 0
         ? 'That email or password is wrong.'
         : 'Could not sign in.';
-      $('#ownerError').hidden = false;
     }
   });
   document.addEventListener('visibilitychange', () => {

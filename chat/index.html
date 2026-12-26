@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="/shell.css?v=34">
 <link rel="stylesheet" href="/readable.css?v=31">
 <link rel="stylesheet" href="/iphone.css?v=2">
-<link rel="stylesheet" href="chat.css?v=8">
+<link rel="stylesheet" href="chat.css?v=12">
 </head>
 <body class="chat-page">
 <header class="site-header"><div class="wrap hdr">
@@ -77,7 +77,7 @@
   <div id="bans" class="chat-bans" hidden></div>
  </section>
  <div class="chat-stage">
-  <div id="log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div id="log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Chat messages"></div>
   <button type="button" id="newPill" class="new-pill" hidden>New messages</button>
  </div>
  </div>
@@ -107,7 +107,7 @@
   <p>Sign in to remove messages, clear the room, or block someone. The password is checked by Firebase and is not stored on this site.</p>
   <label>Email<input id="ownerEmail" type="email" autocomplete="username" required></label>
   <label>Password<input id="ownerPass" type="password" autocomplete="current-password" required></label>
-  <p id="ownerError" class="chat-error" hidden></p>
+  <p id="ownerError" class="chat-error" role="alert"></p>
   <div class="form-actions">
    <button type="button" id="ownerCancel" class="btn ghost">Cancel</button>
    <button type="submit" class="btn primary">Sign in</button>
@@ -120,10 +120,10 @@
 <script src="/board/config.js"></script>
 <script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="/appcheck.js?v=2"></script>
-<script src="chat.js?v=6"></script>
+<script src="chat.js?v=7"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
-<script src="/members.js?v=10"></script>
+<script src="/members.js?v=11"></script>
 <script src="/shell.js?v=43"></script>
 <script src="/backup.js"></script>
 </body>
