@@ -1907,7 +1907,7 @@ function drawBreakerBuffBar(x, y, w, h, remain, fill) {
   const frac = clamp(remain / 8, 0, 1);
   const warn = remain <= 2;
   const motion = breakerAllowsMotion();
-  const wave = warn && motion ? 0.5 + 0.5 * Math.sin(last / 110) : 0;
+  const wave = warn && motion ? 0.5 + 0.5 * Math.sin((last / 1000) * 2.4 * Math.PI * 2) : 0;
   ctx.fillStyle = '#020617';
   ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = warn ? mixHex('#e0f2fe', '#ffffff', 0.35 + 0.65 * wave) : '#e0f2fe';
@@ -1917,11 +1917,29 @@ function drawBreakerBuffBar(x, y, w, h, remain, fill) {
   ctx.fillStyle = warn && motion ? mixHex(fill, '#f8fafc', 0.28 + 0.5 * wave) : fill;
   ctx.fillRect(x, y, Math.max(1, w * frac), h);
 }
+function breakerBuffWave(remain) {
+  if (!(remain > 0 && remain <= 2) || !breakerAllowsMotion()) return 0;
+  return 0.5 + 0.5 * Math.sin((last / 1000) * 2.4 * Math.PI * 2);
+}
 function drawBreakerBuffs(p) {
   const h = breakerBarHeight();
   const gap = Math.max(2, h * 0.35);
-  if (p.wide > 0) drawBreakerBuffBar(p.x, p.y + 14, p.w, h, p.wide, '#4ade80');
-  if (p.laser > 0) drawBreakerBuffBar(p.x, p.y + 14 + h + gap, p.w, h, p.laser, '#f0abfc');
+  let y = p.y - 11 - h;
+  if (p.wide > 0) {
+    drawBreakerBuffBar(p.x, y, p.w, h, p.wide, '#4ade80');
+    y -= h + gap;
+  }
+  if (p.laser > 0) drawBreakerBuffBar(p.x, y, p.w, h, p.laser, '#f0abfc');
+  const warnRemain = p.wide > 0 && p.laser > 0 ? Math.min(p.wide, p.laser) : (p.wide > 0 ? p.wide : p.laser);
+  const wave = breakerBuffWave(warnRemain);
+  if (wave > 0) {
+    ctx.save();
+    ctx.strokeStyle = p.laser > 0 && p.laser <= 2 ? '#f0abfc' : '#4ade80';
+    ctx.globalAlpha = 0.35 + 0.65 * wave;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(p.x - 1, p.y - 1, p.w + 2, 14);
+    ctx.restore();
+  }
 }
 function breakerWants3D() {
   try {
@@ -1940,7 +1958,7 @@ function hideBreaker3D() {
 function loadBreaker3D() {
   if (!breakerWants3D() || breakerViewState === 'loading' || breakerViewState === 'ready' || breakerViewState === 'failed') return;
   breakerViewState = 'loading';
-  import('./breaker3d.js?v=5').then(mod => {
+  import('./breaker3d.js?v=6').then(mod => {
     if (!mod || typeof mod.createBreaker3D !== 'function' || !mod.webglAvailable()) {
       breakerViewState = 'failed';
       hideBreaker3D();
