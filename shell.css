@@ -364,7 +364,8 @@ html body dialog#shellFind.shell-find[open]{
 .shell-hit{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;margin:0 0 4px;background:transparent;color:inherit;text-align:left;text-decoration:none}
 .shell-hit b{font-size:16px}
 .shell-kind{font:700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827}
-.shell-empty{margin:0;padding:8px;background:#fff}
+.shell-empty{margin:0;padding:8px;background:var(--surface-2,#fff);color:var(--ink-muted,#111827)}
+html[data-theme="retro"] .shell-empty{background:#fff;color:#111827}
 html[data-shell-paused="1"] *{animation-play-state:paused!important}
 .member-dialog{overflow:auto}
 .member-dialog h2{margin-bottom:4px}
@@ -383,15 +384,16 @@ html[data-theme="retro"] .member-err[data-tone="ok"]{color:#064e3b}
 .member-dialog p{margin:0 0 4px}
 .avatar-picker{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:4px;margin:0 0 6px}
 .avatar-choice{min-height:44px;background:#fff;color:#111827;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:2px;font:10px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif}
-.avatar-choice[aria-pressed="true"]{outline:2px solid #000080;background:#ffffcc}
+.avatar-choice[aria-pressed="true"]{outline:2px solid var(--focus,#000080);outline-offset:-2px;background:#ffffcc}
+html[data-theme="retro"] .avatar-choice[aria-pressed="true"]{outline:2px solid #000080;outline-offset:-2px;background:#ffffcc}
 .avatar-choice .mava{display:block;margin:0 auto;width:24px;height:24px}
 @media (min-width:700px){
   .avatar-picker{grid-template-columns:repeat(8,minmax(44px,1fr))}
 }
 .member-chip{display:inline-flex;align-items:center;margin:0 6px 0 0;vertical-align:middle}
 .mava{image-rendering:pixelated;vertical-align:middle}
-.mbadge{font:700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:#111827;white-space:nowrap}
-.mbadge.is-web{color:#8b0000}
+.mbadge{font:700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, Roboto, Helvetica, Arial, sans-serif;color:var(--ink-muted,#111827);white-space:nowrap}
+.mbadge.is-web{color:var(--danger,#8b0000)}
 @media (max-width:768px){
   .nav-apps{
     display:flex;flex:1 1 100%;align-items:center;justify-content:center;min-height:44px;
