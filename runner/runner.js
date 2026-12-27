@@ -47,13 +47,16 @@
   var JUMP_BURST = { n: 3, color: '#b7fff0', speed: 34, life: 0.18, gravity: 48, size: 2 };
   var LAND_BURST = { n: 3, color: '#c4a574', speed: 30, life: 0.18, gravity: 70, size: 2 };
   var COIN_BURST = { n: 3, color: '#ffd15c', speed: 38, life: 0.18, gravity: 16, size: 2 };
-  var RIBBON_N = 10;
+  var RIBBON_N = 14;
   var ribbonDist = new Float32Array(RIBBON_N);
   var ribbonY = new Float32Array(RIBBON_N);
+  var ribbonSX = new Float32Array(RIBBON_N);
   var ribbonHead = 0;
   var ribbonCount = 0;
   var freezeUntil = 0;
-  var RIBBON_STROKE = 'rgba(255, 193, 77, 0.42)';
+  var RIBBON_GLOW = 'rgba(255, 193, 77, 0.28)';
+  var RIBBON_BODY = 'rgba(255, 214, 120, 0.72)';
+  var RIBBON_HEAD = 'rgba(255, 236, 180, 0.95)';
   var dprApi = window.MONDO_FPS_DPR || null;
   var forcedDpr = null;
   var dprAdapt = null;
@@ -306,25 +309,44 @@
     ribbonHead = (ribbonHead + 1) % RIBBON_N;
     if (ribbonCount < RIBBON_N) ribbonCount += 1;
   }
-  function drawRibbon(ctx, distance) {
-    var i, idx, sx, first;
-    if (reduced() || ribbonCount < 2) return;
-    ctx.strokeStyle = RIBBON_STROKE;
-    ctx.lineWidth = 3;
+  function strokeRibbon(ctx, from, to) {
+    var i;
+    if (to - from < 1) return;
     ctx.beginPath();
-    first = true;
-    for (i = 0; i < ribbonCount; i++) {
-      idx = ribbonHead - ribbonCount + i;
-      if (idx < 0) idx += RIBBON_N;
-      sx = PLAYER_X + 10 - (distance - ribbonDist[idx]);
-      if (first) {
-        ctx.moveTo(sx, ribbonY[idx]);
-        first = false;
-      } else {
-        ctx.lineTo(sx, ribbonY[idx]);
-      }
+    ctx.moveTo(ribbonSX[from], ribbonY[ribbonIndex(from)]);
+    for (i = from + 1; i <= to; i++) {
+      ctx.lineTo(ribbonSX[i], ribbonY[ribbonIndex(i)]);
     }
     ctx.stroke();
+  }
+  function ribbonIndex(i) {
+    var idx = ribbonHead - ribbonCount + i;
+    if (idx < 0) idx += RIBBON_N;
+    return idx;
+  }
+  function drawRibbon(ctx, distance) {
+    var i, idx, headFrom;
+    if (reduced() || ribbonCount < 2) return;
+    for (i = 0; i < ribbonCount; i++) {
+      idx = ribbonIndex(i);
+      ribbonSX[i] = PLAYER_X + 10 - (distance - ribbonDist[idx]);
+    }
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = RIBBON_GLOW;
+    ctx.lineWidth = 8;
+    strokeRibbon(ctx, 0, ribbonCount - 1);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = RIBBON_BODY;
+    ctx.lineWidth = 4;
+    strokeRibbon(ctx, 0, ribbonCount - 1);
+    headFrom = ribbonCount > 6 ? ribbonCount - 6 : 0;
+    ctx.strokeStyle = RIBBON_HEAD;
+    ctx.lineWidth = 5.5;
+    strokeRibbon(ctx, headFrom, ribbonCount - 1);
+    ctx.restore();
   }
   function drawBeetle(ctx, feetY, phase, vy, now) {
     var x = PLAYER_X;
