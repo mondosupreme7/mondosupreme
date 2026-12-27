@@ -1121,7 +1121,6 @@ a.status-card:active,a.cat-card:active{background:var(--surface-2)}
 .home-visits{background:transparent !important;border:0 !important;box-shadow:none !important;color:var(--ink-subtle) !important;padding-bottom:var(--space-6)}
 .home-visits .count-lcd,.home-visits .counter{color:var(--ink) !important}
 .site-footer,.studio-footer,.site-footer a{color:var(--ink-subtle) !important}
-#guestbook{content-visibility:auto;contain-intrinsic-size:auto 600px}
 @media (max-width:600px){
   .gb-actions .btn.primary{width:100%}
 }
@@ -1201,7 +1200,7 @@ html:not([data-theme="retro"]) .recipe-actions{display:grid !important;grid-temp
 html:not([data-theme="retro"]) .recipe-actions .btn{width:auto !important;min-height:44px}
 html:not([data-theme="retro"]) .card-chef .thumb{height:auto;aspect-ratio:16/9;background:var(--surface-2)}
 html:not([data-theme="retro"]) .card-chef .thumb img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
-html:not([data-theme="retro"]) .grid > .card:nth-child(n+9){content-visibility:auto;contain-intrinsic-size:auto 260px}
+html:not([data-theme="retro"]) .grid > .card:nth-child(n+9){content-visibility:auto;contain-intrinsic-block-size:auto 260px}
 html:not([data-theme="retro"]) .file-tabs,
 html:not([data-theme="retro"]) .source-chips{
   flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;
