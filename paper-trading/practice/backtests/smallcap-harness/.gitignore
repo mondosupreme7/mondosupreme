@@ -1,0 +1,10 @@
+*.parquet
+*.csv
+*.pkl
+cache/
+scratch/
+__pycache__/
+STATUS.md
+validation/*.json
+validation/*.log
+validation/validation_dev.md
