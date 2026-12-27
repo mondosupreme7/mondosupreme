@@ -475,9 +475,11 @@ html[data-theme] .studio-nav {
   backdrop-filter: none;
 }
 html[data-theme] .studio-dock {
-  background: var(--nav) !important;
+  background: var(--surface) !important;
   color: var(--ink) !important;
   border-color: var(--line) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 html[data-theme] .studio-drawer {
   background: var(--surface) !important;
@@ -1474,7 +1476,10 @@ html[data-theme="dark"] .studio-nav{
   backdrop-filter:saturate(1.4) blur(14px);
 }
 html[data-theme="dark"] .studio-dock{
+  background:#09090b !important;
   border-color:rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
 }
 html[data-theme="dark"] .studio-drawer{
   border-color:rgba(255,255,255,.10) !important;

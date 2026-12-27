@@ -205,8 +205,8 @@ body.is-playing .crt{height:calc(100% - 168px)}
     display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;box-sizing:border-box;
     height:var(--dock-h);
     padding:6px max(4px, (env(safe-area-inset-right) / var(--page-scale, 1))) calc(env(safe-area-inset-bottom) / var(--page-scale, 1)) max(4px, (env(safe-area-inset-left) / var(--page-scale, 1)));
-    background:color-mix(in srgb, var(--surface, #fff) 88%, transparent);
-    -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+    background:var(--surface, #fff);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
     border-top:1px solid var(--line,#e2e8f0);align-items:stretch
   }
   .studio-dock a,.studio-dock button{
