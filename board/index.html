@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/recipes/styles.css?v=20">
-<link rel="stylesheet" href="board.css?v=4">
+<link rel="stylesheet" href="board.css?v=6">
 <link rel="stylesheet" href="/retro.css?v=8">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=38">
@@ -56,7 +56,7 @@
  <div id="stage" class="board-stage"><canvas id="pad" aria-label="Drawing board"></canvas></div>
  <p id="status" class="board-status" role="status">Loading…</p>
  <div id="colorPop" class="paint-pop" hidden>
-  <div id="colors" class="paint-colors" role="listbox" aria-label="Colors"></div>
+  <div id="colors" class="paint-colors" role="group" aria-label="Colors"></div>
   <label class="custom-color">Custom<input id="customColor" type="color" value="#1c1917" aria-label="Custom color"></label>
   <div class="shape-row" role="group" aria-label="Shapes">
    <button type="button" class="dock-btn" id="toolLine">Line</button>
@@ -79,9 +79,9 @@
   <button type="button" id="undo" class="dock-btn" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05 1.04-6.85 2.73L3 8v8h8l-2.8-2.8A6.5 6.5 0 1 1 12.5 19H11v2h1.5a8.5 8.5 0 0 0 0-17z"/></svg><span>Undo</span></button>
   <button type="button" id="redo" class="dock-btn" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.4 10.6A8.5 8.5 0 0 0 6.5 8H8v2H3V4h2v2.35A10.5 10.5 0 0 1 21.5 18 10.4 10.4 0 0 1 12 21.5h-1.5v-2H12a8.5 8.5 0 0 0 6.4-8.9z"/></svg><span>Redo</span></button>
   <label class="size-control">Size<input id="sizeRange" type="range" min="2" max="40" value="8" aria-label="Brush size"><i id="sizeDot"></i></label>
-  <button type="button" id="colorBtn" class="dock-btn" aria-expanded="false" aria-label="Color"><i id="colorChip"></i><span>Color</span></button>
+  <button type="button" id="colorBtn" class="dock-btn" aria-expanded="false" aria-controls="colorPop" aria-label="Color"><i id="colorChip"></i><span>Color</span></button>
   <button type="button" id="zoomFit" class="dock-btn" aria-label="Fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 4v-4h2v6h-6v-2h4z"/></svg><span>Fit</span></button>
-  <button type="button" id="moreBtn" class="dock-btn" aria-expanded="false" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span>More</span></button>
+  <button type="button" id="moreBtn" class="dock-btn" aria-expanded="false" aria-controls="moreMenu" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span>More</span></button>
  </div>
 </main>
 <script src="vendor/firebase/firebase-app-compat.js"></script>
@@ -90,7 +90,7 @@
 <script src="config.js"></script>
 <script src="vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="../appcheck.js?v=2"></script>
-<script src="board.js"></script>
+<script src="board.js?v=2"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=11"></script>
