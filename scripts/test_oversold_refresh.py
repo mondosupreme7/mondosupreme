@@ -409,6 +409,18 @@ class Sma200HistoryTest(unittest.TestCase):
         self.assertNotIn("200-day", row["chips"]["setup"])
         self.assertNotIn("Below the 200-day", row["why"])
 
+    def test_median_dollar_volume_is_recorded_beside_the_mean(self):
+        bars = ohlc_bars(220)
+        row = screener.analyze("LONG", bars, "Long Co", "NMS")
+        self.assertIn("avgDollarVolume", row)
+        self.assertIn("medianDollarVolume20", row)
+        window = bars[-20:]
+        dollars = sorted(bar["close"] * bar["volume"] for bar in window)
+        expected = (dollars[9] + dollars[10]) / 2.0
+        self.assertEqual(row["medianDollarVolume20"], round(expected))
+        # The swing liquidity gate still reads the existing mean field.
+        self.assertGreater(row["avgDollarVolume"], 0)
+
     def test_why_200_day_percent_equals_vs_sma200(self):
         bars = ohlc_bars(220, start=80.0, step=-0.15)
         row = screener.analyze("DOWN", bars, "Down Co", "NMS")

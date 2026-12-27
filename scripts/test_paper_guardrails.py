@@ -365,6 +365,7 @@ class GuardrailTests(unittest.TestCase):
             "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
             "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
             "guardRet21": 0.01, "guardRet63": 0.02, "guardRsi": 40.0,
+            "medianDollarVolume20": 25_000_000,
         }
         book = {"balances": {"equity": 1000.0, "cashAvailable": 1000.0}, "rules": {}, "openPositions": [], "workingOrders": []}
         market = {"symbol": "SPY", "vsSma200": 2.0, "ret21": with_partial["ret21"], "ret63": with_partial["ret63"]}
@@ -388,6 +389,7 @@ class GuardrailTests(unittest.TestCase):
             "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
             "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
             "guardRet21": 0.05, "guardRet63": 0.08, "guardRsi": 40.0,
+            "medianDollarVolume20": 25_000_000,
         }
         spy = daily_bars(start_price=400.0, days=80, drift=0.2)
         book = {
@@ -500,6 +502,7 @@ class GuardrailTests(unittest.TestCase):
             "planStyle": "limit", "swingEligible": True, "guardAtr": 1.0, "guardSma20": 49.0,
             "guardSma10w": 48.0, "guardLast": 50.0, "guardWeeklyLast": 50.0,
             "guardRet21": 0.05, "guardRet63": 0.08, "guardRsi": 40.0,
+            "medianDollarVolume20": 25_000_000,
         }
 
     def _cap_book(self, positions, orders):

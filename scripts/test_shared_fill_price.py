@@ -64,6 +64,7 @@ def ledger_book(first="2026-11-11", marked="2026-11-10"):
         "account": {"startingCash": 1000, "openedOn": "2026-11-09", "goalEquity": 1000000},
         "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
         "balances": {"cash": 1000},
+        "sp500Symbols": [chr(65 + i // 26) + chr(65 + i % 26) for i in range(400)] + ["ZD"],
         "workingOrders": [{
             "id": "paper-test-ZD",
             "status": "working",

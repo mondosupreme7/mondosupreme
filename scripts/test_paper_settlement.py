@@ -24,6 +24,8 @@ os.environ.setdefault(
     str(Path(tempfile.gettempdir()) / "mondo-paper-settlement-buys.json"),
 )
 
+os.environ.setdefault("SP500_CACHE_PATH", str(Path(tempfile.gettempdir()) / "mondo-sp500-cache-absent.json"))
+
 import paper_settlement as settle
 
 EASTERN = ZoneInfo("America/New_York")
@@ -1123,11 +1125,22 @@ class PaperSettlementTest(unittest.TestCase):
 # $0.56. Gross P&L $183.20, costs $1.03, net $182.17. The gates, the fill rule,
 # the exit rule and the share count are the same as with no costs.
 # 
+def complete_sp500_list(*extra):
+    """A complete membership list so a fixture name can stay on the large-cap path."""
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    names = [letters[i // 26] + letters[i % 26] for i in range(400)]
+    for symbol in extra:
+        if symbol not in names:
+            names.append(symbol)
+    return names
+
+
 def cost_book(shares=20, first="2026-12-14", cash=1000):
     return {
         "account": {"startingCash": 1000, "openedOn": "2026-12-09", "goalEquity": 1000000},
         "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
         "balances": {"cash": cash},
+        "sp500Symbols": complete_sp500_list("XYZ"),
         "workingOrders": [{
             "id": "paper-test-XYZ", "status": "working", "side": "buy", "symbol": "XYZ", "name": "XYZ Corp",
             "orderType": "limit", "limitPrice": 46.65, "stop": 42.75, "target": 55.81, "shares": shares,
@@ -1690,6 +1703,7 @@ class SettlementReplayTest(unittest.TestCase):
 
     def test_unfundable_limit_touch_does_not_block_later_stop(self):
         book = PaperSettlementTest().filled()
+        book["sp500Symbols"] = complete_sp500_list("ZD", "ABC")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         book["balances"]["cash"] = 10
@@ -1722,6 +1736,7 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
 
     def unfundable_book(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         book["balances"]["cash"] = 10
@@ -1729,6 +1744,7 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
 
     def fundable_book(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         return book
@@ -1864,6 +1880,7 @@ class PreCostCashCheckTest(unittest.TestCase):
 
     def test_after_cost_start_unfundable_and_fundable_behavior_is_unchanged(self):
         poor = load_book()
+        poor["sp500Symbols"] = complete_sp500_list("ZD")
         poor["rules"]["costEffectiveFrom"] = "2026-11-01"
         poor["rules"]["slippagePerSidePct"] = 0.05
         poor["balances"]["cash"] = 10
@@ -1878,6 +1895,7 @@ class PreCostCashCheckTest(unittest.TestCase):
         self.assertEqual(held["openPositions"], [])
 
         rich = load_book()
+        rich["sp500Symbols"] = complete_sp500_list("ZD")
         rich["rules"]["costEffectiveFrom"] = "2026-11-01"
         rich["rules"]["slippagePerSidePct"] = 0.05
         filled, applied = settle.settle_book(
@@ -2036,6 +2054,7 @@ class NegativeCashRecoveryTest(unittest.TestCase):
 
     def test_positive_ledger_fill_that_would_go_negative_is_still_refused(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-12-14"
         book["balances"]["cash"] = 10
         original_fit = settle.fit_shares_to_cash
@@ -2124,6 +2143,7 @@ class AppendOnlyOrderRecordTest(unittest.TestCase):
 
     def test_negative_cash_guard_and_expiry_behavior_are_unchanged(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-12-14"
         book["balances"]["cash"] = 10
         held, applied = settle.settle_book(
@@ -2191,6 +2211,208 @@ class SettledRecordPruneTest(unittest.TestCase):
         settle.prune_settled_record_sessions(book, date(2026, 11, 20))
         self.assertEqual(book["settledRecordSessions"]["position:p1"], ["2026-10-02"])
         self.assertFalse(settle.already_marked(book, date(2026, 10, 2)))
+
+
+def _history_bars(fill_day, sessions=25, close=46.65, volume=2_000_000):
+    """Split-adjusted daily bars ending the session before fill_day, plus the fill day."""
+    day = date.fromisoformat(fill_day)
+    bars = {}
+    probe = day
+    built = []
+    while len(built) < sessions:
+        probe -= timedelta(days=1)
+        if probe.weekday() >= 5:
+            continue
+        built.append(probe)
+    for session in reversed(built):
+        bars[session.isoformat()] = {
+            "open": close, "high": close + 0.4, "low": close - 0.4, "close": close, "volume": volume,
+        }
+    bars[fill_day] = bar(48.20, 49, 46.10, 47.55)
+    bars[fill_day]["volume"] = volume
+    return bars
+
+
+class SmallCapCostAndNextOpenTest(unittest.TestCase):
+    def test_adv_cap_is_optional_and_binds_only_when_asked(self):
+        plain = settle.size_paper_order(10000, 10000, 20, 10, strength=0)
+        self.assertEqual(plain["shares"], 5)
+        self.assertFalse(plain["cappedByAdv"])
+        large = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=None)
+        self.assertEqual(large["shares"], 5)
+        tight = settle.size_paper_order(
+            10000, 10000, 20, 10, strength=0, adv_dollar=4_000, require_adv=True,
+        )
+        # 1% of $4,000 / $20 = 2 shares.
+        self.assertEqual(tight["shares"], 2)
+        self.assertTrue(tight["cappedByAdv"])
+        thousand = settle.size_paper_order(
+            1000, 1000, 20, 19, strength=0, adv_dollar=20_000_000, require_adv=True,
+        )
+        self.assertFalse(thousand["cappedByAdv"])
+        self.assertLessEqual(thousand["notional"], 1000)
+
+    def test_missing_adv_blocks_a_non_sp_order(self):
+        for bad in (None, 0, float("nan")):
+            blocked = settle.size_paper_order(
+                10000, 10000, 20, 10, strength=0, adv_dollar=bad, require_adv=True,
+            )
+            self.assertEqual(blocked["shares"], 0)
+            self.assertTrue(blocked["blockedByAdv"])
+        large = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=None)
+        self.assertEqual(large["shares"], 5)
+        self.assertFalse(large["blockedByAdv"])
+
+    def test_next_open_buy_fills_at_the_open(self):
+        book = cost_book()
+        order = book["workingOrders"][0]
+        order["orderType"] = "next-open"
+        order.pop("limitPrice", None)
+        order["reservedCash"] = 964
+        filled, applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-12-14"])
+        self.assertEqual(filled["workingOrders"][-1]["status"], "filled")
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 48.20)
+        self.assertEqual(filled["workingOrders"][-1]["fillPrice"], 48.20)
+        fill_event = next(event for event in filled["events"] if event.get("type") == "fill")
+        self.assertIn("Filled next-open buy", fill_event["detail"])
+        self.assertIn("session open", fill_event["detail"])
+
+    def test_buy_limit_fill_text_stays_the_same(self):
+        book = run_cost_sessions(cost_book(), [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
+        fill_event = next(event for event in book["events"] if event.get("type") == "fill")
+        self.assertIn("Filled buy limit", fill_event["detail"])
+        self.assertIn("the fill is the lesser of the open and the limit", fill_event["detail"])
+        self.assertEqual(book["openPositions"][0]["entryPrice"], 46.65)
+        self.assertEqual(book["openPositions"][0]["entryCostUsd"], 0.47)
+
+    def test_non_sp_fill_records_cost_side_and_h_without_stress_in_equity(self):
+        book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        book["workingOrders"][0]["sp500"] = False
+        history = _history_bars("2026-12-14")
+        filled, _applied = settle.settle_book(
+            book, {"XYZ": history}, at("2026-12-14T16:30:00-05:00"),
+        )
+        position = filled["openPositions"][0]
+        self.assertEqual(position["costPath"], "small-cap")
+        self.assertIsNotNone(position["h"])
+        self.assertGreaterEqual(position["cost_side"], 0.001)
+        self.assertAlmostEqual(position["stressCostSideA"], 1.5 * position["cost_side"])
+        self.assertAlmostEqual(position["stressCostSideB"], 2.0 * position["cost_side"])
+        base_cost = position["entryCostUsd"]
+        notional = 20 * 46.65
+        self.assertEqual(filled["balances"]["cash"], round(1000 - notional - base_cost, 2))
+        self.assertEqual(
+            filled["balances"]["equity"],
+            round(1000 - base_cost + (47.55 - 46.65) * 20, 2),
+        )
+        self.assertGreater(position["stressCostUsdA"], base_cost)
+
+    def test_confirmed_member_keeps_the_large_cap_rate_even_if_flagged_false(self):
+        book = cost_book()
+        book["workingOrders"][0]["sp500"] = False
+        filled, _applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(filled["openPositions"][0]["costPerSidePct"], 0.05)
+        self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.47)
+        self.assertEqual(filled["openPositions"][0]["costPath"], "large-cap")
+
+    def test_short_history_holds_the_small_cap_fill(self):
+        book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        held, applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-12-14"])
+        self.assertEqual(held["openPositions"], [])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        self.assertEqual(held["balances"]["cash"], 1000)
+
+    def test_stop_fills_when_volume_is_missing_and_price_later_recovers(self):
+        book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        history = _history_bars("2026-12-14")
+        filled, _applied = settle.settle_book(
+            book, {"XYZ": history}, at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(filled["openPositions"][0]["costPath"], "small-cap")
+        stop_day = "2026-12-15"
+        recover_day = "2026-12-16"
+        bars = {"XYZ": dict(history)}
+        bars["XYZ"][stop_day] = bar(46.00, 46.50, 42.00, 43.00)
+        bars["XYZ"][recover_day] = bar(48.00, 50.00, 47.50, 49.00)
+        for day_key, quote in list(bars["XYZ"].items()):
+            if day_key < stop_day:
+                stripped = dict(quote)
+                stripped.pop("volume", None)
+                bars["XYZ"][day_key] = stripped
+        stopped, applied = settle.settle_book(filled, bars, at("2026-12-16T16:30:00-05:00"))
+        self.assertEqual(applied, [stop_day, recover_day])
+        self.assertEqual(stopped["openPositions"], [])
+        trade = stopped["closedTrades"][0]
+        self.assertEqual(trade["exitReason"], "stop")
+        self.assertEqual(trade["exitPrice"], 42.75)
+        self.assertTrue(str(trade.get("exitAt") or "").startswith(stop_day))
+        exit_event = next(event for event in stopped["events"] if event.get("type") == "exit")
+        self.assertTrue(exit_event.get("costEstimated"))
+        self.assertTrue(exit_event.get("costEstimateReason"))
+
+    def test_aapl_buy_limit_replay_stays_on_the_large_cap_path(self):
+        book = cost_book()
+        book["workingOrders"][0]["symbol"] = "AAPL"
+        book["workingOrders"][0]["name"] = "Apple"
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        filled, _applied = settle.settle_book(
+            book,
+            {"AAPL": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
+        self.assertEqual(filled["openPositions"][0]["costPath"], "large-cap")
+        self.assertEqual(filled["openPositions"][0]["costPerSidePct"], 0.05)
+        self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.47)
+
+    def test_unknown_membership_holds_the_entry_and_does_not_use_small_cap_cost(self):
+        book = cost_book()
+        book.pop("sp500Symbols", None)
+        cache = Path(tempfile.gettempdir()) / "mondo-sp500-cache-empty.json"
+        if cache.exists():
+            cache.unlink()
+        previous = os.environ.get("SP500_CACHE_PATH")
+        os.environ["SP500_CACHE_PATH"] = str(cache)
+        settle.spread_cost.reset_sp500_cache()
+        held, _applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(held["openPositions"], [])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        settle.spread_cost.reset_sp500_cache()
+        if previous is None:
+            os.environ.pop("SP500_CACHE_PATH", None)
+        else:
+            os.environ["SP500_CACHE_PATH"] = previous
+
+    def test_other_order_types_still_fail(self):
+        book = cost_book()
+        book["workingOrders"][0]["orderType"] = "stop"
+        with self.assertRaisesRegex(settle.SettlementError, "only working buy limits are settled"):
+            settle.settle_book(
+                book,
+                {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+                at("2026-12-14T16:30:00-05:00"),
+            )
 
 
 if __name__ == "__main__":
