@@ -296,9 +296,10 @@ class Sp500CacheTest(unittest.TestCase):
 
         os.replace = tracking_replace
         try:
-            self.assertTrue(cost.write_sp500_disk_cache(members))
+            self.assertTrue(cost.write_sp500_disk_cache(_complete_members("ZZZZ")))
         finally:
             os.replace = real_replace
+        original = self.cache.read_text(encoding="utf-8")
         self.assertEqual(seen["src"], tmp)
         self.assertEqual(seen["dst"], self.cache)
         self.assertTrue(seen["tmp_exists"])
@@ -310,12 +311,117 @@ class Sp500CacheTest(unittest.TestCase):
         os.replace = failing_replace
         try:
             with self.assertRaises(OSError):
-                cost.write_sp500_disk_cache(_complete_members("ZZZZ"))
+                cost.write_sp500_disk_cache(_complete_members("ZZYY"))
         finally:
             os.replace = real_replace
         self.assertEqual(self.cache.read_text(encoding="utf-8"), original)
         if tmp.exists():
             tmp.unlink()
+
+    def test_two_consecutive_loads_of_the_same_list_leave_the_file_byte_identical(self):
+        members = sorted(_complete_members())
+        html = _wikipedia_html(members)
+        first = cost.load_sp500_symbols(html=html)
+        self.assertEqual(first, set(members))
+        original = self.cache.read_bytes()
+        saved = json.loads(original.decode("utf-8"))
+        self.assertTrue(str(saved.get("lastVerifiedAt") or "").endswith("Z"))
+        cost.reset_sp500_cache()
+        second = cost.load_sp500_symbols(html=html)
+        self.assertEqual(second, set(members))
+        self.assertEqual(self.cache.read_bytes(), original)
+
+    def test_last_verified_at_keeps_a_stale_fetched_at_fresh(self):
+        stale = datetime.now(timezone.utc) - timedelta(days=cost.SP500_CACHE_MAX_AGE_DAYS, seconds=1)
+        payload = {
+            "fetchedAt": _utc_stamp(stale),
+            "lastVerifiedAt": _utc_stamp(),
+            "source": "wikipedia",
+            "symbols": sorted(_complete_members()),
+        }
+        self.cache.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        cached = cost.read_sp500_disk_cache()
+        self.assertEqual(cached, _complete_members())
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}), "member")
+
+    def test_last_verified_at_rewrites_at_most_once_per_utc_day(self):
+        members = sorted(_complete_members())
+        html = _wikipedia_html(members)
+        cost.load_sp500_symbols(html=html)
+        yesterday = datetime.now(timezone.utc) - timedelta(days=1)
+        payload = json.loads(self.cache.read_text(encoding="utf-8"))
+        payload["lastVerifiedAt"] = _utc_stamp(yesterday)
+        self.cache.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        cost.reset_sp500_cache()
+        cost.load_sp500_symbols(html=html)
+        updated = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertEqual(updated["fetchedAt"], payload["fetchedAt"])
+        self.assertNotEqual(updated["lastVerifiedAt"], payload["lastVerifiedAt"])
+        again = self.cache.read_bytes()
+        cost.reset_sp500_cache()
+        cost.load_sp500_symbols(html=html)
+        self.assertEqual(self.cache.read_bytes(), again)
+
+    def test_first_list_must_pass_the_sanity_check(self):
+        self.assertFalse(self.cache.exists())
+        short = sorted(_complete_members())[:400]
+        self.assertIsNone(cost.load_sp500_symbols(html=_wikipedia_html(short)))
+        self.assertFalse(self.cache.exists())
+        members = _complete_members()
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(sorted(members)))
+        self.assertEqual(loaded, members)
+        self.assertTrue(self.cache.exists())
+
+    def _shifted_members(self, base, adds, removes):
+        extra = ["ZZ" + letter for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"][:adds]
+        removed = sorted(symbol for symbol in base if symbol not in cost.SP500_REQUIRED_MEMBERS)[:removes]
+        return (set(base) - set(removed)) | set(extra)
+
+    def test_membership_diff_of_nineteen_is_accepted(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        nxt = self._shifted_members(base, adds=10, removes=9)
+        self.assertEqual(cost.membership_diff(base, nxt), 19)
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(sorted(nxt)))
+        self.assertEqual(loaded, nxt)
+
+    def test_membership_diff_of_exactly_twenty_is_held_on_the_first_fetch(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        nxt = self._shifted_members(base, adds=10, removes=10)
+        self.assertEqual(cost.membership_diff(base, nxt), 20)
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(sorted(nxt)))
+        self.assertEqual(loaded, base)
+        saved = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertEqual(set(saved["symbols"]), base)
+        self.assertEqual(set(saved["pendingSymbols"]), nxt)
+
+    def test_repeated_large_diff_is_accepted_on_the_second_fetch(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        nxt = self._shifted_members(base, adds=11, removes=10)
+        self.assertGreaterEqual(cost.membership_diff(base, nxt), cost.MAX_MEMBERSHIP_DIFF)
+        html = _wikipedia_html(sorted(nxt))
+        first = cost.load_sp500_symbols(html=html)
+        self.assertEqual(first, base)
+        cost.reset_sp500_cache()
+        second = cost.load_sp500_symbols(html=html)
+        self.assertEqual(second, nxt)
+        saved = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertEqual(set(saved["symbols"]), nxt)
+        self.assertNotIn("pendingSymbols", saved)
+
+    def test_second_source_confirms_a_large_diff(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        nxt = self._shifted_members(base, adds=11, removes=10)
+        loaded = cost.load_sp500_symbols(
+            html=_wikipedia_html(sorted(nxt)),
+            confirm_symbols=nxt,
+        )
+        self.assertEqual(loaded, nxt)
+        saved = set(json.loads(self.cache.read_text(encoding="utf-8"))["symbols"])
+        self.assertEqual(saved, nxt)
 
     def test_book_list_is_ignored_even_when_complete(self):
         book = {"sp500Symbols": sorted(_complete_members("AAPL"))}
