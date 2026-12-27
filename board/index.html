@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/recipes/styles.css?v=20">
-<link rel="stylesheet" href="board.css?v=6">
+<link rel="stylesheet" href="board.css?v=7">
 <link rel="stylesheet" href="/retro.css?v=9">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=39">
@@ -54,7 +54,7 @@
 <main class="paint-app">
  <h1 class="visually-hidden">Paint</h1>
  <div id="stage" class="board-stage"><canvas id="pad" aria-label="Drawing board"></canvas></div>
- <p id="status" class="board-status" role="status">Loading…</p>
+ <p id="status" class="board-status" role="status" aria-live="polite" aria-atomic="true">Loading…</p>
  <div id="colorPop" class="paint-pop" hidden>
   <div id="colors" class="paint-colors" role="group" aria-label="Colors"></div>
   <label class="custom-color">Custom<input id="customColor" type="color" value="#1c1917" aria-label="Custom color"></label>
@@ -90,7 +90,7 @@
 <script src="config.js"></script>
 <script src="vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="../appcheck.js?v=2"></script>
-<script src="board.js?v=2"></script>
+<script src="board.js?v=3"></script>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
 <script src="/members.js?v=11"></script>

@@ -79,9 +79,35 @@ function configured() {
 }
 function setStatus(text) {
   const el = $('#status');
-  if (el) el.textContent = text;
+  if (!el) return;
+  el.style.pointerEvents = 'none';
+  el.textContent = text;
 }
 function toastStatus(text) { setStatus(text); }
+const loggedOnce = {};
+function logOnce(key, err) {
+  if (loggedOnce[key]) return;
+  loggedOnce[key] = true;
+  const detail = err && (err.code || err.message) ? (err.code || err.message) : err;
+  console.warn('Paint ' + key + (detail ? ': ' + detail : ''));
+}
+function boardStatusText(state) {
+  const s = state || {};
+  if (s.configured === false) return 'On this device only.';
+  if (s.boardFailed) return 'Could not load the shared board.';
+  if (!s.connected) {
+    if (s.everConnected) return 'Reconnecting';
+    if (s.started) return 'Connecting…';
+    return 'Offline';
+  }
+  if (!s.boardReady) return 'Connecting…';
+  if (s.presenceDenied) return 'Live, viewers hidden';
+  if (typeof s.onlineCount === 'number') {
+    const n = s.onlineCount;
+    return 'Live · ' + (n === 1 ? '1 person online' : n + ' people online');
+  }
+  return 'Live';
+}
 function memberSignedIn() {
   return !!(window.MONDO_MEMBER && window.MONDO_MEMBER.isMember && window.MONDO_MEMBER.isMember());
 }
@@ -490,33 +516,53 @@ function listenStrokes() {
     remote.set(snap.key, stroke);
     draw();
   };
-  strokeQuery.on('child_added', add, () => toastStatus('Could not load the shared board.'));
-  strokeQuery.on('child_removed', snap => { remote.delete(snap.key); pending.delete(snap.key); draw(); });
+  const onStrokeError = err => onBoardDataError(err);
+  strokeQuery.on('child_added', add, onStrokeError);
+  strokeQuery.on('child_removed', snap => { remote.delete(snap.key); pending.delete(snap.key); draw(); }, onStrokeError);
+  strokeQuery.once('value').then(() => {
+    strokesReady = true;
+    markBoardReady();
+  }).catch(onStrokeError);
 }
 function onlineCount(snap) {
   const now = Date.now();
   let n = 0;
   snap.forEach(ch => { if (now - Number(ch.child('t').val() || 0) < 180000) n += 1; });
-  const label = n === 1 ? '1 person online' : n + ' people online';
-  setStatus('Live · ' + label);
+  linkState.presenceDenied = false;
+  linkState.onlineCount = n;
+  renderLinkStatus();
+}
+function currentUid() {
+  const user = firebase.auth && firebase.auth().currentUser;
+  return user && user.uid ? user.uid : '';
 }
 async function setPresence(uid) {
-  if (presenceRef) {
+  if (heart) { clearInterval(heart); heart = null; }
+  if (!uid || currentUid() !== uid) return;
+  if (presenceRef && presenceRef.key !== uid) {
     const old = presenceRef;
     presenceRef = null;
-    try { await old.remove(); } catch { /* already gone */ }
+    if (old.key === currentUid()) {
+      try { await old.onDisconnect().cancel(); } catch (err) { logOnce('presence write', err); }
+      try { await old.remove(); } catch (err) { logOnce('presence write', err); }
+    }
   }
-  if (heart) { clearInterval(heart); heart = null; }
-  presenceRef = firebase.database().ref('board/presence/' + uid);
+  if (!presenceRef || presenceRef.key !== uid) {
+    presenceRef = firebase.database().ref('board/presence/' + uid);
+  }
   try {
     await presenceRef.onDisconnect().remove();
+    if (currentUid() !== uid) return;
     await presenceRef.set({ t: firebase.database.ServerValue.TIMESTAMP });
-  } catch { /* presence is optional */ }
+  } catch (err) {
+    logOnce('presence write', err);
+  }
   armHeart();
 }
 function pulsePresence() {
   if (document.hidden || !presenceRef) return;
-  presenceRef.set({ t: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+  if (currentUid() && presenceRef.key !== currentUid()) return;
+  presenceRef.set({ t: firebase.database.ServerValue.TIMESTAMP }).catch(err => logOnce('presence write', err));
 }
 function armHeart() {
   if (heart) { clearInterval(heart); heart = null; }
@@ -525,6 +571,74 @@ function armHeart() {
 }
 let connectTimer = 0;
 let connectGeneration = 0;
+let connectedRef = null;
+let presenceListen = null;
+let metaListen = null;
+let authWatch = null;
+let metaReady = false;
+let strokesReady = false;
+const linkState = {
+  configured: true,
+  started: false,
+  connected: false,
+  everConnected: false,
+  boardReady: false,
+  boardFailed: false,
+  presenceDenied: false,
+  onlineCount: null
+};
+function renderLinkStatus() {
+  if (linkState.boardFailed) {
+    const el = $('#status');
+    if (el && el.querySelector('button')) return;
+    showConnectError('Could not load the shared board.');
+    return;
+  }
+  setStatus(boardStatusText(linkState));
+}
+function markBoardReady() {
+  if (!metaReady || !strokesReady) return;
+  linkState.boardReady = true;
+  linkState.boardFailed = false;
+  if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
+  renderLinkStatus();
+}
+function onBoardDataError(err) {
+  logOnce('board data', err);
+  linkState.boardReady = false;
+  linkState.boardFailed = true;
+  renderLinkStatus();
+}
+function onPresenceListenError(err) {
+  logOnce('presence listen', err);
+  linkState.presenceDenied = true;
+  linkState.onlineCount = null;
+  renderLinkStatus();
+}
+function offLinkListeners() {
+  if (connectedRef) { connectedRef.off(); connectedRef = null; }
+  if (presenceListen) { presenceListen.off(); presenceListen = null; }
+  if (metaListen) { metaListen.off(); metaListen = null; }
+  if (strokeQuery) { strokeQuery.off(); strokeQuery = null; }
+  if (typeof authWatch === 'function') { authWatch(); authWatch = null; }
+}
+function watchConnected() {
+  if (connectedRef) { connectedRef.off(); connectedRef = null; }
+  connectedRef = firebase.database().ref('.info/connected');
+  connectedRef.on('value', snap => {
+    const up = snap.val() === true;
+    linkState.connected = up;
+    if (up) {
+      linkState.everConnected = true;
+      if (myUid && myUid !== 'local') setPresence(myUid);
+    }
+    renderLinkStatus();
+  }, err => {
+    logOnce('connected', err);
+    linkState.connected = false;
+    renderLinkStatus();
+  });
+}
 function showConnectError(message) {
   const el = $('#status');
   if (!el) return;
@@ -535,8 +649,6 @@ function showConnectError(message) {
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.textContent = 'Retry';
-  retry.style.minHeight = '44px';
-  retry.style.minWidth = '44px';
   retry.addEventListener('click', () => {
     el.style.pointerEvents = 'none';
     connect();
@@ -548,9 +660,18 @@ function connect() {
   const config = window.MONDO_BOARD_CONFIG;
   const generation = ++connectGeneration;
   if (connectTimer) clearTimeout(connectTimer);
+  offLinkListeners();
+  metaReady = false;
+  strokesReady = false;
+  linkState.configured = true;
+  linkState.started = true;
+  linkState.connected = false;
+  linkState.boardReady = false;
+  linkState.boardFailed = false;
+  linkState.presenceDenied = false;
+  linkState.onlineCount = null;
   setStatus('Connecting…');
   const status = $('#status');
-  if (status) status.style.pointerEvents = 'none';
   connectTimer = setTimeout(() => {
     if (generation !== connectGeneration) return;
     if (status && /Connecting/.test(status.textContent)) showConnectError('Could not reach the shared board.');
@@ -559,27 +680,36 @@ function connect() {
     if (typeof firebase === 'undefined') throw new Error('missing');
     if (!firebase.apps.length) firebase.initializeApp(config);
   } catch (err) { showConnectError('Paint is on this device only.'); return; }
+  watchConnected();
   const settle = async user => {
     if (generation !== connectGeneration) return;
     if (!user) {
       try { await firebase.auth().signInAnonymously(); }
-      catch { showConnectError('Guest sign-in failed. You can still draw on this device.'); }
+      catch (err) {
+        logOnce('guest sign-in', err);
+        showConnectError('Guest sign-in failed. You can still draw on this device.');
+      }
       return;
     }
     myUid = user.uid;
     live = true;
     refreshChrome();
-    try { await setPresence(user.uid); } catch { /* presence is optional */ }
-    firebase.database().ref('board/presence').on('value', snap => {
-      if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
-      onlineCount(snap);
-    }, () => showConnectError('The shared board did not load.'));
-    firebase.database().ref('board/meta/clearedAt').on('value', snap => {
-      clearedAt = Number(snap.val() || 0);
-      listenStrokes();
-    }, () => showConnectError('The shared board did not load.'));
+    try { await setPresence(user.uid); } catch (err) { logOnce('presence write', err); }
+    if (generation !== connectGeneration) return;
+    if (!presenceListen) {
+      presenceListen = firebase.database().ref('board/presence');
+      presenceListen.on('value', snap => { onlineCount(snap); }, onPresenceListenError);
+    }
+    if (!metaListen) {
+      metaListen = firebase.database().ref('board/meta/clearedAt');
+      metaListen.on('value', snap => {
+        clearedAt = Number(snap.val() || 0);
+        metaReady = true;
+        listenStrokes();
+      }, onBoardDataError);
+    }
   };
-  firebase.auth().onAuthStateChanged(user => { settle(user); });
+  authWatch = firebase.auth().onAuthStateChanged(user => { settle(user); });
 }
 async function clearMine() {
   const local = strokes.slice();
@@ -787,6 +917,6 @@ function init() {
 }
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { encodePoints, decodePoints, POINT_RE, midnight, COLORS };
+  module.exports = { encodePoints, decodePoints, POINT_RE, midnight, COLORS, boardStatusText };
 }
 })();
