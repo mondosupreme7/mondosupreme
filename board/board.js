@@ -638,22 +638,61 @@ function downloadPng() {
   link.remove();
   setStatus('Downloaded the board as a PNG.');
 }
-function closePops() {
+function firstFocusable(root) {
+  if (!root) return null;
+  return root.querySelector('button:not([hidden]):not([disabled]), a[href]:not([hidden]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+}
+function syncPopButtons() {
   const colorPop = $('#colorPop');
   const more = $('#moreMenu');
   const colorBtn = $('#colorBtn');
   const moreBtn = $('#moreBtn');
+  if (colorBtn) {
+    colorBtn.setAttribute('aria-controls', 'colorPop');
+    colorBtn.setAttribute('aria-expanded', colorPop && !colorPop.hidden ? 'true' : 'false');
+  }
+  if (moreBtn) {
+    moreBtn.setAttribute('aria-controls', 'moreMenu');
+    moreBtn.setAttribute('aria-expanded', more && !more.hidden ? 'true' : 'false');
+  }
+}
+function closePops() {
+  const colorPop = $('#colorPop');
+  const more = $('#moreMenu');
   if (colorPop) colorPop.hidden = true;
   if (more) more.hidden = true;
-  if (colorBtn) colorBtn.setAttribute('aria-expanded', 'false');
-  if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+  syncPopButtons();
+}
+function openPop(id, btn) {
+  const pop = $(id);
+  if (!pop || !btn) return;
+  closePops();
+  pop.hidden = false;
+  syncPopButtons();
+  const target = firstFocusable(pop);
+  if (target) target.focus();
 }
 function togglePop(id, btn) {
   const pop = $(id);
-  const open = pop.hidden;
+  if (!pop || !btn) return;
+  if (pop.hidden) openPop(id, btn);
+  else {
+    closePops();
+    btn.focus();
+  }
+}
+function closeOpenPopOnEscape(e) {
+  if (e.key !== 'Escape') return false;
+  const colorPop = $('#colorPop');
+  const more = $('#moreMenu');
+  const opener = colorPop && !colorPop.hidden ? $('#colorBtn')
+    : more && !more.hidden ? $('#moreBtn')
+    : null;
+  if (!opener) return false;
+  e.preventDefault();
   closePops();
-  pop.hidden = !open;
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  opener.focus();
+  return true;
 }
 
 function init() {
@@ -705,6 +744,7 @@ function init() {
   document.addEventListener('mondo-owner', () => refreshChrome());
   document.addEventListener('mondo-member', () => refreshChrome());
   window.addEventListener('keydown', e => {
+    if (closeOpenPopOnEscape(e)) return;
     const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
     if (typing) return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
@@ -730,6 +770,7 @@ function init() {
   if (configured()) connect();
   else setStatus('On this device only.');
   refreshChrome();
+  syncPopButtons();
   var dock = document.querySelector('.paint-dock');
   if (dock && 'IntersectionObserver' in window) {
     var sentinel = document.createElement('span');

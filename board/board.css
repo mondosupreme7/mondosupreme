@@ -80,10 +80,11 @@ body.board-page main.paint-app{
 .paint-pop[hidden]{display:none !important}
 .paint-colors{display:flex;flex-wrap:wrap;gap:8px}
 .swatch{
+  position:relative;
   width:44px;height:44px;padding:0;border-radius:12px;border:1px solid #e2e8f0;
   background:transparent;display:inline-flex;align-items:center;justify-content:center;
 }
-.swatch i{display:block;width:28px;height:28px;border-radius:50%;border:1px solid rgba(15,23,42,.45);background:#1c1917 !important}
+.swatch i{position:relative;display:block;width:28px;height:28px;border-radius:50%;border:1px solid rgba(15,23,42,.45);background:#1c1917 !important}
 .swatch[data-color="#64748b"] i{background:#64748b !important}
 .swatch[data-color="#ffffff"] i{background:#ffffff !important}
 .swatch[data-color="#dc2626"] i{background:#dc2626 !important}
@@ -95,7 +96,27 @@ body.board-page main.paint-app{
 .swatch[data-color="#4f46e5"] i{background:#4f46e5 !important}
 .swatch[data-color="#db2777"] i{background:#db2777 !important}
 .swatch[data-color="#92400e"] i{background:#92400e !important}
-.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px #fff, 0 0 0 4px #2563eb}
+.swatch[aria-pressed="true"]{
+  border:2px solid var(--ink, #0f172a) !important;
+  box-shadow:inset 0 0 0 2px var(--paper, #fff) !important;
+}
+html[data-theme] .swatch[aria-pressed="true"]{
+  border:2px solid var(--ink, #0f172a) !important;
+  box-shadow:inset 0 0 0 2px var(--paper, #fff) !important;
+}
+.swatch[aria-pressed="true"] i::after{
+  content:"";
+  position:absolute;left:50%;top:46%;
+  width:7px;height:12px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;
+  transform:translate(-50%,-58%) rotate(45deg);
+  filter:drop-shadow(0 0 0.7px #0f172a) drop-shadow(0 0 0.7px #0f172a);
+}
+.swatch[data-color="#ffffff"][aria-pressed="true"] i::after,
+.swatch[data-color="#eab308"][aria-pressed="true"] i::after{
+  border-color:#0f172a;
+  filter:drop-shadow(0 0 0.7px #fff) drop-shadow(0 0 0.7px #fff);
+}
 .custom-color{display:flex;align-items:center;gap:8px;margin:10px 0 0;font:700 13px/1 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif}
 .custom-color input{width:44px;height:44px;padding:0;border:0;background:transparent}
 .shape-row{display:flex;gap:8px;margin-top:10px}
