@@ -3,12 +3,13 @@
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 os.environ.setdefault("SP500_CACHE_PATH", str(Path(tempfile.gettempdir()) / "mondo-spread-sp500-cache-absent.json"))
@@ -97,25 +98,43 @@ class AdvCapTest(unittest.TestCase):
         self.assertIsNone(cost.adv_share_cap(None, 10))
 
 
+def _complete_members(*extra):
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    names = {letters[i // 26] + letters[i % 26] for i in range(490)}
+    names.update({"AAPL", "MSFT", "BRK-B"})
+    names.update(extra)
+    return names
+
+
+def _wikipedia_html(symbols):
+    rows = "".join(
+        f'<tr><td><a href="https://www.nyse.com/quote/XNYS:{symbol}">{symbol}</a></td><td>Name</td></tr>'
+        for symbol in symbols
+    )
+    return f'<table id="constituents"><tr><th>Symbol</th><th>Security</th></tr>{rows}</table>'
+
+
+def _utc_stamp(moment=None):
+    stamp = moment or datetime.now(timezone.utc)
+    return stamp.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _write_cache(path, symbols, fetched_at=None, source="wikipedia"):
+    payload = {
+        "fetchedAt": fetched_at or _utc_stamp(),
+        "source": source,
+        "symbols": sorted(symbols),
+    }
+    Path(path).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
 class Sp500ParseTest(unittest.TestCase):
     def test_wikipedia_constituents_table(self):
-        letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        symbols = [letters[i // 26] + letters[i % 26] for i in range(400)]
-        rows = "".join(
-            f'<tr><td><a href="https://www.nyse.com/quote/XNYS:{symbol}">{symbol}</a></td><td>Name</td></tr>'
-            for symbol in symbols
-        )
-        html = f'<table id="constituents"><tr><th>Symbol</th><th>Security</th></tr>{rows}</table>'
+        symbols = sorted(_complete_members())
+        html = _wikipedia_html(symbols)
         found = cost.parse_sp500_symbols(html)
         self.assertEqual(found, symbols)
         self.assertEqual(cost.load_sp500_symbols(html=html), set(symbols))
-
-
-def _complete_members(*extra):
-    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    names = {letters[i // 26] + letters[i % 26] for i in range(400)}
-    names.update(extra)
-    return names
 
 
 class MembershipFlagTest(unittest.TestCase):
@@ -155,9 +174,12 @@ class MembershipFlagTest(unittest.TestCase):
         self.assertFalse(cost.uses_large_cap_path({"symbol": "AAPL"}, members=partial))
         self.assertFalse(cost.uses_large_cap_path({"symbol": "ZD"}, members=partial))
         complete = _complete_members("AAPL")
-        book = {"sp500Symbols": ["MSFT"]}
+        book = {"sp500Symbols": ["ZD"]}
         self.assertTrue(cost.uses_large_cap_path({"symbol": "AAPL"}, book=book, members=complete))
-        self.assertFalse(cost.uses_large_cap_path({"symbol": "MSFT"}, book=book, members=complete))
+        self.assertFalse(cost.uses_large_cap_path({"symbol": "ZD"}, book=book, members=complete))
+        stuffed = {"sp500Symbols": sorted(_complete_members("ZZZZ"))}
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}, book=stuffed), "unknown")
+        self.assertFalse(cost.uses_large_cap_path({"symbol": "AAPL"}, book=stuffed))
         cost.reset_sp500_cache()
         if previous is None:
             os.environ.pop("SP500_CACHE_PATH", None)
@@ -165,11 +187,8 @@ class MembershipFlagTest(unittest.TestCase):
             os.environ["SP500_CACHE_PATH"] = previous
 
     def test_live_list_cache_fallback_and_no_cache(self):
-        import os
-        import tempfile
         members = sorted(_complete_members("AAPL"))
-        rows = "".join(f"<tr><td>{symbol}</td><td>Name</td></tr>" for symbol in members)
-        html = f'<table id="constituents">{rows}</table>'
+        html = _wikipedia_html(members)
         with tempfile.TemporaryDirectory() as folder:
             cache = Path(folder) / "sp500.json"
             old = os.environ.get("SP500_CACHE_PATH")
@@ -179,6 +198,9 @@ class MembershipFlagTest(unittest.TestCase):
                 live = cost.load_sp500_symbols(html=html)
                 self.assertIn("AAPL", live)
                 self.assertTrue(cache.exists())
+                saved = json.loads(cache.read_text(encoding="utf-8"))
+                self.assertEqual(saved["source"], "wikipedia")
+                self.assertTrue(str(saved["fetchedAt"]).endswith("Z"))
                 cost.reset_sp500_cache()
                 cached = cost.read_sp500_disk_cache()
                 self.assertIn("AAPL", cached)
@@ -193,6 +215,117 @@ class MembershipFlagTest(unittest.TestCase):
                     os.environ.pop("SP500_CACHE_PATH", None)
                 else:
                     os.environ["SP500_CACHE_PATH"] = old
+
+
+class Sp500CacheTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.cache = Path(self.folder.name) / "sp500.json"
+        self.previous = os.environ.get("SP500_CACHE_PATH")
+        os.environ["SP500_CACHE_PATH"] = str(self.cache)
+        cost.reset_sp500_cache()
+
+    def tearDown(self):
+        cost.reset_sp500_cache()
+        if self.previous is None:
+            os.environ.pop("SP500_CACHE_PATH", None)
+        else:
+            os.environ["SP500_CACHE_PATH"] = self.previous
+        self.folder.cleanup()
+
+    def test_fresh_cache_is_accepted(self):
+        members = _complete_members()
+        _write_cache(self.cache, members)
+        cached = cost.read_sp500_disk_cache()
+        self.assertEqual(cached, members)
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}), "member")
+        self.assertEqual(cost.membership_status({"symbol": "ZZZZ"}), "nonmember")
+
+    def test_stale_cache_is_rejected(self):
+        stale = datetime.now(timezone.utc) - timedelta(days=cost.SP500_CACHE_MAX_AGE_DAYS, seconds=1)
+        _write_cache(self.cache, _complete_members(), fetched_at=_utc_stamp(stale))
+        self.assertIsNone(cost.read_sp500_disk_cache())
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}), "unknown")
+
+    def test_malformed_or_short_cache_is_rejected(self):
+        self.cache.write_text("{not json", encoding="utf-8")
+        self.assertIsNone(cost.read_sp500_disk_cache())
+
+        self.cache.write_text(json.dumps(["AAPL", "MSFT"]), encoding="utf-8")
+        self.assertIsNone(cost.read_sp500_disk_cache())
+
+        short = sorted(_complete_members())[:400]
+        _write_cache(self.cache, short)
+        self.assertIsNone(cost.read_sp500_disk_cache())
+
+        missing_known = _complete_members()
+        missing_known.remove("AAPL")
+        _write_cache(self.cache, missing_known)
+        self.assertIsNone(cost.read_sp500_disk_cache())
+
+        payload = {
+            "fetchedAt": _utc_stamp(),
+            "symbols": sorted(_complete_members()),
+        }
+        self.cache.write_text(json.dumps(payload), encoding="utf-8")
+        self.assertIsNone(cost.read_sp500_disk_cache())
+
+        payload = {
+            "source": "wikipedia",
+            "symbols": sorted(_complete_members()),
+        }
+        self.cache.write_text(json.dumps(payload), encoding="utf-8")
+        self.assertIsNone(cost.read_sp500_disk_cache())
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}), "unknown")
+
+    def test_cache_write_is_atomic(self):
+        members = _complete_members()
+        self.assertTrue(cost.write_sp500_disk_cache(members))
+        original = self.cache.read_text(encoding="utf-8")
+        tmp = self.cache.with_name(self.cache.name + ".tmp")
+        self.assertFalse(tmp.exists())
+
+        seen = {}
+        real_replace = os.replace
+
+        def tracking_replace(src, dst):
+            seen["src"] = Path(src)
+            seen["dst"] = Path(dst)
+            seen["tmp_exists"] = Path(src).exists()
+            return real_replace(src, dst)
+
+        os.replace = tracking_replace
+        try:
+            self.assertTrue(cost.write_sp500_disk_cache(members))
+        finally:
+            os.replace = real_replace
+        self.assertEqual(seen["src"], tmp)
+        self.assertEqual(seen["dst"], self.cache)
+        self.assertTrue(seen["tmp_exists"])
+        self.assertFalse(tmp.exists())
+
+        def failing_replace(src, dst):
+            raise OSError("replace failed")
+
+        os.replace = failing_replace
+        try:
+            with self.assertRaises(OSError):
+                cost.write_sp500_disk_cache(_complete_members("ZZZZ"))
+        finally:
+            os.replace = real_replace
+        self.assertEqual(self.cache.read_text(encoding="utf-8"), original)
+        if tmp.exists():
+            tmp.unlink()
+
+    def test_book_list_is_ignored_even_when_complete(self):
+        book = {"sp500Symbols": sorted(_complete_members("AAPL"))}
+        self.assertGreaterEqual(len(book["sp500Symbols"]), 400)
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}, book=book), "unknown")
+        self.assertFalse(cost.uses_large_cap_path({"symbol": "AAPL"}, book=book))
+        _write_cache(self.cache, _complete_members())
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}, book=book), "member")
+        stuffed = {"sp500Symbols": sorted(_complete_members("ZZZZ"))}
+        self.assertEqual(cost.membership_status({"symbol": "ZZZZ"}, book=stuffed), "nonmember")
 
 
 class WindowMinimumTest(unittest.TestCase):

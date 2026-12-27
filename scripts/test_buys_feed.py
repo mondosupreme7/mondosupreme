@@ -14,6 +14,10 @@ from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ.setdefault(
+    "SP500_CACHE_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-buys-feed-sp500.json"),
+)
 
 import buys_feed
 import paper_settlement as settle

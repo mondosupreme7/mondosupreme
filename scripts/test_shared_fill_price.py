@@ -4,11 +4,12 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timezone
 from io import StringIO
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -18,6 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 os.environ.setdefault(
     "BUYS_FEED_PATH",
     str(Path(tempfile.gettempdir()) / "mondo-shared-fill-price-buys.json"),
+)
+os.environ.setdefault(
+    "SP500_CACHE_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-shared-fill-sp500-cache.json"),
 )
 
 import paper_settlement as settle
@@ -59,12 +64,34 @@ def journal_bar(day, quote):
     return bar
 
 
+def _validated_members():
+    names = [chr(65 + i // 26) + chr(65 + i % 26) for i in range(490)]
+    for symbol in ("AAPL", "MSFT", "BRK-B", "ZD"):
+        if symbol not in names:
+            names.append(symbol)
+    return names
+
+
+def _write_membership_cache():
+    payload = {
+        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "wikipedia",
+        "symbols": _validated_members(),
+    }
+    Path(os.environ["SP500_CACHE_PATH"]).write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    settle.spread_cost.reset_sp500_cache()
+
+
+_write_membership_cache()
+
+
 def ledger_book(first="2026-11-11", marked="2026-11-10"):
+    _write_membership_cache()
     return {
         "account": {"startingCash": 1000, "openedOn": "2026-11-09", "goalEquity": 1000000},
         "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
         "balances": {"cash": 1000},
-        "sp500Symbols": [chr(65 + i // 26) + chr(65 + i % 26) for i in range(400)] + ["ZD"],
+        "sp500Symbols": _validated_members(),
         "workingOrders": [{
             "id": "paper-test-ZD",
             "status": "working",

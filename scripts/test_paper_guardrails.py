@@ -13,6 +13,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ.setdefault(
+    "SP500_CACHE_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-paper-guardrails-sp500.json"),
+)
 import paper_guardrails as guard
 
 ET = ZoneInfo("America/New_York")
