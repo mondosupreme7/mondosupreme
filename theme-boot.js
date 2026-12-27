@@ -14,7 +14,7 @@
   } catch (e) {}
   var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   var theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
-  var colors = { light: '#f4f3ef', dark: '#09090b', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
+  var colors = { light: '#ffffff', dark: '#09090b', harbor: '#14262b', warm: '#fffaf3', retro: '#c0c0c0' };
   function setThemeColor(nextTheme) {
     var color = colors[nextTheme] || colors.light;
     var head = document.head || document.getElementsByTagName('head')[0];

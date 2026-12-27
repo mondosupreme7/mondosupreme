@@ -114,7 +114,7 @@ def check_html():
 def check_head_tags():
     """Top-level */index.html must link the touch icon and manifest and set a theme color.
 
-    404/index.html is skipped. Any theme-color counts, including escape's #100c09.
+    404/index.html is skipped. Color values are checked by ops/check_theme_color.py.
     """
     bad = []
     count = 0
@@ -210,6 +210,7 @@ def main():
     steps.append(("Toast popover hide rule", check_toast_popover))
     # FAIL pairs exit 1. Retro canvas NOTE lines stay non-fatal.
     steps.append(("theme contrast (ops/check_theme_contrast.py)", [py, "ops/check_theme_contrast.py"]))
+    steps.append(("theme color (ops/check_theme_color.py)", [py, "ops/check_theme_color.py"]))
 
     failed = []
     for name, step in steps:

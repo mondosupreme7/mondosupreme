@@ -1277,7 +1277,7 @@
         window.MONDO_SET_THEME_COLOR(theme);
         return;
       }
-      var colors = window.MONDO_THEME_COLORS || { light: '#f4f3ef', dark: '#09090b', harbor: '#0c1a1d', warm: '#f6f1e7', retro: '#008080' };
+      var colors = window.MONDO_THEME_COLORS || { light: '#ffffff', dark: '#09090b', harbor: '#14262b', warm: '#fffaf3', retro: '#c0c0c0' };
       var color = colors[theme] || colors.light;
       var nodes = document.querySelectorAll('meta[name="theme-color"]');
       var plain = null;
