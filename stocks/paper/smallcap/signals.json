@@ -1,0 +1,4 @@
+{
+  "signals": [],
+  "notes": "Passing rule signals for the small-cap paper writer. Empty while the book is inactive. Each signal names a ruleId from rules.json."
+}

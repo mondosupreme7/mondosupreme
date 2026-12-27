@@ -18,6 +18,10 @@ name: Settle paper book
 # stays due.
 # A flat book (no working order and no open position) still gets a cash mark
 # for each completed session after the last mark. No quote is fetched then.
+# The small-cap paper book at stocks/paper/smallcap/ledger.json is settled in
+# the same job by its own scripts. Writer and settlement both honor
+# active: false and write nothing while that flag is false. The swing ledger
+# is never mixed with the small-cap ledger.
 # Push does not settle. The first live session is the scheduled run, or a
 # workflow_dispatch, after this workflow is on the default branch and the
 # cash session has closed.
@@ -40,6 +44,11 @@ on:
       - stocks/swot/**
       - scripts/scorecard.py
       - scripts/test_scorecard.py
+      - scripts/smallcap_book.py
+      - scripts/smallcap_writer.py
+      - scripts/smallcap_settlement.py
+      - scripts/test_smallcap_paper.py
+      - stocks/paper/smallcap/**
   schedule:
     # Backup only, 4:45 p.m. EST / 5:45 p.m. EDT, after the 4:30 p.m. ET settle time in
     # both seasons. The Cloudflare Worker (workers/cron-dispatch/) dispatches at 4:35 p.m. ET;
@@ -75,6 +84,9 @@ jobs:
       - name: Test the swing replay fixtures
         run: python3 -m unittest scripts/test_swing_replay.py
 
+      - name: Test the small-cap paper book
+        run: python3 -m unittest scripts/test_smallcap_paper.py
+
       - name: Validate company SWOT files
         run: python3 -m unittest scripts/test_swot.py
 
@@ -108,7 +120,10 @@ jobs:
         env:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
-        run: python3 scripts/paper_settlement.py
+        run: |
+          python3 scripts/paper_settlement.py
+          python3 scripts/smallcap_settlement.py
+          python3 scripts/smallcap_writer.py
 
       - name: Write the daily paper scorecard
         # Read-only over the books. Writes stocks/scorecard.json only when it changed.
@@ -126,12 +141,12 @@ jobs:
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
           if [ "$DATA_OUTCOME" = "failure" ]; then
             # Stale mark lives on stocks/paper/ledger.json. Do not add buys or the scorecard.
-            git add stocks/paper/ledger.json stocks/config-drift.json stocks/config-drift.md
+            git add stocks/paper/ledger.json stocks/paper/smallcap/ledger.json stocks/config-drift.json stocks/config-drift.md
             if [ -d paper-trading/logs ]; then
               git add paper-trading/logs
             fi
           else
-            git add stocks/paper/ledger.json stocks/buys.json stocks/config-drift.json stocks/config-drift.md
+            git add stocks/paper/ledger.json stocks/paper/smallcap/ledger.json stocks/buys.json stocks/config-drift.json stocks/config-drift.md
             if [ -d paper-trading/logs ]; then
               git add paper-trading/logs
             fi

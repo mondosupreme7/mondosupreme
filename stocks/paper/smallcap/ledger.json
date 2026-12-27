@@ -1,0 +1,61 @@
+{
+  "account": {
+    "name": "Mondosupreme small-cap paper book",
+    "kind": "paper",
+    "currency": "USD",
+    "startingCash": 1000,
+    "openedAt": "2026-12-27T10:37:00-05:00",
+    "openedOn": "2026-12-27",
+    "goalEquity": 1000000,
+    "notes": "Paper only. Separate from the swing book at stocks/paper/ledger.json. Never place live brokerage orders. The book ships inactive: writer and settlement honor active: false and write nothing while it is false."
+  },
+  "active": false,
+  "rules": {
+    "method": "small-cap paper rules from stocks/paper/smallcap/rules.json",
+    "minRiskPerTradePct": 0.5,
+    "maxRiskPerTradePct": 0.5,
+    "riskPerTradePct": 0.5,
+    "fillWindowTradingDays": 5,
+    "timeStopTradingDays": 5,
+    "costEffectiveFrom": "2026-12-14",
+    "slippagePerSidePct": 0.05,
+    "minPriorClose": 5,
+    "minMedianDollarVolume20": 5000000,
+    "missingBarsGapSessions": 5,
+    "sizing": "Each new paper trade risks 0.5% of equity. Shares are floor(that percent of equity / (entry - stop)), then capped so notional is no more than available cash, no more than the book, and no more than 1% of 20-day median dollar volume on non-S&P names. Cash only. No leverage."
+  },
+  "balances": {
+    "cash": 1000,
+    "cashReserved": 0,
+    "cashAvailable": 1000,
+    "marketValue": 0,
+    "equity": 1000,
+    "openRiskUsd": 0,
+    "asOf": "2026-12-27T10:37:00-05:00",
+    "markSource": "opening cash; book inactive",
+    "versusStartUsd": 0,
+    "goalProgressPct": 0.1
+  },
+  "workingOrders": [],
+  "openPositions": [],
+  "closedTrades": [],
+  "events": [
+    {
+      "at": "2026-12-27T10:37:00-05:00",
+      "type": "account_opened",
+      "detail": "Started inactive small-cap paper book with $1,000 simulated cash. Separate from the swing ledger. No orders while active is false."
+    }
+  ],
+  "schemaVersion": 1,
+  "policy": {
+    "history": "append-only",
+    "timezone": "America/New_York",
+    "arrays": [
+      "workingOrders",
+      "openPositions",
+      "closedTrades",
+      "events"
+    ],
+    "rule": "Append trades, orders, and events. Do not delete or rewrite an earlier record. Each order carries a ruleId. A status of working is not a fill. Halted sessions never fill. Delist and long-gap exits use the last valid price at the 2x-stress cost."
+  }
+}

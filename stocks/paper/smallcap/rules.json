@@ -1,0 +1,11 @@
+{
+  "active": false,
+  "defaults": {
+    "minPriorClose": 5,
+    "minMedianDollarVolume20": 5000000,
+    "fillWindowTradingDays": 5,
+    "entryType": "next-open"
+  },
+  "rules": [],
+  "notes": "Paper / simulated small-cap book only. Empty by default. The writer and settlement both honor active: false and write no orders while it is false. Per-rule holdSessions must be 1-10. Liquidity defaults are prior close >= $5 and 20-day median dollar volume >= $5M; a rule may override those two numbers."
+}
