@@ -51,9 +51,13 @@ Sessions
     open position; it never exits on a bad price.
 
 Orders
-    Existing working buy limits only. This does not create orders and does not
-    change the recorded share count, limit, stop, target, or reserved cash on
-    the original record. Any other working order fails the run without writing.
+    Existing working buy limits, plus an explicit next-open (market-on-open)
+    buy. This does not create orders and does not change the recorded share
+    count, limit, stop, target, or reserved cash on the original record. Any
+    other working order fails the run without writing. A next-open buy fills
+    at that session's open; the per-side cost is a separate cash debit, the
+    same accounting the buy-limit path already uses. Buy-limit fills stay
+    min(open, limit) when the low touches the limit.
     The original order record stays. A fill, an expiry, or a cancel appends a
     later record with the same id. Settlement itself does not cancel. A
     canceled latest record is terminal: it is not filled, and its reserved
@@ -126,10 +130,15 @@ Marks and accounting
     a replay does not resize trades already on the ledger. Settlement does
     not resize an order that is already on the ledger.
     Costs (measurement only). From COST_EFFECTIVE_FROM (rules.costEffectiveFrom
-    overrides it), a fill and an exit each pay rules.slippagePerSidePct
-    (default 0.05) percent of that leg's notional, the same 0.05% per side the
-    day-trade book applies as slippage. The cost is a separate cash debit in
+    overrides it), a fill and an exit each pay a per-side cost. S&P 500 names
+    keep rules.slippagePerSidePct (default 0.05) percent of that leg's
+    notional, the same 0.05% per side the day-trade book applies as slippage.
+    Names known to be outside the S&P 500 use the frozen small-cap formula
+    cost_side = max(0.10%, 1.5 x h + impact). Unknown membership stays on the
+    large-cap path. The cost is a separate cash debit in
     whole cents, round half up, so a $6 stock is not rounded to a zero cost.
+    Stress A (1.5 x cost_side) and Stress B (2.0 x cost_side) are recorded
+    beside the base cost. Equity uses the base cost only.
     entryPrice, stop, target, the exit price and every gate stay the raw
     prices. Sizing is not changed. The fill cost is stamped on the position
     (entryCostUsd, costPerSidePct) so its exit pays the same rate. If notional
@@ -168,6 +177,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import spread_cost
 import swing_fill_price
 
 EASTERN = ZoneInfo("America/New_York")
@@ -194,6 +204,9 @@ SIP_LOOKBACK_DAYS = 420
 LAST_SOURCES = {}
 _SETTLE_NOW = None
 _SETTLE_DUE = None
+_SP500_MEMBERS = None
+_SETTLE_PATH_ACTIVE = False
+NEXT_OPEN_TYPES = {"next-open", "next_open", "market-on-open", "market_on_open", "moo"}
 
 
 class SettlementError(RuntimeError):
@@ -266,6 +279,28 @@ def cash_for(shares, price_cents):
     return int((shares * Decimal(int(price_cents))).quantize(PENNY, rounding=ROUND_HALF_UP))
 
 
+def set_sp500_members(members):
+    """Membership used by this settlement run. None means unknown."""
+    global _SP500_MEMBERS
+    _SP500_MEMBERS = members
+
+
+def is_next_open_order(order):
+    return str((order or {}).get("orderType") or "").lower() in NEXT_OPEN_TYPES
+
+
+def order_reference_cents(order, fallback=None):
+    """Price used to reserve cash when a next-open order has no limit."""
+    if not isinstance(order, dict):
+        raise SettlementError("working order missing a reserve price")
+    for key in ("limitPrice", "referencePrice", "entryPrice", "stop"):
+        if order.get(key) not in (None, ""):
+            return to_cents(order[key])
+    if fallback is not None:
+        return int(fallback)
+    raise SettlementError("working order missing limitPrice")
+
+
 def cost_rate(book, day):
     """Per-side cost as a fraction for a fill on this session. 0 before the effective date."""
     rules = book.get("rules") if isinstance(book, dict) and isinstance(book.get("rules"), dict) else {}
@@ -286,6 +321,65 @@ def cost_rate(book, day):
     if isinstance(rules.get("slippagePerSidePct"), bool) or pct < 0:
         pct = DEFAULT_COST_PER_SIDE_PCT
     return pct / Decimal(100)
+
+
+def cost_for_record(book, record, day, bars, price_cents, shares):
+    """Base per-side rate and the fill-record cost fields.
+
+    Large-cap / unknown membership keeps cost_rate. A name known to sit
+    outside the S&P 500 uses the frozen small-cap formula on bars ending at
+    the prior close. Stress figures are returned beside the base rate.
+    """
+    base = cost_rate(book, day)
+    info = {
+        "costSide": float(base) if base else 0.0,
+        "h": None,
+        "costPath": "large-cap",
+        "stressCostSideA": None,
+        "stressCostSideB": None,
+    }
+    if not base:
+        return Decimal(0), info
+    members = _SP500_MEMBERS if _SETTLE_PATH_ACTIVE else None
+    if spread_cost.uses_large_cap_path(record, book, members):
+        stress_a, stress_b = spread_cost.stress_figures(float(base))
+        info["stressCostSideA"] = stress_a
+        info["stressCostSideB"] = stress_b
+        return base, info
+    series = (bars or {}).get((record or {}).get("symbol")) or {}
+    try:
+        order_usd = float(shares) * (int(price_cents) / 100.0)
+    except (TypeError, ValueError):
+        order_usd = 0.0
+    estimate = spread_cost.estimate_from_prior_bars(series, day, order_usd)
+    rate = Decimal(str(estimate["cost_side"]))
+    info.update({
+        "costSide": float(rate),
+        "h": estimate["h"],
+        "costPath": "small-cap",
+        "stressCostSideA": estimate["stressA"],
+        "stressCostSideB": estimate["stressB"],
+    })
+    return rate, info
+
+
+def stamp_cost_fields(target, info, notional_cents):
+    """Record base cost_side, h, and the two stress figures. Equity ignores stress."""
+    if not isinstance(target, dict) or not info or not info.get("costSide"):
+        return
+    target["cost_side"] = info["costSide"]
+    target["costSide"] = info["costSide"]
+    target["h"] = info.get("h")
+    target["costPath"] = info.get("costPath")
+    if info.get("stressCostSideA") is not None:
+        target["stressCostSideA"] = info["stressCostSideA"]
+        target["stressCostSideB"] = info["stressCostSideB"]
+        target["stressCostUsdA"] = from_cents(
+            leg_cost_cents(notional_cents, Decimal(str(info["stressCostSideA"])))
+        )
+        target["stressCostUsdB"] = from_cents(
+            leg_cost_cents(notional_cents, Decimal(str(info["stressCostSideB"])))
+        )
 
 
 def leg_cost_cents(notional_cents, rate):
@@ -687,6 +781,19 @@ def require_buy_limit(order):
             raise SettlementError("working order missing " + key)
 
 
+def require_working_buy(order):
+    """Working buy limit, or an explicit next-open buy. Other types still fail."""
+    if is_next_open_order(order):
+        side = str(order.get("side") or "").lower()
+        if side not in {"buy", "long"}:
+            raise SettlementError("only working buy limits are settled")
+        for key in ("stop", "target", "shares", "firstEligibleSession", "id", "symbol"):
+            if order.get(key) is None or order.get(key) == "":
+                raise SettlementError("working order missing " + key)
+        return
+    require_buy_limit(order)
+
+
 def require_long(position):
     side = str(position.get("side") or "long").lower()
     if side not in {"buy", "long"}:
@@ -842,7 +949,7 @@ def clear_settled_stale(book, symbols):
 def earliest_activity(book):
     days = []
     for order in working_orders(book):
-        require_buy_limit(order)
+        require_working_buy(order)
         days.append(parse_day(order["firstEligibleSession"]))
     for position in book.get("openPositions") or []:
         if not isinstance(position, dict):
@@ -996,7 +1103,7 @@ def position_from_fill(order, price, day, stamp, hold_days):
     return position
 
 
-def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0)):
+def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0), cost_info=None):
     record = copy.deepcopy(order)
     record["status"] = "filled"
     record["at"] = stamp
@@ -1012,21 +1119,37 @@ def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0)):
     position = position_from_fill(order, price, day, stamp, hold_days)
     shares = share_count(order)
     entry_cost = leg_cost_cents(cash_for(shares_of(order), price), rate)
+    notional = cash_for(shares_of(order), price)
     if rate:
         position["costPerSidePct"] = float(rate * 100)
         position["entryCostUsd"] = from_cents(entry_cost)
         record["entryCostUsd"] = from_cents(entry_cost)
+        stamp_cost_fields(position, cost_info, notional)
+        stamp_cost_fields(record, cost_info, notional)
     book.setdefault("openPositions", []).append(position)
     position = merge_open_fill(book, position)
-    append_event(book, {
-        "at": stamp,
-        "session": day.isoformat(),
-        "type": "fill",
-        "symbol": order["symbol"],
-        "orderId": order["id"],
-        "price": from_cents(price),
-        "shares": shares,
-        "detail": (
+    if is_next_open_order(order):
+        fill_detail = (
+            "Filled next-open buy "
+            + str(shares)
+            + " shares of "
+            + order["symbol"]
+            + " at "
+            + fmt_price(price)
+            + ". Session open "
+            + fmt_price(bar["open"])
+            + ", high "
+            + fmt_price(bar["high"])
+            + ", low "
+            + fmt_price(bar["low"])
+            + ", close "
+            + fmt_price(bar["close"])
+            + ". The fill is the session open plus the per-side cost, paid in cash."
+            + (" Entry cost " + fmt_money(entry_cost) + " (" + f"{float(rate * 100):g}" + "% per side), paid in cash." if rate else "")
+            + " Paper fill only."
+        )
+    else:
+        fill_detail = (
             "Filled buy limit "
             + str(shares)
             + " shares of "
@@ -1046,8 +1169,23 @@ def apply_fill(book, order, bar, day, stamp, price, rate=Decimal(0)):
             + " limit, so the fill is the lesser of the open and the limit."
             + (" Entry cost " + fmt_money(entry_cost) + " (" + f"{float(rate * 100):g}" + "% per side), paid in cash." if rate else "")
             + " Paper fill only."
-        ),
-    })
+        )
+    event = {
+        "at": stamp,
+        "session": day.isoformat(),
+        "type": "fill",
+        "symbol": order["symbol"],
+        "orderId": order["id"],
+        "price": from_cents(price),
+        "shares": shares,
+        "detail": fill_detail,
+    }
+    if rate:
+        stamp_cost_fields(event, cost_info, notional)
+        if cost_info and cost_info.get("stressCostUsdA") is None:
+            event["stressCostUsdA"] = from_cents(leg_cost_cents(notional, Decimal(str(cost_info.get("stressCostSideA") or 0))))
+            event["stressCostUsdB"] = from_cents(leg_cost_cents(notional, Decimal(str(cost_info.get("stressCostSideB") or 0))))
+    append_event(book, event)
     publish_fill(order, price, stamp, shares)
     merge_open_fill(book, position)
     return cash_for(shares_of(order), price), position
@@ -1076,12 +1214,12 @@ def merge_open_fill(book, position):
     return prior
 
 
-def apply_partial_fill(book, order, bar, day, stamp, price, rate, filled, remaining):
+def apply_partial_fill(book, order, bar, day, stamp, price, rate, filled, remaining, cost_info=None):
     """Fill `filled` shares and leave `remaining` working on a later record."""
     slice_order = dict(order, shares=filled, filledQty=filled + int(order.get("filledQty") or 0), remainingQty=remaining)
     if order.get("shares") is not None:
         slice_order["costTrimmedFromShares"] = share_count(order)
-    spent, position = apply_fill(book, slice_order, bar, day, stamp, price, rate)
+    spent, position = apply_fill(book, slice_order, bar, day, stamp, price, rate, cost_info)
     filled_record = book["workingOrders"][-1]
     filled_record["status"] = "partial"
     filled_record["filledQty"] = slice_order["filledQty"]
@@ -1100,11 +1238,11 @@ def apply_partial_fill(book, order, bar, day, stamp, price, rate, filled, remain
     remainder["originalShares"] = original_shares
     if original_reserved is not None:
         remainder["originalReservedCash"] = original_reserved
-    reserved = cash_for(remaining, to_cents(order["limitPrice"]))
+    reserved = cash_for(remaining, order_reference_cents(order, price))
     if original_reserved is not None:
         reserved = min(reserved, to_cents(original_reserved))
     remainder["reservedCash"] = from_cents(reserved)
-    distance = to_cents(order["limitPrice"]) - to_cents(order["stop"])
+    distance = order_reference_cents(order, price) - to_cents(order["stop"])
     remainder["riskUsdAtLimit"] = from_cents(cash_for(remaining, max(0, distance)))
     remainder["at"] = stamp
     remainder["note"] = (
@@ -1177,14 +1315,20 @@ def apply_expiry(book, order, day, stamp, window):
     record["reason"] = "Expired unfilled. Not a fill."
     book.setdefault("workingOrders", []).append(record)
     shares = share_count(order)
-    append_event(book, {
-        "at": stamp,
-        "session": day.isoformat(),
-        "type": "expiry",
-        "symbol": order["symbol"],
-        "orderId": order["id"],
-        "shares": shares,
-        "detail": (
+    if is_next_open_order(order):
+        detail = (
+            "Expired unfilled next-open buy "
+            + str(shares)
+            + " shares of "
+            + order["symbol"]
+            + ". The "
+            + str(window)
+            + "-session fill window ended "
+            + day.isoformat()
+            + ". Not a fill."
+        )
+    else:
+        detail = (
             "Expired unfilled buy limit "
             + str(shares)
             + " shares of "
@@ -1196,7 +1340,15 @@ def apply_expiry(book, order, day, stamp, window):
             + "-session fill window ended "
             + day.isoformat()
             + ". Not a fill."
-        ),
+        )
+    append_event(book, {
+        "at": stamp,
+        "session": day.isoformat(),
+        "type": "expiry",
+        "symbol": order["symbol"],
+        "orderId": order["id"],
+        "shares": shares,
+        "detail": detail,
     })
 
 
@@ -1426,7 +1578,7 @@ def swing_strength(score):
     return (value - SCORE_FLOOR) / (SCORE_CEILING - SCORE_FLOOR)
 
 
-def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=None, max_pct=None, rules=None, session=None):
+def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=None, max_pct=None, rules=None, session=None, adv_dollar=None):
     """Share count for a new paper order. Does not write the ledger.
 
     Risk dollars are equity times the percent on the ledger rules. When the
@@ -1434,6 +1586,8 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
     are floor(risk dollars / (entry - stop)). Available cash and 100% of
     equity then cap the count. Cash above equity cannot lever the book.
     Pass session to use the prior percent on dates before sizingEffectiveFrom.
+    When adv_dollar is given, shares are also capped at 1% of that ADV divided
+    by the entry price. A missing ADV leaves the existing caps unchanged.
     """
     stored_min, stored_max = paper_risk_band(rules, session)
     minimum = stored_min if min_pct is None else _pct_decimal(min_pct, stored_min)
@@ -1467,6 +1621,7 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
         "notional": 0,
         "cappedByCash": False,
         "cappedByBook": False,
+        "cappedByAdv": False,
     }
     if entry_cents <= 0 or distance <= 0 or equity_cents <= 0:
         empty["reason"] = "No shares. The entry has to be above the stop, and the book has to have equity."
@@ -1482,6 +1637,12 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
     capped_book = shares >= book_shares and raw_shares >= book_shares and book_shares > 0
     if shares > book_shares:
         shares = book_shares
+    capped_adv = False
+    if adv_dollar is not None:
+        adv_cap = spread_cost.adv_share_cap(adv_dollar, entry)
+        if adv_cap is not None and shares > adv_cap:
+            shares = adv_cap
+            capped_adv = True
     if shares < 0:
         shares = 0
     risk_cents = shares * distance
@@ -1495,6 +1656,7 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
         "notional": from_cents(notional),
         "cappedByCash": capped_cash,
         "cappedByBook": capped_book,
+        "cappedByAdv": capped_adv,
     }
     result["reason"] = size_reason(result)
     return result
@@ -1521,6 +1683,8 @@ def size_reason(sized):
         text += " Capped at 100% of the book. No margin."
     elif sized.get("cappedByCash"):
         text += " Capped by available cash."
+    elif sized.get("cappedByAdv"):
+        text += " Capped at 1% of 20-day median dollar volume."
     return text
 
 
@@ -1551,15 +1715,19 @@ def exit_reason_line(reason, from_above):
     return "Closed."
 
 
-def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash):
+def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash, exit_rate=None, cost_info=None):
     entry = to_cents(position["entryPrice"])
     shares = shares_of(position)
     gross_proceeds = cash_for(shares, price)
     # Costs: the rate stamped at fill pays again on the way out. No stamp, no cost.
-    try:
-        rate = Decimal(str(position.get("costPerSidePct") or 0)) / Decimal(100)
-    except (ArithmeticError, ValueError):
-        rate = Decimal(0)
+    # A small-cap exit may pass a rate recomputed at that day's prior close.
+    if exit_rate is not None:
+        rate = Decimal(str(exit_rate))
+    else:
+        try:
+            rate = Decimal(str(position.get("costPerSidePct") or 0)) / Decimal(100)
+        except (ArithmeticError, ValueError):
+            rate = Decimal(0)
     exit_cost = leg_cost_cents(gross_proceeds, rate)
     entry_cost = to_cents(position.get("entryCostUsd") or 0)
     proceeds = gross_proceeds - exit_cost
@@ -1603,6 +1771,11 @@ def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash
         trade["grossPnlUsd"] = from_cents(gross)
         trade["costUsd"] = from_cents(entry_cost + exit_cost)
         trade["costPerSidePct"] = float(rate * 100)
+        stamp_cost_fields(trade, cost_info, gross_proceeds)
+        if position.get("cost_side") is not None:
+            trade["entryCostSide"] = position.get("cost_side")
+        if position.get("h") is not None:
+            trade["entryH"] = position.get("h")
     if position.get("bookPctAtEntry") is not None:
         trade["bookPctAtEntry"] = position["bookPctAtEntry"]
     if position.get("riskPctAtLimit") is not None:
@@ -1642,6 +1815,8 @@ def record_exit(book, position, day, stamp, reason, price, bar, from_above, cash
             + " Paper exit only."
         ),
     })
+    if rate:
+        stamp_cost_fields(book["events"][-1], cost_info, gross_proceeds)
     return cash
 
 
@@ -1663,7 +1838,7 @@ def reserved_cents(book, marked=None):
         if order.get("reservedCash") is not None:
             total += to_cents(order["reservedCash"])
         else:
-            total += cash_for(shares_of(order), to_cents(order["limitPrice"]))
+            total += cash_for(shares_of(order), order_reference_cents(order))
     return total
 
 
@@ -1673,7 +1848,7 @@ def risk_cents(book, marked=None):
         if order.get("riskUsdAtLimit") is not None:
             total += to_cents(order["riskUsdAtLimit"])
         else:
-            distance = to_cents(order["limitPrice"]) - to_cents(order["stop"])
+            distance = order_reference_cents(order) - to_cents(order["stop"])
             total += cash_for(shares_of(order), max(0, distance))
     for position in book.get("openPositions") or []:
         distance = to_cents(position["entryPrice"]) - to_cents(position["stop"])
@@ -1781,7 +1956,7 @@ def apply_session(book, day, bars):
     session_start_cash = cash
     filled_from_above = {}
     for order in list(orders_for_session(book, day)):
-        require_buy_limit(order)
+        require_working_buy(order)
         if day < parse_day(order["firstEligibleSession"]):
             continue
         symbol = order["symbol"]
@@ -1791,11 +1966,15 @@ def apply_session(book, day, bars):
         if symbol not in (bars or {}):
             continue  # hold: this symbol has no valid settlement bar
         bar = require_bar(bars, symbol, day)
-        limit = to_cents(order["limitPrice"])
         window = rule_int(order, book, "fillWindowTradingDays", "fillWindowTradingDays", 5)
-        price = swing_fill_price.limit_fill_price(bar, limit)
+        if is_next_open_order(order):
+            limit = None
+            price = bar["open"]
+        else:
+            limit = to_cents(order["limitPrice"])
+            price = swing_fill_price.limit_fill_price(bar, limit)
         if price is not None:
-            rate = cost_rate(book, day)
+            rate, cost_info = cost_for_record(book, order, day, bars, price, shares_of(order))
             fill_order = order
             fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
             if fits < 1:
@@ -1826,12 +2005,12 @@ def apply_session(book, day, bars):
             )
             if whole and remaining > 0:
                 spent, position = apply_partial_fill(
-                    book, order, bar, day, stamp, price, rate, int(fits), int(remaining)
+                    book, order, bar, day, stamp, price, rate, int(fits), int(remaining), cost_info
                 )
                 if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
                     apply_expiry(book, settle_latest(book, order["id"]), day, stamp, window)
             else:
-                spent, position = apply_fill(book, fill_order, bar, day, stamp, price, rate)
+                spent, position = apply_fill(book, fill_order, bar, day, stamp, price, rate, cost_info)
             cash -= spent + leg_cost_cents(spent, rate)
             require_fill_cash(cash, session_start_cash)
             if prior_fills == 0:
@@ -1841,7 +2020,9 @@ def apply_session(book, day, bars):
                 filled = book["workingOrders"][-1]
                 if filled.get("id") == order.get("id"):
                     filled["bookPctAtEntry"] = position["bookPctAtEntry"]
-            filled_from_above[position["id"]] = (not held_before) and bar["open"] > limit
+            filled_from_above[position["id"]] = (
+                (not held_before) and limit is not None and bar["open"] > limit
+            )
             mark_record_settled_session(book, order_key, day)
         elif session_count(parse_day(order["firstEligibleSession"]), day) >= window:
             apply_expiry(book, order, day, stamp, window)
@@ -1866,7 +2047,27 @@ def apply_session(book, day, bars):
             mark_position(position, bar["close"], stamp)
             mark_record_settled_session(book, position_key, day)
             continue
-        cash = record_exit(book, position, day, stamp, reason, price, bar, from_above, cash)
+        exit_rate = None
+        exit_info = None
+        members = _SP500_MEMBERS if _SETTLE_PATH_ACTIVE else None
+        if position.get("costPath") == "small-cap" or not spread_cost.uses_large_cap_path(position, book, members):
+            exit_rate, exit_info = cost_for_record(
+                book, position, day, bars, price, shares_of(position)
+            )
+        elif position.get("costPerSidePct"):
+            stamped = Decimal(str(position.get("costPerSidePct"))) / Decimal(100)
+            stress_a, stress_b = spread_cost.stress_figures(float(stamped))
+            exit_info = {
+                "costSide": float(stamped),
+                "h": position.get("h"),
+                "costPath": position.get("costPath") or "large-cap",
+                "stressCostSideA": stress_a,
+                "stressCostSideB": stress_b,
+            }
+        cash = record_exit(
+            book, position, day, stamp, reason, price, bar, from_above, cash,
+            exit_rate=exit_rate, cost_info=exit_info,
+        )
         cancel_remainder_after_exit(book, position, day, stamp)
         mark_record_settled_session(book, position_key, day)
     complete = session_records_complete(book, day)
@@ -1988,12 +2189,19 @@ def yahoo_daily_bars(opener, symbol):
             normalize_bar(raw, symbol, day)
         except SettlementError:
             continue
-        bars[day.isoformat()] = {
+        stored = {
             "open": from_cents(to_cents(raw["open"])),
             "high": from_cents(to_cents(raw["high"])),
             "low": from_cents(to_cents(raw["low"])),
             "close": from_cents(to_cents(raw["close"])),
         }
+        volumes = quote.get("volume") or []
+        if index < len(volumes) and volumes[index] is not None:
+            try:
+                stored["volume"] = float(volumes[index])
+            except (TypeError, ValueError):
+                pass
+        bars[day.isoformat()] = stored
     if not bars:
         raise SettlementError("quote source failed (no daily bars for " + symbol + ")")
     return bars
@@ -2022,12 +2230,19 @@ def sip_rows_to_settlement_bars(rows, symbol):
             normalize_bar(raw, symbol, day)
         except SettlementError:
             continue
-        bars[day.isoformat()] = {
+        stored = {
             "open": from_cents(to_cents(raw["open"])),
             "high": from_cents(to_cents(raw["high"])),
             "low": from_cents(to_cents(raw["low"])),
             "close": from_cents(to_cents(raw["close"])),
         }
+        volume = row.get("volume", row.get("v"))
+        if volume is not None:
+            try:
+                stored["volume"] = float(volume)
+            except (TypeError, ValueError):
+                pass
+        bars[day.isoformat()] = stored
     return bars
 
 
@@ -2227,7 +2442,7 @@ def _bars_as_list(series):
 
 
 def settle_path(path, now, fetch=None):
-    global _SETTLE_NOW, _SETTLE_DUE, LAST_SOURCES
+    global _SETTLE_NOW, _SETTLE_DUE, LAST_SOURCES, _SETTLE_PATH_ACTIVE
     if fetch is None:
         fetch = fetch_yahoo
     path = Path(path)
@@ -2237,12 +2452,26 @@ def settle_path(path, now, fetch=None):
     if not due:
         print("No completed NYSE session to settle.")
         return 0
+    _SETTLE_PATH_ACTIVE = True
+    try:
+        return _settle_path_due(path, now, fetch, original, book, due)
+    finally:
+        _SETTLE_PATH_ACTIVE = False
+        set_sp500_members(None)
+
+
+def _settle_path_due(path, now, fetch, original, book, due):
+    global _SETTLE_NOW, _SETTLE_DUE, LAST_SOURCES
     symbols = symbols_in_play(book)
     # A flat book has nothing to quote. The mark is the cash snapshot.
     _SETTLE_NOW = now
     _SETTLE_DUE = due
     LAST_SOURCES = {}
     bars = fetch(symbols) if symbols else {}
+    if symbols:
+        set_sp500_members(spread_cost.load_sp500_symbols())
+    else:
+        set_sp500_members(None)
     failed = []
     good = []
     if symbols:
@@ -2334,6 +2563,30 @@ def settle_path(path, now, fetch=None):
         + str(balances.get("cashReserved"))
         + "."
     )
+    base_cost = 0.0
+    stress_a = 0.0
+    stress_b = 0.0
+    saw_cost = False
+    for trade in updated.get("closedTrades") or []:
+        if trade.get("costUsd") is None:
+            continue
+        saw_cost = True
+        base_cost += float(trade.get("costUsd") or 0)
+        entry_cost = float(trade.get("entryCostUsd") or 0)
+        # Closed-trade stressCostUsdA/B are the exit-side figures. Entry-side
+        # stress is 1.5x / 2.0x the recorded entry cost. Equity stays on base.
+        stress_a += 1.5 * entry_cost + float(trade.get("stressCostUsdA") or 0)
+        stress_b += 2.0 * entry_cost + float(trade.get("stressCostUsdB") or 0)
+    if saw_cost:
+        print(
+            "Cost stress (equity uses base cost only): base $"
+            + f"{base_cost:.2f}"
+            + ", stress A $"
+            + f"{stress_a:.2f}"
+            + ", stress B $"
+            + f"{stress_b:.2f}"
+            + "."
+        )
     return 1 if failed else 0
 
 

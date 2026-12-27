@@ -193,6 +193,19 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
+def _median_dollar_volume_20(bars, last):
+    """20-day median of close x volume, ending at this bar. Does not feed a swing gate."""
+    import spread_cost
+
+    window = bars[max(0, last - 19):last + 1]
+    if len(window) < 20:
+        return None
+    closes = [bar.get("close") for bar in window]
+    volumes = [bar.get("volume") for bar in window]
+    value = spread_cost.median_dollar_volume(closes, volumes)
+    return None if value is None else round(value)
+
+
 def population_stdev(values):
     if len(values) < 2:
         return 0.0
@@ -1178,6 +1191,7 @@ def analyze(symbol, bars, name, exchange):
         "low52": round(low52, 2),
         "volumeRatio": round(volume_ratio, 2),
         "avgDollarVolume": round(close * mean(prior_volume)) if prior_volume and mean(prior_volume) else None,
+        "medianDollarVolume20": _median_dollar_volume_20(bars, last),
         "hammer": hammer,
         "uptick": uptick,
         "score": score,
@@ -3184,7 +3198,10 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None,
         cash = ((book or {}).get("balances") or {}).get("cash") or 0
     entry = (row or {}).get("entryHigh") or (row or {}).get("price")
     stop = (row or {}).get("stop")
-    sized = settle.size_paper_order(equity, cash, entry, stop, rules=(book or {}).get("rules"))
+    sized = settle.size_paper_order(
+        equity, cash, entry, stop, rules=(book or {}).get("rules"),
+        adv_dollar=(row or {}).get("medianDollarVolume20"),
+    )
     clock = now or eastern_now()
     indicators = guard.indicators_from_bars(guard.completed_daily_bars(bars, clock)) if bars else _swing_indicators(row or {})
     # Relative strength uses completed SPY bars only. Market ret21/ret63 can
@@ -3713,7 +3730,7 @@ QUOTE_FIELDS = (
     "atr", "entryLow", "entryHigh", "stop", "target", "targetLabel", "target2", "rewardRisk",
     "series", "swingBase", "swingScore", "swingSignals", "swingEligible",
     "shock", "shockPct", "planStyle", "planNote", "sma200Rising", "barDate", "score",
-    "avgDollarVolume", "ready", "pullback",
+    "avgDollarVolume", "medianDollarVolume20", "ready", "pullback",
 )
 
 

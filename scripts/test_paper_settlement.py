@@ -2193,5 +2193,113 @@ class SettledRecordPruneTest(unittest.TestCase):
         self.assertFalse(settle.already_marked(book, date(2026, 10, 2)))
 
 
+def _history_bars(fill_day, sessions=25, close=46.65, volume=2_000_000):
+    """Split-adjusted daily bars ending the session before fill_day, plus the fill day."""
+    day = date.fromisoformat(fill_day)
+    bars = {}
+    probe = day
+    built = []
+    while len(built) < sessions:
+        probe -= timedelta(days=1)
+        if probe.weekday() >= 5:
+            continue
+        built.append(probe)
+    for session in reversed(built):
+        bars[session.isoformat()] = {
+            "open": close, "high": close + 0.4, "low": close - 0.4, "close": close, "volume": volume,
+        }
+    bars[fill_day] = bar(48.20, 49, 46.10, 47.55)
+    bars[fill_day]["volume"] = volume
+    return bars
+
+
+class SmallCapCostAndNextOpenTest(unittest.TestCase):
+    def test_adv_cap_is_optional_and_binds_only_when_asked(self):
+        plain = settle.size_paper_order(10000, 10000, 20, 10, strength=0)
+        self.assertEqual(plain["shares"], 5)
+        self.assertFalse(plain["cappedByAdv"])
+        loose = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=20_000_000)
+        self.assertEqual(loose["shares"], 5)
+        self.assertFalse(loose["cappedByAdv"])
+        tight = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=4_000)
+        # 1% of $4,000 / $20 = 2 shares.
+        self.assertEqual(tight["shares"], 2)
+        self.assertTrue(tight["cappedByAdv"])
+        thousand = settle.size_paper_order(1000, 1000, 20, 19, strength=0, adv_dollar=20_000_000)
+        self.assertFalse(thousand["cappedByAdv"])
+        self.assertLessEqual(thousand["notional"], 1000)
+
+    def test_next_open_buy_fills_at_the_open(self):
+        book = cost_book()
+        order = book["workingOrders"][0]
+        order["orderType"] = "next-open"
+        order.pop("limitPrice", None)
+        order["reservedCash"] = 964
+        filled, applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-12-14"])
+        self.assertEqual(filled["workingOrders"][-1]["status"], "filled")
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 48.20)
+        self.assertEqual(filled["workingOrders"][-1]["fillPrice"], 48.20)
+        fill_event = next(event for event in filled["events"] if event.get("type") == "fill")
+        self.assertIn("Filled next-open buy", fill_event["detail"])
+        self.assertIn("session open", fill_event["detail"])
+
+    def test_buy_limit_fill_text_stays_the_same(self):
+        book = run_cost_sessions(cost_book(), [("2026-12-14", bar(48.20, 49, 46.10, 47.55))])
+        fill_event = next(event for event in book["events"] if event.get("type") == "fill")
+        self.assertIn("Filled buy limit", fill_event["detail"])
+        self.assertIn("the fill is the lesser of the open and the limit", fill_event["detail"])
+        self.assertEqual(book["openPositions"][0]["entryPrice"], 46.65)
+        self.assertEqual(book["openPositions"][0]["entryCostUsd"], 0.47)
+
+    def test_non_sp_fill_records_cost_side_and_h_without_stress_in_equity(self):
+        book = cost_book()
+        book["workingOrders"][0]["sp500"] = False
+        history = _history_bars("2026-12-14")
+        filled, _applied = settle.settle_book(
+            book, {"XYZ": history}, at("2026-12-14T16:30:00-05:00"),
+        )
+        position = filled["openPositions"][0]
+        self.assertEqual(position["costPath"], "small-cap")
+        self.assertIsNotNone(position["h"])
+        self.assertGreaterEqual(position["cost_side"], 0.001)
+        self.assertAlmostEqual(position["stressCostSideA"], 1.5 * position["cost_side"])
+        self.assertAlmostEqual(position["stressCostSideB"], 2.0 * position["cost_side"])
+        base_cost = position["entryCostUsd"]
+        notional = 20 * 46.65
+        self.assertEqual(filled["balances"]["cash"], round(1000 - notional - base_cost, 2))
+        self.assertEqual(
+            filled["balances"]["equity"],
+            round(1000 - base_cost + (47.55 - 46.65) * 20, 2),
+        )
+        self.assertGreater(position["stressCostUsdA"], base_cost)
+
+    def test_sp500_flag_keeps_the_large_cap_rate(self):
+        book = cost_book()
+        book["workingOrders"][0]["sp500"] = True
+        filled, _applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(filled["openPositions"][0]["costPerSidePct"], 0.05)
+        self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.47)
+        self.assertEqual(filled["openPositions"][0]["costPath"], "large-cap")
+
+    def test_other_order_types_still_fail(self):
+        book = cost_book()
+        book["workingOrders"][0]["orderType"] = "stop"
+        with self.assertRaisesRegex(settle.SettlementError, "only working buy limits are settled"):
+            settle.settle_book(
+                book,
+                {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+                at("2026-12-14T16:30:00-05:00"),
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
