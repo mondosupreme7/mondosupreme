@@ -204,7 +204,7 @@ body.is-playing .crt{height:calc(100% - 168px)}
   .studio-dock{
     display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;box-sizing:border-box;
     height:var(--dock-h);
-    padding:6px max(4px, (env(safe-area-inset-right) / var(--page-scale, 1))) calc(env(safe-area-inset-bottom) / var(--page-scale, 1)) max(4px, (env(safe-area-inset-left) / var(--page-scale, 1)));
+    padding:6px max(0px, (env(safe-area-inset-right) / var(--page-scale, 1))) calc(env(safe-area-inset-bottom) / var(--page-scale, 1)) max(0px, (env(safe-area-inset-left) / var(--page-scale, 1)));
     background:var(--surface, #fff);
     -webkit-backdrop-filter:none;backdrop-filter:none;
     border-top:1px solid var(--line,#e2e8f0);align-items:stretch
@@ -212,10 +212,10 @@ body.is-playing .crt{height:calc(100% - 168px)}
   .studio-dock a,.studio-dock button{
     display:grid;place-items:center;align-content:center;gap:1px;min-height:44px;min-width:0;overflow:hidden;border:0;background:none;color:var(--ink-muted,#475569);
     font:500 12px/1.1 var(--font-ui, Inter, sans-serif);
-    text-decoration:none;border-radius:var(--radius-md, 12px);text-align:center;padding:2px 1px 0
+    text-decoration:none;border-radius:var(--radius-md, 12px);text-align:center;padding:2px 0 0
   }
   .studio-dock a > span:last-child,
-  .studio-dock button > span:last-child{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .studio-dock button > span:last-child{display:block;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
   html[data-page-scale="110"] .studio-dock a,
   html[data-page-scale="110"] .studio-dock button,
   html[data-page-scale="125"] .studio-dock a,
