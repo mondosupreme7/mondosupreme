@@ -10,7 +10,7 @@ var SHELL = [
   '/shell.css?v=36',
   '/shell.js?v=43',
   '/readable.css?v=33',
-  '/recipes/styles.css?v=12',
+  '/recipes/styles.css?v=13',
   '/og.png',
   '/icon-192.png',
   '/icon-512.png',
