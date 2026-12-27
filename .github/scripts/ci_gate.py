@@ -208,6 +208,8 @@ def main():
     steps.append(("Head tags (top-level */index.html)", check_head_tags))
     steps.append(("JS syntax (every tracked *.js, *.mjs)", check_js_syntax))
     steps.append(("Toast popover hide rule", check_toast_popover))
+    # FAIL pairs exit 1. Retro canvas NOTE lines stay non-fatal.
+    steps.append(("theme contrast (ops/check_theme_contrast.py)", [py, "ops/check_theme_contrast.py"]))
 
     failed = []
     for name, step in steps:
