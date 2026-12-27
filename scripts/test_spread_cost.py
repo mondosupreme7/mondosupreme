@@ -396,32 +396,52 @@ class Sp500CacheTest(unittest.TestCase):
         self.assertEqual(set(saved["symbols"]), base)
         self.assertEqual(set(saved["pendingSymbols"]), nxt)
 
-    def test_repeated_large_diff_is_accepted_on_the_second_fetch(self):
+    def _backdate_pending(self, hours):
+        payload = json.loads(self.cache.read_text(encoding="utf-8"))
+        seen = datetime.now(timezone.utc) - timedelta(hours=hours)
+        payload["pendingFetchedAt"] = _utc_stamp(seen)
+        self.cache.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        cost.reset_sp500_cache()
+
+    def test_identical_pending_set_under_twenty_hours_is_not_adopted(self):
         base = _complete_members()
         _write_cache(self.cache, base)
         nxt = self._shifted_members(base, adds=11, removes=10)
-        self.assertGreaterEqual(cost.membership_diff(base, nxt), cost.MAX_MEMBERSHIP_DIFF)
         html = _wikipedia_html(sorted(nxt))
-        first = cost.load_sp500_symbols(html=html)
-        self.assertEqual(first, base)
-        cost.reset_sp500_cache()
-        second = cost.load_sp500_symbols(html=html)
-        self.assertEqual(second, nxt)
+        self.assertEqual(cost.load_sp500_symbols(html=html), base)
+        self._backdate_pending(19)
+        self.assertEqual(cost.load_sp500_symbols(html=html), base)
+        saved = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertEqual(set(saved["symbols"]), base)
+        self.assertEqual(set(saved["pendingSymbols"]), nxt)
+
+    def test_identical_pending_set_after_twenty_hours_is_adopted(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        nxt = self._shifted_members(base, adds=11, removes=10)
+        html = _wikipedia_html(sorted(nxt))
+        self.assertEqual(cost.load_sp500_symbols(html=html), base)
+        self._backdate_pending(20)
+        self.assertEqual(cost.load_sp500_symbols(html=html), nxt)
         saved = json.loads(self.cache.read_text(encoding="utf-8"))
         self.assertEqual(set(saved["symbols"]), nxt)
         self.assertNotIn("pendingSymbols", saved)
 
-    def test_second_source_confirms_a_large_diff(self):
+    def test_poison_then_old_list_then_poison_is_not_adopted(self):
         base = _complete_members()
         _write_cache(self.cache, base)
-        nxt = self._shifted_members(base, adds=11, removes=10)
-        loaded = cost.load_sp500_symbols(
-            html=_wikipedia_html(sorted(nxt)),
-            confirm_symbols=nxt,
-        )
-        self.assertEqual(loaded, nxt)
-        saved = set(json.loads(self.cache.read_text(encoding="utf-8"))["symbols"])
-        self.assertEqual(saved, nxt)
+        poison = self._shifted_members(base, adds=11, removes=10)
+        poison_html = _wikipedia_html(sorted(poison))
+        old_html = _wikipedia_html(sorted(base))
+        self.assertEqual(cost.load_sp500_symbols(html=poison_html), base)
+        self.assertEqual(cost.load_sp500_symbols(html=old_html), base)
+        cleared = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertNotIn("pendingSymbols", cleared)
+        cost.reset_sp500_cache()
+        self.assertEqual(cost.load_sp500_symbols(html=poison_html), base)
+        saved = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertEqual(set(saved["symbols"]), base)
+        self.assertEqual(set(saved["pendingSymbols"]), poison)
 
     def test_book_list_is_ignored_even_when_complete(self):
         book = {"sp500Symbols": sorted(_complete_members("AAPL"))}
