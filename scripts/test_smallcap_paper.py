@@ -9,7 +9,7 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from io import StringIO
 from pathlib import Path
 from contextlib import redirect_stdout
@@ -47,11 +47,25 @@ def bar(open_, high, low, close, volume=2_000_000):
 
 
 def complete_sp500_list(*extra):
-    names = ["SPY"] + [f"M{index:03d}" for index in range(420)]
-    for symbol in extra:
+    """A validated membership list. Book lists are not membership after #476."""
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    names = [letters[i // 26] + letters[i % 26] for i in range(490)]
+    for symbol in ("AAPL", "MSFT", "BRK-B", *extra):
         if symbol not in names:
             names.append(symbol)
     return names
+
+
+def write_sp500_test_cache(*extra):
+    cache = Path(os.environ["SP500_CACHE_PATH"])
+    payload = {
+        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "wikipedia",
+        "symbols": complete_sp500_list(*extra),
+    }
+    cache.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    spread_cost.reset_sp500_cache()
+    return cache
 
 
 def history_bars(fill_day, sessions=25, close=10.0, volume=2_000_000):
@@ -71,9 +85,9 @@ def history_bars(fill_day, sessions=25, close=10.0, volume=2_000_000):
 
 
 def opening_book():
+    write_sp500_test_cache()
     book = json.loads(SMALLCAP_TEXT)
     book["active"] = True
-    book["sp500Symbols"] = complete_sp500_list()
     return book
 
 
@@ -172,6 +186,7 @@ class WriterTest(unittest.TestCase):
             }],
         }, indent=2) + "\n", encoding="utf-8")
         self.members = set(complete_sp500_list())
+        write_sp500_test_cache()
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -519,8 +534,8 @@ class SwingIdentityTest(unittest.TestCase):
             "openPositions": [],
             "closedTrades": [],
             "events": [],
-            "sp500Symbols": complete_sp500_list("AAPL"),
         }
+        write_sp500_test_cache("AAPL")
         filled, _applied = settle.settle_book(
             book,
             {"AAPL": {"2026-12-14": {"open": 48.20, "high": 49, "low": 46.10, "close": 47.55}}},

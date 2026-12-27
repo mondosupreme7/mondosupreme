@@ -8,9 +8,14 @@ parameter that the spec does not name.
 
 S&P 500 membership, when needed, is the same Wikipedia constituents table
 the screener already reads. A successful validated read is cached with a
-UTC fetchedAt and source. A failed read may use that cache when it is
-fresh and valid. A book list is never membership. Unknown membership
-does not take the large-cap cost path.
+UTC fetchedAt and source. The committed cache file is rewritten only when
+the membership symbol set changes. A matching live list is treated as
+fresh for that run; lastVerifiedAt is stored beside the cache so the
+max-age check can use a verification that does not dirty the committed
+file. A live list that differs from the previous valid cache by more than
+MAX_MEMBERSHIP_DIFF symbols is rejected. A failed or rejected read may
+use that cache when it is fresh and valid. A book list is never
+membership. Unknown membership does not take the large-cap cost path.
 """
 
 from __future__ import annotations
@@ -42,6 +47,9 @@ SP500_MAX_COUNT = 520
 SP500_REQUIRED_MEMBERS = frozenset({"AAPL", "MSFT", "BRK-B"})
 SP500_CACHE_MAX_AGE_DAYS = 14
 SP500_CACHE_SOURCE = "wikipedia"
+# Adds plus removes versus the previous valid cache. A larger live diff is
+# treated as an unvalidated list.
+MAX_MEMBERSHIP_DIFF = 20
 
 _SP500_CACHE = None
 _SP500_CACHE_FAILED = False
@@ -302,6 +310,12 @@ def cache_path():
     return Path(override) if override else SP500_DISK_CACHE
 
 
+def verified_stamp_path():
+    """Sidecar for lastVerifiedAt. Not part of the committed cache file."""
+    path = cache_path()
+    return path.with_name(path.name + ".verified")
+
+
 def validate_sp500_members(symbols):
     """Normalized members when the list looks like a full S&P 500 set."""
     listed = _normalized_members(symbols) if isinstance(symbols, (list, tuple, set)) else None
@@ -336,14 +350,19 @@ def _utc_stamp(moment=None):
     return stamp.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def read_sp500_disk_cache(now=None):
-    """Fresh validated S&P list, or None when the cache is missing, stale, or invalid."""
+def _read_cache_payload():
     path = cache_path()
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, TypeError, UnicodeDecodeError):
         return None
-    if not isinstance(payload, dict):
+    return payload if isinstance(payload, dict) else None
+
+
+def read_sp500_cached_members():
+    """Validated cached symbols, ignoring freshness. None when the cache is invalid."""
+    payload = _read_cache_payload()
+    if payload is None:
         return None
     listed = validate_sp500_members(payload.get("symbols"))
     if not listed:
@@ -351,7 +370,60 @@ def read_sp500_disk_cache(now=None):
     source = payload.get("source")
     if not isinstance(source, str) or not source.strip():
         return None
-    fetched = _parse_fetched_at(payload.get("fetchedAt"))
+    if _parse_fetched_at(payload.get("fetchedAt")) is None:
+        return None
+    return listed
+
+
+def _verified_at():
+    path = verified_stamp_path()
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError, UnicodeDecodeError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    return _parse_fetched_at(payload.get("lastVerifiedAt"))
+
+
+def write_last_verified_at(moment=None):
+    """Record a successful live match without rewriting the committed cache."""
+    path = verified_stamp_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"lastVerifiedAt": _utc_stamp(moment)}
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+    return True
+
+
+def _freshness_stamp(payload):
+    fetched = _parse_fetched_at((payload or {}).get("fetchedAt"))
+    verified = _verified_at()
+    if fetched is None:
+        return verified
+    if verified is None:
+        return fetched
+    return max(fetched, verified)
+
+
+def read_sp500_disk_cache(now=None):
+    """Fresh validated S&P list, or None when the cache is missing, stale, or invalid.
+
+    Freshness is the later of the committed fetchedAt and the sidecar
+    lastVerifiedAt. A live list that matches the cache is treated as fresh
+    by the loader and does not rewrite the committed file.
+    """
+    payload = _read_cache_payload()
+    if payload is None:
+        return None
+    listed = validate_sp500_members(payload.get("symbols"))
+    if not listed:
+        return None
+    source = payload.get("source")
+    if not isinstance(source, str) or not source.strip():
+        return None
+    fetched = _freshness_stamp(payload)
     if fetched is None:
         return None
     current = now or datetime.now(timezone.utc)
@@ -363,6 +435,44 @@ def read_sp500_disk_cache(now=None):
         return None
     if current - fetched > timedelta(days=SP500_CACHE_MAX_AGE_DAYS):
         return None
+    return listed
+
+
+def membership_diff(previous, current):
+    """Adds plus removes between two membership sets."""
+    left = set(previous or [])
+    right = set(current or [])
+    return len(left.symmetric_difference(right))
+
+
+def accept_live_sp500_members(found):
+    """Accept a validated live list, or reject it when the cache diff is too large.
+
+    With no previous valid cache the diff guard does not apply. A rejected
+    list does not overwrite the cache. The caller then falls back like an
+    unvalidated read: fresh cache if valid, otherwise None.
+    """
+    listed = validate_sp500_members(found)
+    if not listed:
+        return None
+    previous = read_sp500_cached_members()
+    if previous is not None:
+        diff = membership_diff(previous, listed)
+        if diff > MAX_MEMBERSHIP_DIFF:
+            print(
+                "S&P membership diff "
+                + str(diff)
+                + " exceeds MAX_MEMBERSHIP_DIFF "
+                + str(MAX_MEMBERSHIP_DIFF)
+                + "; rejecting live list and keeping the previous cache.",
+                flush=True,
+            )
+            return None
+        if set(previous) == set(listed):
+            write_last_verified_at()
+            return listed
+    write_sp500_disk_cache(listed)
+    write_last_verified_at()
     return listed
 
 
@@ -386,17 +496,22 @@ def write_sp500_disk_cache(symbols, source=SP500_CACHE_SOURCE, fetched_at=None):
 def load_sp500_symbols(opener=None, html=None):
     """Current S&P 500 members from Wikipedia, else a fresh validated cache.
 
-    A successful validated read is written to the cache. A failed read returns
-    the cache when it is fresh and valid, otherwise None. A book list is never
-    treated as membership.
+    A successful validated read is written to the cache only when the symbol
+    set changed. A matching live list leaves the committed file byte-identical
+    and records lastVerifiedAt beside it. A live list that fails validation
+    or the membership diff guard is treated as unvalidated: use the fresh
+    cache if it is valid, otherwise None. A book list is never membership.
     """
     global _SP500_CACHE, _SP500_CACHE_FAILED
     if html is not None:
         found = validate_sp500_members(parse_sp500_symbols(html))
         if not found:
             return None
-        write_sp500_disk_cache(found)
-        return set(found)
+        accepted = accept_live_sp500_members(found)
+        if accepted:
+            return set(accepted)
+        cached = read_sp500_disk_cache()
+        return set(cached) if cached else None
     if _SP500_CACHE is not None:
         return set(_SP500_CACHE)
     if not _SP500_CACHE_FAILED:
@@ -406,9 +521,9 @@ def load_sp500_symbols(opener=None, html=None):
             with opener.open(request, timeout=20) as response:
                 payload = response.read().decode("utf-8", "replace")
             found = validate_sp500_members(parse_sp500_symbols(payload))
-            if found:
-                _SP500_CACHE = set(found)
-                write_sp500_disk_cache(found)
+            accepted = accept_live_sp500_members(found) if found else None
+            if accepted:
+                _SP500_CACHE = set(accepted)
                 return set(_SP500_CACHE)
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             pass

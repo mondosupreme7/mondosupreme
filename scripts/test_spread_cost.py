@@ -317,6 +317,69 @@ class Sp500CacheTest(unittest.TestCase):
         if tmp.exists():
             tmp.unlink()
 
+    def test_two_consecutive_loads_of_the_same_list_leave_the_file_byte_identical(self):
+        members = sorted(_complete_members())
+        html = _wikipedia_html(members)
+        first = cost.load_sp500_symbols(html=html)
+        self.assertEqual(first, set(members))
+        original = self.cache.read_bytes()
+        stamp = json.loads(original.decode("utf-8"))["fetchedAt"]
+        cost.reset_sp500_cache()
+        second = cost.load_sp500_symbols(html=html)
+        self.assertEqual(second, set(members))
+        self.assertEqual(self.cache.read_bytes(), original)
+        self.assertEqual(json.loads(self.cache.read_text(encoding="utf-8"))["fetchedAt"], stamp)
+        verified = json.loads(cost.verified_stamp_path().read_text(encoding="utf-8"))
+        self.assertTrue(str(verified.get("lastVerifiedAt") or "").endswith("Z"))
+
+    def test_changed_membership_rewrites_the_cache(self):
+        first = sorted(_complete_members())
+        cost.load_sp500_symbols(html=_wikipedia_html(first))
+        original = self.cache.read_bytes()
+        changed = sorted(_complete_members("ZZZZ"))
+        # One added symbol is within MAX_MEMBERSHIP_DIFF.
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(changed))
+        self.assertEqual(loaded, set(changed))
+        self.assertNotEqual(self.cache.read_bytes(), original)
+        saved = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertIn("ZZZZ", saved["symbols"])
+
+    def test_membership_diff_of_twenty_or_fewer_is_accepted(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        original = self.cache.read_bytes()
+        extra = ["ZZ" + letter for letter in "ABCDEFGHIJ"]
+        removed = sorted(symbol for symbol in base if symbol not in cost.SP500_REQUIRED_MEMBERS)[:10]
+        nxt = (base - set(removed)) | set(extra)
+        self.assertEqual(cost.membership_diff(base, nxt), 20)
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(sorted(nxt)))
+        self.assertEqual(loaded, nxt)
+        self.assertNotEqual(self.cache.read_bytes(), original)
+        saved = set(json.loads(self.cache.read_text(encoding="utf-8"))["symbols"])
+        self.assertEqual(saved, nxt)
+
+    def test_membership_diff_over_twenty_is_rejected_and_cache_untouched(self):
+        base = _complete_members()
+        _write_cache(self.cache, base)
+        original = self.cache.read_bytes()
+        extra = ["ZZ" + letter for letter in "ABCDEFGHIJK"]
+        removed = sorted(symbol for symbol in base if symbol not in cost.SP500_REQUIRED_MEMBERS)[:10]
+        nxt = (base - set(removed)) | set(extra)
+        self.assertEqual(cost.membership_diff(base, nxt), 21)
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(sorted(nxt)))
+        self.assertEqual(loaded, base)
+        self.assertEqual(self.cache.read_bytes(), original)
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}), "member")
+
+    def test_membership_diff_guard_does_not_apply_without_a_prior_cache(self):
+        self.assertFalse(self.cache.exists())
+        members = _complete_members()
+        loaded = cost.load_sp500_symbols(html=_wikipedia_html(sorted(members)))
+        self.assertEqual(loaded, members)
+        self.assertTrue(self.cache.exists())
+        saved = set(json.loads(self.cache.read_text(encoding="utf-8"))["symbols"])
+        self.assertEqual(saved, members)
+
     def test_book_list_is_ignored_even_when_complete(self):
         book = {"sp500Symbols": sorted(_complete_members("AAPL"))}
         self.assertGreaterEqual(len(book["sp500Symbols"]), 400)
