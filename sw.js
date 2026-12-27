@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v51';
+var CACHE = 'mondo-shell-v52';
 var SHELL = [
   '/',
   '/manifest.json',
