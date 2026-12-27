@@ -248,7 +248,7 @@ body.home-page .gb-box{margin-top:4px}
   .home-list{gap:0;margin-bottom:0}
   .home-chip,.home-row{min-height:44px;padding:2px 8px}
   .home-now,.home-chips,.home-stock{margin-bottom:8px}
-  html[data-theme="retro"] body.home-page .ticker-track p{padding-top:2px;padding-bottom:2px}
+  html[data-theme="retro"] body.home-page .ticker-track p{padding-top:2px;padding-bottom:2px;line-height:1.35}
   html[data-page-scale="125"] body.home-page main.wrap{padding-top:2px}
   html[data-page-scale="125"] .home-brief{margin-bottom:6px}
   html[data-page-scale="125"] .home-brief-v{font-size:13px}
@@ -430,7 +430,7 @@ html[data-theme="retro"] body.home-page .gb-tools select{
 }
 html[data-theme="retro"] body.home-page .ticker,
 html[data-theme="retro"] body.home-page .ticker .ticker-track p{
-  color:#86efac !important
+  color:#ffffff !important
 }
 html[data-theme="retro"] .home-locate{
   border-radius:0;

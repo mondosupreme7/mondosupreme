@@ -14,7 +14,7 @@ html[data-theme="retro"] *::after{border-radius:0!important;backdrop-filter:none
 .ring,.rubber,.ship-marker{border-radius:50%!important}
 .board-tools .size i,.dot-3,.dot-8,.dot-16{border-radius:50%!important}
 
-.ticker{overflow:hidden;background:#000;color:#86efac;border-bottom:3px ridge #808080;font-family:var(--mono);font-size:15px;line-height:1.3;padding-top:calc(env(safe-area-inset-top) / var(--page-scale, 1))}
+.ticker{overflow:hidden;background:#000;color:#fff;border-bottom:3px ridge #808080;font-family:var(--mono);font-size:15px;line-height:1.3;padding-top:calc(env(safe-area-inset-top) / var(--page-scale, 1));box-sizing:border-box}
 .ticker-track{display:flex;width:max-content;animation:ticker 32s linear infinite}
 .ticker-track p{margin:0;padding:7px 28px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .ticker .hot{background:#f00;color:#ff0;font-family:var(--display);font-weight:700;padding:0 4px;animation:blink 1s steps(2) infinite}
@@ -153,10 +153,10 @@ body.night::after{display:none}
 .cruise-note,.wiki-note{background:#ffffcc;color:#111827;border:3px ridge #dfdfdf;border-radius:0}
 @media (max-height:900px) and (max-width:900px){
  html[data-theme="retro"] body.home-page .ticker{
-  font-size:12px !important;line-height:1.15;border-bottom-width:2px
+  font-size:12px !important;line-height:1.35;border-bottom-width:2px;min-height:22px
  }
  html[data-theme="retro"] body.home-page .ticker .ticker-track p{
-  padding-top:0;padding-bottom:0;line-height:1.15
+  padding-top:2px;padding-bottom:2px;line-height:1.35
  }
  html[data-theme="retro"] body.home-page .ticker .globe{width:14px;height:14px}
  html[data-theme="retro"] body.home-page .ticker .flame{width:10px;height:14px}
@@ -185,7 +185,7 @@ html[data-theme="retro"] .quote-table .tick{color:#111827}
    green and the light heading colors on the dark retro bars. */
 html[data-theme="retro"]{
  --retro-ink:#111827;
- --retro-ticker-ink:#86efac;
+ --retro-ticker-ink:#ffffff;
  --retro-heading-on-navy:#ffffff;
  --retro-heading-on-crt:#fde047;
  --retro-live-bg:#9a3412;

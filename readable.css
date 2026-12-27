@@ -229,7 +229,7 @@ button, .btn, .site-nav a, .shell-tool, .win98-start, .win98-mute, .file-tab,
 }
 .mail-banner { background: #0b1f4b; color: #fde047; }
 .badge { background: #fde047; color: #111827; border-color: #111827; }
-.ticker { background: #000; color: #86efac; }
+.ticker { background: #000; color: #ffffff; }
 .ticker .hot { background: #991b1b; color: #ffffff; }
 @media (prefers-reduced-motion: no-preference) {
   .badge { animation: readable-blink 1s steps(2) infinite; }
@@ -845,7 +845,6 @@ html[data-theme="retro"] main.wrap {
   color: #111827 !important;
   border: 3px ridge #ffffff !important;
 }
-html[data-theme="retro"] .ticker,
 html[data-theme="retro"] .era-top,
 html[data-theme="retro"] .construct,
 html[data-theme="retro"] .construction,
@@ -854,8 +853,15 @@ html[data-theme="retro"] .rainbow-rule {
   max-width: 100%;
   overflow: hidden;
 }
-html[data-theme="retro"] .wordart-row,
-html[data-theme="retro"] .ticker-track {
+html[data-theme="retro"] body:not(.board-page) .ticker {
+  display: block !important;
+  max-width: 100%;
+  overflow: hidden;
+}
+html[data-theme="retro"] .wordart-row {
+  display: flex !important;
+}
+html[data-theme="retro"] body:not(.board-page) .ticker-track {
   display: flex !important;
 }
 html[data-theme="retro"] .wordart,
@@ -866,9 +872,26 @@ html[data-theme="retro"] .counter-label {
 html[data-theme="retro"] .counter { display: inline-flex !important; }
 html[data-theme="retro"] .ticker {
   background: #000 !important;
-  color: #86efac !important;
+  color: #ffffff !important;
   font-size: 13px !important;
   line-height: 1.35;
+  box-sizing: border-box;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+  padding-right: max(8px, env(safe-area-inset-right, 0px));
+}
+html[data-theme="retro"] .ticker,
+html[data-theme="retro"] .ticker p,
+html[data-theme="retro"] .ticker .ticker-track p,
+html[data-theme="retro"] .ticker a,
+html[data-theme="retro"] .ticker a:visited,
+html[data-theme="retro"] .ticker a:hover,
+html[data-theme="retro"] .ticker a:focus,
+html[data-theme="retro"] .ticker a:focus-visible {
+  color: #ffffff !important;
+}
+html[data-theme="retro"] .ticker a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 html[data-theme="retro"] .studio-nav,
 html[data-theme="retro"] .studio-dock {

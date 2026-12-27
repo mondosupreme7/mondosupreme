@@ -11,7 +11,8 @@ mondosupreme.theme.v2: light, dark, harbor, warm, retro.
 
 Also reads search/search.css and checks retro /search/ foreground /
 background pairs that sit on the teal panel, including hover, visited,
-and focus. Values come from the CSS, not from hardcoded pass colors.
+and focus. Also reads the retro site ticker colors from the CSS that
+paints `.ticker`. Values come from the CSS, not from hardcoded pass colors.
 
 Normal text needs 4.5:1. Focus rings need 3:1. Exit 0 when every pair
 passes, 1 when any pair fails.
@@ -695,6 +696,164 @@ def check_retro_search(css_path):
     return results, failures
 
 
+def collect_ticker_tokens(rules):
+    tokens = {}
+    token_sels = (
+        ":root",
+        "html",
+        'html[data-theme="retro"]',
+        "html[data-theme=\"retro\"]",
+    )
+    for parts, decls in rules:
+        if not any(part in token_sels for part in parts):
+            continue
+        for prop, value, _important in decls:
+            if prop.startswith("--"):
+                tokens[prop[2:]] = value
+    return tokens
+
+
+def first_color(value, tokens):
+    if not value:
+        return None
+    found = OUTLINE_COLOR_RE.search(value)
+    if found:
+        return resolve_value(found.group(1), tokens)
+    return resolve_value(value.split()[0], tokens)
+
+
+RETRO_TICKER_TEXT_SELECTORS = (
+    'html[data-theme="retro"] body.home-page .ticker .ticker-track p',
+    'html[data-theme="retro"] body.home-page .ticker',
+    'html[data-theme="retro"] .ticker .ticker-track p',
+    'html[data-theme="retro"] .ticker p',
+    'html[data-theme="retro"] .ticker',
+    ".ticker .ticker-track p",
+    ".ticker p",
+    ".ticker",
+)
+RETRO_TICKER_LINK_SELECTORS = (
+    'html[data-theme="retro"] .ticker a:focus-visible',
+    'html[data-theme="retro"] .ticker a:focus',
+    'html[data-theme="retro"] .ticker a:hover',
+    'html[data-theme="retro"] .ticker a:visited',
+    'html[data-theme="retro"] .ticker a',
+    ".ticker a:focus-visible",
+    ".ticker a:hover",
+    ".ticker a",
+)
+
+
+def check_retro_ticker():
+    # Load order for ticker paint: retro.css, then readable.css, then home.css.
+    retro = strip_comments(read(os.path.join(ROOT, "retro.css")))
+    readable = strip_comments(read(os.path.join(ROOT, "readable.css")))
+    home = strip_comments(read(os.path.join(ROOT, "home.css")))
+    rules = parse_rules(retro + "\n" + readable + "\n" + home)
+    tokens = collect_ticker_tokens(rules)
+    results = []
+    failures = []
+    bg_raw, _ = winning_value(
+        rules,
+        (
+            'html[data-theme="retro"] .ticker',
+            ".ticker",
+        ),
+        "background",
+        tokens,
+    )
+    if not bg_raw:
+        bg_raw, _ = winning_value(
+            rules,
+            (
+                'html[data-theme="retro"] .ticker',
+                ".ticker",
+            ),
+            "background-color",
+            tokens,
+        )
+    bg_raw = first_color(bg_raw, tokens) if bg_raw else None
+    teal_raw = resolve_value(tokens.get("bg"), tokens) or "#008080"
+    pairs = (
+        ("ticker text", RETRO_TICKER_TEXT_SELECTORS, "color", bg_raw, 4.5, "text"),
+        ("ticker text on teal", RETRO_TICKER_TEXT_SELECTORS, "color", teal_raw, 4.5, "text"),
+        ("ticker link", RETRO_TICKER_LINK_SELECTORS + RETRO_TICKER_TEXT_SELECTORS, "color", bg_raw, 4.5, "text"),
+        ("ticker link hover", (
+            'html[data-theme="retro"] .ticker a:hover',
+            'html[data-theme="retro"] .ticker a',
+            ".ticker a:hover",
+            ".ticker a",
+        ) + RETRO_TICKER_TEXT_SELECTORS, "color", bg_raw, 4.5, "hover"),
+        ("ticker link focus", (
+            'html[data-theme="retro"] .ticker a:focus-visible',
+            'html[data-theme="retro"] .ticker a:focus',
+            'html[data-theme="retro"] .ticker a',
+            ".ticker a:focus-visible",
+            ".ticker a",
+        ) + RETRO_TICKER_TEXT_SELECTORS, "color", bg_raw, 4.5, "focus-text"),
+        ("ticker hot", (
+            ".ticker .hot",
+            'html[data-theme="retro"] .ticker .hot',
+        ), "color", None, 4.5, "text"),
+    )
+    bg_rgb = parse_color(bg_raw) if bg_raw else None
+    teal_rgb = parse_color(teal_raw) if teal_raw else None
+    if not bg_rgb:
+        failures.append("retro ticker: missing ticker background (%s)" % bg_raw)
+        return results, failures
+    if not teal_rgb:
+        failures.append("retro ticker: missing teal canvas (%s)" % teal_raw)
+        return results, failures
+    hot_bg_raw, _ = winning_value(
+        rules,
+        (".ticker .hot", 'html[data-theme="retro"] .ticker .hot'),
+        "background",
+        tokens,
+    )
+    hot_bg_raw = first_color(hot_bg_raw, tokens) if hot_bg_raw else bg_raw
+    for name, selectors, prop, surface, minimum, kind in pairs:
+        fg_raw, _underline = winning_value(rules, selectors, prop, tokens)
+        fg_raw = first_color(fg_raw, tokens) if fg_raw else None
+        use_bg = hot_bg_raw if name == "ticker hot" else surface
+        fg = parse_color(fg_raw) if fg_raw else None
+        bg = parse_color(use_bg) if use_bg else None
+        if not fg or not bg:
+            line = "retro ticker: missing color for %s (%s on %s)" % (name, fg_raw, use_bg)
+            failures.append(line)
+            results.append((name, kind, fg_raw, use_bg, None, minimum, False))
+            continue
+        ratio = contrast_ratio(flatten(fg), flatten(bg))
+        ok = ratio + 1e-9 >= minimum
+        results.append((name, kind, fg_raw, use_bg, ratio, minimum, ok))
+        if not ok:
+            failures.append(
+                "retro ticker: %s %s on %s is %.2f:1 (needs %.1f:1) [%s]"
+                % (name, fg_raw, use_bg, ratio, minimum, kind)
+            )
+    focus_raw, _ = winning_value(
+        rules,
+        (
+            'html[data-theme="retro"] .ticker a:focus-visible',
+            ".ticker a:focus-visible",
+            "a:focus-visible",
+        ),
+        "outline",
+        tokens,
+    )
+    if focus_raw:
+        focus_rgb = parse_color(first_color(focus_raw, tokens) or "")
+        if focus_rgb:
+            ratio = contrast_ratio(flatten(focus_rgb), flatten(bg_rgb))
+            ok = ratio + 1e-9 >= 3.0
+            results.append(("ticker focus ring", "focus", first_color(focus_raw, tokens), bg_raw, ratio, 3.0, ok))
+            if not ok:
+                failures.append(
+                    "retro ticker: focus ring %s on %s is %.2f:1 (needs 3.0:1) [focus]"
+                    % (first_color(focus_raw, tokens), bg_raw, ratio)
+                )
+    return results, failures
+
+
 def check_chat_badge():
     # chat.css paints .chat-app .mbadge as #fff on #7f1d1d in every theme.
     fg = parse_color("#ffffff")
@@ -746,6 +905,17 @@ def main():
             % ("PASS" if ok else "FAIL", name, fg, bg, shown, minimum, kind)
         )
     all_failures.extend(search_failures)
+    ticker_results, ticker_failures = check_retro_ticker()
+    print("")
+    print("== retro site ticker ==")
+    print("Source: retro.css, readable.css, home.css")
+    for name, kind, fg, bg, ratio, minimum, ok in ticker_results:
+        shown = "missing" if ratio is None else "%.2f:1" % ratio
+        print(
+            "  %s  %s  %s on %s  %s  (min %.1f)  [%s]"
+            % ("PASS" if ok else "FAIL", name, fg, bg, shown, minimum, kind)
+        )
+    all_failures.extend(ticker_failures)
     print("")
     if all_notes:
         print("Notes (not counted as reading-surface failures):")
@@ -757,7 +927,7 @@ def main():
         for line in all_failures:
             print("  " + line)
         return 1
-    print("Contrast check passed: all 5 themes, .mbadge / .mbadge.is-web pairs, and retro /search/ teal-panel pairs meet WCAG AA.")
+    print("Contrast check passed: all 5 themes, .mbadge / .mbadge.is-web pairs, retro /search/ teal-panel pairs, and retro site ticker pairs meet WCAG AA.")
     return 0
 
 
