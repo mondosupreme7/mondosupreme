@@ -1123,11 +1123,22 @@ class PaperSettlementTest(unittest.TestCase):
 # $0.56. Gross P&L $183.20, costs $1.03, net $182.17. The gates, the fill rule,
 # the exit rule and the share count are the same as with no costs.
 # 
+def complete_sp500_list(*extra):
+    """A complete membership list so a fixture name can stay on the large-cap path."""
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    names = [letters[i // 26] + letters[i % 26] for i in range(400)]
+    for symbol in extra:
+        if symbol not in names:
+            names.append(symbol)
+    return names
+
+
 def cost_book(shares=20, first="2026-12-14", cash=1000):
     return {
         "account": {"startingCash": 1000, "openedOn": "2026-12-09", "goalEquity": 1000000},
         "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
         "balances": {"cash": cash},
+        "sp500Symbols": complete_sp500_list("XYZ"),
         "workingOrders": [{
             "id": "paper-test-XYZ", "status": "working", "side": "buy", "symbol": "XYZ", "name": "XYZ Corp",
             "orderType": "limit", "limitPrice": 46.65, "stop": 42.75, "target": 55.81, "shares": shares,
@@ -1690,6 +1701,7 @@ class SettlementReplayTest(unittest.TestCase):
 
     def test_unfundable_limit_touch_does_not_block_later_stop(self):
         book = PaperSettlementTest().filled()
+        book["sp500Symbols"] = complete_sp500_list("ZD", "ABC")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         book["balances"]["cash"] = 10
@@ -1722,6 +1734,7 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
 
     def unfundable_book(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         book["balances"]["cash"] = 10
@@ -1729,6 +1742,7 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
 
     def fundable_book(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         return book
@@ -1864,6 +1878,7 @@ class PreCostCashCheckTest(unittest.TestCase):
 
     def test_after_cost_start_unfundable_and_fundable_behavior_is_unchanged(self):
         poor = load_book()
+        poor["sp500Symbols"] = complete_sp500_list("ZD")
         poor["rules"]["costEffectiveFrom"] = "2026-11-01"
         poor["rules"]["slippagePerSidePct"] = 0.05
         poor["balances"]["cash"] = 10
@@ -1878,6 +1893,7 @@ class PreCostCashCheckTest(unittest.TestCase):
         self.assertEqual(held["openPositions"], [])
 
         rich = load_book()
+        rich["sp500Symbols"] = complete_sp500_list("ZD")
         rich["rules"]["costEffectiveFrom"] = "2026-11-01"
         rich["rules"]["slippagePerSidePct"] = 0.05
         filled, applied = settle.settle_book(
@@ -2036,6 +2052,7 @@ class NegativeCashRecoveryTest(unittest.TestCase):
 
     def test_positive_ledger_fill_that_would_go_negative_is_still_refused(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-12-14"
         book["balances"]["cash"] = 10
         original_fit = settle.fit_shares_to_cash
@@ -2124,6 +2141,7 @@ class AppendOnlyOrderRecordTest(unittest.TestCase):
 
     def test_negative_cash_guard_and_expiry_behavior_are_unchanged(self):
         book = load_book()
+        book["sp500Symbols"] = complete_sp500_list("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-12-14"
         book["balances"]["cash"] = 10
         held, applied = settle.settle_book(
@@ -2218,16 +2236,30 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
         plain = settle.size_paper_order(10000, 10000, 20, 10, strength=0)
         self.assertEqual(plain["shares"], 5)
         self.assertFalse(plain["cappedByAdv"])
-        loose = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=20_000_000)
-        self.assertEqual(loose["shares"], 5)
-        self.assertFalse(loose["cappedByAdv"])
-        tight = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=4_000)
+        large = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=None)
+        self.assertEqual(large["shares"], 5)
+        tight = settle.size_paper_order(
+            10000, 10000, 20, 10, strength=0, adv_dollar=4_000, require_adv=True,
+        )
         # 1% of $4,000 / $20 = 2 shares.
         self.assertEqual(tight["shares"], 2)
         self.assertTrue(tight["cappedByAdv"])
-        thousand = settle.size_paper_order(1000, 1000, 20, 19, strength=0, adv_dollar=20_000_000)
+        thousand = settle.size_paper_order(
+            1000, 1000, 20, 19, strength=0, adv_dollar=20_000_000, require_adv=True,
+        )
         self.assertFalse(thousand["cappedByAdv"])
         self.assertLessEqual(thousand["notional"], 1000)
+
+    def test_missing_adv_blocks_a_non_sp_order(self):
+        for bad in (None, 0, float("nan")):
+            blocked = settle.size_paper_order(
+                10000, 10000, 20, 10, strength=0, adv_dollar=bad, require_adv=True,
+            )
+            self.assertEqual(blocked["shares"], 0)
+            self.assertTrue(blocked["blockedByAdv"])
+        large = settle.size_paper_order(10000, 10000, 20, 10, strength=0, adv_dollar=None)
+        self.assertEqual(large["shares"], 5)
+        self.assertFalse(large["blockedByAdv"])
 
     def test_next_open_buy_fills_at_the_open(self):
         book = cost_book()
@@ -2258,6 +2290,7 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
 
     def test_non_sp_fill_records_cost_side_and_h_without_stress_in_equity(self):
         book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
         book["workingOrders"][0]["sp500"] = False
         history = _history_bars("2026-12-14")
         filled, _applied = settle.settle_book(
@@ -2278,9 +2311,9 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
         )
         self.assertGreater(position["stressCostUsdA"], base_cost)
 
-    def test_sp500_flag_keeps_the_large_cap_rate(self):
+    def test_confirmed_member_keeps_the_large_cap_rate_even_if_flagged_false(self):
         book = cost_book()
-        book["workingOrders"][0]["sp500"] = True
+        book["workingOrders"][0]["sp500"] = False
         filled, _applied = settle.settle_book(
             book,
             {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
@@ -2289,6 +2322,19 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
         self.assertEqual(filled["openPositions"][0]["costPerSidePct"], 0.05)
         self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.47)
         self.assertEqual(filled["openPositions"][0]["costPath"], "large-cap")
+
+    def test_short_history_holds_the_small_cap_fill(self):
+        book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        held, applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(applied, ["2026-12-14"])
+        self.assertEqual(held["openPositions"], [])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        self.assertEqual(held["balances"]["cash"], 1000)
 
     def test_other_order_types_still_fail(self):
         book = cost_book()

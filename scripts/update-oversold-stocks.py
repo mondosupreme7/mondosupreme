@@ -3198,10 +3198,21 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None,
         cash = ((book or {}).get("balances") or {}).get("cash") or 0
     entry = (row or {}).get("entryHigh") or (row or {}).get("price")
     stop = (row or {}).get("stop")
-    sized = settle.size_paper_order(
-        equity, cash, entry, stop, rules=(book or {}).get("rules"),
-        adv_dollar=(row or {}).get("medianDollarVolume20"),
-    )
+    members = None
+    try:
+        import spread_cost
+        members = spread_cost.load_sp500_symbols()
+    except Exception:
+        members = None
+    large_cap = settle.spread_cost.uses_large_cap_path({"symbol": symbol}, members=members)
+    if large_cap:
+        sized = settle.size_paper_order(equity, cash, entry, stop, rules=(book or {}).get("rules"))
+    else:
+        sized = settle.size_paper_order(
+            equity, cash, entry, stop, rules=(book or {}).get("rules"),
+            adv_dollar=(row or {}).get("medianDollarVolume20"),
+            require_adv=True,
+        )
     clock = now or eastern_now()
     indicators = guard.indicators_from_bars(guard.completed_daily_bars(bars, clock)) if bars else _swing_indicators(row or {})
     # Relative strength uses completed SPY bars only. Market ret21/ret63 can

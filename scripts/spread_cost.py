@@ -7,8 +7,8 @@ This module does not place orders, change a swing gate, or invent a
 parameter that the spec does not name.
 
 S&P 500 membership, when needed, is the same Wikipedia constituents table
-the screener already reads. A failed read returns None so the caller can
-keep the existing large-cap cost path.
+the screener already reads. A failed read returns None. Unknown membership
+does not take the large-cap cost path.
 """
 
 from __future__ import annotations
@@ -75,18 +75,25 @@ def daily_spreads(highs, lows):
 
 
 def mean_spread_20(spreads):
-    """S20: mean of up to 20 daily S values. Needs at least 15 valid values."""
-    valid = [value for value in spreads if value is not None and math.isfinite(value)]
-    window = valid[-WINDOW:]
-    if len(window) < MIN_VALID_S:
+    """S20: mean of valid S values in the last 20 sessions only.
+
+    Sessions older than those 20 are ignored, even when a later session is
+    invalid. Fewer than 15 valid values in that window is missing.
+    """
+    window = list(spreads or [])[-WINDOW:]
+    valid = [value for value in window if value is not None and math.isfinite(value)]
+    if len(valid) < MIN_VALID_S:
         return None
-    return sum(window) / len(window)
+    return sum(valid) / len(valid)
 
 
 def half_spread_h(highs, lows):
     """h = S20 / 2 on the bars supplied, which must end at the prior close."""
-    spreads = daily_spreads(highs, lows)
-    # Drop the leading None so the mean is over daily S values only.
+    if not highs or not lows or len(highs) != len(lows):
+        return None
+    # One extra prior bar lets the first session in the 20-day window form an S.
+    start = max(0, len(highs) - (WINDOW + 1))
+    spreads = daily_spreads(highs[start:], lows[start:])
     s20 = mean_spread_20(spreads[1:] if spreads else [])
     if s20 is None:
         return None
@@ -94,13 +101,16 @@ def half_spread_h(highs, lows):
 
 
 def sigma20(closes):
-    """Sample stdev of 20 close-to-close log returns. Needs 21 closes."""
+    """Sample stdev of close-to-close log returns in the last 20 sessions.
+
+    Uses the returns that exist in that window. Fewer than 15 returns is missing.
+    """
     values = [_finite_positive(close) for close in closes or []]
-    if any(value is None for value in values) or len(values) < WINDOW + 1:
+    if any(value is None for value in values) or len(values) < MIN_VALID_S + 1:
         return None
     window = values[-(WINDOW + 1):]
     returns = [math.log(window[i] / window[i - 1]) for i in range(1, len(window))]
-    if len(returns) < WINDOW:
+    if len(returns) < MIN_VALID_S:
         return None
     mean = sum(returns) / len(returns)
     variance = sum((item - mean) ** 2 for item in returns) / (len(returns) - 1)
@@ -108,7 +118,11 @@ def sigma20(closes):
 
 
 def median_dollar_volume(closes, volumes, window=WINDOW):
-    """Median of close x volume over `window` sessions. None if the window is short."""
+    """Median of close x volume over the last `window` sessions.
+
+    At least 15 valid sessions are required. A short window uses the sessions
+    that exist. Missing or non-finite volume makes the median missing.
+    """
     if closes is None or volumes is None or len(closes) != len(volumes):
         return None
     dollars = []
@@ -121,11 +135,13 @@ def median_dollar_volume(closes, volumes, window=WINDOW):
         if price is None or not math.isfinite(shares) or shares < 0:
             return None
         dollars.append(price * shares)
-    if len(dollars) < window:
+    sample = dollars[-window:]
+    needed = MIN_VALID_S if window >= WINDOW else window
+    if len(sample) < needed:
         return None
-    sample = sorted(dollars[-window:])
-    mid = window // 2
-    if window % 2:
+    sample = sorted(sample)
+    mid = len(sample) // 2
+    if len(sample) % 2:
         return sample[mid]
     return (sample[mid - 1] + sample[mid]) / 2.0
 
@@ -171,16 +187,21 @@ def stress_figures(rate):
     return STRESS_A * value, STRESS_B * value
 
 
-def adv_share_cap(adv_usd, price):
-    """shares <= 1% of ADV20_$ / price. None when ADV or price is missing."""
-    price = _finite_positive(price)
+def adv_is_usable(adv_usd):
+    """True only when ADV is a positive finite number."""
     try:
         adv = float(adv_usd)
     except (TypeError, ValueError):
+        return False
+    return math.isfinite(adv) and adv > 0
+
+
+def adv_share_cap(adv_usd, price):
+    """shares <= 1% of ADV20_$ / price. None when ADV or price is missing."""
+    price = _finite_positive(price)
+    if price is None or not adv_is_usable(adv_usd):
         return None
-    if price is None or not math.isfinite(adv) or adv <= 0:
-        return None
-    return int(math.floor(ADV_CAP_FRACTION * adv / price))
+    return int(math.floor(ADV_CAP_FRACTION * float(adv_usd) / price))
 
 
 def prior_session_rows(series, day):
@@ -205,22 +226,22 @@ def estimate_from_prior_bars(series, day, order_usd):
     """h, sigma20, ADV20_$, and cost_side from bars ending at the prior close.
 
     Split-adjusted OHLC is used for Corwin-Schultz and sigma. ADV20_$ is the
-    median of close x volume on the same 20 sessions. Missing inputs return
-    None fields; the caller then uses the 0.10% floor.
+    median of close x volume on the same sessions. The PREREG minimum is at
+    least 15 valid values in the last 20 sessions. Missing inputs leave
+    cost_side as None. The caller must hold or skip the fill. The 0.10% floor
+    is applied only after a complete estimate exists.
     """
     rows = prior_session_rows(series, day)
     highs = [row[1].get("high") for row in rows]
     lows = [row[1].get("low") for row in rows]
     closes = [row[1].get("close") for row in rows]
     volumes = [row[1].get("volume") for row in rows]
-    h = half_spread_h(highs, lows) if len(rows) >= MIN_VALID_S + 1 else None
+    h = half_spread_h(highs, lows)
     sigma = sigma20(closes)
     adv = None
     if volumes and all(volume is not None for volume in volumes[-WINDOW:]):
         adv = median_dollar_volume(closes, volumes)
-    rate = cost_side(h, sigma, order_usd, adv) if h is not None else None
-    if rate is None:
-        rate = FLOOR
+    rate = cost_side(h, sigma, order_usd, adv)
     stress_a, stress_b = stress_figures(rate)
     return {
         "h": h,
@@ -229,6 +250,7 @@ def estimate_from_prior_bars(series, day, order_usd):
         "cost_side": rate,
         "stressA": stress_a,
         "stressB": stress_b,
+        "eligible": rate is not None,
     }
 
 
@@ -322,21 +344,52 @@ def record_flag_is_sp500(record):
     return None
 
 
-def uses_large_cap_path(record, book=None, members=None):
-    """True when this name stays on the existing 0.05%/side path.
+def normalize_member_symbol(symbol):
+    """S&P tickers use '-' for share classes: BRK.B and BRK-B are the same name."""
+    return str(symbol or "").strip().upper().replace(".", "-")
 
-    Order of decision: explicit flag, book.sp500Symbols, loaded membership,
-    then the large-cap default when membership is unknown.
+
+def _normalized_members(members):
+    if members is None:
+        return None
+    found = set()
+    for item in members:
+        symbol = normalize_member_symbol(item)
+        if symbol:
+            found.add(symbol)
+    return found
+
+
+def membership_lists(book=None, members=None):
+    """Complete (>= SP500_MIN) and partial membership sets, symbols normalized."""
+    complete = None
+    partial = None
+    for source in (
+        book.get("sp500Symbols") if isinstance(book, dict) else None,
+        members,
+    ):
+        listed = _normalized_members(source) if isinstance(source, (list, tuple, set)) else None
+        if not listed:
+            continue
+        if len(listed) >= SP500_MIN:
+            complete = listed
+        elif partial is None:
+            partial = listed
+    return complete, partial
+
+
+def uses_large_cap_path(record, book=None, members=None):
+    """True only when membership is confirmed as S&P 500.
+
+    A complete list is authoritative. Flags and a partial list cannot move a
+    confirmed member onto the small-cap path, and cannot move a confirmed
+    non-member onto the large-cap path. A name that appears on a partial list
+    is a confirmed member. Unknown membership fails closed: not large-cap.
     """
-    flag = record_flag_is_sp500(record)
-    if flag is not None:
-        return flag
-    symbol = str((record or {}).get("symbol") or "").upper()
-    listed = None
-    if isinstance(book, dict) and isinstance(book.get("sp500Symbols"), (list, tuple, set)):
-        listed = {str(item).upper() for item in book["sp500Symbols"]}
-    elif members is not None:
-        listed = {str(item).upper() for item in members}
-    if listed is None:
+    symbol = normalize_member_symbol((record or {}).get("symbol"))
+    complete, partial = membership_lists(book, members)
+    if complete is not None:
+        return symbol in complete
+    if partial is not None and symbol in partial:
         return True
-    return symbol in listed
+    return False

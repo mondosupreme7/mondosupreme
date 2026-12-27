@@ -134,8 +134,9 @@ Marks and accounting
     keep rules.slippagePerSidePct (default 0.05) percent of that leg's
     notional, the same 0.05% per side the day-trade book applies as slippage.
     Names known to be outside the S&P 500 use the frozen small-cap formula
-    cost_side = max(0.10%, 1.5 x h + impact). Unknown membership stays on the
-    large-cap path. The cost is a separate cash debit in
+    cost_side = max(0.10%, 1.5 x h + impact). Unknown membership does not take
+    the large-cap path. A small-cap fill whose estimator inputs are short of
+    the PREREG minimum is held, not charged the 0.10% floor. The cost is a separate cash debit in
     whole cents, round half up, so a $6 stock is not rounded to a zero cost.
     Stress A (1.5 x cost_side) and Stress B (2.0 x cost_side) are recorded
     beside the base cost. Equity uses the base cost only.
@@ -326,9 +327,10 @@ def cost_rate(book, day):
 def cost_for_record(book, record, day, bars, price_cents, shares):
     """Base per-side rate and the fill-record cost fields.
 
-    Large-cap / unknown membership keeps cost_rate. A name known to sit
-    outside the S&P 500 uses the frozen small-cap formula on bars ending at
-    the prior close. Stress figures are returned beside the base rate.
+    Confirmed S&P 500 membership keeps cost_rate. Every other name, including
+    unknown membership, uses the frozen small-cap formula on bars ending at
+    the prior close. A missing estimate returns rate None so the fill is held.
+    Stress figures are returned beside the base rate.
     """
     base = cost_rate(book, day)
     info = {
@@ -352,6 +354,15 @@ def cost_for_record(book, record, day, bars, price_cents, shares):
     except (TypeError, ValueError):
         order_usd = 0.0
     estimate = spread_cost.estimate_from_prior_bars(series, day, order_usd)
+    if estimate.get("cost_side") is None:
+        info.update({
+            "costSide": None,
+            "h": estimate.get("h"),
+            "costPath": "small-cap",
+            "stressCostSideA": None,
+            "stressCostSideB": None,
+        })
+        return None, info
     rate = Decimal(str(estimate["cost_side"]))
     info.update({
         "costSide": float(rate),
@@ -1578,7 +1589,7 @@ def swing_strength(score):
     return (value - SCORE_FLOOR) / (SCORE_CEILING - SCORE_FLOOR)
 
 
-def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=None, max_pct=None, rules=None, session=None, adv_dollar=None):
+def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=None, max_pct=None, rules=None, session=None, adv_dollar=None, require_adv=False):
     """Share count for a new paper order. Does not write the ledger.
 
     Risk dollars are equity times the percent on the ledger rules. When the
@@ -1586,8 +1597,10 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
     are floor(risk dollars / (entry - stop)). Available cash and 100% of
     equity then cap the count. Cash above equity cannot lever the book.
     Pass session to use the prior percent on dates before sizingEffectiveFrom.
-    When adv_dollar is given, shares are also capped at 1% of that ADV divided
-    by the entry price. A missing ADV leaves the existing caps unchanged.
+    When require_adv is set, a missing, zero, or non-finite ADV blocks the
+    order, and a usable ADV caps shares at 1% of ADV divided by the entry
+    price. Large-cap sizing leaves require_adv unset, so a missing ADV does
+    not change that path.
     """
     stored_min, stored_max = paper_risk_band(rules, session)
     minimum = stored_min if min_pct is None else _pct_decimal(min_pct, stored_min)
@@ -1622,6 +1635,7 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
         "cappedByCash": False,
         "cappedByBook": False,
         "cappedByAdv": False,
+        "blockedByAdv": False,
     }
     if entry_cents <= 0 or distance <= 0 or equity_cents <= 0:
         empty["reason"] = "No shares. The entry has to be above the stop, and the book has to have equity."
@@ -1638,11 +1652,19 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
     if shares > book_shares:
         shares = book_shares
     capped_adv = False
-    if adv_dollar is not None:
-        adv_cap = spread_cost.adv_share_cap(adv_dollar, entry)
-        if adv_cap is not None and shares > adv_cap:
-            shares = adv_cap
-            capped_adv = True
+    blocked_adv = False
+    if require_adv:
+        if not spread_cost.adv_is_usable(adv_dollar):
+            shares = 0
+            blocked_adv = True
+        else:
+            adv_cap = spread_cost.adv_share_cap(adv_dollar, entry)
+            if adv_cap is None:
+                shares = 0
+                blocked_adv = True
+            elif shares > adv_cap:
+                shares = adv_cap
+                capped_adv = True
     if shares < 0:
         shares = 0
     risk_cents = shares * distance
@@ -1657,6 +1679,7 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
         "cappedByCash": capped_cash,
         "cappedByBook": capped_book,
         "cappedByAdv": capped_adv,
+        "blockedByAdv": blocked_adv,
     }
     result["reason"] = size_reason(result)
     return result
@@ -1665,6 +1688,8 @@ def size_paper_order(equity, cash_available, entry, stop, strength=0, min_pct=No
 def size_reason(sized):
     """One line for a newly sized paper order."""
     if not sized.get("shares"):
+        if sized.get("blockedByAdv"):
+            return "No shares. The 20-day median dollar volume is missing, so the order is blocked."
         if sized.get("cappedByCash"):
             return "No shares. One share would cost more than the available cash. Cash only, no leverage."
         return "No shares. The risk budget does not buy one share at this stop distance."
@@ -1975,6 +2000,13 @@ def apply_session(book, day, bars):
             price = swing_fill_price.limit_fill_price(bar, limit)
         if price is not None:
             rate, cost_info = cost_for_record(book, order, day, bars, price, shares_of(order))
+            if rate is None:
+                # Small-cap inputs short of the PREREG minimum. Hold the fill.
+                # The fill window still expires on its last session.
+                if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
+                    apply_expiry(book, order, day, stamp, window)
+                mark_record_settled_session(book, order_key, day)
+                continue
             fill_order = order
             fits = fit_shares_to_cash(shares_of(order), price, rate, cash)
             if fits < 1:
@@ -2054,6 +2086,10 @@ def apply_session(book, day, bars):
             exit_rate, exit_info = cost_for_record(
                 book, position, day, bars, price, shares_of(position)
             )
+            if exit_rate is None:
+                mark_position(position, bar["close"], stamp)
+                mark_record_settled_session(book, position_key, day)
+                continue
         elif position.get("costPerSidePct"):
             stamped = Decimal(str(position.get("costPerSidePct"))) / Decimal(100)
             stress_a, stress_b = spread_cost.stress_figures(float(stamped))
