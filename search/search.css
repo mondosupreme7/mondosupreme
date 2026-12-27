@@ -271,28 +271,29 @@ html[data-page-scale="125"] body.search-page .studio-dock :is(a,button) > span:l
   .ask-intro h1{font-size:1.55rem}
   body.search-page main.ask-main{padding-top:4px}
 }
+/* Short phones: keep the Dictate / topics / privacy summary fully above the dock. */
 @media (max-width:900px) and (max-height:720px){
-  body.search-page .hollis{width:56px;height:68px}
+  body.search-page .hollis{width:56px;height:64px}
   body.search-page .ask-hero{margin-bottom:4px}
-  body.search-page .hollis-say{margin:6px 0 4px;padding:6px 10px}
-  body.search-page .ask-status{margin:4px 2px}
-  body.search-page .ask-examples{gap:0;margin:0 0 4px}
-  html[data-theme="retro"] body.search-page .ask-example:last-child{margin-bottom:0}
+  body.search-page .hollis-say{margin:6px 0 4px}
+  body.search-page .ask-examples{gap:4px;margin:0 0 4px}
+  body.search-page .ask-tools{margin-bottom:4px}
+  html[data-theme="retro"] body.search-page .hollis{width:48px;height:56px}
   html[data-theme="retro"] body.search-page .ask-hero{margin-bottom:0}
-  html[data-theme="retro"] body.search-page .hollis-say{margin-top:2px;margin-bottom:2px}
-  html[data-theme="retro"] body.search-page .ask-status{margin-top:2px;margin-bottom:2px}
-}
-@media (max-width:900px) and (max-height:720px){
-  body.search-page #wireWin{margin-top:56px}
+  html[data-theme="retro"] body.search-page .ask-status{margin:4px 2px}
 }
 @media (max-width:359px) and (max-height:720px){
-  body.search-page .ask-examples .ask-example:nth-child(n+4){margin-top:96px}
-  body.search-page .ask-hero{margin-bottom:0}
-  body.search-page .hollis-say{margin:4px 0}
-  body.search-page .ask-status{margin:2px}
-}
-@media (max-width:900px) and (min-height:721px) and (max-height:900px){
-  body.search-page #wireWin{margin-top:216px}
+  body.search-page .hollis{width:48px;height:56px}
+  body.search-page .hollis-say{margin:4px 0;padding:6px 10px}
+  body.search-page .ask-status{margin:4px 2px}
+  body.search-page .ask-example{padding:6px 8px}
+  html[data-theme="retro"] body.search-page .hollis{width:44px;height:48px}
+  html[data-theme="retro"] body.search-page .ask-hero{margin-bottom:0}
+  html[data-theme="retro"] body.search-page .hollis-say{margin:2px 0;padding:4px 8px}
+  html[data-theme="retro"] body.search-page .ask-examples{gap:0;margin:0}
+  html[data-theme="retro"] body.search-page .ask-example{padding:4px 6px;min-height:44px}
+  html[data-theme="retro"] body.search-page .ask-tools{margin:0}
+  html[data-theme="retro"] body.search-page .ask-tools summary{padding:6px 8px;gap:6px}
 }
 @media (min-width:800px) and (min-height:760px){
   .hollis{width:104px;height:128px}

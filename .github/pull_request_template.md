@@ -20,7 +20,7 @@
 
 - [ ] WebKit iPhone 13, dark, 390px, plus a 320px check
 - [ ] Before and after screenshots, each labelled with the viewport actually used (e.g. "WebKit iPhone 13, 390×664, dark")
-- [ ] Nothing hidden behind the bottom dock
+- [ ] Dock: content may scroll under the opaque dock; last content and the Privacy link scroll fully clear (shared --dock-clear); no primary control needed on first load sits mostly under the dock.
 - [ ] No mid-word breaks at 320px (`overflow-wrap` is a fallback only)
 - [ ] Tap targets at least 44px, text at least 12px
 - [ ] WCAG AA contrast in all 5 themes, and 3:1 for focus and selection states
