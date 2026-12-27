@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-26T17:39:44Z",
+ "fetchedAt": "2026-12-27T18:03:22Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,36 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "r5kVX1CxhDU",
+   "title": "Reviewing My Best and Worst Recipes of 2026",
+   "channel": "Brian Lagerstrom",
+   "handle": "brianlagerstrom",
+   "published": "2026-12-27",
+   "thumbnail": "https://i.ytimg.com/vi/r5kVX1CxhDU/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=r5kVX1CxhDU",
+   "ingredients": [
+    "*As an Amazon Associate I earn from qualifying purchases**"
+   ],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Ranking my 2026 recipes and why I had to change the way I make videos. Increase muscle mass and decrease fat with David. Head to  to get a free carton with an order of four or more. ▶️WATCH NEXT: PEANUT BUTTER COOKIE:  GUMBO:  SALSA 3 WAYS:  CHEAP RESTAURANT GEAR:  SHRIMP ROLL:  CHILI WONTONS:  PEACH COBBLER:  MUSSELS:  NEAPOLITAN PIZZA:  WHOLE TENDERLOIN:  CAST IRON FOCACCIA:  ONE POT RIGATONI:  📝 DETAILED RECIPES ON MY BLOG:  DESCRIPTION: 🔪MY GEAR: LAGERSTROM HOME GOODS GARLIC PRESS: CUTTING BOARD:  6.75 QT DUTCH OVEN:  PORTABLE SINGLE BURNER:  HALF SHEET PAN:  HALF SHEET WIRE RACK:  IMMERSI"
+  },
+  {
+   "videoId": "95cBTD4dSSc",
+   "title": "Hot Soup, Zero Cooking, Full Flavor",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-27",
+   "thumbnail": "https://i.ytimg.com/vi/95cBTD4dSSc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=95cBTD4dSSc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Ready for a change from your usual work lunch? These DIY instant soup kits are easy to prep ahead and make a hot, satisfying meal in just 5 minutes. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniq"
+  },
   {
    "videoId": "RCqjne1B5Vc",
    "title": "The Simple Technique for Tender, Juicy Meat Every Time | Techniquely with Lan Lam",
@@ -1815,34 +1845,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "It's a Warm and Koji Thanksgiving over on my Patreon! Get all the written recipes for the season when you sign up for free:  Miso Caramel Apple Tarte Tatin Recipe:  Koji Whipped Cream Recipe:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, and Every Night is Pizza Night) wherev"
-  },
-  {
-   "videoId": "p40yAFI_DIs",
-   "title": "Recipe: Koji-Brined Roast Turkey with Garlic-Scallion Mayo",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-21",
-   "thumbnail": "https://i.ytimg.com/vi/p40yAFI_DIs/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=p40yAFI_DIs",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including this Koji-Brined Spatchcocked Turkey!"
-  },
-  {
-   "videoId": "QFpPO3xys6A",
-   "title": "Chris Young & Kenji López-Alt Answer Your Turkey Questions!",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-21",
-   "thumbnail": "https://i.ytimg.com/vi/QFpPO3xys6A/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=QFpPO3xys6A",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Chris and I asked for your nerdiest turkey questions before Thanksgiving Day!"
   }
  ]
 }
