@@ -24,6 +24,8 @@ os.environ.setdefault(
     str(Path(tempfile.gettempdir()) / "mondo-paper-settlement-buys.json"),
 )
 
+os.environ.setdefault("SP500_CACHE_PATH", str(Path(tempfile.gettempdir()) / "mondo-sp500-cache-absent.json"))
+
 import paper_settlement as settle
 
 EASTERN = ZoneInfo("America/New_York")
@@ -2335,6 +2337,72 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
         self.assertEqual(held["openPositions"], [])
         self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
         self.assertEqual(held["balances"]["cash"], 1000)
+
+    def test_stop_fills_when_volume_is_missing_and_price_later_recovers(self):
+        book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        history = _history_bars("2026-12-14")
+        filled, _applied = settle.settle_book(
+            book, {"XYZ": history}, at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(filled["openPositions"][0]["costPath"], "small-cap")
+        stop_day = "2026-12-15"
+        recover_day = "2026-12-16"
+        bars = {"XYZ": dict(history)}
+        bars["XYZ"][stop_day] = bar(46.00, 46.50, 42.00, 43.00)
+        bars["XYZ"][recover_day] = bar(48.00, 50.00, 47.50, 49.00)
+        for day_key, quote in list(bars["XYZ"].items()):
+            if day_key < stop_day:
+                stripped = dict(quote)
+                stripped.pop("volume", None)
+                bars["XYZ"][day_key] = stripped
+        stopped, applied = settle.settle_book(filled, bars, at("2026-12-16T16:30:00-05:00"))
+        self.assertEqual(applied, [stop_day, recover_day])
+        self.assertEqual(stopped["openPositions"], [])
+        trade = stopped["closedTrades"][0]
+        self.assertEqual(trade["exitReason"], "stop")
+        self.assertEqual(trade["exitPrice"], 42.75)
+        self.assertTrue(str(trade.get("exitAt") or "").startswith(stop_day))
+        exit_event = next(event for event in stopped["events"] if event.get("type") == "exit")
+        self.assertTrue(exit_event.get("costEstimated"))
+        self.assertTrue(exit_event.get("costEstimateReason"))
+
+    def test_aapl_buy_limit_replay_stays_on_the_large_cap_path(self):
+        book = cost_book()
+        book["workingOrders"][0]["symbol"] = "AAPL"
+        book["workingOrders"][0]["name"] = "Apple"
+        book["sp500Symbols"] = complete_sp500_list("AAPL")
+        filled, _applied = settle.settle_book(
+            book,
+            {"AAPL": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(filled["openPositions"][0]["entryPrice"], 46.65)
+        self.assertEqual(filled["openPositions"][0]["costPath"], "large-cap")
+        self.assertEqual(filled["openPositions"][0]["costPerSidePct"], 0.05)
+        self.assertEqual(filled["openPositions"][0]["entryCostUsd"], 0.47)
+
+    def test_unknown_membership_holds_the_entry_and_does_not_use_small_cap_cost(self):
+        book = cost_book()
+        book.pop("sp500Symbols", None)
+        cache = Path(tempfile.gettempdir()) / "mondo-sp500-cache-empty.json"
+        if cache.exists():
+            cache.unlink()
+        previous = os.environ.get("SP500_CACHE_PATH")
+        os.environ["SP500_CACHE_PATH"] = str(cache)
+        settle.spread_cost.reset_sp500_cache()
+        held, _applied = settle.settle_book(
+            book,
+            {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+            at("2026-12-14T16:30:00-05:00"),
+        )
+        self.assertEqual(held["openPositions"], [])
+        self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        settle.spread_cost.reset_sp500_cache()
+        if previous is None:
+            os.environ.pop("SP500_CACHE_PATH", None)
+        else:
+            os.environ["SP500_CACHE_PATH"] = previous
 
     def test_other_order_types_still_fail(self):
         book = cost_book()

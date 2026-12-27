@@ -327,10 +327,10 @@ def cost_rate(book, day):
 def cost_for_record(book, record, day, bars, price_cents, shares):
     """Base per-side rate and the fill-record cost fields.
 
-    Confirmed S&P 500 membership keeps cost_rate. Every other name, including
-    unknown membership, uses the frozen small-cap formula on bars ending at
-    the prior close. A missing estimate returns rate None so the fill is held.
-    Stress figures are returned beside the base rate.
+    Confirmed S&P 500 membership keeps cost_rate. A confirmed non-member uses
+    the frozen small-cap formula. Unknown membership returns rate None so a
+    new entry is held. A missing small-cap estimate also returns None for an
+    entry. Stress figures are returned beside the base rate.
     """
     base = cost_rate(book, day)
     info = {
@@ -343,7 +343,11 @@ def cost_for_record(book, record, day, bars, price_cents, shares):
     if not base:
         return Decimal(0), info
     members = _SP500_MEMBERS if _SETTLE_PATH_ACTIVE else None
-    if spread_cost.uses_large_cap_path(record, book, members):
+    status = spread_cost.membership_status(record, book, members)
+    if status == "unknown":
+        info.update({"costSide": None, "costPath": "unknown"})
+        return None, info
+    if status == "member":
         stress_a, stress_b = spread_cost.stress_figures(float(base))
         info["stressCostSideA"] = stress_a
         info["stressCostSideB"] = stress_b
@@ -372,6 +376,43 @@ def cost_for_record(book, record, day, bars, price_cents, shares):
         "stressCostSideB": estimate["stressB"],
     })
     return rate, info
+
+
+def conservative_exit_cost(book, position, day, bars, price_cents, shares):
+    """Exit cost that never holds the exit.
+
+    Uses the 2x stress cost_side when the model can be computed, otherwise
+    the last valid cost_side times 2, otherwise 1.00% per side.
+    """
+    rate, info = cost_for_record(book, position, day, bars, price_cents, shares)
+    if rate is not None and info.get("costPath") != "unknown":
+        # A complete model still exits at the base cost. Conservative fallbacks
+        # apply only when that model cannot be computed.
+        return rate, info, False, None
+    last = position.get("cost_side")
+    if last is None:
+        last = position.get("costSide")
+    try:
+        last = float(last)
+    except (TypeError, ValueError):
+        last = None
+    if last is not None and last > 0:
+        estimated = Decimal(str(last * 2))
+        reason = "model inputs missing; last valid cost_side x 2"
+    else:
+        estimated = Decimal(str(spread_cost.EXIT_FALLBACK_COST))
+        reason = "model inputs missing; fallback 1.00% per side"
+    stress_a, stress_b = spread_cost.stress_figures(float(estimated))
+    info = {
+        "costSide": float(estimated),
+        "h": position.get("h"),
+        "costPath": position.get("costPath") or "small-cap",
+        "stressCostSideA": stress_a,
+        "stressCostSideB": stress_b,
+        "costEstimated": True,
+        "costEstimateReason": reason,
+    }
+    return estimated, info, True, reason
 
 
 def stamp_cost_fields(target, info, notional_cents):
@@ -2001,7 +2042,7 @@ def apply_session(book, day, bars):
         if price is not None:
             rate, cost_info = cost_for_record(book, order, day, bars, price, shares_of(order))
             if rate is None:
-                # Small-cap inputs short of the PREREG minimum. Hold the fill.
+                # Missing entry inputs, or unknown S&P membership. Hold the entry.
                 # The fill window still expires on its last session.
                 if session_count(parse_day(order["firstEligibleSession"]), day) >= window:
                     apply_expiry(book, order, day, stamp, window)
@@ -2082,28 +2123,40 @@ def apply_session(book, day, bars):
         exit_rate = None
         exit_info = None
         members = _SP500_MEMBERS if _SETTLE_PATH_ACTIVE else None
-        if position.get("costPath") == "small-cap" or not spread_cost.uses_large_cap_path(position, book, members):
-            exit_rate, exit_info = cost_for_record(
+        status = spread_cost.membership_status(position, book, members)
+        large_cap_exit = (
+            position.get("costPath") == "large-cap"
+            or status == "member"
+            or (status == "unknown" and position.get("costPath") != "small-cap")
+        )
+        if large_cap_exit:
+            if position.get("costPerSidePct"):
+                stamped = Decimal(str(position.get("costPerSidePct"))) / Decimal(100)
+                stress_a, stress_b = spread_cost.stress_figures(float(stamped))
+                exit_info = {
+                    "costSide": float(stamped),
+                    "h": position.get("h"),
+                    "costPath": "large-cap",
+                    "stressCostSideA": stress_a,
+                    "stressCostSideB": stress_b,
+                }
+        else:
+            exit_rate, exit_info, estimated, estimate_reason = conservative_exit_cost(
                 book, position, day, bars, price, shares_of(position)
             )
-            if exit_rate is None:
-                mark_position(position, bar["close"], stamp)
-                mark_record_settled_session(book, position_key, day)
-                continue
-        elif position.get("costPerSidePct"):
-            stamped = Decimal(str(position.get("costPerSidePct"))) / Decimal(100)
-            stress_a, stress_b = spread_cost.stress_figures(float(stamped))
-            exit_info = {
-                "costSide": float(stamped),
-                "h": position.get("h"),
-                "costPath": position.get("costPath") or "large-cap",
-                "stressCostSideA": stress_a,
-                "stressCostSideB": stress_b,
-            }
+            if estimated:
+                exit_info["costEstimated"] = True
+                exit_info["costEstimateReason"] = estimate_reason
         cash = record_exit(
             book, position, day, stamp, reason, price, bar, from_above, cash,
             exit_rate=exit_rate, cost_info=exit_info,
         )
+        if exit_info and exit_info.get("costEstimated"):
+            book["events"][-1]["costEstimated"] = True
+            book["events"][-1]["costEstimateReason"] = exit_info.get("costEstimateReason")
+            if book.get("closedTrades"):
+                book["closedTrades"][-1]["costEstimated"] = True
+                book["closedTrades"][-1]["costEstimateReason"] = exit_info.get("costEstimateReason")
         cancel_remainder_after_exit(book, position, day, stamp)
         mark_record_settled_session(book, position_key, day)
     complete = session_records_complete(book, day)

@@ -17,7 +17,10 @@ import math
 import re
 import urllib.error
 import urllib.request
+import json
+import os
 from datetime import date
+from pathlib import Path
 # Frozen PREREG values. Do not retune here.
 K_HALF_SPREAD = 1.5
 FLOOR = 0.001  # 0.10% per side
@@ -35,6 +38,8 @@ SP500_MIN = 400
 
 _SP500_CACHE = None
 _SP500_CACHE_FAILED = False
+SP500_DISK_CACHE = Path(__file__).resolve().parents[1] / "stocks" / "paper" / "sp500-members.json"
+EXIT_FALLBACK_COST = 0.01  # 1.00% per side when no cost_side can be estimated
 
 
 def _finite_positive(value):
@@ -285,34 +290,69 @@ def parse_sp500_symbols(html):
     return found
 
 
-def load_sp500_symbols(opener=None, html=None):
-    """Current S&P 500 members from the screener's Wikipedia source.
+def cache_path():
+    override = os.environ.get("SP500_CACHE_PATH")
+    return Path(override) if override else SP500_DISK_CACHE
 
-    Returns a set, or None when the table cannot be read. A None result
-    means membership is unknown.
+
+def read_sp500_disk_cache():
+    """Last good full S&P list, or None when the cache is missing or short."""
+    path = cache_path()
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return None
+    symbols = payload.get("symbols") if isinstance(payload, dict) else payload
+    listed = _normalized_members(symbols) if isinstance(symbols, (list, tuple, set)) else None
+    if not listed or len(listed) < SP500_MIN:
+        return None
+    return listed
+
+
+def write_sp500_disk_cache(symbols):
+    listed = sorted(_normalized_members(symbols) or [])
+    if len(listed) < SP500_MIN:
+        return False
+    path = cache_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"symbols": listed}, indent=2) + "\n", encoding="utf-8")
+    return True
+
+
+def load_sp500_symbols(opener=None, html=None):
+    """Current S&P 500 members from Wikipedia, else the last good cache.
+
+    A successful full read is written to the cache. A failed read returns
+    the cache when it holds a validated full list, otherwise None.
     """
     global _SP500_CACHE, _SP500_CACHE_FAILED
     if html is not None:
         found = parse_sp500_symbols(html)
-        return set(found) if len(found) >= SP500_MIN else None
+        if len(found) < SP500_MIN:
+            return None
+        write_sp500_disk_cache(found)
+        return set(found)
     if _SP500_CACHE is not None:
         return set(_SP500_CACHE)
-    if _SP500_CACHE_FAILED:
-        return None
-    try:
-        request = urllib.request.Request(SP_URL, headers={"User-Agent": WIKI_UA, "Accept": "text/html"})
-        opener = opener or urllib.request.build_opener()
-        with opener.open(request, timeout=20) as response:
-            payload = response.read().decode("utf-8", "replace")
-        found = parse_sp500_symbols(payload)
-        if len(found) < SP500_MIN:
-            _SP500_CACHE_FAILED = True
-            return None
-        _SP500_CACHE = set(found)
-        return set(_SP500_CACHE)
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+    if not _SP500_CACHE_FAILED:
+        try:
+            request = urllib.request.Request(SP_URL, headers={"User-Agent": WIKI_UA, "Accept": "text/html"})
+            opener = opener or urllib.request.build_opener()
+            with opener.open(request, timeout=20) as response:
+                payload = response.read().decode("utf-8", "replace")
+            found = parse_sp500_symbols(payload)
+            if len(found) >= SP500_MIN:
+                _SP500_CACHE = set(found)
+                write_sp500_disk_cache(found)
+                return set(_SP500_CACHE)
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            pass
         _SP500_CACHE_FAILED = True
-        return None
+    cached = read_sp500_disk_cache()
+    if cached:
+        _SP500_CACHE = set(cached)
+        return set(_SP500_CACHE)
+    return None
 
 
 def reset_sp500_cache():
@@ -361,35 +401,34 @@ def _normalized_members(members):
 
 
 def membership_lists(book=None, members=None):
-    """Complete (>= SP500_MIN) and partial membership sets, symbols normalized."""
+    """Complete (>= SP500_MIN) membership sets only. Partial lists are ignored."""
     complete = None
-    partial = None
     for source in (
         book.get("sp500Symbols") if isinstance(book, dict) else None,
         members,
     ):
         listed = _normalized_members(source) if isinstance(source, (list, tuple, set)) else None
-        if not listed:
-            continue
-        if len(listed) >= SP500_MIN:
+        if listed and len(listed) >= SP500_MIN:
             complete = listed
-        elif partial is None:
-            partial = listed
-    return complete, partial
+    return complete, None
+
+
+def membership_status(record, book=None, members=None):
+    """'member', 'nonmember', or 'unknown'. Only a full validated list counts."""
+    complete, _partial = membership_lists(book, members)
+    if complete is None:
+        cached = read_sp500_disk_cache()
+        complete = cached
+    if complete is None:
+        return "unknown"
+    symbol = normalize_member_symbol((record or {}).get("symbol"))
+    return "member" if symbol in complete else "nonmember"
 
 
 def uses_large_cap_path(record, book=None, members=None):
-    """True only when membership is confirmed as S&P 500.
+    """True only when a full validated list confirms S&P 500 membership.
 
-    A complete list is authoritative. Flags and a partial list cannot move a
-    confirmed member onto the small-cap path, and cannot move a confirmed
-    non-member onto the large-cap path. A name that appears on a partial list
-    is a confirmed member. Unknown membership fails closed: not large-cap.
+    Flags and a partial list cannot grant or remove membership. Unknown
+    membership is not treated as large-cap and is not treated as small-cap.
     """
-    symbol = normalize_member_symbol((record or {}).get("symbol"))
-    complete, partial = membership_lists(book, members)
-    if complete is not None:
-        return symbol in complete
-    if partial is not None and symbol in partial:
-        return True
-    return False
+    return membership_status(record, book, members) == "member"

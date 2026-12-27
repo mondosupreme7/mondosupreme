@@ -3204,8 +3204,13 @@ def consider_swing_paper_order(row, book, market=None, bars=None, spy_bars=None,
         members = spread_cost.load_sp500_symbols()
     except Exception:
         members = None
-    large_cap = settle.spread_cost.uses_large_cap_path({"symbol": symbol}, members=members)
-    if large_cap:
+    status = settle.spread_cost.membership_status({"symbol": symbol}, members=members)
+    if status == "unknown":
+        sized = {
+            "shares": 0,
+            "reason": "No shares. S&P membership is unknown, so the new entry is held.",
+        }
+    elif status == "member":
         sized = settle.size_paper_order(equity, cash, entry, stop, rules=(book or {}).get("rules"))
     else:
         sized = settle.size_paper_order(

@@ -4,10 +4,14 @@
 from __future__ import annotations
 
 import math
+import os
 import sys
+import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+
+os.environ.setdefault("SP500_CACHE_PATH", str(Path(tempfile.gettempdir()) / "mondo-spread-sp500-cache-absent.json"))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -116,8 +120,22 @@ def _complete_members(*extra):
 
 class MembershipFlagTest(unittest.TestCase):
     def test_unknown_membership_fails_closed(self):
-        self.assertFalse(cost.uses_large_cap_path({"symbol": "ZZZZ"}))
-        self.assertFalse(cost.uses_large_cap_path({"symbol": "AAPL", "sp500": True}))
+        cache = Path(tempfile.gettempdir()) / "mondo-spread-unknown-cache.json"
+        if cache.exists():
+            cache.unlink()
+        previous = os.environ.get("SP500_CACHE_PATH")
+        os.environ["SP500_CACHE_PATH"] = str(cache)
+        cost.reset_sp500_cache()
+        try:
+            self.assertEqual(cost.membership_status({"symbol": "ZZZZ"}), "unknown")
+            self.assertFalse(cost.uses_large_cap_path({"symbol": "ZZZZ"}))
+            self.assertFalse(cost.uses_large_cap_path({"symbol": "AAPL", "sp500": True}))
+        finally:
+            cost.reset_sp500_cache()
+            if previous is None:
+                os.environ.pop("SP500_CACHE_PATH", None)
+            else:
+                os.environ["SP500_CACHE_PATH"] = previous
 
     def test_flags_cannot_override_confirmed_membership(self):
         members = _complete_members("BRK-B", "AAPL")
@@ -125,14 +143,56 @@ class MembershipFlagTest(unittest.TestCase):
         self.assertTrue(cost.uses_large_cap_path({"symbol": "AAPL", "sp500": False}, members=members))
         self.assertFalse(cost.uses_large_cap_path({"symbol": "ZD", "sp500": True}, members=members))
 
-    def test_partial_list_confirms_members_only(self):
+    def test_partial_list_does_not_confirm_membership(self):
+        cache = Path(tempfile.gettempdir()) / "mondo-spread-partial-cache.json"
+        if cache.exists():
+            cache.unlink()
+        previous = os.environ.get("SP500_CACHE_PATH")
+        os.environ["SP500_CACHE_PATH"] = str(cache)
+        cost.reset_sp500_cache()
         partial = {"AAPL", "MSFT"}
-        self.assertTrue(cost.uses_large_cap_path({"symbol": "AAPL", "sp500": False}, members=partial))
+        self.assertEqual(cost.membership_status({"symbol": "AAPL"}, members=partial), "unknown")
+        self.assertFalse(cost.uses_large_cap_path({"symbol": "AAPL"}, members=partial))
         self.assertFalse(cost.uses_large_cap_path({"symbol": "ZD"}, members=partial))
         complete = _complete_members("AAPL")
         book = {"sp500Symbols": ["MSFT"]}
         self.assertTrue(cost.uses_large_cap_path({"symbol": "AAPL"}, book=book, members=complete))
         self.assertFalse(cost.uses_large_cap_path({"symbol": "MSFT"}, book=book, members=complete))
+        cost.reset_sp500_cache()
+        if previous is None:
+            os.environ.pop("SP500_CACHE_PATH", None)
+        else:
+            os.environ["SP500_CACHE_PATH"] = previous
+
+    def test_live_list_cache_fallback_and_no_cache(self):
+        import os
+        import tempfile
+        members = sorted(_complete_members("AAPL"))
+        rows = "".join(f"<tr><td>{symbol}</td><td>Name</td></tr>" for symbol in members)
+        html = f'<table id="constituents">{rows}</table>'
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder) / "sp500.json"
+            old = os.environ.get("SP500_CACHE_PATH")
+            os.environ["SP500_CACHE_PATH"] = str(cache)
+            cost.reset_sp500_cache()
+            try:
+                live = cost.load_sp500_symbols(html=html)
+                self.assertIn("AAPL", live)
+                self.assertTrue(cache.exists())
+                cost.reset_sp500_cache()
+                cached = cost.read_sp500_disk_cache()
+                self.assertIn("AAPL", cached)
+                self.assertEqual(cost.membership_status({"symbol": "AAPL"}, members=cached), "member")
+                cache.unlink()
+                cost.reset_sp500_cache()
+                self.assertIsNone(cost.read_sp500_disk_cache())
+                self.assertEqual(cost.membership_status({"symbol": "AAPL"}, members=None), "unknown")
+            finally:
+                cost.reset_sp500_cache()
+                if old is None:
+                    os.environ.pop("SP500_CACHE_PATH", None)
+                else:
+                    os.environ["SP500_CACHE_PATH"] = old
 
 
 class WindowMinimumTest(unittest.TestCase):
