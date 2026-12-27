@@ -242,7 +242,7 @@ body.home-page .gb-box{margin-top:4px}
   .home-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
 @media (max-height:900px) and (max-width:900px){
-  body.home-page:not(.chat-page):not(.board-page):not(.fps-live) main.wrap{padding-top:0;padding-bottom:8px}
+  body.home-page:not(.chat-page):not(.board-page):not(.fps-live) main.wrap{padding-top:0;padding-bottom:var(--dock-clear, 8px)}
   .home-brief,.today-card{margin-bottom:0}
   .home-more{margin:0 2px 2px;line-height:1}
   .home-list{gap:0;margin-bottom:0}
@@ -258,6 +258,21 @@ body.home-page .gb-box{margin-top:4px}
    the dock cut the sentence. Taller phones keep the card on the first screen. */
 @media (max-width:900px) and (max-height:720px){
   body.home-page .home-quote{margin-top:160px}
+  /* Short phones: keep the More list from landing across the dock edge. */
+  body.home-page .home-brief h2{margin-bottom:0}
+  body.home-page .home-place-row{margin-bottom:0}
+  body.home-page .home-more{margin-bottom:0}
+  html:not([data-theme="dark"]) body.home-page .home-list{margin-top:-10px}
+  html[data-theme="retro"] body.home-page .home-list{margin-top:-18px}
+  html:not([data-theme="dark"]) body.home-page .home-list .home-row:nth-child(n+4){margin-top:56px}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief h2{padding-top:0;font-size:1.5rem}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list{margin-top:0}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row:nth-child(n+3){margin-top:56px}
+}
+@media (max-width:900px) and (min-height:721px) and (max-height:900px){
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief h2{padding-top:2px;font-size:1.55rem}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list{gap:6px;margin-top:0}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row{min-height:88px;padding:8px}
 }
 @media (max-width:900px) and (min-height:721px) and (max-height:810px){
   body.home-page .home-quote{margin-top:240px}
@@ -291,7 +306,7 @@ body.home-page #guestbook{
 }
 /* html is the scroll container; --dock-h already includes the bottom safe area. */
 html:has(body.home-page){
-  scroll-padding-bottom:calc(var(--dock-h, 0px) + 16px)
+  scroll-padding-bottom:var(--dock-clear, 0px)
 }
 body.home-page :is(.gb-stamp, .gb-stamp-row, .gb-mark){
   scroll-margin-bottom:calc(var(--dock-h, 0px) + 16px)
@@ -573,6 +588,20 @@ html[data-theme="dark"] body.home-page:has(.home-brief) .home-visits .counter{
       box-shadow:0 0 0 1px rgb(6 182 212 / .25), 0 0 24px -6px rgb(6 182 212 / .45);
     }
   }
+}
+@media (max-width:900px) and (min-height:721px) and (max-height:900px){
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief h2{padding-top:0;font-size:1.5rem}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list{gap:6px;margin-top:0}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row{min-height:84px;padding:8px}
+  html:not([data-theme="dark"]) body.home-page .home-list .home-row:nth-child(n+8){margin-top:64px}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-list .home-row:nth-child(n+7){margin-top:96px}
+  html[data-theme="retro"] body.home-page .home-list .home-row:nth-child(n+7){margin-top:96px}
+}
+@media (max-width:359px) and (max-height:720px){
+  body.home-page .home-brief h2{margin-bottom:0}
+  html[data-theme="dark"] body.home-page:has(.home-brief) .home-brief h2{font-size:1.35rem;padding-top:0}
+  body.home-page .home-more{margin-top:72px}
+  body.home-page .today-card{margin-top:-12px}
 }
 @media (prefers-contrast: more){
   html[data-theme="dark"] body.home-page:has(.home-brief) :is(.today-card,.home-row,.home-quote,.home-visits,.home-locate){

@@ -19,9 +19,9 @@ body{zoom:var(--page-scale,1)}
 @supports not (zoom:1){
   html{font-size:calc(100% * var(--page-scale,1))}
 }
-:root{--nav-h:64px;--task-h:0px;--dock-h:0px;--safe-top:calc(env(safe-area-inset-top, 0px) / var(--page-scale, 1));--safe-bot:calc(env(safe-area-inset-bottom, 0px) / var(--page-scale, 1))}
+:root{--nav-h:64px;--task-h:0px;--dock-h:0px;--dock-clear:var(--dock-h);--safe-top:calc(env(safe-area-inset-top, 0px) / var(--page-scale, 1));--safe-bot:calc(env(safe-area-inset-bottom, 0px) / var(--page-scale, 1))}
 body{--find-clear:max(var(--dock-h, 0px), var(--safe-bot, 0px))}
-body{padding-top:calc(var(--nav-h) + var(--safe-top));padding-bottom:28px;scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 8px);scroll-padding-bottom:calc(var(--dock-h, 0px) + 16px)}
+body{padding-top:calc(var(--nav-h) + var(--safe-top));padding-bottom:28px;scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 8px);scroll-padding-bottom:calc(var(--dock-clear, 0px) + 16px)}
 .studio-nav{
   position:fixed;top:0;left:0;right:0;z-index:1200;box-sizing:border-box;
   display:flex;flex-wrap:nowrap;align-items:center;gap:6px;
@@ -180,7 +180,7 @@ body.is-playing .crt{height:calc(100% - 168px)}
 .studio-dock{display:none}
 @media (max-width:900px){
   :root{--nav-h:48px;--dock-h:calc(56px + (env(safe-area-inset-bottom, 0px) / var(--page-scale, 1)))}
-  body{padding-bottom:var(--dock-h)}
+  body{padding-bottom:var(--dock-clear)}
   #shellStart,#shellOwner{display:none !important}
   /* Dock is the phone menu button. Pages that hide the dock keep All Apps in the top bar. */
   body.latch-page #shellStart,
@@ -440,6 +440,21 @@ body.chat-page{
 body.chat-page .site-footer{display:none!important}
 @media (max-width:900px){
   body.chat-page{padding-bottom:var(--dock-h)!important}
+}
+/* Phone dock clearance. --dock-h already includes the bottom safe area, so
+   --dock-clear is the dock height plus env(safe-area-inset-bottom). Later
+   stylesheets reset main padding, so this shared rule keeps the last lines
+   and the footer Privacy link above the dock after scroll. */
+@media (max-width:900px){
+  html{scroll-padding-bottom:var(--dock-clear)}
+  body{scroll-padding-bottom:var(--dock-clear)}
+  html body.home-page main.wrap,
+  html body.recipes-page main.wrap,
+  html body.wx-page main.wrap,
+  html body.search-page main.ask-main{
+    padding-bottom:var(--dock-clear) !important;
+    scroll-padding-bottom:var(--dock-clear)
+  }
 }
 input,textarea,select,button,.btn{scroll-margin-bottom:12px;scroll-margin-top:calc(var(--nav-h) + var(--safe-top, 0px) + 8px)}
 .studio-apps:active,.studio-ghost:active,.studio-account:active,.studio-dock a:active,.studio-dock button:active,.home-chip:active,.home-row:active{
