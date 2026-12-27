@@ -327,7 +327,10 @@ html[data-theme="harbor"] body.search-page ::selection{background:#5eead4;color:
 html[data-theme] body.search-page :is(h1,h2,h3,.hit-title,.tool-card strong,.butler-card figcaption,.answer-fact,.answer-lead,.answer-lead a,.ask-example,.chip,.wire-q,.deep-row a,.cite-list a,.hit-title a){
   color:var(--ask-navy) !important
 }
-html[data-theme] body.search-page :is(.ask-lead,.ask-status,.ask-empty,#privNote,.hit p,.hollis-say,.ask-tools summary){
+html[data-theme] body.search-page :is(.ask-lead,.ask-status,.ask-empty,.hit p,.hollis-say,.ask-tools summary){
+  color:var(--ask-ink) !important
+}
+html[data-theme] body.search-page #privNote{
   color:var(--ask-ink) !important
 }
 html[data-theme] body.search-page :is(.hit-kind,.hit-meta,.ask-tools-state){color:var(--ask-muted) !important}
@@ -384,7 +387,8 @@ html[data-theme="retro"] body.search-page{
   --ask-sky:#008080;--ask-paper:#c0c0c0;--ask-ink:#111827;--ask-muted:#111827;
   --ask-navy:#000080;--ask-line:#404040;--ask-soft:#d4d0c8;
   --ask-btn:#fc0;--ask-btn-ink:#111827;--ask-focus:#000080;
-  background:#008080 !important;background-image:none !important;color:#111827 !important;
+  --ask-teal-ink:#ffffff;--ask-teal-hover:#006666;
+  background:#008080 !important;background-image:none !important;color:#ffffff !important;
   font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Verdana, sans-serif
 }
 html[data-theme="retro"] body.search-page .ask-intro h1,
@@ -435,3 +439,51 @@ html[data-theme="retro"] body.search-page .ask-win h2{
 html[data-theme="retro"] body.search-page .hit{border-bottom:1px solid #808080 !important}
 html[data-theme="retro"] body.search-page .site-footer,
 html[data-theme="retro"] body.search-page .site-footer a{color:#fff !important}
+
+/* Teal panel copy: navy #000080 is 3.35:1 and ink #111827 is 3.72:1 on #008080.
+   White is 4.77:1. Gray windows keep navy/ink. Example questions stay underlined.
+   These selectors beat the earlier :is() rules, including the #privNote boost. */
+html[data-theme="retro"] body.search-page .ask-hero .ask-intro h1,
+html[data-theme="retro"] body.search-page .ask-hero .butler-card figcaption,
+html[data-theme="retro"] body.search-page .ask-hero .ask-lead,
+html[data-theme="retro"] body.search-page .ask-stage .ask-status,
+html[data-theme="retro"] body.search-page .ask-stage #askStatus,
+html[data-theme="retro"] body.search-page .ask-examples .ask-example,
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:hover,
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:focus,
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:focus-visible,
+html[data-theme="retro"] body.search-page .site-footer,
+html[data-theme="retro"] body.search-page .site-footer .wrap,
+html[data-theme="retro"] body.search-page .site-footer .studio-footer,
+html[data-theme="retro"] body.search-page .site-footer a,
+html[data-theme="retro"] body.search-page .site-footer a:visited,
+html[data-theme="retro"] body.search-page .site-footer a:hover,
+html[data-theme="retro"] body.search-page .site-footer a:focus,
+html[data-theme="retro"] body.search-page .site-footer a:focus-visible{
+  color:var(--ask-teal-ink) !important
+}
+html[data-theme="retro"] body.search-page .ask-examples .ask-example,
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:hover,
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:focus-visible,
+html[data-theme="retro"] body.search-page .site-footer a,
+html[data-theme="retro"] body.search-page .site-footer a:visited,
+html[data-theme="retro"] body.search-page .site-footer a:hover{
+  text-decoration:underline !important;
+  text-underline-offset:.18em
+}
+html[data-theme="retro"] body.search-page .ask-examples .ask-example{
+  transition:none !important
+}
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:hover{
+  background:var(--ask-teal-hover) !important
+}
+html[data-theme="retro"] body.search-page .ask-examples .ask-example:focus-visible,
+html[data-theme="retro"] body.search-page .site-footer a:focus-visible{
+  outline:3px solid var(--ask-teal-ink) !important;
+  outline-offset:2px
+}
+html[data-theme="retro"] body.search-page .ask-go:focus-visible,
+html[data-theme="retro"] body.search-page .ask-bar input:focus-visible{
+  outline:3px solid #111827 !important;
+  outline-offset:2px
+}
