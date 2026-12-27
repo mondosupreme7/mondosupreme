@@ -599,3 +599,40 @@ html[data-theme="light"] body.mmo-page .slots button.slot.is-oor::after{color:#5
     animation:none;transition:none
   }
 }
+
+/* 320px-wide phones: the fitted create screen clips #create (overflow:hidden),
+   which hid Enter World entirely at 320x568 (button 486-530, panel ends at 445).
+   Let the create screen grow past the viewport and tighten spacing so Enter World
+   ends above the dock; the footer Privacy link is reached by scrolling. */
+@media (max-width:359px){
+  html body.mmo-page:not(.is-playing){
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  html body.mmo-page:not(.is-playing) main.wrap{
+    flex:0 0 auto !important;
+    overflow:visible !important;
+    padding-top:0 !important;
+  }
+  html body.mmo-page:not(.is-playing) .mmo-shell{
+    flex:0 0 auto !important;
+    overflow:visible !important;
+    padding:3px;
+  }
+  html body.mmo-page:not(.is-playing) #create{
+    flex:0 0 auto !important;
+    overflow:visible !important;
+    gap:2px;
+  }
+  html body.mmo-page:not(.is-playing) .sync-banner{
+    margin:0;
+    padding:2px 6px;
+  }
+  html body.mmo-page:not(.is-playing) #create .pick{
+    padding:4px 6px;
+  }
+  html body.mmo-page:not(.is-playing) #enterWorld{
+    margin-top:6px;
+  }
+}
