@@ -1,0 +1,54 @@
+# Browser cache for mondosupreme-site Workers static assets.
+# Matching rules merge. Workers apply rules in UTF-8 byte order of the pattern,
+# not file order. Repeated Cache-Control values join with commas, so a later
+# rule must detach with "! Cache-Control" before setting a different value.
+# Query strings (?v=) are ignored when matching.
+
+# HTML, JSON, and unmatched paths stay fresh. Directory indexes such as
+# /weather/ are not *.html URLs, so /* covers / and those indexes.
+# A separate / rule would also match / and join a second Cache-Control.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# /*.css and /*.js match nested files too, because * is a greedy splat.
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/*.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/*.html
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+# /sw.js matches /*.js. /sw.js sorts after /*.js, so detach then reset.
+/sw.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Vendor JS also matches /*.js. /vendor/* sorts after /*.js, so detach first.
+/vendor/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
