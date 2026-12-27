@@ -16,6 +16,10 @@ from contextlib import redirect_stdout
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ.setdefault(
+    "BUYS_FEED_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-smallcap-buys.json"),
+)
 os.environ["SP500_CACHE_PATH"] = str(Path(tempfile.gettempdir()) / "mondo-smallcap-sp500-missing.json")
 
 import paper_settlement as settle
