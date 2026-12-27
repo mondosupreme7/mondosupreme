@@ -7,7 +7,9 @@ This module does not place orders, change a swing gate, or invent a
 parameter that the spec does not name.
 
 S&P 500 membership, when needed, is the same Wikipedia constituents table
-the screener already reads. A failed read returns None. Unknown membership
+the screener already reads. A successful validated read is cached with a
+UTC fetchedAt and source. A failed read may use that cache when it is
+fresh and valid. A book list is never membership. Unknown membership
 does not take the large-cap cost path.
 """
 
@@ -19,7 +21,7 @@ import urllib.error
 import urllib.request
 import json
 import os
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 # Frozen PREREG values. Do not retune here.
 K_HALF_SPREAD = 1.5
@@ -35,6 +37,11 @@ CS_DENOM = 3.0 - 2.0 * math.sqrt(2.0)
 SP_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 WIKI_UA = "MondosupremeStocks/1.0 (universe refresh; +https://mondosupreme.com/stocks/)"
 SP500_MIN = 400
+SP500_MIN_COUNT = 480
+SP500_MAX_COUNT = 520
+SP500_REQUIRED_MEMBERS = frozenset({"AAPL", "MSFT", "BRK-B"})
+SP500_CACHE_MAX_AGE_DAYS = 14
+SP500_CACHE_SOURCE = "wikipedia"
 
 _SP500_CACHE = None
 _SP500_CACHE_FAILED = False
@@ -295,40 +302,98 @@ def cache_path():
     return Path(override) if override else SP500_DISK_CACHE
 
 
-def read_sp500_disk_cache():
-    """Last good full S&P list, or None when the cache is missing or short."""
-    path = cache_path()
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, TypeError):
-        return None
-    symbols = payload.get("symbols") if isinstance(payload, dict) else payload
+def validate_sp500_members(symbols):
+    """Normalized members when the list looks like a full S&P 500 set."""
     listed = _normalized_members(symbols) if isinstance(symbols, (list, tuple, set)) else None
-    if not listed or len(listed) < SP500_MIN:
+    if not listed:
+        return None
+    if not (SP500_MIN_COUNT <= len(listed) <= SP500_MAX_COUNT):
+        return None
+    if not SP500_REQUIRED_MEMBERS <= listed:
         return None
     return listed
 
 
-def write_sp500_disk_cache(symbols):
-    listed = sorted(_normalized_members(symbols) or [])
-    if len(listed) < SP500_MIN:
+def _parse_fetched_at(raw):
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        return None
+    return moment.astimezone(timezone.utc)
+
+
+def _utc_stamp(moment=None):
+    stamp = moment or datetime.now(timezone.utc)
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def read_sp500_disk_cache(now=None):
+    """Fresh validated S&P list, or None when the cache is missing, stale, or invalid."""
+    path = cache_path()
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError, UnicodeDecodeError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    listed = validate_sp500_members(payload.get("symbols"))
+    if not listed:
+        return None
+    source = payload.get("source")
+    if not isinstance(source, str) or not source.strip():
+        return None
+    fetched = _parse_fetched_at(payload.get("fetchedAt"))
+    if fetched is None:
+        return None
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    else:
+        current = current.astimezone(timezone.utc)
+    if fetched > current + timedelta(minutes=5):
+        return None
+    if current - fetched > timedelta(days=SP500_CACHE_MAX_AGE_DAYS):
+        return None
+    return listed
+
+
+def write_sp500_disk_cache(symbols, source=SP500_CACHE_SOURCE, fetched_at=None):
+    listed = validate_sp500_members(symbols)
+    if not listed:
         return False
     path = cache_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"symbols": listed}, indent=2) + "\n", encoding="utf-8")
+    payload = {
+        "fetchedAt": fetched_at or _utc_stamp(),
+        "source": str(source or SP500_CACHE_SOURCE),
+        "symbols": sorted(listed),
+    }
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
     return True
 
 
 def load_sp500_symbols(opener=None, html=None):
-    """Current S&P 500 members from Wikipedia, else the last good cache.
+    """Current S&P 500 members from Wikipedia, else a fresh validated cache.
 
-    A successful full read is written to the cache. A failed read returns
-    the cache when it holds a validated full list, otherwise None.
+    A successful validated read is written to the cache. A failed read returns
+    the cache when it is fresh and valid, otherwise None. A book list is never
+    treated as membership.
     """
     global _SP500_CACHE, _SP500_CACHE_FAILED
     if html is not None:
-        found = parse_sp500_symbols(html)
-        if len(found) < SP500_MIN:
+        found = validate_sp500_members(parse_sp500_symbols(html))
+        if not found:
             return None
         write_sp500_disk_cache(found)
         return set(found)
@@ -340,8 +405,8 @@ def load_sp500_symbols(opener=None, html=None):
             opener = opener or urllib.request.build_opener()
             with opener.open(request, timeout=20) as response:
                 payload = response.read().decode("utf-8", "replace")
-            found = parse_sp500_symbols(payload)
-            if len(found) >= SP500_MIN:
+            found = validate_sp500_members(parse_sp500_symbols(payload))
+            if found:
                 _SP500_CACHE = set(found)
                 write_sp500_disk_cache(found)
                 return set(_SP500_CACHE)
@@ -401,20 +466,17 @@ def _normalized_members(members):
 
 
 def membership_lists(book=None, members=None):
-    """Complete (>= SP500_MIN) membership sets only. Partial lists are ignored."""
-    complete = None
-    for source in (
-        book.get("sp500Symbols") if isinstance(book, dict) else None,
-        members,
-    ):
-        listed = _normalized_members(source) if isinstance(source, (list, tuple, set)) else None
-        if listed and len(listed) >= SP500_MIN:
-            complete = listed
+    """Validated live membership only. A book.sp500Symbols list is ignored."""
+    complete = validate_sp500_members(members) if members is not None else None
     return complete, None
 
 
 def membership_status(record, book=None, members=None):
-    """'member', 'nonmember', or 'unknown'. Only a full validated list counts."""
+    """'member', 'nonmember', or 'unknown'.
+
+    Only a validated live list or a fresh, valid cache counts. A
+    book.sp500Symbols list, even with 400 or more entries, is ignored.
+    """
     complete, _partial = membership_lists(book, members)
     if complete is None:
         cached = read_sp500_disk_cache()
@@ -426,9 +488,9 @@ def membership_status(record, book=None, members=None):
 
 
 def uses_large_cap_path(record, book=None, members=None):
-    """True only when a full validated list confirms S&P 500 membership.
+    """True only when a validated live list or a fresh cache confirms membership.
 
-    Flags and a partial list cannot grant or remove membership. Unknown
-    membership is not treated as large-cap and is not treated as small-cap.
+    Flags, a book list, and a partial list cannot grant or remove membership.
+    Unknown membership is not treated as large-cap and is not treated as small-cap.
     """
     return membership_status(record, book, members) == "member"

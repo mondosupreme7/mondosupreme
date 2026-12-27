@@ -44,6 +44,7 @@ def _settle():
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
     os.environ.setdefault("BUYS_FEED_PATH", str(Path(tempfile.gettempdir()) / "mondo-replay-case-buys.json"))
+    os.environ.setdefault("SP500_CACHE_PATH", str(Path(tempfile.gettempdir()) / "mondo-replay-case-sp500.json"))
     import paper_settlement
     return paper_settlement
 

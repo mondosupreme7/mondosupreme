@@ -139,6 +139,12 @@ jobs:
               git add stocks/scorecard.json
             fi
           fi
+          # Persist the last validated S&P membership cache. This workflow
+          # already commits named settlement files; a fresh checkout would
+          # otherwise drop the cache before the next run.
+          if [ -f stocks/paper/sp500-members.json ]; then
+            git add stocks/paper/sp500-members.json
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Paper book unchanged."

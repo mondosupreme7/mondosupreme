@@ -17,6 +17,10 @@ os.environ.setdefault(
     "BUYS_FEED_PATH",
     str(Path(tempfile.gettempdir()) / "mondo-partial-fill-buys.json"),
 )
+os.environ.setdefault(
+    "SP500_CACHE_PATH",
+    str(Path(tempfile.gettempdir()) / "mondo-partial-fill-sp500.json"),
+)
 
 import paper_settlement as settle
 

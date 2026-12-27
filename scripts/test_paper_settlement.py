@@ -12,7 +12,7 @@ import tempfile
 import unittest
 import urllib.error
 from contextlib import redirect_stdout
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from io import StringIO
 from pathlib import Path
@@ -1126,16 +1126,33 @@ class PaperSettlementTest(unittest.TestCase):
 # the exit rule and the share count are the same as with no costs.
 # 
 def complete_sp500_list(*extra):
-    """A complete membership list so a fixture name can stay on the large-cap path."""
+    """A validated membership list so a fixture name can stay on the large-cap path."""
     letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    names = [letters[i // 26] + letters[i % 26] for i in range(400)]
-    for symbol in extra:
+    names = [letters[i // 26] + letters[i % 26] for i in range(490)]
+    for symbol in ("AAPL", "MSFT", "BRK-B", *extra):
         if symbol not in names:
             names.append(symbol)
     return names
 
 
+def write_sp500_test_cache(*extra, path=None):
+    """Write a fresh validated cache. Book lists are not membership."""
+    cache = Path(path or os.environ["SP500_CACHE_PATH"])
+    payload = {
+        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "wikipedia",
+        "symbols": complete_sp500_list(*extra),
+    }
+    cache.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    settle.spread_cost.reset_sp500_cache()
+    return cache
+
+
+write_sp500_test_cache("XYZ", "ZD", "ABC")
+
+
 def cost_book(shares=20, first="2026-12-14", cash=1000):
+    write_sp500_test_cache("XYZ", "ZD", "ABC")
     return {
         "account": {"startingCash": 1000, "openedOn": "2026-12-09", "goalEquity": 1000000},
         "rules": {"fillWindowTradingDays": 5, "timeStopTradingDays": 8},
@@ -1489,6 +1506,7 @@ class SettlementSourceFallbackTest(unittest.TestCase):
         self.assertIn("ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}", settle_step)
         self.assertIn("ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}", settle_step)
         self.assertNotIn("APCA_API_BASE_URL", settle_step)
+        self.assertIn("stocks/paper/sp500-members.json", settlement)
         self.assertNotIn("paper-api.alpaca.markets", settlement)
         client = (root / "scripts" / "alpaca_data.py").read_text(encoding="utf-8")
         self.assertIn("https://data.alpaca.markets", client)
@@ -1704,6 +1722,7 @@ class SettlementReplayTest(unittest.TestCase):
     def test_unfundable_limit_touch_does_not_block_later_stop(self):
         book = PaperSettlementTest().filled()
         book["sp500Symbols"] = complete_sp500_list("ZD", "ABC")
+        write_sp500_test_cache("ZD", "ABC")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         book["balances"]["cash"] = 10
@@ -1737,6 +1756,7 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
     def unfundable_book(self):
         book = load_book()
         book["sp500Symbols"] = complete_sp500_list("ZD")
+        write_sp500_test_cache("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         book["balances"]["cash"] = 10
@@ -1745,6 +1765,7 @@ class UnfundableTouchExpiryTest(unittest.TestCase):
     def fundable_book(self):
         book = load_book()
         book["sp500Symbols"] = complete_sp500_list("ZD")
+        write_sp500_test_cache("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-11-01"
         book["rules"]["slippagePerSidePct"] = 0.05
         return book
@@ -1881,6 +1902,7 @@ class PreCostCashCheckTest(unittest.TestCase):
     def test_after_cost_start_unfundable_and_fundable_behavior_is_unchanged(self):
         poor = load_book()
         poor["sp500Symbols"] = complete_sp500_list("ZD")
+        write_sp500_test_cache("ZD")
         poor["rules"]["costEffectiveFrom"] = "2026-11-01"
         poor["rules"]["slippagePerSidePct"] = 0.05
         poor["balances"]["cash"] = 10
@@ -1896,6 +1918,7 @@ class PreCostCashCheckTest(unittest.TestCase):
 
         rich = load_book()
         rich["sp500Symbols"] = complete_sp500_list("ZD")
+        write_sp500_test_cache("ZD")
         rich["rules"]["costEffectiveFrom"] = "2026-11-01"
         rich["rules"]["slippagePerSidePct"] = 0.05
         filled, applied = settle.settle_book(
@@ -2055,6 +2078,7 @@ class NegativeCashRecoveryTest(unittest.TestCase):
     def test_positive_ledger_fill_that_would_go_negative_is_still_refused(self):
         book = load_book()
         book["sp500Symbols"] = complete_sp500_list("ZD")
+        write_sp500_test_cache("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-12-14"
         book["balances"]["cash"] = 10
         original_fit = settle.fit_shares_to_cash
@@ -2144,6 +2168,7 @@ class AppendOnlyOrderRecordTest(unittest.TestCase):
     def test_negative_cash_guard_and_expiry_behavior_are_unchanged(self):
         book = load_book()
         book["sp500Symbols"] = complete_sp500_list("ZD")
+        write_sp500_test_cache("ZD")
         book["rules"]["costEffectiveFrom"] = "2026-12-14"
         book["balances"]["cash"] = 10
         held, applied = settle.settle_book(
@@ -2293,6 +2318,7 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
     def test_non_sp_fill_records_cost_side_and_h_without_stress_in_equity(self):
         book = cost_book()
         book["sp500Symbols"] = complete_sp500_list("AAPL")
+        write_sp500_test_cache("AAPL")
         book["workingOrders"][0]["sp500"] = False
         history = _history_bars("2026-12-14")
         filled, _applied = settle.settle_book(
@@ -2328,6 +2354,7 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
     def test_short_history_holds_the_small_cap_fill(self):
         book = cost_book()
         book["sp500Symbols"] = complete_sp500_list("AAPL")
+        write_sp500_test_cache("AAPL")
         held, applied = settle.settle_book(
             book,
             {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
@@ -2341,6 +2368,7 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
     def test_stop_fills_when_volume_is_missing_and_price_later_recovers(self):
         book = cost_book()
         book["sp500Symbols"] = complete_sp500_list("AAPL")
+        write_sp500_test_cache("AAPL")
         history = _history_bars("2026-12-14")
         filled, _applied = settle.settle_book(
             book, {"XYZ": history}, at("2026-12-14T16:30:00-05:00"),
@@ -2372,6 +2400,7 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
         book["workingOrders"][0]["symbol"] = "AAPL"
         book["workingOrders"][0]["name"] = "Apple"
         book["sp500Symbols"] = complete_sp500_list("AAPL")
+        write_sp500_test_cache("AAPL")
         filled, _applied = settle.settle_book(
             book,
             {"AAPL": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
@@ -2403,6 +2432,33 @@ class SmallCapCostAndNextOpenTest(unittest.TestCase):
             os.environ.pop("SP500_CACHE_PATH", None)
         else:
             os.environ["SP500_CACHE_PATH"] = previous
+        write_sp500_test_cache("XYZ", "ZD", "ABC")
+
+    def test_book_sp500_list_is_ignored_even_when_complete(self):
+        book = cost_book()
+        book["sp500Symbols"] = complete_sp500_list("XYZ")
+        cache = Path(tempfile.gettempdir()) / "mondo-sp500-cache-book-ignored.json"
+        if cache.exists():
+            cache.unlink()
+        previous = os.environ.get("SP500_CACHE_PATH")
+        os.environ["SP500_CACHE_PATH"] = str(cache)
+        settle.spread_cost.reset_sp500_cache()
+        try:
+            held, _applied = settle.settle_book(
+                book,
+                {"XYZ": {"2026-12-14": bar(48.20, 49, 46.10, 47.55)}},
+                at("2026-12-14T16:30:00-05:00"),
+            )
+            self.assertGreaterEqual(len(book["sp500Symbols"]), 400)
+            self.assertEqual(held["openPositions"], [])
+            self.assertTrue(settle.is_working(settle.latest_orders(held)[0]))
+        finally:
+            settle.spread_cost.reset_sp500_cache()
+            if previous is None:
+                os.environ.pop("SP500_CACHE_PATH", None)
+            else:
+                os.environ["SP500_CACHE_PATH"] = previous
+            write_sp500_test_cache("XYZ", "ZD", "ABC")
 
     def test_other_order_types_still_fail(self):
         book = cost_book()
