@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:37:26Z",
+ "updated": "2026-12-27T09:29:26Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,25 +53,25 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 13
+   "count": 15
   },
   {
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 22
+   "count": 26
   },
   {
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 35
+   "count": 32
   },
   {
    "name": "Launch Library 2",
@@ -81,76 +81,6 @@
   }
  ],
  "events": [
-  {
-   "id": "38f57b799510c19f",
-   "title": "Disney Treasure in port",
-   "start": "2026-12-26T11:00:00Z",
-   "end": "2026-12-26T22:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "f7206f3377a940b6",
-   "title": "Carnival Mardi Gras in port",
-   "start": "2026-12-26T11:00:00Z",
-   "end": "2026-12-26T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "83dd90a75e733175",
-   "title": "Carnival Vista in port",
-   "start": "2026-12-26T12:00:00Z",
-   "end": "2026-12-26T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "f69f9ea1ce8ac50e",
-   "title": "Celebrity Apex in port",
-   "start": "2026-12-26T12:00:00Z",
-   "end": "2026-12-26T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "e77bb6895f2417ab",
-   "title": "The Skydiving Saint Nicks",
-   "start": "2026-12-26T15:30:00Z",
-   "end": "2026-12-26T21:00:00Z",
-   "town": "Melbourne",
-   "venue": "THE CROWNE PLAZA MELBOURNE OCEANFRONT",
-   "category": "Food & Markets",
-   "url": "https://www.visitspacecoast.com/event/the-skydiving-saint-nicks-2/",
-   "description": "Come watch Santa, Mrs. Claus and their crew of high-flying elves parachute from a Bell 412 helicopter over Melbourne Beach! Join us December 26 at the Crowne Plaza Melbourne Oceanfront for this one-of-a-kind holiday skydiving event. The event is open to the public, and tandem skydives will also be available for anyone ready to experience the Space Coast from a whole different perspective. Presente",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
   {
    "id": "2acdc3eacf90f2d1",
    "title": "Disney Fantasy in port",
@@ -1225,6 +1155,104 @@
    "category": "Family",
    "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "description": "Open Gym is available to the public at no cost. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "081feb6dfe4360ce",
+   "title": "Harmony of the Seas in port",
+   "start": "2027-01-05T11:00:00Z",
+   "end": "2027-01-05T21:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "baa637f1b0ad6e68",
+   "title": "Seniors At Lunch",
+   "start": "2027-01-05T15:00:00Z",
+   "end": "2027-01-05T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "dcf1004660c7db63",
+   "title": "Sensory Playtime",
+   "start": "2027-01-05T15:30:00Z",
+   "end": "2027-01-05T16:30:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "A sensory-friendly play event for ages 3+, featuring hands-on activity bins with kinetic sand, rice, beans, and more. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "1c25474799e0c1b2",
+   "title": "Community Cares Aftercare",
+   "start": "2027-01-05T19:30:00Z",
+   "end": "2027-01-05T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The county van picks up children from Challenger 7 Elementary School and Atlantis Elementary School, the children have fun playing games inside the center and on the outside basketball court and playground.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "31be19e18766b8f8",
+   "title": "Tabletop Game Night",
+   "start": "2027-01-05T22:00:00Z",
+   "end": "2027-01-05T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Join us for Tabletop Game Night every Wednesday from 5:00\u20137:00 PM! The library provides a variety of board games and card games for all ages. Simply visit the Youth Services Desk to borrow a game, then settle in and play at the library. Bring your family, invite your friends, or meet new people while enjoying an evening of fun, friendly games. No registration required; just drop in and play!",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "f4af9af54dbdf0b3",
+   "title": "Zumba Class at Walter Butler Community Center",
+   "start": "2027-01-05T22:30:00Z",
+   "end": "2027-01-05T23:30:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Zumba is a fun way to get in shape while moving to the groove. All levels welcome. Instructor Debbie Kowaleuski Single Class Fee: $5.00 Monthly Class Fee: $15.00",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "3d8309488400fc84",
+   "title": "Evening Pickleball at Walter Butler Community Center",
+   "start": "2027-01-05T23:00:00Z",
+   "end": "2027-01-06T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Fee: $2.00 20 Visit Pass: $23.40",
    "source": "Brevard Parks and Recreation",
    "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "kind": "event"
