@@ -1,0 +1,125 @@
+variant,cost,reason,n
+V0_baseline_v1.1,0.0005,blackout,26
+V0_baseline_v1.1,0.0005,longs: SPY below VWAP,338
+V0_baseline_v1.1,0.0005,longs: SPY prior trend down,531
+V0_baseline_v1.1,0.0005,shorts: Rule 201,93
+V0_baseline_v1.1,0.0005,shorts: SPY above VWAP,379
+V0_baseline_v1.1,0.0005,shorts: not below own VWAP,16
+V0_baseline_v1.1,0.0005,shorts: under $10,27
+V0_baseline_v1.1,0.0005,skipped: OR width,1749
+V0_baseline_v1.1,0.0005,skipped: size rounds to 0 shares,6
+V0_baseline_v1.1,0.0005,skipped: too wide,42
+V0_baseline_v1.1,0.001,blackout,25
+V0_baseline_v1.1,0.001,longs: SPY below VWAP,340
+V0_baseline_v1.1,0.001,longs: SPY prior trend down,531
+V0_baseline_v1.1,0.001,shorts: Rule 201,93
+V0_baseline_v1.1,0.001,shorts: SPY above VWAP,375
+V0_baseline_v1.1,0.001,shorts: not below own VWAP,16
+V0_baseline_v1.1,0.001,shorts: under $10,25
+V0_baseline_v1.1,0.001,skipped: OR width,1749
+V0_baseline_v1.1,0.001,skipped: size rounds to 0 shares,3
+V0_baseline_v1.1,0.001,skipped: too wide,56
+V1_orb_first_candle_no_cap,0.0005,blackout,12
+V1_orb_first_candle_no_cap,0.0005,longs: SPY below VWAP,308
+V1_orb_first_candle_no_cap,0.0005,longs: SPY prior trend down,509
+V1_orb_first_candle_no_cap,0.0005,shorts: Rule 201,88
+V1_orb_first_candle_no_cap,0.0005,shorts: SPY above VWAP,348
+V1_orb_first_candle_no_cap,0.0005,shorts: not below own VWAP,14
+V1_orb_first_candle_no_cap,0.0005,shorts: under $10,23
+V1_orb_first_candle_no_cap,0.0005,skipped: OR width,1749
+V1_orb_first_candle_no_cap,0.0005,skipped: size rounds to 0 shares,10
+V1_orb_first_candle_no_cap,0.0005,skipped: too wide,34
+V1_orb_first_candle_no_cap,0.001,blackout,12
+V1_orb_first_candle_no_cap,0.001,longs: SPY below VWAP,310
+V1_orb_first_candle_no_cap,0.001,longs: SPY prior trend down,508
+V1_orb_first_candle_no_cap,0.001,shorts: Rule 201,88
+V1_orb_first_candle_no_cap,0.001,shorts: SPY above VWAP,348
+V1_orb_first_candle_no_cap,0.001,shorts: not below own VWAP,14
+V1_orb_first_candle_no_cap,0.001,shorts: under $10,22
+V1_orb_first_candle_no_cap,0.001,skipped: OR width,1749
+V1_orb_first_candle_no_cap,0.001,skipped: size rounds to 0 shares,7
+V1_orb_first_candle_no_cap,0.001,skipped: too wide,44
+V2_min_stop_0.8pct,0.0005,V2: stop under min width,185
+V2_min_stop_0.8pct,0.0005,blackout,26
+V2_min_stop_0.8pct,0.0005,longs: SPY below VWAP,386
+V2_min_stop_0.8pct,0.0005,longs: SPY prior trend down,555
+V2_min_stop_0.8pct,0.0005,shorts: Rule 201,97
+V2_min_stop_0.8pct,0.0005,shorts: SPY above VWAP,394
+V2_min_stop_0.8pct,0.0005,shorts: not below own VWAP,19
+V2_min_stop_0.8pct,0.0005,shorts: under $10,27
+V2_min_stop_0.8pct,0.0005,skipped: OR width,1749
+V2_min_stop_0.8pct,0.0005,skipped: size rounds to 0 shares,2
+V2_min_stop_0.8pct,0.0005,skipped: too wide,46
+V2_min_stop_0.8pct,0.001,V2: stop under min width,166
+V2_min_stop_0.8pct,0.001,blackout,25
+V2_min_stop_0.8pct,0.001,longs: SPY below VWAP,386
+V2_min_stop_0.8pct,0.001,longs: SPY prior trend down,552
+V2_min_stop_0.8pct,0.001,shorts: Rule 201,95
+V2_min_stop_0.8pct,0.001,shorts: SPY above VWAP,389
+V2_min_stop_0.8pct,0.001,shorts: not below own VWAP,19
+V2_min_stop_0.8pct,0.001,shorts: under $10,26
+V2_min_stop_0.8pct,0.001,skipped: OR width,1749
+V2_min_stop_0.8pct,0.001,skipped: size rounds to 0 shares,2
+V2_min_stop_0.8pct,0.001,skipped: too wide,58
+V3_no_vwap_rejection_short,0.0005,blackout,26
+V3_no_vwap_rejection_short,0.0005,longs: SPY below VWAP,375
+V3_no_vwap_rejection_short,0.0005,longs: SPY prior trend down,564
+V3_no_vwap_rejection_short,0.0005,shorts: Rule 201,25
+V3_no_vwap_rejection_short,0.0005,shorts: SPY above VWAP,190
+V3_no_vwap_rejection_short,0.0005,shorts: not below own VWAP,9
+V3_no_vwap_rejection_short,0.0005,shorts: under $10,8
+V3_no_vwap_rejection_short,0.0005,skipped: OR width,1749
+V3_no_vwap_rejection_short,0.0005,skipped: size rounds to 0 shares,2
+V3_no_vwap_rejection_short,0.0005,skipped: too wide,42
+V3_no_vwap_rejection_short,0.001,blackout,25
+V3_no_vwap_rejection_short,0.001,longs: SPY below VWAP,376
+V3_no_vwap_rejection_short,0.001,longs: SPY prior trend down,565
+V3_no_vwap_rejection_short,0.001,shorts: Rule 201,25
+V3_no_vwap_rejection_short,0.001,shorts: SPY above VWAP,189
+V3_no_vwap_rejection_short,0.001,shorts: not below own VWAP,9
+V3_no_vwap_rejection_short,0.001,shorts: under $10,7
+V3_no_vwap_rejection_short,0.001,skipped: OR width,1749
+V3_no_vwap_rejection_short,0.001,skipped: size rounds to 0 shares,2
+V3_no_vwap_rejection_short,0.001,skipped: too wide,56
+V4_risk_1pct,0.0005,blackout,27
+V4_risk_1pct,0.0005,longs: SPY below VWAP,352
+V4_risk_1pct,0.0005,longs: SPY prior trend down,532
+V4_risk_1pct,0.0005,shorts: Rule 201,95
+V4_risk_1pct,0.0005,shorts: SPY above VWAP,386
+V4_risk_1pct,0.0005,shorts: not below own VWAP,16
+V4_risk_1pct,0.0005,shorts: under $10,27
+V4_risk_1pct,0.0005,skipped: OR width,1749
+V4_risk_1pct,0.0005,skipped: size rounds to 0 shares,12
+V4_risk_1pct,0.0005,skipped: too wide,45
+V4_risk_1pct,0.001,blackout,26
+V4_risk_1pct,0.001,longs: SPY below VWAP,356
+V4_risk_1pct,0.001,longs: SPY prior trend down,533
+V4_risk_1pct,0.001,shorts: Rule 201,95
+V4_risk_1pct,0.001,shorts: SPY above VWAP,387
+V4_risk_1pct,0.001,shorts: not below own VWAP,16
+V4_risk_1pct,0.001,shorts: under $10,26
+V4_risk_1pct,0.001,skipped: OR width,1749
+V4_risk_1pct,0.001,skipped: size rounds to 0 shares,11
+V4_risk_1pct,0.001,skipped: too wide,60
+V5_combo_V1_V2_V3,0.0005,V2: stop under min width,107
+V5_combo_V1_V2_V3,0.0005,blackout,13
+V5_combo_V1_V2_V3,0.0005,longs: SPY below VWAP,374
+V5_combo_V1_V2_V3,0.0005,longs: SPY prior trend down,546
+V5_combo_V1_V2_V3,0.0005,shorts: Rule 201,17
+V5_combo_V1_V2_V3,0.0005,shorts: SPY above VWAP,129
+V5_combo_V1_V2_V3,0.0005,shorts: not below own VWAP,7
+V5_combo_V1_V2_V3,0.0005,shorts: under $10,4
+V5_combo_V1_V2_V3,0.0005,skipped: OR width,1749
+V5_combo_V1_V2_V3,0.0005,skipped: size rounds to 0 shares,2
+V5_combo_V1_V2_V3,0.0005,skipped: too wide,38
+V5_combo_V1_V2_V3,0.001,V2: stop under min width,94
+V5_combo_V1_V2_V3,0.001,blackout,13
+V5_combo_V1_V2_V3,0.001,longs: SPY below VWAP,373
+V5_combo_V1_V2_V3,0.001,longs: SPY prior trend down,546
+V5_combo_V1_V2_V3,0.001,shorts: Rule 201,17
+V5_combo_V1_V2_V3,0.001,shorts: SPY above VWAP,129
+V5_combo_V1_V2_V3,0.001,shorts: not below own VWAP,7
+V5_combo_V1_V2_V3,0.001,shorts: under $10,4
+V5_combo_V1_V2_V3,0.001,skipped: OR width,1749
+V5_combo_V1_V2_V3,0.001,skipped: size rounds to 0 shares,2
+V5_combo_V1_V2_V3,0.001,skipped: too wide,47

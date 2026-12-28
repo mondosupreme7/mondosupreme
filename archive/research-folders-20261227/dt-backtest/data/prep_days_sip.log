@@ -1,0 +1,43 @@
+sessions 633 2024-06-03 2026-12-09
+gap+price+ADV candidates 51409 avg/day 81.2
+liquid universe size (sampled days): [1225, 1223, 1252, 1265, 1297, 1294, 1329, 1341, 1397, 1413, 1451, 1484, 1592, 1572, 1567, 1614, 1669, 1699, 1688, 1751, 1763, 1780, 1825, 1855, 1914, 1957, 1969, 1938, 1958, 1885, 1853, 1834]
+pm5 0 642
+pm5 50 642
+pm5 100 642
+pm5 150 642
+pm5 200 642
+pm5 250 642
+pm5 300 642
+pm5 350 642
+pm5 400 642
+pm5 450 642
+pm5 500 642
+pm5 550 642
+pm5 600 642
+day 0 633 2024-06-03 gapcands 42 rvol_ok 27
+day 25 633 2024-07-10 gapcands 8 rvol_ok 6
+day 50 633 2024-08-14 gapcands 16 rvol_ok 12
+day 75 633 2024-09-19 gapcands 200 rvol_ok 120
+day 100 633 2024-10-24 gapcands 58 rvol_ok 42
+day 125 633 2024-11-29 gapcands 18 rvol_ok 7
+day 150 633 2025-01-07 gapcands 22 rvol_ok 15
+day 175 633 2025-02-13 gapcands 66 rvol_ok 55
+day 200 633 2025-03-21 gapcands 42 rvol_ok 19
+day 225 633 2025-04-28 gapcands 15 rvol_ok 11
+day 250 633 2025-06-03 gapcands 46 rvol_ok 27
+day 275 633 2025-07-10 gapcands 30 rvol_ok 27
+day 300 633 2025-08-14 gapcands 72 rvol_ok 40
+day 325 633 2025-09-19 gapcands 13 rvol_ok 8
+day 350 633 2025-10-24 gapcands 113 rvol_ok 40
+day 375 633 2025-12-01 gapcands 90 rvol_ok 21
+day 400 633 2026-01-07 gapcands 62 rvol_ok 40
+day 425 633 2026-02-12 gapcands 69 rvol_ok 57
+day 450 633 2026-03-20 gapcands 20 rvol_ok 15
+day 475 633 2026-04-27 gapcands 30 rvol_ok 21
+day 500 633 2026-06-02 gapcands 139 rvol_ok 60
+day 525 633 2026-07-09 gapcands 189 rvol_ok 46
+day 550 633 2026-08-13 gapcands 43 rvol_ok 30
+day 575 633 2026-09-18 gapcands 26 rvol_ok 13
+day 600 633 2026-10-23 gapcands 32 rvol_ok 27
+day 625 633 2026-11-30 gapcands 63 rvol_ok 17
+done

@@ -1,0 +1,16 @@
+symbols 14611
+batch 0 147 655
+batch 20 147 13027
+batch 40 147 24890
+batch 60 147 36710
+batch 80 147 48879
+batch 100 147 60920
+batch 120 147 73257
+batch 140 147 85230
+done 88441 12731
+sessions 7 2026-12-01 2026-12-09
+gap+price+ADV candidates 607 avg/day 86.7
+liquid universe size (sampled days): [1893]
+pm5 0 16
+day 0 7 2026-12-01 gapcands 82 rvol_ok 22
+done
