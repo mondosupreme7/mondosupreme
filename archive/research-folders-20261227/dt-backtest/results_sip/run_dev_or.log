@@ -1,0 +1,7 @@
+V0_baseline_v1.1 | 5bp: {'n': 504, 'winPct': 30.2, 'avgWinR': np.float64(1.478), 'avgLossR': np.float64(-0.845), 'expR': np.float64(-0.051), 'ci95': [-0.151, 0.052]} | 10bp exp -0.095 | fail
+V1_orb_first_candle_no_cap | 5bp: {'n': 460, 'winPct': 30.2, 'avgWinR': np.float64(1.633), 'avgLossR': np.float64(-0.844), 'expR': np.float64(-0.005), 'ci95': [-0.124, 0.114]} | 10bp exp -0.068 | fail
+V2_min_stop_0.8pct | 5bp: {'n': 393, 'winPct': 30.8, 'avgWinR': np.float64(1.363), 'avgLossR': np.float64(-0.852), 'expR': np.float64(-0.047), 'ci95': [-0.157, 0.069]} | 10bp exp -0.087 | fail
+V3_no_vwap_rejection_short | 5bp: {'n': 417, 'winPct': 29.5, 'avgWinR': np.float64(1.352), 'avgLossR': np.float64(-0.847), 'expR': np.float64(-0.092), 'ci95': [-0.196, 0.018]} | 10bp exp -0.119 | fail
+V4_risk_1pct | 5bp: {'n': 516, 'winPct': 30.0, 'avgWinR': np.float64(1.488), 'avgLossR': np.float64(-0.845), 'expR': np.float64(-0.054), 'ci95': [-0.153, 0.049]} | 10bp exp -0.106 | fail
+V5_combo_V1_V2_V3 | 5bp: {'n': 312, 'winPct': 32.1, 'avgWinR': np.float64(1.461), 'avgLossR': np.float64(-0.849), 'expR': np.float64(0.01), 'ci95': [-0.13, 0.157]} | 10bp exp -0.059 | fail
+days 269 avg watch 7.49 avg rvolOk 38.01 lowCov excluded 670
