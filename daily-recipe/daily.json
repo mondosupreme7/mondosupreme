@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-27T18:03:22Z",
+ "fetchedAt": "2026-12-28T22:26:01Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,20 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "u9-K1qkA2fc",
+   "title": "4 Steps to Restaurant-Worthy Shrimp Cocktail",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-28",
+   "thumbnail": "https://i.ytimg.com/vi/u9-K1qkA2fc/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=u9-K1qkA2fc",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Restaurant-worthy shrimp cocktail is easier to make at home than you think. These four steps deliver juicy, well-seasoned shrimp every time. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with"
+  },
   {
    "videoId": "r5kVX1CxhDU",
    "title": "Reviewing My Best and Worst Recipes of 2026",
@@ -1831,20 +1845,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "The secret to foolproof mashed potatoes comes down to three crucial decisions: choosing the right potato variety, the cooking method, and picking the proper mashing tool. Lan Lam breaks down the food science behind three distinct mashed potato techniques so you can customize your batch, whether you prefer yours luxuriously creamy, light and fluffy, or charmingly rustic. Plus, learn how starch granules behave during cooking and bookmark Lan’s test-proven tips to prevent your mashed potatoes from turning gluey or gummy. Fastest Easiest Mashed Potatoes Recipe:  Fork-Mashed Potatoes with Herbs Rec"
-  },
-  {
-   "videoId": "rImHFJmeABI",
-   "title": "Miso Caramel Apple Tarte Tatin | Warm & Koji Thanksgiving",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-21",
-   "thumbnail": "https://i.ytimg.com/vi/rImHFJmeABI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=rImHFJmeABI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "It's a Warm and Koji Thanksgiving over on my Patreon! Get all the written recipes for the season when you sign up for free:  Miso Caramel Apple Tarte Tatin Recipe:  Koji Whipped Cream Recipe:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, and Every Night is Pizza Night) wherev"
   }
  ]
 }
