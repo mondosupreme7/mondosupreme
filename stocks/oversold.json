@@ -144863,5 +144863,8 @@
       "swingEligible": false,
       "barDate": "2026-12-24"
     }
-  ]
+  ],
+  "stale": true,
+  "staleReason": "only 337 of 595 quotes refreshed",
+  "staleAt": "2026-12-28T15:14:10Z"
 }
