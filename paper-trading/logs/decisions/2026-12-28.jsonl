@@ -1777,3 +1777,4 @@
 {"decision":"HOLD","ticker":"BIDU","shares":0,"entry_type":"STOP_LIMIT","stop_loss":0.0,"take_profit":0.0,"risk_dollars":0.0,"rationale":"no ORB or VWAP signal","data_checks_passed":true,"timestamp":"2026-12-28T15:29:00-05:00"}
 {"decision":"HOLD","ticker":"COCO","shares":0,"entry_type":"STOP_LIMIT","stop_loss":0.0,"take_profit":0.0,"risk_dollars":0.0,"rationale":"no ORB or VWAP signal","data_checks_passed":true,"timestamp":"2026-12-28T15:29:00-05:00"}
 {"decision":"HOLD","ticker":"IONQ","shares":0,"entry_type":"STOP_LIMIT","stop_loss":0.0,"take_profit":0.0,"risk_dollars":0.0,"rationale":"no ORB or VWAP signal","data_checks_passed":true,"timestamp":"2026-12-28T15:29:00-05:00"}
+{"decision":"HOLD","ticker":"","shares":0,"entry_type":"LIMIT","stop_loss":0.0,"take_profit":0.0,"risk_dollars":0.0,"rationale":"flat swing paper book; settlement marked cash only","data_checks_passed":true,"timestamp":"2026-12-28T16:35:56-05:00"}
