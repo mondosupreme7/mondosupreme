@@ -554,7 +554,7 @@
     { group: 'Today', title: 'Porch', href: '/porch/', icon: 'porch', text: 'porch counter clock tide launch moon beach cocoa kitchen' },
     { group: 'Today', title: 'Launch window', href: '/window/', icon: 'look', text: 'launch window see the rocket cape cloud glow flame cocoa look east' },
     { group: 'Today', title: 'In season', href: '/season/', icon: 'season', text: 'season turtles manatees scrub jays stone crabs brevard week' },
-    { group: 'Today', title: 'Cruises', href: '/cruises/', icon: 'ship', text: 'ships harbor cruise royal caribbean port canaveral sailing' },
+    { group: 'Today', title: 'Cruises', href: '/cruises/', icon: 'ship', text: 'ships harbor cruise line port canaveral sailing' },
     { group: 'Today', title: 'Tropics', href: '/tropics/', icon: 'storm', text: 'tropics tropical hurricane hurricanes storm storms atlantic basin cyclone nhc' },
     { group: 'Today', title: 'Local Guide', href: '/local/', icon: 'pin', text: 'local guide events calendar cocoa merritt island cocoa beach brevard town happening' },
     { group: 'Today', title: 'Planting', href: '/planting/', icon: 'sprout', text: 'planting garden zone 10a 32927 cocoa port st john vegetables herbs flowers fruit calendar' },

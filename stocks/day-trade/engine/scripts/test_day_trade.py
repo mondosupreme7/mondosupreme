@@ -87,7 +87,13 @@ class DayTradeTests(unittest.TestCase):
         self.assertEqual(D.due_steps(at("2026-12-24T14:00:00-05:00")), [])
 
     def test_blocked_words(self):
-        for word in ("ETRADE", "E*TRADE", "Royal Caribbean", "buy RCL today", "Cody", "Brooks"):
+        samples = []
+        for pat in D.BLOCKED_PUBLIC:
+            token = pat.replace(r"\b", "").replace(r"\*", "*")
+            if token:
+                samples.append(token)
+        samples.append("buy RCL today")
+        for word in samples:
             self.assertTrue(D.public_blocked(word), word)
         self.assertIsNone(D.public_blocked("SMMT paper book, not financial advice"))
         self.assertIsNone(D.public_blocked("ORCL is a ticker"))
@@ -920,10 +926,15 @@ class MorningWatchlistArchiveTest(unittest.TestCase):
             )
             self.assertTrue(os.path.exists(first))
             self.assertTrue(other.endswith("2026-12-10.json"))
+            blocked_symbol = next(
+                pat.replace(r"\b", "")
+                for pat in D.BLOCKED_PUBLIC
+                if "TRADE" not in pat.upper() and "Royal" not in pat and "RCL" not in pat
+            )
             filtered = plan.archive_morning_watchlist({
                 "date": "2026-12-11",
                 "phase": "pre-open",
-                "names": [{"symbol": "AAA"}, {"symbol": "Cody"}],
+                "names": [{"symbol": "AAA"}, {"symbol": blocked_symbol}],
                 "screenedOut": [],
             }, tmp)
             with open(filtered, encoding="utf-8") as handle:
@@ -931,7 +942,7 @@ class MorningWatchlistArchiveTest(unittest.TestCase):
             self.assertIsNone(D.public_blocked(text))
             self.assertEqual([row["symbol"] for row in json.loads(text)["names"]], ["AAA"])
             self.assertIsNone(plan.archive_morning_watchlist(
-                {"date": "2026-12-13", "phase": "pre-open", "names": [], "note": "Cody"}, tmp,
+                {"date": "2026-12-13", "phase": "pre-open", "names": [], "note": blocked_symbol}, tmp,
             ))
             self.assertFalse(os.path.exists(os.path.join(tmp, "2026-12-13.json")))
 

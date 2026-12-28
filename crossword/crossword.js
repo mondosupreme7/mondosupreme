@@ -18,7 +18,7 @@ const PUZZLES = [
   {
     id: 'cruise', title: 'Cruise & Travel',
     grid: ['SHIPS', '#A#I#', 'OVALS', '#E#O#', 'KNOTS'],
-    across: [[1, 'Royal Caribbean rides'], [4, 'Egg-shaped windows, or racetrack laps'], [5, 'Sailor speed, and what you tie in a rope']],
+    across: [[1, 'Cruise-line rides'], [4, 'Egg-shaped windows, or racetrack laps'], [5, 'Sailor speed, and what you tie in a rope']],
     down: [[2, 'A safe harbor'], [3, 'The person at the helm']]
   },
   {
@@ -29,7 +29,7 @@ const PUZZLES = [
   }
 ];
 const TRIVIA = [
-  ['Which port does Mondosupreme watch for Royal Caribbean ships?', ['Port Canaveral', 'Port Miami', 'Port of Seattle', 'Port of Galveston'], 0],
+  ['Which port does Mondosupreme watch for the cruise-line ships?', ['Port Canaveral', 'Port Miami', 'Port of Seattle', 'Port of Galveston'], 0],
   ['A 56k modem was famous for which sound?', ['A handshake of squeals and static', 'A cruise ship horn', 'A vinyl scratch', 'A dial tone only'], 0],
   ['What does LCD stand for on a 90s gadget?', ['Liquid crystal display', 'Long cruise day', 'Laser compact disc', 'Local cocoa doppler'], 0],
   ['Cocoa, Florida, sits in which ZIP used on this site?', ['32927', '90210', '10001', '02139'], 0],
@@ -39,13 +39,13 @@ const TRIVIA = [
   ['A Win98 taskbar usually sat where?', ['Along the bottom of the screen', 'Only in the system tray', 'Inside the recycle bin', 'On the mouse cord'], 0],
   ['Which ship class includes Oasis of the Seas?', ['Oasis class', 'Voyager class', 'Vision class', 'Freedom class'], 0],
   ['ICQ buddies announced themselves with which feeling?', ['Uh-oh', 'You have won', 'Mail call', 'All systems go'], 0],
-  ['CocoCay is a private stop for which cruise line on this site?', ['Royal Caribbean', 'A cargo barge', 'A river ferry', 'A fishing charter'], 0],
+  ['CocoCay is a private stop for which cruise line on this site?', ['The cruise line on this site', 'A cargo barge', 'A river ferry', 'A fishing charter'], 0],
   ['What is a Tamagotchi?', ['A keychain virtual pet', 'A search engine', 'A stock ticker', 'A cruise terminal'], 0],
   ['SLC-40 and SLC-41 are pads at which range?', ['Cape Canaveral Space Force Station', 'Vandenberg only', 'Wallops only', 'Baikonur'], 0],
   ['Which pasta shape is in the sample tomato recipe?', ['Spaghetti', 'Orzo', 'Ditalini', 'Stelline'], 0],
   ['A mini crossword clue that reads Across means the word goes…', ['Left to right', 'Bottom to top', 'In a circle', 'Only on black squares'], 0],
   ['Netscape Navigator was a famous 90s…', ['Web browser', 'Cruise ship', 'Weather radar', 'Stock exchange'], 0],
-  ['Port Canaveral Terminal 1 on this site is the tip sheet for…', ['Royal Caribbean sailings', 'Cargo containers only', 'A space shuttle', 'A fishing tournament'], 0],
+  ['Port Canaveral Terminal 1 on this site is the tip sheet for…', ['The cruise-line sailings', 'Cargo containers only', 'A space shuttle', 'A fishing tournament'], 0],
   ['The Virtual Pet egg hatches into a pet you can…', ['Feed, bathe, and dress', 'Trade on the stock board', 'File as a tax form', 'Use as a modem'], 0],
   ['An eastbound rocket from the Cape is watched from Cocoa by looking…', ['East and northeast', 'Due west inland', 'Straight down', 'South toward the Keys'], 0],
   ['Chickpea coconut curry in the sample box is which style of dinner?', ['A one-pot plant dinner', 'A raw dessert', 'A frozen pizza', 'A cheese plate only'], 0]

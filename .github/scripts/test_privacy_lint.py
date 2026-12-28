@@ -102,6 +102,61 @@ class ParseAndMatch(unittest.TestCase):
             ["personal"],
         )
 
+    def test_cruise_data_exempt_from_brand_only(self):
+        fake_brand = re.compile(r"(?<![A-Za-z0-9])nimbus ferry(?![A-Za-z0-9])", re.I)
+        paths = (
+            "cruises/fleet.json",
+            "cruises/positions.json",
+            "cruises/canaveral-deals.json",
+            "scripts/update-cruise-positions.py",
+            "scripts/update-canaveral-deals.py",
+            ".github/workflows/cruise-positions.yml",
+        )
+        with patch.object(pl, "BRAND_RES", (fake_brand,)):
+            for path in paths:
+                self.assertTrue(pl.brand_exempt(path), path)
+                self.assertEqual(
+                    pl.scan_line("See Nimbus Ferry today", [], [], path, ["brand"]),
+                    [],
+                    path,
+                )
+                self.assertEqual(
+                    pl.scan_line(FAKE_NAME, [], [FAKE_NAME], path, ["personal"]),
+                    ["personal"],
+                    path,
+                )
+                self.assertEqual(
+                    pl.scan_line(f"buy {FAKE_TICKER} today", [FAKE_TICKER], [], path, ["ticker"]),
+                    ["ticker"],
+                    path,
+                )
+            self.assertFalse(pl.brand_exempt("cruises/cruises.js"))
+            self.assertEqual(
+                pl.scan_line("See Nimbus Ferry today", [], [], "cruises/cruises.js", ["brand"]),
+                ["brand"],
+            )
+            self.assertEqual(
+                pl.scan_line("See Nimbus Ferry today", [], [], "README.md", ["brand"]),
+                ["brand"],
+            )
+
+    def test_quotes_famous_author_allowlist_is_narrow(self):
+        quote = "We are each other's harvest; we are each other's business."
+        other = "A different line that still has " + FAKE_NAME
+        with patch.dict(pl.PERSONAL_ALLOW_LINES, {"quotes.js": (re.compile(r"We are each other's harvest"),)}):
+            self.assertEqual(
+                pl.scan_line(quote + " " + FAKE_NAME, [], [FAKE_NAME], "quotes.js", ["personal"]),
+                [],
+            )
+            self.assertEqual(
+                pl.scan_line(other, [], [FAKE_NAME], "quotes.js", ["personal"]),
+                ["personal"],
+            )
+            self.assertEqual(
+                pl.scan_line(quote + " " + FAKE_NAME, [], [FAKE_NAME], "notes.md", ["personal"]),
+                ["personal"],
+            )
+
 
 class DiffAndCli(unittest.TestCase):
     def setUp(self):

@@ -28,7 +28,19 @@ FEED = ROOT / "stocks" / "buys.json"
 LEDGER = ROOT / "stocks" / "day-trade" / "engine" / "ledger.json"
 ENTRY_KEYS = ["book", "symbol", "side", "qty", "entry", "stop", "target", "at", "atEt"]
 ROOT_KEYS = ["latestId", "latest", "recent"]
-BLOCKED = ("E*TRADE", "ETRADE", "Royal Caribbean", "RCL", "Cody", "Brooks")
+
+
+def blocked_samples():
+    """Public-word samples taken from the feed blocker, so this file stays free of those literals."""
+    samples = []
+    for cre in buys_feed.BLOCKED:
+        token = cre.pattern.replace(r"\b", "").replace(r"\*", "*")
+        if token:
+            samples.append(token)
+    return tuple(samples)
+
+
+BLOCKED = blocked_samples()
 
 
 def pairs(text):

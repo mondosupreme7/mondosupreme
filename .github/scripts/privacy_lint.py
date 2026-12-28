@@ -35,9 +35,21 @@ BRAND_RES = (
 )
 
 # The lint source names the brand terms; scanning it would fail every edit.
+# Internal cruise data keeps the operator strings the live pages already filter
+# on. Brand checks skip these paths; ticker and personal checks still apply.
 BRAND_EXEMPT = frozenset({
     ".github/scripts/privacy_lint.py",
+    "scripts/update-cruise-positions.py",
+    "scripts/update-canaveral-deals.py",
+    ".github/workflows/cruise-positions.yml",
 })
+
+
+def brand_exempt(path):
+    if path in BRAND_EXEMPT:
+        return True
+    return bool(path) and path.startswith("cruises/") and path.endswith(".json") and path.count("/") == 1
+
 
 # Universe files legitimately list market symbols, including names that may
 # also appear in SHADOW_EXCLUDE. Ticker hits in these paths are ignored.
@@ -75,6 +87,14 @@ SKIP_SUFFIXES = (
 )
 
 CATEGORIES = ("ticker", "personal", "brand")
+
+# Famous public figures can share a token with a personal term. Allow only the
+# listed file plus a distinctive quote fragment, never a whole-file skip.
+PERSONAL_ALLOW_LINES = {
+    "quotes.js": (
+        re.compile(r"We are each other's harvest"),
+    ),
+}
 
 
 def warn(message):
@@ -147,7 +167,7 @@ def brand_hit(line):
 
 def scan_line(line, tickers, personal, path, categories):
     hits = []
-    if "brand" in categories and path not in BRAND_EXEMPT and brand_hit(line):
+    if "brand" in categories and not brand_exempt(path) and brand_hit(line):
         hits.append("brand")
     if "ticker" in categories and path not in TICKER_EXEMPT:
         for symbol in tickers:
@@ -157,12 +177,19 @@ def scan_line(line, tickers, personal, path, categories):
                     break
             if "ticker" in hits:
                 break
-    if "personal" in categories:
+    if "personal" in categories and not personal_allowed(path, line):
         for term in personal:
             if personal_regex(term).search(line):
                 hits.append("personal")
                 break
     return hits
+
+
+def personal_allowed(path, line):
+    for cre in PERSONAL_ALLOW_LINES.get(path, ()):
+        if cre.search(line or ""):
+            return True
+    return False
 
 
 def is_skipped_path(path):
