@@ -30,6 +30,11 @@ def git(repo, *args):
     subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True)
 
 
+def public_output(text):
+    """Drop Actions mask commands. Those lines carry the raw term so GitHub can redact later logs."""
+    return "\n".join(line for line in text.splitlines() if not line.startswith("::add-mask::"))
+
+
 def init_repo(folder):
     git(folder, "init")
     git(folder, "config", "user.email", "lint@example.test")
@@ -167,29 +172,32 @@ class DiffAndCli(unittest.TestCase):
         self.commit_file("notes.md", f"{FAKE_TICKER} {FAKE_NAME} {FAKE_EMAIL}\n")
         code, out = self.run_lint({})
         self.assertEqual(code, 1)
-        self.assertNotIn(FAKE_TICKER, out)
-        self.assertNotIn(FAKE_NAME, out)
-        self.assertNotIn(FAKE_EMAIL, out)
-        self.assertIn("notes.md:1", out)
-        self.assertIn("ticker", out)
-        self.assertIn("personal", out)
+        visible = public_output(out)
+        self.assertNotIn(FAKE_TICKER, visible)
+        self.assertNotIn(FAKE_NAME, visible)
+        self.assertNotIn(FAKE_EMAIL, visible)
+        self.assertIn("notes.md:1", visible)
+        self.assertIn("ticker", visible)
+        self.assertIn("personal", visible)
 
     def test_missing_privacy_terms_warns_and_skips(self):
         self.commit_file("notes.md", f"hello {FAKE_NAME}\n")
         code, out = self.run_lint({"PRIVACY_TERMS": ""})
         self.assertEqual(code, 0, out)
-        self.assertIn("::warning::", out)
-        self.assertIn("PRIVACY_TERMS missing or empty", out)
-        self.assertNotIn(FAKE_NAME, out)
+        visible = public_output(out)
+        self.assertIn("::warning::", visible)
+        self.assertIn("PRIVACY_TERMS missing or empty", visible)
+        self.assertNotIn(FAKE_NAME, visible)
 
     def test_brand_on_added_line_fails_without_printing_term(self):
         self.commit_file("notes.md", "Visit Nimbus Ferry docks\n")
         with patch.object(pl, "BRAND_RES", (re.compile(r"(?<![A-Za-z0-9])nimbus ferry(?![A-Za-z0-9])", re.I),)):
             code, out = self.run_lint({})
         self.assertEqual(code, 1)
-        self.assertIn("brand", out)
-        self.assertNotIn("Nimbus Ferry", out)
-        self.assertNotIn(FAKE_BRAND, out)
+        visible = public_output(out)
+        self.assertIn("brand", visible)
+        self.assertNotIn("Nimbus Ferry", visible)
+        self.assertNotIn(FAKE_BRAND, visible)
 
 
 class ReportMode(unittest.TestCase):
@@ -206,10 +214,11 @@ class ReportMode(unittest.TestCase):
             with patch.object(pl, "ROOT", str(repo)), patch.dict(os.environ, env, clear=False), patch("sys.stdout", buf):
                 code = pl.run_report(["ticker"])
             out = buf.getvalue()
+            visible = public_output(out)
             self.assertEqual(code, 0)
-            self.assertIn("ticker", out)
-            self.assertIn("hold.md", out)
-            self.assertNotIn(FAKE_TICKER, out)
+            self.assertIn("ticker", visible)
+            self.assertIn("hold.md", visible)
+            self.assertNotIn(FAKE_TICKER, visible)
         finally:
             tmp.cleanup()
 
