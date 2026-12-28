@@ -1,5 +1,5 @@
 /* Cinderlatch. Room art is drawn in escape.js; the 3D rooms are built in escape-3d.js.
-   Monitor face: VT323 (SIL Open Font License), loaded from Google Fonts. */
+   Monitor face: VT323 (SIL Open Font License), self-hosted from /fonts/. */
 
 html:has(body.latch-page){
   background:#100c09;
