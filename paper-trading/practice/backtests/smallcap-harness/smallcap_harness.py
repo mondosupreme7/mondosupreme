@@ -155,7 +155,22 @@ def _split_adjust(B):
 
 
 def build_panel(window="dev", unlock_test=False, prereg_path=None, prereg_sha256=None, rebuild=False):
-    """Build (or load) the cached harness panel for a window. Dev cache holds bars up to 2020-12-31 only."""
+    """Build (or load) the harness panel for a window, read from the shared small-cap table.
+
+    Source: /workspace/smallcap-universe/table/ (see TABLE.md), built by build_table.py from the same
+    bars_episodes / spread_panel / episodes_classified files and the same filters and split adjustment
+    as the original build below, so the frame is identical. Dev reads only year partitions up to 2020;
+    test rows (2021-01-01 onward) need the unlock. The original raw build is kept as
+    build_panel_from_raw() for checking the table. `rebuild` is accepted for API compatibility and
+    has no effect when reading the table.
+    """
+    check_window(window, unlock_test, prereg_path, prereg_sha256)
+    import smallcap_table
+    return smallcap_table.load_panel_frame(window, unlock_test, prereg_path, prereg_sha256)
+
+
+def build_panel_from_raw(window="dev", unlock_test=False, prereg_path=None, prereg_sha256=None, rebuild=False):
+    """Original build from the raw universe files (pre-table behaviour), cached in CACHE_DIR."""
     check_window(window, unlock_test, prereg_path, prereg_sha256)
     os.makedirs(CACHE_DIR, exist_ok=True)
     cache = os.path.join(CACHE_DIR, f"panel_{window}.parquet")
