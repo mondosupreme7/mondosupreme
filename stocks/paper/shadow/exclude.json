@@ -1,0 +1,26 @@
+{
+  "note": "Tickers excluded from the shadow universe and from the /stocks/ shadow display. Not traded.",
+  "symbols": [
+    "HIHO",
+    "CREG",
+    "CISO",
+    "ACHR",
+    "SYM",
+    "TRON",
+    "PLAG",
+    "ONFO",
+    "RVI",
+    "LUNR",
+    "ET",
+    "MARA",
+    "SNAP",
+    "LCID",
+    "IOVA",
+    "AMZA",
+    "EMPD",
+    "WWR",
+    "AGIG",
+    "SHIB",
+    "XRP"
+  ]
+}

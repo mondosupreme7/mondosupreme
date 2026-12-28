@@ -40,6 +40,11 @@ on:
       - stocks/swot/**
       - scripts/scorecard.py
       - scripts/test_scorecard.py
+      - scripts/shadow_tracker.py
+      - scripts/test_shadow_tracker.py
+      - scripts/shadow_rules/**
+      - stocks/paper/shadow/**
+      - stocks/shadow.js
   schedule:
     # Backup only, 4:45 p.m. EST / 5:45 p.m. EDT, after the 4:30 p.m. ET settle time in
     # both seasons. The Cloudflare Worker (workers/cron-dispatch/) dispatches at 4:35 p.m. ET;
@@ -74,6 +79,9 @@ jobs:
 
       - name: Test the swing replay fixtures
         run: python3 -m unittest scripts/test_swing_replay.py
+
+      - name: Test the shadow tracker
+        run: python3 -m unittest scripts/test_shadow_tracker.py
 
       - name: Validate company SWOT files
         run: python3 -m unittest scripts/test_swot.py
@@ -155,6 +163,32 @@ jobs:
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Update the shadow tracker
+        # After the existing books. Zero money. Writes only stocks/paper/shadow/.
+        # A shadow error must not fail or alter the swing, day-trade, or crypto books.
+        if: always()
+        continue-on-error: true
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: python3 scripts/shadow_tracker.py
+
+      - name: Commit shadow log
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "mondosupreme-data-bot[bot]"
+          git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
+          git add stocks/paper/shadow
+          if git diff --cached --quiet; then
+            echo "Shadow log unchanged."
+            exit 0
+          fi
+          git commit -m "Update shadow tracker"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - name: Fail when settlement published nothing new
         if: steps.settle.outcome == 'failure'
         run: exit 1
+
