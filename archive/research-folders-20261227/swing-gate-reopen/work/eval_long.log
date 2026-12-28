@@ -1,0 +1,74 @@
+Updated 250 pick outcomes.
+Updated 241 pick outcomes.
+Updated 239 pick outcomes.
+Updated 241 pick outcomes.
+Updated 242 pick outcomes.
+Updated 241 pick outcomes.
+{
+"V0_baseline": {
+"n": 122,
+"expR_005": -0.0735,
+"expR_010": -0.0998,
+"ci95_day_clustered": [
+-0.2502,
+0.1015
+],
+"quartersPositive": "13/30",
+"officialPicks": 251
+},
+"V1_A_2pct": {
+"n": 117,
+"expR_005": -0.0706,
+"expR_010": -0.0973,
+"ci95_day_clustered": [
+-0.2482,
+0.1047
+],
+"quartersPositive": "12/30",
+"officialPicks": 242
+},
+"V2_B_2closes": {
+"n": 115,
+"expR_005": -0.0622,
+"expR_010": -0.0891,
+"ci95_day_clustered": [
+-0.2436,
+0.1158
+],
+"quartersPositive": "12/30",
+"officialPicks": 240
+},
+"V3_AorB": {
+"n": 117,
+"expR_005": -0.0706,
+"expR_010": -0.0973,
+"ci95_day_clustered": [
+-0.2482,
+0.1047
+],
+"quartersPositive": "12/30",
+"officialPicks": 242
+},
+"V4_A_1.5pct": {
+"n": 117,
+"expR_005": -0.0706,
+"expR_010": -0.0973,
+"ci95_day_clustered": [
+-0.2482,
+0.1047
+],
+"quartersPositive": "12/30",
+"officialPicks": 243
+},
+"V5_A_2.5pct": {
+"n": 117,
+"expR_005": -0.0706,
+"expR_010": -0.0973,
+"ci95_day_clustered": [
+-0.2482,
+0.1047
+],
+"quartersPositive": "12/30",
+"officialPicks": 242
+}
+}
