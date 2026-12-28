@@ -1,0 +1,3 @@
+2016-2026-11 months 131 EW CAGR 12.03% SPY CAGR 14.13% EW vol 16.5% SPY vol 15.0% TE 6.41% cov 0.994
+dev 2016-2020 months 60 EW CAGR 12.71% SPY CAGR 14.90% EW vol 17.9% SPY vol 15.2% TE 4.84% cov 0.988
+test 2021-2026-11 months 71 EW CAGR 11.45% SPY CAGR 13.49% EW vol 15.3% SPY vol 15.0% TE 7.52% cov 0.998

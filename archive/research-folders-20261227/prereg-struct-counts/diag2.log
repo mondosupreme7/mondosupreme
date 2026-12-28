@@ -1,0 +1,15 @@
+23192 segmented 14211 coreg 218
+segments
+EquityComponents=CommonStock;                                   5759
+ClassOfStock=CommonClassA;                                      1439
+ClassOfStock=CommonClassB;                                      1328
+ClassOfStock=CommonClassA;EquityComponents=CommonStock;          671
+ClassOfStock=CommonClassB;EquityComponents=CommonStock;          537
+EquityComponents=TreasuryStockCommon;                            259
+ConsolidatedEntities=ParentCompany;                              191
+ClassOfStock=CommonClassC;                                       182
+ClassOfStock=CommonStock;                                        123
+EquityComponents=CommonStockIncludingAdditionalPaidInCapital     105
+Name: count, dtype: int64
+sp500 ciks in q 356 of 498
+with segmented rows 232 with unsegmented 280

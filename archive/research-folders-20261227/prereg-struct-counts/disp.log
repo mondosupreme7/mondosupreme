@@ -1,0 +1,9 @@
+hold 63d K 20: median single-stock excess SD 12.9%  median random-portfolio excess SD 2.80%  -> annualized TE approx 5.6%
+hold 63d K 30: median single-stock excess SD 12.9%  median random-portfolio excess SD 2.23%  -> annualized TE approx 4.5%
+hold 63d K 40: median single-stock excess SD 12.9%  median random-portfolio excess SD 1.95%  -> annualized TE approx 3.9%
+hold 126d K 20: median single-stock excess SD 18.6%  median random-portfolio excess SD 3.98%  -> annualized TE approx 5.6%
+hold 126d K 30: median single-stock excess SD 18.6%  median random-portfolio excess SD 3.19%  -> annualized TE approx 4.5%
+hold 126d K 40: median single-stock excess SD 18.6%  median random-portfolio excess SD 2.80%  -> annualized TE approx 4.0%
+hold 252d K 20: median single-stock excess SD 29.0%  median random-portfolio excess SD 5.86%  -> annualized TE approx 5.9%
+hold 252d K 30: median single-stock excess SD 29.0%  median random-portfolio excess SD 4.73%  -> annualized TE approx 4.7%
+hold 252d K 40: median single-stock excess SD 29.0%  median random-portfolio excess SD 4.31%  -> annualized TE approx 4.3%

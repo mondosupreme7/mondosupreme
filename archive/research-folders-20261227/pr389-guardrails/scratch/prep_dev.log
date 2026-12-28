@@ -1,0 +1,67 @@
+sessions 1259 2016-01-04 2020-12-31
+gap+price+ADV candidates 37473 avg/day 29.8
+pm5 0 1259
+pm5 100 1259
+pm5 200 1259
+pm5 300 1259
+pm5 400 1259
+pm5 500 1259
+pm5 600 1259
+pm5 700 1259
+pm5 800 1259
+pm5 900 1259
+pm5 1000 1259
+pm5 1100 1259
+pm5 1200 1259
+day 0 1259 2016-01-04 gapcands 0 rvol_ok 0
+day 25 1259 2016-02-09 gapcands 0 rvol_ok 0
+day 50 1259 2016-03-16 gapcands 8 rvol_ok 5
+day 75 1259 2016-04-21 gapcands 21 rvol_ok 20
+day 100 1259 2016-05-26 gapcands 16 rvol_ok 12
+day 125 1259 2016-07-01 gapcands 8 rvol_ok 5
+day 150 1259 2016-08-08 gapcands 3 rvol_ok 2
+day 175 1259 2016-09-13 gapcands 4 rvol_ok 2
+day 200 1259 2016-10-18 gapcands 10 rvol_ok 9
+day 225 1259 2016-11-22 gapcands 19 rvol_ok 16
+day 250 1259 2016-12-29 gapcands 1 rvol_ok 1
+day 275 1259 2017-02-06 gapcands 2 rvol_ok 2
+day 300 1259 2017-03-14 gapcands 4 rvol_ok 4
+day 325 1259 2017-04-19 gapcands 4 rvol_ok 4
+day 350 1259 2017-05-24 gapcands 12 rvol_ok 10
+day 375 1259 2017-06-29 gapcands 9 rvol_ok 9
+day 400 1259 2017-08-04 gapcands 9 rvol_ok 8
+day 425 1259 2017-09-11 gapcands 6 rvol_ok 5
+day 450 1259 2017-10-16 gapcands 4 rvol_ok 3
+day 475 1259 2017-11-20 gapcands 6 rvol_ok 5
+day 500 1259 2017-12-27 gapcands 0 rvol_ok 0
+day 525 1259 2018-02-02 gapcands 19 rvol_ok 15
+day 550 1259 2018-03-12 gapcands 4 rvol_ok 4
+day 575 1259 2018-04-17 gapcands 7 rvol_ok 6
+day 600 1259 2018-05-22 gapcands 7 rvol_ok 7
+day 625 1259 2018-06-27 gapcands 5 rvol_ok 5
+day 650 1259 2018-08-02 gapcands 39 rvol_ok 29
+day 675 1259 2018-09-07 gapcands 8 rvol_ok 6
+day 700 1259 2018-10-12 gapcands 104 rvol_ok 55
+day 725 1259 2018-11-16 gapcands 14 rvol_ok 9
+day 750 1259 2018-12-26 gapcands 1 rvol_ok 0
+day 775 1259 2019-02-01 gapcands 17 rvol_ok 15
+day 800 1259 2019-03-11 gapcands 8 rvol_ok 7
+day 825 1259 2019-04-15 gapcands 7 rvol_ok 7
+day 850 1259 2019-05-21 gapcands 9 rvol_ok 5
+day 875 1259 2019-06-26 gapcands 11 rvol_ok 8
+day 900 1259 2019-08-01 gapcands 31 rvol_ok 28
+day 925 1259 2019-09-06 gapcands 5 rvol_ok 3
+day 950 1259 2019-10-11 gapcands 24 rvol_ok 18
+day 975 1259 2019-11-15 gapcands 10 rvol_ok 9
+day 1000 1259 2019-12-23 gapcands 3 rvol_ok 3
+day 1025 1259 2020-01-30 gapcands 38 rvol_ok 26
+day 1050 1259 2020-03-06 gapcands 453 rvol_ok 130
+day 1075 1259 2020-04-13 gapcands 48 rvol_ok 15
+day 1100 1259 2020-05-18 gapcands 512 rvol_ok 283
+day 1125 1259 2020-06-23 gapcands 26 rvol_ok 10
+day 1150 1259 2020-07-29 gapcands 40 rvol_ok 31
+day 1175 1259 2020-09-02 gapcands 26 rvol_ok 18
+day 1200 1259 2020-10-08 gapcands 21 rvol_ok 19
+day 1225 1259 2020-11-12 gapcands 35 rvol_ok 11
+day 1250 1259 2020-12-18 gapcands 19 rvol_ok 10
+done

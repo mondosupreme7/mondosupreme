@@ -1,0 +1,8 @@
+CommonStockSharesOutstanding ciks with any 298 of 498 rows 2321 uoms {'shares': 2321}
+  qtrs {'0': 2321}
+WeightedAverageNumberOfDilutedSharesOutstanding ciks with any 380 of 498 rows 4946 uoms {'shares': 4946}
+  qtrs {'1': 2343, '4': 1076, '2': 768, '3': 757, '0': 2}
+tag
+CommonStockSharesOutstanding                       298
+WeightedAverageNumberOfDilutedSharesOutstanding    380
+Name: cik, dtype: int64
