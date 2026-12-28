@@ -76,3 +76,7 @@ Dev years 2016-2019 are tagged FLAG (delisted coverage under 90%) in every outpu
 - `validation/validate_dev.py`, `validation/VALIDATION.md`: dev-only validation.
 
 Runtime on the box: panel load about 4 s (cached), one study with 200 random seeds about 15-30 s.
+
+## Shared daily table
+
+`load_panel` reads the shared table at `/workspace/smallcap-universe/table/` (partitioned by year). See `TABLE.md` for the schema, the loader `smallcap_table.py`, the rebuild command, the test-window lock and the rule that `fwd_` columns are outcome labels and never features.
