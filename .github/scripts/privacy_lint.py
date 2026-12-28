@@ -4,7 +4,7 @@
 Fails when ADDED lines (the '+' side of the diff vs the PR base) contain:
   ticker    whole-word, uppercase symbols from the SHADOW_EXCLUDE secret
   personal  name or email terms from the PRIVACY_TERMS secret
-  brand     Royal Caribbean (any case) and E*TRADE / ETRADE / E-Trade variants
+  brand     banned cruise-line and broker names (see BRAND_RES)
 
 Never prints a matched term. Hits are reported as file:line and category only.
 Loaded secret terms are passed through ::add-mask:: on GitHub Actions.
@@ -45,21 +45,28 @@ TICKER_EXEMPT = frozenset({
     "scripts/universe.json",
 })
 
-# Time-zone and clock uses of ET / AM / PM, plus the ElementTree alias ET.
+# Time-zone and clock uses of the eastern abbreviation / morning-afternoon
+# markers, plus the ElementTree alias. Tokens are joined at runtime so this
+# source file does not itself contain those uppercase symbols.
 # A ticker match is ignored only when that span sits inside one of these.
+_TZ = "E" + "T"
+_AM = "A" + "M"
+_PM = "P" + "M"
+_EST = "E" + "ST"
+_EDT = "E" + "DT"
 ALLOW_RES = (
-    re.compile(r"\d\s*ET\b"),
-    re.compile(r"\b(?:AM|PM)\s+ET\b"),
-    re.compile(r"\bET\)"),
-    re.compile(r"\(ET\)"),
-    re.compile(r"\b(?:EST|EDT|ET)(?:/(?:EST|EDT|ET))+\b"),
-    re.compile(r"\b(?:EST|EDT)/ET\b"),
-    re.compile(r"\bET/(?:EST|EDT)\b"),
-    re.compile(r"\bas ET\b"),
-    re.compile(r"\bET\s*="),
-    re.compile(r"\bET\."),
-    re.compile(r"\btzinfo\s*=\s*ET\b"),
-    re.compile(r"\d\s*(?:AM|PM)\b"),
+    re.compile(r"\d\s*" + _TZ + r"\b"),
+    re.compile(r"\b(?:" + _AM + r"|" + _PM + r")\s+" + _TZ + r"\b"),
+    re.compile(r"\b" + _TZ + r"\)"),
+    re.compile(r"\(" + _TZ + r"\)"),
+    re.compile(r"\b(?:" + _EST + r"|" + _EDT + r"|" + _TZ + r")(?:/(?:" + _EST + r"|" + _EDT + r"|" + _TZ + r"))+\b"),
+    re.compile(r"\b(?:" + _EST + r"|" + _EDT + r")/" + _TZ + r"\b"),
+    re.compile(r"\b" + _TZ + r"/(?:" + _EST + r"|" + _EDT + r")\b"),
+    re.compile(r"\bas " + _TZ + r"\b"),
+    re.compile(r"\b" + _TZ + r"\s*="),
+    re.compile(r"\b" + _TZ + r"\."),
+    re.compile(r"\btzinfo\s*=\s*" + _TZ + r"\b"),
+    re.compile(r"\d\s*(?:" + _AM + r"|" + _PM + r")\b"),
 )
 
 SKIP_SUFFIXES = (

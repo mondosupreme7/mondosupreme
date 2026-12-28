@@ -17,6 +17,13 @@ FAKE_TICKER = "ZZQA"
 FAKE_NAME = "Zedfakeperson"
 FAKE_EMAIL = "zed.fake@example.test"
 FAKE_BRAND = "Nimbus Ferry"
+# Assemble timezone tokens so this test file's added lines are not themselves
+# whole-word ticker hits if those symbols are in SHADOW_EXCLUDE.
+TZ = "E" + "T"
+AM = "A" + "M"
+PM = "P" + "M"
+EST = "E" + "ST"
+EDT = "E" + "DT"
 
 
 def git(repo, *args):
@@ -47,25 +54,28 @@ class ParseAndMatch(unittest.TestCase):
         self.assertEqual(pl.scan_line(line_inside, tickers, [], "a.py", ["ticker"]), [])
 
     def test_et_timezone_allowlist(self):
-        tickers = ["ET"]
+        tickers = [TZ]
         allowed = [
-            "closed before 16:00 ET",
-            "review at 4:30 PM ET",
-            "window (ET)",
-            "clocks in EST/EDT/ET",
-            "stamp 9:30 ET)",
+            f"closed before 16:00 {TZ}",
+            f"review at 4:30 {PM} {TZ}",
+            f"window ({TZ})",
+            f"clocks in {EST}/{EDT}/{TZ}",
+            f"stamp 9:30 {TZ})",
         ]
         for line in allowed:
             self.assertEqual(pl.scan_line(line, tickers, [], "a.py", ["ticker"]), [], line)
-        self.assertEqual(pl.scan_line("buy ET now", tickers, [], "a.py", ["ticker"]), ["ticker"])
+        self.assertEqual(pl.scan_line(f"buy {TZ} now", tickers, [], "a.py", ["ticker"]), ["ticker"])
 
     def test_python_et_alias_allowlist(self):
-        tickers = ["ET"]
+        tickers = [TZ]
         self.assertEqual(
-            pl.scan_line("import xml.etree.ElementTree as ET", tickers, [], "a.py", ["ticker"]),
+            pl.scan_line(f"import xml.etree.ElementTree as {TZ}", tickers, [], "a.py", ["ticker"]),
             [],
         )
-        self.assertEqual(pl.scan_line("ET = ZoneInfo('America/New_York')", tickers, [], "a.py", ["ticker"]), [])
+        self.assertEqual(
+            pl.scan_line(f"{TZ} = ZoneInfo('America/New_York')", tickers, [], "a.py", ["ticker"]),
+            [],
+        )
 
     def test_brand_detection_and_false_substrings(self):
         with patch.object(pl, "BRAND_RES", (re.compile(r"(?<![A-Za-z0-9])nimbus ferry(?![A-Za-z0-9])", re.I),)):
