@@ -255,13 +255,28 @@ class ShadowTrackerTest(unittest.TestCase):
         import subprocess
 
         def show(path):
-            result = subprocess.run(
-                ["git", "show", "origin/main:" + path],
+            for ref in ("origin/main", "main"):
+                result = subprocess.run(
+                    ["git", "show", ref + ":" + path],
+                    cwd=ROOT,
+                    capture_output=True,
+                )
+                if result.returncode == 0:
+                    return result.stdout
+            fetched = subprocess.run(
+                ["git", "fetch", "--no-tags", "origin", "main:refs/remotes/origin/main"],
                 cwd=ROOT,
                 capture_output=True,
-                check=True,
             )
-            return result.stdout
+            if fetched.returncode == 0:
+                result = subprocess.run(
+                    ["git", "show", "origin/main:" + path],
+                    cwd=ROOT,
+                    capture_output=True,
+                )
+                if result.returncode == 0:
+                    return result.stdout
+            self.fail("could not read origin/main:" + path)
 
         self.assertEqual((SCRIPTS / "paper_settlement.py").read_bytes(), show("scripts/paper_settlement.py"))
         self.assertEqual((SCRIPTS / "replay-swing-scan.py").read_bytes(), show("scripts/replay-swing-scan.py"))
