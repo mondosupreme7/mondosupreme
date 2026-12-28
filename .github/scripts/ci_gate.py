@@ -49,6 +49,12 @@ def run(cmd):
     return res.returncode == 0, out
 
 
+def run_live(cmd):
+    """Run a command with stdout/stderr inherited so Actions can see ::add-mask::."""
+    res = subprocess.run(cmd, cwd=ROOT)
+    return res.returncode == 0, ""
+
+
 class TagBalance(HTMLParser):
     """Flags a closing tag that does not match the open element, and elements left open."""
 
@@ -211,14 +217,24 @@ def main():
     # FAIL pairs exit 1. Retro canvas NOTE lines stay non-fatal.
     steps.append(("theme contrast (ops/check_theme_contrast.py)", [py, "ops/check_theme_contrast.py"]))
     steps.append(("theme color (ops/check_theme_color.py)", [py, "ops/check_theme_color.py"]))
+    # Added-line privacy scan. Secrets arrive via env from ci.yml; missing
+    # secrets skip those categories with a warning rather than failing.
+    steps.append(("privacy lint (added lines)", [py, ".github/scripts/privacy_lint.py"]))
 
     failed = []
     for name, step in steps:
-        ok, out = step() if callable(step) else run(step)
+        live = isinstance(step, list) and step[-1:] == [".github/scripts/privacy_lint.py"]
+        if callable(step):
+            ok, out = step()
+        elif live:
+            ok, out = run_live(step)
+        else:
+            ok, out = run(step)
         print(f"{'PASS' if ok else 'FAIL'}  {name}")
         if not ok:
             failed.append(name)
-            print("\n".join("      " + line for line in out.splitlines()[-40:]))
+            if out:
+                print("\n".join("      " + line for line in out.splitlines()[-40:]))
         elif name.startswith(("JSON", "HTML", "JS", "Head")):
             print("      " + out.splitlines()[0])
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

@@ -1,0 +1,36 @@
+name: Privacy report
+
+# One-shot whole-tree scan of main. Writes category, hit count, and file path
+# to the job summary. Never prints a matched term or a line of file text.
+# Director: Actions -> Privacy report -> Run workflow (on main).
+# Brand-only needs no secrets:
+#   python3 .github/scripts/privacy_lint.py --report --categories brand
+
+on:
+  workflow_dispatch:
+    inputs:
+      categories:
+        description: "Comma-separated categories: ticker, personal, brand"
+        required: false
+        default: "ticker,personal,brand"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: privacy-report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan tree
+        env:
+          SHADOW_EXCLUDE: ${{ secrets.SHADOW_EXCLUDE }}
+          PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
+          CATEGORIES: ${{ inputs.categories }}
+        run: python3 .github/scripts/privacy_lint.py --report --categories "$CATEGORIES"

@@ -4,7 +4,9 @@ name: CI gate
 # the check name a ruleset or auto-merge looks for, so it never changes.
 # No path filters: a required check that never starts would block the PR forever.
 # Uses pull_request (not pull_request_target), so it runs the PR's own code with
-# a read-only token and no secrets.
+# a read-only token. Privacy lint reads SHADOW_EXCLUDE and PRIVACY_TERMS from
+# env on this job: same-repo PRs receive those secrets; fork PRs do not, and
+# the lint skips the secret-backed categories with a warning.
 # The checks live in .github/scripts/ci_gate.py, which also runs locally:
 #   python3 .github/scripts/ci_gate.py
 
@@ -36,6 +38,9 @@ jobs:
       - name: Run ci-gate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SHADOW_EXCLUDE: ${{ secrets.SHADOW_EXCLUDE }}
+          PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
+          FORK_PR: ${{ github.event.pull_request.head.repo.fork }}
         run: python3 .github/scripts/ci_gate.py
 
       - name: Require CACHE bump when SHELL assets change
