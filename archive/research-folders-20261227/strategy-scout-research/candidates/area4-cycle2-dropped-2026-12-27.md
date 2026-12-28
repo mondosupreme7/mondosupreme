@@ -1,0 +1,16 @@
+# Area 4 (Cycle 2) Dropped Candidates — 2026-12-27 05:52 ET
+
+Area: 4. Options-implied signals (IV, skew, put/call, unusual volume), used only as signals on stocks or ETFs. Small-cap / short-horizon angle per the Dec 26 change of focus. Cycle 1 drops (area4-dropped-2026-12-24.md) not re-screened.
+
+| Candidate | Source(s) | Published figure | Why dropped |
+| --- | --- | --- | --- |
+| Customer options positioning x short-term reversal (open-buy call/put volume agreeing with reversal signal) | Han, Huang & Xiao, "Options Traders, Short-Term Reversals, and Return Predictability" (SSRN 5946327, JBF 2027); PWB summary https://paperswithbacktest.com/strategies/options-traders-reversals-and-stock-returns | L/S 10.37 bp/day when traders agree (t 4.18); consistent-minus-inconsistent gap 15.02 bp/day; 14.84 bp/day 2011–2020 | Needs customer open-buy option volume by trader type (Cboe/ISE Open-Close, paid) — fails free-data gate; PWB cannot reproduce. Per-trade edge ~0.10–0.15%/day L/S, well under 0.40%/trade; long-only leg not reported. Profit only in OTM options-heavy names (optionable = mostly larger caps). |
+| Option-to-stock volume ratio (O/S), low-minus-high decile | Johnson & So (2012, JFE); PWB https://paperswithbacktest.com/strategies/the-option-to-stock-volume-ratio-and-future-returns | 1.14%/mo raw L/S (1996–2008); PWB 2014–2026: 5.7%/yr, Sharpe 0.45 excess vs S&P 500 0.50 | Needs daily option volume history (paid); monthly hold (outside 1–10 day focus); decayed — no excess Sharpe over index post-2014. |
+| Option-expiration-week effect (third-Friday week long option-active stocks) | Stivers & Sun (2013, JBF, S&P 100 stocks); Quantpedia https://quantpedia.com/strategies/option-expiration-week-effect | Higher OE-week returns for S&P 100 option-active stocks; 4th-Friday week underperforms modestly | Large-cap S&P 100 only (dropped by Dec 26 focus); weekly calendar tilt with no per-trade figure ≥0.40% over same-universe control; overlaps calendar area 5. |
+| Expiration-concentrated option anomalies | Harbourfront Quant summary (Nov 2025) of expiration-liquidity paper | >half of monthly option-anomaly returns in 2-day expiration window | Trades delta-hedged options, not stocks/ETFs. |
+| Weekly-options activity indicators | Saba, Bhuyan & Cetin (SSRN 4893908) | Mag-7 / SPY / S&P 500 index only | Large-cap only; paid weekly option data. |
+| New option listings / IPO option introductions | Chemmanur, Ornthanalai & Zheng (OptionMetrics research summary) | Information/price-efficiency effects for newly public firms | No 2016+ stock-return edge figure; option-listing dates not in a free survivorship-safe calendar; event count not verifiable for free. |
+
+Lead noted for the next area 1 / area 6 screen (not an options signal, not screened here): MAX-filtered weekly reversal — Chen, Cohen, Liang & Sun (2025, J. Empirical Finance; SSRN 4622831). High-MAX losers +0.89% next week, L/S 1.66%/wk EW 1963–2022, 1.25%/wk post-1993; 2010–2019 worked only in top retail-imbalance quintile; no costs reported. Price-only data (free). Related to the 20-day loser reversal near-miss that failed the median test; lottery names are likely tail-carried, so needs the tail check and the frozen small-cap cost model before any pass.
+
+Result: 0 passed. No returns measured; cost model not applied (no candidate cleared the data/universe gates).

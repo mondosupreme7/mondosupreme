@@ -1,0 +1,74 @@
+Updated 38 pick outcomes.
+Updated 38 pick outcomes.
+Updated 38 pick outcomes.
+Updated 38 pick outcomes.
+Updated 38 pick outcomes.
+Updated 38 pick outcomes.
+{
+"V0_baseline": {
+"n": 22,
+"expR_005": -0.3395,
+"expR_010": -0.3587,
+"ci95_day_clustered": [
+-0.6824,
+0.0257
+],
+"quartersPositive": "2/6",
+"officialPicks": 38
+},
+"V1_A_2pct": {
+"n": 22,
+"expR_005": -0.3395,
+"expR_010": -0.3587,
+"ci95_day_clustered": [
+-0.6824,
+0.0257
+],
+"quartersPositive": "2/6",
+"officialPicks": 38
+},
+"V2_B_2closes": {
+"n": 22,
+"expR_005": -0.3395,
+"expR_010": -0.3587,
+"ci95_day_clustered": [
+-0.6824,
+0.0257
+],
+"quartersPositive": "2/6",
+"officialPicks": 38
+},
+"V3_AorB": {
+"n": 22,
+"expR_005": -0.3395,
+"expR_010": -0.3587,
+"ci95_day_clustered": [
+-0.6824,
+0.0257
+],
+"quartersPositive": "2/6",
+"officialPicks": 38
+},
+"V4_A_1.5pct": {
+"n": 22,
+"expR_005": -0.3395,
+"expR_010": -0.3587,
+"ci95_day_clustered": [
+-0.6824,
+0.0257
+],
+"quartersPositive": "2/6",
+"officialPicks": 38
+},
+"V5_A_2.5pct": {
+"n": 22,
+"expR_005": -0.3395,
+"expR_010": -0.3587,
+"ci95_day_clustered": [
+-0.6824,
+0.0257
+],
+"quartersPositive": "2/6",
+"officialPicks": 38
+}
+}

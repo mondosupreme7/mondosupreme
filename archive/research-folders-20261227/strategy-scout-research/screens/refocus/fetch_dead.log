@@ -1,0 +1,11 @@
+missing 4017
+batch 0 rows 34463 syms 49
+batch 10 rows 415403 syms 521
+batch 20 rows 755490 syms 994
+batch 30 rows 1092578 syms 1465
+batch 40 rows 1415600 syms 1927
+batch 50 rows 1748859 syms 2394
+batch 60 rows 2110927 syms 2866
+batch 70 rows 2475341 syms 3347
+batch 80 rows 2795777 syms 3785
+done 2795777 3785 of 4017

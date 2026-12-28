@@ -1,0 +1,309 @@
+## AAPL_2005-02-28
+   2005-02-11 8-K 8-K ann | Exchange Act (17 CFR 240.13e-4(c)) Item 8.01. Other Events Apple Computer, Inc. announced today that its Board of Directors has approved a two-for-one split of the Company’s common stock and a proport
+## AAPL_2014-06-09
+   2014-01-10 DEF 14A DEF 14A no | nan
+   2014-01-28 10-Q EX-10.3 no | nan
+   2014-03-05 8-K EX-10.1 no | nan
+   2014-03-05 8-K EX-10.3 no | nan
+   2014-04-23 8-K EX-99.1 ann | ple Expands Capital Return Program to Over $130 Billion Board of Directors also Approves Seven-for-One Stock Split CUPERTINO, California—April 23, 2014—Apple ® today announced that its Board of Direct
+   2014-04-24 10-Q 10-Q ann | of term debt similar to what the Company raised during 2013. In addition to the announced changes to the capital return program, the Company also announced that the Board of Directors approved a seven
+   2014-04-25 S-8 EX-4.1 no | nan
+   2014-06-06 8-K EX-3.1 no | nan
+   2014-06-06 8-K 8-K no | nan
+## ADBE_2005-05-24
+   2005-02-02 10-K 10-K no | nan
+   2005-02-02 10-K 10-K no | nan
+   2005-03-14 DEF 14A DEF 14A no | nan
+   2005-03-14 DEF 14A DEF 14A no | nan
+   2005-03-17 8-K EX-99.1 ann | al 2005 Intelligent Documents Business Grows 42 Percent Year-Over-Year; Company Announces Two-For-One Stock Split SAN JOSE, Calif. — March 17, 2005 — Adobe Systems Incorporated (Nasdaq:ADBE) today rep
+   2005-04-12 10-Q 10-Q no | nan
+   2005-04-12 10-Q 10-Q ann | atement of Cash Flows." Stock Dividend On March 16, 2005 our Board of Directors approved a two-for-one stock split, in the form of a stock dividend, of our common stock payable on May 23, 2005 for sto
+   2005-04-18 425 EX-1.1 ann | cash dividend payable on May 23, 2005 to stockholders of record on May 2, 2005, declare, accrue, set aside or pay any cash dividend or make any other distribution (of cash or property other than capit
+   2005-04-18 8-K EX-1.1 ann | cash dividend payable on May 23, 2005 to stockholders of record on May 2, 2005, declare, accrue, set aside or pay any cash dividend or make any other distribution (of cash or property other than capit
+   2005-05-24 425 425 no | nan
+## AET-201811_2005-03-14
+   2004-10-28 10-Q EX-10.3 no | nan
+   2004-10-28 10-Q EX-10.2 no | nan
+   2005-02-10 8-K EX-99.1 ann |  Contact: David W. Entrekin 860-273-7830 entrekind@aetna.com News Release AETNA DECLARES 2 for 1 STOCK SPLIT Effectively doubles dividend payout HARTFORD, Conn., February 10, 2005 — Aetna (NYSE: AET) 
+   2005-02-10 8-K 8-K ann | em 8.01 Other Events. On February 9, 2005, the Board of Directors of Aetna Inc. declared a two-for-one stock split of the Company’s common stock to be effected in the form of a 100% common stock divid
+   2005-02-10 8-K EX-99.1 no | nan
+   2005-03-01 10-K EX-13.1 ann | ated Financial Statements for more information). On February 9, 2005, the Board declared a two-for-one stock split of the Company’s common stock to be effected in the form of a 100% common stock divid
+   2005-03-01 10-K 10-K ann | r 24, 2004 authorization. On February 9, 2005, the Company’s Board of Directors declared a two-for-one stock split of the Company’s common stock to be effected in the form of a 100% common stock divid
+## AET-201811_2006-02-21
+   2005-10-27 10-Q 10-Q ann | ote 15 for additional information). On February 9, 2005, the Board of Directors declared a two-for-one stock split of the Company’s common stock effected in the form of a 100% common stock dividend. A
+   2005-10-27 8-K EX-99.1 no | nan
+   2005-12-05 S-3ASR S-3ASR no | nan
+   2005-12-15 8-K 8-K no | nan
+   2006-02-01 8-K EX-99.1 ann |  Contact: David W. Entrekin 860-273-7830 entrekind@aetna.com News Release AETNA DECLARES 2 for 1 STOCK SPLIT — Maintains dividend at $0.04 per share — HARTFORD, Conn., January 27, 2006 ¯ Aetna (NYSE: 
+   2006-02-01 8-K 8-K ann | ts Item 8.01 Other Events. On January 27, 2006, the Board of Directors of Aetna declared a two-for-one stock split of the Company’s common stock to be effected in the form of a 100% common stock divid
+   2006-02-09 8-K EX-99.1 no | nan
+   2006-02-17 4 4 no | nan
+   2006-02-21 8-K 8-K no | nan
+   2006-02-21 8-K EX-99.2 ann |  Agreement and Plan of Restructuring and Merger, dated as of July 19, 2000: (i) declare a dividend on the outstanding Common Shares payable in Common Shares, (ii) split up or divide the outstanding Co
+## AGN-201503_2007-06-25
+   2007-03-01 10-K EX-10.36 no | nan
+   2007-03-01 10-K EX-10.3 no | nan
+   2007-03-01 10-K EX-10.2 no | nan
+   2007-03-01 10-K 10-K no | nan
+   2007-05-02 8-K EX-99.1 ann | oduct Net Sales Increased 42 Percent for the First Quarter • Board of Directors Declares First Quarter Dividend • Board of Directors Declares 2-for-1 Stock Split (IRVINE, Calif., May 2, 2007) — Allerg
+   2007-05-02 8-K 8-K ann |  Other Events. In the press release discussed in Item 2.02 above, Allergan also announced that its Board of Directors has declared a 2-for-1 stock split of Allergan common stock, to be effected in the
+   2007-05-09 10-Q EX-10.15 no | nan
+   2007-05-09 10-Q EX-10.10 no | nan
+   2007-05-09 10-Q EX-10.8 no | nan
+   2007-05-09 10-Q EX-10.5 no | nan
+   2007-05-09 10-Q 10-Q ann | evel of stock repurchases, if any, to be made in the future. On May 2, 2007, we announced that our Board of Directors declared a two-for-one stock split, to be effected in the form of a stock dividend
+   2007-05-09 10-Q EX-10.4 no | nan
+## APH_2014-10-10
+   2014-05-23 8-K EX-10.2 no | nan
+   2014-08-12 8-K EX-99.1 ann | ce President and Chief Financial Officer 203-265-8630 www.amphenol.com AMPHENOL ANNOUNCES TWO-FOR-ONE STOCK SPLIT Wallingford, Connecticut, August 12, 2014. Amphenol Corporation (NYSE:APH) announced t
+   2014-08-12 8-K 8-K ann | Item 8.01 Other Events On August 12, 2014, Amphenol Corporation (the “Company”) announced that it will effect a two-for-one stock split of its Class A Common Stock for shareholders of record as of Oct
+   2014-08-27 S-8 S-8 no | nan
+## BALL_2011-02-16
+   2010-11-04 10-Q 10-Q no | nan
+   2011-01-27 8-K EX-99.3 ann | 03-460-2103, smccarty@ball.com Ball Corporation Board Elects John A. Hayes CEO, Declares 2-for-1 Stock Split, Increases Dividend And Repurchase Authorization Highlights ● John A. Hayes has been electe
+   2011-01-27 8-K 8-K ann | vings to the Company. Item 8.01. Other Events. On January 26, 2011, the Company announced that its Board of Directors declared a two-for-one stock split of the Company’s common stock, increased the qu
+   2011-01-27 8-K EX-99.1 ann | udited consolidated financial statements that accompany this news release. Ball announced yesterday a two-for-one split of the company’s common stock, effective Feb. 15 to shareholders of record on Fe
+   2011-02-16 4 4 no | nan
+   2011-02-16 4 4 no | nan
+   2011-02-16 4 4 no | nan
+## BBY_2005-08-04
+   2005-05-10 10-K 10-K no | nan
+   2005-05-20 DEF 14A DEF 14A no | nan
+   2005-06-27 8-K EX-99 ann | estor Relations (612) 291-6184 or charles.marentette@bestbuy.com Best Buy Board Approves 3-for-2 Stock Split Quarterly Cash Dividend to Increase by 9 Percent MINNEAPOLIS, June 23, 2005 – The Board of 
+   2005-06-27 8-K 8-K ann | m 8.01 Other Events. On June 23, 2005, Best Buy Co., Inc. issued a news release announcing that its Board of Directors approved a three-for-two stock split. Shareholders of record as of July 13, 2005,
+   2005-07-07 10-Q 10-Q ann | rs in fiscal 2000. 16 12. Subsequent Event – Stock Split : On June 23, 2005, we announced that our Board of Directors had approved a three-for-two stock split. Shareholders of record as of July 13, 20
+## BEN_2013-07-26
+   2013-06-13 8-K EX-99.1 ann | ) 312-4091 franklinresources.com FOR IMMEDIATE RELEASE Franklin Resources, Inc. Announces Quarterly Dividend and Stock Split San Mateo, CA, June 13, 2013 – Franklin Resources, Inc. (the “Company”) [NY
+   2013-06-13 8-K 8-K ann | he Board of Directors (the “Board”) of Franklin Resources, Inc. (the “Company”) declared a 3-for-1 stock split of the Common Stock of the Company (“Common Stock”) in the form of a stock dividend, for 
+## BF-B_2012-08-13
+   2012-06-14 8-K EX-99.1 ann | 4, 2012 – The Brown-Forman Corporation (NYSE:BFA, BFB) Board of Directors today approved a three-for-two stock split for all shares of Class A and Class B common stock to be paid in the form of a stoc
+   2012-06-14 8-K 8-K ann | 240.13e-4(c)) Item 8.01 Other Events On June 14, 2012, Brown-Forman Corporation announced that its Board of Directors approved a three-for-two stock split, to be paid in the form of a stock dividend, 
+   2012-06-14 PRE 14A PRE 14A ann | thorized Shares of Class A and Class B Common Stock. Our Board of Directors has authorized a 3 for 2 stock split (the “Stock Split”) for all shares of the Company’s Class A and Class B common stock, s
+   2012-06-27 DEF 14A DEF 14A ann | thorized Shares of Class A and Class B Common Stock. Our Board of Directors has authorized a 3 for 2 stock split (the “Stock Split”) for all shares of the Company’s Class A and Class B common stock, s
+   2012-06-27 10-K 10-K ann | espectively. 2. Weighted average shares, earnings per share, and cash dividends declared per common share have been adjusted for a 2-for-1 common stock split in January 2004 and a 5-for-4 common stock
+   2012-07-27 8-K EX-99.1 ann | -1.htm PRESS RELEASE ex99-1.htm Exhibit 99.1 FOR IMMEDIATE RELEASE BROWN-FORMAN ANNOUNCES 3-FOR-2 STOCK SPLIT; Directors Elected; Dividend Declared Louisville, KY, July 26, 2012 – Brown-Forman Corpora
+   2012-07-27 8-K 8-K ann | ion to 85 million and Class B common stock from 100 million to 400 million. The authorization of additional shares enables the Company to effect the previously approved three-for-two stock split for b
+## BJS-201004_2005-09-02
+   2005-07-28 8-K EX-99.1 ann | SS RELEASE - 7/28/04 News Release Contact: Trey Whichard Jeff Smith BJ Services Announces a Stock Split and Cash Dividend Increase Houston, Texas. July 28, 2005. BJ Services Company (BJS-NYSE, CBOE, P
+   2005-07-28 8-K 8-K ann |  8-K 1 rrd87302.htm ANNOUNCEMENT OF STOCK SPLIT AND CASH DIVIDEND INCREASE Prepared By R.R. Donnelley Financial -- Form 8-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington D.C., 20549 Form
+   2005-08-04 4 4 no | nan
+   2005-08-09 10-Q 10-Q ann | nd 2004, no options were antidilutive. On July 28, 2005, the Board of Directors declared a 2 for 1 stock split, effected in the form of a stock dividend to be paid September 1, 2005, to shareholders o
+## BRCM-201601_2006-02-22
+   2006-01-31 8-K EX-99.1 ann | w Vice President, Investor Relations 949-926-5663 pandrew@broadcom.com Broadcom Announces 3-for-2 Stock Split and Increase in Its Share Repurchase Program IRVINE, Calif. – January 26, 2006 – Broadcom 
+   2006-01-31 8-K 8-K ann | n January 25, 2006 the Board of Directors of Broadcom Corporation (the "Board") approved a three-for-two split of the company’s common stock, which will be effected in the form of a stock dividend. Ho
+   2006-02-14 SC 13G/A SC 13G/A no | nan
+   2006-02-14 10-K 10-K ann | 07. 61 Table of Contents Stock Split On January 25, 2006 our Board of Directors approved a three-for-two split of our common stock, which will be effected in the form of a stock dividend. Holders of r
+## BWA_2013-12-17
+   2013-07-25 10-Q EX-10.1 no | nan
+   2013-07-25 10-Q EX-10.2 no | nan
+   2013-11-13 8-K 8-K ann | ) Item 8.01 Other Events On November 13, 2013, the Company’s board of directors announced the authorization and approval of a two-for-one stock split effected in the form of a stock dividend on the Co
+   2013-11-13 8-K EX-99.1 ann | BIT Press Release Immediate Release Contact Ken Lamb 248.754.0884 B ORG W ARNER ANNOUNCES TWO-FOR-ONE STOCK SPLIT Auburn Hills, Michigan, November 13, 2013 - The board of directors of BorgWarner Inc. 
+## CAT_2005-07-14
+   2005-02-24 10-K EX-10.1 no | nan
+   2005-02-24 10-K EX-13 no | nan
+   2005-02-24 DEF 14A DEF 14A no | nan
+   2005-02-24 DEF 14A DEF 14A no | nan
+   2005-06-08 8-K 8-K ann |  to maximizing stockholder value and return, Caterpillar Inc. (NYSE: CAT) today announced a two-for-one stock split and increased the quarterly dividend rate 22 percent from 41 cents to 50 cents per s
+   2005-06-17 8-K EX-4 no | nan
+## CB-201601_2006-04-19
+   2005-12-16 S-3ASR S-3ASR no | nan
+   2006-03-16 10-K EX-10.31 no | nan
+   2006-03-16 10-K EX-10.23 no | nan
+   2006-03-16 10-K EX-10.9 no | nan
+   2006-03-16 10-K EX-10.8 no | nan
+   2006-03-16 10-K EX-4.17 no | nan
+   2006-03-16 10-K EX-10.7 no | nan
+   2006-04-13 DEF 14A DEF 14A no | nan
+## CBE-201211_2007-03-16
+   2007-02-16 8-K EX-99.1 ann | an Cooper Industries 713-209-8610 safran@cooperindustries.com Cooper Industries Declares Two-For-One Stock Split And a 14% Dividend Increase HOUSTON, Feb. 14, 2007 — Cooper Industries, Ltd. (NYSE:CBE)
+   2007-02-16 8-K 8-K ann | tem 8.01 Other Events. On February 14, 2007, Cooper Industries, Ltd. ("Cooper") announced that the Board of Directors approved a two-for-one stock split of Cooper’s common shares and an increase in di
+   2007-02-21 10-K EX-10.13 no | nan
+   2007-02-21 10-K EX-10.20 no | nan
+   2007-02-21 10-K 10-K ann | over the prior dividend rate. On February 14, 2007, the Board of Directors also approved a 2-for-1 stock split to shareholders of record as of February 28, 2007. As a result of the 2-for-1 stock split
+   2007-02-21 PRE 14A PRE 14A ann | mon shares issued and outstanding. On February 14, 2007, the Board of Directors approved a 2-for-1 stock split in the form of a stock distribution. The stock split is payable to shareholders of record
+   2007-03-14 DEF 14A DEF 14A ann | mon shares issued and outstanding. On February 14, 2007, the Board of Directors approved a 2-for-1 stock split in the form of a stock distribution. The stock split is payable to shareholders of record
+## CELG_2014-06-26
+   2014-02-13 8-K EX-99.1 ann | ock Split SUMMIT, NJ — (February 13, 2014) — Celgene Corporation (NASDAQ: CELG) announced that the Board of Directors voted to recommend a two-for-one split of the Company’s common stock to be effecte
+   2014-02-13 8-K 8-K ann | 01 OTHER EVENTS On February 13, 2014,Celgene Corporation issued a press release announcing that its Board of Directors voted to recommend a two-for-one split of the Company’s common stock to be effect
+   2014-02-13 10-K 10-K no | nan
+   2014-03-07 SC 13D/A SC 13D/A no | nan
+   2014-04-15 SC 13D/A EX-5 no | nan
+   2014-04-18 PRE 14A PRE 14A ann | of Votes Cast Yes Amendment of our Certificate of Incorporation to increase the authorized number of shares of common stock and to effect a stock split Majority of Outstanding Stock entitled to Vote N
+   2014-04-28 DEF 14A DEF 14A ann | of Votes Cast Yes Amendment of our Certificate of Incorporation to increase the authorized number of shares of common stock and to effect a stock split Majority of Outstanding Stock Entitled to Vote N
+   2014-04-28 DEFA14A DEFA14A ann | 014. 3. Amendment of the Company’s Certificate of Incorporation to increase the authorized number of shares of common stock and to effect a stock split. 4. Approval of an Amendment of the Company’s 20
+   2014-04-29 10-Q 10-Q no | nan
+   2014-05-20 DEFA14A DEFA14A ann | based equity grants are planned to be reduced post-split (provided stockholders approve Proposal Three to amend the Certificate of Incorporation and split the stock) – In the Equity Choice program, th
+   2014-05-22 8-K EX-99.2 ann | ant amounts detailed above are reflective of pre-split amounts. If stockholders approve Celgene’s 2-for-1 forward split at the Annual Meeting of Stockholders, currently scheduled for June 18, 2014, an
+   2014-06-06 DEFA14A DEFA14A ann | FOR the amendment of the Company’s certificate of incorporation to increase the authorized number of shares of common stock and to effect a stock split, FOR the approval of an amendment to the Company
+   2014-06-12 DEFA14A DEFA14A ann | ick here Proposal Three described in our Proxy Statement asks that stockholders approve an amendment to the Company’s Certificate of Incorporation that will double the number of shares of Common Stock
+   2014-06-19 8-K EX-99.1 ann | poration Celgene Corporation (908) 673-9956 (908) 673-9969 CELGENE STOCKHOLDERS APPROVE TWO-FOR-ONE STOCK SPLIT SUMMIT, NJ – (June 19, 2014) – Celgene Corporation (NASDAQ: CELG) today announced that i
+   2014-06-19 8-K EX-3.1 no | nan
+   2014-06-19 8-K 8-K ann | eeting of Stockholders of Celgene Corporation (the “Company”), the stockholders approved an amendment to the Company’s Certificate of Incorporation increasing the authorized shares of common stock and
+   2014-06-19 8-K 8-K ann | osal 3. Amendment of the Company’s Certificate of Incorporation to increase the authorized number of shares of common stock and to effect a stock split: For 339,885,699 Against 1,971,189 Abstain 1,120
+## CERN_2011-06-27
+   2011-04-05 PRE 14A PRE 14A ann | y calendar year. Shares Subject to the ASPP. If the share increase amendment is approved, a maximum of 4,000,000 shares of Common Stock may be purchased under the ASPP, subject to appropriate adjustme
+   2011-04-19 DEF 14A DEF 14A ann | y calendar year. Shares Subject to the ASPP. If the share increase amendment is approved, a maximum of 4,000,000 shares of Common Stock may be purchased under the ASPP, subject to appropriate adjustme
+   2011-05-27 S-8 EX-4.6 no | nan
+   2011-05-27 S-8 S-8 no | nan
+   2011-05-27 S-8 EX-4.5 ann | the Company’s shareholders, except that the Plan may not be amended without the approval of the Company’s shareholders (i) to increase the aggregate number of shares issuable under the Plan (excepting
+   2011-06-01 8-K EX-99.1 ann |  EX-99.1 4 c64919exv99w1.htm EX-99.1 exv99w1 Exhibit 99.1 Cerner Announces 2-for-1 Stock Split KANSAS CITY, Mo.— May 31, 2011 — Cerner Corporation (Nasdaq: CERN) announced today that its board of dire
+   2011-06-01 8-K 8-K ann | Item 8.01. Other Events. On May 27, 2011, the Board of Directors of the Company approved a two-for-one split of its common stock in the form of a stock dividend, payable on or about June 24, 2011 to s
+   2011-06-24 11-K 11-K ann | s (12) Subsequent Events On May 27, 2011, the Board of Directors of the Company approved a two-for-one split of its common stock in the form of a one hundred percent (100%) stock dividend, which was d
+## CERN_2013-07-01
+   2013-02-08 10-K EX-10.(U) no | nan
+   2013-05-28 8-K EX-99.1 ann | ED MAY 28, 2013 Ex. 99.1 - Press Release Dated May 28, 2013 Exhibit 99.1 Cerner Announces 2-for-1 Stock Split KANSAS CITY, Mo. — May 28, 2013 — Cerner Corporation (Nasdaq: CERN) announced today that i
+   2013-05-28 8-K 8-K ann | 9,227 Item 8.01 Other Events. On May 24, 2013, the Board of Directors of Cerner approved a two-for-one split of its Common Stock in the form of a stock dividend, payable on or about June 28, 2013 to s
+## CF_2015-06-18
+   2015-02-26 10-K 10-K no | nan
+   2015-03-17 8-A12B/A 8-A12B/A no | nan
+   2015-05-07 10-Q EX-10.4 no | nan
+   2015-05-15 8-K EX-99.1 ann | , Corporate Communications 847-405-2542 - cclose@cfindustries.com CF Industries Declares Five-for-One Stock Split DEERFIELD, Illinois-(Business Wire) - May 15, 2015: CF Industries Holdings, Inc. (NYSE
+   2015-05-15 8-K 8-K ann | y 15, 2015, CF Industries Holdings, Inc. (the “Company”) issued a press release announcing that its Board of Directors has declared a 5-for-1 stock split of the Company’s common stock to be effected i
+## CL_2013-05-16
+   2013-03-07 8-K EX-99 ann |  EX-99 2 a50586341ex99.htm EXHIBIT 99 Exhibit 99 Colgate Announces 2-For-1 Stock Split and 10% Dividend Increase Effective 2 nd Quarter 2013 NEW YORK--(BUSINESS WIRE)--March 7, 2013--Reflecting the Co
+   2013-03-07 8-K 8-K ann | ther Events. On March 7, 2013, Colgate-Palmolive Company issued a press release announcing (i) a two-for-one stock split and (ii) an increase in its regular, quarterly cash dividend. The stock split w
+   2013-03-27 DEF 14A DEF 14A ann | or example, these limits will be doubled to reflect the two-for-one stock split approved by the Board on March 7, 2013 when the split is effective on May 15, 2013. Shares underlying awards granted und
+   2013-04-25 10-Q 10-Q ann | dited) 9. Common Stock Split On March 7, 2013, the Company's Board of Directors approved a two -for-one stock split of the Company's common stock to be effected through a 100% stock dividend. The reco
+   2013-05-10 S-8 EX-4.1 ann |  (each, a * These limits will be doubled to reflect the two-for-one stock split approved by the Board on March 7, 2013 when the split is effective on May 15, 2013. 5 “ Corporate Transaction ”), the Co
+   2013-05-10 S-8 S-8 no | nan
+## CMCSA_2007-02-22
+   2007-02-01 8-K EX-99.1 ann | 7 Exhibit 99.1 PRESS RELEASE Contact: Investor Relations (215) 981-7537 COMCAST ANNOUNCES THREE-FOR-TWO STOCK SPLIT Philadelphia, PA – February 1, 2007... Comcast Corporation announced today that its 
+   2007-02-01 8-K EX-99.1 ann | iel J. Goodwin (215) 981-7518 COMCAST REPORTS 2006 RESULTS AND OUTLOOK FOR 2007 ANNOUNCES 3-for-2 STOCK SPLIT Triple Play and superior products power record-setting results 4 th Quarter Cable Revenue 
+   2007-02-01 8-K 8-K ann | s On February 1, 2007, Comcast Corporation (“ Comcast ”) issued a press release announcing that its Board of Directors has approved a three-for-two stock split in the form of a 50% stock dividend paya
+   2007-02-21 4 4 no | nan
+   2007-02-21 4 4 no | nan
+## CME_2012-07-23
+   2012-03-13 PRE 14A PRE 14A no | nan
+   2012-04-09 DEF 14A DEF 14A no | nan
+   2012-05-25 8-K EX-99.1 ann | -G news@cmegroup.com www.cmegroup.mediaroom.com FOR IMMEDIATE RELEASE CME Group Announces Five-for-One Stock Split CHICAGO, May 24, 2012 – CME Group, the world’s leading and most diverse derivatives m
+   2012-05-25 8-K 8-K ann | he Form Item 8.01 Other Events. On May 24, 2012, CME Group Inc. (the "Company") announced that its Board of Directors declared a five-for-one stock split of the Company’s Class A common stock, which w
+   2012-05-29 8-K EX-10.2 no | nan
+   2012-05-29 8-K EX-3.1 no | nan
+   2012-05-29 8-K EX-10.1 no | nan
+   2012-07-18 S-8 POS EX-5.1 ann |  and of the Compensation Committee of the Board of Directors dated May 24, 2012 approving the Stock Split and the adjustments to the shares authorized under the Plan. I also have examined originals or
+   2012-07-18 S-8 POS S-8 POS ann | RY NOTE On May 24, 2012, CME Group Inc., a Delaware corporation (the “Company”) announced a five-for-one stock split (the “Stock Split”) of the Company’s Class A common stock, par value $0.01 per shar
+   2012-07-18 S-8 POS EX-23.1 no | nan
+   2012-07-18 S-8 EX-23.1 no | nan
+   2012-07-18 S-8 S-8 no | nan
+## CMI_2007-04-10
+   2007-02-27 10-K EX-10.(A) no | nan
+   2007-03-12 8-K 8-K ann | s of Security Holders. On March 8, 2007, the Board of Directors of Cummins Inc. declared a two-for-one split of its Common Stock, par value $2.50 per share, payable on April 9, 2007 in the form of a s
+   2007-04-05 DEF 14A DEF 14A ann | mend the Company’s Restated Articles of Incorporation to increase the number of authorized shares of Common Stock following the April 9, 2007 two-for-one stock split announced on March 8, 2007; 5. to 
+   2007-04-10 8-K 8-K ann | f stock for each share owned on the record date, thus completing the previously announced two-for-one stock split of its Common Stock, par value $2.50 per share, which was approved by the Cummins Boar
+## CMI_2008-01-03
+   2007-10-26 8-K 8-K ann | $ 5.43 $ 5.62 Diluted $ 1.84 $ 1.69 $ 2.13 $ 5.39 $ 5.23 The Board of Directors authorized a two-for-one split of Cummins stock on March 8, 2007, which was distributed on April 9, 2007, to shareholder
+   2007-11-05 10-Q 10-Q ann | $ 1.70 $ 5.43 $ 5.62 Diluted $ 1.84 $ 1.69 $ 5.39 $ 5.23 The Board of Directors authorized a two-for-one split of Cummins stock on March 8, 2007, which was distributed on April 9, 2007, to shareholder
+   2007-11-06 10-Q/A 10-Q/A ann | $ 1.70 $ 5.43 $ 5.62 Diluted $ 1.84 $ 1.69 $ 5.39 $ 5.23 The Board of Directors authorized a two-for-one split of Cummins stock on March 8, 2007, which was distributed on April 9, 2007, to shareholder
+   2007-12-13 8-K 8-K ann |  Security Holders. On December 11, 2007, the Board of Directors of Cummins Inc. declared a two-for-one split of its Common Stock, par value $2.50 per share, payable on January 2, 2008 in the form of a
+## COP_2005-06-02
+   2005-04-27 8-K EX-99.1 ann |  will increase our equity ownership to 50 percent. "We were pleased to recently announce a 24 percent increase in our dividend and a 2-for-1 stock split. In addition, we continue to acquire company st
+   2005-05-05 10-Q 10-Q ann | ing Policies. Note 20—Subsequent Event On April 7, 2005, our Board of Directors declared a 2-for-1 split on our common stock effected in the form of a 100 percent stock dividend, payable June 1, 2005,
+## COR_2005-12-29
+   2005-11-18 8-K EX-99.1 no | nan
+   2005-11-18 8-K 8-K no | nan
+   2005-12-01 8-K EX-99.1 no | nan
+   2005-12-09 10-K EX-10.17 no | nan
+   2005-12-09 10-K 10-K ann | requirements and other factors. Additionally, on November 15, 2005, the Company declared a two-for-one stock split of the Company’s outstanding shares of common stock. The stock split will occur in th
+   2005-12-16 PRE 14A PRE 14A ann | by reference. Why are we seeking to double the number of shares of common stock authorized for issuance? As of December 28, 2005, we completed a two-for-one stock split by issuing a stock dividend of 
+## COR_2009-06-16
+   2009-02-05 10-Q EX-10.8 no | nan
+   2009-02-19 8-K EX-99.1 no | nan
+   2009-05-01 8-K EX-99.1 no | nan
+   2009-05-19 8-K EX-99.1 ann | 2009 —The Board of Directors of AmerisourceBergen Corporation (NYSE: ABC) today announced a two-for-one stock split of the Company’s outstanding shares of common stock. The Board also plans to increas
+   2009-05-19 8-K 8-K ann | 9, 2009, AmerisourceBergen Corporation (the “Registrant”) issued a news release announcing a two-for-one stock split of the Registrant’s outstanding shares of common stock. The Board of Directors also
+   2009-06-12 S-8 S-8 no | nan
+## CRM_2013-04-18
+   2013-01-25 PRE 14A PRE 14A ann | f authorized shares of preferred stock. Purpose On December 13, 2012, the Board approved pursuing a forward stock split through a stock dividend contingent upon the approval of the Amendment whereby e
+   2013-02-11 DEF 14A DEF 14A ann | f authorized shares of preferred stock. Purpose On December 13, 2012, the Board approved pursuing a forward stock split through a stock dividend contingent upon the approval of the Amendment whereby e
+   2013-02-28 DEFA14A DEFA14A no | nan
+   2013-03-04 DEFA14A DEFA14A ann | 013, stockholders will be asked to vote on a proposal to increase the Company’s authorized common stock (the “Proposal”) that will then allow the Company to effect a forward 4-for-1 stock split (the “
+   2013-03-08 10-K 10-K ann | nding common stock; • corporate actions, including our proposal to increase our authorized share capital to be voted upon by our stockholders in March 2013 and our related contingent stock split propo
+   2013-03-18 8-K EX-4.1 no | nan
+   2013-03-18 8-K EX-10.1 no | nan
+   2013-03-21 8-K EX-99.1 ann | alesforce.com Public Relations 415-281-5304 chcho@salesforce.com Salesforce.com Announces Four-for-One Stock Split SAN FRANCISCO, Calif. – March 21, 2013 – Salesforce.com (NYSE: CRM), the enterprise c
+   2013-03-21 8-K 8-K ann |  Item 8.01. Other Events. On March 21, 2013, the Company issued a press release announcing that the Board of Directors has approved a four-for-one (4:1) split of the Company’s common stock. Each stock
+## CSX_2006-08-16
+   2006-03-30 DEF 14A DEF 14A no | nan
+   2006-07-18 8-K 8-K ann | egulation FD Disclosure. On July 18, 2006, the Board of Directors (the “Board”) approved a two-for-one split of the Common Stock (the “Stock Split”). Each holder of record at the close of business on 
+   2006-07-18 8-K EX-99.1 ann | SS RELEASE DATED JULY 18 2006 Press Release dated July 18 2006 Exhibit 99.1 CSX Announces Strong Earnings, Stock Split, Dividend Increase, Share Buyback Highlights: • Record Surface Transportation rev
+   2006-07-18 8-K EX-99.2 ann |  CSX FLASH QUARTERLY FINANCIAL REPORT SECOND QUARTER 2006 Table of Contents CSX Announces Strong Earnings, Stock Split, Dividend Increase, Share Buyback Highlights: • Record Surface Transportation rev
+   2006-07-18 8-K EX-3.1 no | nan
+   2006-07-21 10-Q 10-Q ann | nded December 30, 2005. Note 15. Subsequent Event On July 18, 2006, the Company announced that its Board of Directors approved a two-for-one split of the Company’s common stock and a $0.10 quarterly p
+## CSX_2011-06-16
+   2011-01-24 8-K EX-99.1 no | nan
+   2011-01-24 8-K EX-99.2 no | nan
+   2011-02-18 10-K 10-K no | nan
+   2011-05-04 8-K 8-K ann | xhibit 3.1. Item 7.01. Regulation FD Disclosure. On May 4, 2011, the Board also approved a three-for-one split of the Common Stock (the “Stock Split”). Each holder of record of CSX Common Stock at the
+   2011-05-04 8-K EX-99.1 ann |  EX-99.1 2 dex991.htm PRESS RELEASE dex991.htm CSX Announces Stock Split, Dividend Increase, Share Buyback Jacksonville, Fla. – May 4, 2011 – CSX Corporation (NYSE: CSX) today announced that its Board
+   2011-05-04 8-K EX-3.1 no | nan
+## CTRA_2012-01-26
+   2012-01-04 8-K 8-K ann | ents. On January 3, 2012, the Board of Directors of Cabot Oil & Gas Corporation declared a two-for-one split of the Company’s common stock in the form of a stock distribution. The stock dividend will 
+## CTRA_2013-08-15
+   2013-07-26 10-Q 10-Q ann | heet. 13. Subsequent Event-Stock Split On July 23, 2013, the Board of Directors declared a 2-for-1 stock split of the Company’s common stock in the form of a stock dividend. The stock dividend will be
+## CTSH_2007-10-17
+   2007-06-08 8-K 8-K no | nan
+   2007-06-08 8-K EX-10.1 no | nan
+   2007-06-28 S-8 S-8 no | nan
+   2007-08-08 10-Q 10-Q no | nan
+   2007-09-17 8-K EX-99.1 ann | ddox/Scot Hoffman Financial Dynamics 212-850-5600 scot.hoffman@fd.com COGNIZANT ANNOUNCES TWO-FOR-ONE STOCK SPLIT AND SHARE REPURCHASE PROGRAM Teaneck, N.J. – September 17, 2007 – Cognizant Technology
+   2007-09-17 8-K 8-K ann | gnizant Technology Solutions Corporation (the “Company”) issued a press release announcing that its Board of Directors has declared a two-for-one stock split on its Class A Common Stock, par value $0.
+## CTSH_2014-03-10
+   2014-02-05 8-K EX-99.1 ann | 0% year-over-year; Provides guidance for 2014 revenue growth of at least 16.5%; Announces two-for-one stock split TEANECK, N.J., February 5, 2014 – Cognizant Technology Solutions Corporation (NASDAQ: 
+   2014-02-05 8-K 8-K ann |  8.01. Other Events. On February 4, 2014, the Board of Directors of the Company declared a two-for-one stock split on the Company’s Class A Common Stock, par value $0.01 per share (the “Class A Common
+   2014-02-25 10-K 10-K ann | the foreseeable future. Stock Split On February 4, 2014, our Board of Directors declared a two-for-one stock split of the company's Class A common stock in the form of a 100% stock dividend. The recor
+## CVH-201305_2005-10-18
+   2005-08-09 10-Q 10-Q no | nan
+## CVS_2005-06-07
+   2005-03-25 DEF 14A DEF 14A no | nan
+## DE_2007-12-04
+   2007-08-29 8-K 8-K no | nan
+   2007-08-31 10-Q 10-Q ann | ral equipment segment. The Board of Directors at its meeting on August 29, 2007 announced its intention to declare a two-for-one split of the Company’s common stock, pending shareholder approval at a 
+   2007-09-14 PRE 14A PRE 14A ann | amendment to the Restated Certificate of Incorporation increasing the number of authorized shares of stock for the purpose of effecting a two-for-one stock split in the form of a stock dividend. You m
+   2007-10-03 DEF 14A DEF 14A ann | amendment to the Restated Certificate of Incorporation increasing the number of authorized shares of stock for the purpose of effecting a two-for-one stock split in the form of a stock dividend. You m
+   2007-11-14 8-K 8-K ann | Ken Golden Director, Strategic Public Relations 309-765-5678 Deere Stockholders Approve Stock Split MOLINE, IL (November 14, 2007) — Deere & Company stockholders, at a special meeting held today, appr
+   2007-11-21 8-K EX-99.3 ann | f new developments or otherwise. 26 Stock Split Details Two-for-one stock split approved by shareholders: 14 November 2007 Form: 100% stock dividend Record date: 26 November 2007 Distribution date: 3 
+   2007-11-21 8-K EX-99.1 ann | 6 per share, a year ago. Earnings per share figures do not reflect the recently approved two-for-one stock split. The split, in the form of a 100 percent stock dividend on December 3, to holders of re
+## DGX_2005-06-21
+   2005-03-10 10-K 10-K no | nan
+   2005-03-31 DEF 14A DEF 14A ann | of Quest Diagnostics to each non-employee director. The Prior Director Plan, as approved by shareholders in 1998, had authorized the issuance of options to acquire 18,000 shares of common stock of Que
+   2005-05-16 8-K 8-K ann | orated by reference herein. Item 8.01 Other Events On May 10, 2005, the Company announced that its Board of Directors has declared a two-for-one stock split, in the form of a 100% stock dividend. A co
+   2005-05-16 8-K EX-99 ann |  EX-99 4 ex99-1.htm EXHIBIT 99.1 EXHIBIT 99.1 QUEST DIAGNOSTICS DECLARES TWO-FOR-ONE STOCK SPLIT AND QUARTERLY DIVIDEND LYNDHURST, N.J., MAY 10, 2005—Quest Diagnostics Incorporated (NYSE: DGX), the na
+   2005-05-16 8-K EX-10 no | nan
+   2005-05-16 8-K EX-10 no | nan
+## DHR_2010-06-14
+   2010-02-24 10-K EX-10.20 no | nan
+   2010-04-05 DEF 14A DEF 14A no | nan
+## DLTR_2012-06-27
+   2012-03-15 10-K 10-K ann | n significant. Stock Dividend On May 26, 2010, the Company’s Board of Directors approved a 3-for-2 stock split in the form of a 50% common stock dividend. New shares were distributed on June 24, 2010 
+   2012-03-15 10-K 10-K no | nan
+   2012-03-28 4 4 no | nan
+   2012-03-28 4 4 no | nan
+   2012-03-28 4 4 no | nan
+   2012-03-28 4 4 no | nan
+   2012-03-28 4 4 no | nan
+   2012-03-28 4 4 no | nan
+   2012-03-28 4 4 no | nan
+   2012-05-29 8-K EX-99.1 CHARTER ann |  EX-99.1 CHARTER 2 ex99_1.htm DOLLAR TREE, INC. EXHIBIT 99.1 PRESS RELEASE ANNOUNCING 2 FOR 1 STOCK SPLIT ex99_1.htm Exhibit 99.1 DOLLAR TREE, INC. ANNOUNCES 2-FOR-1 STOCK SPLIT CHESAPEAKE, Va. – May 
+   2012-05-29 8-K 8-K no | nan
+   2012-05-29 8-K 8-K ann |  8-K 1 form8k.htm DOLLAR TREE, INC. FORM 8K ANNOUNCING 2 FOR 1 STOCK SPLIT form8k.htm UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON D.C. 20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION
+## DVA_2013-09-09
+   2013-04-29 DEF 14A DEF 14A no | nan
+   2013-08-07 S-8 S-8 no | nan
+   2013-08-12 8-K EX-99.1 ann | 9.1 2 d581496dex991.htm EX-99.1 EX-99.1 Exhibit 99.1 DaVita HealthCare Partners Declares a Two for One Stock Split DENVER (August 12, 2013) – DaVita HealthCare Partners Inc. (NYSE: DVA) today announce
+   2013-08-12 8-K 8-K ann | 2, 2013, DaVita HealthCare Partners Inc. (the “Company”) issued a press release announcing the approval of a two-for-one stock split of the outstanding shares of the Company’s common stock. A copy of 
+   2013-08-27 8-K EX-99.1 ann | 1 EX-99.1 Exhibit 99.1 DaVita HealthCare Partners Provides Update on Previously Announced Two-for-One Stock Split DENVER (August 23, 2013) – DaVita HealthCare Partners Inc. (NYSE: DVA) today announced
+   2013-08-27 8-K 8-K ann | lthCare Partners Inc. (the “Company”) issued a press release updating its prior announcement regarding the approval of a two-for-one stock split of the outstanding shares of the Company’s common stock
+## D_2007-11-20
+   2007-07-06 8-K EX-10 ann | ny securities convertible into or exchangeable for any shares of capital stock, declare or pay any stock-split, or declare or pay any dividend or make any other payment or distribution to any Seller o
+   2007-08-08 10-Q 10-Q no | nan
+   2007-10-29 8-K 8-K ann | The Amendment will increase the number of shares of common stock the Company is authorized to issue from 500,000,000 to 1,000,000,000 and will be filed in connection with and will effect the two-for-o
+   2007-10-29 8-K EX-99 ann | ttkamp@dom.com Greg Snyder, 804-819-2383, James.Gregory.Snyder@dom.com DOMINION DECLARES 11 PERCENT INCREASE IN QUARTERLY DIVIDEND, ANNOUNCES 2-FOR-1 STOCK SPLIT RICHMOND, Va. -- The board of director
+   2007-11-01 10-Q 10-Q ann | tember 30, 2007. Common Stock Split On October 26, 2007, our board of directors approved a two-for-one stock split and an increase in the number of shares of common stock the Company is authorized to 
+   2007-11-01 8-K EX-99 ann | 9 and 2010 in order to reach our targeted payout ratio. Additionally, the board approved a two-for-one stock split that will lower the entry point for shareholders to invest in our company. “Our abili
+   2007-11-09 8-K EX-3 no | nan
+   2007-11-09 8-K 8-K no | nan
+## EBAY_2005-02-17
+   2004-10-27 10-Q EX-10.23 no | nan
+   2004-10-27 10-Q 10-Q ann | orm located at www.paypal.com. Stock Split In July 2003, our Board of Directors approved a two-for-one split of our shares of common stock in the form of a stock dividend. As a result of the stock spl
+   2005-01-19 8-K EX-99.1 ann |  — Achieves Q4 GAAP Diluted EPS of $0.30 and Pro Forma Diluted EPS of $0.33 — — Announces a Two-for-One Stock Split —— San Jose, CA, January 19, 2005 – eBay Inc. (Nasdaq: EBAY; www.ebay.com), the Worl
+   2005-01-19 8-K 8-K ann | ial results for the quarter and year ended December 31, 2004. In addition, eBay announced that its Board of Directors had declared a two-for-one stock split to be effected in the form of a stock divid

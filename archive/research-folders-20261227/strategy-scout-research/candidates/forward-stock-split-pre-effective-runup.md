@@ -1,0 +1,21 @@
+# Candidate: Forward Stock Split Pre-Effective-Date Run-Up (T-5 to T-0 / Post-Announcement Swing)
+
+- **Area:** 3. Event-driven ideas (corporate actions / splits)
+- **Screened:** 2026-12-24 14:49 ET
+- **Verdict:** PASS (>= 0.40% gross edge/trade, free 2016+ data)
+- **Source:**
+  - Trading Studio (Ceta Research, audited Aug 2026), "Stock Split Event Study: 1,968 US Splits, 2000–2025" — https://blog.tradingstudio.finance/stock-split-performance-event-study/
+  - TradeWize (Pavel Penev, Nov 2026), "Do Stocks Go Up After a Stock Split? 912 Splits Since 1990, Tested" — https://tradewize.io/blog/do-stocks-go-up-after-a-stock-split
+  - Academic basis: Boehme & Danielsen (*Financial Review*, 2007), "Stock-Split Post-Announcement Returns: Underreaction or Market Friction?" (https://ideas.repec.org/a/bla/finrev/v42y2007i4p485-506.html); Nayar & Rozeff (*JFQA*, 2001), "Record Date, When-Issued, and Ex-Date Effects in Stock Splits" (https://ideas.repec.org/a/cup/jfinqa/v36y2001i01p119-139_00.html).
+- **Mechanism:** While classic *post-split* 12-month drift (Ikenberry 1996) has disappeared in aggregate (+0.58% 1Y CAR, t = 0.72 in Trading Studio 2000–2025; 50.4% beat rate in TradeWize 1990–2026), a statistically significant **pre-effective-date run-up** persists *after* the public split announcement (which typically precedes the effective date by 2–6 weeks), driven by retail/media salience, options/lot-size accessibility anticipation, and record-date/when-issued trading frictions.
+- **Universe:** US-domiciled operating common stocks (NYSE/NASDAQ/AMEX, explicitly excluding ETFs, closed-end funds, ADRs, and mis-encoded reverse splits), market cap > $500M, forward split ratio >= 1.5x.
+- **Holding period:** 5 trading days before effective date (`T-5` close to `T-0` effective date close, strictly verifying announcement date < `T-5`), OR full post-announcement-to-effective-date window (~2–6 weeks, entering `t+2` after SEC 8-K / press release announcement).
+- **Data needed (free, 2016+):** Yahoo Finance split calendar / corporate actions + SEC EDGAR 8-K / proxy filings (to verify exact announcement date precedes `T-5` and exclude ETFs/reverse splits) + Yahoo Finance daily OHLCV.
+- **Published out-of-sample / post-publication evidence:**
+  - Trading Studio (Aug 2026 audited, 2000–2025): **`T-5` to `T-0` Mean CAR vs SPY = +1.47% (t = 3.33, p < 0.01, n = 1,150)** on US-domiciled common stocks (ex-ETFs/funds); **+1.31% (t = 3.81, n = 1,953)** across all US-listed.
+  - TradeWize (Nov 2026, 2002–2026, n = 290 S&P 500 splits with SEC announcement filings): **+1.6% median excess vs S&P 500** between the split announcement and the effective date (~6 weeks), *after* excluding the +1.1% 2-day announcement pop.
+- **Gross edge estimate per trade:** **+1.47% vs SPY over 5 trading days (`T-5` to `T-0`)** (Trading Studio, t = 3.33, n = 1,150), or **+1.6% median excess vs S&P 500** from announcement to effective date (TradeWize, n = 290) — >3.5x the 0.40% gross edge bar.
+- **Decay & implementation caveats:**
+  - Hit rate in Trading Studio's `T-5` window is **48.4%**, meaning the +1.31%–1.47% mean CAR is right-skewed; Strategy Tester must verify median, day-clustered 95% lower bound, and excess over same-date random stocks.
+  - Forward split frequency declined after 2018 (Quotelinks Nov 2026 found 251 splits >= $1B in 2012–2026); Strategy Tester must verify the 2016–2026 trade count at >= $500M clears the 150-trade floor.
+  - Do NOT hold past the effective date: post-split drift is zero/negative at T+5 (-0.25%) and insignificant at T+252 (+0.58%).

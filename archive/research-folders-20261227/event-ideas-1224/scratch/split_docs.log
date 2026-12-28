@@ -1,0 +1,3 @@
+fail LEHMQ-201203_2006-05-01 https://www.sec.gov/Archives/edgar/data/806085/000110465906015114/a06-6631_1fwp.htm HTTP Error 502: Bad Gateway
+fail PPG_2015-06-15 https://www.sec.gov/Archives/edgar/data/79879/000104746915000813/a2222890zpre14a.htm HTTP Error 504: Gateway Time-out
+done 975 fail 2

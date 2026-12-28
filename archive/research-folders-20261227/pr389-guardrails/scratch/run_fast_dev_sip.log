@@ -1,0 +1,10 @@
+[fast] 1259 sessions, 1136 unique watchlist symbols (2.1s)
+[fast] slim daily loaded for 1136 symbols (13.2s)
+[fast] B0_baseline done in 38.7s: trades=92 expR_0.05=-0.15878144894725815 lb95=-0.43785833522937845 expR_0.10=-0.19397992785385543 totRet=-0.0600596272224978 q=1/2
+[fast] V1_full_bundle done in 60.6s: trades=1408 expR_0.05=2.05528853438425e-05 lb95=-0.06067368664541982 expR_0.10=-0.0927163439441345 totRet=0.07697432794501613 q=12/20
+[fast] V2_trend_agreement done in 39.9s: trades=510 expR_0.05=-0.05125439168147823 lb95=-0.14821811496765386 expR_0.10=-0.3582858525360086 totRet=-0.06554266959748445 q=2/6
+[fast] V3_sizing_caps done in 40.7s: trades=613 expR_0.05=-0.04182731856359434 lb95=-0.13196695682074633 expR_0.10=-0.21630074423090342 totRet=-0.07993707574749287 q=5/9
+[fast] V4_earnings_block done in 40.3s: trades=83 expR_0.05=-0.20583417979713642 lb95=-0.44925945575929976 expR_0.10=-0.2669228923106749 totRet=-0.07329820038999801 q=1/2
+[fast] V5_minus2pct_halt done in 49.5s: trades=92 expR_0.05=-0.15878144894725815 lb95=-0.43785833522937845 expR_0.10=-0.19397992785385543 totRet=-0.0600596272224978 q=1/2
+[fast] ALL DONE dev sip
+[fast] LEAK done in 15.6s: {'signals': 92, 'comparable': 83, 'trend_decision_flips': 23, 'prior_disagree': 10, 'partial_disagree': 17, 'missing_prior': 9, 'missing_partial': 8, 'atr_rel_change_median': 0.05868793544021522, 'atr_rel_change_p90': 0.22481907984077049}

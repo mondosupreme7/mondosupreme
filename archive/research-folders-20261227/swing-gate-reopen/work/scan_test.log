@@ -1,0 +1,16 @@
+test 2025-07-01 0 357 cand 206 eligible 0 elapsed 1
+test 2025-08-06 25 357 cand 220 eligible 0 elapsed 19
+test 2025-09-11 50 357 cand 367 eligible 0 elapsed 38
+test 2025-10-16 75 357 cand 187 eligible 0 elapsed 61
+test 2025-11-20 100 357 cand 45 eligible 0 elapsed 80
+test 2025-12-29 125 357 cand 75 eligible 0 elapsed 100
+test 2026-02-04 150 357 cand 577 eligible 0 elapsed 137
+test 2026-03-12 175 357 cand 106 eligible 0 elapsed 161
+test 2026-04-17 200 357 cand 406 eligible 0 elapsed 179
+test 2026-05-22 225 357 cand 197 eligible 0 elapsed 201
+test 2026-06-30 250 357 cand 306 eligible 0 elapsed 229
+test 2026-08-05 275 357 cand 228 eligible 0 elapsed 248
+test 2026-09-10 300 357 cand 98 eligible 0 elapsed 265
+test 2026-10-15 325 357 cand 225 eligible 1 elapsed 282
+test 2026-11-19 350 357 cand 32 eligible 0 elapsed 298
+test done 357 300

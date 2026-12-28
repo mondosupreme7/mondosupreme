@@ -1,0 +1,14 @@
+count    481571.000000
+mean       -133.155250
+std         221.399301
+min       -9770.000000
+25%        -273.000000
+50%         -90.000000
+75%           0.000000
+max       73048.000000
+Name: gap, dtype: float64
+Traceback (most recent call last):
+  File "/workspace/prereg-struct-counts/ni.py", line 56, in <module>
+    print(R.groupby('year').cov.mean().round(3).to_dict())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'mean'

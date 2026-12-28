@@ -1,0 +1,18 @@
+# Candidate: Late Financial Filings — SEC Form NT 10-K / NT 10-Q Post-Filing Short Drift
+
+- **Area:** 3. Event-driven ideas (SEC filings)
+- **Screened:** 2026-12-24 14:49 ET
+- **Verdict:** PASS (>= 0.40% gross edge/trade, free 2016+ data)
+- **Source:** Eli Bartov & Yaniv Konchitchki, "SEC Filings, Regulatory Deadlines, and Capital Market Consequences," *Accounting Horizons* 31(4), Dec 2017, pp. 109–131 — https://faculty.haas.berkeley.edu/yaniv/files/Papers_Publications/SEC-Filings-Regulatory-Deadlines-Capital-Market-Consequences_Bartov-Konchitchki_AH.pdf (SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3065694; NYU Stern highlight: https://www.stern.nyu.edu/experience-stern/faculty-research/late-financial-filings-come-at-a-cost). Recent filing-rate context: Hudson Labs (Apr 2025), https://hudson-labs.com/blog/nt-10-k-filings-trends-2025.
+- **Mechanism:** Under SEC Rule 12b-25, companies unable to file Form 10-Q or 10-K on time must file Form NT 10-Q / NT 10-K within 1 day of the deadline (granting a 5-day / 15-day grace period). Investors react negatively at filing (-2.93% NT 10-Q, -1.96% NT 10-K) but severely underreact to the deeper operational/governance distress signaled by the delay (especially non-accounting reasons or missed grace periods). Prices continue drifting downward across three consecutive 60-trading-day windows (`[+3, +182]`).
+- **Universe:** US-listed common stocks filing first-time Form NT 10-Q or NT 10-K on SEC EDGAR, strictly filtered for liquidity ($5M+ / $20M+ ADV, excluding OTC/illiquid micro-caps). Hudson Labs (Apr 2025) reports 493 NT 10-K filings in 2025 (~35 small/mid/large-cap issuers + ~457 micro-caps), plus roughly equal counts of NT 10-Q filings — well above 150 liquid events over 2016–2026.
+- **Holding period:** 60 trading days (`[+3, +62]` after Form NT filing) or 180 trading days (`[+3, +182]`); strictly causal entry 3 trading days after public EDGAR filing.
+- **Data needed (free, 2016+):** SEC EDGAR Form `NT 10-Q` and `NT 10-K` submissions (free EDGAR API, including Part II/III text for grace-period declaration and accounting vs non-accounting reason) + Yahoo Finance daily OHLCV.
+- **Published out-of-sample / post-publication evidence:** Original CRSP/Compustat sample covers 2,115 first-time NT filers (2000–2008/2009; 1,048 NT 10-Q, 1,067 NT 10-K). Subsample robustness checks excluding 2004 and 2004–2006 (SOX implementation) showed *stronger* negative returns outside the SOX years. No completed 2016–2026 post-publication return replication was located; Strategy Tester's 2016–2026 run will be true out-of-sample.
+- **Gross edge estimate per trade (4-factor FF3 + Momentum abnormal return, strictly post-filing from t+3):**
+  - **60-trading-day hold (`[+3, +62]`):** **-4.93%** all NT filers (p < 0.0001, n = 2,100; -4.96% NT 10-Q, -4.89% NT 10-K). Non-accounting reasons: -7.30% (corporate events) to -9.90% (multiple reasons).
+  - **180-trading-day hold (`[+3, +182]`):** **-10.34%** all NT filers (p < 0.0001, n = 1,914; -11.30% NT 10-Q, -9.41% NT 10-K); **-16.29%** for non-accounting reasons (p < 0.0001, n = 950; -17.62% NT 10-Q, -14.84% NT 10-K).
+  - Even the 60-day window (-4.93%) is >12x the 0.40% bar.
+- **Decay & implementation caveats:**
+  - Short-only strategy skewed toward smaller/distressed issuers (Hudson Labs 2025: 19.1% micro-cap vs 2.6% small-cap, 1.2% mid-cap). Must enforce strict ADV/liquidity gates and evaluate short-borrow availability and hard-to-borrow fees.
+  - Unverified post-2009; short-seller anticipation literature (ScienceDirect 2021) suggests increased pre-filing shorting, making 2016–2026 post-filing OOS testing essential.

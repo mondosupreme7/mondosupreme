@@ -1,0 +1,11 @@
+price coverage of event tickers 0.9939024390243902 ['JOY', 'STI']
+hold 3m 2016-2020: months 60 median names 15.0 min 7 p10 10.0 max 57 zero-months 0
+hold 3m 2021-2026-03: months 63 median names 10.0 min 5 p10 6.0 max 23 zero-months 0
+hold 3m 2025-07+: months 9 median names 14.0 min 8 p10 11.2 max 23 zero-months 0
+hold 6m 2016-2020: months 60 median names 32.0 min 14 p10 22.9 max 63 zero-months 0
+hold 6m 2021-2026-03: months 63 median names 19.0 min 11 p10 13.0 max 38 zero-months 0
+hold 6m 2025-07+: months 9 median names 25.0 min 20 p10 20.8 max 38 zero-months 0
+hold 12m 2016-2020: months 60 median names 58.5 min 44 p10 48.0 max 96 zero-months 0
+hold 12m 2021-2026-03: months 63 median names 36.0 min 24 p10 27.2 max 72 zero-months 0
+hold 12m 2025-07+: months 9 median names 44.0 min 32 p10 35.2 max 54 zero-months 0
+{2015: 66, 2016: 69, 2017: 59, 2018: 66, 2019: 77, 2020: 86, 2021: 29, 2022: 48, 2023: 45, 2024: 34, 2025: 54, 2026: 23}

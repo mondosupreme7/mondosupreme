@@ -1,0 +1,15 @@
+ev_K2_W30_mv25000_od1 test events 233 months with events 58 avg cluster size (size-weighted) 6.47 max month 15 quarters 21
+   rho 0.05 neff 183.0
+   rho 0.1 neff 150.6
+   rho 0.2 neff 111.3
+   repeat events same firm within 6m: 20 distinct firms 157
+ev_K2_W90_mv25000_od1 test events 261 months with events 58 avg cluster size (size-weighted) 7.33 max month 17 quarters 21
+   rho 0.05 neff 198.3
+   rho 0.1 neff 159.8
+   rho 0.2 neff 115.2
+   repeat events same firm within 6m: 10 distinct firms 180
+ev_K3_W90_mv25000_od1 test events 127 months with events 48 avg cluster size (size-weighted) 3.79 max month 7 quarters 21
+   rho 0.05 neff 111.5
+   rho 0.1 neff 99.3
+   rho 0.2 neff 81.5
+   repeat events same firm within 6m: 4 distinct firms 98

@@ -1,0 +1,42 @@
+sessions 633 2024-06-03 2026-12-09
+gap+price+ADV candidates 51409 avg/day 81.2
+liquid universe size (sampled days): [1225, 1223, 1252, 1265, 1297, 1294, 1329, 1341, 1397, 1413, 1451, 1484, 1592, 1572, 1567, 1614, 1669, 1699, 1688, 1751, 1763, 1780, 1825, 1855, 1914, 1957, 1969, 1938, 1958, 1885, 1853, 1834]
+pm5 0 642
+pm5 50 642
+pm5 100 642
+pm5 150 642
+pm5 200 642
+pm5 250 642
+pm5 300 642
+pm5 350 642
+pm5 400 642
+pm5 450 642
+pm5 500 642
+pm5 550 642
+pm5 600 642
+Traceback (most recent call last):
+  File "/workspace/dt-backtest/scripts/prep_days_sip_rev.py", line 128, in <module>
+    for k, (d, a, b) in enumerate(ex.map(build, todo)):
+                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/workspace/dt-backtest/scripts/prep_days_sip_rev.py", line 107, in build
+    m1 = m1_fetch(d, syms)
+  File "/workspace/dt-backtest/scripts/prep_days_sip_rev.py", line 87, in m1_fetch
+    o.update(alp.bars_multi(ss[j:j + 40], '1Min', utc(d, 9, 30), utc(d, 16, 0), feed='sip', cache_key=f'sip_m1_{d}_{j}_{len(ss)}' + ('' if os.environ.get('DT_START') is None else '_' + __import__('hashlib').md5(','.join(ss[j:j + 40]).encode()).hexdigest()[:10])))
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dt-backtest/scripts/alp.py", line 49, in bars_multi
+    tmp=p+'.tmp'; json.dump(out,open(tmp,'w')); os.replace(tmp,p)
+                                                ~~~~~~~~~~^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/dt-backtest/cache/sip_m1_2026-11-05_120_157_f8e541ef3a.json.tmp' -> '/workspace/dt-backtest/cache/sip_m1_2026-11-05_120_157_f8e541ef3a.json'

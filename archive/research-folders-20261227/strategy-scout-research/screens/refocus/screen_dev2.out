@@ -1,0 +1,18 @@
+W1 weekly reversal bottom decile: n=43106 days=258 gross=0.587% ctrl=0.390% excess=0.197% med=-0.087% t=1.45 byyear={2016: -0.095, 2017: 0.064, 2018: 0.158, 2019: 0.029, 2020: 0.745}
+W1 small-liq 5-20M: n=21156 days=258 gross=0.446% ctrl=0.357% excess=0.089% med=-0.209% t=0.91 byyear={2016: -0.063, 2017: -0.036, 2018: 0.021, 2019: -0.079, 2020: 0.573}
+W1 mid-liq 20-100M: n=17936 days=258 gross=0.747% ctrl=0.421% excess=0.326% med=0.000% t=1.97 byyear={2016: -0.103, 2017: 0.243, 2018: 0.294, 2019: 0.151, 2020: 0.959}
+W1 high-liq >100M: n=4014 days=258 gross=0.613% ctrl=0.427% excess=0.185% med=0.045% t=0.40 byyear={2016: -0.264, 2017: -0.233, 2018: 0.255, 2019: 0.049, 2020: 0.696}
+W1 weekly reversal bottom decile 10d: n=43106 days=258 gross=1.130% ctrl=0.787% excess=0.343% med=-0.088% t=2.04 byyear={2016: 0.467, 2017: 0.153, 2018: 0.208, 2019: -0.14, 2020: 0.997}
+D1 daily losers bottom 5% next day: n=103508 days=1244 gross=0.047% ctrl=0.070% excess=-0.022% med=-0.024% t=-0.58 byyear={2016: 0.081, 2017: -0.045, 2018: 0.079, 2019: -0.036, 2020: -0.172}
+D1c daily losers bottom 5% 5d: n=103508 days=1244 gross=0.500% ctrl=0.375% excess=0.125% med=-0.168% t=1.76 byyear={2016: 0.209, 2017: -0.068, 2018: 0.171, 2019: -0.105, 2020: 0.407}
+D2 drop -7% to -30%, 5d: n=32900 days=1236 gross=0.025% ctrl=-0.163% excess=0.188% med=-0.318% t=-1.17 byyear={2016: 0.13, 2017: -0.611, 2018: 0.482, 2019: -0.354, 2020: 0.346}
+D2b drop -7..-30% low volume, 5d: n=22904 days=1165 gross=0.140% ctrl=-0.167% excess=0.306% med=-0.234% t=-1.48 byyear={2016: 0.503, 2017: -1.267, 2018: 0.337, 2019: -0.098, 2020: 0.437}
+G1 gap down -4..-30% open-to-close: n=26719 days=1230 gross=-0.622% ctrl=-0.843% excess=0.222% med=0.403% t=0.15 byyear={2016: 0.21, 2017: -0.131, 2018: 0.415, 2019: 0.176, 2020: 0.242}
+G1b gap down, next overnight: n=26714 days=1230 gross=0.762% ctrl=0.753% excess=0.009% med=-0.076% t=-2.27 byyear={2016: -0.107, 2017: -0.036, 2018: 0.08, 2019: -0.044, 2020: 0.032}
+I1 intraday drop <=-5%, hold overnight: n=54238 days=1243 gross=0.075% ctrl=0.073% excess=0.002% med=-0.014% t=1.64 byyear={2016: 0.082, 2017: 0.06, 2018: 0.025, 2019: 0.047, 2020: -0.052}
+I2 intraday gain >=+5%, hold overnight: n=51613 days=1243 gross=0.286% ctrl=0.097% excess=0.189% med=-0.006% t=6.06 byyear={2016: 0.143, 2017: 0.087, 2018: 0.028, 2019: 0.127, 2020: 0.288}
+T1 all eligible at month-end close, 3d (calendar, excess vs same universe = 0 by construction): n=100248 days=60 gross=0.426% ctrl=0.426% excess=0.000% med=-0.078% t=0.30 byyear={2016: 0.0, 2017: 0.0, 2018: -0.0, 2019: -0.0, 2020: 0.0}
+T2 lower-ADV half at month-end, 3d: n=50138 days=60 gross=0.413% ctrl=0.426% excess=-0.013% med=-0.098% t=-0.50 byyear={2016: -0.039, 2017: -0.048, 2018: 0.071, 2019: -0.06, 2020: 0.003}
+T3 higher-ADV half at month-end, 3d: n=50110 days=60 gross=0.439% ctrl=0.426% excess=0.013% med=-0.057% t=0.50 byyear={2016: 0.039, 2017: 0.048, 2018: -0.071, 2019: 0.06, 2020: -0.003}
+W2 20-day losers bottom decile, 5d: n=42881 days=257 gross=0.733% ctrl=0.405% excess=0.328% med=0.007% t=2.32 byyear={2016: 0.601, 2017: 0.158, 2018: 0.163, 2019: 0.106, 2020: 0.632}
+W2b 20-day losers bottom decile, 10d: n=42881 days=257 gross=1.334% ctrl=0.813% excess=0.522% med=0.062% t=3.45 byyear={2016: 1.356, 2017: 0.265, 2018: 0.171, 2019: 0.156, 2020: 0.778}
