@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:11:18Z",
+ "updated": "2026-12-28T08:14:32Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -59,7 +59,7 @@
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 26
+   "count": 30
   },
   {
    "name": "Visit Space Coast",
@@ -71,7 +71,7 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 32
+   "count": 29
   },
   {
    "name": "Launch Library 2",
@@ -81,76 +81,6 @@
   }
  ],
  "events": [
-  {
-   "id": "2acdc3eacf90f2d1",
-   "title": "Disney Fantasy in port",
-   "start": "2026-12-27T11:00:00Z",
-   "end": "2026-12-27T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT8",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "4889cfa526296846",
-   "title": "Star of the Seas in port",
-   "start": "2026-12-27T11:00:00Z",
-   "end": "2026-12-27T21:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT1",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "dee6eb4379afdcb3",
-   "title": "Carnival Venezia in port",
-   "start": "2026-12-27T11:00:00Z",
-   "end": "2026-12-27T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT3",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "c12ed99f131c3329",
-   "title": "Sky Princess in port",
-   "start": "2026-12-27T12:00:00Z",
-   "end": "2026-12-27T20:30:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT6",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "3241530bcdff4528",
-   "title": "Norwegian Epic in port",
-   "start": "2026-12-27T12:00:00Z",
-   "end": "2026-12-27T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
   {
    "id": "9b24474921ee5a25",
    "title": "Snow White in Melbourne",
@@ -1253,6 +1183,90 @@
    "category": "Family",
    "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Fee: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "48270ea5b6747268",
+   "title": "Disney Fantasy in port",
+   "start": "2027-01-06T11:00:00Z",
+   "end": "2027-01-06T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "d1ef3a6f3f2bf16e",
+   "title": "Norwegian Escape in port",
+   "start": "2027-01-06T12:00:00Z",
+   "end": "2027-01-06T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "2871b264fc335fc7",
+   "title": "Seniors At Lunch",
+   "start": "2027-01-06T15:00:00Z",
+   "end": "2027-01-06T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "d96efbb55ca16ddf",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2027-01-06T15:00:00Z",
+   "end": "2027-01-06T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "35ee77739fe3e074",
+   "title": "Community Cares Aftercare",
+   "start": "2027-01-06T19:30:00Z",
+   "end": "2027-01-06T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The county van picks up children from Challenger 7 Elementary School and Atlantis Elementary School, the children have fun playing games inside the center and on the outside basketball court and playground.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "1a4b3190e9b75d6f",
+   "title": "Youth Volleyball at Walter Butler Community Center",
+   "start": "2027-01-06T22:30:00Z",
+   "end": "2027-01-07T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The gym is open to the youth for volleyball practice with Coach Fred. Free",
    "source": "Brevard Parks and Recreation",
    "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "kind": "event"
