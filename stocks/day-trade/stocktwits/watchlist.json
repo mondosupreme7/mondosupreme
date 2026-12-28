@@ -13,6 +13,7 @@
     "COCO",
     "COIN",
     "GOOGL",
+    "IONQ",
     "IREN",
     "IWM",
     "JPM",
@@ -60,7 +61,7 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 2
+      "count": 3
     },
     {
       "name": "archive",

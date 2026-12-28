@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-28T09:41:37-05:00",
+ "generatedAt": "2026-12-28T09:51:36-05:00",
  "stale": false,
  "staleReason": "",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
@@ -28,8 +28,8 @@
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-28T09:41:37-05:00",
-  "asOfEt": "2026-12-28 9:41 AM ET"
+  "asOf": "2026-12-28T09:51:36-05:00",
+  "asOfEt": "2026-12-28 9:51 AM ET"
  },
  "today": {
   "date": "2026-12-28",
@@ -39,7 +39,7 @@
   "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-28 9:40 AM ET",
+  "lastProcessedBarEt": "2026-12-28 9:50 AM ET",
   "blocked": [
    {
     "key": "USAR:ORB:skipped: OR width 10.99% outside 0.30-2.50%",
@@ -694,18 +694,18 @@
  },
  "watchlist": {
   "date": "2026-12-28",
-  "generatedAt": "2026-12-28T09:40:50-05:00",
+  "generatedAt": "2026-12-28T09:50:49-05:00",
   "phase": "post-OR",
   "spy": {
    "prevClose": 740.08,
    "sma20": 722.42,
    "priorTrendUp": true,
-   "last": 735.41,
-   "vwap": 736.6,
+   "last": 735.72,
+   "vwap": 736.24,
    "aboveVwap": false
   },
-  "scanned": 128,
-  "analyzed": 127,
+  "scanned": 129,
+  "analyzed": 128,
   "names": [
    {
     "symbol": "USAR",
@@ -714,7 +714,7 @@
     "ref": 6.73,
     "refBasis": "open",
     "gapPct": 10.51,
-    "price": 6.29,
+    "price": 6.4989,
     "pmRvol": null,
     "orRvol": 4.21,
     "advUsd": 132078245,
@@ -758,7 +758,7 @@
     "ref": 42.85,
     "refBasis": "open",
     "gapPct": 3.63,
-    "price": 41.0675,
+    "price": 41.87,
     "pmRvol": null,
     "orRvol": 3.39,
     "advUsd": 323895377,
@@ -802,7 +802,7 @@
     "ref": 61.0,
     "refBasis": "open",
     "gapPct": -3.8,
-    "price": 60.8399,
+    "price": 60.685,
     "pmRvol": null,
     "orRvol": 3.12,
     "advUsd": 162219140,
@@ -846,7 +846,7 @@
     "ref": 54.475,
     "refBasis": "open",
     "gapPct": -3.54,
-    "price": 53.6,
+    "price": 53.875,
     "pmRvol": null,
     "orRvol": 2.57,
     "advUsd": 73509272,
@@ -882,13 +882,57 @@
       "notional": 159.73
      }
     }
+   },
+   {
+    "symbol": "IONQ",
+    "name": "IonQ, Inc.",
+    "prevClose": 31.1,
+    "ref": 30.0,
+    "refBasis": "open",
+    "gapPct": -3.54,
+    "price": 29.32,
+    "pmRvol": null,
+    "orRvol": 2.36,
+    "advUsd": 802421021,
+    "orHigh": 30.56,
+    "orLow": 29.86,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 2.36,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 2.32,
+     "orbSkip": null,
+     "long": {
+      "skip": null,
+      "trigger": 30.57,
+      "stop": 29.85,
+      "target": 32.06,
+      "riskPerShare": 0.735,
+      "qty": 6,
+      "riskUsd": 4.41,
+      "notional": 183.51
+     },
+     "short": {
+      "skip": null,
+      "trigger": 29.85,
+      "stop": 30.57,
+      "target": 28.37,
+      "riskPerShare": 0.735,
+      "qty": 6,
+      "riskUsd": 4.41,
+      "notional": 179.01
+     }
+    }
    }
   ],
   "earlyClose": false
  },
  "latestPlan": {
   "date": "2026-12-28",
-  "markdown": "# Day-trade plan 2026-12-28 (post-OR, written 2026-12-28T09:40:50-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 740.08 vs 20-day avg 722.42: trend up (prior close above 20-day avg).\n- SPY now 735.41 vs session VWAP 736.6: below.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (4 of 127 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| USAR | +10.5% | n/a/4.21 | 6.09 | $132M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n| MP | +3.6% | n/a/3.39 | 41.35 | $324M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| BIDU | -3.8% | n/a/3.12 | 63.41 | $162M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| COCO | -3.5% | n/a/2.57 | 56.475 | $74M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **USAR** OR 6.32-7.055 (10.99% wide): ORB skipped: OR width 10.99% outside 0.30-2.50%. VWAP setup only.\n- **MP** OR 40.61-43.73 (7.4% wide): ORB skipped: OR width 7.40% outside 0.30-2.50%. VWAP setup only.\n- **BIDU** OR 61.0-61.3 (0.49% wide). ORB long: buy-stop 61.31, stop 60.99, target 62.04, ~13 sh, risk $4.56. ORB short: sell-stop 60.99, stop 61.31, target 60.26, ~13 sh, risk $4.56.\n- **COCO** OR 53.28-54.475 (2.22% wide). ORB long: buy-stop 54.48, stop 53.27, target 56.98, ~3 sh, risk $3.71. ORB short: sell-stop 53.27, stop 54.48, target 50.77, ~3 sh, risk $3.71.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
+  "markdown": "# Day-trade plan 2026-12-28 (post-OR, written 2026-12-28T09:50:49-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 740.08 vs 20-day avg 722.42: trend up (prior close above 20-day avg).\n- SPY now 735.72 vs session VWAP 736.24: below.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (5 of 128 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| USAR | +10.5% | n/a/4.21 | 6.09 | $132M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n| MP | +3.6% | n/a/3.39 | 41.35 | $324M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| BIDU | -3.8% | n/a/3.12 | 63.41 | $162M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| COCO | -3.5% | n/a/2.57 | 56.475 | $74M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| IONQ | -3.5% | n/a/2.36 | 31.1 | $802M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **USAR** OR 6.32-7.055 (10.99% wide): ORB skipped: OR width 10.99% outside 0.30-2.50%. VWAP setup only.\n- **MP** OR 40.61-43.73 (7.4% wide): ORB skipped: OR width 7.40% outside 0.30-2.50%. VWAP setup only.\n- **BIDU** OR 61.0-61.3 (0.49% wide). ORB long: buy-stop 61.31, stop 60.99, target 62.04, ~13 sh, risk $4.56. ORB short: sell-stop 60.99, stop 61.31, target 60.26, ~13 sh, risk $4.56.\n- **COCO** OR 53.28-54.475 (2.22% wide). ORB long: buy-stop 54.48, stop 53.27, target 56.98, ~3 sh, risk $3.71. ORB short: sell-stop 53.27, stop 54.48, target 50.77, ~3 sh, risk $3.71.\n- **IONQ** OR 29.86-30.56 (2.32% wide). ORB long: buy-stop 30.57, stop 29.85, target 32.06, ~6 sh, risk $4.41. ORB short: sell-stop 29.85, stop 30.57, target 28.37, ~6 sh, risk $4.41.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
   "date": "2026-12-24",
