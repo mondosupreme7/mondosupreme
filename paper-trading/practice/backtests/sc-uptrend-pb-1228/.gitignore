@@ -1,0 +1,5 @@
+# Data files never committed
+*.parquet
+*.csv
+*.pkl
+__pycache__/
