@@ -1,0 +1,12 @@
+# ST-43 event-ideas cost screens
+- 15:11 ET: started. Exploring data.
+- 15:37 ET: RULES-splits.md frozen, sha256 227f30ef902e3533a078738f5414ad789114f319b0da45d6415e28423144bfd5
+- 15:38 ET: splits done. S1 PASS, S2 PASS (dev). 155 dev events.
+- 16:15 ET: resumed after interruption. Lazy Prices EDGAR text download running (11912/34357 cached).
+- 17:15 ET: Lazy Prices text download complete (34357/34357, 0 failures). Starting similarity computation.
+- 17:21 ET: RULES-lazyprices.md frozen, sha256 f07d38ea286185a586745468f661eb7b3bd8e5d9ef80be2c6fe895ac97d92d2e
+- 17:21 ET: Lazy Prices done. LP1 PASS, LP2 PASS (dev), weak ex-2008-09.
+- 17:23 ET: 2016+ split count rechecked: 77 member flags, 5 spin-like, 72 forward splits (scratch/split_events_2016plus_count_corrected.csv). NT submissions download started for ticker mapping.
+- 17:58 ET: NT count-only: 221 liquid first-time NT in local price files (>=150). RULES-nt.md frozen, sha256 189ffc4e10082243f9f0ee01afa63220cbb199fa6168b26937c530dc8405ec2d
+- 18:05 ET: Yahoo download done: 1929 files, 1026 no-data. Building NT events.
+- 18:11 ET: RULES-nt.md frozen, sha256 189ffc4e10082243f9f0ee01afa63220cbb199fa6168b26937c530dc8405ec2d. NT done: NT1 FAIL, NT2 FAIL. RESULTS.md written.
