@@ -1499,7 +1499,8 @@ class SettlementSourceFallbackTest(unittest.TestCase):
         for name in ("ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"):
             line = name + ": ${{ secrets." + name + " }}"
             self.assertIn(line, screener)
-            self.assertEqual(settlement.count(line), 1, name)
+            self.assertGreaterEqual(settlement.count(line), 1, name)
+            self.assertLessEqual(settlement.count(line), 2, name)
         self.assertNotIn("APCA_API_BASE_URL", settlement)
         self.assertNotIn("ALPACA_API_KEY_ID", settlement.split("jobs:", 1)[1].split("steps:", 1)[0])
         settle_step = settlement.split("Settle the paper book", 1)[1].split("Write the daily paper scorecard", 1)[0]

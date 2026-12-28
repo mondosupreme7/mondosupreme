@@ -702,3 +702,15 @@ html[data-theme="harbor"] button.name-card{background:var(--surface,#1e293b) !im
 html[data-theme="retro"] .desk-stat,
 html[data-theme="retro"] button.name-card,
 html[data-theme="retro"] .grid-card{border-radius:0}
+.shadow-track{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#cbd5e1);border-radius:16px;background:var(--surface,#fff);color:var(--ink,#0f172a);max-width:100%;min-width:0}
+.shadow-track h2{margin:0 0 6px;font:650 16px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);text-wrap:pretty}
+.shadow-note,.shadow-empty,.shadow-fine,.shadow-rule-meta,.shadow-trades li{margin:0 0 8px;font:600 13px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a);overflow-wrap:anywhere;text-wrap:pretty}
+.shadow-rule-name{margin:0 0 4px;font:700 15px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#0f172a)}
+.shadow-list,.shadow-trades{list-style:none;margin:0;padding:0}
+.shadow-rule,.shadow-trades li{padding:8px 0;border-top:1px solid var(--line,#e2e8f0);min-width:0}
+html[data-theme] .shadow-track,html[data-theme] .shadow-track h2,html[data-theme] .shadow-note,html[data-theme] .shadow-empty,html[data-theme] .shadow-fine,html[data-theme] .shadow-rule-name,html[data-theme] .shadow-rule-meta,html[data-theme] .shadow-trades li{background:var(--surface)!important;color:var(--ink)!important}
+html[data-theme="retro"] .shadow-track{border-radius:0}
+@media (max-width:390px){
+  .shadow-track{padding:10px 12px}
+  .shadow-track h2{font-size:15px}
+}

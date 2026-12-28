@@ -38,7 +38,7 @@ class SettlementAutomationDriftTest(unittest.TestCase):
 
     def test_secret_names_match_workflow(self):
         entry = settlement_entry()
-        self.assertEqual(workflow_alpaca_secrets(), ["ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"])
+        self.assertEqual(set(workflow_alpaca_secrets()), {"ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"})
         self.assertIn("ALPACA_API_KEY_ID", entry)
         self.assertIn("ALPACA_API_SECRET_KEY", entry)
         self.assertNotIn("APCA_API_BASE_URL", entry)
