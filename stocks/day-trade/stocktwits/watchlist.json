@@ -6,6 +6,7 @@
     "ALM",
     "AMZN",
     "AVGO",
+    "AXTI",
     "BMNR",
     "BRK.B",
     "CCL",
@@ -58,13 +59,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 7
+      "count": 6
     },
     {
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-28.json",
       "found": true,
-      "count": 0
+      "count": 2
     },
     {
       "name": "cli",
