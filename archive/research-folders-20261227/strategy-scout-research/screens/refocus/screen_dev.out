@@ -1,0 +1,15 @@
+W1 weekly reversal bottom decile 5d hold: n=43263 days=258 gross=0.586% ctrl=0.387% excess=0.199% median_ex=-0.098% t_day=1.47 win=0.491 byyear={2016: -0.088, 2017: 0.054, 2018: 0.144, 2019: 0.022, 2020: 0.776}
+W1b weekly reversal bottom 5%: n=21572 days=258 gross=0.654% ctrl=0.387% excess=0.267% median_ex=-0.162% t_day=1.52 win=0.489 byyear={2016: -0.103, 2017: 0.015, 2018: 0.214, 2019: -0.058, 2020: 1.144}
+W1c weekly winners top decile (continuation?): n=43522 days=258 gross=0.288% ctrl=0.387% excess=-0.099% median_ex=-0.243% t_day=-0.88 win=0.478 byyear={2016: 0.304, 2017: -0.122, 2018: -0.314, 2019: -0.071, 2020: -0.218}
+D1 daily losers bottom 5%, next day close-close: n=103893 days=1244 gross=0.063% ctrl=0.070% excess=-0.007% median_ex=-0.029% t_day=-0.08 win=0.495 byyear={2016: 0.093, 2017: 0.052, 2018: 0.069, 2019: -0.042, 2020: -0.183}
+D1b daily losers bottom 5%, next open to close: n=103863 days=1244 gross=-0.073% ctrl=-0.006% excess=-0.067% median_ex=-0.047% t_day=-2.16 win=0.492 byyear={2016: -0.003, 2017: -0.07, 2018: 0.011, 2019: -0.063, 2020: -0.196}
+D2 drop <=-10% day, 5d hold: n=14318 days=1196 gross=16.250% ctrl=-0.359% excess=16.609% median_ex=-0.648% t_day=0.98 win=0.474 byyear={2016: -0.08, 2017: 210.528, 2018: 0.347, 2019: -1.181, 2020: 0.492}
+D2b drop <=-10% day, 1d hold: n=14318 days=1196 gross=1.327% ctrl=1.248% excess=0.079% median_ex=-0.150% t_day=0.61 win=0.490 byyear={2016: 0.165, 2017: 1.505, 2018: 0.104, 2019: -0.173, 2020: -0.08}
+V1 rvol>=3 & ret>=+5%, 5d: n=8697 days=1221 gross=0.220% ctrl=0.461% excess=-0.242% median_ex=-0.469% t_day=-1.98 win=0.468 byyear={2016: -0.139, 2017: -0.624, 2018: -0.402, 2019: 0.149, 2020: -0.203}
+V2 rvol>=3 & ret<=-5%, 5d: n=8432 days=1201 gross=0.303% ctrl=0.284% excess=0.019% median_ex=-0.356% t_day=-1.35 win=0.477 byyear={2016: -0.29, 2017: -0.597, 2018: 0.505, 2019: -0.366, 2020: 0.655}
+V3 rvol>=5 & ret>=+3%, 3d: n=4026 days=1118 gross=0.240% ctrl=0.432% excess=-0.193% median_ex=-0.404% t_day=-0.17 win=0.459 byyear={2016: -0.171, 2017: -0.959, 2018: -0.241, 2019: -0.398, 2020: 0.51}
+G1 gap down <=-5%, open to close same day: n=18721 days=1215 gross=-0.956% ctrl=-1.102% excess=0.146% median_ex=0.401% t_day=-1.07 win=0.533 byyear={2016: 0.224, 2017: -0.305, 2018: 0.107, 2019: -0.067, 2020: 0.227}
+G2 gap up >=+5%, open to close same day: n=19888 days=1232 gross=-0.035% ctrl=0.244% excess=-0.279% median_ex=-0.494% t_day=-6.14 win=0.456 byyear={2016: -0.701, 2017: -0.735, 2018: -0.73, 2019: -0.214, 2020: -0.077}
+G3 gap down <=-5%, close to +3d close: n=18721 days=1215 gross=11.719% ctrl=-0.774% excess=12.494% median_ex=-0.424% t_day=0.99 win=0.473 byyear={2016: 0.262, 2017: 164.676, 2018: 0.174, 2019: -0.486, 2020: -0.359}
+G4 gap up >=5% high volume, 5d from close: n=5426 days=1158 gross=-0.342% ctrl=0.441% excess=-0.782% median_ex=-0.672% t_day=-3.05 win=0.457 byyear={2016: -0.378, 2017: -2.02, 2018: -0.656, 2019: 0.085, 2020: -0.939}
+M1 high-MAX weekly losers, 5d: n=10488 days=258 gross=0.364% ctrl=0.399% excess=-0.035% median_ex=-0.379% t_day=-0.14 win=0.476 byyear={2016: 0.525, 2017: -0.256, 2018: 0.103, 2019: -0.14, 2020: -0.37}

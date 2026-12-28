@@ -1,0 +1,8 @@
+addition events dev 304 {'400': 250, '600': 54} sym sample ['CNXC', 'MTG', 'HALO']
+m10_m1: events=303 matched=261 eligible_n=201 gross=3.056% ctrl=2.384% excess=0.671% med=-0.287% t=0.25 byidx={'400': 0.29, '600': 2.421}
+m5_m1: events=303 matched=261 eligible_n=202 gross=0.222% ctrl=0.409% excess=-0.187% med=0.066% t=-0.28 byidx={'400': -0.131, '600': -0.436}
+m6_m1: events=303 matched=261 eligible_n=201 gross=0.221% ctrl=0.371% excess=-0.150% med=0.348% t=-0.15 byidx={'400': -0.118, '600': -0.296}
+m5_0: events=303 matched=261 eligible_n=202 gross=1.185% ctrl=0.799% excess=0.387% med=0.272% t=0.41 byidx={'400': 0.206, '600': 1.192}
+0_5: events=304 matched=272 eligible_n=245 gross=0.407% ctrl=0.278% excess=0.129% med=-0.167% t=0.15 byidx={'400': 0.45, '600': -1.381}
+1_5: events=304 matched=272 eligible_n=249 gross=0.518% ctrl=0.459% excess=0.060% med=0.127% t=0.31 byidx={'400': 0.078, '600': -0.029}
+1_10: events=304 matched=272 eligible_n=249 gross=0.896% ctrl=1.009% excess=-0.113% med=-0.378% t=-0.16 byidx={'400': -0.095, '600': -0.204}
