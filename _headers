@@ -35,6 +35,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=86400
 
+/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
 /*.html
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
