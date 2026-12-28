@@ -1,0 +1,11 @@
+{
+  "kind": "shadow-tracker",
+  "notTraded": true,
+  "notTesterPass": true,
+  "zeroMoney": true,
+  "informationalOnly": true,
+  "note": "Simulated shadow trades. Zero money. Not a Strategy Tester pass. Not the paper swing ledger.",
+  "open": [],
+  "pending": [],
+  "closed": []
+}

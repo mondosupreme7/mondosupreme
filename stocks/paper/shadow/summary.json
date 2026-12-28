@@ -1,0 +1,14 @@
+{
+  "kind": "shadow-tracker",
+  "notTraded": true,
+  "notTesterPass": true,
+  "zeroMoney": true,
+  "informationalOnly": true,
+  "note": "Near-miss ideas tracked with zero money. Not Strategy Tester passes. Informational only.",
+  "empty": true,
+  "asOf": null,
+  "rules": [],
+  "openCount": 0,
+  "pendingCount": 0,
+  "closedCount": 0
+}
