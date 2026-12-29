@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-28T22:26:01Z",
+ "fetchedAt": "2026-12-29T19:56:22Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,20 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "yVX7Ygb2seQ",
+   "title": "3 Reasons Your Slow Cooker Meals Taste Bland",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-29",
+   "thumbnail": "https://i.ytimg.com/vi/yVX7Ygb2seQ/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=yVX7Ygb2seQ",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "We love the ease and convenience of the slow cooker, but there are a few things you can do to really bring out the flavor in your dishes. Here are three tips for making your slow cooker meals richer and more flavorful. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigat"
+  },
   {
    "videoId": "u9-K1qkA2fc",
    "title": "4 Steps to Restaurant-Worthy Shrimp Cocktail",
@@ -1831,20 +1845,6 @@
     "Watch the full method in the video."
    ],
    "blurb": ""
-  },
-  {
-   "videoId": "uBn-PQ7pKf8",
-   "title": "All Great Mashed Potatoes Follow These Three Steps | Techniquely with Lan Lam",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-21",
-   "thumbnail": "https://i.ytimg.com/vi/uBn-PQ7pKf8/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=uBn-PQ7pKf8",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "The secret to foolproof mashed potatoes comes down to three crucial decisions: choosing the right potato variety, the cooking method, and picking the proper mashing tool. Lan Lam breaks down the food science behind three distinct mashed potato techniques so you can customize your batch, whether you prefer yours luxuriously creamy, light and fluffy, or charmingly rustic. Plus, learn how starch granules behave during cooking and bookmark Lan’s test-proven tips to prevent your mashed potatoes from turning gluey or gummy. Fastest Easiest Mashed Potatoes Recipe:  Fork-Mashed Potatoes with Herbs Rec"
   }
  ]
 }
