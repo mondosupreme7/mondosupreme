@@ -2,9 +2,15 @@
   "schemaVersion": 1,
   "channelId": "UCnnpsKRy_EpMU7s-GRHOdYg",
   "channelUrl": "https://www.youtube.com/@BackyardChef",
-  "latestId": "VxLkkHSclzo",
-  "pendingCount": 1,
+  "latestId": "ceFsM1Kho70",
+  "pendingCount": 2,
   "pending": [
+    {
+      "id": "ceFsM1Kho70",
+      "title": "Sweet and Sour Pork – No Batter Needed",
+      "publishedAt": "2026-12-29T16:45:07+00:00",
+      "url": "https://www.youtube.com/watch?v=ceFsM1Kho70"
+    },
     {
       "id": "VxLkkHSclzo",
       "title": "Chicken Hotpot with Crispy Potatoes",
