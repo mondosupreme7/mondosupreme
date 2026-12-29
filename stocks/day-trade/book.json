@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-28T16:10:49-05:00",
+ "generatedAt": "2026-12-29T09:41:23-05:00",
  "stale": false,
  "staleReason": "",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
@@ -23,85 +23,43 @@
  "balances": {
   "cash": 926.56,
   "equity": 926.56,
-  "openNotional": 0.0,
+  "openNotional": 0,
   "buyingPowerMultiple": 1.0,
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-28T16:10:49-05:00",
-  "asOfEt": "2026-12-28 4:10 PM ET"
+  "asOf": "2026-12-29T09:41:23-05:00",
+  "asOfEt": "2026-12-29 9:41 AM ET"
  },
  "today": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "trades": 0,
   "wins": 0,
   "losses": 0,
   "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-28 3:59 PM ET",
+  "lastProcessedBarEt": "2026-12-29 9:40 AM ET",
   "blocked": [
    {
-    "key": "USAR:ORB:skipped: OR width 10.99% outside 0.30-2.50%",
-    "at": "2026-12-28T09:35:00-05:00",
-    "symbol": "USAR",
+    "key": "IONQ:ORB:skipped: OR width 5.17% outside 0.30-2.50%",
+    "at": "2026-12-29T09:35:00-05:00",
+    "symbol": "IONQ",
     "setup": "ORB",
-    "reason": "skipped: OR width 10.99% outside 0.30-2.50%"
+    "reason": "skipped: OR width 5.17% outside 0.30-2.50%"
    },
    {
-    "key": "MP:ORB:skipped: OR width 7.40% outside 0.30-2.50%",
-    "at": "2026-12-28T09:35:00-05:00",
-    "symbol": "MP",
-    "setup": "ORB",
-    "reason": "skipped: OR width 7.40% outside 0.30-2.50%"
-   },
-   {
-    "key": "BIDU:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T09:36:00-05:00",
-    "symbol": "BIDU",
+    "key": "XPEV:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-29T09:35:00-05:00",
+    "symbol": "XPEV",
     "setup": "ORB",
     "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    },
    {
-    "key": "COCO:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T09:39:00-05:00",
-    "symbol": "COCO",
+    "key": "YOU:ORB:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+    "at": "2026-12-29T09:37:00-05:00",
+    "symbol": "YOU",
     "setup": "ORB",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "USAR:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T10:47:00-05:00",
-    "symbol": "USAR",
-    "setup": "VWAP rejection",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "USAR:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T11:05:00-05:00",
-    "symbol": "USAR",
-    "setup": "VWAP reclaim",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "MP:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T12:00:00-05:00",
-    "symbol": "MP",
-    "setup": "VWAP reclaim",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "BIDU:VWAP rejection:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T13:35:00-05:00",
-    "symbol": "BIDU",
-    "setup": "VWAP rejection",
-    "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
-   },
-   {
-    "key": "BIDU:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
-    "at": "2026-12-28T15:25:00-05:00",
-    "symbol": "BIDU",
-    "setup": "VWAP reclaim",
     "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
    }
   ]
@@ -746,148 +704,157 @@
  },
  "watchlist": {
   "date": "2026-12-29",
-  "generatedAt": "2026-12-29T09:15:54-05:00",
-  "phase": "pre-open",
+  "generatedAt": "2026-12-29T09:40:51-05:00",
+  "phase": "post-OR",
   "spy": {
    "prevClose": 738.63,
    "sma20": 722.91,
-   "priorTrendUp": true
+   "priorTrendUp": true,
+   "last": 738.43,
+   "vwap": 738.11,
+   "aboveVwap": true
   },
-  "scanned": 193,
-  "analyzed": 174,
+  "scanned": 88,
+  "analyzed": 87,
   "names": [
+   {
+    "symbol": "YOU",
+    "name": "Clear Secure, Inc.",
+    "prevClose": 58.1,
+    "ref": 62.4,
+    "refBasis": "open",
+    "gapPct": 7.4,
+    "price": 61.5391,
+    "pmRvol": null,
+    "orRvol": 8.66,
+    "advUsd": 97839993,
+    "orHigh": 62.43,
+    "orLow": 60.91,
+    "rule201PrevDay": false,
+    "earningsRecent": false,
+    "quoteType": "EQUITY",
+    "rvol": 8.66,
+    "provisional": false,
+    "shortEligible": true,
+    "triggers": {
+     "orWidthPct": 2.46,
+     "orbSkip": null,
+     "long": {
+      "skip": "skipped: too wide (stop 2.52% of price)",
+      "trigger": 62.44,
+      "stop": 60.9,
+      "target": 65.61,
+      "riskPerShare": 1.571,
+      "qty": 2,
+      "riskUsd": 3.14,
+      "notional": 124.94
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 2.58% of price)",
+      "trigger": 60.9,
+      "stop": 62.44,
+      "target": 57.73,
+      "riskPerShare": 1.57,
+      "qty": 2,
+      "riskUsd": 3.14,
+      "notional": 121.74
+     }
+    }
+   },
    {
     "symbol": "IONQ",
     "name": "IonQ, Inc.",
     "prevClose": 29.55,
-    "ref": 32.1,
-    "refBasis": "premarket last",
-    "gapPct": 8.63,
-    "price": 32.1,
+    "ref": 31.91,
+    "refBasis": "open",
+    "gapPct": 7.99,
+    "price": 33.4101,
     "pmRvol": null,
-    "orRvol": null,
+    "orRvol": 3.61,
     "advUsd": 763913657,
-    "orHigh": null,
-    "orLow": null,
+    "orHigh": 33.605,
+    "orLow": 31.91,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": null,
-    "provisional": true,
+    "rvol": 3.61,
+    "provisional": false,
     "shortEligible": true,
-    "triggers": null
+    "triggers": {
+     "orWidthPct": 5.17,
+     "orbSkip": "skipped: OR width 5.17% outside 0.30-2.50%",
+     "long": {
+      "skip": "skipped: too wide (stop 5.14% of price)",
+      "trigger": 33.61,
+      "stop": 31.9,
+      "target": 37.08,
+      "riskPerShare": 1.727,
+      "qty": 2,
+      "riskUsd": 3.45,
+      "notional": 67.25
+     },
+     "short": {
+      "skip": "skipped: too wide (stop 5.41% of price)",
+      "trigger": 31.9,
+      "stop": 33.61,
+      "target": 28.43,
+      "riskPerShare": 1.726,
+      "qty": 2,
+      "riskUsd": 3.45,
+      "notional": 63.77
+     }
+    }
    },
    {
     "symbol": "XPEV",
     "name": "XPeng Inc.",
     "prevClose": 9.06,
     "ref": 9.7,
-    "refBasis": "premarket last",
+    "refBasis": "open",
     "gapPct": 7.06,
-    "price": 9.7,
+    "price": 9.565,
     "pmRvol": null,
-    "orRvol": null,
+    "orRvol": 2.54,
     "advUsd": 75761749,
-    "orHigh": null,
-    "orLow": null,
+    "orHigh": 9.78,
+    "orLow": 9.595,
     "rule201PrevDay": false,
     "earningsRecent": false,
     "quoteType": "EQUITY",
-    "rvol": null,
-    "provisional": true,
+    "rvol": 2.54,
+    "provisional": false,
     "shortEligible": false,
-    "triggers": null
-   },
-   {
-    "symbol": "YOU",
-    "name": "Clear Secure, Inc.",
-    "prevClose": 58.1,
-    "ref": 61.86,
-    "refBasis": "premarket last",
-    "gapPct": 6.47,
-    "price": 61.86,
-    "pmRvol": null,
-    "orRvol": null,
-    "advUsd": 97839993,
-    "orHigh": null,
-    "orLow": null,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": null,
-    "provisional": true,
-    "shortEligible": true,
-    "triggers": null
-   },
-   {
-    "symbol": "USAR",
-    "name": "USA Rare Earth, Inc.",
-    "prevClose": 6.9,
-    "ref": 7.19,
-    "refBasis": "premarket last",
-    "gapPct": 4.2,
-    "price": 7.19,
-    "pmRvol": null,
-    "orRvol": null,
-    "advUsd": 164406486,
-    "orHigh": null,
-    "orLow": null,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": null,
-    "provisional": true,
-    "shortEligible": false,
-    "triggers": null
-   },
-   {
-    "symbol": "RGTI",
-    "name": "Rigetti Computing, Inc.",
-    "prevClose": 10.25,
-    "ref": 10.65,
-    "refBasis": "premarket last",
-    "gapPct": 3.9,
-    "price": 10.65,
-    "pmRvol": null,
-    "orRvol": null,
-    "advUsd": 190965680,
-    "orHigh": null,
-    "orLow": null,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": null,
-    "provisional": true,
-    "shortEligible": true,
-    "triggers": null
-   },
-   {
-    "symbol": "QNT",
-    "name": "Quantinuum Inc.",
-    "prevClose": 59.35,
-    "ref": 61.2,
-    "refBasis": "premarket last",
-    "gapPct": 3.12,
-    "price": 61.2,
-    "pmRvol": null,
-    "orRvol": null,
-    "advUsd": 179272966,
-    "orHigh": null,
-    "orLow": null,
-    "rule201PrevDay": false,
-    "earningsRecent": false,
-    "quoteType": "EQUITY",
-    "rvol": null,
-    "provisional": true,
-    "shortEligible": true,
-    "triggers": null
+    "triggers": {
+     "orWidthPct": 1.91,
+     "orbSkip": null,
+     "long": {
+      "skip": null,
+      "trigger": 9.79,
+      "stop": 9.59,
+      "target": 10.2,
+      "riskPerShare": 0.205,
+      "qty": 22,
+      "riskUsd": 4.51,
+      "notional": 215.49
+     },
+     "short": {
+      "skip": null,
+      "trigger": 9.59,
+      "stop": 9.79,
+      "target": 9.18,
+      "riskPerShare": 0.205,
+      "qty": 22,
+      "riskUsd": 4.51,
+      "notional": 210.87
+     }
+    }
    }
   ],
   "earlyClose": false
  },
  "latestPlan": {
   "date": "2026-12-29",
-  "markdown": "# Day-trade plan 2026-12-29 (pre-open, written 2026-12-29T09:15:54-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 738.63 vs 20-day avg 722.91: trend up (prior close above 20-day avg).\n- SPY VWAP: not formed yet (pre-open).\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (6 of 174 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| IONQ | +8.6% | n/a/pending | 29.55 | $764M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| XPEV | +7.1% | n/a/pending | 9.06 | $76M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n| YOU | +6.5% | n/a/pending | 58.1 | $98M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| USAR | +4.2% | n/a/pending | 6.9 | $164M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n| RGTI | +3.9% | n/a/pending | 10.25 | $191M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| QNT | +3.1% | n/a/pending | 59.35 | $179M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- Opening-range levels pending (run again after 9:36 AM ET). ORB: buy-stop at OR high + $0.01 / sell-stop at OR low - $0.01, stop at the other side of the 5-minute range, target 2R, stop to breakeven at +1R.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
+  "markdown": "# Day-trade plan 2026-12-29 (post-OR, written 2026-12-29T09:40:51-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 738.63 vs 20-day avg 722.91: trend up (prior close above 20-day avg).\n- SPY now 738.43 vs session VWAP 738.11: above.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (3 of 87 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| YOU | +7.4% | n/a/8.66 | 58.1 | $98M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| IONQ | +8.0% | n/a/3.61 | 29.55 | $764M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| XPEV | +7.1% | n/a/2.54 | 9.06 | $76M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | no |\n\n## Exact triggers\n\n- **YOU** OR 60.91-62.43 (2.46% wide). ORB long: skipped: too wide (stop 2.52% of price). ORB short: skipped: too wide (stop 2.58% of price).\n- **IONQ** OR 31.91-33.605 (5.17% wide): ORB skipped: OR width 5.17% outside 0.30-2.50%. VWAP setup only.\n- **XPEV** OR 9.595-9.78 (1.91% wide). ORB long: buy-stop 9.79, stop 9.59, target 10.2, ~22 sh, risk $4.51. ORB short: not eligible.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
   "date": "2026-12-28",

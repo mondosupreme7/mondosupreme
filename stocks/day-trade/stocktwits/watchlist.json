@@ -17,7 +17,6 @@
     "MSFT",
     "MSTR",
     "NVDA",
-    "QNT",
     "QQQ",
     "RGTI",
     "SPY",
@@ -56,13 +55,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 5
+      "count": 3
     },
     {
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-29.json",
       "found": true,
-      "count": 0
+      "count": 1
     },
     {
       "name": "cli",
