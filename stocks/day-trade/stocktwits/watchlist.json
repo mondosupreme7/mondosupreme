@@ -1,36 +1,28 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "tickers": [
     "AAPL",
     "AGLT",
     "ALM",
     "AMZN",
     "AVGO",
-    "BIDU",
-    "BMNR",
     "BRK.B",
-    "CCL",
-    "COCO",
     "COIN",
     "GOOGL",
     "IONQ",
-    "IREN",
     "IWM",
     "JPM",
     "META",
     "MP",
     "MSFT",
     "MSTR",
-    "MU",
     "NVDA",
     "QQQ",
-    "SKHY",
-    "SMCI",
+    "RGTI",
     "SPY",
     "TSLA",
     "USAR",
     "UUUU",
-    "WULF",
     "XLB",
     "XLC",
     "XLE",
@@ -41,7 +33,9 @@
     "XLRE",
     "XLU",
     "XLV",
-    "XLY"
+    "XLY",
+    "XPEV",
+    "YOU"
   ],
   "sources": [
     {
@@ -61,13 +55,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 3
+      "count": 4
     },
     {
       "name": "archive",
-      "path": "paper-trading/watchlists/2026-12-28.json",
+      "path": "paper-trading/watchlists/2026-12-29.json",
       "found": true,
-      "count": 7
+      "count": 0
     },
     {
       "name": "cli",
