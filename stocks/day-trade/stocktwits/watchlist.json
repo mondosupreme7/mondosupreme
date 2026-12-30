@@ -1,13 +1,16 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "tickers": [
     "AAPL",
     "AGLT",
+    "AKAM",
     "ALM",
     "AMZN",
     "AVGO",
+    "BB",
     "BRK.B",
     "COIN",
+    "CRWD",
     "GOOGL",
     "IONQ",
     "IWM",
@@ -17,8 +20,10 @@
     "MSFT",
     "MSTR",
     "NVDA",
+    "OKTA",
     "QQQ",
-    "RGTI",
+    "RBRK",
+    "S",
     "SPY",
     "TSLA",
     "USAR",
@@ -34,8 +39,7 @@
     "XLU",
     "XLV",
     "XLY",
-    "XPEV",
-    "YOU"
+    "ZS"
   ],
   "sources": [
     {
@@ -55,13 +59,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 3
+      "count": 8
     },
     {
       "name": "archive",
-      "path": "paper-trading/watchlists/2026-12-29.json",
+      "path": "paper-trading/watchlists/2026-12-30.json",
       "found": true,
-      "count": 1
+      "count": 0
     },
     {
       "name": "cli",
