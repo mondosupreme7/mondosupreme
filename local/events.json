@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:46:28Z",
+ "updated": "2026-12-30T11:55:47Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -17,19 +17,19 @@
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "City of Cocoa Beach",
    "url": "https://www.cityofcocoabeach.com/common/modules/iCalendar/iCalendar.aspx?catID=32&feed=calendar",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "name": "City of Titusville",
@@ -53,7 +53,7 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 18
+   "count": 21
   },
   {
    "name": "Brevard Parks and Recreation",
@@ -71,72 +71,16 @@
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 27
+   "count": 29
   },
   {
    "name": "Launch Library 2",
    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?location__ids=12,27&limit=20",
    "ok": true,
-   "count": 0
+   "count": 1
   }
  ],
  "events": [
-  {
-   "id": "f9c8093486281810",
-   "title": "Evening Open Gym at Walter Butler Community Center",
-   "start": "2026-12-28T23:00:00Z",
-   "end": "2026-12-29T01:00:00Z",
-   "town": "Port St. John",
-   "venue": "Walter Butler Community Center",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Open Gym is available to the public at no cost. Free",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "45fb60dc6c0e094c",
-   "title": "Winter Camp at PSJCC",
-   "start": "2026-12-29T12:00:00Z",
-   "end": "2026-12-29T23:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Community Center",
-   "category": "Arts",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Children are divided into groups based on age. Each group participates in a rotation of activities involving arts & crafts, sports, and exercise.",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "75b8fa96140a4a10",
-   "title": "Seniors At Lunch",
-   "start": "2026-12-29T15:00:00Z",
-   "end": "2026-12-29T18:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Community Center",
-   "category": "Food & Markets",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "f5fa0dd05477eb79",
-   "title": "Sensory Playtime",
-   "start": "2026-12-29T15:30:00Z",
-   "end": "2026-12-29T16:30:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Public Library",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "description": "A sensory-friendly play event for ages 3+, featuring hands-on activity bins with kinetic sand, rice, beans, and more. Adult supervision required.",
-   "source": "Port St. John Library",
-   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "kind": "event"
-  },
   {
    "id": "36e995194391e0fb",
    "title": "Odyssey of the Seas in port",
@@ -150,20 +94,6 @@
    "source": "Canaveral Port Authority",
    "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
    "kind": "cruise"
-  },
-  {
-   "id": "0c6b0df3a5d2d425",
-   "title": "Tabletop Game Night",
-   "start": "2026-12-29T22:00:00Z",
-   "end": "2026-12-29T23:00:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Public Library",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "description": "Join us for Tabletop Game Night every Wednesday from 5:00\u20137:00 PM! The library provides a variety of board games and card games for all ages. Simply visit the Youth Services Desk to borrow a game, then settle in and play at the library. Bring your family, invite your friends, or meet new people while enjoying an evening of fun, friendly games. No registration required; just drop in and play!",
-   "source": "Port St. John Library",
-   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
-   "kind": "event"
   },
   {
    "id": "37758e5f112b63b0",
@@ -191,20 +121,6 @@
    "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Fee: $2.00 20 Visit Pass: $23.40",
    "source": "Brevard Parks and Recreation",
    "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "fa960f6b5ec62068",
-   "title": "Board of Commissioners of the Housing Authority of the City of Titusville",
-   "start": "2026-12-29T23:30:00Z",
-   "end": "2026-12-30T04:59:00Z",
-   "town": "Titusville",
-   "venue": "<p>Titusville Housing Authority - 524 South Hopkins Ave., Titusville, FL 32796</p> - Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2546",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2546",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
    "kind": "event"
   },
   {
@@ -1312,6 +1228,160 @@
    "source": "Brevard Parks and Recreation",
    "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "kind": "event"
+  },
+  {
+   "id": "415c30908c3e9a1d",
+   "title": "Disney Wish in port",
+   "start": "2027-01-08T11:00:00Z",
+   "end": "2027-01-08T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "57f1080c35a40db3",
+   "title": "Utopia of the Seas in port",
+   "start": "2027-01-08T11:30:00Z",
+   "end": "2027-01-08T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "a69eddc356d1d657",
+   "title": "Read Your Way to K: Little Movers and Groovers",
+   "start": "2027-01-08T14:30:00Z",
+   "end": "2027-01-08T15:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Get ready to move and groove Thursdays and Fridays from 9:30 AM to 10:00 AM! This fun and energetic event is designed for toddlers ages 5 and younger. Little ones will enjoy dancing, stretching, and playing with props like scarves, parachutes, rhythm sticks, egg shakers, and more. With fun stretches, songs, and rhymes, your toddler will have a blast while developing motor skills and having fun!",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "04a773365f7c1c7c",
+   "title": "Read Your Way to K: Playdate",
+   "start": "2027-01-08T15:00:00Z",
+   "end": "2027-01-08T15:30:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Join us in the Children's Department for a fun-filled playdate designed especially for children ages 5 and under! As part of our Read Your Way to K series, this drop-in event features toys, tents, tunnels, blocks, and coloring activities for babies and toddlers. It\u2019s a great opportunity for little ones to socialize, play, and explore the library. Families are welcome to check out books to continue",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "3e9ca300880968f0",
+   "title": "Seniors At Lunch",
+   "start": "2027-01-08T15:00:00Z",
+   "end": "2027-01-08T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "d786ab60861f7f7b",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2027-01-08T15:00:00Z",
+   "end": "2027-01-08T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "b7aed254ecbdce9e",
+   "title": "Read Your Way to K: Toddlers",
+   "start": "2027-01-08T15:30:00Z",
+   "end": "2027-01-08T16:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Parents and children are encouraged to participate together for a fun, enriching family experience! Enjoy silly songs, rhythm sticks, circle-time rhymes, stories read by a librarian, and a simple craft. Toddler Story Time is held at the Port St. John Public Library every Thursday and Friday from 10:30\u201311:00 AM for ages 3\u20135. Adult supervision is required at all times.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "6ceab0028168a38e",
+   "title": "Yarn Group of the Port Saint John Library",
+   "start": "2027-01-08T18:00:00Z",
+   "end": "2027-01-08T20:30:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Yarn Group of PSJ Library: The yarn group is a group of adults that enjoy knitting and crocheting. They are happy to help you learn. All levels are welcome. They donate projects and meet every Friday at the Port St. John Public Library from 1 PM to 3:30 PM",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "881f7619916355b2",
+   "title": "Community Cares Aftercare",
+   "start": "2027-01-08T19:30:00Z",
+   "end": "2027-01-08T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The county van picks up children from Challenger 7 Elementary School and Atlantis Elementary School, the children have fun playing games inside the center and on the outside basketball court and playground.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "5f34b2a4f9a98a02",
+   "title": "Movie in the Park: Lilo & Stitch",
+   "start": "2027-01-08T23:30:00Z",
+   "end": "2027-01-09T01:30:00Z",
+   "town": "Cocoa Beach",
+   "venue": "City Hall > Centennial Square - 2 S Orlando Ave Cocoa Beach FL 32931",
+   "category": "Arts",
+   "url": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9805",
+   "description": "https://www.cityofcocoabeach.com/calendar.aspx?EID=9805",
+   "source": "City of Cocoa Beach",
+   "sourceUrl": "https://www.cityofcocoabeach.com/calendar.aspx",
+   "kind": "event"
+  },
+  {
+   "id": "5d892c47164664e9",
+   "title": "Atlas V N22 | Starliner-1",
+   "start": "2027-01-19T19:35:00Z",
+   "end": "2027-01-19T20:35:00Z",
+   "town": "Port Canaveral",
+   "venue": "Space Launch Complex 41",
+   "category": "Launches",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/07e945c1-2ec6-4d29-a500-1afbe920440f/",
+   "description": "Go for Launch \u00b7 United Launch Alliance \u00b7 Atlas V N22 \u00b7 Space Launch Complex 41",
+   "source": "Launch Library 2",
+   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+   "kind": "launch"
   }
  ]
 }
