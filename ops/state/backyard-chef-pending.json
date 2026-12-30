@@ -2,9 +2,15 @@
   "schemaVersion": 1,
   "channelId": "UCnnpsKRy_EpMU7s-GRHOdYg",
   "channelUrl": "https://www.youtube.com/@BackyardChef",
-  "latestId": "ceFsM1Kho70",
-  "pendingCount": 2,
+  "latestId": "c9T345L53ko",
+  "pendingCount": 3,
   "pending": [
+    {
+      "id": "c9T345L53ko",
+      "title": "Two Tins Make These Scotch Eggs",
+      "publishedAt": "2026-12-30T16:45:17+00:00",
+      "url": "https://www.youtube.com/watch?v=c9T345L53ko"
+    },
     {
       "id": "ceFsM1Kho70",
       "title": "Sweet and Sour Pork – No Batter Needed",
