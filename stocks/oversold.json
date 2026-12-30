@@ -147344,10 +147344,10 @@
     }
   ],
   "stale": true,
-  "staleReason": "TONT barDate 2026-12-28 is older than expected session 2026-12-29",
-  "staleAt": "2026-12-30T02:10:00Z",
+  "staleReason": "FIVE barDate 2026-12-28 is older than expected session 2026-12-29",
+  "staleAt": "2026-12-30T02:53:35Z",
   "staleFill": {
-    "missed": 4835,
+    "missed": 4174,
     "sampleCap": 20,
     "sipBatch": {
       "2026-12-29": {
