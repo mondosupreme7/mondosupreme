@@ -2,13 +2,14 @@
   "date": "2026-12-30",
   "tickers": [
     "AAPL",
+    "ABT",
     "AGLT",
     "AKAM",
     "ALM",
     "AMZN",
     "AVGO",
+    "AVPT",
     "BB",
-    "BMNR",
     "BRK.B",
     "COIN",
     "CRWD",
@@ -60,13 +61,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 8
+      "count": 6
     },
     {
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-30.json",
       "found": true,
-      "count": 1
+      "count": 4
     },
     {
       "name": "cli",
