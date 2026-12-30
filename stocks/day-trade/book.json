@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T09:41:16-05:00",
+ "generatedAt": "2026-12-30T09:51:21-05:00",
  "stale": false,
  "staleReason": "",
  "disclaimer": "Paper only. Simulated trades from 1-minute bars. Informational only, not financial advice. No edge found in the v1.1 baseline backtest; no claim these setups make money.",
@@ -28,8 +28,8 @@
   "buyingPower": 926.56,
   "versusStartUsd": -73.44,
   "versusStartPct": -7.34,
-  "asOf": "2026-12-30T09:41:16-05:00",
-  "asOfEt": "2026-12-30 9:41 AM ET"
+  "asOf": "2026-12-30T09:51:21-05:00",
+  "asOfEt": "2026-12-30 9:51 AM ET"
  },
  "today": {
   "date": "2026-12-30",
@@ -39,7 +39,7 @@
   "realizedPnl": 0.0,
   "halted": false,
   "haltReason": null,
-  "lastProcessedBarEt": "2026-12-30 9:40 AM ET",
+  "lastProcessedBarEt": "2026-12-30 9:50 AM ET",
   "blocked": [
    {
     "key": "AVPT:ORB:skipped: OR width 3.15% outside 0.30-2.50%",
@@ -742,18 +742,18 @@
  },
  "watchlist": {
   "date": "2026-12-30",
-  "generatedAt": "2026-12-30T09:40:42-05:00",
+  "generatedAt": "2026-12-30T09:50:42-05:00",
   "phase": "post-OR",
   "spy": {
    "prevClose": 736.21,
    "sma20": 723.11,
    "priorTrendUp": true,
-   "last": 736.35,
-   "vwap": 736.48,
-   "aboveVwap": false
+   "last": 736.62,
+   "vwap": 736.55,
+   "aboveVwap": true
   },
-  "scanned": 93,
-  "analyzed": 92,
+  "scanned": 109,
+  "analyzed": 108,
   "names": [
    {
     "symbol": "AVPT",
@@ -762,7 +762,7 @@
     "ref": 20.0,
     "refBasis": "open",
     "gapPct": 3.09,
-    "price": 20.5,
+    "price": 20.74,
     "pmRvol": null,
     "orRvol": 10.98,
     "advUsd": 55735055,
@@ -806,7 +806,7 @@
     "ref": 13.68,
     "refBasis": "open",
     "gapPct": 5.6,
-    "price": 14.075,
+    "price": 14.2575,
     "pmRvol": null,
     "orRvol": 2.67,
     "advUsd": 189993094,
@@ -850,7 +850,7 @@
     "ref": 157.615,
     "refBasis": "open",
     "gapPct": 5.49,
-    "price": 161.555,
+    "price": 162.22,
     "pmRvol": null,
     "orRvol": 2.72,
     "advUsd": 535938899,
@@ -894,7 +894,7 @@
     "ref": 37.67,
     "refBasis": "open",
     "gapPct": 3.02,
-    "price": 39.27,
+    "price": 39.7897,
     "pmRvol": null,
     "orRvol": 4.32,
     "advUsd": 441172631,
@@ -938,7 +938,7 @@
     "ref": 110.58,
     "refBasis": "open",
     "gapPct": 3.33,
-    "price": 113.18,
+    "price": 111.96,
     "pmRvol": null,
     "orRvol": 2.38,
     "advUsd": 887239571,
@@ -982,7 +982,7 @@
     "ref": 125.94,
     "refBasis": "open",
     "gapPct": 3.23,
-    "price": 127.87,
+    "price": 129.205,
     "pmRvol": null,
     "orRvol": 2.09,
     "advUsd": 723114374,
@@ -1024,7 +1024,7 @@
  },
  "latestPlan": {
   "date": "2026-12-30",
-  "markdown": "# Day-trade plan 2026-12-30 (post-OR, written 2026-12-30T09:40:42-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 736.21 vs 20-day avg 723.11: trend up (prior close above 20-day avg).\n- SPY now 736.35 vs session VWAP 736.48: below.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (6 of 92 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| AVPT | +3.1% | n/a/10.98 | 19.4 | $56M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| BB | +5.6% | n/a/2.67 | 12.955 | $190M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| RBRK | +5.5% | n/a/2.72 | 149.41 | $536M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| S | +3.0% | n/a/4.32 | 36.565 | $441M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| ABT | +3.3% | n/a/2.38 | 107.02 | $887M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| AKAM | +3.2% | n/a/2.09 | 122.0 | $723M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **AVPT** OR 20.0-20.64 (3.15% wide): ORB skipped: OR width 3.15% outside 0.30-2.50%. VWAP setup only.\n- **BB** OR 13.57-13.89 (2.33% wide). ORB long: buy-stop 13.9, stop 13.56, target 14.6, ~13 sh, risk $4.51. ORB short: skipped: too wide (stop 2.56% of price).\n- **RBRK** OR 156.25-157.64 (0.89% wide). ORB long: buy-stop 157.65, stop 156.24, target 160.71, ~3 sh, risk $4.47. ORB short: sell-stop 156.24, stop 157.65, target 153.19, ~3 sh, risk $4.46.\n- **S** OR 37.67-38.92 (3.26% wide): ORB skipped: OR width 3.26% outside 0.30-2.50%. VWAP setup only.\n- **ABT** OR 110.48-113.13 (2.37% wide). ORB long: buy-stop 113.14, stop 110.47, target 118.65, ~1 sh, risk $2.73. ORB short: sell-stop 110.47, stop 113.14, target 104.96, ~1 sh, risk $2.73.\n- **AKAM** OR 125.94-127.79 (1.46% wide). ORB long: buy-stop 127.8, stop 125.93, target 131.73, ~2 sh, risk $3.87. ORB short: sell-stop 125.93, stop 127.8, target 122.0, ~2 sh, risk $3.87.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
+  "markdown": "# Day-trade plan 2026-12-30 (post-OR, written 2026-12-30T09:50:42-05:00 ET)\n\nPaper only. Informational only, not financial advice. Rules: `../rules.md`.\n\n## Bias\n\n- SPY prior close 736.21 vs 20-day avg 723.11: trend up (prior close above 20-day avg).\n- SPY now 736.62 vs session VWAP 736.55: above.\n- Longs: allowed only while SPY is above VWAP at the trigger. Shorts: allowed only while SPY is below VWAP, name is $10+, no Rule 201 restriction, and price is below its own VWAP (failed rally).\n- Equity $926.56; risk per trade $4.63 (0.5%); max 3 trades, max 2 open; daily stop -$37.06.\n- Session: new entries 9:35 AM to 3:30 PM ET (ORB only until 11:00 AM; VWAP setup from 10:30 AM); everything flat by 3:55 PM ET.\n\n## Names (6 of 108 analyzed; gap >= 3%, RVOL >= 2x (pre-open names are provisional until the first 5-min bar confirms RVOL), price >= $5, ADV >= $50M, no leveraged/inverse ETFs)\n\n| Symbol | Gap | RVOL (pre/OR) | Prev close | ADV $ | Catalyst | Short OK |\n|---|---:|---:|---:|---:|---|---|\n| AVPT | +3.1% | n/a/10.98 | 19.4 | $56M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| BB | +5.6% | n/a/2.67 | 12.955 | $190M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| RBRK | +5.5% | n/a/2.72 | 149.41 | $536M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| S | +3.0% | n/a/4.32 | 36.565 | $441M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| ABT | +3.3% | n/a/2.38 | 107.02 | $887M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n| AKAM | +3.2% | n/a/2.09 | 122.0 | $723M | news proxy (gap >= 3% + RVOL >= 2x); headlines not checked | yes |\n\n## Exact triggers\n\n- **AVPT** OR 20.0-20.64 (3.15% wide): ORB skipped: OR width 3.15% outside 0.30-2.50%. VWAP setup only.\n- **BB** OR 13.57-13.89 (2.33% wide). ORB long: buy-stop 13.9, stop 13.56, target 14.6, ~13 sh, risk $4.51. ORB short: skipped: too wide (stop 2.56% of price).\n- **RBRK** OR 156.25-157.64 (0.89% wide). ORB long: buy-stop 157.65, stop 156.24, target 160.71, ~3 sh, risk $4.47. ORB short: sell-stop 156.24, stop 157.65, target 153.19, ~3 sh, risk $4.46.\n- **S** OR 37.67-38.92 (3.26% wide): ORB skipped: OR width 3.26% outside 0.30-2.50%. VWAP setup only.\n- **ABT** OR 110.48-113.13 (2.37% wide). ORB long: buy-stop 113.14, stop 110.47, target 118.65, ~1 sh, risk $2.73. ORB short: sell-stop 110.47, stop 113.14, target 104.96, ~1 sh, risk $2.73.\n- **AKAM** OR 125.94-127.79 (1.46% wide). ORB long: buy-stop 127.8, stop 125.93, target 131.73, ~2 sh, risk $3.87. ORB short: sell-stop 125.93, stop 127.8, target 122.0, ~2 sh, risk $3.87.\n- VWAP setup (after 10:30 AM, same names): long reclaim needs 3+ consecutive 5-minute closes at or below VWAP (a close exactly at VWAP is not a reclaim), then a 5-minute close strictly above it; buy-stop at that bar's high + $0.01, stop under the low of it and the bar before. Short rejection needs 3+ consecutive 5-minute closes strictly below VWAP, then a bar that tags VWAP and closes strictly below it; sell-stop at its low - $0.01, stop above its high. Target 2R, breakeven at +1R. One position per ticker per day; ORB has priority over VWAP; never long and short the same name the same day.\n\n## Stand aside if\n\n- No name meets all filters, or the only triggers fall in a blackout (9:58-10:02 AM, 8:28-8:32 AM, any listed Fed-time window).\n- Daily loss reaches -4% of start-of-day equity, or 3 trades are done, or 2 positions are open.\n- Longs while SPY is below VWAP or the prior-day trend is down; shorts while SPY is above VWAP, a name is under $10, down 10%+ on the day (Rule 201), or above its own VWAP.\n- Size rounds to 0 shares, the stop is wider than 2.5% of price ('skipped: too wide'), the opening range is wider than 2.5% or narrower than 0.3% of price (no ORB), the name was already traded today, or the trigger comes after the last-entry time.\n- Data looks broken (missing bars, stale quotes).\n"
  },
  "latestReview": {
   "date": "2026-12-29",
