@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-29T19:56:22Z",
+ "fetchedAt": "2026-12-30T19:29:38Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -15,6 +15,48 @@
  "count": 120,
  "videos": [
   {
+   "videoId": "nVJtzGkAyM4",
+   "title": "Cheap Paper Towels Cost You More",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-30",
+   "thumbnail": "https://i.ytimg.com/vi/nVJtzGkAyM4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=nVJtzGkAyM4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Is the cheapest roll really the best deal? Here's why spending a little more on paper towels can mean they last longer and cost less in the long run. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techni"
+  },
+  {
+   "videoId": "bHiIXHzditA",
+   "title": "Chef John’s 12 Best Recipes of 2026 | Food Wishes",
+   "channel": "Food Wishes",
+   "handle": "foodwishes",
+   "published": "2026-12-30",
+   "thumbnail": "https://i.ytimg.com/vi/bHiIXHzditA/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=bHiIXHzditA",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Chef John revisits the 12 best recipes from Food Wishes in 2026! With everything from simple and delicious one-egg breakfasts and creative classics like No Water Chicken Soup, Apple Cider Cinnamon Rolls and French Onion Soup Stuffing, it’s no wonder these recipes made this year’s hall of fame. Whether you’re looking for quick and easy tricks for delicious home cooking, new twists on comforting classics, or just wondering what to cook for dinner tonight, Chef John’s 2026 highlights deserve a permanent spot in your rotation. 0:00 Intro 0:14 No Water Chicken Soup 7:47 Make-Ahead Potatoes Romanoff"
+  },
+  {
+   "videoId": "Oi9mOMQTi5M",
+   "title": "Heavy Duty vs. Regular Aluminum Foil: What's the Difference? | America's Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-30",
+   "thumbnail": "https://i.ytimg.com/vi/Oi9mOMQTi5M/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=Oi9mOMQTi5M",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Aluminum foil is a kitchen staple, but does brand or thickness actually make a difference? Adam Ried joins Julia Collin Davison to test nine different aluminum foils to see why box design and metal serrated cutters matter more than brand, how heavy-duty foil compares to standard foil, and why doubling up standard foil saves money while outperforming heavy-duty sheets. The Best Aluminum Foil:  Discover more recipes through the America’s Test Kitchen App:  Get exclusive access to every recipe, review, and more via our homepage:  Buy The Complete America's Test Kitchen TV Show Cookbook 2001–2026 "
+  },
+  {
    "videoId": "yVX7Ygb2seQ",
    "title": "3 Reasons Your Slow Cooker Meals Taste Bland",
    "channel": "America's Test Kitchen",
@@ -27,6 +69,20 @@
     "Watch the full method in the video."
    ],
    "blurb": "We love the ease and convenience of the slow cooker, but there are a few things you can do to really bring out the flavor in your dishes. Here are three tips for making your slow cooker meals richer and more flavorful. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigat"
+  },
+  {
+   "videoId": "eAKD69mCqoU",
+   "title": "Easy Orange Cake Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-29",
+   "thumbnail": "https://i.ytimg.com/vi/eAKD69mCqoU/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=eAKD69mCqoU",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Made without a mixer, this Orange Cake comes together quickly and easily! Moist and soft, this cake will melt in your mouth. It is filled with so much orange flavor thanks to the orange zest and fresh orange juice. Enjoy this cake for breakfast, dessert, or as a mid-day snack! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
   },
   {
    "videoId": "u9-K1qkA2fc",
@@ -1785,66 +1841,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Hannah Crowley shares a few Black Friday deals you can skip, and recommends what to buy instead. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspire home cooks. S"
-  },
-  {
-   "videoId": "cB95pA5heQc",
-   "title": "Gifts Under $50 Home Cooks ACTUALLY Want",
-   "channel": "Brian Lagerstrom",
-   "handle": "brianlagerstrom",
-   "published": "2026-11-22",
-   "thumbnail": "https://i.ytimg.com/vi/cB95pA5heQc/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=cB95pA5heQc",
-   "ingredients": [
-    "Stocking Stuffers*",
-    "Gifts For Wrapping:*",
-    "A Little More Than $50:*"
-   ],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "My list of the kitchen gifts under $50 home cooks will be thrilled to give or receive. Check out Warby Parker and find your prescription or non prescription frames at  Free shipping and free 30-day returns. ▶️WATCH NEXT: MORE GIFT IDEAS (10 Cheap Restaurant Tools Home Cooks Are Missing):  CREME BRULEE:  VANILLA ICE CREAM:  POTATO GNOCCHI:  ETHAN CHLEBOWSKI'S VANILLA DEEP DIVE:  🎁*THE LIST*: *Stocking Stuffers* GNOCCHI BOARD  MICROPLANE  SAFFRON  SILICON SPATULA  MINI SPATULA:  TWEEZER TONGS  VANILLA BEANS  *Gifts For Wrapping:* APRON -  PEPPER MILL  DETROIT PIZZA PAN:  EAST COAST BAR PIZZA PAN"
-  },
-  {
-   "videoId": "QvzEUPNyt_c",
-   "title": "Recipe: Miso Mashed Sweet Potatoes",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-22",
-   "thumbnail": "https://i.ytimg.com/vi/QvzEUPNyt_c/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=QvzEUPNyt_c",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including these Miso Mashed Sweet Potatoes!"
-  },
-  {
-   "videoId": "FBOb6qA4wJI",
-   "title": "Add These Enzymes for the Moistest Turkey Yet!",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-22",
-   "thumbnail": "https://i.ytimg.com/vi/FBOb6qA4wJI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=FBOb6qA4wJI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "We're doing a \"Warm & Koji\" theme for Thanksgiving this year! Sign up for my free Patreon to unlock all the recipes, including this Koji-Brined Spatchcocked Turkey!"
-  },
-  {
-   "videoId": "wSQkANlAq1M",
-   "title": "Pumpkin Pie Blondies",
-   "channel": "Preppy Kitchen",
-   "handle": "preppykitchen",
-   "published": "2026-11-21",
-   "thumbnail": "https://i.ytimg.com/vi/wSQkANlAq1M/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=wSQkANlAq1M",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": ""
   }
  ]
 }
