@@ -8,6 +8,7 @@
     "AMZN",
     "AVGO",
     "BB",
+    "BMNR",
     "BRK.B",
     "COIN",
     "CRWD",
@@ -65,7 +66,7 @@
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-30.json",
       "found": true,
-      "count": 0
+      "count": 1
     },
     {
       "name": "cli",
