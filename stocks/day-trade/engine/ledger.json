@@ -28,8 +28,8 @@
     "buyingPower": 926.56,
     "versusStartUsd": -73.44,
     "versusStartPct": -7.34,
-    "asOf": "2026-12-30T15:00:44-05:00",
-    "asOfEt": "2026-12-30 3:00 PM ET"
+    "asOf": "2026-12-30T15:30:45-05:00",
+    "asOfEt": "2026-12-30 3:30 PM ET"
   },
   "day": {
     "date": "2026-12-30",
@@ -40,8 +40,8 @@
     "losses": 0,
     "halted": false,
     "haltReason": null,
-    "lastProcessedTs": 1798660740,
-    "lastProcessedBarEt": "2026-12-30 2:59 PM ET",
+    "lastProcessedTs": 1798662540,
+    "lastProcessedBarEt": "2026-12-30 3:29 PM ET",
     "tradedSymbols": [],
     "maxConcurrent": 0,
     "blocked": [
@@ -106,6 +106,13 @@
         "at": "2026-12-30T14:50:00-05:00",
         "symbol": "BB",
         "setup": "VWAP rejection",
+        "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
+      },
+      {
+        "key": "RBRK:VWAP reclaim:entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester.",
+        "at": "2026-12-30T15:27:00-05:00",
+        "symbol": "RBRK",
+        "setup": "VWAP reclaim",
         "reason": "entries paused since 2026-12-11: No edge found: the v1.1 baseline was +0.039R (95% CI -0.062 to +0.142), negative at 0.10% per-side costs, and every pre-registered variant failed. Entries resume only after a variant passes the pre-registered bar and holds on fresh forward paper data, confirmed by the independent strategy tester."
       }
     ]
