@@ -43,6 +43,9 @@
   var stayBoxes = [];
   var persistenceGate = Promise.resolve();
   var idbBlocked = false;
+  var persistenceFailed = false;
+  var persistenceLogged = false;
+  var persistenceFallbackDone = false;
   var STAY_KEY = 'mondosupreme.auth.stay.v1';
   var HANDLE_KEY = 'mondosupreme.auth.handle.v1';
   var HINT_KEY = 'mondosupreme.auth.hint.v1';
@@ -335,7 +338,7 @@
       var timer = setTimeout(done, 1500);
       try {
         var openReq = realOpen('firebaseLocalStorageDb');
-        openReq.addEventListener('error', function () { clearTimeout(timer); done(); });
+        openReq.addEventListener('error', function () { clearTimeout(timer); persistenceFailed = true; done(); });
         openReq.addEventListener('success', function () {
           var db = openReq.result;
           try {
@@ -370,6 +373,7 @@
         });
       } catch (e) {
         clearTimeout(timer);
+        persistenceFailed = true;
         done();
       }
     });
@@ -380,8 +384,14 @@
       indexedDB.deleteDatabase('firebaseLocalStorageDb');
     } catch (e) {}
   }
+  function indexedDbAvailable() {
+    try { return typeof indexedDB !== 'undefined' && !!indexedDB && !!indexedDB.open; }
+    catch (e) { return false; }
+  }
   function blockFirebaseIndexedDb() {
-    if (idbBlocked || typeof indexedDB === 'undefined' || !indexedDB.open || !storageWorks()) return;
+    if (idbBlocked) return;
+    if (!indexedDbAvailable()) { persistenceFailed = true; return; }
+    if (!storageWorks()) return;
     var realOpen = indexedDB.open.bind(indexedDB);
     idbBlocked = true;
     persistenceGate = copyAuthToLocalStorage(realOpen).then(function () {
@@ -426,6 +436,68 @@
     if (delegate && typeof delegate.setPersistence === 'function') return delegate.setPersistence(BrowserLocalPersistence);
     return Promise.resolve();
   }
+  function sessionWorks() {
+    try {
+      sessionStorage.setItem('__mondo_ps', '1');
+      sessionStorage.removeItem('__mondo_ps');
+      return true;
+    } catch (e) { return false; }
+  }
+  function persistenceType(auth) {
+    try { return auth._delegate.persistenceManager.persistence.type; } catch (e) { return ''; }
+  }
+  function logPersistenceFailure() {
+    if (persistenceLogged) return;
+    persistenceLogged = true;
+    var mode = storageWorks() ? 'local storage' : (sessionWorks() ? 'session storage' : 'memory');
+    console.warn('IndexedDB persistence is unavailable. Authentication will use ' + mode + '.');
+  }
+  function fallbackPersistence(auth, modes) {
+    // Keep each failure from preventing sign-in.
+    var session = Promise.resolve().then(function () {
+      if (!sessionWorks()) throw new Error('Session storage is unavailable');
+      return auth.setPersistence(modes.SESSION);
+    });
+    return session.catch(function () {
+      return Promise.resolve().then(function () { return auth.setPersistence(modes.NONE); });
+    }).catch(function () { /* Firebase keeps in-memory auth if no storage works. */ });
+  }
+  function notePersistenceFailure() {
+    persistenceFailed = true;
+    logPersistenceFailure();
+    if (persistenceFallbackDone) return;
+    try {
+      if (!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.auth) return;
+      var auth = firebase.auth();
+      var modes = firebase.auth.Auth && firebase.auth.Auth.Persistence;
+      persistenceFallbackDone = true;
+      setTimeout(function () {
+        try {
+          if (!modes) return;
+          // The site deliberately stores staying sign-ins in localStorage.
+          // Preserve that storage so returning members remain signed in.
+          if (stayOn() && storageWorks() && !persistenceIsIndexedDb(auth) && persistenceType(auth) === 'LOCAL') return;
+          if (stayOn() && storageWorks() && persistenceIsIndexedDb(auth)) {
+            forceBrowserLocal(auth).then(function () {
+              if (persistenceIsIndexedDb(auth)) return fallbackPersistence(auth, modes);
+            }).catch(function () { return fallbackPersistence(auth, modes); });
+            return;
+          }
+          if (persistenceType(auth) === 'SESSION' || persistenceType(auth) === 'NONE') {
+            if (persistenceType(auth) === 'SESSION' && sessionWorks()) return;
+            if (persistenceType(auth) === 'NONE' && !sessionWorks()) return;
+          }
+          fallbackPersistence(auth, modes);
+        } catch (e) { /* leave Firebase's current persistence unchanged */ }
+      }, 0);
+    } catch (e) {}
+  }
+  window.addEventListener('unhandledrejection', function (event) {
+    var reason = event.reason;
+    if (!reason || reason.message !== 'IndexedDB persistence is unavailable') return;
+    event.preventDefault();
+    notePersistenceFailure();
+  });
   function applyPersistence(stay) {
     if (stay && storageWorks()) blockFirebaseIndexedDb();
     return persistenceGate.then(function () {
@@ -433,14 +505,28 @@
       var auth = firebase.auth();
       var modes = firebase.auth.Auth && firebase.auth.Auth.Persistence;
       if (!modes) return Promise.resolve();
-      if (!stay) return auth.setPersistence(modes.SESSION);
+      var fallback = function () {
+        notePersistenceFailure();
+        return fallbackPersistence(auth, modes);
+      };
+      if (!stay) {
+        return Promise.resolve().then(function () {
+          if (!sessionWorks()) throw new Error('Session storage is unavailable');
+          return auth.setPersistence(modes.SESSION);
+        }).catch(fallback);
+      }
+      if (!storageWorks()) return fallback();
       // browserLocalPersistence (localStorage). IndexedDB is evicted on Firefox for iOS / WebKit.
-      return auth.setPersistence(modes.LOCAL).then(function () {
+      return Promise.resolve().then(function () { return auth.setPersistence(modes.LOCAL); }).then(function () {
         if (!persistenceIsIndexedDb(auth) && !webkitMayEvictIndexedDb()) return;
         return forceBrowserLocal(auth).catch(function (err) {
           if (persistenceIsIndexedDb(auth)) throw err;
         });
-      }).catch(function () { return forceBrowserLocal(auth); });
+      }).catch(function () {
+        return Promise.resolve().then(function () { return forceBrowserLocal(auth); });
+      }).then(function () {
+        if (persistenceIsIndexedDb(auth) && persistenceFailed) return fallback();
+      }).catch(fallback);
     });
   }
   function syncSnapshot() {
@@ -968,9 +1054,85 @@
     profileDialog.showProfile();
     if (typeof profileDialog.showModal === 'function' && !profileDialog.open) profileDialog.showModal();
   }
-  function clearLoadFailure() {
+  var retryFocus = false;
+  var failureObserver = null;
+
+  function visibleControl(el) {
+    if (!el || !el.isConnected || el.disabled) return false;
+    if (!el.getClientRects().length) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.visibility !== 'hidden' && cs.display !== 'none';
+  }
+  function focusAfterLoad() {
+    var dialogs = document.querySelectorAll('dialog[open]');
+    var openDialog = dialogs.length ? dialogs[dialogs.length - 1] : null;
+    if (openDialog) {
+      var inDialog = openDialog.querySelector('h1, h2, input:not([type="hidden"]), button');
+      if (visibleControl(inDialog)) {
+        focusTarget(inDialog);
+        return;
+      }
+    }
+    var ids = ['shellOwnerDrawer', 'shellOwner', 'ownerBtn', 'owner'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (visibleControl(el)) { focusTarget(el); return; }
+    }
+    var headings = document.querySelectorAll('main h1, h1, main h2, h2');
+    for (var j = 0; j < headings.length; j++) {
+      if (visibleControl(headings[j])) { focusTarget(headings[j]); return; }
+    }
+  }
+  function focusTarget(el) {
+    if (/^H[1-6]$/.test(el.tagName) && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+  function canRestoreRetryFocus() {
+    if (!retryFocus) return false;
+    var active = document.activeElement;
     var note = document.getElementById('authLoadError');
+    return !active || active === document.body || active === document.documentElement || !!(note && note.contains(active));
+  }
+  function raiseLoadFailure(note) {
+    if (!note || !note.isConnected) return;
+    var supported = typeof note.showPopover === 'function';
+    var dialogs = document.querySelectorAll('dialog[open]');
+    var modal = null;
+    for (var i = dialogs.length - 1; i >= 0; i--) {
+      try { if (dialogs[i].matches(':modal')) { modal = dialogs[i]; break; } } catch (e) { modal = dialogs[i]; break; }
+    }
+    // A modal dialog makes content outside it inert. Keep the note inside it
+    // so Retry remains usable, and otherwise keep it directly in body.
+    var host = modal || document.body;
+    var hadFocus = note.contains(document.activeElement);
+    try {
+      if (supported && note.matches(':popover-open')) note.hidePopover();
+    } catch (e) {}
+    if (note.parentNode !== host) host.appendChild(note);
+    if (supported) {
+      try {
+        note.setAttribute('popover', 'manual');
+        note.showPopover();
+      } catch (e) { note.removeAttribute('popover'); }
+    } else {
+      note.removeAttribute('popover');
+    }
+    if (hadFocus) {
+      var r = document.getElementById('authLoadRetry');
+      if (r && !r.disabled) r.focus({ preventScroll: true });
+    }
+  }
+  function clearLoadFailure() {
+    var restore = canRestoreRetryFocus();
+    var note = document.getElementById('authLoadError');
+    if (failureObserver) { failureObserver.disconnect(); failureObserver = null; }
     if (note) note.remove();
+    if (restore) {
+      retryFocus = false;
+      focusAfterLoad();
+    } else if (note) {
+      retryFocus = false;
+    }
   }
   function showLoadFailure() {
     if (!authReady) {
@@ -984,7 +1146,10 @@
     }
     if (document.getElementById('authLoadError')) {
       var existing = document.getElementById('authLoadRetry');
-      if (existing) existing.disabled = false;
+      if (existing) {
+        existing.disabled = false;
+        if (canRestoreRetryFocus()) existing.focus({ preventScroll: true });
+      }
       return;
     }
     if (!document.body) {
@@ -1003,6 +1168,7 @@
     retry.textContent = 'Retry';
     retry.addEventListener('click', function () {
       if (typeof window.mondoLoadFirebase !== 'function') return;
+      retryFocus = document.activeElement === retry || note.contains(document.activeElement);
       retry.disabled = true;
       window.mondoLoadFirebase().then(function () {
         clearLoadFailure();
@@ -1012,6 +1178,23 @@
     note.appendChild(text);
     note.appendChild(retry);
     document.body.appendChild(note);
+    raiseLoadFailure(note);
+    if (window.MutationObserver) {
+      failureObserver = new MutationObserver(function (records) {
+        if (!note.isConnected) return;
+        for (var i = 0; i < records.length; i++) {
+          var t = records[i].target;
+          if (t && t.tagName === 'DIALOG') { raiseLoadFailure(note); break; }
+          if (records[i].type === 'childList') {
+            var added = records[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              if (added[j].tagName === 'DIALOG' && added[j].hasAttribute('open')) { raiseLoadFailure(note); return; }
+            }
+          }
+        }
+      });
+      failureObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'], childList: true });
+    }
   }
   function showEarlySignedOut() {
     if (authReady || window.__mondoLocalAuth !== 'signed-out') return;
@@ -1089,8 +1272,19 @@
     }
     if (connect.wired) return;
     connect.wired = true;
+    if (persistenceFailed || !indexedDbAvailable()) {
+      persistenceFailed = true;
+      // Wait until the initial persistence check has finished.
+      persistenceGate.then(function () {
+        if (persistenceFailed) notePersistenceFailure();
+      });
+    }
     firebase.auth().onAuthStateChanged(function (next) {
       clearTimeout(anonTimer);
+      if (!persistenceLogged && !storageWorks()) {
+        var currentPersistence = persistenceType(firebase.auth());
+        if (currentPersistence === 'NONE' || (stayOn() && currentPersistence === 'SESSION')) notePersistenceFailure();
+      }
       user = next;
       watchAdmin(next).then(function () {
         if (user !== next) return;
@@ -1143,6 +1337,25 @@
       document.documentElement.setAttribute('data-auth', 'pending');
     }
     if (stayOn() && storageWorks()) blockFirebaseIndexedDb();
+    else if (!indexedDbAvailable()) persistenceFailed = true;
+    else if (!storageWorks()) {
+      // Observe IndexedDB failures without changing Firebase's access to it.
+      try {
+        var originalOpen = indexedDB.open.bind(indexedDB);
+        indexedDB.open = function (name, version) {
+          if (name !== 'firebaseLocalStorageDb') return originalOpen.apply(null, arguments);
+          var mark = function () {
+            persistenceFailed = true;
+            if (connect.wired) notePersistenceFailure();
+          };
+          try {
+            var request = originalOpen.apply(null, arguments);
+            request.addEventListener('error', mark);
+            return request;
+          } catch (e) { mark(); throw e; }
+        };
+      } catch (e) { persistenceFailed = true; }
+    }
   }
   preparePersistence();
   showEarlySignedOut();
