@@ -1,31 +1,28 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "tickers": [
     "AAPL",
-    "ABT",
     "AGLT",
-    "AKAM",
     "ALM",
     "AMZN",
     "AVGO",
-    "AVPT",
-    "BB",
+    "BMNR",
     "BRK.B",
     "COIN",
-    "CRWD",
+    "CRCL",
+    "FSLY",
     "GOOGL",
-    "IONQ",
+    "IBIT",
     "IWM",
     "JPM",
     "META",
     "MP",
     "MSFT",
     "MSTR",
+    "NLY",
     "NVDA",
-    "OKTA",
     "QQQ",
     "RBRK",
-    "S",
     "SPY",
     "TSLA",
     "USAR",
@@ -40,8 +37,7 @@
     "XLRE",
     "XLU",
     "XLV",
-    "XLY",
-    "ZS"
+    "XLY"
   ],
   "sources": [
     {
@@ -65,9 +61,9 @@
     },
     {
       "name": "archive",
-      "path": "paper-trading/watchlists/2026-12-30.json",
+      "path": "paper-trading/watchlists/2026-12-31.json",
       "found": true,
-      "count": 4
+      "count": 0
     },
     {
       "name": "cli",
