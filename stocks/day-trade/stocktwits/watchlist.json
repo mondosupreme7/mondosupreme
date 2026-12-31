@@ -11,6 +11,7 @@
     "COIN",
     "CRCL",
     "FSLY",
+    "GEO",
     "GOOGL",
     "IBIT",
     "IWM",
@@ -63,7 +64,7 @@
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-31.json",
       "found": true,
-      "count": 0
+      "count": 1
     },
     {
       "name": "cli",
