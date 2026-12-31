@@ -3,6 +3,10 @@
   // Workers Builds config for mondosupreme-site. Static assets only; do not add a `main` script without review.
   "name": "mondosupreme-site",
   "preview_urls": true,
+  // Serve only mondosupreme.com. The workers.dev hostname duplicated the whole site
+  // with no way to send a host-specific noindex (_headers cannot match on hostname).
+  // Version preview URLs stay on (preview_urls) for checking uploads before deploy.
+  "workers_dev": false,
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
