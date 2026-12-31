@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/retro.css?v=9">
 <link rel="stylesheet" href="/shell.css?v=39">
 <link rel="stylesheet" href="/coast.css?v=6">
-<link rel="stylesheet" href="/readable.css?v=37">
+<link rel="stylesheet" href="/readable.css?v=36">
 <link rel="stylesheet" href="/iphone.css?v=2">
 </head>
 <body>
@@ -82,16 +82,21 @@
  <section class="coast-card" id="delete">
   <h2>Delete my data</h2>
   <p>Sign in, then remove the records tied to this account. The button deletes your profile, your private user node, and posts it can match to your account id. It also clears Mondosupreme keys in this browser and tries to delete the Firebase Auth user.</p>
-  <p id="privStatus" class="coast-note" role="status">Checking sign-in…</p>
+  <p id="privStatus" class="coast-note" role="status">Sign in to delete the records for this account.</p>
   <button class="btn primary" id="deleteMine" type="button">Delete my data</button>
  </section>
 </main>
 <footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
 <script src="/retro-theme.js"></script>
 <script src="/era.js"></script>
-<script src="/firebase-boot.js?v=4"></script>
-<script src="/members.js?v=13"></script>
-<script src="/shell.js?v=47"></script>
-<script src="privacy.js?v=1"></script>
+<script src="/board/vendor/firebase/firebase-app-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-auth-compat.js"></script>
+<script src="/board/vendor/firebase/firebase-database-compat.js"></script>
+<script src="/board/config.js"></script>
+<script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
+<script src="/appcheck.js?v=2"></script>
+<script src="/members.js?v=11"></script>
+<script src="/shell.js?v=45"></script>
+<script src="privacy.js"></script>
 </body>
 </html>
