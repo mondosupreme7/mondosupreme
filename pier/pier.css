@@ -3,3 +3,8 @@
 .pier-actions{display:flex;gap:8px;margin-top:10px}
 .pier-actions .btn{flex:1}
 .pier-actions .btn:disabled{opacity:1;color:#111827;background:#e7e5e4}
+@media (max-width:900px) and (max-height:820px){
+ .desk{display:flex;flex-direction:column}
+ .pier-stage,#pierScore{order:1}
+ .pier-actions{margin:0 0 10px}
+}
