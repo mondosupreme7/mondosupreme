@@ -45,6 +45,7 @@
   var idbBlocked = false;
   var STAY_KEY = 'mondosupreme.auth.stay.v1';
   var HANDLE_KEY = 'mondosupreme.auth.handle.v1';
+  var HINT_KEY = 'mondosupreme.auth.hint.v1';
 
   function isOwnerUser(next) {
     return !!(admin && next && next.uid && next.uid === adminUid);
@@ -142,12 +143,14 @@
   function announce() {
     authReady = true;
     if (isMemberUser(user)) {
+      writeLocal(HINT_KEY, '1');
       var name = (profile && profile.handle) || '';
       if (HANDLE_RE.test(name) && stayOn()) {
         writeLocal(HANDLE_KEY, name);
         document.documentElement.setAttribute('data-auth-name', name);
       }
     } else {
+      writeLocal(HINT_KEY, '');
       writeLocal(HANDLE_KEY, '');
       document.documentElement.removeAttribute('data-auth-name');
     }
@@ -954,12 +957,23 @@
     if (typeof profileDialog.showModal === 'function' && !profileDialog.open) profileDialog.showModal();
   }
   function onButton() {
-    if (!bootFirebase()) return;
+    if (!bootFirebase()) {
+      if (typeof window.mondoLoadFirebase === 'function') {
+        window.mondoLoadFirebase().then(function () {
+          connect();
+          if (!bootFirebase()) return;
+          if (isMemberUser(firebase.auth().currentUser)) openProfile();
+          else openAuth();
+        });
+      }
+      return;
+    }
     if (isMemberUser(firebase.auth().currentUser)) openProfile();
     else openAuth();
   }
   function signOut() {
     if (!bootFirebase()) return;
+    writeLocal(HINT_KEY, '');
     writeLocal(HANDLE_KEY, '');
     document.documentElement.removeAttribute('data-auth-name');
     clearFirebaseIndexedDb();
