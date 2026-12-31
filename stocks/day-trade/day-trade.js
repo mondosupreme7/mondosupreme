@@ -823,21 +823,67 @@
     else root.removeAttribute('aria-busy');
   }
 
-  function fail() {
+  function setStatus(text) {
     var status = document.getElementById('status');
-    setBookBusy(false);
     if (!status) return;
-    clear(status);
-    status.appendChild(document.createTextNode('The day-trade book did not load. '));
-    var retry = document.createElement('button');
-    retry.type = 'button';
-    retry.className = 'dt-retry';
-    retry.textContent = 'Retry';
-    retry.addEventListener('click', function () {
-      loadBook();
-      if (!shadowReady) loadShadow();
+    status.textContent = text == null ? '' : String(text);
+  }
+
+  function retryButton() {
+    return document.getElementById('dayRetry');
+  }
+
+  function setRetryVisible(visible) {
+    var retry = retryButton();
+    if (!retry) return;
+    retry.hidden = !visible;
+    if (visible) retry.removeAttribute('aria-disabled');
+    else retry.setAttribute('aria-disabled', 'true');
+  }
+
+  function setRetryBusy(busy) {
+    var retry = retryButton();
+    if (!retry || retry.hidden) return;
+    if (busy) retry.setAttribute('aria-disabled', 'true');
+    else retry.removeAttribute('aria-disabled');
+  }
+
+  function focusNode(node) {
+    if (!node || typeof node.focus !== 'function') return;
+    try { node.focus({ preventScroll: true }); }
+    catch (err) { node.focus(); }
+  }
+
+  function focusRetry() {
+    var retry = retryButton();
+    if (retry && !retry.hidden) focusNode(retry);
+  }
+
+  function focusBookHeading() {
+    var heading = document.querySelector('#dayBook h1');
+    if (!heading) heading = document.getElementById('dayBook');
+    if (!heading) return;
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    focusNode(heading);
+  }
+
+  function clearBookView() {
+    stopQuotes();
+    quoteBook = null;
+    ['entryNote', 'asOf', 'balanceStats', 'openPositions', 'closedTrades', 'dailyLog', 'review', 'plan', 'watch', 'rules'].forEach(function (id) {
+      clear(document.getElementById(id));
     });
-    status.appendChild(retry);
+  }
+
+  function fail() {
+    var restoreRetryFocus = bookFromRetry;
+    bookLoading = false;
+    bookFromRetry = false;
+    setBookBusy(false);
+    clearBookView();
+    setStatus('The day-trade book did not load.');
+    setRetryVisible(true);
+    if (restoreRetryFocus) focusRetry();
   }
 
   function sentence(text) {
@@ -919,23 +965,29 @@
   }
 
   function render(book) {
-    if (!book || typeof book !== 'object') { fail(); return; }
-    var status = document.getElementById('status');
-    setBookBusy(false);
-    if (status) {
-      clear(status);
-      status.textContent = '';
+    if (!book || typeof book !== 'object' || Array.isArray(book)) { fail(); return; }
+    var restoreHeadingFocus = bookFromRetry;
+    try {
+      clearBookView();
+      setBookBusy(false);
+      setStatus('');
+      setRetryVisible(false);
+      renderEntryNote(book);
+      renderBalances(book);
+      renderPlan(book.latestPlan || {});
+      renderWatch(book.watchlist || {});
+      tradeTable('Open positions', OPEN_COLS, book.openPositions, document.getElementById('openPositions'));
+      tradeTable('Closed trades', CLOSED_COLS, closedNewestFirst(book.closedTrades), document.getElementById('closedTrades'));
+      renderLog(book.dailyLog);
+      renderReview(book.latestReview || {});
+      renderRules(book);
+      startQuotes(book);
+      bookLoading = false;
+      bookFromRetry = false;
+      if (restoreHeadingFocus) focusBookHeading();
+    } catch (err) {
+      fail();
     }
-    renderEntryNote(book);
-    renderBalances(book);
-    renderPlan(book.latestPlan || {});
-    renderWatch(book.watchlist || {});
-    tradeTable('Open positions', OPEN_COLS, book.openPositions, document.getElementById('openPositions'));
-    tradeTable('Closed trades', CLOSED_COLS, closedNewestFirst(book.closedTrades), document.getElementById('closedTrades'));
-    renderLog(book.dailyLog);
-    renderReview(book.latestReview || {});
-    renderRules(book);
-    startQuotes(book);
   }
 
   function renderShadow(doc) {
@@ -1012,12 +1064,14 @@
     if (!overall) return;
     var label = feedLabel(summaryFeed(summary));
     if (!label) return;
+    var prior = mount.querySelectorAll('.dt-sip');
+    for (var s = 0; s < prior.length; s++) prior[s].parentNode.removeChild(prior[s]);
     var bits = [label];
     if (finite(overall.triggered) != null && finite(overall.count) != null) {
       bits.push(String(overall.triggered) + '/' + String(overall.count) + ' triggered');
     }
     if (finite(overall.total_r_net) != null) bits.push(rExact(overall.total_r_net) + ' net');
-    mount.appendChild(el('p', 'paper-fine', bits.join(' · ')));
+    mount.appendChild(el('p', 'paper-fine dt-sip', bits.join(' · ')));
   }
 
   var BLOCKED = [/E\*?TRADE/i, /ETRADE/i, /Royal Caribbean/i, /\bRCL\b/i, /\bCody\b/i, /\bBrooks\b/i];
@@ -1197,24 +1251,37 @@
   });
 
   var shadowReady = false;
+  var shadowLoading = false;
+  var bookLoading = false;
+  var bookFromRetry = false;
+  var bookLoadId = 0;
 
-  function loadBook() {
-    var status = document.getElementById('status');
+  function loadBook(fromRetry) {
+    if (bookLoading) return;
+    bookLoading = true;
+    if (fromRetry) bookFromRetry = true;
+    var loadId = ++bookLoadId;
     setBookBusy(true);
-    if (status) {
-      clear(status);
-      status.textContent = 'Loading the day-trade book…';
-    }
+    setStatus('Loading the day-trade book…');
+    setRetryBusy(true);
     fetch(new URL('book.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('missing');
         return response.json();
       })
-      .then(render)
-      .catch(fail);
+      .then(function (book) {
+        if (loadId !== bookLoadId) return;
+        render(book);
+      })
+      .catch(function () {
+        if (loadId !== bookLoadId) return;
+        fail();
+      });
   }
 
   function loadShadow() {
+    if (shadowLoading) return;
+    shadowLoading = true;
     fetch(new URL('shadow.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('missing');
@@ -1236,7 +1303,17 @@
         return response.json();
       })
       .then(renderSipSummary)
-      .catch(function () {});
+      .catch(function () {})
+      .then(function () { shadowLoading = false; });
+  }
+
+  var retry = retryButton();
+  if (retry) {
+    retry.addEventListener('click', function () {
+      if (bookLoading || retry.getAttribute('aria-disabled') === 'true') return;
+      loadBook(true);
+      if (!shadowReady) loadShadow();
+    });
   }
 
   loadBook();

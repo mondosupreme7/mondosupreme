@@ -261,6 +261,23 @@ body.town-page .hand-btn[aria-pressed="true"] {
   color: var(--ink);
 }
 
+/* 320px phones: lift House/Park/Shop labels above the dock. 390px stays unchanged. */
+@media (max-width: 359px) {
+  .town-modes {
+    margin-top: 4px;
+  }
+  .town-lede {
+    margin: 4px 12px 6px;
+  }
+  .town-stats {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .hand-label {
+    margin-bottom: 4px;
+  }
+}
+
 .town-preview {
   min-height: 3.2em;
   margin: 0 12px 8px;

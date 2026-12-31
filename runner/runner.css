@@ -125,6 +125,7 @@ canvas:focus-visible {
   flex: 0 0 auto;
   margin: 0 0 4px;
   font: 600 14px/1.3 "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
   color: var(--ink, #f8fafc);
   white-space: normal;
 }
