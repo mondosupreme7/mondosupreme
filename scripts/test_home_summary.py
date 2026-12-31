@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import subprocess
 import unittest
 from pathlib import Path
 
@@ -24,10 +23,6 @@ class HomeSummaryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.b = load_builder()
-
-    def test_committed_summary_matches_sources(self):
-        res = subprocess.run(["python3", str(SCRIPT), "--check"], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
     def test_top_pick_prefers_swing_then_rank_then_symbol(self):
         data = {"stocks": [

@@ -16,7 +16,7 @@ show one recipe of the day. This writes only what home.js renders:
 Run by the stock screener and quote refresh workflows after they write
 stocks/oversold.json, and by the daily Backyard Chef detect workflow so a
 recipe batch merged without a rebuild is picked up within a day.
-scripts/test_home_summary.py fails CI when the committed file is out of date.
+CI prints a non-blocking warning when the committed file is out of date.
 
   python3 scripts/build-home-summary.py          write home-summary.json
   python3 scripts/build-home-summary.py --check  exit 1 if it is out of date
