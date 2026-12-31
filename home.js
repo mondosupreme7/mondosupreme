@@ -637,9 +637,33 @@
       link.removeAttribute('aria-label');
     }
   }
+  /* One small file replaces the full screener snapshot and recipe index here.
+     Both lines share a single request. A missing file rejects, and each line
+     falls back to its usual "didn't load" message with Retry. */
+  var homeSummaryRequest = null;
+  function getHomeSummary() {
+    if (!homeSummaryRequest) {
+      homeSummaryRequest = getJSON('/home-summary.json').catch(function (err) {
+        homeSummaryRequest = null;
+        throw err;
+      });
+    }
+    return homeSummaryRequest;
+  }
+  function stockSnapshot(data) {
+    var stock = data && data.stock;
+    if (!stock || typeof stock !== 'object') return null;
+    var pick = stock.pick;
+    return {
+      fetchedAt: stock.fetchedAt,
+      stocks: pick && typeof pick === 'object' ? [pick] : []
+    };
+  }
   function loadStock() {
     text('homeStockLine', 'Loading the screener', 'feed-pending');
-    getJSON('/stocks/oversold.json?v=7').then(paintStock, function () { paintStock(null); });
+    getHomeSummary().then(function (data) {
+      paintStock(stockSnapshot(data));
+    }, function () { paintStock(null); });
   }
   function loadTropics() {
     text('homeTropics', 'Loading the Atlantic', 'feed-pending');
@@ -683,8 +707,8 @@
   }
   function loadRecipe() {
     text('homeRecipeLine', 'Loading a recipe', 'feed-pending');
-    getJSON('/recipes/collections/backyard-chef-index.json').then(function (data) {
-      var items = (data && data.items || []).filter(function (row) {
+    getHomeSummary().then(function (data) {
+      var items = (data && data.recipes || []).filter(function (row) {
         return row && row[0] && String(row[1] || '').trim();
       });
       if (!items.length) throw new Error('empty');

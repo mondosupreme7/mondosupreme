@@ -35,6 +35,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Warn when homepage summary is out of date
+        continue-on-error: true
+        run: |
+          if ! python3 scripts/build-home-summary.py --check; then
+            echo "::warning file=home-summary.json::home-summary.json could not be verified as up to date. Run: python3 scripts/build-home-summary.py"
+          fi
+          exit 0
+
       - name: Run ci-gate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

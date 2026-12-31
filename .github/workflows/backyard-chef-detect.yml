@@ -49,12 +49,17 @@ jobs:
       - name: List new uploads
         run: python3 .github/scripts/backyard_chef_detect.py
 
+      - name: Rebuild homepage summary
+        continue-on-error: true
+        run: python3 scripts/build-home-summary.py
+
       - name: Commit when the list changed
         id: commit
         run: |
           git config user.name "mondosupreme-data-bot[bot]"
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
           git add ops/state/backyard-chef-pending.json
+          git add home-summary.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Pending list unchanged."

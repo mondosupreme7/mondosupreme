@@ -109,6 +109,11 @@ jobs:
           APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
         run: python3 scripts/update-oversold-stocks.py
 
+      - name: Build homepage summary
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/build-home-summary.py
+
       - name: Commit snapshot
         id: commit
         if: always()
@@ -119,9 +124,9 @@ jobs:
           git config user.email "367684800+mondosupreme-data-bot[bot]@users.noreply.github.com"
           if [ "$DATA_OUTCOME" = "failure" ]; then
             # Stale mark lives on stocks/oversold.json. Do not add picks or the universe.
-            git add stocks/oversold.json stocks/config-drift.json stocks/config-drift.md
+            git add home-summary.json stocks/oversold.json stocks/config-drift.json stocks/config-drift.md
           else
-            git add stocks/oversold.json stocks/picks-history.json scripts/universe.json stocks/config-drift.json stocks/config-drift.md
+            git add home-summary.json stocks/oversold.json stocks/picks-history.json scripts/universe.json stocks/config-drift.json stocks/config-drift.md
           fi
           if [ -d paper-trading/logs ]; then
             git add paper-trading/logs

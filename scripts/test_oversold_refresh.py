@@ -252,9 +252,11 @@ class WorkflowScheduleTest(unittest.TestCase):
         self.assertEqual(
             added,
             [
+                "home-summary.json",
                 "stocks/oversold.json",
                 "stocks/config-drift.json",
                 "stocks/config-drift.md",
+                "home-summary.json",
                 "stocks/oversold.json",
                 "stocks/picks-history.json",
                 "scripts/universe.json",
