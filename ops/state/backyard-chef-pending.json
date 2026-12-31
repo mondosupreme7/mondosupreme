@@ -3,31 +3,6 @@
   "channelId": "UCnnpsKRy_EpMU7s-GRHOdYg",
   "channelUrl": "https://www.youtube.com/@BackyardChef",
   "latestId": "0kYrhpec_es",
-  "pendingCount": 4,
-  "pending": [
-    {
-      "id": "0kYrhpec_es",
-      "title": "Sausage Bake with Crispy Potatoes",
-      "publishedAt": "2026-12-31T16:45:16+00:00",
-      "url": "https://www.youtube.com/watch?v=0kYrhpec_es"
-    },
-    {
-      "id": "c9T345L53ko",
-      "title": "Two Tins Make These Scotch Eggs",
-      "publishedAt": "2026-12-30T16:45:17+00:00",
-      "url": "https://www.youtube.com/watch?v=c9T345L53ko"
-    },
-    {
-      "id": "ceFsM1Kho70",
-      "title": "Sweet and Sour Pork – No Batter Needed",
-      "publishedAt": "2026-12-29T16:45:07+00:00",
-      "url": "https://www.youtube.com/watch?v=ceFsM1Kho70"
-    },
-    {
-      "id": "VxLkkHSclzo",
-      "title": "Chicken Hotpot with Crispy Potatoes",
-      "publishedAt": "2026-12-28T16:45:39+00:00",
-      "url": "https://www.youtube.com/watch?v=VxLkkHSclzo"
-    }
-  ]
+  "pendingCount": 0,
+  "pending": []
 }
