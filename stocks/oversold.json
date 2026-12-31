@@ -164495,9 +164495,9 @@
   ],
   "stale": true,
   "staleReason": "TONT barDate 2026-12-29 is older than expected session 2026-12-30",
-  "staleAt": "2026-12-31T01:54:59Z",
+  "staleAt": "2026-12-31T02:37:41Z",
   "staleFill": {
-    "missed": 4826,
+    "missed": 4812,
     "sampleCap": 20,
     "sipBatch": {
       "2026-12-30": {
