@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="/retro.css?v=9">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
 <link rel="stylesheet" href="/shell.css?v=39">
-<link rel="stylesheet" href="stocks.css?v=34">
+<link rel="stylesheet" href="stocks.css?v=35">
 <link rel="stylesheet" href="/readable.css?v=36">
 <link rel="stylesheet" href="/iphone.css?v=2">
 <link rel="stylesheet" href="paper/paper.css?v=24">
@@ -53,10 +53,11 @@
  <section class="desk" aria-labelledby="setupTitle">
   <p class="desk-kicker">Paper only · not financial advice</p>
   <h1 class="setup-title" id="setupTitle">Swing screen</h1>
-  <p id="deskWhy" class="desk-why">Loading the screener…</p>
+  <p id="deskWhy" class="desk-why" aria-live="polite">Loading the screener…</p>
   <div id="deskTape" class="desk-tape" hidden></div>
   <p id="swingGateChip" class="as-of" hidden></p>
   <p class="paper-only">Paper / simulated. Not real money. Informational only, not financial advice.</p>
+  <p id="paperBookNote" class="paper-book-note" hidden>No trades yet, regime gate waiting</p>
   <p class="paper-regime" id="paperRegime" hidden>No new trades: SPY is under its 200-day.</p>
  </section>
  <p id="fresh" class="as-of" aria-busy="true">Loading the screener…</p>
@@ -164,7 +165,7 @@
   <summary id="trackToggle">Scanner journal, not the paper book</summary>
   <h2 id="trackTitle" class="visually-hidden">Track record</h2>
   <p class="track-scope" hidden>Scanner journal of official setups. Not the paper book.</p>
-  <p id="trackSummary" class="track-strip">Loading picks…</p>
+  <p id="trackSummary" class="track-strip" aria-live="polite">Loading picks…</p>
   <div class="track-fold" id="trackFold">
    <ul id="trackList" class="track-list"></ul>
   </div>
@@ -225,7 +226,7 @@
 <script src="/board/vendor/firebase/firebase-app-check-compat.js"></script>
 <script src="/appcheck.js?v=2"></script>
 <script src="swot.js?v=4"></script>
-<script src="stocks.js?v=37"></script>
+<script src="stocks.js?v=38"></script>
 <script src="paper/paper.js?v=25"></script>
 <script src="shadow.js?v=2"></script>
 <div id="toast" popover="manual" role="status" aria-live="polite" aria-atomic="true"></div>

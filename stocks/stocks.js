@@ -1086,6 +1086,12 @@
     if (!summary || !list) return;
     var source = trackHistory && Array.isArray(trackHistory.picks) ? trackHistory.picks : [];
     var picks = source.filter(function (pick) { return pick && pick.symbol; });
+    if (history && history.unavailable) {
+      summary.textContent = 'The scanner journal is unavailable.';
+      list.replaceChildren();
+      if (fold) fold.hidden = true;
+      return;
+    }
     if (!picks.length) {
       summary.textContent = 'No tracked picks yet. The after-close scan records official setups that pass the swing rules.';
       list.replaceChildren();
@@ -1133,8 +1139,39 @@
       if (window.scrollY !== y) window.scrollTo(window.scrollX, y);
     }, function () {
       var y = window.scrollY;
-      renderTrack({ picks: [] });
+      renderTrack({ unavailable: true, picks: [] });
       if (window.scrollY !== y) window.scrollTo(window.scrollX, y);
+    });
+  }
+
+  function setLiveText(id, text) {
+    var node = document.getElementById(id);
+    if (node) node.textContent = text;
+  }
+  function paintScreenerUnavailable() {
+    setLiveText('deskWhy', 'The screener is unavailable.');
+    setLiveText('trackSummary', 'The scanner journal is unavailable.');
+  }
+  function paintScreenerLoading() {
+    setLiveText('deskWhy', 'Loading the screener…');
+    setLiveText('trackSummary', 'Loading picks…');
+  }
+  function paintPaperBookNote(book) {
+    var node = document.getElementById('paperBookNote');
+    if (!node) return;
+    var open = book && Array.isArray(book.openPositions) ? book.openPositions : [];
+    var closed = book && Array.isArray(book.closedTrades) ? book.closedTrades : [];
+    var empty = !open.length && !closed.length;
+    node.textContent = 'No trades yet, regime gate waiting';
+    node.hidden = !empty;
+  }
+  function loadPaperBookNote() {
+    return fetch('paper/ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('ledger');
+      return response.json();
+    }).then(paintPaperBookNote, function () {
+      var node = document.getElementById('paperBookNote');
+      if (node) node.hidden = true;
     });
   }
 
@@ -1704,9 +1741,11 @@
       retry.addEventListener('click', function () {
         fresh.textContent = 'Loading the screener…';
         fresh.setAttribute('aria-busy', 'true');
+        paintScreenerLoading();
         loadSnapshot();
       });
       fresh.appendChild(retry);
+      paintScreenerUnavailable();
     });
   }
 
@@ -1877,6 +1916,7 @@
   renderWatch();
   watchAuth();
   watchPaperStrip();
+  loadPaperBookNote();
   loadSnapshot();
   setInterval(function () {
     if (!document.hidden) loadSnapshot();
