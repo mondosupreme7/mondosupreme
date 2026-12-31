@@ -395,6 +395,13 @@ body.town-page .hand-btn[aria-pressed="true"] {
   body.town-page:not(.is-still) .town-board.is-night .lit {
     animation: town-glow 4.8s ease-in-out infinite;
   }
+  body.town-page:not(.is-still) .town-grid .lot.is-settle svg {
+    transform-origin: center center;
+    animation: town-settle 220ms ease-out;
+  }
+  body.town-page:not(.is-still) .town-grid .lot.is-pulse svg {
+    animation: town-pulse 220ms ease-out;
+  }
 }
 
 @keyframes town-puff {
@@ -406,6 +413,16 @@ body.town-page .hand-btn[aria-pressed="true"] {
 @keyframes town-glow {
   0%, 100% { opacity: .8; }
   50% { opacity: 1; }
+}
+
+@keyframes town-settle {
+  0% { transform: translateY(-8%) scale(0.9); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes town-pulse {
+  0%, 100% { opacity: 1; }
+  45% { opacity: .72; }
 }
 
 @media (prefers-reduced-motion: reduce) {
