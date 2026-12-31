@@ -212,5 +212,79 @@ class LiveNoBase(unittest.TestCase):
         self.assertIsNone(checker.parse_cache_version("var CACHE = 'other';"))
 
 
+class SharedAssetVersions(unittest.TestCase):
+    """Same local CSS/JS asset must use one ?v= value on every page."""
+
+    setUp = CacheBumpGuard.setUp
+    tearDown = CacheBumpGuard.tearDown
+    git = CacheBumpGuard.git
+    run_check = CacheBumpGuard.run_check
+
+    def page(self, *tags):
+        return "<html><head>" + "".join(tags) + "</head><body></body></html>\n"
+
+    def test_consistent_versions_pass(self):
+        write(self.root / "paper.js", "")
+        write(self.root / "stocks" / "index.html",
+              self.page('<script src="paper/paper.js?v=26"></script>'))
+        write(self.root / "stocks" / "paper" / "index.html",
+              self.page('<script src="paper.js?v=26"></script>'))
+        result = self.run_check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_relative_paths_resolve_to_same_asset(self):
+        write(self.root / "stocks" / "index.html",
+              self.page('<script src="paper/paper.js?v=25"></script>'))
+        write(self.root / "stocks" / "challenge" / "index.html",
+              self.page('<script src="../paper/paper.js?v=25"></script>'))
+        write(self.root / "stocks" / "paper" / "index.html",
+              self.page('<script src="paper.js?v=26"></script>'))
+        result = self.run_check()
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("/stocks/paper/paper.js versions differ", result.stdout)
+        self.assertIn("v=25 on stocks/challenge/index.html:1, stocks/index.html:1",
+                      result.stdout)
+        self.assertIn("v=26 on stocks/paper/index.html:1", result.stdout)
+
+    def test_same_relative_name_in_other_folder_is_a_different_asset(self):
+        write(self.root / "a" / "index.html",
+              self.page('<script src="app.js?v=1"></script>'))
+        write(self.root / "b" / "index.html",
+              self.page('<script src="app.js?v=2"></script>'))
+        result = self.run_check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_missing_version_counts_as_mismatch(self):
+        write(self.root / "one" / "index.html",
+              self.page('<link rel="stylesheet" href="/coast.css?v=6">'))
+        write(self.root / "two" / "index.html",
+              self.page('<link rel="stylesheet" href="/coast.css">'))
+        result = self.run_check()
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("/coast.css versions differ: v=6 on one/index.html:1; "
+                      "no ?v= on two/index.html:1", result.stdout)
+
+    def test_external_and_non_css_js_refs_are_ignored(self):
+        write(self.root / "one" / "index.html", self.page(
+            '<script src="https://example.test/x.js?v=1"></script>',
+            '<link rel="manifest" href="/manifest.json?v=1">'))
+        write(self.root / "two" / "index.html", self.page(
+            '<script src="https://example.test/x.js?v=9"></script>',
+            '<link rel="manifest" href="/manifest.json?v=2">'))
+        result = self.run_check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_resolve_page_asset(self):
+        self.assertEqual(
+            checker.resolve_page_asset("stocks/challenge/index.html",
+                                       "../paper/paper.js?v=25"),
+            ("/stocks/paper/paper.js", "25"))
+        self.assertEqual(
+            checker.resolve_page_asset("index.html", "./retro.css?v=9#x"),
+            ("/retro.css", "9"))
+        self.assertIsNone(
+            checker.resolve_page_asset("index.html", "//cdn.example.test/a.js?v=1"))
+
+
 if __name__ == "__main__":
     unittest.main()

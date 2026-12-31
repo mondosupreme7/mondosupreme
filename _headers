@@ -4,11 +4,24 @@
 # rule must detach with "! Cache-Control" before setting a different value.
 # Query strings (?v=) are ignored when matching.
 
+# Security headers on /* apply to every response: later rules only detach
+# Cache-Control, so they carry through to CSS, JS, images, and HTML.
+# Referrer-Policy matches the <meta name="referrer"> already on the pages.
+# X-Frame-Options SAMEORIGIN still allows same-site framing. No page on the
+# site iframes another page (the only <iframe> is the YouTube player on
+# /daily-recipe/), and theme-boot.js already breaks out of any frame.
+# No Content-Security-Policy header: pages carry their own CSP meta tag.
+# HSTS is one year, without includeSubDomains and without preload.
+
 # HTML, JSON, and unmatched paths stay fresh. Directory indexes such as
 # /weather/ are not *.html URLs, so /* covers / and those indexes.
 # A separate / rule would also match / and join a second Cache-Control.
 /*
   Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
 
 # /*.css and /*.js match nested files too, because * is a greedy splat.
 /*.css
