@@ -2,9 +2,15 @@
   "schemaVersion": 1,
   "channelId": "UCnnpsKRy_EpMU7s-GRHOdYg",
   "channelUrl": "https://www.youtube.com/@BackyardChef",
-  "latestId": "c9T345L53ko",
-  "pendingCount": 3,
+  "latestId": "0kYrhpec_es",
+  "pendingCount": 4,
   "pending": [
+    {
+      "id": "0kYrhpec_es",
+      "title": "Sausage Bake with Crispy Potatoes",
+      "publishedAt": "2026-12-31T16:45:16+00:00",
+      "url": "https://www.youtube.com/watch?v=0kYrhpec_es"
+    },
     {
       "id": "c9T345L53ko",
       "title": "Two Tins Make These Scotch Eggs",
