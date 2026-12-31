@@ -10,6 +10,7 @@
   }
   function boot() {
     if (!window.firebase || !window.MONDO_BOARD_CONFIG) return false;
+    if (!firebase.apps.length && !(firebase.initializeApp && firebase.initializeApp._mondoAppCheck)) return false;
     try { if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG); }
     catch (e) { return false; }
     return true;
@@ -143,7 +144,9 @@
   });
   if (boot()) wireAuth();
   else if (typeof window.mondoLoadFirebase === 'function') {
-    paint(null);
+    // Auth is not known yet: stay neutral instead of showing the signed-out text.
+    if (button) button.hidden = true;
+    say('Checking sign-in…');
     if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(wireAuth);
     else document.addEventListener('mondo-firebase', function () {
       window.mondoLoadFirebase().then(wireAuth);

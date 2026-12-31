@@ -62,8 +62,13 @@
   function isMemberUser(next) {
     return !!(next && next.email);
   }
+  function appCheckReady() {
+    // appcheck.js marks initializeApp after wrapping it; never initialize before that.
+    try { return !!(firebase.initializeApp && firebase.initializeApp._mondoAppCheck); } catch (e) { return false; }
+  }
   function bootFirebase() {
     if (typeof firebase === 'undefined' || !window.MONDO_BOARD_CONFIG) return false;
+    if (!firebase.apps.length && !appCheckReady()) return false;
     try {
       if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG);
     } catch (e) { return false; }
@@ -1009,10 +1014,15 @@
     if (!bootFirebase()) {
       if (connect.waiting) return;
       connect.waiting = true;
-      document.addEventListener('mondo-firebase', function () {
+      var retry = function () {
         connect.waiting = false;
         connect();
-      });
+      };
+      if (window.__mondoFirebaseReady && typeof window.mondoLoadFirebase === 'function') {
+        window.mondoLoadFirebase().then(retry, function () { connect.waiting = false; });
+      } else {
+        document.addEventListener('mondo-firebase', retry, { once: true });
+      }
       return;
     }
     if (connect.wired) return;

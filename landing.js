@@ -173,6 +173,10 @@
       return;
     }
     try {
+      if (!firebase.apps.length && !(firebase.initializeApp && firebase.initializeApp._mondoAppCheck)) {
+        useLocalFallback();
+        return;
+      }
       if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG);
     } catch (e) {
       useLocalFallback();

@@ -1108,7 +1108,7 @@ html:not([data-theme="retro"]) .member-tabs button[aria-pressed="true"]{
   background:var(--ink,#0f172a) !important;color:var(--surface,#fff) !important;border-color:var(--ink,#0f172a) !important
 }
 html:not([data-theme="retro"]) .member-dialog input::placeholder{color:var(--ink-muted,#64748b);opacity:1}
-html[data-auth="pending"] :is(#shellOwner,#ownerBtn,#owner){visibility:hidden}
+html[data-auth="pending"] :is(#shellOwner,#ownerBtn,#owner,#shellOwnerDrawer){visibility:hidden}
 .shell-find label.member-stay,
 form label.member-stay{
   display:flex !important;flex-direction:row !important;align-items:center !important;

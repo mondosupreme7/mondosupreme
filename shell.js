@@ -89,6 +89,7 @@
   }
   function bootFirebase() {
     if (!window.firebase || !firebase.initializeApp || !window.MONDO_BOARD_CONFIG) return false;
+    if (!firebase.apps.length && !firebase.initializeApp._mondoAppCheck) return false;
     if (!firebase.apps.length) {
       try { firebase.initializeApp(window.MONDO_BOARD_CONFIG); }
       catch (e) { /* another script won the race */ }
@@ -226,13 +227,13 @@
   function rememberRemote(items) {
     remote = items;
     remoteAt = Date.now();
-    try { sessionStorage.setItem(FIND_KEY, JSON.stringify({ at: remoteAt, items: items })); }
+    try { sessionStorage.setItem(FIND_KEY, JSON.stringify({ at: remoteAt, items: items, fb: 1 })); }
     catch (e) { /* private mode or a full disk */ }
   }
   function loadRemoteCache() {
     try {
       var saved = JSON.parse(sessionStorage.getItem(FIND_KEY) || 'null');
-      if (saved && saved.items && Date.now() - saved.at < FIND_TTL) {
+      if (saved && saved.items && saved.fb === 1 && Date.now() - saved.at < FIND_TTL) {
         remote = saved.items;
         remoteAt = saved.at;
       }
@@ -249,7 +250,21 @@
       text: clip(text, 240)
     };
   }
+  function firebaseFindReady() {
+    return !!(bootFirebase() && firebase.database && firebase.auth);
+  }
   function pullRemote() {
+    if (!firebaseFindReady() && typeof window.mondoLoadFirebase === 'function') {
+      return window.mondoLoadFirebase().then(function () {
+        return pullRemoteSources();
+      }, function () {
+        // Firebase failed to load: show local sources only and do not cache them.
+        return pullRemoteSources();
+      });
+    }
+    return pullRemoteSources();
+  }
+  function pullRemoteSources() {
     var ships = fetch('/cruises/fleet.json', { cache: 'force-cache' }).then(function (response) {
       if (!response.ok) return [];
       return response.json();
@@ -342,9 +357,10 @@
       });
     }
     return Promise.all([ships, cloud]).then(function (parts) {
-      var signedIn = !bootFirebase() || !!(firebase.auth && firebase.auth().currentUser);
       remote = parts[0].concat(parts[1]);
-      if (signedIn) rememberRemote(remote);
+      // Cache only results built after Firebase was ready and auth had a user.
+      // Pre-Firebase or partial (ships-only) results are never cached.
+      if (firebaseFindReady() && firebase.auth().currentUser) rememberRemote(remote);
     });
   }
 

@@ -1,8 +1,12 @@
 /* Deferred Firebase + App Check loader.
    Loads compat SDKs, config, and appcheck once in order on:
    (a) sign-in localStorage/sessionStorage hint (immediate, no signed-out flash),
+   (a2) a non-anonymous firebase:authUser record in IndexedDB (legacy sign-ins
+        stored only there): probed asynchronously at startup,
    (b) explicit window.mondoLoadFirebase() call (sign-in/chat UI),
-   (c) first pointerdown/keydown, or post-load idle (requestIdleCallback / setTimeout). */
+   (c) first pointerdown/keydown, or post-load idle (requestIdleCallback / setTimeout).
+   The returned promise resolves only after appcheck.js has run, and rejects
+   (clearing the cached promise so a later call retries) if a script fails. */
 (function () {
   'use strict';
   var SRCS = [
@@ -16,10 +20,22 @@
   var HINT_KEY = 'mondosupreme.auth.hint.v1';
   var HANDLE_KEY = 'mondosupreme.auth.handle.v1';
   var IDLE_DELAY_MS = 3500;
+  var PROBE_FLAG = '__mondoAuthProbePending';
   var loadPromise = null;
   var dispatched = false;
   var idleTimer = null;
   var listenersArmed = false;
+  var probePending = false;
+  var nativeOpen = null;
+  try {
+    if (typeof indexedDB !== 'undefined' && indexedDB && indexedDB.open) nativeOpen = indexedDB.open.bind(indexedDB);
+  } catch (e) {}
+
+  function appCheckLoaded() {
+    try {
+      return !!(window.firebase && window.MONDO_BOARD_CONFIG && firebase.initializeApp && firebase.initializeApp._mondoAppCheck);
+    } catch (e) { return false; }
+  }
 
   function fireReady() {
     window.__mondoFirebaseReady = true;
@@ -39,18 +55,18 @@
     window.removeEventListener('keydown', onInteract, true);
   }
 
+  function isMemberRecord(value) {
+    if (typeof value === 'string') {
+      try { value = JSON.parse(value); } catch (e) { return false; }
+    }
+    return !!(value && value.uid && value.isAnonymous === false);
+  }
+
   function hasStorageAuthKey(store) {
     try {
       for (var i = 0; i < store.length; i++) {
         var k = store.key(i);
-        if (k && k.indexOf('firebase:authUser:') === 0) {
-          var raw = store.getItem(k);
-          if (!raw) continue;
-          try {
-            var parsed = JSON.parse(raw);
-            if (parsed && parsed.uid && parsed.isAnonymous === false) return true;
-          } catch (e) {}
-        }
+        if (k && k.indexOf('firebase:authUser:') === 0 && isMemberRecord(store.getItem(k))) return true;
       }
     } catch (e) {}
     return false;
@@ -64,36 +80,152 @@
     return hasStorageAuthKey(window.localStorage) || hasStorageAuthKey(window.sessionStorage);
   }
 
+  function setHint() {
+    try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+  }
+
+  function endProbe() {
+    if (!probePending) return;
+    probePending = false;
+    try { window[PROBE_FLAG] = false; } catch (e) {}
+    try { document.dispatchEvent(new Event('mondo-auth-probe')); } catch (e) {}
+  }
+
+  /* Reads firebaseLocalStorageDb/firebaseLocalStorage without creating it.
+     Resolves true when a non-anonymous authUser record exists. Never rejects. */
+  function probeIndexedDb() {
+    return new Promise(function (resolve) {
+      var settled = false;
+      function done(found) {
+        if (settled) return;
+        settled = true;
+        resolve(!!found);
+      }
+      var timer = setTimeout(function () { done(false); }, 1500);
+      try {
+        if (!nativeOpen) { clearTimeout(timer); done(false); return; }
+        readDb();
+      } catch (e) {
+        clearTimeout(timer);
+        done(false);
+      }
+      function readDb() {
+        try {
+          var req = nativeOpen('firebaseLocalStorageDb');
+          req.addEventListener('upgradeneeded', function () {
+            // The database did not exist; abort so this probe does not create it.
+            try { req.transaction.abort(); } catch (e) {}
+          });
+          req.addEventListener('error', function () { clearTimeout(timer); done(false); });
+          req.addEventListener('success', function () {
+            var db = req.result;
+            try {
+              if (!db.objectStoreNames.contains('firebaseLocalStorage')) {
+                db.close();
+                clearTimeout(timer);
+                done(false);
+                return;
+              }
+              var store = db.transaction(['firebaseLocalStorage'], 'readonly').objectStore('firebaseLocalStorage');
+              var keysReq = store.getAllKeys();
+              var valsReq = store.getAll();
+              valsReq.addEventListener('success', function () {
+                var found = false;
+                var keys = keysReq.result || [];
+                var vals = valsReq.result || [];
+                for (var i = 0; i < vals.length; i++) {
+                  var row = vals[i];
+                  var key = row && typeof row.fbase_key === 'string' ? row.fbase_key : keys[i];
+                  var value = row && row.value !== undefined ? row.value : row;
+                  if (typeof key === 'string' && key.indexOf('firebase:authUser:') === 0 && isMemberRecord(value)) {
+                    found = true;
+                    break;
+                  }
+                }
+                try { db.close(); } catch (e) {}
+                clearTimeout(timer);
+                done(found);
+              });
+              valsReq.addEventListener('error', function () {
+                try { db.close(); } catch (e) {}
+                clearTimeout(timer);
+                done(false);
+              });
+            } catch (e) {
+              try { db.close(); } catch (e2) {}
+              clearTimeout(timer);
+              done(false);
+            }
+          });
+        } catch (e) {
+          clearTimeout(timer);
+          done(false);
+        }
+      }
+    });
+  }
+
+  function scriptPresent(src) {
+    var path = src.split('?')[0];
+    var list = document.querySelectorAll('script[src]');
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i].getAttribute('src') || '';
+      try { s = new URL(s, location.href).pathname; } catch (e) { s = s.split('?')[0]; }
+      if (s === path && list[i].getAttribute('data-mondo-loaded') === '1') return true;
+    }
+    return false;
+  }
+
   function loadFirebase() {
+    if (loadPromise) return loadPromise;
     disarmTriggers();
-    if (window.firebase && window.MONDO_BOARD_CONFIG) {
+    if (appCheckLoaded()) {
       fireReady();
-      if (!loadPromise) loadPromise = Promise.resolve(window.firebase);
+      loadPromise = Promise.resolve(window.firebase);
       return loadPromise;
     }
-    if (loadPromise) return loadPromise;
-    loadPromise = new Promise(function (resolve) {
+    var promise = new Promise(function (resolve, reject) {
       var i = 0;
+      function fail(src) {
+        if (loadPromise === promise) loadPromise = null;
+        reject(new Error('Failed to load ' + src));
+      }
       function next() {
         if (i >= SRCS.length) {
+          if (!appCheckLoaded()) {
+            fail('appcheck.js');
+            return;
+          }
           fireReady();
           resolve(window.firebase);
           return;
         }
+        var src = SRCS[i++];
+        if (scriptPresent(src)) {
+          next();
+          return;
+        }
         var script = document.createElement('script');
-        script.src = SRCS[i++];
+        script.src = src;
         script.async = false;
-        script.onload = next;
-        script.onerror = next;
+        script.onload = function () {
+          script.setAttribute('data-mondo-loaded', '1');
+          next();
+        };
+        script.onerror = function () {
+          try { script.parentNode.removeChild(script); } catch (e) {}
+          fail(src);
+        };
         document.head.appendChild(script);
       }
       next();
     });
-    return loadPromise;
+    loadPromise = promise;
+    return promise;
   }
 
   function onInteract() {
-    loadFirebase();
+    loadFirebase().catch(function () {});
   }
 
   function scheduleIdle() {
@@ -102,32 +234,49 @@
       idleTimer = null;
       if (loadPromise) return;
       if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(function () { loadFirebase(); }, { timeout: 2000 });
+        window.requestIdleCallback(function () { loadFirebase().catch(function () {}); }, { timeout: 2000 });
       } else {
-        loadFirebase();
+        loadFirebase().catch(function () {});
       }
     }, IDLE_DELAY_MS);
   }
 
+  function armDeferred() {
+    if (loadPromise || listenersArmed) return;
+    listenersArmed = true;
+    window.addEventListener('pointerdown', onInteract, { once: true, passive: true, capture: true });
+    window.addEventListener('keydown', onInteract, { once: true, passive: true, capture: true });
+    if (document.readyState === 'complete') {
+      scheduleIdle();
+    } else {
+      window.addEventListener('load', scheduleIdle, { once: true });
+    }
+  }
+
   window.mondoLoadFirebase = loadFirebase;
 
-  if ((window.firebase && window.MONDO_BOARD_CONFIG) || window.__mondoFirebaseReady) {
-    loadFirebase();
+  if (appCheckLoaded() || window.__mondoFirebaseReady) {
+    loadFirebase().catch(function () {});
     return;
   }
 
   if (hasAuthHint()) {
-    loadFirebase();
+    loadFirebase().catch(function () {});
     return;
   }
 
-  listenersArmed = true;
-  window.addEventListener('pointerdown', onInteract, { once: true, passive: true, capture: true });
-  window.addEventListener('keydown', onInteract, { once: true, passive: true, capture: true });
-
-  if (document.readyState === 'complete') {
-    scheduleIdle();
-  } else {
-    window.addEventListener('load', scheduleIdle, { once: true });
-  }
+  // Legacy sign-ins may live only in IndexedDB. Probe it before deciding to defer.
+  probePending = true;
+  try { window[PROBE_FLAG] = true; } catch (e) {}
+  probeIndexedDb().then(function (found) {
+    if (found) {
+      setHint();
+      loadFirebase().catch(function () {});
+    }
+    endProbe();
+    if (!found && !loadPromise) armDeferred();
+  }, function () {
+    endProbe();
+    if (!loadPromise) armDeferred();
+  });
 })();
