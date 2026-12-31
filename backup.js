@@ -68,6 +68,7 @@
   function bootFirebase() {
     if (!window.firebase || !firebase.initializeApp || !window.MONDO_BOARD_CONFIG) return false;
     if (!firebase.apps.length) {
+      if (!firebase.initializeApp._mondoAppCheck) return false;
       try { firebase.initializeApp(window.MONDO_BOARD_CONFIG); }
       catch (e) { /* already started */ }
     }
@@ -350,5 +351,14 @@
     }
     firebase.auth().onAuthStateChanged(function () { sync(); });
   }
-  watchAuth();
+  if (typeof window.mondoLoadFirebase === 'function') {
+    // Wait for the deferred loader (and App Check) without starting it early.
+    var startWatching = function () {
+      window.mondoLoadFirebase().then(function () { watchAuth(0); }, function () {});
+    };
+    if (window.__mondoFirebaseReady) startWatching();
+    else document.addEventListener('mondo-firebase', startWatching, { once: true });
+  } else {
+    watchAuth();
+  }
 })();

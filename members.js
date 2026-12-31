@@ -45,6 +45,7 @@
   var idbBlocked = false;
   var STAY_KEY = 'mondosupreme.auth.stay.v1';
   var HANDLE_KEY = 'mondosupreme.auth.handle.v1';
+  var HINT_KEY = 'mondosupreme.auth.hint.v1';
 
   function isOwnerUser(next) {
     return !!(admin && next && next.uid && next.uid === adminUid);
@@ -61,8 +62,13 @@
   function isMemberUser(next) {
     return !!(next && next.email);
   }
+  function appCheckReady() {
+    // appcheck.js marks initializeApp after wrapping it; never initialize before that.
+    try { return !!(firebase.initializeApp && firebase.initializeApp._mondoAppCheck); } catch (e) { return false; }
+  }
   function bootFirebase() {
     if (typeof firebase === 'undefined' || !window.MONDO_BOARD_CONFIG) return false;
+    if (!firebase.apps.length && !appCheckReady()) return false;
     try {
       if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG);
     } catch (e) { return false; }
@@ -108,7 +114,14 @@
   }
   function buttonLabel() {
     var handle = (profile && profile.handle) || '';
-    if (!authReady) return handle || cachedHandle();
+    if (!authReady) {
+      var state = document.documentElement.getAttribute('data-auth');
+      var known = handle || cachedHandle();
+      if (known) return known;
+      if (state === 'signed-out') return 'Sign In';
+      if (state === 'error') return window.__mondoLocalAuth === 'signed-in' ? 'Retry' : 'Sign In';
+      return '';
+    }
     if (isOwnerUser(user)) return handle || cachedHandle() || 'Webmaster';
     if (isMemberUser(user)) return handle || cachedHandle() || 'Member';
     return 'Sign In';
@@ -116,7 +129,7 @@
   function paintButtons() {
     if (!authReady && !buttonLabel()) return;
     var label = buttonLabel();
-    ['shellOwner', 'ownerBtn', 'owner'].forEach(function (id) {
+    (authReady ? ['shellOwner', 'ownerBtn', 'owner'] : ['shellOwner', 'ownerBtn', 'owner', 'shellOwnerDrawer']).forEach(function (id) {
       var btn = document.getElementById(id);
       if (!btn) return;
       var face = btn.querySelector('.nav-label');
@@ -142,12 +155,14 @@
   function announce() {
     authReady = true;
     if (isMemberUser(user)) {
+      writeLocal(HINT_KEY, '1');
       var name = (profile && profile.handle) || '';
       if (HANDLE_RE.test(name) && stayOn()) {
         writeLocal(HANDLE_KEY, name);
         document.documentElement.setAttribute('data-auth-name', name);
       }
     } else {
+      writeLocal(HINT_KEY, '');
       writeLocal(HANDLE_KEY, '');
       document.documentElement.removeAttribute('data-auth-name');
     }
@@ -953,13 +968,79 @@
     profileDialog.showProfile();
     if (typeof profileDialog.showModal === 'function' && !profileDialog.open) profileDialog.showModal();
   }
+  function clearLoadFailure() {
+    var note = document.getElementById('authLoadError');
+    if (note) note.remove();
+  }
+  function showLoadFailure() {
+    if (!authReady) {
+      document.documentElement.setAttribute('data-auth', 'error');
+      paintButtons();
+      var drawer = document.getElementById('shellOwnerDrawer');
+      if (drawer) {
+        var face = drawer.querySelector('.nav-label');
+        if (face) face.textContent = buttonLabel();
+      }
+    }
+    if (document.getElementById('authLoadError')) {
+      var existing = document.getElementById('authLoadRetry');
+      if (existing) existing.disabled = false;
+      return;
+    }
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', showLoadFailure, { once: true });
+      return;
+    }
+    var note = document.createElement('div');
+    note.id = 'authLoadError';
+    note.className = 'auth-load-error';
+    note.setAttribute('role', 'status');
+    var text = document.createElement('span');
+    text.textContent = 'Couldn’t load sign-in.';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.id = 'authLoadRetry';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', function () {
+      if (typeof window.mondoLoadFirebase !== 'function') return;
+      retry.disabled = true;
+      window.mondoLoadFirebase().then(function () {
+        clearLoadFailure();
+        connect();
+      }).catch(showLoadFailure);
+    });
+    note.appendChild(text);
+    note.appendChild(retry);
+    document.body.appendChild(note);
+  }
+  function showEarlySignedOut() {
+    if (authReady || window.__mondoLocalAuth !== 'signed-out') return;
+    if (document.documentElement.getAttribute('data-auth') !== 'pending') return;
+    document.documentElement.setAttribute('data-auth', 'signed-out');
+    paintButtons();
+  }
+  document.addEventListener('mondo-firebase-error', showLoadFailure);
+  document.addEventListener('mondo-firebase', clearLoadFailure);
+  document.addEventListener('mondo-auth-probe', showEarlySignedOut);
+
   function onButton() {
-    if (!bootFirebase()) return;
+    if (!bootFirebase()) {
+      if (typeof window.mondoLoadFirebase === 'function') {
+        window.mondoLoadFirebase().then(function () {
+          connect();
+          if (!bootFirebase()) return;
+          if (isMemberUser(firebase.auth().currentUser)) openProfile();
+          else openAuth();
+        }).catch(showLoadFailure);
+      }
+      return;
+    }
     if (isMemberUser(firebase.auth().currentUser)) openProfile();
     else openAuth();
   }
   function signOut() {
     if (!bootFirebase()) return;
+    writeLocal(HINT_KEY, '');
     writeLocal(HANDLE_KEY, '');
     document.documentElement.removeAttribute('data-auth-name');
     clearFirebaseIndexedDb();
@@ -995,10 +1076,15 @@
     if (!bootFirebase()) {
       if (connect.waiting) return;
       connect.waiting = true;
-      document.addEventListener('mondo-firebase', function () {
+      var retry = function () {
         connect.waiting = false;
         connect();
-      });
+      };
+      if (window.__mondoFirebaseReady && typeof window.mondoLoadFirebase === 'function') {
+        window.mondoLoadFirebase().then(retry, function () { connect.waiting = false; });
+      } else {
+        document.addEventListener('mondo-firebase', retry, { once: true });
+      }
       return;
     }
     if (connect.wired) return;
@@ -1059,6 +1145,8 @@
     if (stayOn() && storageWorks()) blockFirebaseIndexedDb();
   }
   preparePersistence();
+  showEarlySignedOut();
+  if (window.__mondoFirebaseFailed) showLoadFailure();
   function boot() {
     paintButtons();
     connect();

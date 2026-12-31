@@ -1108,7 +1108,9 @@ html:not([data-theme="retro"]) .member-tabs button[aria-pressed="true"]{
   background:var(--ink,#0f172a) !important;color:var(--surface,#fff) !important;border-color:var(--ink,#0f172a) !important
 }
 html:not([data-theme="retro"]) .member-dialog input::placeholder{color:var(--ink-muted,#64748b);opacity:1}
-html[data-auth="pending"] :is(#shellOwner,#ownerBtn,#owner){visibility:hidden}
+html[data-auth="pending"] :is(#shellOwner,#ownerBtn,#owner,#shellOwnerDrawer){visibility:hidden}
+.auth-load-error{position:fixed;z-index:200;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));top:calc(var(--nav-h,64px) + env(safe-area-inset-top,0px) + 8px);max-width:420px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #64748b;border-radius:12px;background:#111827;color:#fff;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.auth-load-error button{flex:none;min-width:64px;min-height:44px;padding:8px 16px;border:1px solid #fff;border-radius:8px;background:#fff;color:#111827;font:inherit;font-weight:650;cursor:pointer}
 .shell-find label.member-stay,
 form label.member-stay{
   display:flex !important;flex-direction:row !important;align-items:center !important;

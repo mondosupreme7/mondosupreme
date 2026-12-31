@@ -10,6 +10,7 @@
   }
   function boot() {
     if (!window.firebase || !window.MONDO_BOARD_CONFIG) return false;
+    if (!firebase.apps.length && !(firebase.initializeApp && firebase.initializeApp._mondoAppCheck)) return false;
     try { if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG); }
     catch (e) { return false; }
     return true;
@@ -128,7 +129,42 @@
       if (button) button.disabled = false;
     }
   }
-  if (button) button.addEventListener('click', function () { erase(); });
-  if (boot()) firebase.auth().onAuthStateChanged(paint);
-  else say('Sign-in is not available on this page.');
+  var wired = false;
+  function loadFailed() {
+    if (wired) return;
+    if (button) button.hidden = window.__mondoLocalAuth === 'signed-in';
+    if (window.__mondoLocalAuth === 'signed-in') say('Couldn’t load sign-in. Try again.');
+    else paint(null);
+  }
+  function wireAuth() {
+    if (wired || !boot()) return;
+    wired = true;
+    firebase.auth().onAuthStateChanged(paint);
+  }
+  if (button) button.addEventListener('click', function () {
+    if (typeof window.mondoLoadFirebase === 'function') {
+      window.mondoLoadFirebase().then(function () { wireAuth(); erase(); }).catch(loadFailed);
+    } else {
+      erase();
+    }
+  });
+  if (boot()) wireAuth();
+  else if (typeof window.mondoLoadFirebase === 'function') {
+    // Auth is not known yet: stay neutral instead of showing the signed-out text.
+    if (button) button.hidden = true;
+    say('Checking sign-in…');
+    var earlySignedOut = function () {
+      if (!wired && window.__mondoLocalAuth === 'signed-out' && !window.__mondoFirebaseFailed) paint(null);
+    };
+    earlySignedOut();
+    if (window.__mondoFirebaseFailed) loadFailed();
+    document.addEventListener('mondo-auth-probe', earlySignedOut);
+    document.addEventListener('mondo-firebase-error', loadFailed);
+    if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(wireAuth).catch(loadFailed);
+    else document.addEventListener('mondo-firebase', function () {
+      window.mondoLoadFirebase().then(wireAuth).catch(loadFailed);
+    }, { once: true });
+  } else {
+    say('Sign-in is not available on this page.');
+  }
 })();

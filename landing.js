@@ -19,7 +19,7 @@
   var OFF = '#e2e8f0';
   var SEGS = {
     0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg',
-    5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg'
+    5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g'
   };
   function digit(ch) {
     var on = SEGS[ch] || '';
@@ -46,12 +46,24 @@
     });
     return svg;
   }
+  function paintPlaceholder() {
+    var box = document.getElementById('counter');
+    if (!box) return;
+    box.setAttribute('aria-hidden', 'true');
+    box.setAttribute('data-pending', '1');
+    box.setAttribute('title', 'Loading visitor count');
+    var spoken = document.getElementById('visitsText');
+    if (spoken) spoken.textContent = '\u2014';
+    box.replaceChildren();
+    for (var i = 0; i < 6; i++) box.appendChild(digit('-'));
+  }
   function paintCounter(n) {
     var box = document.getElementById('counter');
     if (!box) return;
     var text = String(n);
     if (text.length < 6) text = ('000000' + text).slice(-6);
     box.setAttribute('aria-hidden', 'true');
+    box.removeAttribute('data-pending');
     var spoken = document.getElementById('visitsText');
     if (spoken) spoken.textContent = Number(n).toLocaleString('en-US');
     box.setAttribute('title', 'Live site-wide visitor count');
@@ -82,6 +94,11 @@
   function paintCached() {
     var shared = readNum(SHARED);
     paintCounter(shared == null ? localTotal() : shared);
+  }
+  function paintInitial() {
+    var shared = readNum(SHARED);
+    if (shared != null) paintCounter(shared);
+    else paintPlaceholder();
   }
   function denied(err) {
     var code = String((err && err.code) || '') + ' ' + String((err && err.message) || '');
@@ -151,11 +168,21 @@
     once();
   }
   function connectHits() {
+    if (typeof firebase !== 'undefined' && configured() && !firebase.apps.length &&
+        !(firebase.initializeApp && firebase.initializeApp._mondoAppCheck) &&
+        typeof window.mondoLoadFirebase === 'function') {
+      window.mondoLoadFirebase().then(connectHits, function () { useLocalFallback(); });
+      return;
+    }
     if (typeof firebase === 'undefined' || !configured()) {
       useLocalFallback();
       return;
     }
     try {
+      if (!firebase.apps.length && !(firebase.initializeApp && firebase.initializeApp._mondoAppCheck)) {
+        useLocalFallback();
+        return;
+      }
       if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG);
     } catch (e) {
       useLocalFallback();
@@ -172,8 +199,18 @@
   document.addEventListener('DOMContentLoaded', function () {
     var year = document.getElementById('yr');
     if (year) year.textContent = String(new Date().getFullYear());
-    paintCached();
-    connectHits();
+    paintInitial();
+    if (typeof firebase !== 'undefined' && configured() &&
+        (firebase.apps.length || firebase.initializeApp._mondoAppCheck || typeof window.mondoLoadFirebase !== 'function')) {
+      connectHits();
+    } else if (typeof window.mondoLoadFirebase === 'function') {
+      if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(connectHits);
+      else document.addEventListener('mondo-firebase', function () {
+        window.mondoLoadFirebase().then(connectHits);
+      }, { once: true });
+    } else {
+      connectHits();
+    }
     var ring = ['/recipes/', '/grocery/', '/daily-recipe/', '/cruises/', '/weather/', '/launches/', '/wordle/', '/crossword/', '/ladder/', '/search/', '/stocks/', '/wiki/', '/board/', '/chat/', '/arcade/', '/pet/', '/radio/', '/forum/', '/market/', '/8ball/', '/mmo/', '/fps/', '/cinderwell/', '/escape/', '/saltflare/', '/needlewake/', '/phosphor/', '/nightford/', '/town/', '/tidepool/', '/solitaire/', '/runner/'];
     var rand = document.getElementById('ringRand');
     if (rand) rand.href = ring[Math.floor(Math.random() * ring.length)];
