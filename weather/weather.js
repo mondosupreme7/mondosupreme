@@ -360,7 +360,7 @@
     map.getPane('nexrad').style.zIndex = 250;
     map.createPane('radar');
     map.getPane('radar').style.zIndex = 260;
-    nexradLayer = L.tileLayer('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/ridge::USCOMP-N0Q-0/{z}/{x}/{y}.png', {
+    nexradLayer = L.tileLayer('https://iem.weather.im/cache/tile.py/1.0.0/ridge::USCOMP-N0Q-0/{z}/{x}/{y}.png', {
       pane: 'nexrad',
       opacity: opacity,
       maxNativeZoom: 8,
@@ -395,7 +395,7 @@
     var layer = frame.kind === 'forecast'
       ? 'hrrr::REFD-F' + frame.lead + '-' + frame.run
       : 'ridge::USCOMP-N0Q-' + frame.comp;
-    return 'https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/' + layer + '/' + z + '/' + x + '/' + y + '.png';
+    return 'https://iem.weather.im/cache/tile.py/1.0.0/' + layer + '/' + z + '/' + x + '/' + y + '.png';
   }
   var RadarTile = L.TileLayer.extend({
     getTileUrl: function (coords) {
@@ -422,13 +422,13 @@
     function next(i) {
       var ms = start - i * 5 * 60 * 1000;
       if (i >= 8) return Promise.resolve(ms);
-      var url = 'https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/ridge::USCOMP-N0Q-' + iemStamp(ms) + '/2/1/1.png';
+      var url = 'https://iem.weather.im/cache/tile.py/1.0.0/ridge::USCOMP-N0Q-' + iemStamp(ms) + '/2/1/1.png';
       return probeUrl(url).then(function (ok) { return ok ? ms : next(i + 1); });
     }
     return next(0);
   }
   function hrrrTile(run, lead) {
-    return 'https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::REFD-F' + pad4(lead) + '-' + run + '/6/17/26.png';
+    return 'https://iem.weather.im/cache/tile.py/1.0.0/hrrr::REFD-F' + pad4(lead) + '-' + run + '/6/17/26.png';
   }
   function findHrrr() {
     var hour = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate(), new Date().getUTCHours());
@@ -744,7 +744,7 @@
     var end = new Date();
     var start = new Date(end.getTime() - 2 * 60 * 60 * 1000);
     function stamp(date) { return date.toISOString().replace(/\.\d{3}Z$/, 'Z'); }
-    var url = 'https://mesonet.agron.iastate.edu/json/radar?operation=list&radar=USCOMP&product=N0Q&start='
+    var url = 'https://iem.weather.im/json/radar?operation=list&radar=USCOMP&product=N0Q&start='
       + encodeURIComponent(stamp(start)) + '&end=' + encodeURIComponent(stamp(end));
     return fetch(url).then(function (res) {
       if (!res.ok) throw new Error('scans');
