@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-30T19:29:38Z",
+ "fetchedAt": "2026-12-31T19:49:09Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -14,6 +14,20 @@
  ],
  "count": 120,
  "videos": [
+  {
+   "videoId": "XXlePz_g0Q4",
+   "title": "7 Easy Party Appetizers & Sides (Deviled Eggs, Artichoke Dip & More!) | America’s Test Kitchen",
+   "channel": "America's Test Kitchen",
+   "handle": "AmericasTestKitchen",
+   "published": "2026-12-31",
+   "thumbnail": "https://i.ytimg.com/vi/XXlePz_g0Q4/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=XXlePz_g0Q4",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Entertain with confidence with seven crowd-pleasing appetizers and side dishes: from easy-to-peel steamed eggs and make-ahead baked dips to crispy stovetop gratins and steamed-bun sliders. Join Julia Collin Davison, Elle Simone Scott, Bridget Lancaster, Ashley Moore, and Christie Morrison as they share foolproof tips for curry deviled eggs, roasted artichoke dip, garlic-butter pepperoni French bread pizza, creamy stovetop potatoes and leeks, crispy sweet potato fritters, and diner-style sliders, plus get a quick guide to building an effortless charcuterie board. Curry Deviled Eggs Recipe:  Roa"
+  },
   {
    "videoId": "nVJtzGkAyM4",
    "title": "Cheap Paper Towels Cost You More",
@@ -1827,20 +1841,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "It's a Warm and Koji Thanksgiving over on my Patreon! Get all the written recipes for the season when you sign up for free:  Mashed Sweet Potatoes with Miso Brown Butter Recipe:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, and Every Night is Pizza Night) wherever books are s"
-  },
-  {
-   "videoId": "dysQNvqrPjo",
-   "title": "Avoid These Black Friday Kitchen Tool Deals",
-   "channel": "America's Test Kitchen",
-   "handle": "AmericasTestKitchen",
-   "published": "2026-11-22",
-   "thumbnail": "https://i.ytimg.com/vi/dysQNvqrPjo/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=dysQNvqrPjo",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "Hannah Crowley shares a few Black Friday deals you can skip, and recommends what to buy instead. Subscribe to America's Test Kitchen:  ​ Watch full episodes of America's Test Kitchen and Cook's Country for free on our new YouTube channel:  Watch More! ​ In The Test Kitchen:  ​ The Taste Test:  ​ Techniquely With Lan Lam:  ​ Most Popular:  Follow America's Test Kitchen: ​ Instagram:  ​ Pinterest:  ​ TikTok:  ​ Facebook:  ​ Twitter:  ​ At America’s Test Kitchen, we investigate every aspect of cooking—recipes, equipment, ingredients, and techniques—with a goal to empower and inspire home cooks. S"
   }
  ]
 }
