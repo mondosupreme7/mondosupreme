@@ -8,11 +8,14 @@
     "AVGO",
     "BMNR",
     "BRK.B",
+    "CDE",
     "COIN",
     "CRCL",
+    "FCX",
     "FSLY",
-    "GEO",
     "GOOGL",
+    "HBM",
+    "IAG",
     "IBIT",
     "IWM",
     "JPM",
@@ -22,8 +25,11 @@
     "MSTR",
     "NLY",
     "NVDA",
+    "PAAS",
+    "PSLV",
     "QQQ",
     "RBRK",
+    "SCCO",
     "SPY",
     "TSLA",
     "USAR",
@@ -58,13 +64,13 @@
       "name": "engine",
       "path": "stocks/day-trade/engine/watchlist.json",
       "found": true,
-      "count": 6
+      "count": 7
     },
     {
       "name": "archive",
       "path": "paper-trading/watchlists/2026-12-31.json",
       "found": true,
-      "count": 1
+      "count": 6
     },
     {
       "name": "cli",
