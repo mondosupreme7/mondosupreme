@@ -128,7 +128,27 @@
       if (button) button.disabled = false;
     }
   }
-  if (button) button.addEventListener('click', function () { erase(); });
-  if (boot()) firebase.auth().onAuthStateChanged(paint);
-  else say('Sign-in is not available on this page.');
+  var wired = false;
+  function wireAuth() {
+    if (wired || !boot()) return;
+    wired = true;
+    firebase.auth().onAuthStateChanged(paint);
+  }
+  if (button) button.addEventListener('click', function () {
+    if (typeof window.mondoLoadFirebase === 'function') {
+      window.mondoLoadFirebase().then(function () { wireAuth(); erase(); });
+    } else {
+      erase();
+    }
+  });
+  if (boot()) wireAuth();
+  else if (typeof window.mondoLoadFirebase === 'function') {
+    paint(null);
+    if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(wireAuth);
+    else document.addEventListener('mondo-firebase', function () {
+      window.mondoLoadFirebase().then(wireAuth);
+    }, { once: true });
+  } else {
+    say('Sign-in is not available on this page.');
+  }
 })();

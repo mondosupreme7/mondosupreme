@@ -1401,6 +1401,7 @@
       firebase.auth().onAuthStateChanged(paintOwner);
     }
     attachChip();
+    document.addEventListener('mondo-firebase', attachChip);
     document.addEventListener('DOMContentLoaded', function () {
       attachChip();
       setTimeout(attachChip, 0);
@@ -1413,15 +1414,21 @@
       setMenu(false);
       var pageBtn = document.getElementById('ownerBtn') || document.getElementById('owner');
       if (pageBtn) { pageBtn.click(); return; }
-      if (!bootFirebase()) return;
-      attachChip();
-      var user = firebase.auth().currentUser;
-      if (isOwnerUser()) {
-        firebase.auth().signOut().catch(function () {});
+      function openOwner() {
+        if (!bootFirebase()) return;
+        attachChip();
+        if (isOwnerUser()) {
+          firebase.auth().signOut().catch(function () {});
+          return;
+        }
+        if (!ownerDialog) ownerDialog = buildOwnerDialog();
+        if (typeof ownerDialog.showModal === 'function' && !ownerDialog.open) ownerDialog.showModal();
+      }
+      if (!bootFirebase() && typeof window.mondoLoadFirebase === 'function') {
+        window.mondoLoadFirebase().then(openOwner);
         return;
       }
-      if (!ownerDialog) ownerDialog = buildOwnerDialog();
-      if (typeof ownerDialog.showModal === 'function' && !ownerDialog.open) ownerDialog.showModal();
+      openOwner();
     });
 
     armDialogs(document);
@@ -1520,7 +1527,16 @@
     } catch (e) { return ''; }
   }
   function writeVisit(place) {
-    if (!bootFirebase() || !firebase.database) return;
+    if (!bootFirebase() || !firebase.database) {
+      if (typeof window.mondoLoadFirebase === 'function' && !writeVisit.waiting) {
+        writeVisit.waiting = true;
+        document.addEventListener('mondo-firebase', function () {
+          writeVisit.waiting = false;
+          writeVisit(place);
+        }, { once: true });
+      }
+      return;
+    }
     var id = visitorId();
     if (!id) return;
     var width = Math.max(0, Math.round(screen.width || 0));
