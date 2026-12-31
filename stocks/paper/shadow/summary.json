@@ -6,7 +6,7 @@
   "informationalOnly": true,
   "note": "Near-miss ideas tracked with zero money. Not Strategy Tester passes. Informational only.",
   "empty": true,
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "nominalNotionalUsd": 1000.0,
   "nominalNotionalNote": "Used only as the order_$ input to the frozen impact term. Not money.",
   "rules": [],
