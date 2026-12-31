@@ -158,20 +158,20 @@ html[data-theme] .paper-banner,html[data-theme] .paper-callout,html[data-theme] 
   .paper-dl dt{margin-top:4px}
 }
 
-/* Fixed phone chrome: no dvh and no safe-area on the bars. */
+/* Fixed phone chrome: no dvh; bars keep clear of device safe areas. */
 @media (max-width:900px){
-  html:not(.cinder-live){--nav-h:48px;--dock-h:56px;--safe-top:0px;--safe-bot:0px}
-  html:not(.cinder-live) .studio-nav{padding-top:0;padding-right:8px;padding-left:8px}
-  html:not(.cinder-live) .studio-dock{height:var(--dock-h);padding:6px 4px 0}
+  html:not(.cinder-live){--nav-h:48px;--dock-h:calc(56px + var(--safe-bot, 0px))}
+  html:not(.cinder-live) .studio-nav{padding-top:var(--safe-top, 0px);padding-right:8px;padding-left:8px}
+  html:not(.cinder-live) .studio-dock{height:var(--dock-h);padding:6px 4px var(--safe-bot, 0px)}
   html.paper-page,html.paper-page body,
   html.challenge-page,html.challenge-page body{
-    scroll-padding-top:calc(var(--nav-h, 48px) + 16px);
+    scroll-padding-top:calc(var(--nav-h, 48px) + var(--safe-top, 0px) + 16px);
     scroll-padding-bottom:calc(var(--dock-h, 56px) + 32px)
   }
-  html.paper-page body,html.challenge-page body{padding-top:var(--nav-h, 48px);padding-bottom:0}
+  html.paper-page body,html.challenge-page body{padding-top:calc(var(--nav-h, 48px) + var(--safe-top, 0px));padding-bottom:0}
 }
 @media (max-width:900px) and (max-height:720px){
-  html:not(.cinder-live){--nav-h:44px;--dock-h:52px}
+  html:not(.cinder-live){--nav-h:44px;--dock-h:calc(52px + var(--safe-bot, 0px))}
 }
 
 /* Stretch goal and the public trade log. Same blocks on /stocks/ and /stocks/paper/. */
