@@ -5,3 +5,18 @@ wrangler.jsonc
 .assetsignore
 .wrangler
 /archive
+
+# Internal tooling, tests, and research. Not loaded by any page.
+# ops/state/*.json stays public: scheduled routines read those files over HTTP.
+/ops/*
+!/ops/state/
+/scripts/
+/workers/
+/tests/
+/research/
+/paper-trading/
+/stocks/.rerun/
+/stocks/day-trade/engine/
+/stocks/config-drift.md
+/.nojekyll
+/CNAME
