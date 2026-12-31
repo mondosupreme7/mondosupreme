@@ -6,9 +6,11 @@ Python 3 standard library only.
   python3 ops/check_asset_versions.py
   python3 ops/check_asset_versions.py --base origin/main
 
-With no --base, behaviour is unchanged: every HTML tag that loads a SHELL
-asset must use the SHELL ?v= key, and shell.js / shell.css must agree on
-every page.
+With no --base, every HTML tag that loads a SHELL asset must use the
+SHELL ?v= key, shell.js / shell.css must agree on every page, and any
+local CSS/JS asset loaded from <script>/<link> tags must use the same
+?v= value on every page (relative URLs are resolved against the page;
+a tag without ?v= counts as a different value).
 
 With --base <ref>, also require a CACHE bump when the PR changes a SHELL
 file, a ?v= key, or sw.js itself. Changed files come from
@@ -41,6 +43,7 @@ class TagParser(HTMLParser):
     def __init__(self):
         HTMLParser.__init__(self)
         self.urls = []
+        self.located = []
 
     def handle_starttag(self, tag, attrs):
         if tag not in ("script", "link"):
@@ -49,6 +52,7 @@ class TagParser(HTMLParser):
         url = data.get("src") or data.get("href")
         if url:
             self.urls.append(url)
+            self.located.append((url, self.getpos()[0]))
 
 
 def read(path):
@@ -217,6 +221,80 @@ def check_shell_versions(pages):
         for ver in sorted(groups, key=lambda item: (item is None, str(item))):
             shown = ver if ver is not None else "(none)"
             detail.append("v=%s on %s" % (shown, ", ".join(groups[ver])))
+        mismatches.append("%s versions differ: %s" % (asset, "; ".join(detail)))
+    return mismatches
+
+
+def page_refs(path):
+    """Return (url, line) for every script src / link href on the page."""
+    parser = TagParser()
+    parser.feed(read(path))
+    return parser.located
+
+
+def resolve_page_asset(page, url):
+    """Resolve a local tag URL against its page to (site path, ?v= or None).
+
+    Relative URLs such as paper/paper.js on stocks/index.html and
+    ../paper/paper.js on stocks/challenge/index.html both resolve to
+    /stocks/paper/paper.js, so the same file is compared across pages.
+    Returns None for external, protocol-relative, and data: URLs.
+    """
+    if not url or url.startswith(("http://", "https://", "//", "data:")):
+        return None
+    clean = url.split("#", 1)[0]
+    path_part, _sep, query = clean.partition("?")
+    if not path_part:
+        return None
+    ver = None
+    for item in query.split("&"):
+        if item.startswith("v=") and len(item) > 2:
+            ver = item[2:]
+            break
+    if path_part.startswith("/"):
+        joined = path_part
+    else:
+        folder = os.path.dirname(page)
+        joined = "/" + (folder + "/" if folder else "") + path_part
+    return normalize_asset_path(joined), ver
+
+
+def version_sort_key(ver):
+    if ver is None:
+        return (2, 0, "")
+    if ver.isdigit():
+        return (0, int(ver), "")
+    return (1, 0, ver)
+
+
+def check_shared_asset_versions(pages):
+    """Fail when one local asset is loaded with different ?v= values.
+
+    A tag with no ?v= counts as its own value, so a page that loads
+    /coast.css while others load /coast.css?v=6 is reported too.
+    """
+    seen = {}
+    for path in pages:
+        page = rel(path)
+        for url, line in page_refs(path):
+            parsed = resolve_page_asset(page, url)
+            if not parsed:
+                continue
+            asset, ver = parsed
+            if not asset.endswith((".css", ".js", ".mjs")):
+                continue
+            seen.setdefault(asset, {}).setdefault(ver, []).append(
+                "%s:%d" % (page, line)
+            )
+    mismatches = []
+    for asset in sorted(seen):
+        groups = seen[asset]
+        if len(groups) <= 1:
+            continue
+        detail = []
+        for ver in sorted(groups, key=version_sort_key):
+            shown = "v=%s" % ver if ver is not None else "no ?v="
+            detail.append("%s on %s" % (shown, ", ".join(groups[ver])))
         mismatches.append("%s versions differ: %s" % (asset, "; ".join(detail)))
     return mismatches
 
@@ -423,12 +501,16 @@ def run_page_checks():
     pages = html_files()
     mismatches = check_shell_against_pages(versions, pages)
     mismatches.extend(check_shell_versions(pages))
+    mismatches.extend(check_shared_asset_versions(pages))
     if mismatches:
         print("Asset version mismatches:")
         for line in mismatches:
             print("  " + line)
         return 1
-    print("Asset versions match sw.js SHELL, and shell.js/shell.css agree on every page.")
+    print(
+        "Asset versions match sw.js SHELL, shell.js/shell.css agree on every page, "
+        "and every shared CSS/JS asset uses one ?v= value."
+    )
     return 0
 
 
