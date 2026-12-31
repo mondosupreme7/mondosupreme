@@ -47,7 +47,7 @@
   var radarCaches = {};
   var radarSource = 'iem';
   var radarHasFuture = true;
-  var autoplay = true;
+  var autoplay = false; // Start on the latest observation; Play starts the loop.
   var radarToken = 0;
   var map, pin, nexradLayer, shipLayer, shipLoaded = false;
   var frames = [];
@@ -485,8 +485,41 @@
   function frameCaption(frame) {
     var rel = relLabel(frame.time, Date.now());
     var phase = phaseOf(frame);
+    if (frame.kind === 'forecast') return 'Future · ' + clockLabel(frame.time);
     if (rel === 'Now' || phase === 'Now') return 'Now · ' + clockLabel(frame.time);
     return phase + ' · ' + clockLabel(frame.time);
+  }
+  function durationLabel(mins) {
+    if (mins < 60) return mins + ' min';
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    return h + ' hr' + (m ? ' ' + m + ' min' : '');
+  }
+  function ageLabel(frame) {
+    if (frame.kind === 'forecast') {
+      var ahead = Math.round((frame.time - Date.now()) / 60000);
+      return ahead > 0 ? 'Forecast · in ' + durationLabel(ahead) : 'Forecast';
+    }
+    var mins = Math.max(0, Math.floor((Date.now() - frame.time) / 60000));
+    var label = mins < 1 ? 'Observed just now' : 'Observed ' + durationLabel(mins) + ' ago';
+    if (frame.fallback) label += ' · RainViewer';
+    else if (Date.now() - latestObservedTime() > 30 * 60000) label += ' · Delayed';
+    return label;
+  }
+  function latestIndex() {
+    var latest = -1;
+    frames.forEach(function (frame, i) {
+      if (frame.kind !== 'forecast' && frame.ok !== false && (latest < 0 || frame.time > frames[latest].time)) latest = i;
+    });
+    return latest;
+  }
+  function latestObservedTime() {
+    var i = latestIndex();
+    return i < 0 ? 0 : frames[i].time;
+  }
+  function showLatest() {
+    var i = latestIndex();
+    return showFrame(i < 0 ? 0 : i, true);
   }
   function nextGood(from, dir) {
     if (!frames.length) return 0;
@@ -517,7 +550,7 @@
     var stamp = $('wxStamp');
     if (stamp) stamp.textContent = caption;
     var phase = $('wxPhase');
-    if (phase) phase.textContent = phaseOf(frame);
+    if (phase) phase.textContent = ageLabel(frame);
     var read = $('wxScrubRead');
     if (read) read.textContent = caption;
     var scrub = $('wxScrub');
@@ -571,7 +604,7 @@
       setTimeout(function () { finish(loaded > 0); }, 5000);
     });
   }
-  function showFrame(index) {
+  function showFrame(index, initial) {
     if (!frames.length) return Promise.resolve();
     var token = ++showToken;
     var dir = index >= frameIndex ? 1 : -1;
@@ -579,11 +612,21 @@
     if (target < 0) return Promise.resolve();
     var layer = frameLayers[target];
     syncLiveUnderlay();
+    // Keep an already visible frame on screen when playback starts or the slider returns to it.
+    if (layer && layer._wxVisible && target === frameIndex && map.hasLayer(layer)) {
+      frameLayers.forEach(function (other, i) {
+        if (other && i !== target && map.hasLayer(other)) map.removeLayer(other);
+      });
+      layer.setOpacity(rainOn ? opacity : 0);
+      paintChrome();
+      return Promise.resolve();
+    }
     return whenReady(layer).then(function (ok) {
       if (token !== showToken) return;
       if (!ok) {
         frames[target].ok = false;
         if (layer && map.hasLayer(layer)) map.removeLayer(layer);
+        if (initial && latestIndex() >= 0) return showFrame(latestIndex(), true);
         var skip = nextGood(target + dir, dir);
         if (skip < 0) return;
         return showFrame(skip);
@@ -593,9 +636,11 @@
         if (!other) return;
         if (i === frameIndex) {
           if (!map.hasLayer(other)) other.addTo(map);
+          other._wxVisible = true;
           other.setOpacity(rainOn ? opacity : 0);
           if (other.bringToFront) other.bringToFront();
         } else if (map.hasLayer(other)) {
+          other._wxVisible = false;
           other.setOpacity(0);
           map.removeLayer(other);
         }
@@ -699,13 +744,14 @@
         built.push({ kind: 'obs', time: t, comp: iemStamp(t), ok: true });
       }
     }
+    var observedLatest = built.length ? built.reduce(function (max, frame) { return Math.max(max, frame.time); }, 0) : latest;
     var forecastCount = 0;
     if (futureOn && cache.hrrr) {
       var runMs = cache.hrrr.runMs;
       for (var lead = 15; lead <= cache.hrrr.maxLead; lead += 15) {
         var when = runMs + lead * 60 * 1000;
-        if (when <= latest) continue;
-        if (when > latest + 60 * 60 * 1000) break;
+        if (when <= observedLatest) continue;
+        if (when > observedLatest + 60 * 60 * 1000) break;
         built.push({
           kind: 'forecast',
           time: when,
@@ -723,19 +769,15 @@
       frames = good;
       forecastCount = frames.filter(function (frame) { return frame.kind === 'forecast'; }).length;
       frameLayers = frames.map(makeLayer);
-      var nowIndex = Math.max(0, frames.length - 1);
-      for (var n = frames.length - 1; n >= 0; n--) {
-        if (frames[n].kind !== 'forecast' && frames[n].ok !== false) { nowIndex = n; break; }
-      }
       var crt = document.querySelector('.wx-crt');
       radarHasFuture = forecastCount > 0;
       if (crt) crt.classList.toggle('is-past', !radarHasFuture);
       syncLiveUnderlay();
-      showFrame(0).then(function () {
-        if (autoplay) play();
+      showLatest().then(function () {
+        if (token !== radarToken) return;
+        if (wasPlaying || autoplay) play();
+        preloadFrames();
       });
-      preloadFrames();
-      if (wasPlaying && !autoplay) play();
       if (radarHasFuture) note('Looping past, now, and the forecast.');
       else note('This source loops past to now.');
     });
@@ -746,14 +788,12 @@
     function stamp(date) { return date.toISOString().replace(/\.\d{3}Z$/, 'Z'); }
     var url = 'https://iem.weather.im/json/radar?operation=list&radar=USCOMP&product=N0Q&start='
       + encodeURIComponent(stamp(start)) + '&end=' + encodeURIComponent(stamp(end));
-    return fetch(url).then(function (res) {
-      if (!res.ok) throw new Error('scans');
-      return res.json();
-    }).then(function (data) {
+    return getJSON(url).then(function (data) {
       return ((data && data.scans) || []).map(function (scan) {
         var ms = Date.parse(scan.ts);
         return { kind: 'obs', time: ms, comp: iemStamp(ms), ok: true };
-      }).filter(function (frame) { return Number.isFinite(frame.time); });
+      }).filter(function (frame) { return Number.isFinite(frame.time); })
+      .sort(function (a, b) { return a.time - b.time; });
     });
   }
   function noaaImage(time) {
@@ -778,8 +818,7 @@
       });
   }
   function loadRain() {
-    return fetch('https://api.rainviewer.com/public/weather-maps.json')
-      .then(function (res) { if (!res.ok) throw new Error('rain'); return res.json(); })
+    return getJSON('https://api.rainviewer.com/public/weather-maps.json')
       .then(function (data) {
         var host = data.host || 'https://tilecache.rainviewer.com';
         var radar = data.radar || {};
@@ -796,9 +835,53 @@
       });
   }
   function loadIem() {
-    return Promise.all([loadRecentScans().catch(function () { return null; }), findLatest(), futureOn ? findHrrr() : Promise.resolve(null)])
+    var includeFuture = futureOn;
+    var observations = loadRecentScans().catch(function () { return null; }).then(function (scans) {
+      function verify(tries) {
+        if (scans && scans.length) {
+          var last = scans[scans.length - 1];
+          return probeUrl(tileUrl(last, 2, 1, 1)).then(function (ok) {
+            if (ok) return { scans: scans, latest: last.time };
+            scans.pop();
+            if (tries < 2 && scans.length) return verify(tries + 1);
+            return findLatest().then(function (latest) { return { scans: null, latest: latest }; });
+          });
+        }
+        return findLatest().then(function (latest) { return { scans: scans, latest: latest }; });
+      }
+      return verify(0);
+    });
+    return Promise.all([observations, includeFuture ? findHrrr() : Promise.resolve(null)])
       .then(function (pair) {
-        return { at: Date.now(), scans: pair[0], latest: pair[1], hrrr: pair[2], mode: 'iem' };
+        var pack = { at: Date.now(), scans: pair[0].scans, latest: pair[0].latest, hrrr: pair[1], mode: 'iem' };
+        if (Date.now() - pack.latest <= 30 * 60000) return pack;
+        return loadRain().then(function (alt) {
+          var observed = alt.frames.filter(function (frame) { return frame.kind !== 'forecast'; })
+            .sort(function (a, b) { return a.time - b.time; });
+          var last = observed[observed.length - 1];
+          if (!last || last.time <= pack.latest) return pack;
+          return probeUrl(sampleUrl(last)).then(function (ok) {
+            if (!ok) return pack;
+            var built = observed.map(function (frame) {
+              frame.fallback = true;
+              return frame;
+            });
+            if (includeFuture && pack.hrrr) {
+              for (var lead = 15; lead <= pack.hrrr.maxLead; lead += 15) {
+                var when = pack.hrrr.runMs + lead * 60000;
+                if (when <= last.time) continue;
+                if (when > last.time + 60 * 60000) break;
+                built.push({ kind: 'forecast', time: when, lead: pad4(lead), run: pack.hrrr.run, comp: '', ok: true });
+              }
+            } else if (includeFuture) {
+              built = built.concat(alt.frames.filter(function (frame) { return frame.kind === 'forecast'; }));
+            }
+            return {
+              at: Date.now(), frames: built, mode: 'built', fallback: true,
+              hasFuture: built.some(function (frame) { return frame.kind === 'forecast'; })
+            };
+          });
+        }).catch(function () { return pack; });
       });
   }
   function loadRadar() {
@@ -822,6 +905,7 @@
     });
   }
   function applyBuilt(pack) {
+    var wasPlaying = playing;
     var token = ++radarToken;
     keepGoodFrames(pack.frames || []).then(function (good) {
       if (token !== radarToken || !map) return;
@@ -832,8 +916,11 @@
       var crt = document.querySelector('.wx-crt');
       if (crt) crt.classList.toggle('is-past', !radarHasFuture);
       syncLiveUnderlay();
-      showFrame(0).then(function () { if (autoplay) play(); });
-      if (!pack.frames || !pack.frames[0] || !pack.frames[0].image) preloadFrames();
+      showLatest().then(function () {
+        if (token !== radarToken) return;
+        if (wasPlaying || autoplay) play();
+        if (!pack.frames || !pack.frames[0] || !pack.frames[0].image) preloadFrames();
+      });
       if (radarHasFuture) note('Looping past, now, and the forecast.');
       else note('This source loops past to now.');
     });
@@ -848,7 +935,6 @@
       var playPath = playBtn.querySelector('path');
       if (playPath) playPath.setAttribute('d', 'M6 5h4v14H6zm8 0h4v14h-4z');
     }
-    if (frameIndex >= frames.length - 1) frameIndex = 0;
     function tick() {
       if (!playing) return;
       showFrame(frameIndex + 1).then(function () {
@@ -1397,7 +1483,8 @@
       $('wxPast').setAttribute('aria-pressed', on ? 'false' : 'true');
       $('wxFuture').setAttribute('aria-pressed', on ? 'true' : 'false');
       save();
-      if (radarCache) applyRadar(radarCache);
+      if (radarCache && radarCache.mode === 'built') loadRadar();
+      else if (radarCache) applyRadar(radarCache);
       else loadRadar();
     }
     $('wxPast').addEventListener('click', function () { setHorizon(false); });
@@ -1413,6 +1500,12 @@
       if (event.detail && event.detail.muted) stopMusic();
     });
     setInterval(loadRadar, 8 * 60 * 1000);
+    setInterval(function () { if (!document.hidden) paintChrome(); }, 60000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      paintChrome();
+      if (map && radarCache && Date.now() - radarCache.at >= 8 * 60 * 1000) loadRadar();
+    });
     if (needIp) lookupAndApply();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
