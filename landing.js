@@ -168,6 +168,12 @@
     once();
   }
   function connectHits() {
+    if (typeof firebase !== 'undefined' && configured() && !firebase.apps.length &&
+        !(firebase.initializeApp && firebase.initializeApp._mondoAppCheck) &&
+        typeof window.mondoLoadFirebase === 'function') {
+      window.mondoLoadFirebase().then(connectHits, function () { useLocalFallback(); });
+      return;
+    }
     if (typeof firebase === 'undefined' || !configured()) {
       useLocalFallback();
       return;
@@ -194,7 +200,8 @@
     var year = document.getElementById('yr');
     if (year) year.textContent = String(new Date().getFullYear());
     paintInitial();
-    if (typeof firebase !== 'undefined' && configured()) {
+    if (typeof firebase !== 'undefined' && configured() &&
+        (firebase.apps.length || firebase.initializeApp._mondoAppCheck || typeof window.mondoLoadFirebase !== 'function')) {
       connectHits();
     } else if (typeof window.mondoLoadFirebase === 'function') {
       if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(connectHits);

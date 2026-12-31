@@ -26,6 +26,8 @@
   var idleTimer = null;
   var listenersArmed = false;
   var probePending = false;
+  window.__mondoLocalAuth = 'pending';
+  window.__mondoFirebaseFailed = false;
   var nativeOpen = null;
   try {
     if (typeof indexedDB !== 'undefined' && indexedDB && indexedDB.open) nativeOpen = indexedDB.open.bind(indexedDB);
@@ -39,6 +41,7 @@
 
   function fireReady() {
     window.__mondoFirebaseReady = true;
+    window.__mondoFirebaseFailed = false;
     if (dispatched) return;
     dispatched = true;
     try { document.dispatchEvent(new Event('mondo-firebase')); } catch (e) {}
@@ -188,6 +191,10 @@
       var i = 0;
       function fail(src) {
         if (loadPromise === promise) loadPromise = null;
+        window.__mondoFirebaseFailed = true;
+        // Allow another interaction or the Retry button to try again.
+        armInteractions();
+        try { document.dispatchEvent(new Event('mondo-firebase-error')); } catch (e) {}
         reject(new Error('Failed to load ' + src));
       }
       function next() {
@@ -241,11 +248,16 @@
     }, IDLE_DELAY_MS);
   }
 
-  function armDeferred() {
+  function armInteractions() {
     if (loadPromise || listenersArmed) return;
     listenersArmed = true;
     window.addEventListener('pointerdown', onInteract, { once: true, passive: true, capture: true });
     window.addEventListener('keydown', onInteract, { once: true, passive: true, capture: true });
+  }
+
+  function armDeferred() {
+    if (loadPromise || listenersArmed) return;
+    armInteractions();
     if (document.readyState === 'complete') {
       scheduleIdle();
     } else {
@@ -261,6 +273,7 @@
   }
 
   if (hasAuthHint()) {
+    window.__mondoLocalAuth = 'signed-in';
     loadFirebase().catch(function () {});
     return;
   }
@@ -269,6 +282,7 @@
   probePending = true;
   try { window[PROBE_FLAG] = true; } catch (e) {}
   probeIndexedDb().then(function (found) {
+    window.__mondoLocalAuth = found || hasAuthHint() ? 'signed-in' : 'signed-out';
     if (found) {
       setHint();
       loadFirebase().catch(function () {});
@@ -276,6 +290,7 @@
     endProbe();
     if (!found && !loadPromise) armDeferred();
   }, function () {
+    window.__mondoLocalAuth = hasAuthHint() ? 'signed-in' : 'signed-out';
     endProbe();
     if (!loadPromise) armDeferred();
   });

@@ -455,7 +455,10 @@
   function db() {
     if (typeof firebase === 'undefined' || !window.MONDO_BOARD_CONFIG || !window.MONDO_BOARD_CONFIG.apiKey) return null;
     try {
-      if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG);
+      if (!firebase.apps.length) {
+        if (!firebase.initializeApp._mondoAppCheck) return null;
+        firebase.initializeApp(window.MONDO_BOARD_CONFIG);
+      }
       return firebase.database();
     } catch (e) {
       return null;

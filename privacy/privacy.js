@@ -130,6 +130,12 @@
     }
   }
   var wired = false;
+  function loadFailed() {
+    if (wired) return;
+    if (button) button.hidden = window.__mondoLocalAuth === 'signed-in';
+    if (window.__mondoLocalAuth === 'signed-in') say('Couldn’t load sign-in. Try again.');
+    else paint(null);
+  }
   function wireAuth() {
     if (wired || !boot()) return;
     wired = true;
@@ -137,7 +143,7 @@
   }
   if (button) button.addEventListener('click', function () {
     if (typeof window.mondoLoadFirebase === 'function') {
-      window.mondoLoadFirebase().then(function () { wireAuth(); erase(); });
+      window.mondoLoadFirebase().then(function () { wireAuth(); erase(); }).catch(loadFailed);
     } else {
       erase();
     }
@@ -147,9 +153,16 @@
     // Auth is not known yet: stay neutral instead of showing the signed-out text.
     if (button) button.hidden = true;
     say('Checking sign-in…');
-    if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(wireAuth);
+    var earlySignedOut = function () {
+      if (!wired && window.__mondoLocalAuth === 'signed-out' && !window.__mondoFirebaseFailed) paint(null);
+    };
+    earlySignedOut();
+    if (window.__mondoFirebaseFailed) loadFailed();
+    document.addEventListener('mondo-auth-probe', earlySignedOut);
+    document.addEventListener('mondo-firebase-error', loadFailed);
+    if (window.__mondoFirebaseReady) window.mondoLoadFirebase().then(wireAuth).catch(loadFailed);
     else document.addEventListener('mondo-firebase', function () {
-      window.mondoLoadFirebase().then(wireAuth);
+      window.mondoLoadFirebase().then(wireAuth).catch(loadFailed);
     }, { once: true });
   } else {
     say('Sign-in is not available on this page.');

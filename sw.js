@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v69';
+var CACHE = 'mondo-shell-v70';
 /* Runtime entries (pages, feeds, other assets) share CACHE with the precached shell but are capped. */
 var RUNTIME_MAX_ENTRIES = 80;
 var RUNTIME_MAX_BYTES = 16 * 1024 * 1024;
@@ -9,12 +9,12 @@ var SHELL = [
   '/',
   '/manifest.json',
   '/theme-boot.js?v=4',
-  '/firebase-boot.js?v=4',
+  '/firebase-boot.js?v=5',
   '/home.css?v=27',
   '/home.js?v=23',
   '/shell.css?v=39',
   '/shell.js?v=47',
-  '/readable.css?v=37',
+  '/readable.css?v=38',
   '/fonts/inter-latin.woff2',
   '/fonts/newsreader-latin.woff2',
   '/fonts/jetbrains-mono-latin.woff2',
