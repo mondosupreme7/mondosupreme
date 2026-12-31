@@ -3,8 +3,8 @@ name: Update daily YouTube recipe pool
 # Reads public cooking-channel RSS feeds into daily-recipe/daily.json.
 # YouTube's feed endpoint often answers 404 for a few hours; the script
 # falls back to the public channel page and keeps the last good file.
-# Pushes as the mondosupreme-data-bot App, which starts pages.yml, so that
-# workflow deploys the site when the data changes.
+# Pushes as the mondosupreme-data-bot App. Cloudflare Workers Builds deploys
+# each push to main, so the site updates when the data changes.
 
 on:
   schedule:

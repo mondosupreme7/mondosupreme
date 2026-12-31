@@ -9,7 +9,7 @@ name: Check planting seed links
 # The older planting-links.yml still checks source and seed URLs and manages the
 # planting-links issue. This job adds the public state file, homepage and search
 # redirects, and out-of-stock flags.
-# Pushes as the mondosupreme-data-bot App, which starts pages.yml and deploys the site.
+# Pushes as the mondosupreme-data-bot App. Cloudflare Workers Builds deploys each push to main.
 
 on:
   schedule:

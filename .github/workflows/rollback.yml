@@ -2,7 +2,8 @@ name: Rollback
 
 # One-click rollback of main. Reverts a commit (or everything after a commit)
 # with git revert, pushes the revert to main as the mondosupreme-data-bot App
-# (the only actor a branch rule lets bypass ci-gate). The push starts pages.yml.
+# (the only actor a branch rule lets bypass ci-gate). Cloudflare Workers Builds
+# deploys the push to main.
 # History is never rewritten: no reset, no force-push.
 #
 # Run it: Actions tab -> Rollback -> Run workflow.

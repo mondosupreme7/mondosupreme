@@ -20,14 +20,13 @@ name: Paper day-trade book
 # and the NYSE calendar and exits 0 outside the window. A second start inside
 # the window is a no-op and does not open a second paper entry. The job if:
 # lines do run a schedule event; they are not what kept a morning from starting.
-# The commit message has [skip ci], so the push does not start pages.yml.
-# This job deploys the site itself when the book changes.
-# Upload and deploy are separate. Deploy runs only after the upload step
-# succeeds, and it waits on the same pages queue as Deploy GitHub Pages. A
-# merge starts both workflows; deploying in the upload's own job then sees
-# no github-pages artifact.
+# The commit message carries no skip marker, so the push to main starts a
+# Cloudflare Workers Builds deploy of mondosupreme-site. This job does not
+# deploy the site itself. (Workers Builds skips commits marked to skip CI,
+# which is why the old message left day-trade updates off the site until a
+# later commit.)
 # Editing stocks/.rerun/day-trade on main runs the same auto step as the cron,
-# then the same commit and Pages deploy. The push path is only that marker,
+# then the same commit. The push path is only that marker,
 # so the book commit cannot start another run. shadow.json is written at the
 # close review, so the commit adds it only when the file is already there.
 # The premarket step archives the 9:15 pre-open watchlist once to
@@ -67,8 +66,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: day-trade-book
@@ -98,8 +95,6 @@ jobs:
   trade:
     needs: test
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
-    outputs:
-      uploaded: ${{ steps.upload.outputs.uploaded }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -166,43 +161,8 @@ jobs:
               git add paper-trading/logs
             fi
           fi
-          bash scripts/commit_and_push.sh "Update paper day-trade book [skip ci]" "Day-trade book unchanged."
-
-      - name: Configure Pages
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        with:
-          enablement: true
-
-      - name: Upload Pages artifact
-        id: pages
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: .
-          include-hidden-files: true
-
-      - name: Record the pages upload
-        id: upload
-        if: steps.pages.outcome == 'success'
-        run: echo "uploaded=true" >> "$GITHUB_OUTPUT"
+          bash scripts/commit_and_push.sh "Update paper day-trade book" "Day-trade book unchanged."
 
       - name: Fail when the paper book published nothing new
         if: steps.book.outcome == 'failure'
         run: exit 1
-
-  deploy:
-    needs: trade
-    if: needs.trade.outputs.uploaded == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

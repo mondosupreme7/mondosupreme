@@ -9,8 +9,8 @@ name: Update cruise positions
 # while the tab is visible. Set the AISSTREAM_API_KEY
 # repository secret from an aisstream.io account key. The job never prints
 # the key.
-# Pushes as the mondosupreme-data-bot App, which starts pages.yml, so that
-# workflow deploys the site when the data changes.
+# Pushes as the mondosupreme-data-bot App. Cloudflare Workers Builds deploys
+# each push to main, so the site updates when the data changes.
 
 on:
   schedule:

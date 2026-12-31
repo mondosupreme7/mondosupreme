@@ -26,7 +26,7 @@
 
 [Word Ladder](https://mondosupreme.com/ladder/) is a daily four-letter ladder. Change one letter at a time; every rung has to be a word in `ladder/words.js`. The same puzzle is up for every visitor that day. Progress and the streak stay on this device under `mondosupreme.ladder.v1`.
 
-The static site at the repo root is published to GitHub Pages on every push to `main`. A hash or query on `/` is forwarded to `/recipes/` so older recipe links keep working.
+The static site at the repo root is published by the Cloudflare Worker `mondosupreme-site` (Cloudflare Workers Builds) on every push to `main`. A hash or query on `/` is forwarded to `/recipes/` so older recipe links keep working.
 
 The stocks pages are paper only and informational, not financial advice, and not a claim that any setup makes money. The day-trade shadow log at `stocks/day-trade/shadow.json` records signals the live rules blocked, a no-cap exit of each taken trade, and a shadow-only 5-minute VWAP reclaim. It uses 5-minute bars and 0.05% slippage per side. Nothing in that log is promoted into the live rules until a variant has at least 60 signals and the lower bound of its bootstrap 95% confidence interval is above 0. The log does not promote anything by itself. `scripts/replay-swing-scan.py` rebuilds the swing scan for recent sessions from data available at each close and is run by hand, not on a schedule. The paper stretch goal stays pending, with no start date and no deadline, until the book's first filled official entry.
 

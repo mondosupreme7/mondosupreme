@@ -70,8 +70,8 @@ jobs:
     approach: >
       workflow_run completion of the PR-triggered workflows. The script checks
       every check on the head commit, then squash-merges a non-draft same-repo PR
-      from mondosupreme7 into main with --match-head-commit, and dispatches
-      pages.yml (a GITHUB_TOKEN merge does not start it). workflow_run is
+      from mondosupreme7 into main with --match-head-commit. Cloudflare Workers
+      Builds deploys the merge commit on main. workflow_run is
       used so the guards come from main and a PR cannot edit the rules that judge
       it. It never checks out PR code. pull_request_target is not used because
       GitHub blocks that event by default on public repositories.
@@ -81,8 +81,8 @@ jobs:
       - Failed checks, a merge conflict, or a do-not-merge or hold label also leave the PR for Director with needs-director.
       - Draft PRs, fork PRs, other authors, and bases other than main are ignored.
     caveat: >
-      Merges made with GITHUB_TOKEN skip every push-triggered workflow. pages.yml
-      is dispatched by the script. stocks/.rerun/ markers are guarded because their
+      Merges made with GITHUB_TOKEN skip every push-triggered workflow, but
+      Cloudflare Workers Builds still deploys them. stocks/.rerun/ markers are guarded because their
       whole purpose is a push trigger. Other push-path runs (for example a change to
       scripts/update_crypto.py) skip their post-merge run; their tests already ran
       on the PR and their scheduled runs still happen.
@@ -112,7 +112,7 @@ jobs:
     credit_weight: high                                # headless browser runs in a bot box
     secrets_needed: []
     notes:
-      - Do not commit reports to main (each commit redeploys Pages). Use artifacts plus the issue.
+      - Do not commit reports to main (each commit starts a Cloudflare Workers Builds deploy). Use artifacts plus the issue.
 
   - id: J02
     name: Daily Mondosupreme improvements
@@ -181,8 +181,8 @@ jobs:
       C: [Fetch captions, write the recipe, categorize, publish through a cloud agent PR]
     approach: >
       Daily at about 8:37 a.m. New York time (12:37 and 13:37 UTC, idempotent).
-      Rewrites the pending file only when the list changes, commits it, and
-      dispatches pages.yml. The recipe routine runs only when pendingCount is
+      Rewrites the pending file only when the list changes and commits it;
+      Cloudflare Workers Builds deploys that push. The recipe routine runs only when pendingCount is
       above 0 and latestId is one it has not handled. To drop a non-recipe video,
       add its id to ops/state/backyard-chef-ignore.json.
     wakes_per_week: {now: 7, after: "~2 (est, one per upload day)"}
@@ -323,7 +323,7 @@ jobs:
 # These are deterministic already; none uses an LLM.
 # --------------------------------------------------------------------------
 existing_workflows:
-  - {file: day-trade.yml, name: Paper day-trade book, schedule: "18 crons Mon-Fri, UTC, covering 9:11 AM to 4:43 PM ET in EST and EDT", also: "pull_request and push on stocks/.rerun/day-trade, workflow_dispatch", does: "premarket_plan, intraday_step, eod_review, shadow_log, export_public; commits book.json, ledger, plans, reviews, watchlist archive, buys.json; deploys Pages", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
+  - {file: day-trade.yml, name: Paper day-trade book, schedule: "18 crons Mon-Fri, UTC, covering 9:11 AM to 4:43 PM ET in EST and EDT", also: "pull_request and push on stocks/.rerun/day-trade, workflow_dispatch", does: "premarket_plan, intraday_step, eod_review, shadow_log, export_public; commits book.json, ledger, plans, reviews, watchlist archive, buys.json; Cloudflare Workers Builds deploys the commit", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
   - {file: paper-settlement.yml, name: Settle paper book, schedule: "settle at or after 4:30 PM ET; Worker dispatch 4:35 PM ET (21:35 UTC in EST, 20:35 UTC in EDT); GitHub backup cron 45 21 * * 1-5", also: "pull_request and push tests, workflow_dispatch", does: "settles stocks/paper/ledger.json from Yahoo-first daily OHLC, with Alpaca SIP daily-bar fallback from data.alpaca.markets; writes buys.json; writes stocks/scorecard.json (scripts/scorecard.py)", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY]}
   - {file: stock-screener.yml, name: Update oversold stock screener, schedule: "weekday close scans plus Sunday universe refresh", also: "push on stocks/.rerun/screener", does: "scripts/update-oversold-stocks.py -> stocks/oversold.json, picks-history.json", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
   - {file: stock-quote-refresh.yml, name: Refresh stock quotes, schedule: "13:30 UTC; every 30 min 14:00-20:30 UTC; 21:00 UTC, weekdays", does: "light price refresh of the swing list and SPY regime block", secrets: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, APCA_API_BASE_URL]}
@@ -333,13 +333,12 @@ existing_workflows:
   - {file: cruise-positions.yml, name: Update cruise positions, schedule: "every 5 minutes", does: "cruises/positions.json from aisstream, plus daily canaveral-deals.json", secrets: [AISSTREAM_API_KEY]}
   - {file: planting-links.yml, name: Check planting links, schedule: "13:00 UTC on the 1st of the month", does: "checks plants.json URLs; opens, updates or closes one labeled issue", secrets: []}
   - {file: planting-validate.yml, name: Validate plants.json, schedule: "pull_request on plants.json", does: "schema check", secrets: []}
-  - {file: auto-merge.yml, name: Auto-merge team PRs, schedule: "workflow_run", does: "squash-merges green owner PRs into main unless guarded, and only when ci-gate concluded success on the head; labels needs-director; dispatches pages.yml", secrets: []}
+  - {file: auto-merge.yml, name: Auto-merge team PRs, schedule: "workflow_run", does: "squash-merges green owner PRs into main unless guarded, and only when ci-gate concluded success on the head; labels needs-director", secrets: []}
   - {file: backyard-chef-detect.yml, name: Detect new Backyard Chef uploads, schedule: "12:37 and 13:37 UTC daily", does: "writes ops/state/backyard-chef-pending.json", secrets: []}
-  - {file: planting-link-check.yml, name: Check planting seed links, schedule: "13:07 UTC on the 1st of the month", also: "workflow_dispatch", does: "checks crops[].seed.url; writes ops/state/planting-links.json; its App push starts pages.yml", secrets: []}
+  - {file: planting-link-check.yml, name: Check planting seed links, schedule: "13:07 UTC on the 1st of the month", also: "workflow_dispatch", does: "checks crops[].seed.url; writes ops/state/planting-links.json; Cloudflare Workers Builds deploys its App push", secrets: []}
   - {file: ops-tests.yml, name: Ops tests, schedule: "pull_request on .github/scripts, ops/", does: "unit tests for the automation scripts under .github/scripts", secrets: []}
-  - {file: pages.yml, name: Deploy GitHub Pages, schedule: "push to main and workflow_dispatch", does: "uploads the repo root in a build job and deploys in a separate deploy job; runs on every push to main, including App data pushes, and on dispatch", secrets: []}
   - {file: ci.yml, name: CI gate, schedule: "every pull_request to main, and workflow_dispatch", does: "one check named ci-gate; runs the ops tests, scripts/test_*.py, scripts/test_*.mjs, the day-trade engine tests and workers/cron-dispatch/test.mjs, validates every tracked JSON file, checks HTML structure and JS syntax, and on pull_request requires a sw.js CACHE bump when SHELL assets or their ?v= keys change", secrets: []}
-  - {file: rollback.yml, name: Rollback, schedule: "workflow_dispatch only", does: "git revert of a commit on main (default: newest commit not by github-actions[bot] or mondosupreme-data-bot[bot]), or of that commit and everything after it when to_before is true; pushes as mondosupreme-data-bot[bot]; the push starts pages.yml; never force-pushes", secrets: []}
+  - {file: rollback.yml, name: Rollback, schedule: "workflow_dispatch only", does: "git revert of a commit on main (default: newest commit not by github-actions[bot] or mondosupreme-data-bot[bot]), or of that commit and everything after it when to_before is true; pushes as mondosupreme-data-bot[bot]; Cloudflare Workers Builds deploys the push; never force-pushes", secrets: []}
 
 # --------------------------------------------------------------------------
 # Secrets: names only. Values live in GitHub Actions secrets and nowhere else.

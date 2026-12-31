@@ -268,10 +268,8 @@ class WorkflowScheduleTest(unittest.TestCase):
         self.assertIn("steps.fetch.outcome == 'failure'", text)
         self.assertTrue(set(added).isdisjoint(paths_under(text, "  push:")))
         self.assertNotIn(".rerun", SCREENER_PATH.read_text(encoding="utf-8"))
-        # The screener does not deploy. Its App push starts pages.yml, which does.
+        # The screener does not deploy. Cloudflare Workers Builds deploys its App push.
         self.assertNotIn("actions/deploy-pages@", text)
-        pages = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-        self.assertIn("actions/deploy-pages@", pages)
         readme = (ROOT / "stocks" / ".rerun" / "README.md").read_text(encoding="utf-8")
         self.assertIn("stocks/.rerun/screener", readme)
         self.assertIn("stocks/.rerun/day-trade", readme)

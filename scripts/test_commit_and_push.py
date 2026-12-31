@@ -127,7 +127,7 @@ class CommitAndPushTest(unittest.TestCase):
 
     def test_workflows_call_the_shared_script(self):
         expected = {
-            ".github/workflows/day-trade.yml": 'scripts/commit_and_push.sh "Update paper day-trade book [skip ci]"',
+            ".github/workflows/day-trade.yml": 'scripts/commit_and_push.sh "Update paper day-trade book"',
             ".github/workflows/stock-screener.yml": 'scripts/commit_and_push.sh "Update oversold stock screener"',
             ".github/workflows/stock-quote-refresh.yml": 'scripts/commit_and_push.sh "Refresh stock quotes"',
         }

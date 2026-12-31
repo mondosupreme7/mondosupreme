@@ -27,7 +27,7 @@ runs it. It records the final state after each migration PR.
 - Never merges a PR that touches any `swing-params.json`, any `rules.md`, `.github/`, `ops/`, `workers/`, `stocks/.rerun/`, or a game folder. Those PRs get the `needs-director` label and one comment, and Director merges them.
 - A failed check, a merge conflict, or a `do-not-merge` or `hold` label also leaves the PR for Director with `needs-director`.
 - It uses `workflow_run` so the rules come from `main` and a PR cannot change the rules that judge it. It never checks out or runs PR code. GitHub blocks `pull_request_target` by default on this public repository unless an Actions event policy allows it.
-- A merge made with `GITHUB_TOKEN` does not start other workflows, so the job dispatches `pages.yml` after each merge.
+- A merge made with `GITHUB_TOKEN` does not start other GitHub workflows. Cloudflare Workers Builds still deploys the merge commit on `main`.
 - Signal for Director: open PRs with the label, at `https://api.github.com/repos/mondosupreme7/mondosupreme/issues?labels=needs-director&state=open`.
 
 ### Backyard Chef pending file
@@ -65,7 +65,7 @@ Actions tab → **Rollback** → **Run workflow**.
 - `to_before`: off undoes only `sha`. On undoes `sha` and every commit after it, so `main` returns to the state just before `sha`.
 - `reason`: optional note, added to the revert commit message.
 
-The job runs `git revert --no-edit`, commits as `mondosupreme-data-bot[bot]`, pushes to `main`, and that push starts `pages.yml`. It never force-pushes. A revert conflict, a merge commit, or an already reverted commit stops the job with an error and pushes nothing. Data commits made after the bad change are reverted too when `to_before` is on; the next scheduled data run writes fresh data.
+The job runs `git revert --no-edit`, commits as `mondosupreme-data-bot[bot]`, pushes to `main`, and Cloudflare Workers Builds deploys that push. It never force-pushes. A revert conflict, a merge commit, or an already reverted commit stops the job with an error and pushes nothing. Data commits made after the bad change are reverted too when `to_before` is on; the next scheduled data run writes fresh data.
 
 ## Pattern
 
@@ -79,11 +79,11 @@ The job runs `git revert --no-edit`, commits as `mondosupreme-data-bot[bot]`, pu
 - Paper trading stays simulated. No broker, no orders.
 - Never loosen the swing gates. Auto-merge refuses PRs that touch `swing-params.json` or any `rules.md`.
 - No owner name or email on the site.
-- Do not commit a report every day. Each commit to `main` redeploys Pages. Commit data only when it changes.
-- A push or merge made with `GITHUB_TOKEN` does not start other workflows, so auto-merge dispatches `pages.yml` after each merge.
-- Every job that pushes to `main` pushes as the `mondosupreme-data-bot` GitHub App (token from `actions/create-github-app-token`, repo variable `APP_CLIENT_ID`, secret `APP_PRIVATE_KEY`). The App is the only actor a branch rule lets bypass the required `ci-gate` check. App pushes do start push-triggered workflows, so `crypto-refresh.yml` and `paper-settlement.yml` skip pushes whose actor is `mondosupreme-data-bot[bot]`. No data job deploys the site or dispatches `pages.yml`: the App push starts `pages.yml`, which deploys it. The exception is day-trade, whose commit message has `[skip ci]`, so it still deploys itself in a separate deploy job. `pages.yml` uploads in a `build` job and deploys in a `deploy` job, because `deploy-pages` can miss an artifact uploaded moments earlier in the same job.
+- Do not commit a report every day. Each commit to `main` starts a Cloudflare Workers Builds deploy. Commit data only when it changes.
+- A push or merge made with `GITHUB_TOKEN` does not start other GitHub workflows. Cloudflare Workers Builds still deploys every commit on `main`, including merges.
+- Every job that pushes to `main` pushes as the `mondosupreme-data-bot` GitHub App (token from `actions/create-github-app-token`, repo variable `APP_CLIENT_ID`, secret `APP_PRIVATE_KEY`). The App is the only actor a branch rule lets bypass the required `ci-gate` check. App pushes do start push-triggered workflows, so `crypto-refresh.yml` and `paper-settlement.yml` skip pushes whose actor is `mondosupreme-data-bot[bot]`. No data job deploys the site: Cloudflare Workers Builds deploys every push to `main`, including App data pushes. Day-trade commits carry no `[skip ci]`, because Workers Builds skips commits whose message has it.
 - Scheduled minutes stay off the quarter hour. GitHub starts crowded minutes late.
-- `pages.yml` uploads the whole repo root, so `ops/` is public on the site. Keep only names, plans and state here.
+- The site is served from the whole repo root except the paths in `.assetsignore`, so `ops/` is public on the site. Keep only names, plans and state here.
 - `workers/cron-dispatch/` (a Cloudflare Worker that dispatches the time-sensitive paper-trading workflows) is a separate change. These jobs do not edit it or those workflows.
 
 ## Still routines, on purpose
