@@ -889,7 +889,71 @@
       ui.ghost = -1;
       ui.look = -1;
       render();
+      settlePlaced(i);
       setNote(msg);
+    }
+    function motionQuiet() {
+      if (state.still) return true;
+      try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return !!reduced; }
+    }
+    function dropSettleMarks(grid) {
+      if (!grid) return;
+      var lots = grid.querySelectorAll('.lot.is-settle, .lot.is-pulse');
+      for (var m = 0; m < lots.length; m++) {
+        lots[m].classList.remove('is-settle');
+        lots[m].classList.remove('is-pulse');
+      }
+    }
+    var settleWait = 0;
+    function settlePlaced(i) {
+      var grid = $('townGrid');
+      if (!grid || motionQuiet()) return;
+      if (settleWait) {
+        clearTimeout(settleWait);
+        settleWait = 0;
+        grid.removeEventListener('animationend', onSettleEnd);
+        dropSettleMarks(grid);
+      }
+      var placed = grid.querySelector('[data-i="' + i + '"]');
+      if (placed) placed.classList.add('is-settle');
+      var list = cells();
+      var x = i % N;
+      var y = (i / N) | 0;
+      var west = x > 0 ? i - 1 : -1;
+      var east = x < N - 1 ? i + 1 : -1;
+      var north = y > 0 ? i - N : -1;
+      var south = y < N - 1 ? i + N : -1;
+      if (west >= 0 && list[west]) {
+        var westEl = grid.querySelector('[data-i="' + west + '"]');
+        if (westEl) westEl.classList.add('is-pulse');
+      }
+      if (east >= 0 && list[east]) {
+        var eastEl = grid.querySelector('[data-i="' + east + '"]');
+        if (eastEl) eastEl.classList.add('is-pulse');
+      }
+      if (north >= 0 && list[north]) {
+        var northEl = grid.querySelector('[data-i="' + north + '"]');
+        if (northEl) northEl.classList.add('is-pulse');
+      }
+      if (south >= 0 && list[south]) {
+        var southEl = grid.querySelector('[data-i="' + south + '"]');
+        if (southEl) southEl.classList.add('is-pulse');
+      }
+      grid.addEventListener('animationend', onSettleEnd);
+      settleWait = setTimeout(function () {
+        settleWait = 0;
+        grid.removeEventListener('animationend', onSettleEnd);
+        dropSettleMarks(grid);
+      }, 320);
+    }
+    function onSettleEnd(ev) {
+      var name = ev.animationName;
+      if (name !== 'town-settle' && name !== 'town-pulse') return;
+      var lot = ev.target;
+      if (lot && lot.closest) lot = lot.closest('.lot');
+      if (!lot || !lot.classList) return;
+      if (name === 'town-settle') lot.classList.remove('is-settle');
+      else lot.classList.remove('is-pulse');
     }
     function ripened(list, turn) {
       var farms = 0;
