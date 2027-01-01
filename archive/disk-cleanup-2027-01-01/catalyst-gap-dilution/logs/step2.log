@@ -1,0 +1,55 @@
+[19:44:24 ET] Step 1E: SIP NBBO quotes needed for dil_flag==False: 8878 total, 0 cached, 8878 remaining
+[19:44:24 ET]   Pass 1 (batched 15s window): 8878 events across 1207 dates
+[19:45:06 ET]   Pass 1 date 50/1207 | resolved=254/8878, fallback_q=30
+[19:45:52 ET]   Pass 1 date 100/1207 | resolved=515/8878, fallback_q=60
+[19:46:41 ET]   Pass 1 date 150/1207 | resolved=788/8878, fallback_q=85
+[19:47:43 ET]   Pass 1 date 200/1207 | resolved=1168/8878, fallback_q=102
+[19:48:35 ET]   Pass 1 date 250/1207 | resolved=1410/8878, fallback_q=132
+[19:49:17 ET]   Pass 1 date 300/1207 | resolved=1640/8878, fallback_q=159
+[19:50:02 ET]   Pass 1 date 350/1207 | resolved=1912/8878, fallback_q=189
+[19:50:48 ET]   Pass 1 date 400/1207 | resolved=2208/8878, fallback_q=221
+[19:51:40 ET]   Pass 1 date 450/1207 | resolved=2514/8878, fallback_q=248
+[19:52:23 ET]   Pass 1 date 500/1207 | resolved=2766/8878, fallback_q=282
+[19:53:12 ET]   Pass 1 date 550/1207 | resolved=3073/8878, fallback_q=309
+[19:54:09 ET]   Pass 1 date 600/1207 | resolved=3341/8878, fallback_q=359
+[19:55:13 ET]   Pass 1 date 650/1207 | resolved=3710/8878, fallback_q=401
+[19:56:07 ET]   Pass 1 date 700/1207 | resolved=4037/8878, fallback_q=444
+[19:57:01 ET]   Pass 1 date 750/1207 | resolved=4328/8878, fallback_q=499
+[19:57:55 ET]   Pass 1 date 800/1207 | resolved=4643/8878, fallback_q=525
+[19:58:37 ET]   Pass 1 date 850/1207 | resolved=4850/8878, fallback_q=571
+[19:59:38 ET]   Pass 1 date 900/1207 | resolved=5227/8878, fallback_q=610
+[20:00:36 ET]   Pass 1 date 950/1207 | resolved=5587/8878, fallback_q=639
+[20:01:24 ET]   Pass 1 date 1000/1207 | resolved=5895/8878, fallback_q=685
+[20:02:41 ET]   Pass 1 date 1050/1207 | resolved=6383/8878, fallback_q=757
+[20:04:01 ET]   Pass 1 date 1100/1207 | resolved=6792/8878, fallback_q=825
+[20:05:14 ET]   Pass 1 date 1150/1207 | resolved=7119/8878, fallback_q=864
+[20:07:40 ET]   Pass 1 date 1200/1207 | resolved=7868/8878, fallback_q=958
+[20:07:48 ET]   Pass 1 date 1207/1207 | resolved=7903/8878, fallback_q=975
+[20:07:48 ET]   Pass 2 (full-day 09:30..15:59 ET fallback): 975 events
+[20:08:12 ET]   Pass 2 50/975 | total=7953/8878
+[20:08:37 ET]   Pass 2 100/975 | total=8003/8878
+[20:09:04 ET]   Pass 2 150/975 | total=8053/8878
+[20:09:27 ET]   Pass 2 200/975 | total=8103/8878
+[20:09:51 ET]   Pass 2 250/975 | total=8153/8878
+[20:10:15 ET]   Pass 2 300/975 | total=8203/8878
+[20:10:39 ET]   Pass 2 350/975 | total=8253/8878
+[20:11:03 ET]   Pass 2 400/975 | total=8303/8878
+[20:11:29 ET]   Pass 2 450/975 | total=8353/8878
+[20:11:53 ET]   Pass 2 500/975 | total=8403/8878
+[20:12:16 ET]   Pass 2 550/975 | total=8453/8878
+[20:12:40 ET]   Pass 2 600/975 | total=8503/8878
+[20:13:04 ET]   Pass 2 650/975 | total=8553/8878
+[20:13:29 ET]   Pass 2 700/975 | total=8603/8878
+[20:13:58 ET]   Pass 2 750/975 | total=8653/8878
+[20:14:22 ET]   Pass 2 800/975 | total=8703/8878
+[20:14:45 ET]   Pass 2 850/975 | total=8753/8878
+[20:15:12 ET]   Pass 2 900/975 | total=8803/8878
+[20:15:37 ET]   Pass 2 950/975 | total=8853/8878
+[20:15:49 ET]   Pass 2 975/975 | total=8878/8878
+[20:15:49 ET] MDE LOCKED BEFORE RETURNS: n_unf=10162, n_nodil=8878, n_quote_ok=8877, n_P0=7002, MDE=0.0309R
+[20:17:37 ET] === DEV POST-PUBLICATION SCREEN SUMMARY ===
+[20:17:37 ET] Unfiltered: n=10162, E[R]@0.10%=+0.0638R CI=[-0.04379, 0.17523], E[R]@0.05%=+0.1031R, excess_SPY=-0.0330%
+[20:17:37 ET] P0 Primary: n=7002, E[R]@0.10%=+0.0454R CI=[-0.052, 0.14455], E[R]@0.05%=+0.0865R, excess_SPY=-0.1810%, Q+=11/20
+[20:17:37 ET] P0 - Unf @0.10%: -0.0184R CI=[-0.0831, +0.0394]
+[20:17:37 ET] Any-eligible-day ctrl @0.10%: ctrl=+0.0246R, p=0.3127
+[20:17:37 ET] SCREEN VERDICT: STOPPED AT POST-PUBLICATION SCREEN
