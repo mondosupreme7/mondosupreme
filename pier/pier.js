@@ -207,7 +207,7 @@
       event.preventDefault();
     });
     var url = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + ymd(new Date()) + '&range=48';
-    fetch(url).then(function (res) { return res.ok ? res.json() : {}; }).then(function (data) {
+    (window.MONDO_TIDE ? window.MONDO_TIDE.get(url) : fetch(url).then(function (res) { return res.ok ? res.json() : {}; })).then(function (data) {
       tide = tideState(data.predictions);
       var line = $('pierTide');
       if (!line) return;

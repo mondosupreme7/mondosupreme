@@ -195,7 +195,7 @@
       fetch(meteo).then(function (res) { if (!res.ok) throw new Error('wx'); return res.json(); }),
       fetch(marine).then(function (res) { return res.ok ? res.json() : {}; }).catch(function () { return {}; }),
       fetch(alerts, { headers: { Accept: 'application/geo+json' } }).then(function (res) { return res.ok ? res.json() : {}; }).catch(function () { return {}; }),
-      fetch(tide).then(function (res) { return res.ok ? res.json() : {}; }).catch(function () { return {}; })
+      (window.MONDO_TIDE ? window.MONDO_TIDE.get(tide) : fetch(tide).then(function (res) { return res.ok ? res.json() : {}; })).catch(function () { return {}; })
     ]).then(function (parts) {
       var sea = parts[1].hourly || {};
       var times = sea.time || [];

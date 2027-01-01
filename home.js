@@ -526,7 +526,7 @@
     text('homeTide', 'Loading the tide', 'feed-pending');
     var start = ymd(new Date());
     var url = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + start + '&range=48';
-    getJSON(url).then(function (data) {
+    (window.MONDO_TIDE ? window.MONDO_TIDE.get(url) : getJSON(url)).then(function (data) {
       var rows = data.predictions || [];
       var now = Date.now();
       var next = null;
