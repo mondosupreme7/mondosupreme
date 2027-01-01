@@ -194,6 +194,7 @@ body:not(.night) {
 }
 p, li, dd, blockquote, .box-body, .card-body, .detail-inner, .wiki-body, .quote-copy, .toy p {
   line-height: 1.6;
+  text-wrap: pretty;
 }
 h1, h2, h3, h4, h5, h6 {
   line-height: 1.25;
