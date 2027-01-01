@@ -170,7 +170,7 @@ def write(path, text, root):
         fh.write(text)
 
 
-def find_refs(text, asset):
+def find_refs(text, asset, source=None):
     """Linear scan for local asset?v= refs. Safe on multi-megabyte vendor JS."""
     refs = []
     start = 0
@@ -186,18 +186,22 @@ def find_refs(text, asset):
             j += 1
         url = text[i:j]
         parsed = parse_ref(url)
-        if parsed and path_matches_asset(parsed[0], asset):
+        matched = bool(parsed and path_matches_asset(parsed[0], asset))
+        if parsed and not matched and source is not None:
+            resolved = checker.resolve_reference(source, url)
+            matched = bool(resolved and resolved[0] == "/" + asset)
+        if matched:
             refs.append((i, j, url, parsed[1]))
         start = idx + 3
     return refs
 
 
-def replace_refs(text, asset, new_version):
+def replace_refs(text, asset, new_version, source=None):
     pieces = []
     last = 0
     changed = False
     target = str(new_version)
-    for start, end, url, version in find_refs(text, asset):
+    for start, end, url, version in find_refs(text, asset, source):
         pieces.append(text[last:start])
         if version == target:
             pieces.append(url)
@@ -224,7 +228,7 @@ def collect_versions(root, asset, asset_file, excludes, include_excluded):
         if not include_excluded and is_excluded(rel, excludes):
             continue
         text = read(path)
-        refs = find_refs(text, asset)
+        refs = find_refs(text, asset, rel)
         if refs:
             files.append((path, rel, text, refs))
             versions.extend(ver for _s, _e, _u, ver in refs)
@@ -328,7 +332,7 @@ def plan(root, asset, new_version, excludes):
     )
     planned = []
     for path, rel, text, _refs in files:
-        updated, changed = replace_refs(text, asset, new_version)
+        updated, changed = replace_refs(text, asset, new_version, rel)
         if changed:
             planned.append((path, rel, updated))
 

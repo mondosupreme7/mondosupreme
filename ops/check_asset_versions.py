@@ -38,6 +38,12 @@ folders (vendor/) are not scanned as sources. Allowlist:
   - CommonJS require('./x.js') in Node-only scripts (tidepool/bot.js).
   - firebase-boot.js fail('appcheck.js'): an error label, not a URL.
 
+Version consistency: every reference to a published CSS/JS file, whether in
+HTML, a JS string, or sw.js SHELL, resolves relative to its source and must use
+the same ?v= key. With --base, every reference to a published CSS/JS file whose
+content differs from the merge-base must have a ?v= greater than every ?v= that
+file used on the merge-base.
+
 Exit 0 when every check passes, 1 when any mismatch is found.
 """
 from __future__ import print_function
@@ -323,7 +329,7 @@ import posixpath
 
 # Top-level paths listed in .assetsignore are not published.
 UNPUBLISHED_DIRS = {
-    ".git", "node_modules", ".github", "archive", "ops", "scripts",
+    ".git", ".wrangler", "node_modules", ".github", "archive", "ops", "scripts",
     "workers", "tests", "research", "paper-trading",
 }
 JS_STRING_RE = re.compile(
@@ -447,6 +453,228 @@ def run_unversioned_check():
         return 1
     print("Every same-origin CSS/JS reference in published HTML and JS carries a ?v= key.")
     return 0
+
+
+def query_version(query):
+    for item in query.split("&"):
+        if item.startswith("v=") and len(item) > 2:
+            return item[2:]
+    return None
+
+
+def local_reference_url(url):
+    """Treat absolute URLs for this site as local paths."""
+    for prefix in ("https://mondosupreme.com/", "https://www.mondosupreme.com/"):
+        if url and url.startswith(prefix):
+            return "/" + url[len(prefix):]
+    return url
+
+
+def excluded_source(source):
+    parts = source.split("/")
+    return any(part in UNPUBLISHED_DIRS for part in parts[:-1])
+
+
+def references_in_text(source, text, exists):
+    """Yield (line, url, resolved asset, version) for one source's CSS/JS references."""
+    if source == "sw.js":
+        block = SHELL_RE.search(text or "")
+        if block:
+            first_line = text[:block.start(1)].count("\n") + 1
+            for match in ENTRY_RE.finditer(block.group(1)):
+                url = match.group(1)
+                resolved = resolve_reference(source, local_reference_url(url))
+                if resolved:
+                    line = first_line + block.group(1)[:match.start()].count("\n")
+                    yield line, url, resolved[0], query_version(resolved[1])
+
+    if source.endswith(".html"):
+        parser = TagParser()
+        parser.feed(text or "")
+        for url, line in parser.located:
+            resolved = resolve_reference(source, local_reference_url(url))
+            if resolved:
+                yield line, url, resolved[0], query_version(resolved[1])
+
+    for line_no, line in enumerate((text or "").split("\n"), 1):
+        if ".js" not in line and ".css" not in line and ".mjs" not in line:
+            continue
+        for match in JS_STRING_RE.finditer(line):
+            url = match.group(2) + (match.group(3) or "")
+            resolved = resolve_reference(source, local_reference_url(url))
+            if not resolved or not exists(resolved[0].lstrip("/")):
+                continue
+            if source in NODE_ONLY_SOURCES and re.search(r"\brequire\s*\(", line):
+                continue
+            if (source, match.group(2)) in NON_URL_STRINGS:
+                continue
+            yield line_no, url, resolved[0], query_version(resolved[1])
+
+
+def collect_reference_groups():
+    """Map each site asset path to its references across published HTML, JS, CSS and sw.js."""
+    groups = {}
+    def exists(path):
+        return os.path.isfile(os.path.join(ROOT, path.replace("/", os.sep)))
+    for path in published_sources((".html", ".js", ".mjs", ".css")):
+        try:
+            text = read(path)
+        except UnicodeDecodeError:
+            continue
+        source = rel(path)
+        seen = set()
+        for line, url, asset, ver in references_in_text(source, text, exists):
+            key = (line, url)
+            if key in seen:
+                continue
+            seen.add(key)
+            groups.setdefault(asset, []).append(
+                {"source": source, "line": line, "url": url, "version": ver}
+            )
+    return groups
+
+
+def shown_version(ver):
+    return "v=%s" % ver if ver is not None else "no ?v="
+
+
+def check_resolved_consistency(groups):
+    """Every reference, including sw.js SHELL entries, must use one ?v= per file."""
+    problems = []
+    for asset in sorted(groups):
+        if asset in UNVERSIONED_ALLOWLIST:
+            continue
+        by_version = {}
+        for ref in groups[asset]:
+            by_version.setdefault(ref["version"], []).append(
+                "%s:%d" % (ref["source"], ref["line"])
+            )
+        if len(by_version) > 1:
+            detail = "; ".join(
+                "%s on %s" % (shown_version(ver), ", ".join(by_version[ver]))
+                for ver in sorted(by_version, key=version_sort_key)
+            )
+            problems.append("%s references (including sw.js SHELL and JS) differ: %s" % (asset, detail))
+    return problems
+
+
+def version_increased(new, old_versions):
+    """True when new is present and greater than every version used on the base."""
+    if new is None or new == "":
+        return False
+    for old in old_versions:
+        if old is None or old == "":
+            continue
+        if new == old:
+            return False
+        if old.isdigit():
+            if not new.isdigit() or int(new) <= int(old):
+                return False
+    return True
+
+
+def check_changed_asset_versions(base_ref, groups=None):
+    """Fail when a changed published CSS/JS file has any reference that was not bumped."""
+    probe = git_run("rev-parse", "--verify", base_ref)
+    head = git_run("rev-parse", "--verify", "HEAD")
+    if probe.returncode != 0 or head.returncode != 0:
+        return 0
+    merge = git_run("merge-base", base_ref, "HEAD")
+    if merge.returncode != 0:
+        return 0
+    merge_base = merge.stdout.strip()
+
+    changed = set()
+    for diff_args in (
+        ("diff", "--name-only", "-z", "--no-renames", merge_base + "...HEAD"),
+        ("diff", "--name-only", "-z", "--no-renames", "HEAD"),
+    ):
+        diff = git_run(*diff_args)
+        if diff.returncode != 0:
+            print("Could not compare changed CSS/JS files against %s." % base_ref)
+            return 1
+        changed.update(path for path in diff.stdout.split("\0") if path)
+
+    assets = []
+    for path in sorted(changed):
+        if not path.endswith(CSS_JS_SUFFIXES) or excluded_source(path):
+            continue
+        if "/" + path in UNVERSIONED_ALLOWLIST:
+            continue
+        full = os.path.join(ROOT, path.replace("/", os.sep))
+        if not os.path.isfile(full):
+            continue  # deleted
+        old = subprocess.run(
+            ["git", "show", "%s:%s" % (merge_base, path)],
+            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        if old.returncode != 0:
+            continue  # new file: no earlier cached version
+        with open(full, "rb") as fh:
+            if fh.read() != old.stdout:
+                assets.append(path)
+    if not assets:
+        print("Changed CSS/JS versions: no changed published CSS/JS files against %s." % base_ref)
+        return 0
+
+    tree = git_run("ls-tree", "-r", "--name-only", "-z", merge_base)
+    if tree.returncode != 0:
+        print("Could not list files at %s." % merge_base)
+        return 1
+    base_files = set(path for path in tree.stdout.split("\0") if path)
+
+    # Only read base sources that mention one of the changed file names.
+    grep_args = ["grep", "-l", "-z", "-F"]
+    for name in sorted(set(os.path.basename(path) for path in assets)):
+        grep_args.extend(["-e", name])
+    grep_args.append(merge_base)
+    found = git_run(*grep_args)
+    if found.returncode not in (0, 1):
+        print("Could not read base references at %s." % merge_base)
+        return 1
+
+    base_versions = dict(("/" + path, set()) for path in assets)
+    for item in found.stdout.split("\0"):
+        if not item:
+            continue
+        source = item.split(":", 1)[1] if item.startswith(merge_base + ":") else item
+        if not source.endswith((".html", ".js", ".mjs", ".css")):
+            continue
+        if excluded_source(source) or is_vendored(source):
+            continue
+        text = git_show(merge_base, source)
+        if text is None:
+            continue
+        for _line, _url, asset, ver in references_in_text(
+            source, text, lambda path: path in base_files
+        ):
+            if asset in base_versions:
+                base_versions[asset].add(ver)
+
+    if groups is None:
+        groups = collect_reference_groups()
+    problems = []
+    for path in assets:
+        asset = "/" + path
+        old_versions = base_versions[asset]
+        for ref in groups.get(asset, []):
+            if not version_increased(ref["version"], old_versions):
+                old_shown = ", ".join(
+                    shown_version(v) for v in sorted(old_versions, key=version_sort_key)
+                ) or "none"
+                problems.append(
+                    "%s:%d loads %s; %s changed against %s, whose references used %s. "
+                    "Every reference must increase its ?v=."
+                    % (ref["source"], ref["line"], ref["url"], path, base_ref, old_shown)
+                )
+    if problems:
+        print("Changed CSS/JS files with references that were not bumped:")
+        for line in problems:
+            print("  " + line)
+        return 1
+    print("Changed CSS/JS versions: every reference to a changed file increased its ?v=.")
+    return 0
+
 
 def git_run(*args):
     return subprocess.run(
@@ -661,7 +889,14 @@ def run_page_checks():
             "and every shared CSS/JS asset uses one ?v= value."
         )
     unversioned = run_unversioned_check()
-    return 1 if (mismatches or unversioned) else 0
+    consistency = check_resolved_consistency(collect_reference_groups())
+    if consistency:
+        print("Inconsistent CSS/JS versions across pages, scripts, and sw.js SHELL:")
+        for line in consistency:
+            print("  " + line)
+    else:
+        print("Pages, scripts, and sw.js SHELL use one ?v= per CSS/JS file.")
+    return 1 if (mismatches or unversioned or consistency) else 0
 
 
 def main(argv=None):
@@ -669,8 +904,9 @@ def main(argv=None):
     code = run_page_checks()
     if args.base:
         cache_code = check_cache_bump(args.base)
-        if cache_code:
-            code = cache_code
+        changed_code = check_changed_asset_versions(args.base)
+        if cache_code or changed_code:
+            code = 1
     return code
 
 

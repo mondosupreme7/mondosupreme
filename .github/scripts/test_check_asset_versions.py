@@ -110,7 +110,8 @@ class CacheBumpGuard(unittest.TestCase):
 
     def test_bump_greater_than_main_passes(self):
         write(self.root / "shell.js", "window.SHELL = 2;\n")
-        write(self.root / "sw.js", SW.replace("mondo-shell-v11", "mondo-shell-v12"))
+        write(self.root / "index.html", (self.root / "index.html").read_text().replace("shell.js?v=39", "shell.js?v=40"))
+        write(self.root / "sw.js", SW.replace("mondo-shell-v11", "mondo-shell-v12").replace("shell.js?v=39", "shell.js?v=40"))
         self.commit_all("bump cache past main")
         result = self.run_check("--base", "main")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
