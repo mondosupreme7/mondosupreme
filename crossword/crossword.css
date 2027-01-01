@@ -81,3 +81,9 @@ html[data-theme] .xw-grid .cell.good:not(.black).is-active input{
 .board li{list-style:none;border-bottom:1px dashed #39ff14;padding:4px 0}
 .note{background:#ffff99;border:2px solid #000;padding:8px;font-weight:700}
 .msg{min-height:1.3em;font-weight:700;text-align:center}
+/* Crossword-only contrast: retro clue headings, and letter selection vs idle cells. */
+html[data-theme] .xw-grid{--xw-sel-bg:#1d4ed8;--xw-sel-ink:#fff}
+html[data-theme="dark"] .xw-grid,html[data-theme="harbor"] .xw-grid{--xw-sel-bg:#93c5fd;--xw-sel-ink:#fff}
+html[data-theme="retro"] .xw-grid{--xw-sel-bg:#1e3a8a;--xw-sel-ink:#fff}
+.xw-grid .cell input::selection{background:var(--xw-sel-bg) !important;color:var(--xw-sel-ink) !important}
+html[data-theme="retro"] .clues h2{color:#fff !important;background:#000080}
