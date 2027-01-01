@@ -98,7 +98,19 @@
   }
 
   function tally(run) {
-    return Math.floor(run.distance / 8) + run.coins * 10 + (run.checkpoint ? 100 : 0);
+    return Math.floor(run.distance / 8) + run.coins * 10 + (run.checkpoint ? 100 : 0) + (run.chainBonus | 0);
+  }
+
+  function land(run) {
+    var n = run.chain | 0;
+    run.lastChain = n;
+    run.lastBank = 0;
+    if (!run.dead && n >= 2) {
+      run.lastBank = (n - 1) * 5;
+      run.chainBonus = (run.chainBonus | 0) + run.lastBank;
+    }
+    run.chain = 0;
+    run.airborne = false;
   }
 
   function spawnObstacle(run, arrival) {
@@ -207,6 +219,11 @@
       checkpoint: false,
       coins: 0,
       score: 0,
+      chain: 0,
+      chainBonus: 0,
+      lastChain: 0,
+      lastBank: 0,
+      airborne: false,
       obstacles: [],
       coinList: [],
       nextArrival: 4.15,
@@ -255,6 +272,8 @@
         run.dead = true;
         run.deathKind = o.kind;
         run.deathH = o.h;
+        run.chain = 0;
+        run.lastBank = 0;
         return;
       }
     }
@@ -268,6 +287,7 @@
       if (dx * dx + dy * dy <= COIN_R * COIN_R) {
         o.taken = true;
         run.coins += 1;
+        if (run.airborne || run.height > 0.0001) run.chain = (run.chain | 0) + 1;
       }
     }
   }
@@ -293,7 +313,9 @@
       run.height = 0;
       run.vy = 0;
       run.jumpsLeft = MAX_JUMPS;
+      run.airborne = false;
     }
+    var wasAir = !!run.airborne || run.height > 0.0001;
     if (run.buffer > 0) run.buffer -= dt;
     tryJump(run);
     var g = gravityAt(run.t);
@@ -315,10 +337,13 @@
         run.holdTime = 0;
       }
     }
+    if (run.height > 0.0001) run.airborne = true;
     run.t += dt;
     run.distance = distanceAt(run.t);
     ensureWorld(run);
     collide(run);
+    if (run.dead) run.chain = 0;
+    else if (wasAir && run.height <= 0.0001) land(run);
     if (!run.checkpoint && run.t >= CHECKPOINT) run.checkpoint = true;
     if (((run.t * 8) | 0) % 24 === 0) cull(run);
     run.score = tally(run);
@@ -380,6 +405,8 @@
     hashString: hashString,
     createRun: createRun,
     step: step,
+    collide: collide,
+    land: land,
     tally: tally,
     layoutSig: layoutSig
   };
