@@ -1,0 +1,26 @@
+name: Study path guard
+
+# Reruns only the study path guard when a pull request's title or labels change.
+# The full CI suite in ci.yml keeps its default triggers.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  study-path-guard:
+    name: study-path-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run study path guard
+        run: python3 .github/scripts/study_path_guard.py
