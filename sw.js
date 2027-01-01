@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v73';
+var CACHE = 'mondo-shell-v75';
 /* Runtime entries (pages, feeds, other assets) share CACHE with the precached shell but are capped. */
 var RUNTIME_MAX_ENTRIES = 80;
 var RUNTIME_MAX_BYTES = 16 * 1024 * 1024;
@@ -9,7 +9,7 @@ var SHELL = [
   '/',
   '/manifest.json',
   '/theme-boot.js?v=4',
-  '/firebase-boot.js?v=5',
+  '/firebase-boot.js?v=6',
   '/home.css?v=27',
   '/home.js?v=23',
   '/shell.css?v=39',
@@ -27,8 +27,8 @@ var SHELL = [
   '/favicon.ico',
   '/hopline/',
   '/hopline/hopline.css?v=6',
-  '/hopline/hopline.js?v=7',
-  '/vendor/three/r170/three.module.min.js'
+  '/hopline/hopline.js?v=8',
+  '/vendor/three/r170/three.module.min.js?v=1'
 ];
 
 function shellPath(url) {
