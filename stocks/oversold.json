@@ -170116,9 +170116,9 @@
   ],
   "stale": true,
   "staleReason": "EZPW barDate 2026-12-30 is older than expected session 2026-12-31",
-  "staleAt": "2027-01-01T02:10:29Z",
+  "staleAt": "2027-01-01T02:52:50Z",
   "staleFill": {
-    "missed": 4815,
+    "missed": 4325,
     "sampleCap": 20,
     "sipBatch": {
       "2026-12-31": {
