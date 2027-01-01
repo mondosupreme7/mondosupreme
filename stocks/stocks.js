@@ -1164,14 +1164,70 @@
     var empty = !open.length && !closed.length;
     node.textContent = 'No trades yet, regime gate waiting';
     node.hidden = !empty;
+    node.setAttribute('aria-busy', 'false');
   }
-  function loadPaperBookNote() {
+  function retryFocus(target) {
+    var helper = window.PAPER_LEDGER && window.PAPER_LEDGER.retryFocus;
+    if (helper) {
+      helper(target);
+      return;
+    }
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+  function showLedgerLoadError(node) {
+    var helper = window.PAPER_LEDGER && window.PAPER_LEDGER.showLoadError;
+    if (helper) {
+      helper(node, 'The paper book could not be loaded.', 'Retry loading the paper book', loadPaperBookNote);
+      return;
+    }
+    var focused = !!node.querySelector('.paper-retry') && node.contains(document.activeElement);
+    node.textContent = '';
+    node.setAttribute('aria-live', 'polite');
+    var message = document.createElement('span');
+    message.className = 'paper-load-message';
+    message.textContent = 'The paper book could not be loaded.';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn paper-retry';
+    button.textContent = 'Retry';
+    button.setAttribute('aria-label', 'Retry loading the paper book');
+    button.addEventListener('click', function () {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Retrying…';
+      loadPaperBookNote(button);
+    });
+    node.appendChild(message);
+    node.appendChild(button);
+    if (focused) button.focus({ preventScroll: true });
+  }
+  var ledgerBusy = false;
+  function loadPaperBookNote(button) {
+    var node = document.getElementById('paperBookNote');
+    if (ledgerBusy) return;
+    ledgerBusy = true;
+    if (node) {
+      node.hidden = false;
+      node.setAttribute('aria-busy', 'true');
+      if (!button) node.textContent = 'Loading the paper book…';
+    }
     return fetch('paper/ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(function (response) {
       if (!response.ok) throw new Error('ledger');
       return response.json();
-    }).then(paintPaperBookNote, function () {
-      var node = document.getElementById('paperBookNote');
-      if (node) node.hidden = true;
+    }).then(function (book) {
+      if (!book || typeof book !== 'object' || Array.isArray(book)) throw new Error('ledger');
+      var focused = !!button && document.activeElement === button;
+      ledgerBusy = false;
+      paintPaperBookNote(book);
+      if (focused) retryFocus(node && !node.hidden ? node : document.getElementById('setupTitle'));
+    }).catch(function () {
+      ledgerBusy = false;
+      if (!node) return;
+      node.hidden = false;
+      node.setAttribute('aria-busy', 'false');
+      showLedgerLoadError(node);
     });
   }
 
