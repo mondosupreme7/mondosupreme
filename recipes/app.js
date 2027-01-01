@@ -300,7 +300,19 @@ function configured(){
   const c=typeof window!=='undefined'&&window.MONDO_BOARD_CONFIG;
   return !!(c&&c.apiKey&&c.authDomain&&c.databaseURL&&c.projectId&&c.appId);
 }
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn() }, function () {}) }
+  if (window.__mondoFirebaseReady) start()
+  else document.addEventListener('mondo-firebase', start, { once: true })
+}
 function connectRecipes(){
+  if(typeof window.mondoLoadFirebase==='function'&&!window.__mondoFirebaseReady){
+    whenFirebaseReady(connectRecipes);
+    return;
+  }
   if(syncStarted||typeof firebase==='undefined'||!configured())return;
   syncStarted=true;
   try{if(!firebase.apps.length)firebase.initializeApp(window.MONDO_BOARD_CONFIG)}
@@ -2487,7 +2499,13 @@ function init(){
   $('#yr').textContent=new Date().getFullYear();
   const ownerBtn=$('#ownerBtn');
   if(ownerBtn)ownerBtn.onclick=()=>{
-    if(typeof firebase==='undefined'||!firebase.apps||!firebase.apps.length){toast('Shared sign-in is not available yet');return}
+    if(typeof firebase==='undefined'||!firebase.apps||!firebase.apps.length){
+      if(typeof window.mondoLoadFirebase==='function'&&!window.__mondoFirebaseReady){
+        window.mondoLoadFirebase().then(()=>ownerBtn.click(),()=>toast('Shared sign-in is not available yet'));
+        return;
+      }
+      toast('Shared sign-in is not available yet');return;
+    }
     const user=firebase.auth().currentUser;
     if(isAdminNow()){signOutOwner();return}
     $('#ownerError').hidden=true;

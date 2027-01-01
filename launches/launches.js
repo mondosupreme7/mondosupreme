@@ -222,7 +222,19 @@ async function loadLaunches() {
   paintGuide();
   paintClock();
 }
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn() }, function () {}) }
+  if (window.__mondoFirebaseReady) start()
+  else document.addEventListener('mondo-firebase', start, { once: true })
+}
 function bootFirebase() {
+  if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+    whenFirebaseReady(bootFirebase);
+    return;
+  }
   const c = window.MONDO_BOARD_CONFIG;
   if (typeof firebase === 'undefined' || !c) return;
   try { if (!firebase.apps.length) firebase.initializeApp(c); } catch { return; }

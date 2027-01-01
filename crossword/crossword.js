@@ -503,7 +503,19 @@ function paintTrivia() {
     host.appendChild(box);
   });
 }
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn() }, function () {}) }
+  if (window.__mondoFirebaseReady) start()
+  else document.addEventListener('mondo-firebase', start, { once: true })
+}
 function bootFirebase() {
+  if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+    whenFirebaseReady(bootFirebase);
+    return;
+  }
   const c = window.MONDO_BOARD_CONFIG;
   if (typeof firebase === 'undefined' || !c) return;
   try { if (!firebase.apps.length) firebase.initializeApp(c); } catch { return; }
@@ -546,7 +558,23 @@ function paintBoard(el, rows) {
     el.appendChild(li);
   });
 }
+const pendingScores = [];
+let pendingScoresArmed = false;
+function flushPendingScores() {
+  if (!pendingScoresArmed) return;
+  pendingScoresArmed = false;
+  const rows = pendingScores.splice(0);
+  rows.forEach(row => postScore(row[0], row[1], row[2], row[3]));
+}
 async function postScore(kind, score, streak, ms) {
+  if ((!uid || typeof firebase === 'undefined' || !firebase.apps.length) && typeof window.mondoLoadFirebase === 'function' && (typeof firebase === 'undefined' || !uid)) {
+    pendingScores.push([kind, score, streak, ms]);
+    if (!pendingScoresArmed) {
+      pendingScoresArmed = true;
+      whenFirebaseReady(() => setTimeout(flushPendingScores, uid ? 0 : 1500));
+    }
+    return;
+  }
   if (!uid || typeof firebase === 'undefined' || !firebase.apps.length) return;
   const name = (($('#playerName') && $('#playerName').value) || 'Guest').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 16) || 'Guest';
   if (!/^[A-Za-z]/.test(name)) return;

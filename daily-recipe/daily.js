@@ -297,7 +297,19 @@
     catch (e) { return false; }
     return true;
   }
+  /* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+     Pages that still load Firebase directly run fn immediately. */
+  function whenFirebaseReady(fn) {
+    if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+    var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+    if (window.__mondoFirebaseReady) start();
+    else document.addEventListener('mondo-firebase', start, { once: true });
+  }
   function watchCloud() {
+    if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+      whenFirebaseReady(watchCloud);
+      return;
+    }
     if (!bootFirebase()) return;
     firebase.auth().onAuthStateChanged(function (user) {
       var box = $('ownerBox');

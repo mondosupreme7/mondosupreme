@@ -560,8 +560,43 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
     $('shareOut').textContent = text;
   }
+  /* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+     Pages that still load Firebase directly run fn immediately. */
+  function whenFirebaseReady(fn) {
+    if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+    var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+    if (window.__mondoFirebaseReady) start();
+    else document.addEventListener('mondo-firebase', start, { once: true });
+  }
+  var pendingScores = [];
+  var pendingScoresArmed = false;
+  function flushPendingScores() {
+    if (!pendingScoresArmed) return;
+    pendingScoresArmed = false;
+    var rows = pendingScores;
+    pendingScores = [];
+    rows.forEach(function (row) {
+      try {
+        var user = firebase.auth && firebase.auth().currentUser;
+        if (!user) return;
+        firebase.database().ref('puzzles/' + row.path + '/' + user.uid).set(Object.assign({ t: Date.now(), name: 'Guest' }, row.extra)).catch(function () {});
+      } catch (e) {}
+    });
+  }
   function postScore(path, extra) {
     try {
+      if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+        pendingScores.push({ path: path, extra: extra });
+        if (!pendingScoresArmed) {
+          pendingScoresArmed = true;
+          whenFirebaseReady(function () {
+            // Anonymous sign-in may land just after the SDK loads.
+            if (firebase.auth && !firebase.auth().currentUser) setTimeout(flushPendingScores, 1500);
+            else flushPendingScores();
+          });
+        }
+        return;
+      }
       if (!window.firebase || !firebase.auth || !firebase.database) return;
       var user = firebase.auth().currentUser;
       if (!user) return;

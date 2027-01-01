@@ -2392,7 +2392,19 @@ function updateOwner() {
   if (!window.MONDO_MEMBER) $('#ownerBtn').textContent = isOwner ? 'Sign out' : 'Owner sign in';
   $('#btnClear').hidden = !isOwner;
 }
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn() }, function () {}) }
+  if (window.__mondoFirebaseReady) start()
+  else document.addEventListener('mondo-firebase', start, { once: true })
+}
 function connectArcade() {
+  if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+    whenFirebaseReady(connectArcade);
+    return;
+  }
   const c = window.MONDO_BOARD_CONFIG;
   if (typeof firebase === 'undefined' || !c || !c.apiKey || !c.databaseURL) return;
   try { if (!firebase.apps.length) firebase.initializeApp(c); } catch { return; }
@@ -2515,7 +2527,13 @@ function init() {
   document.addEventListener('mondo-audio', syncSoundButton);
   syncSoundButton();
   $('#ownerBtn').onclick = () => {
-    if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) { toast('Shared sign-in is not available yet'); return; }
+    if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) {
+      if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+        window.mondoLoadFirebase().then(() => $('#ownerBtn').click(), () => toast('Shared sign-in is not available yet'));
+        return;
+      }
+      toast('Shared sign-in is not available yet'); return;
+    }
     const user = firebase.auth().currentUser;
     if (isAdminNow()) {
       isOwner = false;
