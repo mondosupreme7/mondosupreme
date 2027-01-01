@@ -101,9 +101,12 @@ body.runner-page .bar button[aria-pressed="true"] {
 body.runner-page .bar h1,
 body.runner-page #hud,
 body.runner-page .overlay h2,
-body.runner-page .overlay .lede,
-body.runner-page #overScore {
+body.runner-page .overlay .lede {
   color: var(--ink, #f8fafc) !important;
+}
+/* Overlay panels are navy in every theme. Keep the score line light. */
+body.runner-page #overScore {
+  color: #f8fafc !important;
 }
 body.runner-page .overlay .kicker,
 body.runner-page .overlay .meta {
