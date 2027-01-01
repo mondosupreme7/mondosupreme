@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="../stocks.css?v=36">
 <link rel="stylesheet" href="/readable.css?v=42">
 <link rel="stylesheet" href="/iphone.css?v=2">
-<link rel="stylesheet" href="../paper/paper.css?v=26">
+<link rel="stylesheet" href="../paper/paper.css?v=27">
 </head>
 <body>
 <header class="site-header"><div class="wrap hdr">
@@ -49,7 +49,7 @@
 <main class="wrap paper-book">
  <h1>Paper crypto</h1>
  <p class="crypto-stale" id="stale" hidden>Prices may be stale. The last refresh did not finish. A quote source can return HTTP 429.</p>
- <p class="paper-regime" id="status"></p>
+ <p class="paper-regime" id="status" aria-live="polite" aria-busy="true">Loading the sleeve…</p>
  <p class="paper-fine" id="updated"></p>
  <p class="paper-only" id="paperOnly">Paper / simulated. Not real money. Informational only, not financial advice.</p>
  <section class="paper-summary" id="sleeveCard" aria-labelledby="sleeveTitle" aria-busy="true">
@@ -80,6 +80,6 @@
 <script src="/members.js?v=15"></script>
 <script src="/shell.js?v=47"></script>
 <script src="/backup.js?v=1"></script>
-<script src="crypto.js?v=5"></script>
+<script src="crypto.js?v=6"></script>
 </body>
 </html>

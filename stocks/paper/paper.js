@@ -2203,16 +2203,27 @@
     var stretch = document.getElementById('stretchGoal');
     var log = document.getElementById('paperTradeLog');
     if (!app && !strip && !stretch && !log) return;
+    if (app) {
+      app.setAttribute('aria-busy', 'true');
+      app.textContent = '';
+      app.appendChild(el('p', 'paper-lead', 'Loading the paper book…'));
+    }
     loadRegime();
     var onPaper = location.pathname.indexOf('/stocks/paper') !== -1;
+    var ledgerBusy = false;
     function loadLedger(button) {
+    if (ledgerBusy) return;
+    ledgerBusy = true;
     var url = (onPaper ? 'ledger.json' : '/stocks/paper/ledger.json') + '?t=' + Date.now();
     fetch(url, { cache: 'no-store' }).then(function (response) {
       if (!response.ok) throw new Error('status ' + response.status);
       return response.json();
     }).then(function (book) {
+      if (!book || typeof book !== 'object' || Array.isArray(book)) throw new Error('ledger');
+      ledgerBusy = false;
       var ledgerNode = button ? document.getElementById('paperMeta') : null;
       var ledgerFocused = !!ledgerNode && ledgerNode.contains(document.activeElement);
+      var appFocused = !!(button && app && app.contains(document.activeElement));
       root.PAPER_LEDGER.rules = book && book.rules;
       root.PAPER_LEDGER.riskBand = paperRiskBand(book && book.rules);
       paintRiskCopy(book);
@@ -2221,8 +2232,11 @@
       if (log && (!app || !app.contains(log))) renderTradeLog(book, log);
       if (app) renderBook(book, app);
       if (ledgerNode) ledgerNode.setAttribute('aria-busy', 'false');
+      if (app) app.setAttribute('aria-busy', 'false');
       if (ledgerFocused) retryFocus(ledgerNode);
+      else if (appFocused) retryFocus(document.getElementById('paperPnlTitle') || app);
     }).catch(function () {
+      ledgerBusy = false;
       if (stretch) {
         stretch.setAttribute('aria-busy', 'false');
         if (stretch.classList.contains('stretch-line')) {
@@ -2267,10 +2281,10 @@
       }
       if (!app) return;
       app.setAttribute('aria-busy', 'false');
-      if (!app.querySelector('.paper-summary') && !app.querySelector('.paper-seed')) {
-        app.textContent = '';
-        app.appendChild(el('p', 'paper-lead', 'The paper book could not be loaded.'));
-      }
+      showLoadError(app, 'The paper book could not be loaded.', 'Retry loading the paper book', function (retry) {
+        app.setAttribute('aria-busy', 'true');
+        loadLedger(retry);
+      });
     });
     }
     loadLedger();
@@ -2279,6 +2293,8 @@
   root.PAPER_LEDGER.renderBook = renderBook;
   root.PAPER_LEDGER.renderStretch = renderStretch;
   root.PAPER_LEDGER.renderTradeLog = renderTradeLog;
+  root.PAPER_LEDGER.showLoadError = showLoadError;
+  root.PAPER_LEDGER.retryFocus = retryFocus;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 })();
