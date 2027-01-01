@@ -683,7 +683,7 @@ html[data-theme="retro"] .quote-score{border-radius:0}
 .desk .as-of{margin:0 0 8px}
 .desk-tape{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
 .desk-stat{min-width:0;padding:10px 12px;border:1px solid var(--line,#cbd5e1);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#0f172a)}
-.desk-stat-label{display:block;font:600 11px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted,#64748b)}
+.desk-stat-label{display:block;font:600 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted,#64748b)}
 .desk-stat-value{display:block;margin-top:3px;font:700 20px/1.15 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;color:var(--ink,#0f172a)}
 .desk-stat.is-down .desk-stat-value{color:var(--stk-loss,#991b1b)}
 .desk-stat.is-up .desk-stat-value{color:var(--stk-gain,#166534)}
