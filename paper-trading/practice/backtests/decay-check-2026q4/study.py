@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# Input: Robinhood daily bars saved as {SYM: [{d,o,h,l,c,...}]}. Not committed (raw prices).
+# Input: Robinhood daily bars saved as {symbol: [{d,o,h,l,c,...}]}. Not committed (raw prices).
 #   python3 study.py /path/to/rh_daily_all.json
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "rh_daily_all.json"
 raw = json.load(open(DATA))
