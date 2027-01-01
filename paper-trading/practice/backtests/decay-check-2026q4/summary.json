@@ -1,0 +1,345 @@
+{
+ "study": "decay-check-2026q4",
+ "run": "Quarterly decay check, Jan 1, 2027 (ET)",
+ "latest_close": "2026-12-31",
+ "data": "Robinhood daily bars, split- and dividend-adjusted, interpolated flag false on every bar, read-only. Raw prices not committed.",
+ "rule": "5-ETF 200-day trend forward test (SPY, QQQ, IWM, TLT, GLD), frozen prereg paper-trading/practice/backtests/round2/PREREGISTRATION-etf-trend-2026-12-11.md",
+ "forward_test_state": "simulated from etf_trend.py, no live state",
+ "cost_lines": {
+  "0.05": "0.05% per side",
+  "0.10": "0.10% per side",
+  "frozen_0.05_plus_half_cs": "frozen prereg cost: 0.05% per side plus half the Corwin-Schultz spread per side"
+ },
+ "flag_rule": "FLAGGED if trailing-12m expectancy at 0.10%/side <= 0 or day-clustered LB95 at 0.10%/side < 0",
+ "windows": {
+  "trailing_12m": {
+   "0.05": {
+    "window": [
+     "2025-12-31",
+     "2026-12-31",
+     "2025-12-31",
+     "2026-12-31"
+    ],
+    "orders": 52,
+    "sleeve_months": 46,
+    "expectancy_net": -0.0007026225680932626,
+    "expectancy_gross": -0.0005517715193924884,
+    "lb": {
+     "n": 46,
+     "days": 13,
+     "mean": -0.0007026225680932626,
+     "lb": -0.01755886391941879,
+     "hi": 0.01567020150497537
+    },
+    "portfolio": {
+     "sessions": 252,
+     "total_return": -0.009415626826223655,
+     "mean_daily": -5.021610246569001e-06,
+     "quarters": {
+      "2025Q4": -0.007808,
+      "2026Q1": 6e-05,
+      "2026Q2": 0.041079,
+      "2026Q3": -0.007268,
+      "2026Q4": -0.034052
+     },
+     "positive_quarters": 2,
+     "n_quarters": 5
+    },
+    "cost_paid": 0.0014154674253725622,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   },
+   "0.10": {
+    "window": [
+     "2025-12-31",
+     "2026-12-31",
+     "2025-12-31",
+     "2026-12-31"
+    ],
+    "orders": 52,
+    "sleeve_months": 46,
+    "expectancy_net": -0.000853472650289772,
+    "expectancy_gross": -0.0005517715193924884,
+    "lb": {
+     "n": 46,
+     "days": 13,
+     "mean": -0.000853472650289772,
+     "lb": -0.017762445170870392,
+     "hi": 0.015580336972658527
+    },
+    "portfolio": {
+     "sessions": 252,
+     "total_return": -0.010801761701573875,
+     "mean_daily": -1.0570556441953672e-05,
+     "quarters": {
+      "2025Q4": -0.008308,
+      "2026Q1": 2.3e-05,
+      "2026Q2": 0.040527,
+      "2026Q3": -0.007378,
+      "2026Q4": -0.034262
+     },
+     "positive_quarters": 2,
+     "n_quarters": 5
+    },
+    "cost_paid": 0.002829408004165639,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   },
+   "frozen_0.05_plus_half_cs": {
+    "window": [
+     "2025-12-31",
+     "2026-12-31",
+     "2025-12-31",
+     "2026-12-31"
+    ],
+    "orders": 52,
+    "sleeve_months": 46,
+    "expectancy_net": -0.00112011188812204,
+    "expectancy_gross": -0.0005517715193924884,
+    "lb": {
+     "n": 46,
+     "days": 13,
+     "mean": -0.00112011188812204,
+     "lb": -0.018089363514197796,
+     "hi": 0.015397656280538496
+    },
+    "portfolio": {
+     "sessions": 252,
+     "total_return": -0.013257327176418476,
+     "mean_daily": -2.0415932060870542e-05,
+     "quarters": {
+      "2025Q4": -0.009259,
+      "2026Q1": -9.9e-05,
+      "2026Q2": 0.039735,
+      "2026Q3": -0.007509,
+      "2026Q4": -0.034755
+     },
+     "positive_quarters": 1,
+     "n_quarters": 5
+    },
+    "cost_paid": 0.005322951757308355,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   }
+  },
+  "forward_extended": {
+   "0.05": {
+    "window": [
+     "2026-12-14",
+     "2026-12-31",
+     "2026-12-14",
+     "2026-12-31"
+    ],
+    "orders": 1,
+    "sleeve_months": 1,
+    "expectancy_net": 0.025302860616070733,
+    "expectancy_gross": 0.025802860616070733,
+    "lb": {
+     "n": 1,
+     "days": 1,
+     "mean": 0.025302860616070733,
+     "lb": null,
+     "note": "fewer than 2 days"
+    },
+    "portfolio": {
+     "sessions": 13,
+     "total_return": 0.005060572123214202,
+     "mean_daily": 0.00039159384127004286,
+     "quarters": {
+      "2026Q4": 0.005061
+     },
+     "positive_quarters": 1,
+     "n_quarters": 1
+    },
+    "cost_paid": 0.00010000000000000002,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   },
+   "0.10": {
+    "window": [
+     "2026-12-14",
+     "2026-12-31",
+     "2026-12-14",
+     "2026-12-31"
+    ],
+    "orders": 1,
+    "sleeve_months": 1,
+    "expectancy_net": 0.024802860616070732,
+    "expectancy_gross": 0.025802860616070733,
+    "lb": {
+     "n": 1,
+     "days": 1,
+     "mean": 0.024802860616070732,
+     "lb": null,
+     "note": "fewer than 2 days"
+    },
+    "portfolio": {
+     "sessions": 13,
+     "total_return": 0.004960572123214213,
+     "mean_daily": 0.0003839637777039995,
+     "quarters": {
+      "2026Q4": 0.004961
+     },
+     "positive_quarters": 1,
+     "n_quarters": 1
+    },
+    "cost_paid": 0.00020000000000000004,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   },
+   "frozen_0.05_plus_half_cs": {
+    "window": [
+     "2026-12-14",
+     "2026-12-31",
+     "2026-12-14",
+     "2026-12-31"
+    ],
+    "orders": 1,
+    "sleeve_months": 1,
+    "expectancy_net": 0.023673584949029575,
+    "expectancy_gross": 0.025802860616070733,
+    "lb": {
+     "n": 1,
+     "days": 1,
+     "mean": 0.023673584949029575,
+     "lb": null,
+     "note": "fewer than 2 days"
+    },
+    "portfolio": {
+     "sessions": 13,
+     "total_return": 0.004734716989805987,
+     "mean_daily": 0.0003667309334527755,
+     "quarters": {
+      "2026Q4": 0.004735
+     },
+     "positive_quarters": 1,
+     "n_quarters": 1
+    },
+    "cost_paid": 0.00042585513340823194,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   }
+  },
+  "trailing_from_2026_01_02": {
+   "0.05": {
+    "window": [
+     "2026-01-02",
+     "2026-12-31",
+     "2026-01-02",
+     "2026-12-31"
+    ],
+    "orders": 47,
+    "sleeve_months": 41,
+    "expectancy_net": -0.0008015732717687626,
+    "expectancy_gross": -0.0006325204443287806,
+    "lb": {
+     "n": 41,
+     "days": 12,
+     "mean": -0.0008015732717687626,
+     "lb": -0.019230201134953634,
+     "hi": 0.016502321118005384
+    },
+    "portfolio": {
+     "sessions": 251,
+     "total_return": -0.009511097874383645,
+     "mean_daily": -5.508120912989466e-06,
+     "quarters": {
+      "2026Q1": -0.007844,
+      "2026Q2": 0.041079,
+      "2026Q3": -0.007268,
+      "2026Q4": -0.034052
+     },
+     "positive_quarters": 1,
+     "n_quarters": 4
+    },
+    "cost_paid": 0.0014137824420060272,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   },
+   "0.10": {
+    "window": [
+     "2026-01-02",
+     "2026-12-31",
+     "2026-01-02",
+     "2026-12-31"
+    ],
+    "orders": 47,
+    "sleeve_months": 41,
+    "expectancy_net": -0.0009706268689956974,
+    "expectancy_gross": -0.0006325204443287806,
+    "lb": {
+     "n": 41,
+     "days": 12,
+     "mean": -0.0009706268689956974,
+     "lb": -0.019385235199812067,
+     "hi": 0.016351808820362513
+    },
+    "portfolio": {
+     "sessions": 251,
+     "total_return": -0.010883273335456356,
+     "mean_daily": -1.1025645016225302e-05,
+     "quarters": {
+      "2026Q1": -0.008367,
+      "2026Q2": 0.040527,
+      "2026Q3": -0.007378,
+      "2026Q4": -0.034262
+     },
+     "positive_quarters": 1,
+     "n_quarters": 4
+    },
+    "cost_paid": 0.0028260783633940172,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   },
+   "frozen_0.05_plus_half_cs": {
+    "window": [
+     "2026-01-02",
+     "2026-12-31",
+     "2026-01-02",
+     "2026-12-31"
+    ],
+    "orders": 47,
+    "sleeve_months": 41,
+    "expectancy_net": -0.0012619359444508624,
+    "expectancy_gross": -0.0006325204443287806,
+    "lb": {
+     "n": 41,
+     "days": 12,
+     "mean": -0.0012619359444508624,
+     "lb": -0.01971223085987972,
+     "hi": 0.01609741221588764
+    },
+    "portfolio": {
+     "sessions": 251,
+     "total_return": -0.01325323893533148,
+     "mean_daily": -2.0571588125685153e-05,
+     "quarters": {
+      "2026Q1": -0.009353,
+      "2026Q2": 0.039735,
+      "2026Q3": -0.007509,
+      "2026Q4": -0.034755
+     },
+     "positive_quarters": 1,
+     "n_quarters": 4
+    },
+    "cost_paid": 0.005255452694876761,
+    "open_at_end_sleeves": [
+     "SPY"
+    ]
+   }
+  }
+ },
+ "flag": {
+  "expectancy_0.10_le_0": true,
+  "lb95_0.10_lt_0": true,
+  "result": "FLAGGED"
+ }
+}
