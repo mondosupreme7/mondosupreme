@@ -10,11 +10,11 @@
 (function () {
   'use strict';
   var SRCS = [
-    '/board/vendor/firebase/firebase-app-compat.js',
-    '/board/vendor/firebase/firebase-auth-compat.js',
-    '/board/vendor/firebase/firebase-database-compat.js',
-    '/board/vendor/firebase/firebase-app-check-compat.js',
-    '/board/config.js',
+    '/board/vendor/firebase/firebase-app-compat.js?v=1',
+    '/board/vendor/firebase/firebase-auth-compat.js?v=1',
+    '/board/vendor/firebase/firebase-database-compat.js?v=1',
+    '/board/vendor/firebase/firebase-app-check-compat.js?v=1',
+    '/board/config.js?v=1',
     '/appcheck.js?v=2'
   ];
   var HINT_KEY = 'mondosupreme.auth.hint.v1';

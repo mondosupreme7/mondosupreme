@@ -1425,7 +1425,7 @@ function loadTesseract(){
   if(loadTesseract.pending)return loadTesseract.pending;
   loadTesseract.pending=new Promise((resolve,reject)=>{
     const s=document.createElement('script');
-    s.src=assetURL('vendor/tesseract/tesseract.min.js');
+    s.src=assetURL('vendor/tesseract/tesseract.min.js?v=1');
     s.async=true;
     s.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error('Text recognition failed to start'));
     s.onerror=()=>reject(new Error('Could not download text recognition. Check your connection and try again.'));
@@ -1436,7 +1436,7 @@ function loadTesseract(){
 function getWorker(){
   if(!workerPromise){
     workerPromise=loadTesseract().then(Tesseract=>Tesseract.createWorker('eng',1,{
-      workerPath:assetURL('vendor/tesseract/worker.min.js'),
+      workerPath:assetURL('vendor/tesseract/worker.min.js?v=1'),
       corePath:assetURL('vendor/tesseract/'),
       langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int',
       workerBlobURL:true,

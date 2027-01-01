@@ -1,5 +1,5 @@
 /* Cinderlatch in three dimensions. Puzzle rules stay in escape.js. */
-import * as THREE from '/vendor/three/r170/three.module.min.js';
+import * as THREE from '/vendor/three/r170/three.module.min.js?v=1';
 
 const TUNE = {
   hintGlowMs: 8000,

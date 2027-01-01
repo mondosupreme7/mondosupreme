@@ -1,5 +1,5 @@
 /* Hopline — original 3D lane hopper. Tuning lives in CFG; every number is a placeholder. */
-import * as THREE from '../vendor/three/r170/three.module.min.js';
+import * as THREE from '../vendor/three/r170/three.module.min.js?v=1';
 
 const CFG = {
   idleSeconds: 7, /* [PLACEHOLDER 7s] */

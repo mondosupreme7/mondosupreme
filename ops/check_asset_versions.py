@@ -21,6 +21,23 @@ be strictly greater than the CACHE version on the tip of <ref>, not the
 merge-base. A missing base, a first commit, or no changes passes with a
 clear message.
 
+Unversioned references: every same-origin .css, .js or .mjs reference must
+carry a non-empty ?v= key, because _headers caching ignores query strings and
+a file requested without ?v= would share the long-lived cache entry of the
+versioned URL. Checked references:
+  - <script src> and <link href> tags in every published .html file
+  - quoted strings in published .js/.css files (and inline scripts in HTML)
+    that resolve to a file in the repo, such as URLs built by
+    firebase-boot.js, asset loaders, import/import() specifiers, and the
+    sw.js SHELL precache list
+Directories that are not published (.assetsignore) and vendored library
+folders (vendor/) are not scanned as sources. Allowlist:
+  - /sw.js: the service worker script is registered by URL and browsers
+    re-fetch it on update checks; _headers serves it max-age=0,
+    must-revalidate. A ?v= would change the registration URL.
+  - CommonJS require('./x.js') in Node-only scripts (tidepool/bot.js).
+  - firebase-boot.js fail('appcheck.js'): an error label, not a URL.
+
 Exit 0 when every check passes, 1 when any mismatch is found.
 """
 from __future__ import print_function
@@ -299,6 +316,138 @@ def check_shared_asset_versions(pages):
     return mismatches
 
 
+
+# --- Unversioned same-origin CSS/JS references -------------------------------
+
+import posixpath
+
+# Top-level paths listed in .assetsignore are not published.
+UNPUBLISHED_DIRS = {
+    ".git", "node_modules", ".github", "archive", "ops", "scripts",
+    "workers", "tests", "research", "paper-trading",
+}
+JS_STRING_RE = re.compile(
+    r"""(['"`])([^'"`\s]*?\.(?:js|mjs|css))(\?[^'"`\s]*)?\1"""
+)
+CSS_JS_SUFFIXES = (".css", ".js", ".mjs")
+
+# (site path, reason). Keep this short; every entry needs a reason.
+UNVERSIONED_ALLOWLIST = {
+    "/sw.js": (
+        "service worker script: registered by URL, re-fetched by the browser on "
+        "update checks, and served max-age=0, must-revalidate"
+    ),
+}
+# Source files that run only under Node (never loaded by a page).
+NODE_ONLY_SOURCES = {
+    "tidepool/bot.js": "Node CLI bot (node tidepool/bot.js); not loaded by any page",
+}
+# (source file, exact string, reason) for strings that name a file but are not URLs.
+NON_URL_STRINGS = {
+    ("firebase-boot.js", "appcheck.js"): "argument of fail(): an error label, not a URL",
+}
+
+
+def is_vendored(rel_path):
+    return "vendor" in rel_path.split("/")[:-1]
+
+
+def published_sources(suffixes):
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [name for name in dirnames if name not in UNPUBLISHED_DIRS]
+        for name in filenames:
+            if name.endswith(suffixes):
+                full = os.path.join(dirpath, name)
+                if not is_vendored(rel(full)):
+                    found.append(full)
+    return sorted(found)
+
+
+def has_version_key(query):
+    for item in query.split("&"):
+        if item.startswith("v=") and len(item) > 2:
+            return True
+    return False
+
+
+def resolve_reference(source_rel, url):
+    """Resolve a local URL against the source file to a site path, or None if external."""
+    if not url or url.startswith(("http://", "https://", "//", "data:", "blob:")):
+        return None
+    clean = url.split("#", 1)[0]
+    path_part, _sep, query = clean.partition("?")
+    if not path_part.endswith(CSS_JS_SUFFIXES):
+        return None
+    if path_part.startswith("/"):
+        joined = path_part
+    else:
+        folder = posixpath.dirname(source_rel)
+        joined = "/" + (folder + "/" if folder else "") + path_part
+    return normalize_asset_path(joined), query
+
+
+def html_tag_references(path):
+    page = rel(path)
+    parser = TagParser()
+    parser.feed(read(path))
+    for url, line in parser.located:
+        resolved = resolve_reference(page, url)
+        if resolved:
+            yield line, url, resolved
+
+
+def string_references(path):
+    source = rel(path)
+    for line_no, line in enumerate(read(path).split("\n"), 1):
+        for match in JS_STRING_RE.finditer(line):
+            url = match.group(2) + (match.group(3) or "")
+            resolved = resolve_reference(source, url)
+            if not resolved:
+                continue
+            site_path = resolved[0]
+            # Only strings that name a real repo file count as references.
+            if not os.path.isfile(os.path.join(ROOT, site_path.lstrip("/"))):
+                continue
+            if source in NODE_ONLY_SOURCES and re.search(r"\brequire\s*\(", line):
+                continue
+            if (source, match.group(2)) in NON_URL_STRINGS:
+                continue
+            yield line_no, url, resolved
+
+
+def check_unversioned_references():
+    problems = []
+    sources = []
+    for path in published_sources((".html",)):
+        sources.append((path, list(html_tag_references(path)) + list(string_references(path))))
+    for path in published_sources((".js", ".mjs", ".css")):
+        sources.append((path, list(string_references(path))))
+    for path, refs in sources:
+        source = rel(path)
+        seen = set()
+        for line, url, (site_path, query) in refs:
+            if (line, url) in seen:
+                continue
+            seen.add((line, url))
+            if has_version_key(query):
+                continue
+            if site_path in UNVERSIONED_ALLOWLIST:
+                continue
+            problems.append("%s:%d loads %s without ?v=" % (source, line, url))
+    return problems
+
+
+def run_unversioned_check():
+    problems = check_unversioned_references()
+    if problems:
+        print("Unversioned same-origin CSS/JS references (add ?v=N, or bump with ops/bump_asset_version.py):")
+        for line in problems:
+            print("  " + line)
+        return 1
+    print("Every same-origin CSS/JS reference in published HTML and JS carries a ?v= key.")
+    return 0
+
 def git_run(*args):
     return subprocess.run(
         ["git"] + list(args),
@@ -506,12 +655,13 @@ def run_page_checks():
         print("Asset version mismatches:")
         for line in mismatches:
             print("  " + line)
-        return 1
-    print(
-        "Asset versions match sw.js SHELL, shell.js/shell.css agree on every page, "
-        "and every shared CSS/JS asset uses one ?v= value."
-    )
-    return 0
+    else:
+        print(
+            "Asset versions match sw.js SHELL, shell.js/shell.css agree on every page, "
+            "and every shared CSS/JS asset uses one ?v= value."
+        )
+    unversioned = run_unversioned_check()
+    return 1 if (mismatches or unversioned) else 0
 
 
 def main(argv=None):
