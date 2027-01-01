@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:53:02Z",
+ "updated": "2027-01-01T02:46:14Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -1111,7 +1111,7 @@
    "town": "Port Canaveral",
    "venue": "Space Launch Complex 40",
    "category": "Launches",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
    "description": "Go for Launch \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
    "source": "Launch Library 2",
    "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
