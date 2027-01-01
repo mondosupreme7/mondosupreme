@@ -255,6 +255,38 @@ class DiffAndCli(unittest.TestCase):
         with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_EVENT_PATH": ""}), patch("sys.stdout", StringIO()):
             self.assertEqual(sg.main([]), 1)
 
+    def test_title_and_label_edit_events_rerun_guard(self):
+        self.write(STUDY + "RESULTS.md")
+        self.write(STRAY)
+        self.commit()
+        code, out = self.run_guard(event())
+        self.assertEqual(code, 0, out)
+        for action, payload in (
+            ("edited", event(title="Add study record: example")),
+            ("labeled", event(labels=["tiny-self-merge"])),
+        ):
+            with self.subTest(action=action):
+                payload["action"] = action
+                code, out = self.run_guard(payload)
+                self.assertEqual(code, 1, out)
+                self.assertIn(STRAY, out)
+
+    def test_metadata_workflow_runs_only_path_guard(self):
+        root = Path(sg.ROOT)
+        workflow = (root / ".github/workflows/study-path-guard.yml").read_text(encoding="utf-8")
+        main_ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        active = "\n".join(line for line in workflow.splitlines() if not line.lstrip().startswith("#"))
+        self.assertIn("types: [opened, synchronize, reopened, edited, labeled]", active)
+        self.assertIn("  pull_request:", active)
+        self.assertNotIn("pull_request_target", active)
+        self.assertIn("permissions:\n  contents: read\n", active)
+        self.assertIn("fetch-depth: 0", active)
+        runs = [line.strip() for line in active.splitlines() if line.strip().startswith("run:")]
+        self.assertEqual(runs, ["run: python3 .github/scripts/study_path_guard.py"])
+        triggers = main_ci.split("permissions:")[0]
+        self.assertNotIn("edited", triggers)
+        self.assertNotIn("labeled", triggers)
+
     def test_required_gate_runs_guard(self):
         root = Path(sg.ROOT)
         workflow = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
