@@ -468,5 +468,52 @@ class Sma200HistoryTest(unittest.TestCase):
         self.assertNotIn("Below the 200-day", row["chips"].get("risk") or "")
 
 
+def knife_refresh_row(risk):
+    """A shocked row whose published risk chip can already be bloated."""
+    return {
+        "shock": True,
+        "vsSma200": -20.0,
+        "above200": False,
+        "sma50": 10.0,
+        "sma200": 12.0,
+        "price": 8.0,
+        "flags": ["Falling knife", "Below the 200-day"],
+        "chips": {
+            "setup": "RSI 25.0 · not turned up · below 200-day",
+            "risk": risk,
+        },
+        "why": "Price is 20.0% under the 200-day average. Caution: Falling knife; Below the 200-day.",
+    }
+
+
+class RiskChipRefreshTest(unittest.TestCase):
+    def test_refresh_copy_keeps_one_copy_of_a_repeated_risk_flag(self):
+        row = knife_refresh_row(
+            "Falling knife · Falling knife · Falling knife · Below the 200-day"
+        )
+        screener.refresh_trend_copy(row)
+        risk = row["chips"]["risk"]
+        bits = [bit.strip() for bit in risk.split(" · ") if bit.strip()]
+        self.assertEqual(bits.count("Falling knife"), 1)
+        self.assertEqual(bits, ["Falling knife", "Below the 200-day"])
+        self.assertEqual(risk, "Falling knife · Below the 200-day")
+
+    def test_refresh_copy_risk_chip_is_unchanged_on_a_second_pass(self):
+        row = knife_refresh_row("Falling knife · Below the 200-day")
+        screener.refresh_trend_copy(row)
+        first = row["chips"]["risk"]
+        screener.refresh_trend_copy(row)
+        self.assertEqual(row["chips"]["risk"], first)
+        self.assertEqual(first, "Falling knife · Below the 200-day")
+        bloated = knife_refresh_row(
+            " · ".join(["Falling knife"] * 14 + ["Below the 200-day"])
+        )
+        screener.refresh_trend_copy(bloated)
+        cleaned = bloated["chips"]["risk"]
+        screener.refresh_trend_copy(bloated)
+        self.assertEqual(bloated["chips"]["risk"], cleaned)
+        self.assertEqual(cleaned, "Falling knife · Below the 200-day")
+
+
 if __name__ == "__main__":
     unittest.main()
