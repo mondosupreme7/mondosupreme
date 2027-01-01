@@ -59,8 +59,41 @@
   <summary id="paperRisk">From the 2026-12-11 open, each new paper trade risks 0.5% of equity. Cash only. Notional cannot exceed available cash.</summary>
   <p class="paper-disclaimer">Paper / simulated. Not real money. Not financial advice, and not a performance claim. The stretch goal is very unlikely, not a forecast. Swing rules are not loosened. Times are America/New_York.</p>
  </details>
- <div id="paperApp" class="paper-seed" aria-live="polite" aria-busy="true">
-  <p class="paper-lead">Loading the paper book…</p>
+ <div id="paperApp" class="paper-seed" aria-live="polite">
+  <section class="paper-summary" aria-labelledby="paperPnlTitle">
+   <h2 id="paperPnlTitle">P&amp;L summary</h2>
+   <p class="paper-lead">Opened Nov 10, 2026, 9:35 PM EST. Stretch goal: $1,000,000, starts at first trade. Very unlikely, and not a forecast.</p>
+   <div class="paper-stats">
+    <p class="paper-stat"><span>Running equity</span><b>$1,000.00</b></p>
+    <p class="paper-stat"><span>Versus $1,000.00 start</span><b>$0.00 · 0.00%</b></p>
+    <p class="paper-stat"><span>Open risk</span><b>$0.00</b></p>
+    <p class="paper-stat"><span>Closed-trade results</span><b>$0.00 · none yet</b></p>
+    <p class="paper-stat"><span>Unrealized P&amp;L</span><b>$0.00</b></p>
+   </div>
+   <p class="paper-line">Running cash $1,000.00 · reserved $0.00 · available $1,000.00</p>
+   <p class="paper-fine">Market value $0.00. The stretch clock has not started.</p>
+  </section>
+  <section class="paper-section" id="paperOrders">
+   <h2>Orders</h2>
+   <p class="paper-lead">No working orders.</p>
+  </section>
+  <section class="paper-section">
+   <h2>Open positions</h2>
+   <p class="paper-lead">No open positions. Unrealized P&amp;L is $0.00.</p>
+  </section>
+  <section class="paper-section">
+   <h2>Closed trades</h2>
+   <p class="paper-lead">No closed trades yet. When a trade ends, it stays here whether it is a winner, a loser, a scratch, a stop, or a target. Each record shows the Eastern time, ticker, side, shares, entry or fill range, stop, target, exit date and price, realized profit or loss in dollars and percent, and running cash after the trade.</p>
+  </section>
+  <section class="paper-section" id="paperEvents">
+   <details class="paper-ledger">
+    <summary>Ledger</summary>
+    <ol class="paper-events">
+     <li><time datetime="2026-11-10T21:35:01-05:00">Nov 10, 2026, 9:35 PM EST</time><p>Started paper book with $1,000 cash. Goal is $1,000,000 without loosening the swing gates.</p></li>
+     <li><time datetime="2026-11-10T21:35:01-05:00">Nov 10, 2026, 9:35 PM EST</time><p>Working buy limit 5 shares of ZD at 46.65 (zone 46.09–46.65), stop 42.75, target 55.81. First eligible session 2026-11-11. Risk $19.50 (1.95%) if filled at the limit. Older official journal names were not eligible under the current gates and were not taken.</p></li>
+    </ol>
+   </details>
+  </section>
  </div>
 </main>
 <footer class="site-footer"><div class="wrap">© <span id="yr"></span> Mondosupreme · <a href="/privacy/">Privacy</a></div></footer>
@@ -76,6 +109,6 @@
 <script src="/shell.js?v=47"></script>
 <script src="/backup.js?v=1"></script>
 <script src="../swot.js?v=4"></script>
-<script src="paper.js?v=28"></script>
+<script src="paper.js?v=29"></script>
 </body>
 </html>

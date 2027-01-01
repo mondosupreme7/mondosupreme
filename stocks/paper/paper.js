@@ -2203,6 +2203,11 @@
     var stretch = document.getElementById('stretchGoal');
     var log = document.getElementById('paperTradeLog');
     if (!app && !strip && !stretch && !log) return;
+    if (app) {
+      app.setAttribute('aria-busy', 'true');
+      app.textContent = '';
+      app.appendChild(el('p', 'paper-lead', 'Loading the paper book…'));
+    }
     loadRegime();
     var onPaper = location.pathname.indexOf('/stocks/paper') !== -1;
     var ledgerBusy = false;
