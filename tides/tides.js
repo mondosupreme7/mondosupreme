@@ -17,7 +17,9 @@
     q.set('time_zone', 'lst_ldt');
     q.set('units', 'english');
     q.set('format', 'json');
-    return fetch('https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?' + q.toString()).then(function (res) {
+    var tideUrl = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?' + q.toString();
+    if (window.MONDO_TIDE) return window.MONDO_TIDE.get(tideUrl);
+    return fetch(tideUrl).then(function (res) {
       if (!res.ok) throw new Error('noaa');
       return res.json();
     });

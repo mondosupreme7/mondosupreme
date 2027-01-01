@@ -1565,3 +1565,6 @@ html[data-theme="dark"] :is(.studio-footer,.studio-about){
     border-color:#a1a1aa !important;
   }
 }
+
+/* Tide fallback note: only inserted when NOAA tide data failed and a saved copy is shown. */
+.tide-fallback-note{margin:8px 0 0;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-muted,#334155)}
