@@ -220,6 +220,8 @@ def main():
     # Added-line privacy scan. Secrets arrive via env from ci.yml; missing
     # secrets skip those categories with a warning rather than failing.
     steps.append(("privacy lint (added lines)", [py, ".github/scripts/privacy_lint.py"]))
+    # Study-record PRs may change only one study folder; other events skip.
+    steps.append(("study path guard", [py, ".github/scripts/study_path_guard.py"]))
 
     failed = []
     for name, step in steps:

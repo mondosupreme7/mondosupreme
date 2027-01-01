@@ -1,0 +1,3466 @@
+{
+  "window": "dev",
+  "prereg_sha256": "82b9c901242c3222acb95a2076d9a5222d1f8f8cb521da4e8507a4bdc0f3e213",
+  "variants": {
+    "V1_primary": {
+      "params": {
+        "adv_ratio": 0.5,
+        "min_days": 3,
+        "hold_days": 40
+      },
+      "res": {
+        "label": "sc-ftd-squeeze-0101_V1_primary",
+        "window": "dev",
+        "window_dates": [
+          "2016-01-01",
+          "2020-12-31"
+        ],
+        "arm": "primary",
+        "arm_label": "primary: price >= $5 and 20d median dollar volume >= $5M",
+        "candidates_in": 1462,
+        "candidates_in_window": 1462,
+        "dropped_not_found": 0,
+        "dropped_ineligible": 0,
+        "dropped_incomplete_exit": 35,
+        "dropped_no_entry": 0,
+        "delisted_exits": 26,
+        "stop_exits": 0,
+        "costmodel_sha256": {
+          "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+          "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+          "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+        },
+        "gross": {
+          "trades": 1427,
+          "signal_days": 115,
+          "mean": 0.045773617384886195,
+          "median": 0.013106007886801052,
+          "trim10_mean": 0.019952034433968823,
+          "win_rate": 0.5451997196916608,
+          "avg_win": 0.19265602065265333,
+          "avg_loss": -0.13030420964488706,
+          "profit_factor": 1.7723889731244407,
+          "avg_hold_sessions": 39.52277505255781,
+          "quarters": 20,
+          "positive_quarters": 17,
+          "share_positive_quarters": 0.85,
+          "quarterly": {
+            "2016Q1": {
+              "mean": 0.1863094240721021,
+              "trades": 29
+            },
+            "2016Q2": {
+              "mean": 0.02555669320844835,
+              "trades": 51
+            },
+            "2016Q3": {
+              "mean": 0.011799531156998595,
+              "trades": 64
+            },
+            "2016Q4": {
+              "mean": 0.0735447510001288,
+              "trades": 66
+            },
+            "2017Q1": {
+              "mean": 0.0760855624116029,
+              "trades": 70
+            },
+            "2017Q2": {
+              "mean": 0.0024280920200211026,
+              "trades": 72
+            },
+            "2017Q3": {
+              "mean": 0.02219927679020706,
+              "trades": 85
+            },
+            "2017Q4": {
+              "mean": 0.045596746053904326,
+              "trades": 83
+            },
+            "2018Q1": {
+              "mean": 0.001108828151257616,
+              "trades": 81
+            },
+            "2018Q2": {
+              "mean": 0.15101746729977006,
+              "trades": 98
+            },
+            "2018Q3": {
+              "mean": 0.07104030256890974,
+              "trades": 93
+            },
+            "2018Q4": {
+              "mean": -0.054514827303903654,
+              "trades": 78
+            },
+            "2019Q1": {
+              "mean": 0.09255690656676059,
+              "trades": 65
+            },
+            "2019Q2": {
+              "mean": -0.043314515509512354,
+              "trades": 74
+            },
+            "2019Q3": {
+              "mean": 0.006427760353015255,
+              "trades": 77
+            },
+            "2019Q4": {
+              "mean": 0.06101966412771024,
+              "trades": 74
+            },
+            "2020Q1": {
+              "mean": -0.20266078308793833,
+              "trades": 69
+            },
+            "2020Q2": {
+              "mean": 0.21550209466432604,
+              "trades": 57
+            },
+            "2020Q3": {
+              "mean": 0.02233449610846861,
+              "trades": 91
+            },
+            "2020Q4": {
+              "mean": 0.32866565774575557,
+              "trades": 50
+            }
+          }
+        },
+        "net": {
+          "200_1x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.03226094480337817,
+            "median": 0.0039280983616312645,
+            "trim10_mean": 0.007455520872494575,
+            "win_rate": 0.51156271899089,
+            "avg_win": 0.19155357050318897,
+            "avg_loss": -0.13457351252927877,
+            "profit_factor": 1.4908046729240811,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 14,
+            "share_positive_quarters": 0.7
+          },
+          "200_1.5x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.02550460851262416,
+            "median": -0.00027359111020435097,
+            "trim10_mean": 0.0011993049776469402,
+            "win_rate": 0.4968465311843027,
+            "avg_win": 0.19047675029123826,
+            "avg_loss": -0.13739963733840285,
+            "profit_factor": 1.3689203432941013,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "200_2x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.01874827222187015,
+            "median": -0.0048886031467419155,
+            "trim10_mean": -0.005052272987329475,
+            "win_rate": 0.48283111422564823,
+            "avg_win": 0.1892630891927808,
+            "avg_loss": -0.14044510026181198,
+            "profit_factor": 1.2581203644267436,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "10k_1x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.03212590974522786,
+            "median": 0.0036497175141243527,
+            "trim10_mean": 0.007338035595787221,
+            "win_rate": 0.51156271899089,
+            "avg_win": 0.19142888827155902,
+            "avg_loss": -0.13471939057646765,
+            "profit_factor": 1.4882210724451426,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 14,
+            "share_positive_quarters": 0.7
+          },
+          "10k_1.5x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.025302055925398696,
+            "median": -0.0004062643295422441,
+            "trim10_mean": 0.0010228318779269552,
+            "win_rate": 0.49614576033637003,
+            "avg_win": 0.19055898229181845,
+            "avg_loss": -0.13742660035752927,
+            "profit_factor": 1.36540971615341,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "10k_2x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.018478202105569528,
+            "median": -0.005082520845678784,
+            "trim10_mean": -0.005287220551158823,
+            "win_rate": 0.4821303433777155,
+            "avg_win": 0.1892896024026486,
+            "avg_loss": -0.1405451313239168,
+            "profit_factor": 1.2538770492492015,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "100k_1x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.03178539202722947,
+            "median": 0.0036497175141243527,
+            "trim10_mean": 0.007041408627899567,
+            "win_rate": 0.5108619481429573,
+            "avg_win": 0.19137749926816414,
+            "avg_loss": -0.13489461682469228,
+            "profit_factor": 1.4817275716617708,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 14,
+            "share_positive_quarters": 0.7
+          },
+          "100k_1.5x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.024791279348401113,
+            "median": -0.0007921793932450225,
+            "trim10_mean": 0.0005776619229404658,
+            "win_rate": 0.4954449894884373,
+            "avg_win": 0.19035797908776753,
+            "avg_loss": -0.1377860216456712,
+            "profit_factor": 1.3566032155394445,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "100k_2x": {
+            "trades": 1427,
+            "signal_days": 115,
+            "mean": 0.01779716666957276,
+            "median": -0.005570890678038981,
+            "trim10_mean": -0.005879899283243855,
+            "win_rate": 0.4800280308339173,
+            "avg_win": 0.18949132333226676,
+            "avg_loss": -0.14070754669153962,
+            "profit_factor": 1.24325038957717,
+            "avg_hold_sessions": 39.52277505255781,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          }
+        },
+        "net_primary_quarterly": {
+          "2016Q1": {
+            "mean": 0.17043385666451064,
+            "trades": 29
+          },
+          "2016Q2": {
+            "mean": 0.012057660993875516,
+            "trades": 51
+          },
+          "2016Q3": {
+            "mean": 0.0015806310171602805,
+            "trades": 64
+          },
+          "2016Q4": {
+            "mean": 0.06099344510046438,
+            "trades": 66
+          },
+          "2017Q1": {
+            "mean": 0.06438736556134843,
+            "trades": 70
+          },
+          "2017Q2": {
+            "mean": -0.009730280252140558,
+            "trades": 72
+          },
+          "2017Q3": {
+            "mean": 0.012005973768897142,
+            "trades": 85
+          },
+          "2017Q4": {
+            "mean": 0.03457743661720363,
+            "trades": 83
+          },
+          "2018Q1": {
+            "mean": -0.013218677696074307,
+            "trades": 81
+          },
+          "2018Q2": {
+            "mean": 0.13956152808723135,
+            "trades": 98
+          },
+          "2018Q3": {
+            "mean": 0.05889146936585159,
+            "trades": 93
+          },
+          "2018Q4": {
+            "mean": -0.06944549751792915,
+            "trades": 78
+          },
+          "2019Q1": {
+            "mean": 0.08032794515321927,
+            "trades": 65
+          },
+          "2019Q2": {
+            "mean": -0.056336699057524024,
+            "trades": 74
+          },
+          "2019Q3": {
+            "mean": -0.005727220507895671,
+            "trades": 77
+          },
+          "2019Q4": {
+            "mean": 0.04981473627678782,
+            "trades": 74
+          },
+          "2020Q1": {
+            "mean": -0.22255298756945927,
+            "trades": 69
+          },
+          "2020Q2": {
+            "mean": 0.19345571569369294,
+            "trades": 57
+          },
+          "2020Q3": {
+            "mean": 0.005287632165646823,
+            "trades": 91
+          },
+          "2020Q4": {
+            "mean": 0.30692576753675016,
+            "trades": 50
+          }
+        },
+        "cost_roundtrip_mean": {
+          "200": 0.013512672581508017,
+          "10k": 0.013647707639658328,
+          "100k": 0.013988225357656713
+        },
+        "expectancy_R": 0.6425181949045572,
+        "R_source": "r_equiv=0.05",
+        "lb95_net_primary": 0.000687440234109304,
+        "lb95_gross": 0.014055404233145321,
+        "max_drawdown_net_primary": -0.2892186887562739,
+        "random_control": {
+          "seeds": 200,
+          "mean": 0.020301188362122292,
+          "p95": 0.027499758543049552,
+          "excess_vs_random": 0.025472429022763903,
+          "strategy_pctile_vs_random": 1.0
+        },
+        "ew_universe_control": {
+          "mean": 0.019935882347872757,
+          "excess_vs_ew": 0.025837735037013428,
+          "median_excess": -0.007698782181042188,
+          "trim10_excess": -0.00022965428051127649
+        },
+        "spy": {
+          "mean": 0.019645120561902433,
+          "excess_vs_spy": 0.02612849682298375
+        },
+        "coverage_tags": {
+          "2016": {
+            "delisted_coverage_lower_bound": 0.841,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2017": {
+            "delisted_coverage_lower_bound": 0.711,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2018": {
+            "delisted_coverage_lower_bound": 0.847,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2019": {
+            "delisted_coverage_lower_bound": 0.832,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2020": {
+            "delisted_coverage_lower_bound": 0.918,
+            "tag": "ok"
+          }
+        },
+        "by_year_gross": {
+          "2016": {
+            "trades": 210,
+            "mean_gross": 0.05864518196084875,
+            "mean_net_primary": 0.046115477693749365
+          },
+          "2017": {
+            "trades": 310,
+            "mean_gross": 0.036039614335146394,
+            "mean_net_primary": 0.02482893684104654
+          },
+          "2018": {
+            "trades": 350,
+            "mean_gross": 0.04926890995666699,
+            "mean_net_primary": 0.03618992772512107
+          },
+          "2019": {
+            "trades": 290,
+            "mean_gross": 0.026970060247476745,
+            "mean_net_primary": 0.014819638655437265
+          },
+          "2020": {
+            "trades": 267,
+            "mean_gross": 0.06279306140807961,
+            "mean_net_primary": 0.043064728674753465
+          }
+        },
+        "diagnostic_excluding_flagged_years": {
+          "trades": 267,
+          "mean_gross": 0.06279306140807961,
+          "mean_net_primary": 0.043064728674753465,
+          "note": "diagnostic only, not a selection rule"
+        },
+        "mde": {
+          "signal_days": 115,
+          "mde_ir": 0.2611013463072879,
+          "underpowered": false
+        },
+        "pass_bar": {
+          "checks": {
+            "trades >= 150": true,
+            "expectancy >= +0.2R": true,
+            "day-clustered LB95 (net $10k) > 0": true,
+            "positive at 2x cost ($10k)": true,
+            "positive in most quarters (net $10k)": true,
+            "gross edge >= 0.40%": true,
+            "excess over SPY >= 0.40%": true,
+            "excess over same-date random >= 0.40%": true
+          },
+          "all_pass": true,
+          "verdict": "PASS"
+        }
+      },
+      "extra": {
+        "n_blocks": 31,
+        "block_mean": 0.03636410142649141,
+        "block_lb95": -0.0007718367464535428,
+        "block_mde_ir": 0.5028948456749698,
+        "net_10bps_side_mean": 0.043773617384886186,
+        "trim1_net_10k_1x": 0.004094924272845696,
+        "worst_losing_streak_trades": 28,
+        "worst_losing_streak_cum": -0.9999999960941178,
+        "jul25_nov26": null,
+        "by_year": {
+          "2016": {
+            "n": 210,
+            "gross": 0.05864518196084875,
+            "net_10k_1x": 0.046115477693749365,
+            "net_10k_2x": 0.03358577342664998,
+            "median_net": 0.030284481538740915
+          },
+          "2017": {
+            "n": 310,
+            "gross": 0.036039614335146394,
+            "net_10k_1x": 0.02482893684104654,
+            "net_10k_2x": 0.013618259346946698,
+            "median_net": 0.009867353137397875
+          },
+          "2018": {
+            "n": 350,
+            "gross": 0.04926890995666699,
+            "net_10k_1x": 0.03618992772512107,
+            "net_10k_2x": 0.02311094549357513,
+            "median_net": -0.017163090263204717
+          },
+          "2019": {
+            "n": 290,
+            "gross": 0.026970060247476745,
+            "net_10k_1x": 0.014819638655437265,
+            "net_10k_2x": 0.0026692170633977838,
+            "median_net": 0.0010052654426900595
+          },
+          "2020": {
+            "n": 267,
+            "gross": 0.06279306140807961,
+            "net_10k_1x": 0.043064728674753465,
+            "net_10k_2x": 0.023336395941427314,
+            "median_net": 0.016988801357311244
+          }
+        }
+      }
+    },
+    "V2_ratio35": {
+      "params": {
+        "adv_ratio": 0.35,
+        "min_days": 3,
+        "hold_days": 40
+      },
+      "res": {
+        "label": "sc-ftd-squeeze-0101_V2_ratio35",
+        "window": "dev",
+        "window_dates": [
+          "2016-01-01",
+          "2020-12-31"
+        ],
+        "arm": "primary",
+        "arm_label": "primary: price >= $5 and 20d median dollar volume >= $5M",
+        "candidates_in": 2471,
+        "candidates_in_window": 2471,
+        "dropped_not_found": 0,
+        "dropped_ineligible": 0,
+        "dropped_incomplete_exit": 59,
+        "dropped_no_entry": 0,
+        "delisted_exits": 49,
+        "stop_exits": 0,
+        "costmodel_sha256": {
+          "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+          "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+          "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+        },
+        "gross": {
+          "trades": 2412,
+          "signal_days": 115,
+          "mean": 0.03451803088693998,
+          "median": 0.009296220376164288,
+          "trim10_mean": 0.01642491019328966,
+          "win_rate": 0.5344112769485904,
+          "avg_win": 0.17947728110807118,
+          "avg_loss": -0.13186885560908684,
+          "profit_factor": 1.562213568819577,
+          "avg_hold_sessions": 39.456053067993366,
+          "quarters": 20,
+          "positive_quarters": 16,
+          "share_positive_quarters": 0.8,
+          "quarterly": {
+            "2016Q1": {
+              "mean": 0.13359158848831545,
+              "trades": 55
+            },
+            "2016Q2": {
+              "mean": 0.04168077744480982,
+              "trades": 86
+            },
+            "2016Q3": {
+              "mean": 0.004394005228276434,
+              "trades": 116
+            },
+            "2016Q4": {
+              "mean": 0.061171835668467706,
+              "trades": 119
+            },
+            "2017Q1": {
+              "mean": 0.04884663150076653,
+              "trades": 109
+            },
+            "2017Q2": {
+              "mean": 0.007185106768914476,
+              "trades": 125
+            },
+            "2017Q3": {
+              "mean": 0.011842062686737032,
+              "trades": 142
+            },
+            "2017Q4": {
+              "mean": 0.03722305270310987,
+              "trades": 163
+            },
+            "2018Q1": {
+              "mean": 0.0037625512372107327,
+              "trades": 139
+            },
+            "2018Q2": {
+              "mean": 0.10084629980766777,
+              "trades": 160
+            },
+            "2018Q3": {
+              "mean": 0.041554041853068414,
+              "trades": 152
+            },
+            "2018Q4": {
+              "mean": -0.048510277276687205,
+              "trades": 122
+            },
+            "2019Q1": {
+              "mean": 0.08437845203966843,
+              "trades": 104
+            },
+            "2019Q2": {
+              "mean": -0.04184329407594274,
+              "trades": 119
+            },
+            "2019Q3": {
+              "mean": -0.008848452187980128,
+              "trades": 129
+            },
+            "2019Q4": {
+              "mean": 0.04571520009848371,
+              "trades": 128
+            },
+            "2020Q1": {
+              "mean": -0.1938508745314663,
+              "trades": 113
+            },
+            "2020Q2": {
+              "mean": 0.2094213252850107,
+              "trades": 96
+            },
+            "2020Q3": {
+              "mean": 0.022556418251922103,
+              "trades": 162
+            },
+            "2020Q4": {
+              "mean": 0.3171095611598336,
+              "trades": 73
+            }
+          }
+        },
+        "net": {
+          "200_1x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.02098767791311016,
+            "median": 0.0005033717610072154,
+            "trim10_mean": 0.003908338241817106,
+            "win_rate": 0.5020729684908789,
+            "avg_win": 0.17753258813486364,
+            "avg_loss": -0.13686068701490273,
+            "profit_factor": 1.3079781961869388,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "200_1.5x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.014222501426195253,
+            "median": -0.003643038503836299,
+            "trim10_mean": -0.0023421077917992884,
+            "win_rate": 0.48466003316749584,
+            "avg_win": 0.1772577633721231,
+            "avg_loss": -0.13910671918103695,
+            "profit_factor": 1.198396521273921,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "200_2x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.007457324939280343,
+            "median": -0.007506061411944601,
+            "trim10_mean": -0.00858654456432974,
+            "win_rate": 0.4709784411276949,
+            "avg_win": 0.1757774835199079,
+            "avg_loss": -0.14239510464347271,
+            "profit_factor": 1.0989953139049928,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "10k_1x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.020855293414563984,
+            "median": 0.0003576653790440792,
+            "trim10_mean": 0.003790183455274046,
+            "win_rate": 0.5016583747927031,
+            "avg_win": 0.17755912523292866,
+            "avg_loss": -0.13689149235933057,
+            "profit_factor": 1.3057121378207406,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "10k_1.5x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.01402392467837599,
+            "median": -0.0036914644513216274,
+            "trim10_mean": -0.0025191964077751977,
+            "win_rate": 0.48383084577114427,
+            "avg_win": 0.17738073546331615,
+            "avg_loss": -0.13909848350317036,
+            "profit_factor": 1.195323783144516,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "10k_2x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.0071925559421879915,
+            "median": -0.007825399329809482,
+            "trim10_mean": -0.008822663674398507,
+            "win_rate": 0.4701492537313433,
+            "avg_win": 0.1758469442212182,
+            "avg_loss": -0.14245852098145853,
+            "profit_factor": 1.0952886703603104,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "100k_1x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.02052144062176726,
+            "median": 0.00012779212147403748,
+            "trim10_mean": 0.003492117534742352,
+            "win_rate": 0.5008291873963516,
+            "avg_win": 0.1775502712746524,
+            "avg_loss": -0.1370290804984032,
+            "profit_factor": 1.3000170375339233,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "100k_1.5x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.013523145489180901,
+            "median": -0.0038985834728704647,
+            "trim10_mean": -0.0029656179463412305,
+            "win_rate": 0.4830016583747927,
+            "avg_win": 0.17722974587336818,
+            "avg_loss": -0.13941846593630283,
+            "profit_factor": 1.187615308004476,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "100k_2x": {
+            "trades": 2412,
+            "signal_days": 115,
+            "mean": 0.006524850356594542,
+            "median": -0.008436780722707706,
+            "trim10_mean": -0.009418191605625134,
+            "win_rate": 0.4689054726368159,
+            "avg_win": 0.17570743750040127,
+            "avg_loss": -0.1428471293933238,
+            "profit_factor": 1.0860056954995556,
+            "avg_hold_sessions": 39.456053067993366,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          }
+        },
+        "net_primary_quarterly": {
+          "2016Q1": {
+            "mean": 0.11846056317804209,
+            "trades": 55
+          },
+          "2016Q2": {
+            "mean": 0.029187284742811275,
+            "trades": 86
+          },
+          "2016Q3": {
+            "mean": -0.0057526686787310434,
+            "trades": 116
+          },
+          "2016Q4": {
+            "mean": 0.049526273786094956,
+            "trades": 119
+          },
+          "2017Q1": {
+            "mean": 0.03738861531326136,
+            "trades": 109
+          },
+          "2017Q2": {
+            "mean": -0.004361696763946288,
+            "trades": 125
+          },
+          "2017Q3": {
+            "mean": 0.0012620584850845712,
+            "trades": 142
+          },
+          "2017Q4": {
+            "mean": 0.02605742942102277,
+            "trades": 163
+          },
+          "2018Q1": {
+            "mean": -0.01031458095035485,
+            "trades": 139
+          },
+          "2018Q2": {
+            "mean": 0.08913494997623292,
+            "trades": 160
+          },
+          "2018Q3": {
+            "mean": 0.028975864008502647,
+            "trades": 152
+          },
+          "2018Q4": {
+            "mean": -0.0641244401826012,
+            "trades": 122
+          },
+          "2019Q1": {
+            "mean": 0.07110908918453065,
+            "trades": 104
+          },
+          "2019Q2": {
+            "mean": -0.05437618063776267,
+            "trades": 119
+          },
+          "2019Q3": {
+            "mean": -0.020796793162585356,
+            "trades": 129
+          },
+          "2019Q4": {
+            "mean": 0.03395974722755581,
+            "trades": 128
+          },
+          "2020Q1": {
+            "mean": -0.21420888301604446,
+            "trades": 113
+          },
+          "2020Q2": {
+            "mean": 0.1873335962803094,
+            "trades": 96
+          },
+          "2020Q3": {
+            "mean": 0.0050530746033878105,
+            "trades": 162
+          },
+          "2020Q4": {
+            "mean": 0.2945180471215241,
+            "trades": 73
+          }
+        },
+        "cost_roundtrip_mean": {
+          "200": 0.013530352973829814,
+          "10k": 0.013662737472375992,
+          "100k": 0.013996590265172715
+        },
+        "expectancy_R": 0.41710586829127966,
+        "R_source": "r_equiv=0.05",
+        "lb95_net_primary": -0.005804550248316111,
+        "lb95_gross": 0.0077938589022856835,
+        "max_drawdown_net_primary": -0.33507449113884247,
+        "random_control": {
+          "seeds": 100,
+          "mean": 0.019690912956019366,
+          "p95": 0.02460273309349349,
+          "excess_vs_random": 0.014827117930920612,
+          "strategy_pctile_vs_random": 1.0
+        },
+        "ew_universe_control": {
+          "mean": 0.02007772104064795,
+          "excess_vs_ew": 0.014440309846292026,
+          "median_excess": -0.01053135436449848,
+          "trim10_excess": -0.0044646668065302896
+        },
+        "spy": {
+          "mean": 0.02029662302703937,
+          "excess_vs_spy": 0.014221407859900607
+        },
+        "coverage_tags": {
+          "2016": {
+            "delisted_coverage_lower_bound": 0.841,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2017": {
+            "delisted_coverage_lower_bound": 0.711,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2018": {
+            "delisted_coverage_lower_bound": 0.847,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2019": {
+            "delisted_coverage_lower_bound": 0.832,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2020": {
+            "delisted_coverage_lower_bound": 0.918,
+            "tag": "ok"
+          }
+        },
+        "by_year_gross": {
+          "2016": {
+            "trades": 376,
+            "mean_gross": 0.04979052467590084,
+            "mean_net_primary": 0.03790360233108134
+          },
+          "2017": {
+            "trades": 539,
+            "mean_gross": 0.025920875086867218,
+            "mean_net_primary": 0.014762004219222491
+          },
+          "2018": {
+            "trades": 573,
+            "mean_gross": 0.02976677683265217,
+            "mean_net_primary": 0.016420619321314132
+          },
+          "2019": {
+            "trades": 480,
+            "mean_gross": 0.01772104645301002,
+            "mean_net_primary": 0.005393002305106385
+          },
+          "2020": {
+            "trades": 444,
+            "mean_gross": 0.05631179307834363,
+            "mean_net_primary": 0.03625413735972244
+          }
+        },
+        "diagnostic_excluding_flagged_years": {
+          "trades": 444,
+          "mean_gross": 0.05631179307834363,
+          "mean_net_primary": 0.03625413735972244,
+          "note": "diagnostic only, not a selection rule"
+        },
+        "mde": {
+          "signal_days": 115,
+          "mde_ir": 0.2611013463072879,
+          "underpowered": false
+        },
+        "pass_bar": {
+          "checks": {
+            "trades >= 150": true,
+            "expectancy >= +0.2R": true,
+            "day-clustered LB95 (net $10k) > 0": false,
+            "positive at 2x cost ($10k)": true,
+            "positive in most quarters (net $10k)": true,
+            "gross edge >= 0.40%": true,
+            "excess over SPY >= 0.40%": true,
+            "excess over same-date random >= 0.40%": true
+          },
+          "all_pass": false,
+          "verdict": "FAIL"
+        }
+      },
+      "extra": {
+        "n_blocks": 31,
+        "block_mean": 0.025354322635893344,
+        "block_lb95": -0.00897050101515931,
+        "block_mde_ir": 0.5028948456749698,
+        "net_10bps_side_mean": 0.032518030886939976,
+        "trim1_net_10k_1x": -0.0008160558839587493,
+        "worst_losing_streak_trades": 24,
+        "worst_losing_streak_cum": -0.999999993551834,
+        "jul25_nov26": null,
+        "by_year": {
+          "2016": {
+            "n": 376,
+            "gross": 0.04979052467590084,
+            "net_10k_1x": 0.03790360233108134,
+            "net_10k_2x": 0.026016679986261837,
+            "median_net": 0.019951605010696625
+          },
+          "2017": {
+            "n": 539,
+            "gross": 0.025920875086867218,
+            "net_10k_1x": 0.014762004219222491,
+            "net_10k_2x": 0.0036031333515777683,
+            "median_net": 0.005868226966673098
+          },
+          "2018": {
+            "n": 573,
+            "gross": 0.02976677683265217,
+            "net_10k_1x": 0.016420619321314132,
+            "net_10k_2x": 0.0030744618099760863,
+            "median_net": -0.0168247702630497
+          },
+          "2019": {
+            "n": 480,
+            "gross": 0.01772104645301002,
+            "net_10k_1x": 0.005393002305106385,
+            "net_10k_2x": -0.006935041842797256,
+            "median_net": -0.0011990866465981563
+          },
+          "2020": {
+            "n": 444,
+            "gross": 0.05631179307834363,
+            "net_10k_1x": 0.03625413735972244,
+            "net_10k_2x": 0.016196481641101247,
+            "median_net": 0.007335418338805129
+          }
+        }
+      }
+    },
+    "V3_ratio75": {
+      "params": {
+        "adv_ratio": 0.75,
+        "min_days": 3,
+        "hold_days": 40
+      },
+      "res": {
+        "label": "sc-ftd-squeeze-0101_V3_ratio75",
+        "window": "dev",
+        "window_dates": [
+          "2016-01-01",
+          "2020-12-31"
+        ],
+        "arm": "primary",
+        "arm_label": "primary: price >= $5 and 20d median dollar volume >= $5M",
+        "candidates_in": 784,
+        "candidates_in_window": 784,
+        "dropped_not_found": 0,
+        "dropped_ineligible": 0,
+        "dropped_incomplete_exit": 22,
+        "dropped_no_entry": 0,
+        "delisted_exits": 14,
+        "stop_exits": 0,
+        "costmodel_sha256": {
+          "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+          "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+          "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+        },
+        "gross": {
+          "trades": 762,
+          "signal_days": 115,
+          "mean": 0.0503205453554403,
+          "median": 0.012830435818051988,
+          "trim10_mean": 0.02392444456360387,
+          "win_rate": 0.547244094488189,
+          "avg_win": 0.19449339732296586,
+          "avg_loss": -0.12394055397922102,
+          "profit_factor": 1.8967425606328545,
+          "avg_hold_sessions": 39.48950131233596,
+          "quarters": 20,
+          "positive_quarters": 17,
+          "share_positive_quarters": 0.85,
+          "quarterly": {
+            "2016Q1": {
+              "mean": 0.11710713358239211,
+              "trades": 15
+            },
+            "2016Q2": {
+              "mean": 0.013577639605905094,
+              "trades": 28
+            },
+            "2016Q3": {
+              "mean": 0.021729019626226437,
+              "trades": 35
+            },
+            "2016Q4": {
+              "mean": 0.08370494550769006,
+              "trades": 33
+            },
+            "2017Q1": {
+              "mean": 0.08164386267627773,
+              "trades": 35
+            },
+            "2017Q2": {
+              "mean": 0.055320180996291504,
+              "trades": 39
+            },
+            "2017Q3": {
+              "mean": 0.02930552873903422,
+              "trades": 48
+            },
+            "2017Q4": {
+              "mean": 0.06125051886436859,
+              "trades": 43
+            },
+            "2018Q1": {
+              "mean": 0.02825582704642354,
+              "trades": 42
+            },
+            "2018Q2": {
+              "mean": 0.2620269209513483,
+              "trades": 50
+            },
+            "2018Q3": {
+              "mean": 0.028896446076878305,
+              "trades": 52
+            },
+            "2018Q4": {
+              "mean": -0.05890855178879478,
+              "trades": 38
+            },
+            "2019Q1": {
+              "mean": 0.0668350407862697,
+              "trades": 28
+            },
+            "2019Q2": {
+              "mean": -0.04433829440131156,
+              "trades": 44
+            },
+            "2019Q3": {
+              "mean": 0.025836359739343815,
+              "trades": 45
+            },
+            "2019Q4": {
+              "mean": 0.06517637829994426,
+              "trades": 44
+            },
+            "2020Q1": {
+              "mean": -0.18944932812232704,
+              "trades": 41
+            },
+            "2020Q2": {
+              "mean": 0.17560153043147667,
+              "trades": 29
+            },
+            "2020Q3": {
+              "mean": 0.038052556219770564,
+              "trades": 49
+            },
+            "2020Q4": {
+              "mean": 0.2890235249447209,
+              "trades": 24
+            }
+          }
+        },
+        "net": {
+          "200_1x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.03722829362091808,
+            "median": 0.0037083664084881186,
+            "trim10_mean": 0.011860959687642988,
+            "win_rate": 0.5131233595800525,
+            "avg_win": 0.1938576483886322,
+            "avg_loss": -0.12784469213157845,
+            "profit_factor": 1.5980968162628308,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 17,
+            "share_positive_quarters": 0.85
+          },
+          "200_1.5x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.030682167753656977,
+            "median": -0.00013263181957657178,
+            "trim10_mean": 0.005804698969972357,
+            "win_rate": 0.49868766404199477,
+            "avg_win": 0.19278357378046168,
+            "avg_loss": -0.1305705398122744,
+            "profit_factor": 1.4687404675936981,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 16,
+            "share_positive_quarters": 0.8
+          },
+          "200_2x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.024136041886395863,
+            "median": -0.0036627291240464337,
+            "trim10_mean": -0.0002518541876389185,
+            "win_rate": 0.48556430446194226,
+            "avg_win": 0.19127902052336632,
+            "avg_loss": -0.1336264634597242,
+            "profit_factor": 1.3511094193373934,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 15,
+            "share_positive_quarters": 0.75
+          },
+          "10k_1x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.0370993258303996,
+            "median": 0.0036890825217118085,
+            "trim10_mean": 0.011749041397013422,
+            "win_rate": 0.5131233595800525,
+            "avg_win": 0.1937379222878519,
+            "avg_loss": -0.12798339981613366,
+            "profit_factor": 1.5953788962232185,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 16,
+            "share_positive_quarters": 0.8
+          },
+          "10k_1.5x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.030488716067879236,
+            "median": -0.0001774073369247293,
+            "trim10_mean": 0.005636489826967085,
+            "win_rate": 0.49868766404199477,
+            "avg_win": 0.1926022552308511,
+            "avg_loss": -0.13077606110994616,
+            "profit_factor": 1.4650530443712628,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 16,
+            "share_positive_quarters": 0.8
+          },
+          "10k_2x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.023878106305358877,
+            "median": -0.003969818288478475,
+            "trim10_mean": -0.00047613304497929265,
+            "win_rate": 0.484251968503937,
+            "avg_win": 0.19155644185875295,
+            "avg_loss": -0.13356033089362945,
+            "profit_factor": 1.3466449007406083,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 15,
+            "share_positive_quarters": 0.75
+          },
+          "100k_1x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.03677411783017186,
+            "median": 0.0036715879856197998,
+            "trim10_mean": 0.011466240414615725,
+            "win_rate": 0.5131233595800525,
+            "avg_win": 0.19343636584001717,
+            "avg_loss": -0.12833353438505601,
+            "profit_factor": 1.5885497368268582,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 16,
+            "share_positive_quarters": 0.8
+          },
+          "100k_1.5x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.03000090406753763,
+            "median": -0.0002832378397980566,
+            "trim10_mean": 0.005212181400520483,
+            "win_rate": 0.49868766404199477,
+            "avg_win": 0.19214556371600164,
+            "avg_loss": -0.13129483066130093,
+            "profit_factor": 1.455804200648924,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 16,
+            "share_positive_quarters": 0.8
+          },
+          "100k_2x": {
+            "trades": 762,
+            "signal_days": 115,
+            "mean": 0.023227690304903403,
+            "median": -0.004237903695197252,
+            "trim10_mean": -0.0010418776135747794,
+            "win_rate": 0.484251968503937,
+            "avg_win": 0.19094958610028084,
+            "avg_loss": -0.1342516469686189,
+            "profit_factor": 1.3354662436001092,
+            "avg_hold_sessions": 39.48950131233596,
+            "quarters": 20,
+            "positive_quarters": 15,
+            "share_positive_quarters": 0.75
+          }
+        },
+        "net_primary_quarterly": {
+          "2016Q1": {
+            "mean": 0.10028593072240037,
+            "trades": 15
+          },
+          "2016Q2": {
+            "mean": -3.6480699761514057e-05,
+            "trades": 28
+          },
+          "2016Q3": {
+            "mean": 0.011354630748467012,
+            "trades": 35
+          },
+          "2016Q4": {
+            "mean": 0.07179550731419934,
+            "trades": 33
+          },
+          "2017Q1": {
+            "mean": 0.06895995119996108,
+            "trades": 35
+          },
+          "2017Q2": {
+            "mean": 0.04407689966930618,
+            "trades": 39
+          },
+          "2017Q3": {
+            "mean": 0.019832001513529457,
+            "trades": 48
+          },
+          "2017Q4": {
+            "mean": 0.05065368764914666,
+            "trades": 43
+          },
+          "2018Q1": {
+            "mean": 0.013616877970602289,
+            "trades": 42
+          },
+          "2018Q2": {
+            "mean": 0.24994064775616323,
+            "trades": 50
+          },
+          "2018Q3": {
+            "mean": 0.015999358188572423,
+            "trades": 52
+          },
+          "2018Q4": {
+            "mean": -0.07318614942853992,
+            "trades": 38
+          },
+          "2019Q1": {
+            "mean": 0.05542470648999853,
+            "trades": 28
+          },
+          "2019Q2": {
+            "mean": -0.05714298694157371,
+            "trades": 44
+          },
+          "2019Q3": {
+            "mean": 0.014581245756794885,
+            "trades": 45
+          },
+          "2019Q4": {
+            "mean": 0.05526540843113164,
+            "trades": 44
+          },
+          "2020Q1": {
+            "mean": -0.20705033934296974,
+            "trades": 41
+          },
+          "2020Q2": {
+            "mean": 0.15399890516337114,
+            "trades": 29
+          },
+          "2020Q3": {
+            "mean": 0.022172513470454985,
+            "trades": 49
+          },
+          "2020Q4": {
+            "mean": 0.2678536187563876,
+            "trades": 24
+          }
+        },
+        "cost_roundtrip_mean": {
+          "200": 0.013092251734522223,
+          "10k": 0.013221219525040719,
+          "100k": 0.013546427525268452
+        },
+        "expectancy_R": 0.741986516607992,
+        "R_source": "r_equiv=0.05",
+        "lb95_net_primary": 0.0015349078767224512,
+        "lb95_gross": 0.015135148608257253,
+        "max_drawdown_net_primary": -0.28731642349766573,
+        "random_control": {
+          "seeds": 100,
+          "mean": 0.018587550013822538,
+          "p95": 0.02891187772026176,
+          "excess_vs_random": 0.03173299534161776,
+          "strategy_pctile_vs_random": 1.0
+        },
+        "ew_universe_control": {
+          "mean": 0.018922452390005333,
+          "excess_vs_ew": 0.031398092965434964,
+          "median_excess": -0.0036992024351616727,
+          "trim10_excess": 0.0034900631831271413
+        },
+        "spy": {
+          "mean": 0.019401578505843366,
+          "excess_vs_spy": 0.03091896684959694
+        },
+        "coverage_tags": {
+          "2016": {
+            "delisted_coverage_lower_bound": 0.841,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2017": {
+            "delisted_coverage_lower_bound": 0.711,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2018": {
+            "delisted_coverage_lower_bound": 0.847,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2019": {
+            "delisted_coverage_lower_bound": 0.832,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2020": {
+            "delisted_coverage_lower_bound": 0.918,
+            "tag": "ok"
+          }
+        },
+        "by_year_gross": {
+          "2016": {
+            "trades": 111,
+            "mean_gross": 0.05098702523759388,
+            "mean_net_primary": 0.03846784971898744
+          },
+          "2017": {
+            "trades": 165,
+            "mean_gross": 0.0548815754131308,
+            "mean_net_primary": 0.04401601224645029
+          },
+          "2018": {
+            "trades": 182,
+            "mean_gross": 0.07446253303044326,
+            "mean_net_primary": 0.06109799016535554
+          },
+          "2019": {
+            "trades": 161,
+            "mean_gross": 0.024539708210098522,
+            "mean_net_primary": 0.013201455815629058
+          },
+          "2020": {
+            "trades": 143,
+            "mean_gross": 0.042840292188387946,
+            "mean_net_primary": 0.024418491936234955
+          }
+        },
+        "diagnostic_excluding_flagged_years": {
+          "trades": 143,
+          "mean_gross": 0.042840292188387946,
+          "mean_net_primary": 0.024418491936234955,
+          "note": "diagnostic only, not a selection rule"
+        },
+        "mde": {
+          "signal_days": 115,
+          "mde_ir": 0.2611013463072879,
+          "underpowered": false
+        },
+        "pass_bar": {
+          "checks": {
+            "trades >= 150": true,
+            "expectancy >= +0.2R": true,
+            "day-clustered LB95 (net $10k) > 0": true,
+            "positive at 2x cost ($10k)": true,
+            "positive in most quarters (net $10k)": true,
+            "gross edge >= 0.40%": true,
+            "excess over SPY >= 0.40%": true,
+            "excess over same-date random >= 0.40%": true
+          },
+          "all_pass": true,
+          "verdict": "PASS"
+        }
+      },
+      "extra": {
+        "n_blocks": 31,
+        "block_mean": 0.04112759268655976,
+        "block_lb95": 0.0047580710067250676,
+        "block_mde_ir": 0.5028948456749698,
+        "net_10bps_side_mean": 0.04832054535544031,
+        "trim1_net_10k_1x": 0.0088263837471736,
+        "worst_losing_streak_trades": 16,
+        "worst_losing_streak_cum": -0.9999919647582601,
+        "jul25_nov26": null,
+        "by_year": {
+          "2016": {
+            "n": 111,
+            "gross": 0.05098702523759388,
+            "net_10k_1x": 0.03846784971898744,
+            "net_10k_2x": 0.025948674200381012,
+            "median_net": 0.019172734397668645
+          },
+          "2017": {
+            "n": 165,
+            "gross": 0.0548815754131308,
+            "net_10k_1x": 0.04401601224645029,
+            "net_10k_2x": 0.03315044907976981,
+            "median_net": 0.02023649313331348
+          },
+          "2018": {
+            "n": 182,
+            "gross": 0.07446253303044326,
+            "net_10k_1x": 0.06109799016535554,
+            "net_10k_2x": 0.04773344730026777,
+            "median_net": -0.024432985842450464
+          },
+          "2019": {
+            "n": 161,
+            "gross": 0.024539708210098522,
+            "net_10k_1x": 0.013201455815629058,
+            "net_10k_2x": 0.0018632034211595889,
+            "median_net": 0.0022010005018927572
+          },
+          "2020": {
+            "n": 143,
+            "gross": 0.042840292188387946,
+            "net_10k_1x": 0.024418491936234955,
+            "net_10k_2x": 0.005996691684081969,
+            "median_net": 0.02103874833561475
+          }
+        }
+      }
+    },
+    "V4_hold20": {
+      "params": {
+        "adv_ratio": 0.5,
+        "min_days": 3,
+        "hold_days": 20
+      },
+      "res": {
+        "label": "sc-ftd-squeeze-0101_V4_hold20",
+        "window": "dev",
+        "window_dates": [
+          "2016-01-01",
+          "2020-12-31"
+        ],
+        "arm": "primary",
+        "arm_label": "primary: price >= $5 and 20d median dollar volume >= $5M",
+        "candidates_in": 1462,
+        "candidates_in_window": 1462,
+        "dropped_not_found": 0,
+        "dropped_ineligible": 0,
+        "dropped_incomplete_exit": 17,
+        "dropped_no_entry": 0,
+        "delisted_exits": 18,
+        "stop_exits": 0,
+        "costmodel_sha256": {
+          "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+          "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+          "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+        },
+        "gross": {
+          "trades": 1445,
+          "signal_days": 117,
+          "mean": 0.02882514327296233,
+          "median": 0.011216931216931236,
+          "trim10_mean": 0.015145942150670173,
+          "win_rate": 0.5577854671280277,
+          "avg_win": 0.12605819757312298,
+          "avg_loss": -0.09381936653287412,
+          "profit_factor": 1.6947778545976606,
+          "avg_hold_sessions": 19.86089965397924,
+          "quarters": 20,
+          "positive_quarters": 15,
+          "share_positive_quarters": 0.75,
+          "quarterly": {
+            "2016Q1": {
+              "mean": 0.12907868705793832,
+              "trades": 29
+            },
+            "2016Q2": {
+              "mean": -0.000925640826941526,
+              "trades": 51
+            },
+            "2016Q3": {
+              "mean": 0.025266213074320164,
+              "trades": 64
+            },
+            "2016Q4": {
+              "mean": 0.00963822189744178,
+              "trades": 66
+            },
+            "2017Q1": {
+              "mean": 0.008912308446942293,
+              "trades": 70
+            },
+            "2017Q2": {
+              "mean": 0.014295668114194686,
+              "trades": 72
+            },
+            "2017Q3": {
+              "mean": 0.023551445537289547,
+              "trades": 85
+            },
+            "2017Q4": {
+              "mean": 0.026382209545162065,
+              "trades": 83
+            },
+            "2018Q1": {
+              "mean": -0.022181506584138925,
+              "trades": 81
+            },
+            "2018Q2": {
+              "mean": 0.0658075020899161,
+              "trades": 98
+            },
+            "2018Q3": {
+              "mean": 0.09249152401930384,
+              "trades": 93
+            },
+            "2018Q4": {
+              "mean": -0.06260702385623816,
+              "trades": 78
+            },
+            "2019Q1": {
+              "mean": 0.06366172833171346,
+              "trades": 65
+            },
+            "2019Q2": {
+              "mean": -0.009057690278063508,
+              "trades": 74
+            },
+            "2019Q3": {
+              "mean": 0.031078425208663146,
+              "trades": 77
+            },
+            "2019Q4": {
+              "mean": 0.03359523962058784,
+              "trades": 74
+            },
+            "2020Q1": {
+              "mean": -0.06129623110571771,
+              "trades": 69
+            },
+            "2020Q2": {
+              "mean": 0.1372981606860927,
+              "trades": 57
+            },
+            "2020Q3": {
+              "mean": 0.03097607325372754,
+              "trades": 91
+            },
+            "2020Q4": {
+              "mean": 0.09890216013423928,
+              "trades": 68
+            }
+          }
+        },
+        "net": {
+          "200_1x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.015391925182017723,
+            "median": 0.0018376527217917743,
+            "trim10_mean": 0.0026097886367163676,
+            "win_rate": 0.510726643598616,
+            "avg_win": 0.12365741976974162,
+            "avg_loss": -0.09762071273274922,
+            "profit_factor": 1.3222548058670058,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "200_1.5x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.008675316136545418,
+            "median": -0.002573845556526117,
+            "trim10_mean": -0.0036747874202471653,
+            "win_rate": 0.485121107266436,
+            "avg_win": 0.12336880931321846,
+            "avg_loss": -0.09938938643986292,
+            "profit_factor": 1.1695275211682796,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "200_2x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.001958707091073118,
+            "median": -0.007020339808478614,
+            "trim10_mean": -0.00995253234321231,
+            "win_rate": 0.4532871972318339,
+            "avg_win": 0.12515903147051946,
+            "avg_loss": -0.10018839729948051,
+            "profit_factor": 1.035759613987129,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "10k_1x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.015258050810853917,
+            "median": 0.0016845137033193285,
+            "trim10_mean": 0.0024888612530076623,
+            "win_rate": 0.5100346020761246,
+            "avg_win": 0.12369840043525346,
+            "avg_loss": -0.09762406454674843,
+            "profit_factor": 1.3189897739230299,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "10k_1.5x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.008474504579799712,
+            "median": -0.0025963606262464347,
+            "trim10_mean": -0.003856343965709503,
+            "win_rate": 0.4844290657439446,
+            "avg_win": 0.12335436638960512,
+            "avg_loss": -0.09946630517437986,
+            "profit_factor": 1.1652532111634673,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "10k_2x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.0016909583487455075,
+            "median": -0.007240549177654789,
+            "trim10_mean": -0.010193314290336748,
+            "win_rate": 0.4519031141868512,
+            "avg_win": 0.1252855957906543,
+            "avg_loss": -0.10021219600676766,
+            "profit_factor": 1.0307861227478154,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "100k_1x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.014920195546088555,
+            "median": 0.0013706052907727865,
+            "trim10_mean": 0.0021835346068653804,
+            "win_rate": 0.5093425605536333,
+            "avg_win": 0.12354643360191851,
+            "avg_loss": -0.09784272576433578,
+            "profit_factor": 1.3107903917980934,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "100k_1.5x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.00796772168265167,
+            "median": -0.0029183223603882983,
+            "trim10_mean": -0.004315444217536738,
+            "win_rate": 0.4823529411764706,
+            "avg_win": 0.12340343519895075,
+            "avg_loss": -0.09959737500299068,
+            "profit_factor": 1.154544129438665,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "100k_2x": {
+            "trades": 1445,
+            "signal_days": 117,
+            "mean": 0.0010152478192147808,
+            "median": -0.007744649405029377,
+            "trim10_mean": -0.010800588094168576,
+            "win_rate": 0.45051903114186853,
+            "avg_win": 0.12502255254000125,
+            "avg_loss": -0.10065824761306731,
+            "profit_factor": 1.0183556616850873,
+            "avg_hold_sessions": 19.86089965397924,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          }
+        },
+        "net_primary_quarterly": {
+          "2016Q1": {
+            "mean": 0.11270246212143155,
+            "trades": 29
+          },
+          "2016Q2": {
+            "mean": -0.014940933296779793,
+            "trades": 51
+          },
+          "2016Q3": {
+            "mean": 0.014711635831354404,
+            "trades": 64
+          },
+          "2016Q4": {
+            "mean": -0.0024768215360585267,
+            "trades": 66
+          },
+          "2017Q1": {
+            "mean": -0.0026740147535772554,
+            "trades": 70
+          },
+          "2017Q2": {
+            "mean": 0.002126499483679283,
+            "trades": 72
+          },
+          "2017Q3": {
+            "mean": 0.012943125121029297,
+            "trades": 85
+          },
+          "2017Q4": {
+            "mean": 0.015427727361083906,
+            "trades": 83
+          },
+          "2018Q1": {
+            "mean": -0.036168257919453266,
+            "trades": 81
+          },
+          "2018Q2": {
+            "mean": 0.054129774354985644,
+            "trades": 98
+          },
+          "2018Q3": {
+            "mean": 0.08132169847147042,
+            "trades": 93
+          },
+          "2018Q4": {
+            "mean": -0.07842254134894057,
+            "trades": 78
+          },
+          "2019Q1": {
+            "mean": 0.05084362282784307,
+            "trades": 65
+          },
+          "2019Q2": {
+            "mean": -0.021941767109124276,
+            "trades": 74
+          },
+          "2019Q3": {
+            "mean": 0.019180378557625406,
+            "trades": 77
+          },
+          "2019Q4": {
+            "mean": 0.02213288849788137,
+            "trades": 74
+          },
+          "2020Q1": {
+            "mean": -0.07765820137817038,
+            "trades": 69
+          },
+          "2020Q2": {
+            "mean": 0.11472705318980113,
+            "trades": 57
+          },
+          "2020Q3": {
+            "mean": 0.014018470218716255,
+            "trades": 91
+          },
+          "2020Q4": {
+            "mean": 0.07857658735373618,
+            "trades": 68
+          }
+        },
+        "cost_roundtrip_mean": {
+          "200": 0.013433218090944608,
+          "10k": 0.013567092462108412,
+          "100k": 0.013904947726873776
+        },
+        "expectancy_R": 0.3051610162170783,
+        "R_source": "r_equiv=0.05",
+        "lb95_net_primary": -0.0018517648476180776,
+        "lb95_gross": 0.011693837868750095,
+        "max_drawdown_net_primary": -0.32413300116037025,
+        "random_control": {
+          "seeds": 100,
+          "mean": 0.011708550258483932,
+          "p95": 0.01747436181681805,
+          "excess_vs_random": 0.017116593014478397,
+          "strategy_pctile_vs_random": 1.0
+        },
+        "ew_universe_control": {
+          "mean": 0.011436238977565807,
+          "excess_vs_ew": 0.017388904295396527,
+          "median_excess": -0.0016678872576257817,
+          "trim10_excess": 0.0031857397422071464
+        },
+        "spy": {
+          "mean": 0.01135956349650453,
+          "excess_vs_spy": 0.017465579776457803
+        },
+        "coverage_tags": {
+          "2016": {
+            "delisted_coverage_lower_bound": 0.841,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2017": {
+            "delisted_coverage_lower_bound": 0.711,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2018": {
+            "delisted_coverage_lower_bound": 0.847,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2019": {
+            "delisted_coverage_lower_bound": 0.832,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2020": {
+            "delisted_coverage_lower_bound": 0.918,
+            "tag": "ok"
+          }
+        },
+        "by_year_gross": {
+          "2016": {
+            "trades": 210,
+            "mean_gross": 0.028329688211875443,
+            "mean_net_primary": 0.01564027750101221
+          },
+          "2017": {
+            "trades": 310,
+            "mean_gross": 0.018854019220729164,
+            "mean_net_primary": 0.007569657859135337
+          },
+          "2018": {
+            "trades": 350,
+            "mean_gross": 0.023916562984300584,
+            "mean_net_primary": 0.010917282079835042
+          },
+          "2019": {
+            "trades": 290,
+            "mean_gross": 0.028782171496466336,
+            "mean_net_primary": 0.016537474536258555
+          },
+          "2020": {
+            "trades": 285,
+            "mean_gross": 0.04610780620361488,
+            "mean_net_primary": 0.02736812233923561
+          }
+        },
+        "diagnostic_excluding_flagged_years": {
+          "trades": 285,
+          "mean_gross": 0.04610780620361488,
+          "mean_net_primary": 0.02736812233923561,
+          "note": "diagnostic only, not a selection rule"
+        },
+        "mde": {
+          "signal_days": 117,
+          "mde_ir": 0.25886009157177353,
+          "underpowered": false
+        },
+        "pass_bar": {
+          "checks": {
+            "trades >= 150": true,
+            "expectancy >= +0.2R": true,
+            "day-clustered LB95 (net $10k) > 0": false,
+            "positive at 2x cost ($10k)": true,
+            "positive in most quarters (net $10k)": true,
+            "gross edge >= 0.40%": true,
+            "excess over SPY >= 0.40%": true,
+            "excess over same-date random >= 0.40%": true
+          },
+          "all_pass": false,
+          "verdict": "FAIL"
+        }
+      },
+      "extra": {
+        "n_blocks": 62,
+        "block_mean": 0.018695210627751813,
+        "block_lb95": -0.000829113410061949,
+        "block_mde_ir": 0.3556003556005334,
+        "net_10bps_side_mean": 0.02682514327296233,
+        "trim1_net_10k_1x": -0.0015506624442687819,
+        "worst_losing_streak_trades": 14,
+        "worst_losing_streak_cum": -0.8792070169976227,
+        "jul25_nov26": null,
+        "by_year": {
+          "2016": {
+            "n": 210,
+            "gross": 0.028329688211875443,
+            "net_10k_1x": 0.01564027750101221,
+            "net_10k_2x": 0.0029508667901489882,
+            "median_net": 0.009201727001622442
+          },
+          "2017": {
+            "n": 310,
+            "gross": 0.018854019220729164,
+            "net_10k_1x": 0.007569657859135337,
+            "net_10k_2x": -0.0037147035024584873,
+            "median_net": -0.000933368726120198
+          },
+          "2018": {
+            "n": 350,
+            "gross": 0.023916562984300584,
+            "net_10k_1x": 0.010917282079835042,
+            "net_10k_2x": -0.002081998824630504,
+            "median_net": -0.01384200727959138
+          },
+          "2019": {
+            "n": 290,
+            "gross": 0.028782171496466336,
+            "net_10k_1x": 0.016537474536258555,
+            "net_10k_2x": 0.0042927775760507715,
+            "median_net": 0.0023751982325788306
+          },
+          "2020": {
+            "n": 285,
+            "gross": 0.04610780620361488,
+            "net_10k_1x": 0.02736812233923561,
+            "net_10k_2x": 0.008628438474856327,
+            "median_net": 0.020266468278323457
+          }
+        }
+      }
+    },
+    "V5_hold60": {
+      "params": {
+        "adv_ratio": 0.5,
+        "min_days": 3,
+        "hold_days": 60
+      },
+      "res": {
+        "label": "sc-ftd-squeeze-0101_V5_hold60",
+        "window": "dev",
+        "window_dates": [
+          "2016-01-01",
+          "2020-12-31"
+        ],
+        "arm": "primary",
+        "arm_label": "primary: price >= $5 and 20d median dollar volume >= $5M",
+        "candidates_in": 1462,
+        "candidates_in_window": 1462,
+        "dropped_not_found": 0,
+        "dropped_ineligible": 0,
+        "dropped_incomplete_exit": 79,
+        "dropped_no_entry": 0,
+        "delisted_exits": 39,
+        "stop_exits": 0,
+        "costmodel_sha256": {
+          "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+          "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+          "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+        },
+        "gross": {
+          "trades": 1383,
+          "signal_days": 113,
+          "mean": 0.04639132205675583,
+          "median": 0.014471243042671667,
+          "trim10_mean": 0.020688847408541156,
+          "win_rate": 0.5466377440347071,
+          "avg_win": 0.21315119626274487,
+          "avg_loss": -0.15467799995237932,
+          "profit_factor": 1.6615502541674214,
+          "avg_hold_sessions": 59.02024584237166,
+          "quarters": 20,
+          "positive_quarters": 14,
+          "share_positive_quarters": 0.7,
+          "quarterly": {
+            "2016Q1": {
+              "mean": 0.15613689503518197,
+              "trades": 29
+            },
+            "2016Q2": {
+              "mean": 0.04779179617305268,
+              "trades": 51
+            },
+            "2016Q3": {
+              "mean": 0.014075068096529123,
+              "trades": 64
+            },
+            "2016Q4": {
+              "mean": 0.07874696503045385,
+              "trades": 66
+            },
+            "2017Q1": {
+              "mean": 0.11874463213739837,
+              "trades": 70
+            },
+            "2017Q2": {
+              "mean": -0.012627511482738349,
+              "trades": 72
+            },
+            "2017Q3": {
+              "mean": 0.046402203731936785,
+              "trades": 85
+            },
+            "2017Q4": {
+              "mean": 0.07426244357906038,
+              "trades": 83
+            },
+            "2018Q1": {
+              "mean": 0.02146449823835318,
+              "trades": 81
+            },
+            "2018Q2": {
+              "mean": 0.16755060509424655,
+              "trades": 98
+            },
+            "2018Q3": {
+              "mean": 0.013615235946096574,
+              "trades": 93
+            },
+            "2018Q4": {
+              "mean": -0.02105568156872145,
+              "trades": 78
+            },
+            "2019Q1": {
+              "mean": 0.09615846001610905,
+              "trades": 65
+            },
+            "2019Q2": {
+              "mean": -0.04502115954033983,
+              "trades": 74
+            },
+            "2019Q3": {
+              "mean": -0.010111245911375143,
+              "trades": 77
+            },
+            "2019Q4": {
+              "mean": -0.019246056057472503,
+              "trades": 74
+            },
+            "2020Q1": {
+              "mean": -0.17159909373690108,
+              "trades": 69
+            },
+            "2020Q2": {
+              "mean": 0.25798140486512117,
+              "trades": 57
+            },
+            "2020Q3": {
+              "mean": 0.10895578430832908,
+              "trades": 91
+            },
+            "2020Q4": {
+              "mean": 0.38447213433265137,
+              "trades": 6
+            }
+          }
+        },
+        "net": {
+          "200_1x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.03302881137086293,
+            "median": 0.004727182292961986,
+            "trim10_mean": 0.008222795065041023,
+            "win_rate": 0.5112075198843095,
+            "avg_win": 0.21472531661719377,
+            "avg_loss": -0.15699993006279964,
+            "profit_factor": 1.4303967368371988,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 14,
+            "share_positive_quarters": 0.7
+          },
+          "200_1.5x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.026347556027916483,
+            "median": 0.0012105275863657818,
+            "trim10_mean": 0.0020180552420713703,
+            "win_rate": 0.5039768618944324,
+            "avg_win": 0.21142057361288005,
+            "avg_loss": -0.16169310469616457,
+            "profit_factor": 1.3285087192337486,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "200_2x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.019666300684970033,
+            "median": -0.002734436293306646,
+            "trim10_mean": -0.004169315886998816,
+            "win_rate": 0.4924078091106291,
+            "avg_win": 0.20997552385842125,
+            "avg_loss": -0.16494991153884805,
+            "profit_factor": 1.2348852016247764,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "10k_1x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.03289492817813002,
+            "median": 0.004727182292961986,
+            "trim10_mean": 0.008104414989585368,
+            "win_rate": 0.5112075198843095,
+            "avg_win": 0.21460721758350768,
+            "avg_loss": -0.15715032124435807,
+            "profit_factor": 1.4282418963606147,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 14,
+            "share_positive_quarters": 0.7
+          },
+          "10k_1.5x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.026146731238817132,
+            "median": 0.0011989347548717454,
+            "trim10_mean": 0.0018412296972853362,
+            "win_rate": 0.5039768618944324,
+            "avg_win": 0.2112428461163933,
+            "avg_loss": -0.16191739714262687,
+            "profit_factor": 1.3255531886142438,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "10k_2x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.01939853429950423,
+            "median": -0.0028479282681793464,
+            "trim10_mean": -0.004404619169619285,
+            "win_rate": 0.4924078091106291,
+            "avg_win": 0.20973769528189623,
+            "avg_loss": -0.1652467201577735,
+            "profit_factor": 1.2312709778924473,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "100k_1x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.03255724925299332,
+            "median": 0.004654301876789499,
+            "trim10_mean": 0.007805724036270976,
+            "win_rate": 0.5112075198843095,
+            "avg_win": 0.2143093745417273,
+            "avg_loss": -0.1575296628463187,
+            "profit_factor": 1.4228251825938194,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 14,
+            "share_positive_quarters": 0.7
+          },
+          "100k_1.5x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.025640212851112076,
+            "median": 0.0011697389197088837,
+            "trim10_mean": 0.001395068417160582,
+            "win_rate": 0.5032537960954447,
+            "avg_win": 0.2110979048192925,
+            "avg_loss": -0.1622470558677432,
+            "profit_factor": 1.3181341159697135,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "100k_2x": {
+            "trades": 1383,
+            "signal_days": 113,
+            "mean": 0.018723176449230817,
+            "median": -0.003044522461197012,
+            "trim10_mean": -0.004998332042803067,
+            "win_rate": 0.48879248011569054,
+            "avg_win": 0.21068620634876495,
+            "avg_loss": -0.16482280404876784,
+            "profit_factor": 1.2222107157049467,
+            "avg_hold_sessions": 59.02024584237166,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          }
+        },
+        "net_primary_quarterly": {
+          "2016Q1": {
+            "mean": 0.14105307946529877,
+            "trades": 29
+          },
+          "2016Q2": {
+            "mean": 0.034161527605296206,
+            "trades": 51
+          },
+          "2016Q3": {
+            "mean": 0.00313451524049475,
+            "trades": 64
+          },
+          "2016Q4": {
+            "mean": 0.06666209806270765,
+            "trades": 66
+          },
+          "2017Q1": {
+            "mean": 0.10703343754500864,
+            "trades": 70
+          },
+          "2017Q2": {
+            "mean": -0.02481711257316237,
+            "trades": 72
+          },
+          "2017Q3": {
+            "mean": 0.03605242635697321,
+            "trades": 85
+          },
+          "2017Q4": {
+            "mean": 0.06273404811900755,
+            "trades": 83
+          },
+          "2018Q1": {
+            "mean": 0.008224306821561833,
+            "trades": 81
+          },
+          "2018Q2": {
+            "mean": 0.15628636801594692,
+            "trades": 98
+          },
+          "2018Q3": {
+            "mean": 0.0017573478181684104,
+            "trades": 93
+          },
+          "2018Q4": {
+            "mean": -0.03552796006515218,
+            "trades": 78
+          },
+          "2019Q1": {
+            "mean": 0.08386466638929989,
+            "trades": 65
+          },
+          "2019Q2": {
+            "mean": -0.058078249511272606,
+            "trades": 74
+          },
+          "2019Q3": {
+            "mean": -0.02230066627556605,
+            "trades": 77
+          },
+          "2019Q4": {
+            "mean": -0.030848492876350535,
+            "trades": 74
+          },
+          "2020Q1": {
+            "mean": -0.19444730425365997,
+            "trades": 69
+          },
+          "2020Q2": {
+            "mean": 0.23595117254449144,
+            "trades": 57
+          },
+          "2020Q3": {
+            "mean": 0.091854053882548,
+            "trades": 91
+          },
+          "2020Q4": {
+            "mean": 0.360780008832031,
+            "trades": 6
+          }
+        },
+        "cost_roundtrip_mean": {
+          "200": 0.013362510685892897,
+          "10k": 0.013496393878625796,
+          "100k": 0.013834072803762502
+        },
+        "expectancy_R": 0.6578985635626003,
+        "R_source": "r_equiv=0.05",
+        "lb95_net_primary": 0.005591801486783378,
+        "lb95_gross": 0.01920599202144333,
+        "max_drawdown_net_primary": -0.2419044365160783,
+        "random_control": {
+          "seeds": 100,
+          "mean": 0.025796567338724697,
+          "p95": 0.033429196096636575,
+          "excess_vs_random": 0.02059475471803113,
+          "strategy_pctile_vs_random": 1.0
+        },
+        "ew_universe_control": {
+          "mean": 0.025501503658740012,
+          "excess_vs_ew": 0.02088981839801581,
+          "median_excess": -0.007259226003700374,
+          "trim10_excess": -0.0036843330597710255
+        },
+        "spy": {
+          "mean": 0.028098300214754297,
+          "excess_vs_spy": 0.018293021842001527
+        },
+        "coverage_tags": {
+          "2016": {
+            "delisted_coverage_lower_bound": 0.841,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2017": {
+            "delisted_coverage_lower_bound": 0.711,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2018": {
+            "delisted_coverage_lower_bound": 0.847,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2019": {
+            "delisted_coverage_lower_bound": 0.832,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2020": {
+            "delisted_coverage_lower_bound": 0.918,
+            "tag": "ok"
+          }
+        },
+        "by_year_gross": {
+          "2016": {
+            "trades": 210,
+            "mean_gross": 0.062206931481113246,
+            "mean_net_primary": 0.04968135552330543
+          },
+          "2017": {
+            "trades": 310,
+            "mean_gross": 0.056486817926249565,
+            "mean_net_primary": 0.04508674437775247
+          },
+          "2018": {
+            "trades": 350,
+            "mean_gross": 0.050807021249055666,
+            "mean_net_primary": 0.03821281537176313
+          },
+          "2019": {
+            "trades": 290,
+            "mean_gross": 0.0024688276263209953,
+            "mean_net_primary": -0.009815610084821399
+          },
+          "2020": {
+            "trades": 223,
+            "mean_gross": 0.06765207079605196,
+            "mean_net_primary": 0.04733520985577366
+          }
+        },
+        "diagnostic_excluding_flagged_years": {
+          "trades": 223,
+          "mean_gross": 0.06765207079605196,
+          "mean_net_primary": 0.04733520985577366,
+          "note": "diagnostic only, not a selection rule"
+        },
+        "mde": {
+          "signal_days": 113,
+          "mde_ir": 0.2634018431474072,
+          "underpowered": false
+        },
+        "pass_bar": {
+          "checks": {
+            "trades >= 150": true,
+            "expectancy >= +0.2R": true,
+            "day-clustered LB95 (net $10k) > 0": true,
+            "positive at 2x cost ($10k)": true,
+            "positive in most quarters (net $10k)": true,
+            "gross edge >= 0.40%": true,
+            "excess over SPY >= 0.40%": true,
+            "excess over same-date random >= 0.40%": true
+          },
+          "all_pass": true,
+          "verdict": "PASS"
+        }
+      },
+      "extra": {
+        "n_blocks": 20,
+        "block_mean": 0.03634254403909946,
+        "block_lb95": 5.584896987924359e-05,
+        "block_mde_ir": 0.626099033699941,
+        "net_10bps_side_mean": 0.044391322056755826,
+        "trim1_net_10k_1x": 0.007427930821031756,
+        "worst_losing_streak_trades": 28,
+        "worst_losing_streak_cum": -0.9999995260244813,
+        "jul25_nov26": null,
+        "by_year": {
+          "2016": {
+            "n": 210,
+            "gross": 0.062206931481113246,
+            "net_10k_1x": 0.04968135552330543,
+            "net_10k_2x": 0.03715577956549763,
+            "median_net": 0.028397628853641062
+          },
+          "2017": {
+            "n": 310,
+            "gross": 0.056486817926249565,
+            "net_10k_1x": 0.04508674437775247,
+            "net_10k_2x": 0.03368667082925537,
+            "median_net": 0.015701493161621557
+          },
+          "2018": {
+            "n": 350,
+            "gross": 0.050807021249055666,
+            "net_10k_1x": 0.03821281537176313,
+            "net_10k_2x": 0.02561860949447063,
+            "median_net": -0.012261914460197292
+          },
+          "2019": {
+            "n": 290,
+            "gross": 0.0024688276263209953,
+            "net_10k_1x": -0.009815610084821399,
+            "net_10k_2x": -0.022100047795963796,
+            "median_net": -0.007134066556509228
+          },
+          "2020": {
+            "n": 223,
+            "gross": 0.06765207079605196,
+            "net_10k_1x": 0.04733520985577366,
+            "net_10k_2x": 0.027018348915495354,
+            "median_net": 0.016556777124043603
+          }
+        }
+      }
+    },
+    "V6_days2": {
+      "params": {
+        "adv_ratio": 0.5,
+        "min_days": 2,
+        "hold_days": 40
+      },
+      "res": {
+        "label": "sc-ftd-squeeze-0101_V6_days2",
+        "window": "dev",
+        "window_dates": [
+          "2016-01-01",
+          "2020-12-31"
+        ],
+        "arm": "primary",
+        "arm_label": "primary: price >= $5 and 20d median dollar volume >= $5M",
+        "candidates_in": 1509,
+        "candidates_in_window": 1509,
+        "dropped_not_found": 0,
+        "dropped_ineligible": 0,
+        "dropped_incomplete_exit": 37,
+        "dropped_no_entry": 0,
+        "delisted_exits": 28,
+        "stop_exits": 0,
+        "costmodel_sha256": {
+          "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+          "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+          "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+        },
+        "gross": {
+          "trades": 1472,
+          "signal_days": 115,
+          "mean": 0.04184240796275959,
+          "median": 0.011133227773840515,
+          "trim10_mean": 0.01713590591322156,
+          "win_rate": 0.5414402173913043,
+          "avg_win": 0.18988701222062498,
+          "avg_loss": -0.13295988773134226,
+          "profit_factor": 1.6862779842252762,
+          "avg_hold_sessions": 39.500679347826086,
+          "quarters": 20,
+          "positive_quarters": 16,
+          "share_positive_quarters": 0.8,
+          "quarterly": {
+            "2016Q1": {
+              "mean": 0.1863094240721021,
+              "trades": 29
+            },
+            "2016Q2": {
+              "mean": 0.02555669320844835,
+              "trades": 51
+            },
+            "2016Q3": {
+              "mean": 0.011878168150559297,
+              "trades": 65
+            },
+            "2016Q4": {
+              "mean": 0.0753120309344001,
+              "trades": 67
+            },
+            "2017Q1": {
+              "mean": 0.07678047388058355,
+              "trades": 71
+            },
+            "2017Q2": {
+              "mean": 0.0025731738066217596,
+              "trades": 74
+            },
+            "2017Q3": {
+              "mean": 0.023910625033498303,
+              "trades": 86
+            },
+            "2017Q4": {
+              "mean": 0.045596746053904326,
+              "trades": 83
+            },
+            "2018Q1": {
+              "mean": -0.00335115333322371,
+              "trades": 87
+            },
+            "2018Q2": {
+              "mean": 0.1457542924790564,
+              "trades": 99
+            },
+            "2018Q3": {
+              "mean": 0.07104030256890974,
+              "trades": 93
+            },
+            "2018Q4": {
+              "mean": -0.061783786043990964,
+              "trades": 82
+            },
+            "2019Q1": {
+              "mean": 0.08769960691392992,
+              "trades": 68
+            },
+            "2019Q2": {
+              "mean": -0.040768420652409765,
+              "trades": 77
+            },
+            "2019Q3": {
+              "mean": 0.005223456302409487,
+              "trades": 82
+            },
+            "2019Q4": {
+              "mean": 0.052346396740457,
+              "trades": 77
+            },
+            "2020Q1": {
+              "mean": -0.21054366377828637,
+              "trades": 75
+            },
+            "2020Q2": {
+              "mean": 0.21550209466432604,
+              "trades": 57
+            },
+            "2020Q3": {
+              "mean": 0.013791242381229097,
+              "trades": 95
+            },
+            "2020Q4": {
+              "mean": 0.3114812018764628,
+              "trades": 54
+            }
+          }
+        },
+        "net": {
+          "200_1x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.02836217221201454,
+            "median": 0.002207321153692101,
+            "trim10_mean": 0.004638817022337225,
+            "win_rate": 0.5061141304347826,
+            "avg_win": 0.18939307914847325,
+            "avg_loss": -0.13665574479989978,
+            "profit_factor": 1.4202280087494727,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "200_1.5x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.021622054336642018,
+            "median": -0.0016681780115753702,
+            "trim10_mean": -0.0015990845929559632,
+            "win_rate": 0.49116847826086957,
+            "avg_win": 0.18842762805380914,
+            "avg_loss": -0.1393932057401428,
+            "profit_factor": 1.3048465894989525,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "200_2x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.014881936461269497,
+            "median": -0.005752862163053988,
+            "trim10_mean": -0.007842926870440588,
+            "win_rate": 0.47758152173913043,
+            "avg_win": 0.1870690953115417,
+            "avg_loss": -0.14252713073215229,
+            "profit_factor": 1.1998680493449276,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "10k_1x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.028226436402054748,
+            "median": 0.0020378272361443427,
+            "trim10_mean": 0.004520208848698427,
+            "win_rate": 0.5061141304347826,
+            "avg_win": 0.189268792525197,
+            "avg_loss": -0.13680321327021616,
+            "profit_factor": 1.4177660583678262,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "10k_1.5x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.021418450621702324,
+            "median": -0.0017346926234927495,
+            "trim10_mean": -0.0017772152915837651,
+            "win_rate": 0.4904891304347826,
+            "avg_win": 0.1885021541982647,
+            "avg_loss": -0.13942746135466838,
+            "profit_factor": 1.3014992791120887,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "10k_2x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.0146104648413499,
+            "median": -0.005844881359487431,
+            "trim10_mean": -0.008080062769949048,
+            "win_rate": 0.47690217391304346,
+            "avg_win": 0.18708746580157856,
+            "avg_loss": -0.1426348009691443,
+            "profit_factor": 1.1958193559759918,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          },
+          "100k_1x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.027884167340964102,
+            "median": 0.0014023257800741071,
+            "trim10_mean": 0.0042210277019582906,
+            "win_rate": 0.5054347826086957,
+            "avg_win": 0.18921020315345688,
+            "avg_loss": -0.13698749563224283,
+            "profit_factor": 1.4115789785364634,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 13,
+            "share_positive_quarters": 0.65
+          },
+          "100k_1.5x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.020905047030066355,
+            "median": -0.0019533370759004156,
+            "trim10_mean": -0.0022265371348279255,
+            "win_rate": 0.4898097826086957,
+            "avg_win": 0.18829394641270628,
+            "avg_loss": -0.13979721189787425,
+            "profit_factor": 1.2931031676089748,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 12,
+            "share_positive_quarters": 0.6
+          },
+          "100k_2x": {
+            "trades": 1472,
+            "signal_days": 115,
+            "mean": 0.013925926719168608,
+            "median": -0.006112707863768052,
+            "trim10_mean": -0.008678222460656358,
+            "win_rate": 0.4748641304347826,
+            "avg_win": 0.1872643424829498,
+            "avg_loss": -0.14281864329232305,
+            "profit_factor": 1.1856810222477585,
+            "avg_hold_sessions": 39.500679347826086,
+            "quarters": 20,
+            "positive_quarters": 11,
+            "share_positive_quarters": 0.55
+          }
+        },
+        "net_primary_quarterly": {
+          "2016Q1": {
+            "mean": 0.17043385666451064,
+            "trades": 29
+          },
+          "2016Q2": {
+            "mean": 0.012057660993875516,
+            "trades": 51
+          },
+          "2016Q3": {
+            "mean": 0.0016902251217362078,
+            "trades": 65
+          },
+          "2016Q4": {
+            "mean": 0.06281185754440657,
+            "trades": 67
+          },
+          "2017Q1": {
+            "mean": 0.06506884058094589,
+            "trades": 71
+          },
+          "2017Q2": {
+            "mean": -0.009328606516425255,
+            "trades": 74
+          },
+          "2017Q3": {
+            "mean": 0.013574544830064546,
+            "trades": 86
+          },
+          "2017Q4": {
+            "mean": 0.03457743661720363,
+            "trades": 83
+          },
+          "2018Q1": {
+            "mean": -0.017495571720661244,
+            "trades": 87
+          },
+          "2018Q2": {
+            "mean": 0.13425653684979583,
+            "trades": 99
+          },
+          "2018Q3": {
+            "mean": 0.05889146936585159,
+            "trades": 93
+          },
+          "2018Q4": {
+            "mean": -0.07653732726507621,
+            "trades": 82
+          },
+          "2019Q1": {
+            "mean": 0.0757360813270091,
+            "trades": 68
+          },
+          "2019Q2": {
+            "mean": -0.053672881468179286,
+            "trades": 77
+          },
+          "2019Q3": {
+            "mean": -0.006785628785553287,
+            "trades": 82
+          },
+          "2019Q4": {
+            "mean": 0.040781437583955644,
+            "trades": 77
+          },
+          "2020Q1": {
+            "mean": -0.23001073650283607,
+            "trades": 75
+          },
+          "2020Q2": {
+            "mean": 0.19345571569369294,
+            "trades": 57
+          },
+          "2020Q3": {
+            "mean": -0.0033736195495168357,
+            "trades": 95
+          },
+          "2020Q4": {
+            "mean": 0.29036718766209196,
+            "trades": 54
+          }
+        },
+        "cost_roundtrip_mean": {
+          "200": 0.013480235750745051,
+          "10k": 0.01361597156070485,
+          "100k": 0.01395824062179549
+        },
+        "expectancy_R": 0.5645287280410949,
+        "R_source": "r_equiv=0.05",
+        "lb95_net_primary": -0.0037061847675615035,
+        "lb95_gross": 0.010074173861379794,
+        "max_drawdown_net_primary": -0.3130815317771807,
+        "random_control": {
+          "seeds": 100,
+          "mean": 0.019156919018434856,
+          "p95": 0.026197909484932273,
+          "excess_vs_random": 0.022685488944324737,
+          "strategy_pctile_vs_random": 1.0
+        },
+        "ew_universe_control": {
+          "mean": 0.0188637404357414,
+          "excess_vs_ew": 0.022978667527018194,
+          "median_excess": -0.009671513407407722,
+          "trim10_excess": -0.002206241585772473
+        },
+        "spy": {
+          "mean": 0.018831732863725432,
+          "excess_vs_spy": 0.023010675099034168
+        },
+        "coverage_tags": {
+          "2016": {
+            "delisted_coverage_lower_bound": 0.841,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2017": {
+            "delisted_coverage_lower_bound": 0.711,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2018": {
+            "delisted_coverage_lower_bound": 0.847,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2019": {
+            "delisted_coverage_lower_bound": 0.832,
+            "tag": "FLAG: delisted coverage < 90%"
+          },
+          "2020": {
+            "delisted_coverage_lower_bound": 0.918,
+            "tag": "ok"
+          }
+        },
+        "by_year_gross": {
+          "2016": {
+            "trades": 212,
+            "mean_gross": 0.059077130443929204,
+            "mean_net_primary": 0.046583875671446014
+          },
+          "2017": {
+            "trades": 314,
+            "mean_gross": 0.03656901968970177,
+            "mean_net_primary": 0.02537232131734122
+          },
+          "2018": {
+            "trades": 361,
+            "mean_gross": 0.043431031298441725,
+            "mean_net_primary": 0.030388166824709708
+          },
+          "2019": {
+            "trades": 304,
+            "mean_gross": 0.023958555413567263,
+            "mean_net_primary": 0.011845364443210618
+          },
+          "2020": {
+            "trades": 281,
+            "mean_gross": 0.05203913715317032,
+            "mean_net_primary": 0.032510693357212295
+          }
+        },
+        "diagnostic_excluding_flagged_years": {
+          "trades": 281,
+          "mean_gross": 0.05203913715317032,
+          "mean_net_primary": 0.032510693357212295,
+          "note": "diagnostic only, not a selection rule"
+        },
+        "mde": {
+          "signal_days": 115,
+          "mde_ir": 0.2611013463072879,
+          "underpowered": false
+        },
+        "pass_bar": {
+          "checks": {
+            "trades >= 150": true,
+            "expectancy >= +0.2R": true,
+            "day-clustered LB95 (net $10k) > 0": false,
+            "positive at 2x cost ($10k)": true,
+            "positive in most quarters (net $10k)": true,
+            "gross edge >= 0.40%": true,
+            "excess over SPY >= 0.40%": true,
+            "excess over same-date random >= 0.40%": true
+          },
+          "all_pass": false,
+          "verdict": "FAIL"
+        }
+      },
+      "extra": {
+        "n_blocks": 31,
+        "block_mean": 0.03369478968446673,
+        "block_lb95": -0.0031435007055054184,
+        "block_mde_ir": 0.5028948456749698,
+        "net_10bps_side_mean": 0.039842407962759584,
+        "trim1_net_10k_1x": 0.0010231612996676105,
+        "worst_losing_streak_trades": 31,
+        "worst_losing_streak_cum": -0.9999999994715063,
+        "jul25_nov26": null,
+        "by_year": {
+          "2016": {
+            "n": 212,
+            "gross": 0.059077130443929204,
+            "net_10k_1x": 0.046583875671446014,
+            "net_10k_2x": 0.03409062089896284,
+            "median_net": 0.030284481538740915
+          },
+          "2017": {
+            "n": 314,
+            "gross": 0.03656901968970177,
+            "net_10k_1x": 0.02537232131734122,
+            "net_10k_2x": 0.014175622944980669,
+            "median_net": 0.009867353137397875
+          },
+          "2018": {
+            "n": 361,
+            "gross": 0.043431031298441725,
+            "net_10k_1x": 0.030388166824709708,
+            "net_10k_2x": 0.017345302350977674,
+            "median_net": -0.023325923657781293
+          },
+          "2019": {
+            "n": 304,
+            "gross": 0.023958555413567263,
+            "net_10k_1x": 0.011845364443210618,
+            "net_10k_2x": -0.00026782652714602885,
+            "median_net": -0.0011990866465981563
+          },
+          "2020": {
+            "n": 281,
+            "gross": 0.05203913715317032,
+            "net_10k_1x": 0.032510693357212295,
+            "net_10k_2x": 0.012982249561254263,
+            "median_net": 0.007400310681448658
+          }
+        }
+      }
+    }
+  },
+  "V1_sens1m": {
+    "res": {
+      "label": "sc-ftd-squeeze-0101_V1_sens1m",
+      "window": "dev",
+      "window_dates": [
+        "2016-01-01",
+        "2020-12-31"
+      ],
+      "arm": "sens1m",
+      "arm_label": "sensitivity, no-rescue: price >= $5 and 20d median dollar volume >= $1M",
+      "candidates_in": 2020,
+      "candidates_in_window": 2020,
+      "dropped_not_found": 0,
+      "dropped_ineligible": 0,
+      "dropped_incomplete_exit": 49,
+      "dropped_no_entry": 0,
+      "delisted_exits": 44,
+      "stop_exits": 0,
+      "costmodel_sha256": {
+        "study.py": "405b1f16c5cb65966f4a051c6edb4abc92f7e6401ebf1739b0be13c2ce6cd8f9",
+        "PREREG.md": "4675b2b1d0214e4ba288506440831757898710874ec4ea93bc784d39981e54cc",
+        "ADDENDUM-coverage.md": "a93dcd26c6f8bd9574e2cf9d625b6fbd08a6885743f0024d59cba7d071098d3d"
+      },
+      "gross": {
+        "trades": 1971,
+        "signal_days": 117,
+        "mean": 0.032884071497934736,
+        "median": 0.008595988538682153,
+        "trim10_mean": 0.01291775402913934,
+        "win_rate": 0.5317097919837646,
+        "avg_win": 0.1821556252440508,
+        "avg_loss": -0.13660302311303996,
+        "profit_factor": 1.5140557204577987,
+        "avg_hold_sessions": 39.57331303906646,
+        "quarters": 20,
+        "positive_quarters": 15,
+        "share_positive_quarters": 0.75,
+        "quarterly": {
+          "2016Q1": {
+            "mean": 0.16142366253606005,
+            "trades": 40
+          },
+          "2016Q2": {
+            "mean": 0.008979482331684784,
+            "trades": 76
+          },
+          "2016Q3": {
+            "mean": 0.006800458437012231,
+            "trades": 104
+          },
+          "2016Q4": {
+            "mean": 0.05689123088099056,
+            "trades": 83
+          },
+          "2017Q1": {
+            "mean": 0.05722983068792115,
+            "trades": 98
+          },
+          "2017Q2": {
+            "mean": -0.0024199752445557624,
+            "trades": 105
+          },
+          "2017Q3": {
+            "mean": 0.011706399820777232,
+            "trades": 121
+          },
+          "2017Q4": {
+            "mean": 0.04029565186361238,
+            "trades": 127
+          },
+          "2018Q1": {
+            "mean": -0.002779344858735845,
+            "trades": 104
+          },
+          "2018Q2": {
+            "mean": 0.11400205960485285,
+            "trades": 130
+          },
+          "2018Q3": {
+            "mean": 0.04553099547328017,
+            "trades": 130
+          },
+          "2018Q4": {
+            "mean": -0.05374854923457759,
+            "trades": 98
+          },
+          "2019Q1": {
+            "mean": 0.07165894733058119,
+            "trades": 90
+          },
+          "2019Q2": {
+            "mean": -0.0515512829780034,
+            "trades": 93
+          },
+          "2019Q3": {
+            "mean": 0.0007604940347016666,
+            "trades": 112
+          },
+          "2019Q4": {
+            "mean": 0.05936980095124743,
+            "trades": 98
+          },
+          "2020Q1": {
+            "mean": -0.2101594866636607,
+            "trades": 90
+          },
+          "2020Q2": {
+            "mean": 0.18863056320722876,
+            "trades": 75
+          },
+          "2020Q3": {
+            "mean": 0.008361740473394174,
+            "trades": 126
+          },
+          "2020Q4": {
+            "mean": 0.30041679962323026,
+            "trades": 71
+          }
+        }
+      },
+      "net": {
+        "200_1x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.018146914106123947,
+          "median": -0.0006495801645151097,
+          "trim10_mean": -0.0007545009853512411,
+          "win_rate": 0.4987316083206494,
+          "avg_win": 0.1796728856978607,
+          "avg_loss": -0.14256161835812428,
+          "profit_factor": 1.2539392581210551,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 11,
+          "share_positive_quarters": 0.55
+        },
+        "200_1.5x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.010778335410218554,
+          "median": -0.005072425483392194,
+          "trim10_mean": -0.00758602307648469,
+          "win_rate": 0.48148148148148145,
+          "avg_win": 0.17896848544251284,
+          "avg_loss": -0.14539823247691186,
+          "profit_factor": 1.142964528286188,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        },
+        "200_2x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.003409756714313156,
+          "median": -0.00899501301691675,
+          "trim10_mean": -0.014410426388071251,
+          "win_rate": 0.4682902080162354,
+          "avg_win": 0.17690035422667338,
+          "avg_loss": -0.14938778288865295,
+          "profit_factor": 1.0429273078644148,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        },
+        "10k_1x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.0179475176786909,
+          "median": -0.0009321849803773617,
+          "trim10_mean": -0.0009300941363519029,
+          "win_rate": 0.4987316083206494,
+          "avg_win": 0.17950460666933732,
+          "avg_loss": -0.14279197470775187,
+          "profit_factor": 1.2507438384548175,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 11,
+          "share_positive_quarters": 0.55
+        },
+        "10k_1.5x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.010479240769068985,
+          "median": -0.0050913389008011255,
+          "trim10_mean": -0.007848232116860171,
+          "win_rate": 0.4809741248097412,
+          "avg_win": 0.1789060224014525,
+          "avg_loss": -0.14559953634481135,
+          "profit_factor": 1.1386694577561502,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        },
+        "10k_2x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.0030109638594470623,
+          "median": -0.009150033514445679,
+          "trim10_mean": -0.014758926649524808,
+          "win_rate": 0.46778285134449515,
+          "avg_win": 0.1767590098311218,
+          "avg_loss": -0.14970180867237765,
+          "profit_factor": 1.0377911085342024,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        },
+        "100k_1x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.01744403885856124,
+          "median": -0.00106634231203942,
+          "trim10_mean": -0.0013729840076866324,
+          "win_rate": 0.4977168949771689,
+          "avg_win": 0.17944554095733306,
+          "avg_loss": -0.1430847223120399,
+          "profit_factor": 1.242719802537288,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        },
+        "100k_1.5x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.009724022538874494,
+          "median": -0.005274865342317898,
+          "trim10_mean": -0.008510007460000472,
+          "win_rate": 0.480466768138001,
+          "avg_win": 0.17846079851792182,
+          "avg_loss": -0.14632453884018587,
+          "profit_factor": 1.1279132284477837,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        },
+        "100k_2x": {
+          "trades": 1971,
+          "signal_days": 117,
+          "mean": 0.00200400621918775,
+          "median": -0.009490084996111888,
+          "trim10_mean": -0.015636485981201906,
+          "win_rate": 0.4657534246575342,
+          "avg_win": 0.17668868040665361,
+          "avg_loss": -0.15028519691860298,
+          "profit_factor": 1.024959800705803,
+          "avg_hold_sessions": 39.57331303906646,
+          "quarters": 20,
+          "positive_quarters": 10,
+          "share_positive_quarters": 0.5
+        }
+      },
+      "net_primary_quarterly": {
+        "2016Q1": {
+          "mean": 0.14337044152405615,
+          "trades": 40
+        },
+        "2016Q2": {
+          "mean": -0.005482721189431495,
+          "trades": 76
+        },
+        "2016Q3": {
+          "mean": -0.005575378369630412,
+          "trades": 104
+        },
+        "2016Q4": {
+          "mean": 0.04331110419897092,
+          "trades": 83
+        },
+        "2017Q1": {
+          "mean": 0.04553368179775083,
+          "trades": 98
+        },
+        "2017Q2": {
+          "mean": -0.015099795482119557,
+          "trades": 105
+        },
+        "2017Q3": {
+          "mean": 0.00011184846682850678,
+          "trades": 121
+        },
+        "2017Q4": {
+          "mean": 0.02765821344615059,
+          "trades": 127
+        },
+        "2018Q1": {
+          "mean": -0.018056963526747915,
+          "trades": 104
+        },
+        "2018Q2": {
+          "mean": 0.10139442919325128,
+          "trades": 130
+        },
+        "2018Q3": {
+          "mean": 0.031044589025131457,
+          "trades": 130
+        },
+        "2018Q4": {
+          "mean": -0.06951034985651974,
+          "trades": 98
+        },
+        "2019Q1": {
+          "mean": 0.05725464461668685,
+          "trades": 90
+        },
+        "2019Q2": {
+          "mean": -0.06608036512503916,
+          "trades": 93
+        },
+        "2019Q3": {
+          "mean": -0.012951357270644859,
+          "trades": 112
+        },
+        "2019Q4": {
+          "mean": 0.04733213317724033,
+          "trades": 98
+        },
+        "2020Q1": {
+          "mean": -0.23074728287186577,
+          "trades": 90
+        },
+        "2020Q2": {
+          "mean": 0.16501862841642612,
+          "trades": 75
+        },
+        "2020Q3": {
+          "mean": -0.01162487108026804,
+          "trades": 126
+        },
+        "2020Q4": {
+          "mean": 0.27847200345221235,
+          "trades": 71
+        }
+      },
+      "cost_roundtrip_mean": {
+        "200": 0.01473715739181079,
+        "10k": 0.014936553819243836,
+        "100k": 0.015440032639373494
+      },
+      "expectancy_R": 0.358950353573818,
+      "R_source": "r_equiv=0.05",
+      "lb95_net_primary": -0.009039192876915325,
+      "lb95_gross": 0.005940960883438198,
+      "max_drawdown_net_primary": -0.32823155027089823,
+      "random_control": {
+        "seeds": 200,
+        "mean": 0.019376681621873067,
+        "p95": 0.02485949408299414,
+        "excess_vs_random": 0.01350738987606167,
+        "strategy_pctile_vs_random": 1.0
+      },
+      "ew_universe_control": {
+        "mean": 0.01952262967217637,
+        "excess_vs_ew": 0.013361441825758364,
+        "median_excess": -0.010413407840498767,
+        "trim10_excess": -0.006095131849717097
+      },
+      "spy": {
+        "mean": 0.020395216001868034,
+        "excess_vs_spy": 0.0124888554960667
+      },
+      "coverage_tags": {
+        "2016": {
+          "delisted_coverage_lower_bound": 0.841,
+          "tag": "FLAG: delisted coverage < 90%"
+        },
+        "2017": {
+          "delisted_coverage_lower_bound": 0.711,
+          "tag": "FLAG: delisted coverage < 90%"
+        },
+        "2018": {
+          "delisted_coverage_lower_bound": 0.847,
+          "tag": "FLAG: delisted coverage < 90%"
+        },
+        "2019": {
+          "delisted_coverage_lower_bound": 0.832,
+          "tag": "FLAG: delisted coverage < 90%"
+        },
+        "2020": {
+          "delisted_coverage_lower_bound": 0.918,
+          "tag": "ok"
+        }
+      },
+      "by_year_gross": {
+        "2016": {
+          "trades": 303,
+          "mean_gross": 0.04148055115254764,
+          "mean_net_primary": 0.02750202359286626
+        },
+        "2017": {
+          "trades": 451,
+          "mean_gross": 0.0263601955027289,
+          "mean_net_primary": 0.014197226303113973
+        },
+        "2018": {
+          "trades": 462,
+          "mean_gross": 0.0328633927919051,
+          "mean_net_primary": 0.01845699973088537
+        },
+        "2019": {
+          "trades": 393,
+          "mean_gross": 0.019232701699508463,
+          "mean_net_primary": 0.005586364111782448
+        },
+        "2020": {
+          "trades": 362,
+          "mean_gross": 0.048663288711905284,
+          "mean_net_primary": 0.027392044645738526
+        }
+      },
+      "diagnostic_excluding_flagged_years": {
+        "trades": 362,
+        "mean_gross": 0.048663288711905284,
+        "mean_net_primary": 0.027392044645738526,
+        "note": "diagnostic only, not a selection rule"
+      },
+      "mde": {
+        "signal_days": 117,
+        "mde_ir": 0.25886009157177353,
+        "underpowered": false
+      },
+      "pass_bar": {
+        "checks": {
+          "trades >= 150": true,
+          "expectancy >= +0.2R": true,
+          "day-clustered LB95 (net $10k) > 0": false,
+          "positive at 2x cost ($10k)": true,
+          "positive in most quarters (net $10k)": true,
+          "gross edge >= 0.40%": true,
+          "excess over SPY >= 0.40%": true,
+          "excess over same-date random >= 0.40%": true
+        },
+        "all_pass": false,
+        "verdict": "SENSITIVITY, NO-RESCUE (cannot rescue a failed primary)"
+      }
+    },
+    "extra": {
+      "n_blocks": 32,
+      "block_mean": 0.021544035197159424,
+      "block_lb95": -0.012149057917896881,
+      "block_mde_ir": 0.4949747468305832,
+      "net_10bps_side_mean": 0.030884071497934734,
+      "trim1_net_10k_1x": -0.005099161397491729,
+      "worst_losing_streak_trades": 36,
+      "worst_losing_streak_cum": -0.9999999999933716,
+      "jul25_nov26": null,
+      "by_year": {
+        "2016": {
+          "n": 303,
+          "gross": 0.04148055115254764,
+          "net_10k_1x": 0.02750202359286626,
+          "net_10k_2x": 0.013523496033184887,
+          "median_net": 0.022463518265561325
+        },
+        "2017": {
+          "n": 451,
+          "gross": 0.0263601955027289,
+          "net_10k_1x": 0.014197226303113973,
+          "net_10k_2x": 0.0020342571034990486,
+          "median_net": 0.0036497175141243527
+        },
+        "2018": {
+          "n": 462,
+          "gross": 0.0328633927919051,
+          "net_10k_1x": 0.01845699973088537,
+          "net_10k_2x": 0.0040506066698656204,
+          "median_net": -0.017163090263204717
+        },
+        "2019": {
+          "n": 393,
+          "gross": 0.019232701699508463,
+          "net_10k_1x": 0.005586364111782448,
+          "net_10k_2x": -0.008059973475943567,
+          "median_net": -0.001238076315433519
+        },
+        "2020": {
+          "n": 362,
+          "gross": 0.048663288711905284,
+          "net_10k_1x": 0.027392044645738526,
+          "net_10k_2x": 0.006120800579571762,
+          "median_net": 0.00500635653569837
+        }
+      }
+    }
+  }
+}
