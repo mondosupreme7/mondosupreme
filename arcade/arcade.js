@@ -471,6 +471,12 @@ function stepBreaker(dt) {
 
 const COIL_CELL = 18;
 const COIL_COLS = 20;
+const SPARK_CAP = 96;
+const coilSparks = [];
+for (let sparkI = 0; sparkI < SPARK_CAP; sparkI++) {
+  coilSparks.push({ life: 0, max: 1, x: 0, y: 0, vx: 0, vy: 0, g: 0, color: '#fff' });
+}
+const lanternGlow = { dpr: 0, headSize: 0, bodySize: 0, head: null, body: null };
 const coilStars = [];
 for (let starI = 0; starI < 26; starI++) {
   coilStars.push({
@@ -500,6 +506,92 @@ function coilMotion() {
   const kit = juice();
   if (kit && kit.reduced) return !kit.reduced();
   return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function lanternDpr() {
+  return Math.min(window.devicePixelRatio || 1, 2);
+}
+function paintGlowSprite(coreR, glowR, inner, mid, rim) {
+  const dpr = lanternDpr();
+  const size = Math.ceil(glowR * 2);
+  const canvasEl = document.createElement('canvas');
+  canvasEl.width = Math.max(1, Math.round(size * dpr));
+  canvasEl.height = Math.max(1, Math.round(size * dpr));
+  const g = canvasEl.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cx = size / 2;
+  const glow = g.createRadialGradient(cx, cx, Math.max(1, coreR * 0.2), cx, cx, glowR);
+  glow.addColorStop(0, inner);
+  glow.addColorStop(0.38, mid);
+  glow.addColorStop(1, rim);
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(cx, cx, glowR, 0, Math.PI * 2);
+  g.fill();
+  return { canvas: canvasEl, size: size };
+}
+function ensureLanternGlows() {
+  const dpr = lanternDpr();
+  const headSize = 52;
+  const bodySize = 40;
+  if (lanternGlow.head && lanternGlow.dpr === dpr && lanternGlow.headSize === headSize && lanternGlow.bodySize === bodySize) return;
+  lanternGlow.dpr = dpr;
+  lanternGlow.headSize = headSize;
+  lanternGlow.bodySize = bodySize;
+  lanternGlow.head = paintGlowSprite(11, headSize / 2, 'rgba(255,247,237,.95)', 'rgba(253,230,138,.62)', 'rgba(225,29,72,0)');
+  lanternGlow.body = paintGlowSprite(8.5, bodySize / 2, 'rgba(255,247,237,.9)', 'rgba(251,146,60,.55)', 'rgba(194,65,12,0)');
+}
+function resetCoilSparks() {
+  for (let i = 0; i < SPARK_CAP; i++) coilSparks[i].life = 0;
+}
+function spawnCoilSparks(x, y, n, color, speed, life, grav) {
+  if (!coilMotion()) return;
+  let spawned = 0;
+  for (let i = 0; i < SPARK_CAP && spawned < n; i++) {
+    const p = coilSparks[i];
+    if (p.life > 0) continue;
+    const a = Math.random() * Math.PI * 2;
+    const s = speed * (0.45 + Math.random() * 0.7);
+    p.x = x;
+    p.y = y;
+    p.vx = Math.cos(a) * s;
+    p.vy = Math.sin(a) * s;
+    p.life = life * (0.7 + Math.random() * 0.5);
+    p.max = p.life;
+    p.color = color;
+    p.g = grav;
+    spawned += 1;
+  }
+}
+function stepCoilSparks(dt) {
+  for (let i = 0; i < SPARK_CAP; i++) {
+    const p = coilSparks[i];
+    if (p.life <= 0) continue;
+    p.life -= dt;
+    p.vy += p.g * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+  }
+}
+function drawCoilSparks() {
+  if (!coilMotion()) return;
+  const prev = ctx.globalCompositeOperation;
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  for (let i = 0; i < SPARK_CAP; i++) {
+    const p = coilSparks[i];
+    if (p.life <= 0) continue;
+    const speed = Math.hypot(p.vx, p.vy) || 1;
+    const len = Math.min(14, 3.5 + speed * 0.04);
+    ctx.globalAlpha = Math.max(0, p.life / p.max);
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x - (p.vx / speed) * len, p.y - (p.vy / speed) * len);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = prev;
 }
 function mushKey(x, y) {
   const c = Math.floor(x / COIL_CELL);
@@ -606,6 +698,7 @@ function startCoilRun() {
     nextDiver: 1e9
   };
   spawnWave(1);
+  resetCoilSparks();
   pop('WAVE 1', W / 2, 150);
   return run;
 }
@@ -727,18 +820,9 @@ function killLantern(coil, index) {
   const head = index === 0;
   run.score += head ? 100 : 10;
   pop(head ? '+100' : '+10', part.x, part.y - 8);
+  spawnCoilSparks(part.x, part.y, head ? 12 : 7, head ? '#fde68a' : '#fb7185', head ? 130 : 90, 0.4, 60);
   const kit = juice();
-  if (kit) {
-    kit.burst(part.x, part.y, {
-      n: head ? 12 : 7,
-      color: head ? '#fde68a' : '#fb7185',
-      speed: head ? 130 : 90,
-      life: 0.4,
-      gravity: 60,
-      size: 3
-    });
-    if (head) kit.shake(2.4, 90);
-  }
+  if (kit && head) kit.shake(2.4, 90);
   beep(head ? 680 : 520, head ? 0.08 : 0.045);
   if (head) beep(920, 0.06);
   if (run.spec && run.spec.leave > 0 && Math.random() < run.spec.leave && part.y < H - 156) {
@@ -1119,20 +1203,43 @@ function drawLamp(x, y, hp, deep) {
   ctx.fillStyle = deep ? '#ddd6fe' : (hp > 2 ? '#fef3c7' : '#78716c');
   ctx.fillRect(x - 3, y - 4, 6, 4);
 }
+function drawLanternGlow(x, y, head) {
+  const sprite = head ? lanternGlow.head : lanternGlow.body;
+  ctx.drawImage(sprite.canvas, x - sprite.size / 2, y - sprite.size / 2, sprite.size, sprite.size);
+}
+function drawLanternGlows() {
+  ensureLanternGlows();
+  const prev = ctx.globalCompositeOperation;
+  ctx.globalCompositeOperation = 'lighter';
+  if (!run) {
+    for (let i = 0; i < 8; i++) {
+      const x = 48 + i * 34;
+      const y = 86 + (coilMotion() ? Math.sin(last / 380 + i) * 7 : 0);
+      drawLanternGlow(x, y, i === 4);
+    }
+  } else {
+    run.divers.forEach(diver => drawLanternGlow(diver.x, diver.warn > 0 ? 28 : diver.y, true));
+    run.coils.forEach(coil => {
+      coil.parts.forEach((part, i) => drawLanternGlow(part.x, part.y, i === 0));
+    });
+  }
+  ctx.globalCompositeOperation = prev;
+}
 function drawLantern(x, y, head, phase, cracked) {
-  const wobble = coilMotion() ? Math.sin(phase) * 1.2 : 0;
+  const motion = coilMotion();
+  const wobble = motion ? Math.sin(phase) * 1.2 : 0;
   const r = (head ? 11 : 8.5) + wobble * 0.15;
   ctx.fillStyle = head ? '#fb7185' : '#9a3412';
   ctx.beginPath();
   ctx.arc(x, y, r + 2, 0, Math.PI * 2);
   ctx.fill();
-  const glow = ctx.createRadialGradient(x - 2, y - 2, 1, x, y, r);
-  glow.addColorStop(0, '#fff7ed');
-  glow.addColorStop(0.45, head ? '#fde68a' : '#fb923c');
-  glow.addColorStop(1, head ? '#e11d48' : '#c2410c');
-  ctx.fillStyle = glow;
+  ctx.fillStyle = head ? '#fde68a' : '#fb923c';
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fff7ed';
+  ctx.beginPath();
+  ctx.arc(x - 2, y - 2, Math.max(2.2, r * 0.38), 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.8)';
   ctx.fillRect(x - 1, y - r - 3, 2, 4);
@@ -1140,7 +1247,7 @@ function drawLantern(x, y, head, phase, cracked) {
     ctx.strokeStyle = '#fef9c3';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(x, y, r + 4, phase, phase + 1.4);
+    ctx.arc(x, y, r + 4, motion ? phase : 0, (motion ? phase : 0) + 1.4);
     ctx.stroke();
   }
   if (cracked) {
@@ -1185,6 +1292,7 @@ function drawWand(x, y, inv) {
 }
 function drawCoil() {
   drawGarden();
+  drawLanternGlows();
   if (!run) {
     const bob = coilMotion() ? Math.sin(last / 480) * 10 : 0;
     for (let i = 0; i < 8; i++) {
@@ -1240,6 +1348,7 @@ function drawCoil() {
     ctx.fill();
   });
   drawWand(run.player.x, run.player.y, run.player.inv);
+  drawCoilSparks();
   drawPops();
   if (run.flash > 0) {
     ctx.fillStyle = 'rgba(255,40,60,.3)';
@@ -2095,6 +2204,7 @@ function frame(ts) {
   if (current === 'breaker' && !(breakerView && breakerViewState === 'ready')) stepBreakerFx(raw);
   fireBuf = Math.max(0, fireBuf - dt);
   if (kit && current !== 'breaker') kit.stepParticles(raw);
+  if (current === 'coil') stepCoilSparks(raw);
   draw();
   raf = requestAnimationFrame(frame);
 }
