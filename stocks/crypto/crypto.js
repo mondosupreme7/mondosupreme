@@ -143,36 +143,88 @@
     else stale.setAttribute('hidden', '');
   }
 
-  function fail(message) {
-    if (status) status.textContent = message;
-    if (card) card.removeAttribute('aria-busy');
+  function retryFocus(target) {
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
   }
 
-  fetch(new URL('../crypto.json', window.location.href).href, { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('missing');
-      return response.json();
-    })
-    .then(function (data) {
-      var sleeve = data.sleeve || {};
-      paintStale(data);
-      if (updated) updated.textContent = updatedLabel(data.updatedAt);
-      if (stats) {
-        stats.appendChild(stat('Equity', usd(sleeve.equity)));
-        stats.appendChild(stat('Cash', usd(sleeve.cash)));
-        stats.appendChild(stat('Positions', positionsLabel(sleeve.positions)));
-        stats.appendChild(stat('Started', dayLabel(sleeve.start)));
-      }
-      if (status) status.textContent = data.status || '';
-      (data.rules || []).forEach(function (rule) {
-        if (rules) rules.appendChild(el('li', '', rule));
-      });
-      (data.watchlist || []).forEach(function (row) {
-        if (watch) watch.appendChild(coinCard(row));
-      });
-      if (card) card.removeAttribute('aria-busy');
-    })
-    .catch(function () {
-      fail('The sleeve file did not load.');
+  function showLoadError(node, message, label, retry) {
+    var focused = !!node.querySelector('.paper-retry') && node.contains(document.activeElement);
+    node.textContent = '';
+    node.setAttribute('aria-live', 'polite');
+    node.appendChild(el('span', 'paper-load-message', message));
+    var button = el('button', 'btn paper-retry', 'Retry');
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', function () {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Retrying…';
+      retry(button);
     });
+    node.appendChild(button);
+    if (focused) button.focus({ preventScroll: true });
+  }
+
+  function clearSleeve() {
+    if (stats) stats.textContent = '';
+    if (rules) rules.textContent = '';
+    if (watch) watch.textContent = '';
+    if (updated) updated.textContent = '';
+    paintStale(null);
+  }
+
+  var sleeveBusy = false;
+  function loadSleeve(button) {
+    if (sleeveBusy) return;
+    sleeveBusy = true;
+    if (status) {
+      status.setAttribute('aria-busy', 'true');
+      if (!button) status.textContent = 'Loading the sleeve…';
+    }
+    if (card) card.setAttribute('aria-busy', 'true');
+    fetch(new URL('../crypto.json', window.location.href).href + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('missing');
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('sleeve');
+        var focused = !!button && document.activeElement === button;
+        var sleeve = data.sleeve || {};
+        clearSleeve();
+        paintStale(data);
+        if (updated) updated.textContent = updatedLabel(data.updatedAt);
+        if (stats) {
+          stats.appendChild(stat('Equity', usd(sleeve.equity)));
+          stats.appendChild(stat('Cash', usd(sleeve.cash)));
+          stats.appendChild(stat('Positions', positionsLabel(sleeve.positions)));
+          stats.appendChild(stat('Started', dayLabel(sleeve.start)));
+        }
+        if (status) {
+          status.textContent = data.status || '';
+          status.setAttribute('aria-busy', 'false');
+        }
+        (data.rules || []).forEach(function (rule) {
+          if (rules) rules.appendChild(el('li', '', rule));
+        });
+        (data.watchlist || []).forEach(function (row) {
+          if (watch) watch.appendChild(coinCard(row));
+        });
+        if (card) card.removeAttribute('aria-busy');
+        sleeveBusy = false;
+        if (focused) retryFocus(document.getElementById('sleeveTitle') || status);
+      })
+      .catch(function () {
+        sleeveBusy = false;
+        clearSleeve();
+        if (card) card.removeAttribute('aria-busy');
+        if (!status) return;
+        status.setAttribute('aria-busy', 'false');
+        showLoadError(status, 'The sleeve file could not be loaded.', 'Retry loading the sleeve', loadSleeve);
+      });
+  }
+
+  loadSleeve();
 })();

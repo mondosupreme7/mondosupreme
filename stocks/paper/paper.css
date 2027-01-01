@@ -459,3 +459,23 @@ html.paper-page .paper-fold summary::after{
 }
 html.paper-page .paper-fold[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 html.paper-page .legal-note summary{min-height:44px;line-height:1.4;white-space:normal}
+
+main button.paper-retry,
+html[data-theme] main button.paper-retry{
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  min-width:44px;min-height:44px;flex:none;margin:0;padding:6px 14px;
+  border:1px solid var(--ink,#0f172a)!important;border-radius:8px;
+  background:var(--surface,#fff)!important;color:var(--ink,#0f172a)!important;
+  font:600 15px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  cursor:pointer;touch-action:manipulation
+}
+main button.paper-retry:focus-visible,
+html[data-theme] main button.paper-retry:focus-visible{outline:2px solid var(--focus,var(--ink,#0f172a));outline-offset:2px}
+main button.paper-retry[aria-disabled="true"],
+html[data-theme] main button.paper-retry[aria-disabled="true"]{cursor:default}
+main :is(p#paperRegime,p#paperMeta,p#status,p#paperBookNote,#paperApp):has(> button.paper-retry):not([hidden]),
+html[data-theme] main :is(p#paperRegime,p#paperMeta,p#status,p#paperBookNote,#paperApp):has(> button.paper-retry):not([hidden]){
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;text-wrap:pretty
+}
+main .paper-load-message,
+html[data-theme] main .paper-load-message{background:transparent!important;min-width:0}

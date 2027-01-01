@@ -957,8 +957,6 @@ html[data-theme="retro"] .chat-head h1 {
 }
 @media (prefers-reduced-motion: no-preference){
   @view-transition { navigation: auto; }
-  .studio-nav{view-transition-name: topbar}
-  .studio-dock{view-transition-name: dock}
   dialog[open]{animation: sheet-in var(--dur-3) var(--ease-out)}
   @keyframes sheet-in{from{transform:translateY(24px);opacity:0}}
   button:active, .btn:active, .shell-tool:active{transform:scale(.98)}
