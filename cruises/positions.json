@@ -28,21 +28,26 @@
     },
     "210662000": {
       "aisName": "NAVIGATOR OF THE SEA",
-      "cog": 206.8,
-      "destination": "MY PEN",
-      "eta": "12-28 04:45",
-      "heading": 208,
-      "lat": 7.83763,
-      "lon": 98.22167,
+      "cog": 322.6,
+      "destination": "SIN PEBGA",
+      "eta": "12-30 23:15",
+      "heading": 326,
+      "lat": 1.24196,
+      "lon": 103.86759,
       "navStatus": 0,
-      "seen": "2026-12-31T13:10:09Z",
-      "sog": 19.8,
-      "source": "aishub",
+      "seen": "2027-01-01T21:48:09Z",
+      "sog": 9.9,
+      "source": "openwaters.io",
       "trail": [
         {
           "lat": 7.83763,
           "lon": 98.22167,
           "seen": "2027-01-01T15:33:33Z"
+        },
+        {
+          "lat": 1.24196,
+          "lon": 103.86759,
+          "seen": "2027-01-01T21:48:09Z"
         }
       ]
     },
@@ -80,11 +85,6 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 29.3178,
-          "lon": -94.78177,
-          "seen": "2026-12-31T17:54:38Z"
-        },
-        {
           "lat": 29.25081,
           "lon": -94.5819,
           "seen": "2026-12-31T23:12:36Z"
@@ -104,11 +104,6 @@
       "sog": 9.5,
       "source": "openwaters.io",
       "trail": [
-        {
-          "lat": 25.7714,
-          "lon": -80.15545,
-          "seen": "2026-12-31T18:59:54Z"
-        },
         {
           "lat": 25.9055,
           "lon": -79.8599,
@@ -180,11 +175,6 @@
       "source": "aishub",
       "trail": [
         {
-          "lat": 25.08305,
-          "lon": -77.34153,
-          "seen": "2026-12-31T18:53:19Z"
-        },
-        {
           "lat": 25.1788,
           "lon": -77.31989,
           "seen": "2026-12-31T23:53:54Z"
@@ -213,15 +203,15 @@
     },
     "311000660": {
       "aisName": "SYMPHONY OF THE SEAS",
-      "cog": 266.5,
+      "cog": 190.1,
       "destination": "MX CZM",
       "eta": "01-01 13:15",
       "heading": 357,
       "lat": 20.48248,
       "lon": -86.97593,
       "navStatus": 5,
-      "seen": "2027-01-01T15:30:36Z",
-      "sog": 0.1,
+      "seen": "2027-01-01T21:46:12Z",
+      "sog": 0.0,
       "source": "openwaters.io",
       "trail": [
         {
@@ -249,11 +239,6 @@
       "sog": 16.2,
       "source": "aishub",
       "trail": [
-        {
-          "lat": 25.08248,
-          "lon": -77.34216,
-          "seen": "2026-12-31T18:55:44Z"
-        },
         {
           "lat": 25.27195,
           "lon": -77.30231,
@@ -317,7 +302,7 @@
         {
           "lat": 28.40643,
           "lon": -80.57068,
-          "seen": "2026-12-31T21:22:06Z"
+          "seen": "2027-01-01T21:48:11Z"
         }
       ]
     },
@@ -437,7 +422,7 @@
         {
           "lat": 11.96701,
           "lon": -74.06288,
-          "seen": "2026-12-31T19:00:04Z"
+          "seen": "2027-01-01T21:48:11Z"
         }
       ]
     },
@@ -495,11 +480,6 @@
       "source": "openwaters.io",
       "trail": [
         {
-          "lat": 20.51158,
-          "lon": -86.95602,
-          "seen": "2026-12-31T18:41:35Z"
-        },
-        {
           "lat": 20.74338,
           "lon": -86.8053,
           "seen": "2026-12-31T23:15:21Z"
@@ -519,11 +499,6 @@
       "sog": 3.9,
       "source": "aishub",
       "trail": [
-        {
-          "lat": 15.31345,
-          "lon": -61.38968,
-          "seen": "2026-12-31T18:39:48Z"
-        },
         {
           "lat": 15.33528,
           "lon": -61.60824,
@@ -618,14 +593,14 @@
     },
     "311733000": {
       "aisName": "ENCHANTMENT OTS",
-      "cog": 302.3,
-      "destination": "MX CZM",
-      "eta": "01-01 12:15",
+      "cog": 345.4,
+      "destination": "US TPA",
+      "eta": "01-03 08:30",
       "heading": 357,
       "lat": 20.48247,
       "lon": -86.97535,
       "navStatus": 5,
-      "seen": "2027-01-01T15:33:15Z",
+      "seen": "2027-01-01T21:48:03Z",
       "sog": 0.0,
       "source": "openwaters.io",
       "trail": [
@@ -638,14 +613,14 @@
     },
     "311805000": {
       "aisName": "M/V RHAPSODY OTS",
-      "cog": 246.0,
-      "destination": "VI STT",
+      "cog": 294.0,
+      "destination": "PR SJU",
       "eta": "12-26 09:00",
       "heading": 90,
-      "lat": 18.33108,
-      "lon": -64.95221,
+      "lat": 18.33109,
+      "lon": -64.95222,
       "navStatus": 5,
-      "seen": "2027-01-01T14:06:04Z",
+      "seen": "2027-01-01T20:20:15Z",
       "sog": 0.0,
       "source": "openwaters.io",
       "trail": [
@@ -655,14 +630,14 @@
           "seen": "2027-01-01T06:56:29Z"
         },
         {
-          "lat": 18.33108,
-          "lon": -64.95221,
-          "seen": "2027-01-01T14:06:04Z"
+          "lat": 18.33109,
+          "lon": -64.95222,
+          "seen": "2027-01-01T20:20:15Z"
         }
       ]
     }
   },
   "source": "aisstream.io",
   "sourceUrl": "https://aisstream.io/",
-  "updated": "2027-01-01T15:33:33Z"
+  "updated": "2027-01-01T21:48:11Z"
 }
