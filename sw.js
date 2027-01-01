@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v79';
+var CACHE = 'mondo-shell-v80';
 /* Runtime entries (pages, feeds, other assets) share CACHE with the precached shell but are capped. */
 var RUNTIME_MAX_ENTRIES = 80;
 var RUNTIME_MAX_BYTES = 16 * 1024 * 1024;
