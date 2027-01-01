@@ -779,7 +779,8 @@ function stepBody(coil, dt) {
 function stepGardener(dt) {
   const p = run.player;
   p.inv = Math.max(0, p.inv - dt);
-  if (input.px != null) {
+  const keyed = input.left || input.right || input.up || input.down;
+  if (input.px != null && !keyed) {
     p.x = input.px * W;
     if (input.py != null && input.py > 0.62) p.y = input.py * H;
   } else {
@@ -1266,10 +1267,14 @@ function drawWand(x, y, inv) {
   ctx.scale(1.28, 1.28);
   const flicker = inv > 0 && Math.sin(inv * 30) > 0;
   ctx.globalAlpha = flicker ? 0.35 : 1;
+  ctx.fillStyle = '#0f2a16';
+  ctx.beginPath();
+  ctx.ellipse(0, 2.2, 6.4, 5.6, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#14532d';
-  ctx.fillRect(-8, -4, 16, 14);
-  ctx.fillStyle = '#166534';
-  ctx.fillRect(-9, -7, 18, 5);
+  ctx.beginPath();
+  ctx.ellipse(0, -4.2, 7.4, 2.4, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#fde68a';
   ctx.beginPath();
   ctx.arc(0, -12, 4.5, 0, Math.PI * 2);
