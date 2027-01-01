@@ -2,7 +2,14 @@
   "schemaVersion": 1,
   "channelId": "UCnnpsKRy_EpMU7s-GRHOdYg",
   "channelUrl": "https://www.youtube.com/@BackyardChef",
-  "latestId": "0kYrhpec_es",
-  "pendingCount": 0,
-  "pending": []
+  "latestId": "FZUIxQ-UiiY",
+  "pendingCount": 1,
+  "pending": [
+    {
+      "id": "FZUIxQ-UiiY",
+      "title": "Maple Bacon Stuffed French Toast",
+      "publishedAt": "2027-01-01T16:45:25+00:00",
+      "url": "https://www.youtube.com/watch?v=FZUIxQ-UiiY"
+    }
+  ]
 }
