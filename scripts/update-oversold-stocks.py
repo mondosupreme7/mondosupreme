@@ -1832,6 +1832,16 @@ def join_bits(bits):
     return " ".join(bit.strip() for bit in bits if bit and bit.strip())
 
 
+def unique_chip_bits(text):
+    """Split a chip string on ' · ' and keep the first copy of each bit."""
+    bits = []
+    for bit in (text or "").split(" · "):
+        bit = bit.strip()
+        if bit and bit not in bits:
+            bits.append(bit)
+    return bits
+
+
 def build_copy(row, facts):
     flags = build_flags(row, facts)
     row["flags"] = flags
@@ -3787,12 +3797,19 @@ def refresh_trend_copy(row):
         bit = "above 200-day" if row.get("above200") else "below 200-day"
         setup = (setup + " · " + bit) if setup else bit
     chips["setup"] = setup
-    risk = chips.get("risk") or ""
-    risk = re.sub(r"(?: · )?(?:Below the 200-day|Downtrend)", "", risk).strip(" ·")
-    extra = [flag for flag in flags if flag in ("Below the 200-day", "Downtrend", "Falling knife", earnings_flag_label())]
-    if extra:
-        risk = (risk + " · " if risk else "") + " · ".join(extra[:2])
-    chips["risk"] = risk or "No extra caution flag"
+    # Rewrite the caution flags this refresh owns. Falling knife used to stay
+    # in the old chip and get appended again, so the string grew every pass.
+    managed = ("Below the 200-day", "Downtrend", "Falling knife", earnings_flag_label())
+    extra = [flag for flag in flags if flag in managed]
+    risk_bits = []
+    for bit in unique_chip_bits(chips.get("risk") or ""):
+        if bit == "No extra caution flag" or bit in managed:
+            continue
+        risk_bits.append(bit)
+    for flag in extra[:2]:
+        if flag not in risk_bits:
+            risk_bits.append(flag)
+    chips["risk"] = " · ".join(risk_bits) if risk_bits else "No extra caution flag"
     if chips:
         row["chips"] = chips
     why = row.get("why") or ""
