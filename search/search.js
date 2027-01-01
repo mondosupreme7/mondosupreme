@@ -907,7 +907,7 @@
       timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
     }).format(new Date()).replace(/-/g, '');
     var url = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + start + '&range=48';
-    return getJSON(url).then(function (data) {
+    return (window.MONDO_TIDE ? window.MONDO_TIDE.get(url) : getJSON(url)).then(function (data) {
       var parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -929,7 +929,7 @@
       return factResult({
         status: 'The next Port Canaveral tide is on the card.',
         heading: 'Next tide',
-        answer: 'Next ' + kind.toLowerCase() + ' tide at ' + clock + '.',
+        answer: 'Next ' + kind.toLowerCase() + ' tide at ' + clock + '.' + (window.MONDO_TIDE && window.MONDO_TIDE.note() ? ' ' + window.MONDO_TIDE.note() : ''),
         linkTitle: 'Tides',
         href: '/tides/'
       });

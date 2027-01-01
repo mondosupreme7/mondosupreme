@@ -92,7 +92,7 @@
   }
   function loadTide() {
     var url = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + ymd(new Date()) + '&range=48';
-    return fetch(url).then(function (res) { return res.ok ? res.json() : {}; }).then(function (data) {
+    return (window.MONDO_TIDE ? window.MONDO_TIDE.get(url) : fetch(url).then(function (res) { return res.ok ? res.json() : {}; })).then(function (data) {
       var now = Date.now();
       var next = null;
       (data.predictions || []).forEach(function (row) {

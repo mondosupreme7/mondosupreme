@@ -1071,7 +1071,7 @@
         timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
       }).format(new Date()).replace(/-/g, '');
       var tideUrl = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8721604&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + start + '&range=48';
-      fetch(tideUrl).then(function (res) { return res.json(); }).then(function (data) {
+      (window.MONDO_TIDE ? window.MONDO_TIDE.get(tideUrl) : fetch(tideUrl).then(function (res) { return res.json(); })).then(function (data) {
         if (stalePlace(stamp) || !nearPort()) return;
         var rows = data.predictions || [];
         var next = null;
