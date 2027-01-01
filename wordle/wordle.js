@@ -796,6 +796,8 @@
       if ($('wordInfoDialog').open) return;
       var tag = event.target && event.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      // Buttons and links (for example the sign-in Retry button) keep their own Enter/Space activation.
+      if (event.target && event.target.closest && event.target.closest('button, a[href], summary, [role="button"]')) return;
       var key = event.key;
       if (key === 'Enter') { event.preventDefault(); onKey('enter'); }
       else if (key === 'Backspace') { event.preventDefault(); onKey('del'); }

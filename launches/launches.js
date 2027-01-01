@@ -272,13 +272,51 @@ async function checkIn(event) {
   saveLocal(local);
   paintSightings(local.sightings);
   $('#seeNote').value = '';
-  if (!uid || rulesBlocked || typeof firebase === 'undefined') return;
+  if (rulesBlocked) return;
+  if (!uid || typeof firebase === 'undefined' || !firebase.apps.length) {
+    if (typeof window.mondoWhenAuthed !== 'function') return;
+    // Not ready yet: queue and send once Firebase and auth are ready.
+    queuedSightings.push({ name, pad, look, note, at: item.at, key: '', sent: false });
+    armQueuedSightings();
+    return;
+  }
   const ref = firebase.database().ref('launches/sightings').push();
   try {
     await ref.set({
       name, pad, look, note, author: uid, at: firebase.database.ServerValue.TIMESTAMP
     });
   } catch { rulesBlocked = true; const banner = $('#syncBanner'); if (banner) banner.hidden = false; }
+}
+/* Sightings submitted before Firebase and auth are ready. Each gets a stable
+   key on first send, so a retry writes the same record, and sent rows are skipped. */
+const queuedSightings = [];
+let queuedSightingsWaiting = false;
+function armQueuedSightings() {
+  if (queuedSightingsWaiting || !queuedSightings.length) return;
+  queuedSightingsWaiting = true;
+  window.mondoWhenAuthed().then(async user => {
+    queuedSightingsWaiting = false;
+    const author = uid || user.uid;
+    while (queuedSightings.length) {
+      const row = queuedSightings[0];
+      if (rulesBlocked) break;
+      if (!row.sent) {
+        if (!row.key) row.key = firebase.database().ref('launches/sightings').push().key;
+        try {
+          await firebase.database().ref('launches/sightings/' + row.key).set({
+            name: row.name, pad: row.pad, look: row.look, note: row.note, author, at: firebase.database.ServerValue.TIMESTAMP
+          });
+          row.sent = true;
+        } catch { rulesBlocked = true; const banner = $('#syncBanner'); if (banner) banner.hidden = false; break; }
+      }
+      queuedSightings.shift();
+    }
+    if (queuedSightings.length && !rulesBlocked) armQueuedSightings();
+  }, () => {
+    // Loader failed: keep the queue. Flush again once Firebase is ready (Retry or next trigger).
+    queuedSightingsWaiting = false;
+    document.addEventListener('mondo-firebase', armQueuedSightings, { once: true });
+  });
 }
 function init() {
   const year = $('#yr');

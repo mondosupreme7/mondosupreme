@@ -568,33 +568,40 @@
     if (window.__mondoFirebaseReady) start();
     else document.addEventListener('mondo-firebase', start, { once: true });
   }
+  /* Scores finished before Firebase and auth are ready wait here until
+     mondoWhenAuthed() resolves (no timeout). Each row is written once; the
+     path is puzzles/<path>/<uid>, so a repeat write lands on the same record. */
   var pendingScores = [];
-  var pendingScoresArmed = false;
-  function flushPendingScores() {
-    if (!pendingScoresArmed) return;
-    pendingScoresArmed = false;
-    var rows = pendingScores;
-    pendingScores = [];
-    rows.forEach(function (row) {
-      try {
-        var user = firebase.auth && firebase.auth().currentUser;
-        if (!user) return;
-        firebase.database().ref('puzzles/' + row.path + '/' + user.uid).set(Object.assign({ t: Date.now(), name: 'Guest' }, row.extra)).catch(function () {});
-      } catch (e) {}
+  var pendingScoresWaiting = false;
+  function armPendingScores() {
+    if (pendingScoresWaiting || !pendingScores.length) return;
+    if (typeof window.mondoWhenAuthed !== 'function') return;
+    pendingScoresWaiting = true;
+    window.mondoWhenAuthed().then(function (user) {
+      pendingScoresWaiting = false;
+      var rows = pendingScores;
+      pendingScores = [];
+      rows.forEach(function (row) {
+        if (row.sent) return;
+        row.sent = true;
+        try {
+          firebase.database().ref('puzzles/' + row.path + '/' + user.uid).set(Object.assign({ t: Date.now(), name: 'Guest' }, row.extra)).catch(function () {});
+        } catch (e) {}
+      });
+      if (pendingScores.length) armPendingScores();
+    }, function () {
+      // Loader failed: keep the queue. Flush again once Firebase is ready (Retry or next trigger).
+      pendingScoresWaiting = false;
+      document.addEventListener('mondo-firebase', armPendingScores, { once: true });
     });
   }
   function postScore(path, extra) {
     try {
-      if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
-        pendingScores.push({ path: path, extra: extra });
-        if (!pendingScoresArmed) {
-          pendingScoresArmed = true;
-          whenFirebaseReady(function () {
-            // Anonymous sign-in may land just after the SDK loads.
-            if (firebase.auth && !firebase.auth().currentUser) setTimeout(flushPendingScores, 1500);
-            else flushPendingScores();
-          });
-        }
+      var earlyUser = null;
+      try { earlyUser = window.firebase && firebase.auth && firebase.apps.length ? firebase.auth().currentUser : null; } catch (e) { earlyUser = null; }
+      if (typeof window.mondoWhenAuthed === 'function' && (!window.__mondoFirebaseReady || !earlyUser)) {
+        pendingScores.push({ path: path, extra: extra, sent: false });
+        armPendingScores();
         return;
       }
       if (!window.firebase || !firebase.auth || !firebase.database) return;
