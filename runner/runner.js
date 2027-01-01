@@ -46,6 +46,8 @@
   var FEEL_MS = 120;
   var JUMP_BURST = { n: 3, color: '#b7fff0', speed: 34, life: 0.18, gravity: 48, size: 2 };
   var LAND_BURST = { n: 3, color: '#c4a574', speed: 30, life: 0.18, gravity: 70, size: 2 };
+  var CHAIN_LAND_BURST = { n: 6, color: '#ffd98a', speed: 42, life: 0.22, gravity: 54, size: 2 };
+  var chainPopUntil = 0;
   var COIN_BURST = { n: 3, color: '#ffd15c', speed: 38, life: 0.18, gravity: 16, size: 2 };
   var RIBBON_N = 14;
   var ribbonDist = new Float32Array(RIBBON_N);
@@ -519,6 +521,7 @@
       }
       drawGate(ctx, run.distance, !!run.checkpoint);
       drawBeetle(ctx, GROUND - run.height, run.distance * 0.45, run.vy, now);
+      drawChain(ctx, now);
     } else {
       drawBeetle(ctx, GROUND, distance * 0.45, 0, now);
     }
@@ -586,6 +589,7 @@
     var bits = [];
     bits.push(mode === 'daily' ? 'Daily · ' + prettyStamp(store.day) : 'Endless seed ' + seed);
     bits.push(run.checkpoint ? 'Passed the lantern' : 'Before the lantern');
+    if (run.chainBonus) bits.push('Chain bonus ' + comma(run.chainBonus));
     bits.push('Best ' + comma(store[bestKey()]));
     if (mode === 'daily') bits.push('Try ' + store.tries);
     overMeta.textContent = bits.join(' · ');
@@ -626,6 +630,41 @@
       squashUntil = performance.now() + FEEL_MS;
     }
     feelBurst(PLAYER_X + 10, GROUND - 2, LAND_BURST);
+    if (run && (run.lastChain | 0) >= 3) {
+      blip('win', { pitch: 784, dur: 0.1 });
+      feelBurst(PLAYER_X + 10, GROUND - 2, CHAIN_LAND_BURST);
+    } else if (run && (run.lastBank | 0) > 0) {
+      blip('win', { pitch: 659, dur: 0.08 });
+    }
+  }
+  function feelChainCoin() {
+    var n = run ? (run.chain | 0) : 1;
+    blip('coin', { pitch: 880 + Math.max(0, n - 1) * 60, dur: 0.05 });
+    feelCoin();
+    if (!reduced() && n >= 2) chainPopUntil = performance.now() + 140;
+  }
+  function drawChain(ctx, now) {
+    var n, x, y, scale;
+    if (!run || (run.chain | 0) < 2) return;
+    n = run.chain | 0;
+    x = PLAYER_X + 30;
+    y = GROUND - run.height - 34;
+    if (y < 16) y = 16;
+    if (y > GROUND - 52) y = GROUND - 52;
+    if (x > W - 28) x = W - 28;
+    scale = 1;
+    if (!reduced() && chainPopUntil > now) scale = 1 + 0.18 * ((chainPopUntil - now) / 140);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#1a140e';
+    ctx.fillText('×' + n, 1, 1);
+    ctx.fillStyle = '#fff6d4';
+    ctx.fillText('×' + n, 0, 0);
+    ctx.restore();
   }
   function feelCoin() {
     var feet = run ? run.height : 0;
@@ -637,6 +676,7 @@
     ribbonHead = 0;
     ribbonCount = 0;
     freezeUntil = 0;
+    chainPopUntil = 0;
   }
 
   function frame(now) {
@@ -650,6 +690,7 @@
       var coins = run.coins;
       var jumps = run.jumped || 0;
       var airborne = run.height > 0.0001;
+      var banked = run.chainBonus | 0;
       R.step(run, dt, holding || tapLatch);
       tapLatch = false;
       if ((run.jumped || 0) > jumps) {
@@ -657,9 +698,9 @@
         feelJump();
       }
       if (airborne && run.height <= 0.0001 && !run.dead) feelLand();
-      if (run.coins > coins) {
-        blip('coin', { pitch: 880, dur: 0.05 });
-        feelCoin();
+      if (run.coins > coins) feelChainCoin();
+      if ((run.chainBonus | 0) > banked && !(airborne && run.height <= 0.0001)) {
+        blip('win', { pitch: (run.lastChain | 0) >= 3 ? 784 : 659, dur: 0.08 });
       }
       if (!hadGate && run.checkpoint) onCheckpoint();
       noteScore();
