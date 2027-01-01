@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T01:11:27-05:00",
+  "updatedAt": "2027-01-01T01:45:34-05:00",
   "sleeve": {
     "start": "2026-11-21",
     "equity": 1000,
@@ -20,13 +20,13 @@
     "Daily marks at the 00:00 UTC close."
   ],
   "watchlist": [
-    {"symbol": "BTC", "name": "Bitcoin", "price": 49949.24, "chg30d": -16, "vs200d": -27, "ma200": 68100.29, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "ETH", "name": "Ethereum", "price": 1594.55, "chg30d": -4, "vs200d": -22, "ma200": 2033.14, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "SOL", "name": "Solana", "price": 60.32, "chg30d": -17, "vs200d": -29, "ma200": 84.8, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "XRP", "name": "XRP", "price": 0.7562, "chg30d": -20, "vs200d": -34, "ma200": 1.15, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "ADA", "name": "Cardano", "price": 0.1264, "chg30d": -14, "vs200d": -31, "ma200": 0.1822, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.047, "chg30d": -21, "vs200d": -36, "ma200": 0.0731, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.000003035, "chg30d": -18, "vs200d": -33, "ma200": 0.0000045437, "note": "", "barDate": "2026-12-31"},
-    {"symbol": "CC", "name": "Canton Coin", "price": 0.0974, "chg30d": 30, "vs200d": -9, "ma200": 0.1076, "note": "", "barDate": "2026-12-31"}
+    {"symbol": "BTC", "name": "Bitcoin", "price": 49316.7, "chg30d": -17, "vs200d": -27, "ma200": 68018.37, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "ETH", "name": "Ethereum", "price": 1597.61, "chg30d": -4, "vs200d": -21, "ma200": 2032.51, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "SOL", "name": "Solana", "price": 59.72, "chg30d": -17, "vs200d": -30, "ma200": 84.74, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "XRP", "name": "XRP", "price": 0.739, "chg30d": -22, "vs200d": -35, "ma200": 1.14, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "ADA", "name": "Cardano", "price": 0.1246, "chg30d": -16, "vs200d": -32, "ma200": 0.1819, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "DOGE", "name": "Dogecoin", "price": 0.0461, "chg30d": -21, "vs200d": -37, "ma200": 0.0728, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "SHIB", "name": "Shiba Inu", "price": 0.000002955, "chg30d": -18, "vs200d": -35, "ma200": 0.000004533275, "note": "", "barDate": "2027-01-01"},
+    {"symbol": "CC", "name": "Canton Coin", "price": 0.1076, "chg30d": 43, "vs200d": 0, "ma200": 0.1074, "note": "", "barDate": "2027-01-01"}
   ]
 }
