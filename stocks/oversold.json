@@ -170113,5 +170113,344 @@
       "swingEligible": false,
       "barDate": "2026-12-31"
     }
-  ]
+  ],
+  "stale": true,
+  "staleReason": "EZPW barDate 2026-12-30 is older than expected session 2026-12-31",
+  "staleAt": "2027-01-01T02:10:29Z",
+  "staleFill": {
+    "missed": 4815,
+    "sampleCap": 20,
+    "sipBatch": {
+      "2026-12-31": {
+        "status": "HTTP 403",
+        "symbols": 1,
+        "returned": 0,
+        "error": "quote source failed (HTTP 403)"
+      }
+    },
+    "samples": [
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "AAME",
+        "yahoo1m": {
+          "bars": 58,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "AAMI",
+        "yahoo1m": {
+          "bars": 707,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "AAPG",
+        "yahoo1m": {
+          "bars": 44,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "AARD",
+        "yahoo1m": {
+          "bars": 339,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "AAT",
+        "yahoo1m": {
+          "bars": 673,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "AAUC",
+        "yahoo1m": {
+          "bars": 833,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABCB",
+        "yahoo1m": {
+          "bars": 1020,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABEO",
+        "yahoo1m": {
+          "bars": 1121,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABG",
+        "yahoo1m": {
+          "bars": 392,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABLV",
+        "yahoo1m": {
+          "bars": 227,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABM",
+        "yahoo1m": {
+          "bars": 794,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABOS",
+        "yahoo1m": {
+          "bars": 923,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABTC",
+        "yahoo1m": {
+          "bars": 1333,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABTS",
+        "yahoo1m": {
+          "bars": 476,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABVC",
+        "yahoo1m": {
+          "bars": 181,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ABX",
+        "yahoo1m": {
+          "bars": 1377,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ACAD",
+        "yahoo1m": {
+          "bars": 1408,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ACB",
+        "yahoo1m": {
+          "bars": 920,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ACCL",
+        "yahoo1m": {
+          "bars": 14,
+          "latest": "2026-12-29",
+          "status": "HTTP 200"
+        }
+      },
+      {
+        "alpacaSip": {
+          "bars": 0,
+          "credsMissing": false,
+          "latest": null,
+          "status": "HTTP 403"
+        },
+        "day": "2026-12-31",
+        "symbol": "ACCO",
+        "yahoo1m": {
+          "bars": 1244,
+          "latest": "2026-12-31",
+          "status": "HTTP 200"
+        }
+      }
+    ],
+    "summary": [
+      "AAME 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=58 latest=2026-12-31",
+      "AAMI 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=707 latest=2026-12-31",
+      "AAPG 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=44 latest=2026-12-31",
+      "AARD 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=339 latest=2026-12-31",
+      "AAT 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=673 latest=2026-12-31",
+      "AAUC 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=833 latest=2026-12-31",
+      "ABCB 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=1020 latest=2026-12-31",
+      "ABEO 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=1121 latest=2026-12-31",
+      "ABG 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=392 latest=2026-12-31",
+      "ABLV 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=227 latest=2026-12-31",
+      "ABM 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=794 latest=2026-12-31",
+      "ABOS 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=923 latest=2026-12-31",
+      "ABTC 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=1333 latest=2026-12-31",
+      "ABTS 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=476 latest=2026-12-31",
+      "ABVC 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=181 latest=2026-12-31",
+      "ABX 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=1377 latest=2026-12-31",
+      "ACAD 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=1408 latest=2026-12-31",
+      "ACB 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=920 latest=2026-12-31",
+      "ACCL 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=14 latest=2026-12-29",
+      "ACCO 2026-12-31 alpaca-sip HTTP 403 bars=0 latest=none; yahoo-1m HTTP 200 bars=1244 latest=2026-12-31"
+    ]
+  }
 }
