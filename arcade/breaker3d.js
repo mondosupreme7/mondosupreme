@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/r170/three.module.min.js?v=2';
+import * as THREE from '../vendor/three/r170/three.module.min.js?v=1';
 
 const W = 360;
 const H = 520;

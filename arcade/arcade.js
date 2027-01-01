@@ -1958,7 +1958,7 @@ function hideBreaker3D() {
 function loadBreaker3D() {
   if (!breakerWants3D() || breakerViewState === 'loading' || breakerViewState === 'ready' || breakerViewState === 'failed') return;
   breakerViewState = 'loading';
-  import('./breaker3d.js?v=6').then(mod => {
+  import('./breaker3d.js?v=7').then(mod => {
     if (!mod || typeof mod.createBreaker3D !== 'function' || !mod.webglAvailable()) {
       breakerViewState = 'failed';
       hideBreaker3D();
