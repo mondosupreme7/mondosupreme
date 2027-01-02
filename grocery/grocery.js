@@ -305,8 +305,17 @@
     if (!cloudPlanReady && !readPlanLocal()) return;
     finishMigration();
   }
+  /* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+     Pages that still load Firebase directly run fn immediately. */
+  function whenFirebaseReady(fn) {
+    if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+    var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+    if (window.__mondoFirebaseReady) start();
+    else document.addEventListener('mondo-firebase', start, { once: true });
+  }
+  var bootStamp = null;
   function pullCloud() {
-    bootedT = load().t || 0;
+    bootedT = bootStamp == null ? (load().t || 0) : bootStamp;
     try {
       if (!window.firebase || !firebase.auth || !firebase.database || !firebase.apps || !firebase.apps.length) {
         pullSettled = true;
@@ -658,8 +667,13 @@
     $('gShare').addEventListener('click', shareList);
     var year = $('yr');
     if (year) year.textContent = String(new Date().getFullYear());
-    loadFirebaseRecipes();
-    pullCloud();
+    bootStamp = load().t || 0;
+    if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+      whenFirebaseReady(function () { loadFirebaseRecipes(); pullCloud(); });
+    } else {
+      loadFirebaseRecipes();
+      pullCloud();
+    }
     tryFinishMigration();
     flushAdds();
     var note = $('gStatus') ? $('gStatus').textContent : '';

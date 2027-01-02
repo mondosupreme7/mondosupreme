@@ -574,6 +574,14 @@
     var avatar = window.MONDO_MEMBER && MONDO_MEMBER.isMember() ? MONDO_MEMBER.avatar() : 'guest';
     return AVATARS[avatar] ? avatar : 'guest';
   }
+  /* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+     Pages that still load Firebase directly run fn immediately. */
+  function whenFirebaseReady(fn) {
+    if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+    var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+    if (window.__mondoFirebaseReady) start();
+    else document.addEventListener('mondo-firebase', start, { once: true });
+  }
   function database() {
     if (typeof firebase === 'undefined' || !window.MONDO_BOARD_CONFIG || !window.MONDO_BOARD_CONFIG.apiKey) return null;
     try {
@@ -756,6 +764,14 @@
     paint(false);
     if (state.daily.status !== 'play' && !state.daily.posted) postScore();
     watchBoard();
+    if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+      whenFirebaseReady(function () {
+        watchBoard();
+        setTimeout(function () {
+          if (state.daily.status !== 'play' && !state.daily.posted) postScore();
+        }, 1500);
+      });
+    }
     $('modeDaily').addEventListener('click', function () { setMode('daily'); });
     $('modeFree').addEventListener('click', function () { setMode('free'); });
     $('modeTheme').addEventListener('click', function () { setMode('theme'); });
@@ -780,6 +796,8 @@
       if ($('wordInfoDialog').open) return;
       var tag = event.target && event.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      // Buttons and links (for example the sign-in Retry button) keep their own Enter/Space activation.
+      if (event.target && event.target.closest && event.target.closest('button, a[href], summary, [role="button"]')) return;
       var key = event.key;
       if (key === 'Enter') { event.preventDefault(); onKey('enter'); }
       else if (key === 'Backspace') { event.preventDefault(); onKey('del'); }

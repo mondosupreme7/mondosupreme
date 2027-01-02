@@ -809,7 +809,19 @@
     if (window.DeviceMotionEvent) { granted(); return; }
     status('This browser has no motion sensor.');
   }
+  /* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+     Pages that still load Firebase directly run fn immediately. */
+  function whenFirebaseReady(fn) {
+    if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+    var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+    if (window.__mondoFirebaseReady) start();
+    else document.addEventListener('mondo-firebase', start, { once: true });
+  }
   function connect() {
+    if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+      whenFirebaseReady(connect);
+      return;
+    }
     if (!bootFirebase()) { showBanner(); return; }
     firebase.auth().onAuthStateChanged(function (next) {
       if (!next) {
@@ -864,7 +876,14 @@
     var clear = $('clearLog');
     if (clear) clear.addEventListener('click', clearLog);
     $('ownerBtn').addEventListener('click', function () {
-      if (!bootFirebase()) { status('Shared sign-in is not available yet.'); return; }
+      if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+        window.mondoLoadFirebase().then(function () { $('ownerBtn').click(); }, function () { status('Shared sign-in is not available yet.'); });
+        return;
+      }
+      if (!bootFirebase()) {
+        status('Shared sign-in is not available yet.');
+        return;
+      }
       var current = firebase.auth().currentUser;
       if (isAdminNow()) {
         firebase.auth().signOut();
