@@ -35,11 +35,11 @@
 <link rel="stylesheet" href="/recipes/styles.css?v=20">
 <link rel="stylesheet" href="/retro.css?v=9">
 <link rel="stylesheet" href="/retro-theme.css?v=2">
-<link rel="stylesheet" href="/shell.css?v=39">
-<link rel="stylesheet" href="stocks.css?v=35">
-<link rel="stylesheet" href="/readable.css?v=42">
+<link rel="stylesheet" href="/shell.css?v=41">
+<link rel="stylesheet" href="stocks.css?v=36">
+<link rel="stylesheet" href="/readable.css?v=44">
 <link rel="stylesheet" href="/iphone.css?v=2">
-<link rel="stylesheet" href="paper/paper.css?v=26">
+<link rel="stylesheet" href="paper/paper.css?v=27">
 <link rel="stylesheet" href="swot.css?v=4">
 </head>
 <body>
@@ -57,7 +57,7 @@
   <div id="deskTape" class="desk-tape" hidden></div>
   <p id="swingGateChip" class="as-of" hidden></p>
   <p class="paper-only">Paper / simulated. Not real money. Informational only, not financial advice.</p>
-  <p id="paperBookNote" class="paper-book-note" hidden>No trades yet, regime gate waiting</p>
+  <p id="paperBookNote" class="paper-book-note" aria-live="polite" aria-busy="true">Loading the paper book…</p>
   <p class="paper-regime" id="paperRegime" hidden>No new trades: SPY is under its 200-day.</p>
  </section>
  <p id="fresh" class="as-of" aria-busy="true">Loading the screener…</p>
@@ -226,8 +226,8 @@
 <script src="/board/vendor/firebase/firebase-app-check-compat.js?v=1"></script>
 <script src="/appcheck.js?v=2"></script>
 <script src="swot.js?v=4"></script>
-<script src="stocks.js?v=38"></script>
-<script src="paper/paper.js?v=27"></script>
+<script src="stocks.js?v=39"></script>
+<script src="paper/paper.js?v=29"></script>
 <script src="shadow.js?v=2"></script>
 <div id="toast" popover="manual" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/retro-theme.js?v=1"></script>

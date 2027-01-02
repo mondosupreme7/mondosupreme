@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-31",
   "timezone": "America/New_York",
-  "generatedAt": "2026-12-31T16:35:42-05:00",
+  "generatedAt": "2027-01-01T16:35:54-05:00",
   "disclaimer": "Paper only. Simulated money. Informational only, not financial advice.",
   "books": {
     "swing": {
@@ -148,7 +148,7 @@
       "dayPnlUsd": null,
       "tradesClosed": [],
       "openPositions": 0,
-      "asOf": "2026-12-31T01:11:27-05:00",
+      "asOf": "2027-01-01T01:45:34-05:00",
       "note": "The crypto sleeve records no trade or equity history, so day P&L is null."
     }
   },

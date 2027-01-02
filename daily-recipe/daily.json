@@ -1,7 +1,7 @@
 {
  "about": "Daily YouTube recipe pool for MondoTV '98. The updater reads each channel's public RSS feed at youtube.com/feeds/videos.xml. When that feed does not answer, it reads the public channel page and the video description instead, and a failed run keeps the previous file. The page picks today's show from the viewer's calendar date, so the featured video changes every day between updates. Descriptions are parsed for an ingredients list and numbered steps when the chef included them. Not a replacement for the chef's own written recipe.",
  "source": "YouTube channel RSS (feeds/videos.xml)",
- "fetchedAt": "2026-12-31T19:49:09Z",
+ "fetchedAt": "2027-01-01T19:50:40Z",
  "channels": [
   "Food Wishes",
   "Brian Lagerstrom",
@@ -27,6 +27,20 @@
     "Watch the full method in the video."
    ],
    "blurb": "Entertain with confidence with seven crowd-pleasing appetizers and side dishes: from easy-to-peel steamed eggs and make-ahead baked dips to crispy stovetop gratins and steamed-bun sliders. Join Julia Collin Davison, Elle Simone Scott, Bridget Lancaster, Ashley Moore, and Christie Morrison as they share foolproof tips for curry deviled eggs, roasted artichoke dip, garlic-butter pepperoni French bread pizza, creamy stovetop potatoes and leeks, crispy sweet potato fritters, and diner-style sliders, plus get a quick guide to building an effortless charcuterie board. Curry Deviled Eggs Recipe:  Roa"
+  },
+  {
+   "videoId": "XGut8P8Qb1I",
+   "title": "Perfect Beignets Recipe",
+   "channel": "Preppy Kitchen",
+   "handle": "preppykitchen",
+   "published": "2026-12-31",
+   "thumbnail": "https://i.ytimg.com/vi/XGut8P8Qb1I/hqdefault.jpg",
+   "youtube": "https://www.youtube.com/watch?v=XGut8P8Qb1I",
+   "ingredients": [],
+   "steps": [
+    "Watch the full method in the video."
+   ],
+   "blurb": "Beignets are soft, pillowy, vanilla-scented French donuts fried until golden brown, then dusted with powdered sugar. My recipe shows you how to make the best New Orleans-style beignets that are impossible to resist! These beignets are so soft and light inside with a beatiful golden shell dusted with sugar; nothing like those dry and dusty donuts you'll find at some bakeries! RECIPE:  ORDER MY NEW BOOK! Amazon:  Amazon CA:  Barnes & Noble:  BAM:  Bookshop:  Hudson Booksellers:  Target:  Walmart:"
   },
   {
    "videoId": "nVJtzGkAyM4",
@@ -1827,20 +1841,6 @@
     "Watch the full method in the video."
    ],
    "blurb": "Get a jump on holiday shopping with our top-tested kitchen gear picks on sale for Amazon Black Friday Week and Cyber Monday! Our reviews team sifted through thousands of deals to highlight the highest-rated winners from our hands-on testing—along with a few underperforming items you should skip. We discovered deep discounts on kitchen essentials that earned top marks in our test kitchen, including the versatile Breville Smart Oven Air Fryer Pro, the razor-sharp Shun Classic 8-Inch Western Cook’s Knife, the budget-friendly Ninja Professional Plus Blender, the KitchenAid 3.5-Cup Food Chopper, an"
-  },
-  {
-   "videoId": "uGu7KpoGZzI",
-   "title": "Miso Brown Butter Belongs in Mashed Sweet Potato | Warm & Koji Thanksgiving",
-   "channel": "J. Kenji López-Alt",
-   "handle": "JKenjiLopezAlt",
-   "published": "2026-11-22",
-   "thumbnail": "https://i.ytimg.com/vi/uGu7KpoGZzI/hqdefault.jpg",
-   "youtube": "https://www.youtube.com/watch?v=uGu7KpoGZzI",
-   "ingredients": [],
-   "steps": [
-    "Watch the full method in the video."
-   ],
-   "blurb": "It's a Warm and Koji Thanksgiving over on my Patreon! Get all the written recipes for the season when you sign up for free:  Mashed Sweet Potatoes with Miso Brown Butter Recipe:  To unlock more bonus content—including early access, discounts, and more—consider joining the best community of food nerds on the internet by becoming a Super Frienji on my Patreon:  Joining my Patreon, purchasing my books and products, and subscribing to my social media channels is the best way to support my work. You can get any of my books (The Food Lab, The Wok, and Every Night is Pizza Night) wherever books are s"
   }
  ]
 }

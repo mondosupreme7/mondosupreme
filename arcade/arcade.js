@@ -87,7 +87,7 @@ function feel(kind, x, y, color) {
   if (!kit) return;
   if (kind === 'hurt') {
     kit.shake(6, 180);
-    kit.hitstop(120);
+    kit.hitstop(60);
     kit.vibrate([16, 28, 16]);
     return;
   }

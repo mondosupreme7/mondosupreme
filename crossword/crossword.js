@@ -105,7 +105,11 @@ function paintGrid() {
         input.setAttribute('aria-label', 'Row ' + (r + 1) + ' column ' + (c + 1));
         input.dataset.i = String(r * 5 + c);
         input.value = letters[r * 5 + c] || '';
-        input.addEventListener('focus', () => { active = r * 5 + c; markWord(); });
+        input.addEventListener('focus', () => { active = r * 5 + c; markWord(); input.select(); });
+        // WebKit places the caret after the tap finishes, undoing the focus selection.
+        input.addEventListener('click', () => setTimeout(() => {
+          if (document.activeElement === input) input.select();
+        }, 0));
         input.addEventListener('pointerdown', () => { if (document.activeElement === input) toggleDir(); });
         input.addEventListener('beforeinput', e => openForLetter(e, input));
         input.addEventListener('input', () => onType(input));
@@ -271,7 +275,8 @@ function openForLetter(e, input) {
   if (gridDone || e.isComposing) return;
   if (e.inputType !== 'insertText' && e.inputType !== 'insertReplacementText') return;
   if (!e.data || !/^[a-zA-Z]$/.test(e.data)) return;
-  if (input.value) input.value = '';
+  // Select rather than clear: clearing the value here drops the insertion in WebKit.
+  if (input.value) input.select();
 }
 function onType(input) {
   if (gridDone) return;
@@ -307,6 +312,10 @@ function onKey(e, input) {
     writeState();
     noteFill();
     e.preventDefault();
+  } else if (e.key === 'Backspace' && input.value && !gridDone) {
+    e.preventDefault();
+    input.value = '';
+    onType(input);
   } else if (e.key === 'ArrowRight') { dir = 'across'; focusIndex(moveCell(i, 0, 1)); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { dir = 'across'; focusIndex(moveCell(i, 0, -1)); e.preventDefault(); }
   else if (e.key === 'ArrowDown') { dir = 'down'; focusIndex(moveCell(i, 1, 0)); e.preventDefault(); }
