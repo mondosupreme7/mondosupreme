@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:45:26Z",
+ "updated": "2027-01-02T07:16:10Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -53,25 +53,25 @@
    "name": "Port St. John Library",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=18",
    "ok": true,
-   "count": 15
+   "count": 17
   },
   {
    "name": "Brevard Parks and Recreation",
    "url": "https://sites.brevardfl.gov/CSF/api/Events/geteventsbycalendar?calendarId=1",
    "ok": true,
-   "count": 24
+   "count": 26
   },
   {
    "name": "Visit Space Coast",
    "url": "https://www.visitspacecoast.com/wp-json/tribe/events/v1/events",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "name": "Canaveral Port Authority",
    "url": "https://www.portcanaveral.com/docs/default-source/cruise/2026-master-cruise-schedule.pdf",
    "ok": true,
-   "count": 32
+   "count": 35
   },
   {
    "name": "Launch Library 2",
@@ -81,62 +81,6 @@
   }
  ],
  "events": [
-  {
-   "id": "edec19fd1f2cc15e",
-   "title": "Norwegian Getaway in port",
-   "start": "2026-12-31T22:00:00Z",
-   "end": "2027-01-01T21:00:00Z",
-   "town": "Port Canaveral",
-   "venue": "Cruise Terminal CT5",
-   "category": "Cruise",
-   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
-   "source": "Canaveral Port Authority",
-   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
-   "kind": "cruise"
-  },
-  {
-   "id": "03e749d9e48c3cda",
-   "title": "Gentle Yoga with Diane",
-   "start": "2026-12-31T22:30:00Z",
-   "end": "2026-12-31T23:30:00Z",
-   "town": "Port St. John",
-   "venue": "Port St. John Community Center",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "Relax, rejuvenate, and enjoy yoga that meets you where you are! Appropriate for beginners, all body types with alternatives offered to accommodate physical conditions. All that is needed is a yoga mat and water bottle. Recommend not eating two hours prior, small fruit snack okay. Price is $7 per class. Visit www.psjyoga.com for further information.",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "49c196698b9d98f6",
-   "title": "Youth Volleyball at Walter Butler Community Center",
-   "start": "2026-12-31T22:30:00Z",
-   "end": "2027-01-01T01:00:00Z",
-   "town": "Port St. John",
-   "venue": "Walter Butler Community Center",
-   "category": "Family",
-   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "description": "The gym is open to the youth for volleyball practice with Coach Fred. Free",
-   "source": "Brevard Parks and Recreation",
-   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
-   "kind": "event"
-  },
-  {
-   "id": "e76328defb1c19af",
-   "title": "Melbourne BandWorks presents New Year\u2019s Eve Gala with Rock & Roll Revue",
-   "start": "2027-01-01T00:30:00Z",
-   "end": "2027-01-01T05:30:00Z",
-   "town": "Melbourne",
-   "venue": "HILTON MELBOURNE",
-   "category": "Arts",
-   "url": "https://www.visitspacecoast.com/event/melbourne-bandworks-presents-new-years-eve-gala-with-rock-roll-revue/",
-   "description": "7:30 \u2013 8:30. Happy Hour. Three-hour open bar 8:30 \u2013 9:30. Elegantly-served dinner with a live floor show featuring the Swingtimers Trio 9:30 \u2013 12:30. Dancing to Art Martin\u2019s Rock & Roll Revue with vocalists Tony Schillizi and the Swingtimers Trio Countdown to the New Year with the ball drop at Times Square, and cap it off with a champagne toast. Black tie suggested.",
-   "source": "Visit Space Coast",
-   "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
   {
    "id": "de824cf54771610b",
    "title": "Disney Treasure in port",
@@ -1227,6 +1171,146 @@
    "description": "New Smyrna Beach vibraphonist & pianist JAMES HALL takes the stage with vocalist DIGNA OJITO, JOHN OLEARCHICK on piano, DOUG MATHEWS on bass and GREG PARNELL on drums. Hall has shared the stage with a range of prominent West Coast musicians, including Matt Finders, Andrew Speight, Anton Schwartz, Roger Glenn, Michael Marcus & Erik Jekabson. He is an active presence in the Central Florida jazz scen",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events/",
+   "kind": "event"
+  },
+  {
+   "id": "2f2ca3364224af41",
+   "title": "Disney Wish in port",
+   "start": "2027-01-11T11:00:00Z",
+   "end": "2027-01-11T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT8",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "76aae9e747909eed",
+   "title": "Utopia of the Seas in port",
+   "start": "2027-01-11T11:30:00Z",
+   "end": "2027-01-11T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT1",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "fe35a63c791529af",
+   "title": "Carnival Freedom in port",
+   "start": "2027-01-11T12:00:00Z",
+   "end": "2027-01-11T20:30:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT6",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "c45916038802267b",
+   "title": "Read Your Way to K: Little Laptime",
+   "start": "2027-01-11T14:30:00Z",
+   "end": "2027-01-11T15:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Short stories and nursery rhymes for babies ages 1 and under. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "85eb090d4e86d050",
+   "title": "Seniors At Lunch",
+   "start": "2027-01-11T15:00:00Z",
+   "end": "2027-01-11T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Food & Markets",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Seniors At Lunch provides hot meals and activities for Seniors 60 years and older. Participants will enjoy food, friendship, and activities.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "5715bcaaae3235f8",
+   "title": "Pickleball at Walter Butler Community Center",
+   "start": "2027-01-11T15:00:00Z",
+   "end": "2027-01-11T18:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "We offer up to four indoor Pickleball courts that are open to the public. Daily Cost: $2.00 20 Visit Pass: $23.40",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "ccff30ea9b5035ef",
+   "title": "Community Cares Aftercare",
+   "start": "2027-01-11T19:30:00Z",
+   "end": "2027-01-11T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "The county van picks up children from Challenger 7 Elementary School and Atlantis Elementary School, the children have fun playing games inside the center and on the outside basketball court and playground.",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "d9872faad13e48ec",
+   "title": "Family Movie Night",
+   "start": "2027-01-11T21:00:00Z",
+   "end": "2027-01-11T23:00:00Z",
+   "town": "Port St. John",
+   "venue": "Port St. John Public Library",
+   "category": "Arts",
+   "url": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "description": "Free popcorn and family-friendly fun with G or PG-rated movies. Adult supervision required.",
+   "source": "Port St. John Library",
+   "sourceUrl": "https://www.brevardfl.gov/LibraryServices/LibraryEventCalendar",
+   "kind": "event"
+  },
+  {
+   "id": "9c7e7b311a03d6c2",
+   "title": "Norwegian Getaway in port",
+   "start": "2027-01-11T22:00:00Z",
+   "end": "2027-01-12T21:00:00Z",
+   "town": "Port Canaveral",
+   "venue": "Cruise Terminal CT5",
+   "category": "Cruise",
+   "url": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "description": "Arrival and departure from the Canaveral Port Authority master cruise schedule.",
+   "source": "Canaveral Port Authority",
+   "sourceUrl": "https://www.portcanaveral.com/cruise/cruise-ship-schedule",
+   "kind": "cruise"
+  },
+  {
+   "id": "df54b609d9d2bd50",
+   "title": "Evening Open Gym at Walter Butler Community Center",
+   "start": "2027-01-11T23:00:00Z",
+   "end": "2027-01-12T01:00:00Z",
+   "town": "Port St. John",
+   "venue": "Walter Butler Community Center",
+   "category": "Family",
+   "url": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
+   "description": "Open Gym is available to the public at no cost. Free",
+   "source": "Brevard Parks and Recreation",
+   "sourceUrl": "https://www.brevardfl.gov/ParksAndRecreation/ParksCalendar",
    "kind": "event"
   },
   {
