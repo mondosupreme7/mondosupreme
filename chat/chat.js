@@ -93,6 +93,7 @@ let clearListen = null;
 let heart = null;
 let queue = [];
 let pumping = false;
+let waitingForChatAuth = false;
 let rateTries = 0;
 let paint = 0;
 let people = 0;
@@ -260,6 +261,7 @@ async function pump() {
 }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 async function share(item) {
+  if (item.sent) return 'ok';
   const uid = signedInUid();
   if (!uid) return 'error';
   myUid = uid;
@@ -283,6 +285,7 @@ async function share(item) {
   scheduleRender(true);
   try {
     await firebase.database().ref().update(updates);
+    item.sent = true;
     return 'ok';
   } catch (err) {
     messages.delete(id);
@@ -611,6 +614,24 @@ function send(name, text) {
   if (firebaseStillPending()) {
     queue.push({ name, text });
     setStatus('Sending when live chat connects…');
+    return;
+  }
+  if (window.__mondoFirebaseReady && window.__mondoChatOwnsAuth && typeof window.mondoWhenAuthed === 'function') {
+    queue.push({ name, text });
+    setStatus('Sending when live chat connects…');
+    if (!waitingForChatAuth) {
+      waitingForChatAuth = true;
+      window.mondoWhenAuthed().then(function () {
+        waitingForChatAuth = false;
+        const uid = signedInUid();
+        if (!uid) return;
+        if (!live) { myUid = uid; live = true; }
+        pump();
+      }, function () {
+        waitingForChatAuth = false;
+        flushChatQueueLocal();
+      });
+    }
     return;
   }
   postLocal(name, text);
