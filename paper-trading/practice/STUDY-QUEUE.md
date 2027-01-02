@@ -68,7 +68,7 @@ None.
 
 ## Closed log
 
-Dates are the ET date of the decision or its record. Codes were assigned retrospectively to older records; the original frozen verdict is unchanged. Where the original record gives no numeric metric, the value is **see record**. Scout-only rejections link to the PR that recorded them in `research/idea-queue.md`.
+Dates are the Eastern Time date of the decision or its record. Codes were assigned retrospectively to older records; the original frozen verdict is unchanged. Where the original record gives no numeric metric, the value is **see record**. Scout-only rejections link to the PR that recorded them in `research/idea-queue.md`.
 
 Where no separate proposer is recorded, Tester is listed as the runner. Infrastructure, sizing, and the Q4 2026 decay check (#544, a historical replay; not retired) are not closed ideas and are omitted. Literature screens cite published evidence.
 

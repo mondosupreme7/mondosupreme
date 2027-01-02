@@ -80,7 +80,7 @@ All must pass for V1:
 
 - Stop during dev, before freezing, if any development gate fails.
 - Stop if the pre-registered test fails any pass-bar item. Record a failure; do not retune or rerun on the test window.
-- **Stop date:** <YYYY-MM-DD ET>. If unfinished by then, record the outcome and stop.
+- **Stop date:** <YYYY-MM-DD, Eastern Time>. If unfinished by then, record the outcome and stop.
 - If approved for a simulated forward test, kill it when: <e.g. after 30 closed paper trades or 2 full quarters, net expectancy ≤ 0 or net return trails the control>, or paper drawdown exceeds <20%> from peak.
 - An interim forward look may only stop a strategy for harm, never approve it.
 
