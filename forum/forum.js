@@ -1,57 +1,4 @@
-(function (root) {
-  const KEY = 'mondosupreme.forum.v1';
-  const SEEN = 'mondosupreme.forum.seen';
-  const CATS = {
-    general: 'General',
-    recipes: 'Recipes & Food',
-    cruises: 'Cruises & Travel',
-    news: 'Site News / Blog',
-    gaming: 'Gaming'
-  };
-  const MOODS = { smile: ':)', cool: 'B)', chef: 'chef', ship: 'ship', game: 'game', heart: '<3' };
-  const NAME_RE = /^[A-Za-z0-9_][A-Za-z0-9_ ]{0,23}$/;
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-  function safeHttps(raw) {
-    if (typeof raw !== 'string' || raw.length > 2000) return '';
-    let url;
-    try { url = new URL(raw); } catch (e) { return ''; }
-    if (url.protocol !== 'https:' || url.username || url.password || !url.hostname) return '';
-    return url.href;
-  }
-  function inline(text) {
-    let html = '';
-    let i = 0;
-    while (i < text.length) {
-      if (text[i] === '`') {
-        const end = text.indexOf('`', i + 1);
-        if (end > i && text.slice(i, end).indexOf('\n') < 0) {
-          html += '<code>' + esc(text.slice(i + 1, end)) + '</code>';
-          i = end + 1;
-          continue;
-        }
-      }
-      if (text.startsWith('**', i)) {
-        const end = text.indexOf('**', i + 2);
-        if (end > i + 2) {
-          html += '<strong>' + inline(text.slice(i + 2, end)) + '</strong>';
-          i = end + 2;
-          continue;
-        }
-      }
-      if (text[i] === '*' && text[i + 1] !== '*') {
-        const end = text.indexOf('*', i + 1);
-        if (end > i + 1 && text.slice(i, end).indexOf('\n') < 0) {
-          html += '<em>' + inline(text.slice(i + 1, end)) + '</em>';
-          i = end + 1;
-          continue;
-        }
-      }
-      if (text[i] === '[') {
-        const m = text.slice(i).match(/^\[([^\]\n]{1,80})\]\((https:\/\/[^)\s]{1,500})\)/);
-        if (m) {
+[... earlier output omitted: 66 lines, 2564 characters dropped from the start ...]
           const href = safeHttps(m[2]);
           html += href
             ? '<a href="' + esc(href) + '" rel="noopener noreferrer nofollow ugc">' + esc(m[1]) + '</a>'
@@ -1047,7 +994,7 @@
     });
     window.addEventListener('hashchange', () => render());
     render();
-    connect();
+    whenFirebaseReady(connect);
   }
   document.addEventListener('DOMContentLoaded', boot);
 })(typeof window !== 'undefined' ? window : this);
