@@ -1,4 +1,996 @@
-[... earlier output omitted: 993 lines, 43911 characters dropped from the start ...]
+(function () {
+  'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
+
+  var KEY = 'mondosupreme.stocks.v1';
+  var TICKER = /^[A-Z]{1,5}(?:-[A-Z])?$/;
+  var rows = [];
+  var fetchedAt = '';
+  var snapshotStale = false;
+  var snapshotStaleReason = '';
+  var universeCount = 0;
+  var pricedCount = 0;
+  var watch = {};
+  var selected = '';
+  var uid = '';
+  var member = false;
+  var pendingPrice = Object.create(null);
+  var removedPins = Object.create(null);
+  var PAGE = 25;
+  var LIST_CAP = 5;
+  var WATCH_CAP = 100;
+  var watchShown = PAGE;
+  var researchShown = PAGE;
+  var thinShown = PAGE;
+  var thinRows = [];
+  var thinUniverse = 0;
+  var thinTracked = false;
+  var trackHistory = { picks: [] };
+  var market = null;
+  var PROMOTED_DOLLAR = 20000000;
+  var MIN_CUSHION = 5;
+  var MAX_PULLBACK = -15;
+  var SHOCK_PCT = -9;
+  var SHOCK_LOOKBACK = 8;
+  var MIN_SWING = 36;
+  var MIN_CLOSED = 20;
+  var ACCOUNT_KEY = 'mondosupreme.stocks.account';
+  var pendingSwot = '';
+
+  document.getElementById('yr').textContent = String(new Date().getFullYear());
+
+  function el(tag, text, className) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function readWatch() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeWatch() {
+    var clean = {};
+    Object.keys(watch).sort().forEach(function (symbol) {
+      var pin = watch[symbol];
+      if (!TICKER.test(symbol) || !pin) return;
+      clean[symbol] = {
+        note: String(pin.note || '').replace(/[\r\n]/g, ' ').slice(0, 140),
+        target: typeof pin.target === 'number' && pin.target > 0 ? pin.target : null,
+        updatedAt: pin.updatedAt || Date.now(),
+        addedAt: typeof pin.addedAt === 'string' ? pin.addedAt : '',
+        addedPrice: loggedPrice(pin.addedPrice)
+      };
+    });
+    watch = clean;
+    try { localStorage.setItem(KEY, JSON.stringify(clean)); } catch (e) { /* private mode */ }
+  }
+
+  function money(value) {
+    if (typeof value !== 'number' || !isFinite(value)) return '—';
+    return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function loggedPrice(value) {
+    return typeof value === 'number' && isFinite(value) && value > 0 && value < 1000000
+      ? Math.round(value * 100) / 100
+      : null;
+  }
+
+  function priceNow(symbol) {
+    var row = bySymbol(symbol);
+    return loggedPrice(row && row.price);
+  }
+
+  function addedDateLabel(iso) {
+    var time = Date.parse(iso || '');
+    if (!Number.isFinite(time)) return '—';
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    }).format(new Date(time));
+  }
+
+  function deltaText(value, suffix) {
+    var abs = suffix ? Math.abs(value).toFixed(1) + suffix : money(Math.abs(value));
+    if (value > 0) return '+' + abs;
+    if (value < 0) return '−' + abs;
+    return abs;
+  }
+
+  function signed(value) {
+    if (typeof value !== 'number' || !isFinite(value)) return '—';
+    var text = (value > 0 ? '+' : '') + value.toFixed(1) + '%';
+    return text;
+  }
+
+  function localTime(iso) {
+    var time = Date.parse(iso);
+    if (!Number.isFinite(time)) return 'an unknown time';
+    return new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function isAdminNow() {
+  return !!(window.MONDO_MEMBER && window.MONDO_MEMBER.isOwner && window.MONDO_MEMBER.isOwner());
+}
+
+  function bootFirebase() {
+    if (!window.firebase || !window.MONDO_BOARD_CONFIG) return false;
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(window.MONDO_BOARD_CONFIG);
+    } catch (e) { return false; }
+    return !!(firebase.apps && firebase.apps.length && firebase.database);
+  }
+
+  function bySymbol(symbol) {
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].symbol === symbol) return rows[i];
+    }
+    return null;
+  }
+
+  function shockFromSeries(row) {
+    if (!row) return false;
+    if (row.shock) return true;
+    if ((row.flags || []).indexOf('Falling knife') !== -1) return true;
+    if (typeof row.dayChange === 'number' && row.dayChange <= SHOCK_PCT) return true;
+    var closes = row.series && row.series.c;
+    if (!closes || closes.length < 2) return false;
+    var start = Math.max(1, closes.length - SHOCK_LOOKBACK);
+    for (var i = start; i < closes.length; i++) {
+      if (!(closes[i - 1] > 0)) continue;
+      if ((closes[i] / closes[i - 1] - 1) * 100 <= SHOCK_PCT) return true;
+    }
+    return false;
+  }
+  function displayActionable(row) {
+    if (!row || row.swingEligible !== true) return false;
+    if (typeof row.swingScore !== 'number' || row.swingScore < MIN_SWING) return false;
+    if (row.above200 !== true || row.sma200Rising === false) return false;
+    if (typeof row.vsSma200 !== 'number' || row.vsSma200 < MIN_CUSHION) return false;
+    if (typeof row.drop21 === 'number' && row.drop21 <= MAX_PULLBACK) return false;
+    if (typeof row.avgDollarVolume !== 'number' || row.avgDollarVolume < PROMOTED_DOLLAR) return false;
+    if (earningsSoon(row) || shockFromSeries(row) || row.planStyle === 'none') return false;
+    if (typeof row.rewardRisk !== 'number' || row.rewardRisk < 2) return false;
+    var signals = confirmingSignals(row);
+    return signals.indexOf('Volume reversal') !== -1 && signals.length >= 2;
+  }
+  function bySwingScore(a, b) {
+    var score = (b.swingScore || 0) - (a.swingScore || 0);
+    if (score) return score;
+    return a.symbol.localeCompare(b.symbol);
+  }
+  function actionableRows() {
+    return rows.filter(displayActionable).sort(bySwingScore);
+  }
+  function visibleRows() {
+    var list = actionableRows().slice(0, LIST_CAP);
+    if (document.getElementById('sort').value === 'ticker') {
+      list.sort(function (a, b) { return a.symbol.localeCompare(b.symbol); });
+    }
+    return list;
+  }
+
+  function sma200Known(row) {
+    return typeof row.vsSma200 === 'number';
+  }
+  function visibleFlags(row) {
+    var flags = row.flags || [];
+    if (sma200Known(row)) return flags;
+    return flags.filter(function (flag) {
+      return flag !== 'Below the 200-day' && flag !== 'Downtrend';
+    });
+  }
+  function visibleChipText(row, text) {
+    if (!text || sma200Known(row)) return text;
+    return String(text)
+      .replace(/\s*·\s*(above|below) 200-day/g, '')
+      .replace(/(above|below) 200-day\s*·\s*/g, '')
+      .replace(/\s*·\s*Below the 200-day/g, '')
+      .replace(/Below the 200-day\s*·\s*/g, '')
+      .replace(/\s*·\s*Downtrend/g, '')
+      .replace(/Downtrend\s*·\s*/g, '')
+      .replace(/^(above|below) 200-day$/, '')
+      .replace(/^Below the 200-day$/, '')
+      .replace(/^Downtrend$/, '');
+  }
+  function visibleWhy(row) {
+    var text = row.why || why(row);
+    if (!text || sma200Known(row)) return text;
+    return String(text)
+      .replace(/ and [0-9.]+% (under|above) the 200-day average/g, '')
+      .replace(/Price is [0-9.]+% (under|above) the 200-day average\.\s*/g, '')
+      .replace(/ Still above the 200-day average\./g, '')
+      .replace(/ Under the 200-day average\./g, '')
+      .replace(/Caution: Below the 200-day; /g, 'Caution: ')
+      .replace(/ Caution: Below the 200-day\./g, '')
+      .replace(/Caution: Downtrend; /g, 'Caution: ')
+      .replace(/; Downtrend\./g, '.')
+      .replace(/ Caution: Downtrend\./g, '');
+  }
+  function badges(row) {
+    var box = el('span', null, 'badge-row');
+    visibleFlags(row).slice(0, 2).forEach(function (flag) {
+      box.appendChild(el('span', flag, 'qbadge is-caution'));
+    });
+    return box.childNodes.length ? box : null;
+  }
+
+  function numCell(value, digits, suffix, color) {
+    var text = value == null || !isFinite(value) ? '—' : value.toFixed(digits) + (suffix || '');
+    var node = el('td', text);
+    if (color && typeof value === 'number' && value < 0) { node.className = 'num-down'; node.textContent = '▼ ' + text; }
+    else if (color && typeof value === 'number' && value > 0) { node.className = 'num-up'; node.textContent = '▲ ' + text; }
+    return node;
+  }
+
+  function rowScore(row) {
+    var value = typeof row.swingScore === 'number' ? row.swingScore : row.score;
+    return value == null || !isFinite(value) ? '—' : String(value);
+  }
+  function dayText(value) {
+    if (typeof value !== 'number' || !isFinite(value)) return '—';
+    var magnitude = Math.abs(value).toFixed(1).replace(/\.0$/, '') + '%';
+    if (value > 0) return '+' + magnitude;
+    if (value < 0) return '−' + magnitude;
+    return magnitude;
+  }
+  function changeCell(value) {
+    var node = el('td', dayText(value), 'num');
+    if (typeof value === 'number' && value < 0) node.classList.add('num-down');
+    else if (typeof value === 'number' && value > 0) node.classList.add('num-up');
+    return node;
+  }
+  function renderTable() {
+    var body = document.getElementById('rows');
+    var list = visibleRows();
+    var shown = list;
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (row) {
+      var tr = document.createElement('tr');
+      tr.className = row.symbol === selected ? 'is-open' : '';
+      tr.tabIndex = 0;
+      var cell = document.createElement('td');
+      cell.className = 'quote-ticker';
+      var saved = !!watch[row.symbol];
+      var pinBtn = el('button', saved ? 'Saved' : 'Watch', 'watch-btn' + (saved ? ' is-on' : ''));
+      pinBtn.type = 'button';
+      pinBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      pinBtn.setAttribute('aria-label', saved ? row.symbol + ' saved' : 'Watch ' + row.symbol);
+      pinBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (watch[row.symbol]) {
+          removePin(row.symbol);
+          watchToast('Removed from watchlist');
+        } else if (savePin(row.symbol, '', null)) {
+          watchToast('Added to watchlist');
+          renderTable();
+        } else {
+          watchToast(document.getElementById('addStatus').textContent || 'Could not add that ticker.');
+        }
+      });
+      var line = document.createElement('div');
+      line.className = 'ticker-cell';
+      line.appendChild(pinBtn);
+      line.appendChild(el('span', row.symbol, 'tick'));
+      cell.appendChild(line);
+      tr.appendChild(cell);
+      tr.appendChild(el('td', row.price == null ? '—' : money(row.price), 'num'));
+      tr.appendChild(el('td', typeof row.rsi === 'number' ? row.rsi.toFixed(1) : '—', 'num'));
+      tr.appendChild(changeCell(row.bbDistancePct));
+      tr.appendChild(changeCell(row.vsSma200));
+      tr.appendChild(changeCell(row.drop5));
+      tr.appendChild(changeCell(row.drop21));
+      tr.appendChild(el('td', typeof row.range52 === 'number' ? row.range52.toFixed(1) + '%' : '—', 'num'));
+      tr.appendChild(el('td', rowScore(row), 'num'));
+      if (window.MONDO_SWOT) {
+        var swotSlot = document.createElement('div');
+        swotSlot.className = 'swot-slot';
+        cell.appendChild(swotSlot);
+        window.MONDO_SWOT.mount(swotSlot, row.symbol, { stateKey: 'setup:' + row.symbol });
+      }
+      tr.addEventListener('click', function (event) {
+        if (event.target.closest('.watch-btn') || event.target.closest('.swot-block')) return;
+        openDetail(row.symbol);
+      });
+      tr.addEventListener('keydown', function (event) {
+        if (event.target.closest('.watch-btn') || event.target.closest('.swot-block')) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openDetail(row.symbol);
+        }
+      });
+      frag.appendChild(tr);
+    });
+    body.replaceChildren(frag);
+    var empty = document.getElementById('empty');
+    if (!rows.length) {
+      empty.hidden = false;
+      empty.textContent = 'No stocks in this snapshot.';
+    } else if (!list.length) {
+      empty.hidden = false;
+      empty.textContent = 'No name passes the swing rules on this pass. The research list below is not a set of swing candidates.';
+    } else {
+      empty.hidden = true;
+    }
+    document.getElementById('count').textContent = list.length
+      ? 'Swing screen: ' + list.length + '.'
+      : '';
+    var tools = document.querySelector('.quote-tools');
+    if (tools) tools.hidden = list.length === 0;
+    paintTradeAlerts();
+    renderResearch();
+    paintDesk();
+  }
+
+  function fillWhy(row) {
+    var box = document.getElementById('detailWhy');
+    box.replaceChildren();
+    if (row.chips) {
+      var chips = el('div', null, 'why-chips');
+      [['Value', row.chips.value], ['Setup', visibleChipText(row, row.chips.setup)], ['Risk', visibleChipText(row, row.chips.risk)]].forEach(function (pair) {
+        if (!pair[1]) return;
+        var chip = el('span', null, 'why-chip');
+        chip.appendChild(el('b', pair[0]));
+        chip.appendChild(document.createTextNode(pair[1]));
+        chips.appendChild(chip);
+      });
+      if (chips.childNodes.length) box.appendChild(chips);
+    }
+    var marks = badges(row);
+    if (marks) box.appendChild(marks);
+    var notes = ruleNotes(row);
+    if (notes.length) {
+      var flags = el('div', null, 'why-flags');
+      notes.forEach(function (note) {
+        if (!note.href) {
+          flags.appendChild(el('span', note.text, 'qbadge is-caution'));
+          return;
+        }
+        var link = document.createElement('a');
+        link.className = 'qbadge is-caution rule-chip';
+        link.href = note.href;
+        link.textContent = note.text;
+        flags.appendChild(link);
+      });
+      box.appendChild(flags);
+    }
+    box.appendChild(el('p', visibleWhy(row), 'why-note'));
+  }
+
+  function ruleNotes(row) {
+    var notes = [];
+    var flags = visibleFlags(row);
+    if (typeof row.vsSma200 === 'number' && (row.above200 === false || flags.indexOf('Below the 200-day') !== -1)) {
+      notes.push({ href: '#rule-1', text: 'Below the 200-day · Rule 1' });
+    }
+    if (row.shock || flags.indexOf('Falling knife') !== -1) {
+      notes.push({ href: '#rule-1', text: 'Shock bar · not a pullback' });
+    }
+    if (flags.indexOf('Earnings within 7 days') !== -1) {
+      notes.push({ href: '#rule-3', text: 'Earnings within 7 days · Rule 3' });
+    }
+    if (typeof row.rewardRisk === 'number' && row.rewardRisk < 2) {
+      notes.push({ href: '#rule-5', text: 'Reward:risk under 2:1 · Rule 5' });
+    }
+    flags.forEach(function (flag) {
+      if (flag === 'Below the 200-day' || flag === 'Earnings within 7 days' || flag === 'Falling knife') return;
+      notes.push({ href: '', text: flag });
+    });
+    return notes;
+  }
+
+  var SWING_CONTEXT = { 'Near 52w low': 1, 'Pullback from high': 1, 'Uptrend pullback': 1 };
+  function confirmingSignals(row) {
+    return (row.swingSignals || []).filter(function (label) { return !SWING_CONTEXT[label]; });
+  }
+  function fundamentalsKnown(row) {
+    var value = row.chips && row.chips.value;
+    if (!value) return false;
+    return value.indexOf('missing') === -1 && value.indexOf('Fundamentals sheet') === -1;
+  }
+  function earningsSoon(row) {
+    return (row.flags || []).indexOf('Earnings within 7 days') !== -1;
+  }
+  function closeDefinedZone(row) {
+    if (!row || row.planStyle === 'limit' || row.planStyle === 'confirm') return false;
+    return typeof row.price === 'number' && typeof row.entryHigh === 'number' && Math.abs(row.entryHigh - row.price) < 0.02;
+  }
+  function planState(row) {
+    if (!row) return '';
+    if (row.planStyle === 'none' || row.shock) return 'No plan after a shock bar';
+    if (closeDefinedZone(row)) return 'Wait for a planned entry';
+    var price = row.price;
+    var low = row.entryLow;
+    var high = row.entryHigh;
+    var stop = row.stop;
+    var target = row.target;
+    if (typeof price !== 'number' || typeof low !== 'number' || typeof high !== 'number') return '';
+    if (row.planStyle === 'confirm') {
+      if (typeof stop === 'number' && price < stop) return 'Stop hit';
+      if (typeof target === 'number' && price >= target) return 'Target hit';
+      if (price + 0.0001 < high) return 'Wait for confirmation';
+      return 'Confirmation price traded';
+    }
+    if (typeof stop === 'number' && price < stop) return 'Stop hit';
+    if (typeof target === 'number' && price >= target) return 'Target hit';
+    if (price > high) return 'Above the entry zone';
+    if (price + 0.0001 < low) return 'Below the entry zone';
+    return 'Inside the entry zone';
+  }
+  function tradeFlag(row) {
+    var state = planState(row);
+    if (state === 'Inside the entry zone') return { kind: 'buy', label: 'Entry zone' };
+    if (state === 'Confirmation price traded') return { kind: 'buy', label: 'Confirmation' };
+    if (state === 'Stop hit') return { kind: 'stop', label: 'Stop hit' };
+    if (state === 'Target hit') return { kind: 'target', label: 'Target hit' };
+    return null;
+  }
+  function flaggedNames() {
+    var top = {};
+    actionableRows().slice(0, LIST_CAP).forEach(function (row) { top[row.symbol] = true; });
+    var names = [];
+    rows.forEach(function (row) {
+      if (!top[row.symbol] && !watch[row.symbol]) return;
+      var flag = tradeFlag(row);
+      if (!flag) return;
+      names.push({ symbol: row.symbol, flag: flag, top: !!top[row.symbol] });
+    });
+    Object.keys(watch).forEach(function (symbol) {
+      if (names.some(function (item) { return item.symbol === symbol; })) return;
+      var row = bySymbol(symbol);
+      if (!row) return;
+      var flag = tradeFlag(row);
+      if (flag) names.push({ symbol: symbol, flag: flag, top: false });
+    });
+    return names;
+  }
+  function paintTradeAlerts() {
+    var box = document.getElementById('tradeAlerts');
+    if (!box) return;
+    var names = flaggedNames();
+    if (!names.length) {
+      box.hidden = true;
+      box.textContent = '';
+      return;
+    }
+    var groups = {};
+    names.forEach(function (item) {
+      var key = item.flag.label;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(item.symbol);
+    });
+    var bits = Object.keys(groups).map(function (key) { return key + ': ' + groups[key].join(', '); });
+    box.hidden = false;
+    box.textContent = bits.join(' · ');
+  }
+  function verdict(row) {
+    if (row.pinnedOnly) return 'This ticker is on your watchlist and was not in the latest scan.';
+    var lead;
+    if (displayActionable(row)) lead = 'On the swing screen. Not financial advice.';
+    else if (row.shock || shockFromSeries(row)) lead = 'Shock bar, not a pullback.';
+    else lead = 'Research list only. Not a swing setup.';
+    var bits = [];
+    if (row.above200 === true && typeof row.vsSma200 === 'number') bits.push(Math.abs(row.vsSma200).toFixed(1).replace(/\.0$/, '') + '% above the 200-day');
+    else if (row.above200 === false && typeof row.vsSma200 === 'number') bits.push(Math.abs(row.vsSma200).toFixed(1).replace(/\.0$/, '') + '% under the 200-day');
+    var signals = confirmingSignals(row);
+    if (signals.length) bits.push(signals.slice(0, 3).join(', '));
+    if (earningsSoon(row)) bits.push('earnings inside 7 days');
+    var sentence = lead;
+    if (bits.length) sentence += ' ' + bits.join('; ') + '.';
+    if (typeof row.rewardRisk === 'number') {
+      var ratio = row.rewardRisk.toFixed(1).replace(/\.0$/, '');
+      sentence += ' Reward to risk is ' + ratio + ':1' + (row.rewardRisk < 2 ? ', under 2:1' : '') + '.';
+    }
+    return sentence;
+  }
+  function factRow(state, label, detail) {
+    var li = el('li', null, 'fact-row');
+    var mark = state === true ? 'Pass' : state === false ? 'Fail' : '—';
+    var klass = state === true ? 'is-pass' : state === false ? 'is-fail' : 'is-na';
+    li.appendChild(el('span', mark, 'fact-mark ' + klass));
+    var text = el('span', null, 'fact-text');
+    text.appendChild(el('b', label));
+    if (detail) text.appendChild(document.createTextNode(' ' + detail));
+    li.appendChild(text);
+    return li;
+  }
+  function factBlock(title, rows) {
+    var block = el('section', null, 'stat-block');
+    block.appendChild(el('h3', title));
+    var list = el('ul', null, 'fact-list');
+    rows.forEach(function (row) { if (row) list.appendChild(row); });
+    block.appendChild(list);
+    return block;
+  }
+  function paintPlan(row) {
+    var box = document.getElementById('detailPlan');
+    box.replaceChildren();
+    var state = planState(row);
+    var low = row.entryLow;
+    var high = row.entryHigh;
+    var stop = row.stop;
+    var target = row.target;
+    var price = row.price;
+    if (row.swingEligible !== true) {
+      box.replaceChildren();
+      var sizeBox = document.getElementById('sizeHelper');
+      var sizeOut = document.getElementById('sizeOut');
+      if (sizeBox) sizeBox.hidden = true;
+      if (sizeOut) sizeOut.textContent = '';
+      return;
+    }
+    if (!state || state === 'No plan after a shock bar' || typeof stop !== 'number' || typeof target !== 'number' || typeof low !== 'number' || typeof high !== 'number') {
+      box.appendChild(el('p', row.planNote || 'No entry, stop, and target for this ticker.', 'plan-missing'));
+      paintSize(row);
+      return;
+    }
+    var banner = el('p', state, 'plan-state');
+    if (state === 'Inside the entry zone' || state === 'Confirmation price traded') banner.classList.add('is-in');
+    else if (state === 'Stop hit') banner.classList.add('is-stop');
+    else if (state === 'Target hit') banner.classList.add('is-target');
+    else banner.classList.add('is-wait');
+    box.appendChild(banner);
+    var spanMin = Math.min(stop, price, low);
+    var spanMax = Math.max(target, price, high);
+    var pad = (spanMax - spanMin) * 0.06 || 1;
+    spanMin -= pad;
+    spanMax += pad;
+    function at(value) {
+      return Math.max(0, Math.min(100, ((value - spanMin) / (spanMax - spanMin)) * 100));
+    }
+    var ladder = el('div', null, 'ladder');
+    ladder.setAttribute('role', 'img');
+    ladder.setAttribute('aria-label', 'Last ' + money(price) + ', ' + state.toLowerCase() + '. Entry ' + money(low) + ' to ' + money(high) + '. Stop ' + money(stop) + '. Target ' + money(target) + '.');
+    var track = el('div', null, 'ladder-track');
+    var zone = el('span', null, 'ladder-zone');
+    var zoneLeft = at(Math.min(low, high));
+    var zoneRight = at(Math.max(low, high));
+    zone.style.left = zoneLeft + '%';
+    zone.style.width = Math.max(1.5, zoneRight - zoneLeft) + '%';
+    var stopMark = el('span', null, 'ladder-stop');
+    stopMark.style.left = at(stop) + '%';
+    var targetMark = el('span', null, 'ladder-target');
+    targetMark.style.left = at(target) + '%';
+    var now = el('span', null, 'ladder-now');
+    now.style.left = at(price) + '%';
+    track.append(zone, stopMark, targetMark, now);
+    var labels = el('div', null, 'ladder-labels');
+    labels.appendChild(el('span', 'Stop ' + money(stop), 'is-stop'));
+    labels.appendChild(el('span', 'Now ' + money(price)));
+    labels.appendChild(el('span', 'Target ' + money(target), 'is-target'));
+    ladder.append(track, labels);
+    box.appendChild(ladder);
+    var grid = el('div', null, 'plan-grid');
+    var buy = el('div', null, 'plan-tile plan-buy');
+    var entryLabel = row.planStyle === 'confirm' ? 'Confirmation' : (closeDefinedZone(row) ? 'Signal close' : 'Entry zone');
+    buy.appendChild(el('span', entryLabel, 'plan-k'));
+    buy.appendChild(el('strong', money(low) + (low === high ? '' : '–' + money(high)), 'plan-v'));
+    var stopTile = el('div', null, 'plan-tile plan-stop');
+    stopTile.appendChild(el('span', 'Stop', 'plan-k'));
+    stopTile.appendChild(el('strong', money(stop), 'plan-v'));
+    stopTile.appendChild(el('span', 'Sell if it breaks', 'plan-hint'));
+    var goal = el('div', null, 'plan-tile plan-target');
+    goal.appendChild(el('span', 'Target', 'plan-k'));
+    var goalText = money(target);
+    if (row.targetLabel) goalText += ' · ' + row.targetLabel;
+    if (typeof row.target2 === 'number' && row.target2 > target) goalText += ' · next ' + money(row.target2);
+    goal.appendChild(el('strong', goalText, 'plan-v'));
+    var reward = el('div', null, 'plan-tile plan-rr' + (typeof row.rewardRisk === 'number' && row.rewardRisk < 2 ? ' is-fail' : ''));
+    reward.appendChild(el('span', 'Reward:risk', 'plan-k'));
+    reward.appendChild(el('strong', typeof row.rewardRisk === 'number' ? row.rewardRisk.toFixed(1).replace(/\.0$/, '') + ':1' : '—', 'plan-v'));
+    grid.append(buy, stopTile, goal, reward);
+    box.appendChild(grid);
+    paintSize(row);
+  }
+  function readAccount() {
+    var raw = '';
+    try { raw = localStorage.getItem(ACCOUNT_KEY) || ''; } catch (e) { raw = ''; }
+    var value = Number(String(raw).replace(/[$,\s]/g, ''));
+    return value > 0 && value < 1e12 ? value : null;
+  }
+  function paintSize(row) {
+    var box = document.getElementById('sizeHelper');
+    var out = document.getElementById('sizeOut');
+    if (!box || !out) return;
+    var entry = row && typeof row.entryHigh === 'number' ? row.entryHigh : null;
+    var stop = row && typeof row.stop === 'number' ? row.stop : null;
+    var planned = row && row.swingEligible === true && row.planStyle !== 'none' && !row.shock && !closeDefinedZone(row) && entry != null && stop != null && entry > stop;
+    box.hidden = !planned;
+    if (!planned) {
+      out.textContent = '';
+      return;
+    }
+    var account = readAccount();
+    var distance = entry - stop;
+    if (!(account > 0)) {
+      out.textContent = 'Enter paper equity to sketch the share count.';
+      return;
+    }
+    var sizer = window.PAPER_LEDGER && window.PAPER_LEDGER.sizePaperOrder;
+    if (!sizer) {
+      out.textContent = 'The paper sizing sketch is not available.';
+      return;
+    }
+    var low = sizer({ equity: account, cash: account, entry: entry, stop: stop, strength: 0 });
+    var high = sizer({ equity: account, cash: account, entry: entry, stop: stop, strength: 1 });
+    if (!low.shares && !high.shares) {
+      out.textContent = (low.reason || 'No shares.') + ' Cash only. No margin.';
+      return;
+    }
+    if (low.shares === high.shares && low.riskTargetPct === high.riskTargetPct) {
+      out.textContent = low.shares + ' shares at ' + low.riskTargetPct + '% of equity ('
+        + money(low.riskUsd) + ' at risk, ' + low.bookPct + '% of the book). '
+        + 'Sized by the stop distance and capped by available cash. Cash only. A sketch, not a recommendation.';
+      return;
+    }
+    out.textContent = low.shares + ' shares at the ' + low.riskTargetPct + '% minimum ('
+      + money(low.riskUsd) + ' at risk, ' + low.bookPct + '% of the book). '
+      + high.shares + ' shares at the ' + high.riskTargetPct + '% maximum for the strongest setup ('
+      + money(high.riskUsd) + ' at risk, ' + high.bookPct + '% of the book). '
+      + 'Sized by the stop distance and capped by cash.';
+  }
+  function paintFacts(row) {
+    var box = document.getElementById('detailFacts');
+    box.replaceChildren();
+    if (row.pinnedOnly) return;
+    var signals = confirmingSignals(row);
+    var known = fundamentalsKnown(row);
+    var rules = el('div', null, 'rule-strip');
+    [
+      ['Rule 1', typeof row.vsSma200 === 'number' ? row.above200 === true : null, 'Trend'],
+      ['Rule 2', signals.length >= 2, 'Setup'],
+      ['Rule 3', earningsSoon(row) ? false : (known ? true : null), 'Earnings'],
+      ['Rule 5', typeof row.rewardRisk === 'number' ? row.rewardRisk >= 2 : null, '2:1']
+    ].forEach(function (item) {
+      var pill = el('span', item[0] + ' ' + (item[1] === true ? 'Pass' : item[1] === false ? 'Fail' : '—'), 'rule-pill ' + (item[1] === true ? 'is-pass' : item[1] === false ? 'is-fail' : 'is-na'));
+      pill.title = item[2];
+      rules.appendChild(pill);
+    });
+    box.appendChild(rules);
+    var trend = [
+      typeof row.vsSma200 === 'number' ? factRow(row.above200 === true, '200-day', row.above200 === true ? 'Above ' + pctSigned(row.vsSma200) : 'Below ' + pctSigned(row.vsSma200)) : null,
+      typeof row.vsSma50 === 'number' ? factRow(row.above200 === true && row.vsSma50 < 0, '50-day', (row.vsSma50 < 0 ? 'Pullback ' : 'Above ') + pctSigned(row.vsSma50)) : null,
+      typeof row.drop5 === 'number' ? factRow(null, '5-day', pctSigned(row.drop5)) : null,
+      typeof row.drop21 === 'number' ? factRow(null, '1-month', pctSigned(row.drop21)) : null
+    ];
+    var momentum = [
+      typeof row.rsi === 'number' ? factRow(row.rsi <= 40, 'RSI-14', row.rsi.toFixed(1)) : null,
+      factRow(!!(row.uptick || row.hammer || signals.indexOf('RSI turning up') !== -1), 'Turn', row.uptick ? 'Last close turned up' : (row.hammer ? 'Hammer' : 'Last close did not turn up')),
+      factRow(signals.length >= 2, 'Signals', signals.length ? signals.join(', ') : 'No confirming signal')
+    ];
+    var volumePass = signals.indexOf('Volume reversal') !== -1;
+    var volume = [
+      typeof row.volumeRatio === 'number' ? factRow(volumePass, 'Volume', row.volumeRatio.toFixed(1).replace(/\.0$/, '') + '× the prior 20 sessions') : factRow(null, 'Volume', 'Not in this snapshot')
+    ];
+    var earnState = earningsSoon(row) ? false : (known ? true : null);
+    var earnDetail = earningsSoon(row) ? 'Inside 7 days' : (known ? 'Not inside 7 days' : 'Date not in this pass');
+    var fundRows = [factRow(earnState, 'Earnings', earnDetail)];
+    if (row.chips && row.chips.value) fundRows.push(factRow(null, 'Sheet', row.chips.value));
+    visibleFlags(row).forEach(function (flag) {
+      if (flag === 'Earnings within 7 days' || flag === 'Below the 200-day') return;
+      fundRows.push(factRow(false, 'Flag', flag));
+    });
+    box.appendChild(factBlock('Trend', trend));
+    box.appendChild(factBlock('Momentum', momentum));
+    box.appendChild(factBlock('Volume', volume));
+    box.appendChild(factBlock('Fundamentals', fundRows));
+  }
+  function pctSigned(value) {
+    var magnitude = Math.abs(value).toFixed(1).replace(/\.0$/, '') + '%';
+    if (value > 0) return '+' + magnitude;
+    if (value < 0) return '−' + magnitude;
+    return magnitude;
+  }
+  function why(row) {
+    if (row.pinnedOnly) return 'This ticker is on your watchlist and was not in the latest scan.';
+    var parts = ['RSI(14) at ' + row.rsi.toFixed(1)];
+    if (row.bbDistancePct < 0) parts.push('trading ' + Math.abs(row.bbDistancePct).toFixed(1) + '% below the lower Bollinger Band');
+    else parts.push('trading ' + row.bbDistancePct.toFixed(1) + '% above the lower Bollinger Band');
+    if (row.uptick) parts.push('curling up' + (row.volumeRatio ? ' on ' + row.volumeRatio.toFixed(1) + 'x volume' : ''));
+    else if (row.hammer) parts.push('printing a hammer off support' + (row.volumeRatio ? ' on ' + row.volumeRatio.toFixed(1) + 'x volume' : ''));
+    else parts.push('last close did not turn up');
+    var sentence = parts[0] + ', ' + parts[1] + ', ' + parts.slice(2).join(', ') + '.';
+    if (row.above200) sentence += ' Still above the 200-day average.';
+    else if (row.sma200) sentence += ' Under the 200-day average.';
+    if (displayActionable(row)) sentence += ' Informational only, not financial advice.';
+    else sentence += ' Research list only, not a swing setup.';
+    return sentence;
+  }
+
+  function chartCssHeight() {
+    var canvas = document.getElementById('chart');
+    if (!canvas) return 256;
+    var inline = canvas.style.height;
+    canvas.style.height = '';
+    var style = window.getComputedStyle(canvas);
+    var fromCss = parseFloat(style.height);
+    if (style.boxSizing === 'border-box') {
+      fromCss -= (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+    }
+    canvas.style.height = inline;
+    if (fromCss >= 152 && fromCss <= 320) return Math.round(fromCss);
+    return 256;
+  }
+  function chartBox(canvas) {
+    var details = canvas.parentElement;
+    var width = details && details.clientWidth ? details.clientWidth : 0;
+    if (width < 80) {
+      var card = canvas.closest('.quote-card');
+      if (card && card.clientWidth) {
+        var cardStyle = window.getComputedStyle(card);
+        width = card.clientWidth - (parseFloat(cardStyle.paddingLeft) || 0) - (parseFloat(cardStyle.paddingRight) || 0);
+      }
+    }
+    var style = window.getComputedStyle(canvas);
+    var borderX = (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+    var borderY = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+    return {
+      width: Math.max(260, Math.round((width || 320) - borderX)),
+      borderY: borderY,
+      borderBox: style.boxSizing === 'border-box'
+    };
+  }
+  function drawChart(row) {
+    var canvas = document.getElementById('chart');
+    var series = row.series;
+    if (!series || !series.c || !series.c.length) {
+      canvas.hidden = true;
+      canvas.style.height = '';
+      chartWidth = 0;
+      return;
+    }
+    canvas.hidden = false;
+    var box = chartBox(canvas);
+    var width = box.width;
+    chartWidth = width;
+    var height = chartCssHeight();
+    var cssHeight = box.borderBox ? height + box.borderY : height;
+    canvas.style.height = cssHeight + 'px';
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = '#020802';
+    ctx.fillRect(0, 0, width, height);
+    var compact = height <= 210;
+    var padL = compact ? 58 : 28;
+    var padR = 8;
+    var padTop = compact ? 16 : 28;
+    var padBot = compact ? 12 : 28;
+    var gap = compact ? 16 : 16;
+    var priceH = Math.round((height - padTop - padBot - gap) * (compact ? 0.7 : 0.68));
+    var rsiTop = padTop + priceH + gap;
+    var rsiH = height - rsiTop - padBot;
+    var closes = series.c;
+    var lows = series.l.filter(function (n) { return typeof n === 'number'; }).concat(closes);
+    var highs = series.u.filter(function (n) { return typeof n === 'number'; }).concat(closes);
+    var min = Math.min.apply(null, lows);
+    var max = Math.max.apply(null, highs);
+    if (!(max > min)) { max = min + 1; }
+    function xAt(index) {
+      return padL + (index / Math.max(1, closes.length - 1)) * (width - padL - padR);
+    }
+    function yPrice(value) {
+      return padTop + (1 - (value - min) / (max - min)) * priceH;
+    }
+    function line(values, color, mapY) {
+      ctx.beginPath();
+      var started = false;
+      values.forEach(function (value, index) {
+        if (typeof value !== 'number') { started = false; return; }
+        var x = xAt(index);
+        var y = mapY(value);
+        if (!started) { ctx.moveTo(x, y); started = true; }
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#0a3';
+    ctx.strokeRect(padL, padTop, width - padL - padR, priceH);
+    ctx.strokeRect(padL, rsiTop, width - padL - padR, rsiH);
+    line(series.u, '#c90', yPrice);
+    line(series.m, '#888', yPrice);
+    line(series.l, '#c90', yPrice);
+    line(closes, '#39ff14', yPrice);
+    ctx.fillStyle = '#9f9';
+    ctx.font = '11px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace';
+    ctx.fillText(money(max), 4, padTop + 10);
+    ctx.fillText(money(min), 4, padTop + priceH);
+    function yRsi(value) {
+      return rsiTop + (1 - value / 100) * rsiH;
+    }
+    ctx.setLineDash([3, 3]);
+    [30, 70].forEach(function (level) {
+      ctx.beginPath();
+      ctx.moveTo(padL, yRsi(level));
+      ctx.lineTo(width - padR, yRsi(level));
+      ctx.strokeStyle = level === 30 ? '#ff4444' : '#39ff14';
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      if (compact) {
+        ctx.textAlign = 'right';
+        ctx.fillText(String(level), width - padR, yRsi(level) - 2);
+        ctx.textAlign = 'left';
+      } else ctx.fillText(String(level), 4, yRsi(level) + 4);
+    });
+    ctx.setLineDash([]);
+    line(series.r, '#7fdfff', yRsi);
+    ctx.fillStyle = '#ffcc33';
+    if (compact) {
+      ctx.textAlign = 'right';
+      ctx.fillText('RSI(14)', width - padR, Math.max(12, rsiTop - 4));
+      ctx.textAlign = 'left';
+    } else ctx.fillText('RSI(14)', padL, rsiTop - 2);
+    ctx.fillText('Price + Bollinger 20, 2σ', compact ? 4 : padL, compact ? 12 : 14);
+  }
+
+  function openDetail(symbol, scroll) {
+    var row = bySymbol(symbol) || {
+      symbol: symbol,
+      name: 'Pinned ticker',
+      pinnedOnly: true,
+      yahoo: 'https://finance.yahoo.com/quote/' + encodeURIComponent(symbol),
+      tradingview: 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol)
+    };
+    selected = symbol;
+    var card = document.getElementById('detail');
+    card.hidden = false;
+    document.getElementById('detailTitle').textContent = symbol;
+    document.getElementById('detailSub').textContent = row.name && row.name !== symbol ? row.name : '';
+    var priceLine = document.getElementById('detailPrice');
+    priceLine.replaceChildren();
+    priceLine.appendChild(el('span', row.price == null ? '—' : money(row.price), 'quote-last'));
+    if (typeof row.dayChange === 'number') {
+      var change = el('span', dayText(row.dayChange), 'quote-day');
+      if (row.dayChange > 0) change.classList.add('num-up');
+      else if (row.dayChange < 0) change.classList.add('num-down');
+      priceLine.appendChild(change);
+    }
+    document.getElementById('detailVerdict').textContent = verdict(row);
+    var swotSlot = document.getElementById('detailSwot');
+    if (swotSlot && window.MONDO_SWOT) {
+      if (pendingSwot === symbol) window.MONDO_SWOT.preferOpen('quote:' + symbol);
+      window.MONDO_SWOT.mount(swotSlot, symbol, {
+        id: 'swot-' + symbol,
+        stateKey: 'quote:' + symbol,
+        onReady: function (node) {
+          if (pendingSwot !== symbol) return;
+          pendingSwot = '';
+          node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+    paintPlan(row);
+    paintFacts(row);
+    document.getElementById('detailMore').open = false;
+    fillWhy(row);
+    var extra = document.getElementById('detailWhy');
+    var moreBits = [];
+    if (row.sma20) moreBits.push('SMA20 ' + money(row.sma20));
+    if (row.sma50) moreBits.push('SMA50 ' + money(row.sma50));
+    if (row.sma200) moreBits.push('SMA200 ' + money(row.sma200));
+    if (row.bbDistancePct != null) moreBits.push('Lower BB ' + (row.bbDistancePct > 0 ? '+' : '') + row.bbDistancePct.toFixed(1) + '%');
+    if (row.range52 != null) moreBits.push('52-wk ' + row.range52.toFixed(0) + '%');
+    if (row.swingScore != null) moreBits.push('Swing score ' + row.swingScore);
+    if (row.score != null) moreBits.push('Oversold score ' + row.score);
+    if (moreBits.length) {
+      var metrics = el('p', moreBits.join(' · '), 'more-metrics');
+      var note = extra.querySelector('.why-note');
+      if (note) extra.insertBefore(metrics, note);
+      else extra.appendChild(metrics);
+    }
+    var links = document.getElementById('detailLinks');
+    links.replaceChildren();
+    var yahoo = document.createElement('a');
+    yahoo.href = row.yahoo || ('https://finance.yahoo.com/quote/' + encodeURIComponent(symbol));
+    yahoo.target = '_blank';
+    yahoo.rel = 'noopener noreferrer';
+    yahoo.textContent = 'Yahoo Finance';
+    var tv = document.createElement('a');
+    tv.href = row.tradingview || ('https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol));
+    tv.target = '_blank';
+    tv.rel = 'noopener noreferrer';
+    tv.textContent = 'TradingView';
+    links.append(yahoo, tv);
+    var pin = watch[symbol] || {};
+    document.getElementById('pinNote').value = pin.note || '';
+    document.getElementById('pinTarget').value = pin.target ? String(pin.target) : '';
+    document.getElementById('pinStatus').textContent = watch[symbol] ? 'Pinned on your watchlist.' : '';
+    drawChart(row);
+    renderTable();
+    if (scroll !== false) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderWatch() {
+    var list = document.getElementById('watchList');
+    var symbols = Object.keys(watch).sort();
+    var page = symbols.length > PAGE ? symbols.slice(0, watchShown) : symbols;
+    var more = document.getElementById('watchMore');
+    var frag = document.createDocumentFragment();
+    page.forEach(function (symbol) {
+      var pin = watch[symbol];
+      var item = document.createElement('li');
+      var button = el('button', symbol, 'btn watch-symbol');
+      button.type = 'button';
+      button.addEventListener('click', function () { openDetail(symbol); });
+      item.appendChild(button);
+      var meta = el('span', null, 'watch-meta');
+      var when = el('span', null, 'watch-when');
+      var addedWhen = pin.addedAt ? addedDateLabel(pin.addedAt) : '—';
+      var inScan = !!bySymbol(symbol);
+      var addedMissing = !!(pin.addedAt && pin.addedPrice == null);
+      var addedPx = !pin.addedAt ? '—' : (pin.addedPrice == null ? '' : money(pin.addedPrice));
+      when.textContent = addedWhen;
+      if (pin.note) when.textContent += ' · ' + pin.note;
+      if (pin.target) when.textContent += ' · target ' + money(pin.target);
+      if (addedMissing && inScan) when.textContent += ' · price unavailable';
+      var at = addedPx ? el('span', addedPx, 'watch-at') : null;
+      var now = el('span', null, 'watch-now');
+      var current = priceNow(symbol);
+      now.appendChild(document.createTextNode(current == null ? '—' : money(current) + ' '));
+      var change = el('span', '—');
+      if (typeof pin.addedPrice === 'number' && current != null) {
+        var dollars = current - pin.addedPrice;
+        var pct = pin.addedPrice ? (dollars / pin.addedPrice) * 100 : 0;
+        change.textContent = deltaText(dollars) + ' ' + deltaText(pct, '%');
+        change.className = dollars > 0 ? 'watch-up' : (dollars < 0 ? 'watch-down' : '');
+      }
+      now.appendChild(change);
+      var row = bySymbol(symbol);
+      var flag = row ? tradeFlag(row) : null;
+      if (flag) now.appendChild(el('span', flag.label, 'trade-flag watch-flag is-' + flag.kind));
+      meta.append(when);
+      if (at) meta.append(at);
+      if (!inScan) meta.append(el('span', 'not in today\'s scan', 'watch-scan'));
+      meta.append(now);
+      item.appendChild(meta);
+      var remove = el('button', 'Remove', 'btn ghost watch-remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove ' + symbol);
+      item.appendChild(remove);
+      remove.addEventListener('click', function () {
+        removePin(symbol);
+        var addStatus = document.getElementById('addStatus');
+        if (addStatus) {
+          var text = addStatus.textContent || '';
+          var mentions = text.indexOf(symbol) !== -1;
+          var listed = /on the watchlist/i.test(text);
+          if (mentions || (!Object.keys(watch).length && listed)) addStatus.textContent = 'Removed ' + symbol + '.';
+        }
+        if (selected === symbol) {
+          var status = document.getElementById('pinStatus');
+          if (status) status.textContent = 'Removed from the watchlist.';
+        }
+      });
+      frag.appendChild(item);
+    });
+    if (!symbols.length) frag.appendChild(el('li', 'No pins yet.', 'watch-empty'));
+    list.replaceChildren(frag);
+    var count = document.getElementById('watchCount');
     if (count) {
       count.hidden = symbols.length === 0 || page.length >= symbols.length;
       count.textContent = symbols.length ? 'Showing ' + page.length + ' of ' + symbols.length : '';

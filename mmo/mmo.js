@@ -1,4 +1,1206 @@
-[... earlier output omitted: 1203 lines, 46282 characters dropped from the start ...]
+/* Craft. Pixel combat realm. Sprites and tiles are drawn in this file. Sound stays off. Saved in mondosupreme.mmo.v1. */
+(function () {
+  'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
+  var KEY = 'mondosupreme.mmo.v1';
+  var TILE = 32;
+  var BOSS_MAX = 900;
+  var NAME_RE = /^[A-Za-z][A-Za-z0-9 ]{0,15}$/;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ITEMS = {
+    poker: { name: 'Dented Candle Poker', slot: 'weapon', rarity: 'uncommon', dmg: 3, gs: 4 },
+    cloak: { name: 'Goldhaven Cloak', slot: 'chest', rarity: 'uncommon', hp: 12, gs: 5 },
+    shiv: { name: 'Bandit Shiv', slot: 'weapon', rarity: 'rare', dmg: 7, gs: 12 },
+    cleaver: { name: 'Crossroads Cleaver', slot: 'weapon', rarity: 'rare', dmg: 10, gs: 18 },
+    thunder: { name: 'Thunderfury, Blessed Blade of the Supreme', slot: 'weapon', rarity: 'epic', dmg: 22, gs: 80 }
+  };
+  var Q = {
+    candle: { giver: 'marshal', title: 'You No Take Candle', text: 'Kobold Candle Snatchers are hauling off every candle in Goldhaven Shire. Marshal wants four of them stopped.', obj: 'Kobold Candle Snatchers', need: 4, xp: 80, gold: 8, item: 'poker', unlock: 'wolves' },
+    wolves: { giver: 'marshal', title: 'Prowlers on the Road', text: 'Forest Wolves have been pacing the Goldhaven road. Cull three of them.', obj: 'Forest Wolves', need: 3, xp: 90, gold: 8, item: 'cloak', unlock: 'defias' },
+    defias: { giver: 'marshal', title: 'Bandits at the Bend', text: 'Defias Bandits are working the east road. Defeat three and bring the shire some quiet.', obj: 'Defias Bandits', need: 3, xp: 120, gold: 12, item: 'shiv' },
+    hunt: { giver: 'warchief', title: 'Crossroads Cull', text: 'The Barren Crossroads is overrun. Slay 4 Sunscale Raptors and 3 Bristleback Boars.', obj: 'Crossroads game', need: 7, xp: 200, gold: 20, item: 'cleaver' },
+    fire: { giver: 'warchief', title: 'By Fire Be Purged', text: 'Ragnorak the Firelord stirs in the Molten Core Lair. End him.', obj: 'Ragnorak the Firelord', need: 1, xp: 400, gold: 50, item: 'thunder' }
+  };
+  var QORDER = ['candle', 'wolves', 'defias', 'hunt', 'fire'];
+  var CLASSES = {
+    warrior: {
+      res: 'rage', label: 'Warrior',
+      abilities: [
+        { id: 'charge', name: 'Charge', cost: 0, cd: 4000, range: 220, dmg: 2.4, rageGain: 20 },
+        { id: 'heroic', name: 'Heroic Strike', cost: 15, cd: 2500, range: 48, dmg: 1.7 },
+        { id: 'whirl', name: 'Whirlwind', cost: 25, cd: 8000, aoe: 72, dmg: 1.2 },
+        { id: 'wall', name: 'Shield Wall', cost: 10, cd: 20000, buff: 'wall', dur: 6000 }
+      ]
+    },
+    mage: {
+      res: 'mana', label: 'Mage',
+      abilities: [
+        { id: 'frost', name: 'Frostbolt', cost: 8, cd: 1500, range: 220, dmg: 1.5 },
+        { id: 'fire', name: 'Fireball', cost: 14, cd: 2500, range: 220, dmg: 2.2 },
+        { id: 'nova', name: 'Frost Nova', cost: 12, cd: 10000, buff: 'nova' },
+        { id: 'intel', name: 'Arcane Intellect', cost: 16, cd: 20000, buff: 'intel', dur: 20000 }
+      ]
+    },
+    paladin: {
+      res: 'mana', label: 'Paladin',
+      abilities: [
+        { id: 'crusader', name: 'Crusader Strike', cost: 8, cd: 2000, range: 48, dmg: 1.5 },
+        { id: 'judge', name: 'Judgment', cost: 10, cd: 2500, range: 200, dmg: 1.6 },
+        { id: 'light', name: 'Holy Light', cost: 18, cd: 4000, heal: true },
+        { id: 'bubble', name: 'Divine Shield', cost: 15, cd: 30000, buff: 'bubble', dur: 4000 }
+      ]
+    },
+    rogue: {
+      res: 'energy', label: 'Rogue',
+      abilities: [
+        { id: 'sinister', name: 'Sinister Strike', cost: 25, cd: 1200, range: 48, dmg: 1.2 },
+        { id: 'evisc', name: 'Eviscerate', cost: 35, cd: 1500, range: 48, dmg: 1 },
+        { id: 'sprint', name: 'Sprint', cost: 10, cd: 20000, buff: 'sprint', dur: 6000 },
+        { id: 'vanish', name: 'Vanish', cost: 20, cd: 25000, buff: 'vanish', dur: 4000 }
+      ]
+    }
+  };
+  var BLURB = {
+    warrior: 'Rage builds as you fight. Charge in, then spend it on Heroic Strike, Whirlwind, and Shield Wall.',
+    mage: 'Mana fuels Frostbolt and Fireball. Frost Nova roots a pack. Arcane Intellect sharpens every hit.',
+    paladin: 'Crusader Strike and Judgment smite foes. Holy Light mends you or a nearby ally. Divine Shield saves you.',
+    rogue: 'Energy returns quickly. Sinister Strike builds combo points. Eviscerate spends them. Sprint and Vanish get you out.'
+  };
+  var ZONES = {
+    goldhaven: { name: 'Elwynn / Goldhaven Shire', sub: 'Lv 1–4' },
+    crossroads: { name: 'The Barren Crossroads', sub: 'Lv 4–8' },
+    molten: { name: 'Molten Core Lair', sub: 'Raid' }
+  };
+  var LINKS = {
+    'goldhaven:R': { zone: 'crossroads', side: 'L' },
+    'crossroads:L': { zone: 'goldhaven', side: 'R' },
+    'crossroads:R': { zone: 'molten', side: 'L' },
+    'molten:L': { zone: 'crossroads', side: 'R' }
+  };
+  var MAPS = {
+    goldhaven: [
+      '################################',
+      '#~~~~..K.....T.....K.....W.....#',
+      '#~~~~.....W......T......K......#',
+      '#.M..K.......D......W..........#',
+      '#..............D....K..........#',
+      '#,,,,,,,,,,,,,,,,,,,,,,,,,,>,,.#',
+      '#.K...T....W......D............#',
+      '#@....W....K....T......W.......#',
+      '#.....T..........K......D......#',
+      '#..K......W......T......D......#',
+      '#......D......K......W.........#',
+      '#..W......T......K.............#',
+      '################################'
+    ],
+    crossroads: [
+      '################################',
+      '#<,,,,,,,,,,,,,,,,,,,,,,,,,,>,.#',
+      '#.....R.....B.....R.....B......#',
+      '#.C......B......R......B.......#',
+      '#....R......B......R...........#',
+      '#..B.....R......B......R.......#',
+      '#..............................#',
+      '#..R......B......R......B......#',
+      '################################'
+    ],
+    molten: [
+      '################################',
+      '#<,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+      '#..............F...............#',
+      '#~~~~~~~~~..............~~~~~~~#',
+      '#~~~~~~~~~..............~~~~~~~#',
+      '#...~~~~~~~~~~~~~~~~~~~~~~~~...#',
+      '#..............................#',
+      '################################'
+    ]
+  };
+  var KIND = {
+    K: { kind: 'kobold', name: 'Kobold Candle Snatcher', hp: 22, dmg: 4, xp: 14, gold: 1, level: 1, hostile: true },
+    W: { kind: 'wolf', name: 'Forest Wolf', hp: 36, dmg: 6, xp: 18, gold: 2, level: 2, hostile: true },
+    D: { kind: 'defias', name: 'Defias Bandit', hp: 48, dmg: 7, xp: 24, gold: 3, level: 3, hostile: true },
+    R: { kind: 'raptor', name: 'Sunscale Raptor', hp: 70, dmg: 9, xp: 32, gold: 4, level: 5, hostile: true },
+    B: { kind: 'boar', name: 'Bristleback Boar', hp: 64, dmg: 8, xp: 28, gold: 3, level: 4, hostile: true },
+    F: { kind: 'boss', name: 'Ragnorak the Firelord', hp: BOSS_MAX, dmg: 7, xp: 220, gold: 30, level: 10, hostile: true, boss: true },
+    M: { kind: 'npc', name: 'Marshal', giver: 'marshal', hostile: false, hp: 1, level: 20 },
+    C: { kind: 'npc', name: 'Warchief', giver: 'warchief', hostile: false, hp: 1, level: 20 }
+  };
+
+  var player = null;
+  var playing = false;
+  var zoneId = 'goldhaven';
+  var world = null;
+  var ents = [];
+  var bots = [];
+  var remoteAll = [];
+  var floats = [];
+  var fires = [];
+  var logs = [];
+  var keys = {};
+  var joy = { x: 0, y: 0, on: false };
+  var cam = { x: 0, y: 0 };
+  var dest = null;
+  var targetId = null;
+  var cd = {};
+  var autoOn = false;
+  var autoAt = 0;
+  var potionAt = 0;
+  var lastCombat = 0;
+  var portalLock = 0;
+  var idSeq = 1;
+  var factionPick = '';
+  var classPick = '';
+  var dialogQuest = '';
+  var yellTimer = 0;
+  var saveTimer = 0;
+  var lastRemote = 0;
+  var presenceAt = 0;
+  var myUid = '';
+  var myUser = null;
+  var realmLive = false;
+  var realmDead = false;
+  var heardPlayers = false;
+  var seenChat = {};
+  var hall = {};
+  var lastSay = 0;
+  var loopOn = false;
+  var canvas, ctx, joyCanvas, joyCtx;
+  var viewW = 640, viewH = 420;
+  var viewScale = 1;
+  var chase = false;
+  var sparks = [];
+  var birds = [];
+
+  function freshQuests() {
+    return {
+      candle: { s: 'a', n: 0 },
+      wolves: { s: 'l', n: 0 },
+      defias: { s: 'l', n: 0 },
+      hunt: { s: 'a', r: 0, b: 0 },
+      fire: { s: 'a', n: 0 }
+    };
+  }
+  function isAdminNow() {
+  return !!(window.MONDO_MEMBER && window.MONDO_MEMBER.isOwner && window.MONDO_MEMBER.isOwner());
+}
+  function isDenied(err) {
+    var code = String((err && err.code) || '') + ' ' + String((err && err.message) || '');
+    return /PERMISSION_DENIED|permission[-_ ]denied/i.test(code);
+  }
+  function toast(text) {
+    if (window.mondoToast) window.mondoToast(text, 2400);
+    else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([text, 2400]);
+  }
+  function now() { return performance.now(); }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function resName() { return CLASSES[player.cls].res; }
+  function maxHp() {
+    var h = 48 + player.level * 14;
+    if (player.cls === 'warrior') h += 20;
+    else if (player.cls === 'paladin') h += 12;
+    else if (player.cls === 'rogue') h += 4;
+    var chest = ITEMS[player.equip.chest];
+    if (chest && chest.hp) h += chest.hp;
+    return h;
+  }
+  function power() {
+    var w = ITEMS[player.equip.weapon];
+    var n = 8 + player.level * 3 + (w ? w.dmg : 0);
+    if (player.intelUntil > now()) n *= 1.3;
+    return n;
+  }
+  function gearScore() {
+    var g = player.level * 5;
+    ['weapon', 'chest'].forEach(function (s) {
+      var it = ITEMS[player.equip[s]];
+      if (it) g += it.gs;
+    });
+    player.bag.forEach(function (id) {
+      var it = ITEMS[id];
+      if (it) g += Math.floor(it.gs / 2);
+    });
+    return g;
+  }
+  function xpNeed() { return 40 + (player.level - 1) * 30; }
+  function hasItem(id) {
+    return player.equip.weapon === id || player.equip.chest === id || player.bag.indexOf(id) >= 0;
+  }
+  function packQuests() {
+    var q = player.quests;
+    return [
+      'candle:' + q.candle.s + ':' + q.candle.n,
+      'wolves:' + q.wolves.s + ':' + q.wolves.n,
+      'defias:' + q.defias.s + ':' + q.defias.n,
+      'hunt:' + q.hunt.s + ':' + q.hunt.r + ':' + q.hunt.b,
+      'fire:' + q.fire.s + ':' + q.fire.n
+    ].join(';');
+  }
+  function unpackQuests(s) {
+    var base = freshQuests();
+    if (!s || typeof s !== 'string') return base;
+    s.split(';').forEach(function (part) {
+      var bits = part.split(':');
+      var id = bits[0];
+      if (!base[id] || !/^[aprdl]$/.test(bits[1] || '')) return;
+      base[id].s = bits[1];
+      if (id === 'hunt') {
+        base[id].r = clamp(Number(bits[2]) || 0, 0, 9);
+        base[id].b = clamp(Number(bits[3]) || 0, 0, 9);
+      } else base[id].n = clamp(Number(bits[2]) || 0, 0, 9);
+    });
+    return base;
+  }
+  function packBag() { return player.bag.filter(function (id) { return ITEMS[id]; }).join(','); }
+  function unpackBag(s) {
+    if (!s) return [];
+    return String(s).split(',').filter(function (id) { return ITEMS[id]; });
+  }
+
+  function log(kind, text) {
+    logs.push({ kind: kind, text: text });
+    if (logs.length > 80) logs.shift();
+    var row = document.createElement('p');
+    row.className = 'log-' + kind;
+    row.textContent = text;
+    var box = $('log');
+    box.appendChild(row);
+    while (box.children.length > 80) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+    $('peek').textContent = text;
+  }
+  function yell() {
+    log('yell', 'Ragnorak the Firelord: BY FIRE BE PURGED!');
+    var y = $('yell');
+    y.textContent = 'BY FIRE BE PURGED!';
+    y.hidden = false;
+    clearTimeout(yellTimer);
+    yellTimer = setTimeout(function () { y.hidden = true; }, 2200);
+  }
+  function floatNum(x, y, text, color) {
+    floats.push({ x: x, y: y, text: String(text), color: color, born: now() });
+  }
+
+  function saveLocal() {
+    if (!player) return;
+    var data = {
+      v: 1,
+      name: player.name,
+      faction: player.faction,
+      cls: player.cls,
+      level: player.level,
+      xp: player.xp | 0,
+      gold: player.gold | 0,
+      zone: zoneId,
+      x: Math.round(player.x || 0),
+      y: Math.round(player.y || 0),
+      hp: Math.max(0, Math.round(player.hp)),
+      res: Math.max(0, Math.round(player.res)),
+      potions: player.potions | 0,
+      quests: player.quests,
+      bag: player.bag.slice(),
+      equip: { weapon: player.equip.weapon || '', chest: player.equip.chest || '' },
+      savedAt: Date.now()
+    };
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* full */ }
+    return data;
+  }
+  function loadLocal() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+  function saveBoth() {
+    saveLocal();
+    if (!realmLive || !myUid || typeof firebase === 'undefined') return;
+    var wait = 3200 - (Date.now() - lastRemote);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(pushSave, Math.max(80, wait));
+  }
+  function pushSave() {
+    if (!realmLive || !myUid || !player) return;
+    lastRemote = Date.now();
+    var stamp = firebase.database.ServerValue.TIMESTAMP;
+    var updates = {};
+    updates['mmo/saves/' + myUid] = {
+      name: player.name,
+      faction: player.faction,
+      cls: player.cls,
+      level: player.level,
+      xp: player.xp | 0,
+      gold: player.gold | 0,
+      zone: zoneId,
+      x: clamp(Math.round(player.x), 0, 4000),
+      y: clamp(Math.round(player.y), 0, 4000),
+      hp: clamp(Math.round(player.hp), 0, 5000),
+      res: clamp(Math.round(player.res), 0, 100),
+      potions: clamp(player.potions | 0, 0, 99),
+      weapon: player.equip.weapon || '',
+      chest: player.equip.chest || '',
+      qs: packQuests(),
+      bag: packBag(),
+      gear: clamp(gearScore(), 0, 9999),
+      updatedAt: stamp
+    };
+    updates['mmo/srate/' + myUid] = stamp;
+    updates['mmo/leaderboard/' + myUid] = {
+      name: player.name,
+      faction: player.faction,
+      cls: player.cls,
+      level: player.level,
+      gear: clamp(gearScore(), 0, 9999),
+      updatedAt: stamp
+    };
+    firebase.database().ref().update(updates).catch(function (err) {
+      if (isDenied(err) && !heardPlayers) realmDown();
+    });
+  }
+  function applyRemote(v) {
+    if (!v || !v.name || !CLASSES[v.cls]) return;
+    var made = {
+      name: v.name,
+      faction: v.faction === 'horde' ? 'horde' : 'alliance',
+      cls: v.cls,
+      level: clamp(v.level | 0, 1, 12),
+      xp: v.xp | 0,
+      gold: v.gold | 0,
+      zone: ZONES[v.zone] ? v.zone : 'goldhaven',
+      x: Number(v.x),
+      y: Number(v.y),
+      hp: Number(v.hp),
+      res: Number(v.res) || 0,
+      potions: clamp(v.potions | 0, 0, 99),
+      quests: unpackQuests(v.qs),
+      bag: unpackBag(v.bag),
+      equip: { weapon: ITEMS[v.weapon] ? v.weapon : '', chest: ITEMS[v.chest] ? v.chest : '' },
+      combo: 0
+    };
+    enterWorld(made, true);
+  }
+
+  function realmDown() {
+    if (realmDead) return;
+    realmDead = true;
+    realmLive = false;
+    $('syncBanner').hidden = false;
+    if (playing) placeBots();
+  }
+  function realmUp() {
+    realmLive = true;
+    realmDead = false;
+    heardPlayers = true;
+    $('syncBanner').hidden = true;
+    bots = [];
+    flushRealmChat();
+  }
+
+  function buildZone(id) {
+    var lines = MAPS[id];
+    var tiles = [];
+    var spawned = [];
+    var portals = [];
+    var start = { x: TILE, y: TILE };
+    lines.forEach(function (line, y) {
+      if (line.length !== lines[0].length) throw new Error('map ' + id);
+      var row = [];
+      for (var x = 0; x < line.length; x++) {
+        var c = line.charAt(x);
+        var t = 'floor';
+        if (c === '#') t = 'block';
+        else if (c === '~') t = 'liquid';
+        else if (c === ',') t = 'path';
+        else if (c === 'T') t = 'tree';
+        else         if (c === '<' || c === '>') {
+          t = 'portal';
+          portals.push({ side: c === '<' ? 'L' : 'R', x: x, y: y });
+        }
+        row.push(t);
+        if (c === '@') start = { x: (x + 0.5) * TILE, y: (y + 0.5) * TILE };
+        if (KIND[c] && c !== '@') {
+          var spec = KIND[c];
+          spawned.push({
+            id: 'e' + (idSeq++),
+            kind: spec.kind,
+            name: spec.name,
+            giver: spec.giver || '',
+            hostile: !!spec.hostile,
+            boss: !!spec.boss,
+            level: spec.level || 1,
+            hp: spec.hp || 1,
+            maxHp: spec.hp || 1,
+            dmg: spec.dmg || 0,
+            xp: spec.xp || 0,
+            gold: spec.gold || 0,
+            x: (x + 0.5) * TILE,
+            y: (y + 0.5) * TILE,
+            homeX: (x + 0.5) * TILE,
+            homeY: (y + 0.5) * TILE,
+            dead: false,
+            tagged: false,
+            barked: false,
+            aggro: false,
+            nextSwing: 0,
+            nextFire: 0,
+            rootedUntil: 0
+          });
+        }
+      }
+      tiles.push(row);
+    });
+    return { w: lines[0].length, h: lines.length, tiles: tiles, ents: spawned, portals: portals, start: start };
+  }
+  function loadZone(id) {
+    zoneId = id;
+    world = buildZone(id);
+    ents = world.ents;
+    fires = [];
+    dest = null;
+    chase = false;
+    targetId = null;
+    birds = [];
+    if (id === 'goldhaven') {
+      var bi;
+      for (bi = 0; bi < 4; bi++) {
+        birds.push({ x: bi * 180, y: 36 + bi * 18, vx: 16 + bi * 4, flap: bi });
+      }
+    }
+    $('zoneLabel').firstChild.nodeValue = ZONES[id].name + ' ';
+    $('zoneSub').textContent = ZONES[id].sub;
+    if (!realmLive) placeBots();
+  }
+  function placeBots() {
+    if (!player) return;
+    bots = [
+      { id: 'bot1', name: 'Tessa Brook', faction: 'alliance', cls: 'mage', level: 3, hp: 90, maxHp: 90, x: player.x + 48, y: player.y + 16, bot: true },
+      { id: 'bot2', name: 'Haruk Ashstep', faction: 'horde', cls: 'warrior', level: 3, hp: 110, maxHp: 110, x: player.x - 42, y: player.y + 20, bot: true }
+    ];
+  }
+  function blocked(x, y) {
+    if (!world) return true;
+    var tx = Math.floor(x / TILE);
+    var ty = Math.floor(y / TILE);
+    if (tx < 0 || ty < 0 || ty >= world.h || tx >= world.w) return true;
+    var t = world.tiles[ty][tx];
+    return t === 'block' || t === 'liquid' || t === 'tree';
+  }
+  function solid(x, y) {
+    return blocked(x - 8, y) || blocked(x + 8, y) || blocked(x, y - 8) || blocked(x, y + 8);
+  }
+  function moveBody(body, vx, vy, speed, dt) {
+    var len = Math.hypot(vx, vy);
+    if (!len) return;
+    var nx = body.x + (vx / len) * speed * dt;
+    var ny = body.y + (vy / len) * speed * dt;
+    var movedX = !solid(nx, body.y);
+    var movedY = !solid(body.x, ny);
+    if (movedX) body.x = nx;
+    if (movedY) body.y = ny;
+    if (body === player && dest && !movedX && !movedY) {
+      var px = -vy / len;
+      var py = vx / len;
+      if (!solid(body.x + px * 12, body.y)) body.x += px * speed * dt;
+      else if (!solid(body.x, body.y + py * 12)) body.y += py * speed * dt;
+    }
+  }
+
+  function findEnt(id) {
+    var i;
+    for (i = 0; i < ents.length; i++) if (ents[i].id === id) return ents[i];
+    for (i = 0; i < bots.length; i++) if (bots[i].id === id) return bots[i];
+    for (i = 0; i < remoteAll.length; i++) if (remoteAll[i].id === id && remoteAll[i].zone === zoneId) return remoteAll[i];
+    return null;
+  }
+  function targeted() { return targetId ? findEnt(targetId) : null; }
+  function grantXp(n) {
+    player.xp += n;
+    while (player.level < 12 && player.xp >= xpNeed()) {
+      player.xp -= xpNeed();
+      player.level += 1;
+      player.hp = maxHp();
+      if (resName() !== 'rage') player.res = 100;
+      log('quest', 'You have reached level ' + player.level + '!');
+      floatNum(player.x, player.y - 20, 'LEVEL UP', '#ffd100');
+      sparkle(player.x, player.y - 20, '#ffd100', 16);
+      if (window.MONDO_JUICE && !motionOff()) MONDO_JUICE.confetti();
+    }
+  }
+  function grantItem(id) {
+    if (!ITEMS[id] || hasItem(id)) return;
+    var it = ITEMS[id];
+    var cur = player.equip[it.slot];
+    if (!cur || ITEMS[cur].gs <= it.gs) {
+      if (cur) player.bag.push(cur);
+      player.equip[it.slot] = id;
+    } else player.bag.push(id);
+    log('loot', 'You receive [' + it.name + '].');
+    sparkle(player.x, player.y - 12, '#7dff6a', 10);
+  }
+  function credit(kind) {
+    function bump(id, key, need) {
+      var st = player.quests[id];
+      if (!st || st.s !== 'p') return;
+      st[key] = (st[key] || 0) + 1;
+      var done = id === 'hunt' ? (st.r >= 4 && st.b >= 3) : st[key] >= need;
+      if (done) {
+        st.s = 'r';
+        log('quest', Q[id].title + ' is ready to turn in.');
+      }
+    }
+    if (kind === 'kobold') bump('candle', 'n', 4);
+    if (kind === 'wolf') bump('wolves', 'n', 3);
+    if (kind === 'defias') bump('defias', 'n', 3);
+    if (kind === 'raptor') bump('hunt', 'r', 4);
+    if (kind === 'boar') bump('hunt', 'b', 3);
+    if (kind === 'boss') bump('fire', 'n', 1);
+    paintQuestChrome();
+    if ($('panelQuest') && !$('panelQuest').hidden) renderQuestLog();
+  }
+  function syncBoss(dmg) {
+    if (!realmLive || !myUid || typeof firebase === 'undefined') return;
+    var hit = clamp(Math.round(dmg), 1, 250);
+    firebase.database().ref('mmo/raid/boss').transaction(function (cur) {
+      var stamp = firebase.database.ServerValue.TIMESTAMP;
+      if (!cur) return { hp: clamp(BOSS_MAX - hit, 0, BOSS_MAX), maxHp: BOSS_MAX, updatedAt: stamp };
+      var hp = clamp(Number(cur.hp) - hit, 0, BOSS_MAX);
+      return { hp: hp, maxHp: BOSS_MAX, updatedAt: stamp };
+    }).then(function (res) {
+      var v = res && res.snapshot && res.snapshot.val();
+      var boss = ents.filter(function (e) { return e.boss; })[0];
+      if (v && boss && !boss.dead) boss.hp = v.hp;
+    }).catch(function (err) {
+      if (isDenied(err) && !heardPlayers) realmDown();
+    });
+  }
+  function hurt(ent, raw, source) {
+    if (!ent || ent.dead || !ent.hostile) return;
+    var n = Math.max(1, Math.round(raw));
+    ent.hp -= n;
+    if (source === 'player') {
+      ent.tagged = true;
+      lastCombat = now();
+      if (player.cls === 'warrior') player.res = clamp(player.res + 5, 0, 100);
+      if (ent.kind === 'kobold' && !ent.barked) {
+        ent.barked = true;
+        log('chat', ent.name + ': You no take candle!');
+      }
+      if (ent.boss && !ent.aggro) {
+        ent.aggro = true;
+        yell();
+      }
+      floatNum(ent.x, ent.y - 8, n, '#ffe14a');
+      ent.hitUntil = now() + 140;
+      player.attackUntil = now() + 220;
+      sparkle(ent.x, ent.y - 10, '#ffe14a', 8);
+      if (window.MONDO_JUICE && !motionOff()) MONDO_JUICE.shake(2, 90);
+      log('combat', 'You hit ' + ent.name + ' for ' + n + '.');
+      if (ent.boss) syncBoss(n);
+    }
+    if (ent.hp <= 0) killMob(ent);
+  }
+  function killMob(ent) {
+    if (ent.dead) return;
+    ent.dead = true;
+    ent.hp = 0;
+    ent.respawnAt = now() + (ent.boss ? 90000 : 12000);
+    if (!ent.tagged) return;
+    grantXp(ent.xp);
+    player.gold += ent.gold;
+    log('combat', ent.name + ' dies. +' + ent.xp + ' XP, +' + ent.gold + ' gold.');
+    sparkle(ent.x, ent.y - 8, '#7dff6a', 12);
+    credit(ent.kind);
+    if (ent.boss) {
+      grantItem('thunder');
+      log('yell', 'The Firelord falls. The lair goes quiet.');
+    }
+    saveBoth();
+  }
+  function damagePlayer(n, from) {
+    if (!player || player.hp <= 0) return;
+    if (player.bubbleUntil > now()) return;
+    if (player.wallUntil > now()) n = Math.max(1, Math.round(n * 0.4));
+    else n = Math.max(1, Math.round(n));
+    player.hp -= n;
+    lastCombat = now();
+    if (player.cls === 'warrior') player.res = clamp(player.res + 3, 0, 100);
+    floatNum(player.x, player.y - 16, n, '#ff3030');
+    player.hitUntil = now() + 140;
+    sparkle(player.x, player.y - 10, '#ff6b6b', 6);
+    if (window.MONDO_JUICE && !motionOff()) MONDO_JUICE.shake(3, 120);
+    if (from) log('combat', from + ' hits you for ' + n + '.');
+    if (player.hp <= 0) die();
+  }
+  function die() {
+    player.hp = Math.round(maxHp() * 0.5);
+    player.res = resName() === 'rage' ? 0 : 100;
+    log('combat', 'You have died. The spirit healer walks you back.');
+    var start = world.start;
+    player.x = start.x;
+    player.y = start.y;
+    dest = null;
+    chase = false;
+    targetId = null;
+    saveBoth();
+  }
+  function markerFor(giver) {
+    var ids = QORDER.filter(function (id) { return Q[id].giver === giver; });
+    if (ids.some(function (id) { return player.quests[id].s === 'r'; })) return '?';
+    if (ids.some(function (id) { return player.quests[id].s === 'a'; })) return '!';
+    return '';
+  }
+  function offerFor(giver) {
+    var ids = QORDER.filter(function (id) { return Q[id].giver === giver; });
+    var i;
+    for (i = 0; i < ids.length; i++) if (player.quests[ids[i]].s === 'r') return { id: ids[i], mode: 'turnin' };
+    for (i = 0; i < ids.length; i++) if (player.quests[ids[i]].s === 'a') return { id: ids[i], mode: 'accept' };
+    for (i = 0; i < ids.length; i++) if (player.quests[ids[i]].s === 'p') return { id: ids[i], mode: 'progress' };
+    return null;
+  }
+  function questProgress(id) {
+    var st = player.quests[id];
+    if (id === 'hunt') return 'Sunscale Raptors ' + (st.r || 0) + '/4 · Bristleback Boars ' + (st.b || 0) + '/3';
+    return Q[id].obj + ' ' + (st.n || 0) + '/' + Q[id].need;
+  }
+  /* cinder-live is the shared play-state hook from cinderwell. It hides the page-size bar and footer. */
+  function syncRealmChrome() {
+    var sheet = $('menuSheet');
+    var menuUp = !!(sheet && !sheet.hidden && playing);
+    var live = playing && !menuUp;
+    document.body.classList.toggle('cinder-live', live);
+    document.documentElement.classList.toggle('cinder-live', live);
+  }
+  function inFight() {
+    if (!player) return false;
+    if (chase) return true;
+    var cur = targeted();
+    if (cur && cur.hostile && !cur.dead) return true;
+    var i;
+    for (i = 0; i < ents.length; i++) {
+      var e = ents[i];
+      if (e.dead || !e.hostile) continue;
+      if (dist(e, player) < (e.boss ? 200 : 64)) return true;
+    }
+    return false;
+  }
+  function focusedQuest() {
+    var i, id, st;
+    for (i = 0; i < QORDER.length; i++) {
+      id = QORDER[i];
+      st = player.quests[id];
+      if (st && st.s === 'p') return id;
+    }
+    for (i = 0; i < QORDER.length; i++) {
+      id = QORDER[i];
+      st = player.quests[id];
+      if (st && st.s === 'r') return id;
+    }
+    return '';
+  }
+  function paintQuestChrome() {
+    if (!player) return;
+    var track = $('questTrack');
+    var id = focusedQuest();
+    if (track) {
+      if (!id) {
+        track.hidden = true;
+        track.textContent = '';
+      } else {
+        var st = player.quests[id];
+        var line = st.s === 'r'
+          ? (Q[id].title + ' — ready to turn in')
+          : (Q[id].title + ' — ' + questProgress(id));
+        if (track.textContent !== line) track.textContent = line;
+        track.hidden = false;
+      }
+    }
+    var box = $('questDialog');
+    if (box && !box.hidden && dialogQuest && Q[dialogQuest] && player.quests[dialogQuest]) {
+      var progress = questProgress(dialogQuest);
+      if ($('questObj').textContent !== progress) $('questObj').textContent = progress;
+      var mode = player.quests[dialogQuest].s;
+      $('questAccept').hidden = mode !== 'a';
+      $('questComplete').hidden = mode !== 'r';
+    }
+  }
+  function openQuest(ent) {
+    if (!ent || !ent.giver) return;
+    if (inFight()) { log('quest', 'Finish the fight, then talk.'); return; }
+    if (dist(ent, player) > 90) { log('quest', 'Too far away to talk.'); return; }
+    var offer = offerFor(ent.giver);
+    var box = $('questDialog');
+    if (!offer) {
+      $('questTitle').textContent = ent.name;
+      $('questText').textContent = ent.giver === 'marshal' ? 'Goldhaven holds, for now. Keep your weapon close.' : 'The Crossroads watches the road to the fire.';
+      $('questObj').textContent = '';
+      $('questReward').textContent = '';
+      $('questAccept').hidden = true;
+      $('questComplete').hidden = true;
+      box.hidden = false;
+      dialogQuest = '';
+      return;
+    }
+    if (offer.mode === 'progress') {
+      $('questDialog').hidden = true;
+      log('quest', Q[offer.id].title + ' — ' + questProgress(offer.id));
+      paintQuestChrome();
+      return;
+    }
+    var q = Q[offer.id];
+    dialogQuest = offer.id;
+    $('questTitle').textContent = q.title;
+    $('questText').textContent = q.text;
+    $('questObj').textContent = questProgress(offer.id);
+    var reward = ITEMS[q.item];
+    $('questReward').textContent = 'Reward: ' + q.xp + ' XP, ' + q.gold + ' gold, [' + (reward ? reward.name : 'supplies') + ']';
+    $('questAccept').hidden = offer.mode !== 'accept';
+    $('questComplete').hidden = offer.mode !== 'turnin';
+    box.hidden = false;
+  }
+  function acceptQuest() {
+    if (!dialogQuest || player.quests[dialogQuest].s !== 'a') return;
+    player.quests[dialogQuest].s = 'p';
+    log('quest', 'Quest accepted: ' + Q[dialogQuest].title);
+    $('questDialog').hidden = true;
+    saveBoth();
+    renderQuestLog();
+    paintQuestChrome();
+  }
+  function completeQuest() {
+    if (!dialogQuest || player.quests[dialogQuest].s !== 'r') return;
+    var q = Q[dialogQuest];
+    player.quests[dialogQuest].s = 'd';
+    grantXp(q.xp);
+    player.gold += q.gold;
+    if (q.item) grantItem(q.item);
+    player.potions = clamp(player.potions + 1, 0, 99);
+    if (q.unlock && player.quests[q.unlock].s === 'l') player.quests[q.unlock].s = 'a';
+    log('quest', 'Quest complete: ' + q.title);
+    $('questDialog').hidden = true;
+    saveBoth();
+    renderQuestLog();
+    renderChar();
+    paintQuestChrome();
+  }
+  function talkNearest() {
+    var best = null;
+    var bd = 90;
+    ents.forEach(function (e) {
+      if (!e.giver) return;
+      var d = dist(e, player);
+      if (d < bd) { bd = d; best = e; }
+    });
+    if (best) openQuest(best);
+    else log('quest', 'Nobody close enough to talk to.');
+  }
+
+  function cast(index) {
+    if (!playing || !player) return;
+    var ab = CLASSES[player.cls].abilities[index];
+    if (!ab) return;
+    var t = now();
+    if ((cd[ab.id] || 0) > t) { log('combat', ab.name + ' is not ready.'); return; }
+    if (player.res < ab.cost) { log('combat', 'Not enough ' + resName() + '.'); return; }
+    var target = targeted();
+    if (ab.heal) {
+      player.res -= ab.cost;
+      cd[ab.id] = t + ab.cd;
+      var amount = Math.round(18 + player.level * 6);
+      var ally = lowestAlly();
+      ally.hp = clamp(ally.hp + amount, 0, ally.maxHp || maxHp());
+      if (ally.ref === player) player.hp = ally.hp;
+      floatNum(ally.x, ally.y - 12, amount, '#7dff6a');
+      log('combat', 'Holy Light heals ' + ally.name + ' for ' + amount + '.');
+      lastCombat = t;
+      return;
+    }
+    if (ab.buff) {
+      player.res -= ab.cost;
+      cd[ab.id] = t + ab.cd;
+      if (ab.buff === 'wall') { player.wallUntil = t + ab.dur; log('combat', 'Shield Wall surrounds you.'); }
+      if (ab.buff === 'bubble') { player.bubbleUntil = t + ab.dur; log('combat', 'Divine Shield. You are immune.'); }
+      if (ab.buff === 'sprint') { player.sprintUntil = t + ab.dur; log('combat', 'Sprint. Your feet fly.'); }
+      if (ab.buff === 'intel') { player.intelUntil = t + ab.dur; log('combat', 'Arcane Intellect brightens your spells.'); }
+      if (ab.buff === 'vanish') {
+        player.goneUntil = t + ab.dur;
+        ents.forEach(function (e) { e.tagged = false; });
+        targetId = null;
+        log('combat', 'You vanish from sight.');
+      }
+      if (ab.buff === 'nova') {
+        var rooted = 0;
+        ents.forEach(function (e) {
+          if (!e.dead && e.hostile && dist(e, player) < 84) { e.rootedUntil = t + 3000; rooted++; }
+        });
+        log('combat', rooted ? 'Frost Nova roots ' + rooted + '.' : 'Frost Nova cracks the empty ground.');
+        sparkle(player.x, player.y, '#7dd3fc', 14);
+      }
+      return;
+    }
+    if (ab.aoe) {
+      player.res -= ab.cost;
+      cd[ab.id] = t + ab.cd;
+      var hits = 0;
+      ents.forEach(function (e) {
+        if (!e.dead && e.hostile && dist(e, player) < ab.aoe) { hurt(e, power() * ab.dmg, 'player'); hits++; }
+      });
+      if (!hits) log('combat', ab.name + ' finds nothing to hit.');
+      sparkle(player.x, player.y, '#fde68a', 12);
+      if (ab.rageGain) player.res = clamp(player.res + ab.rageGain, 0, 100);
+      return;
+    }
+    if (!target || target.dead || !target.hostile) { log('combat', 'You need a hostile target.'); return; }
+    if (dist(target, player) > ab.range) { log('combat', 'Out of range.'); return; }
+    player.res -= ab.cost;
+    cd[ab.id] = t + ab.cd;
+    if (ab.rageGain) player.res = clamp(player.res + ab.rageGain, 0, 100);
+    if (ab.id === 'charge') {
+      var ang = Math.atan2(target.y - player.y, target.x - player.x);
+      var nx = target.x - Math.cos(ang) * 30;
+      var ny = target.y - Math.sin(ang) * 30;
+      if (!solid(nx, ny)) { player.x = nx; player.y = ny; }
+    }
+    var mult = ab.dmg;
+    if (ab.id === 'sinister') player.combo = clamp((player.combo || 0) + 1, 0, 5);
+    if (ab.id === 'evisc') {
+      mult = 0.9 * Math.max(1, player.combo || 1);
+      player.combo = 0;
+    }
+    hurt(target, power() * mult, 'player');
+    spellFx(ab.id, player, target);
+    if (player.cls !== 'mage') autoOn = true;
+  }
+  function lowestAlly() {
+    var list = [{ name: player.name, hp: player.hp, maxHp: maxHp(), x: player.x, y: player.y, ref: player }];
+    bots.forEach(function (b) { list.push({ name: b.name, hp: b.hp, maxHp: b.maxHp, x: b.x, y: b.y, ref: b }); });
+    list.sort(function (a, b) { return (a.hp / a.maxHp) - (b.hp / b.maxHp); });
+    return list[0];
+  }
+  function potion() {
+    if (!playing) return;
+    var t = now();
+    if (potionAt > t) { log('combat', 'The potion is still settling.'); return; }
+    if (player.potions <= 0) { log('loot', 'You have no potions.'); return; }
+    player.potions -= 1;
+    potionAt = t + 10000;
+    var heal = Math.round(maxHp() * 0.45);
+    player.hp = clamp(player.hp + heal, 0, maxHp());
+    if (resName() === 'rage') player.res = clamp(player.res + 25, 0, 100);
+    else player.res = clamp(player.res + 35, 0, 100);
+    floatNum(player.x, player.y - 18, heal, '#7dff6a');
+    log('loot', 'You drink a potion and recover ' + heal + ' health.');
+  }
+  function toggleAuto() {
+    autoOn = !autoOn;
+    $('autoBtn').setAttribute('aria-pressed', autoOn ? 'true' : 'false');
+    $('autoBtn').classList.toggle('on', autoOn);
+    log('combat', autoOn ? 'Auto-attack on.' : 'Auto-attack off.');
+  }
+  function tabTarget() {
+    var list = ents.filter(function (e) { return e.hostile && !e.dead; });
+    list.sort(function (a, b) { return dist(a, player) - dist(b, player); });
+    if (!list.length) { targetId = null; return; }
+    var i = -1;
+    list.forEach(function (e, idx) { if (e.id === targetId) i = idx; });
+    targetId = list[(i + 1) % list.length].id;
+  }
+  function swingAuto(t) {
+    if (!autoOn || t < autoAt) return;
+    var target = targeted();
+    if (!target || target.dead || !target.hostile) return;
+    var reach = player.cls === 'mage' ? 200 : 46;
+    if (dist(target, player) > reach) return;
+    autoAt = t + 2000;
+    var bonus = player.cls === 'warrior' ? 0 : 0;
+    hurt(target, power() * (player.cls === 'mage' ? 0.7 : 1) + bonus, 'player');
+    if (player.cls === 'warrior') player.res = clamp(player.res + 8, 0, 100);
+  }
+
+  function stepToward(body, x, y, speed, dt) {
+    moveBody(body, x - body.x, y - body.y, speed, dt);
+  }
+  function update(dt) {
+    if (!playing || !player || !world) return;
+    var t = now();
+    if (resName() === 'mana') player.res = clamp(player.res + 8 * dt, 0, 100);
+    else if (resName() === 'energy') player.res = clamp(player.res + 20 * dt, 0, 100);
+    else if (t - lastCombat > 4000) player.res = clamp(player.res - 4 * dt, 0, 100);
+    var vx = 0;
+    var vy = 0;
+    if (keys.a || keys.arrowleft) vx -= 1;
+    if (keys.d || keys.arrowright) vx += 1;
+    if (keys.w || keys.arrowup) vy -= 1;
+    if (keys.s || keys.arrowdown) vy += 1;
+    if (joy.on) { vx = joy.x; vy = joy.y; }
+    var prey = targeted();
+    if (chase && prey && prey.hostile && !prey.dead) {
+      autoOn = true;
+      var reach = player.cls === 'mage' ? 170 : 42;
+      if (dist(player, prey) > reach) dest = { x: prey.x, y: prey.y };
+      else dest = null;
+    } else if (chase) chase = false;
+    birds.forEach(function (b) {
+      if (motionOff()) return;
+      b.x += b.vx * dt;
+      if (b.x > world.w * TILE + 24) b.x = -24;
+    });
+    if (!vx && !vy && dest) {
+      if (dist(player, dest) < 8) dest = null;
+      else { vx = dest.x - player.x; vy = dest.y - player.y; }
+    } else if (vx || vy) { dest = null; chase = false; }
+    if (vx) player.face = vx < 0 ? -1 : 1;
+    player.moving = Math.hypot(vx, vy) > 0.2;
+    var speed = player.sprintUntil > t ? 220 : 128;
+    moveBody(player, vx, vy, speed, dt);
+    if (t > portalLock) {
+      var tx = Math.floor(player.x / TILE);
+      var ty = Math.floor(player.y / TILE);
+      var gate = world.portals.filter(function (p) { return p.x === tx && p.y === ty; })[0];
+      if (gate) usePortal(gate.side);
+    }
+    var hidden = player.goneUntil > t;
+    ents.forEach(function (ent) {
+      if (ent.dead) {
+        if (t > ent.respawnAt) {
+          ent.dead = false;
+          ent.hp = ent.maxHp;
+          ent.x = ent.homeX;
+          ent.y = ent.homeY;
+          ent.tagged = false;
+          ent.barked = false;
+          ent.aggro = false;
+        }
+        return;
+      }
+      if (!ent.hostile) return;
+      if (t < ent.rootedUntil) return;
+      var d = dist(ent, player);
+      var aggro = ent.boss ? 200 : 52;
+      if (!hidden && (ent.tagged || d < aggro)) {
+        if (ent.boss && !ent.aggro) { ent.aggro = true; yell(); }
+        var reach = ent.boss ? 40 : 28;
+        ent.face = player.x < ent.x ? -1 : 1;
+        ent.moving = d > reach;
+        if (d > reach) stepToward(ent, player.x, player.y, ent.boss ? 58 : 78, dt);
+        else if (t > ent.nextSwing) {
+          ent.nextSwing = t + (ent.boss ? 1800 : 1500);
+          ent.attackUntil = t + 220;
+          damagePlayer(ent.dmg, ent.name);
+        }
+        if (ent.boss && t > ent.nextFire) {
+          ent.nextFire = t + 5500;
+          fires.push({ x: player.x, y: player.y, until: t + 1600, next: 0 });
+          yell();
+        }
+      }
+    });
+    fires = fires.filter(function (f) { return f.until > t; });
+    fires.forEach(function (f) {
+      if (dist(player, f) < 34 && t > f.next) {
+        f.next = t + 450;
+        damagePlayer(6, 'Living flame');
+      }
+    });
+    if (!realmLive) {
+      bots.forEach(function (b) {
+        var prey = null;
+        var pd = 140;
+        ents.forEach(function (e) {
+          if (e.dead || !e.tagged) return;
+          var dd = dist(b, e);
+          if (dd < pd) { pd = dd; prey = e; }
+        });
+        if (prey) {
+          if (pd > 30) stepToward(b, prey.x, prey.y, 90, dt);
+          else if (t > (b.next || 0)) { b.next = t + 1300; hurt(prey, 6, 'bot'); }
+        } else if (dist(b, player) > 78) stepToward(b, player.x, player.y, 100, dt);
+      });
+    }
+    swingAuto(t);
+    remoteAll.forEach(function (o) {
+      if (o.zone !== zoneId) return;
+      o.x += (o.tx - o.x) * Math.min(1, dt * 6);
+      o.y += (o.ty - o.y) * Math.min(1, dt * 6);
+    });
+    if (t > presenceAt) { presenceAt = t + 450; pushPresence(); }
+    var near = false;
+    ents.forEach(function (e) { if (e.giver && dist(e, player) < 80) near = true; });
+    $('talkBtn').hidden = !near;
+    refreshAct();
+    stepSparks(dt);
+    if (!$('questDialog').hidden && (inFight() || (dialogQuest && Q[dialogQuest]))) {
+      var giver = dialogQuest && Q[dialogQuest] ? Q[dialogQuest].giver : '';
+      var npc = giver ? ents.filter(function (e) { return e.giver === giver; })[0] : null;
+      if (inFight() || !npc || dist(npc, player) > 140) $('questDialog').hidden = true;
+    }
+  }
+  function usePortal(side) {
+    var link = LINKS[zoneId + ':' + side];
+    if (!link) return;
+    portalLock = now() + 1200;
+    loadZone(link.zone);
+    var destPortal = world.portals.filter(function (p) { return p.side === link.side; })[0];
+    var dir = link.side === 'L' ? 1 : -1;
+    player.x = (destPortal.x + dir * 1.7 + 0.5) * TILE;
+    player.y = (destPortal.y + 0.5) * TILE;
+    if (solid(player.x, player.y)) player.x = (destPortal.x + 0.5) * TILE;
+    log('travel', 'You arrive in ' + ZONES[zoneId].name + '.');
+    saveBoth();
+  }
+  function pushPresence() {
+    if (!realmLive || !myUid || !player || typeof firebase === 'undefined') return;
+    var bubble = player.bubbleUntil > now() ? String(player.bubble || '').replace(/[\r\n]/g, ' ').slice(0, 80) : '';
+    firebase.database().ref('mmo/players/' + myUid).set({
+      name: player.name,
+      faction: player.faction,
+      cls: player.cls,
+      level: player.level,
+      zone: zoneId,
+      x: clamp(Math.round(player.x), 0, 4000),
+      y: clamp(Math.round(player.y), 0, 4000),
+      hp: clamp(Math.round(player.hp), 0, 5000),
+      maxHp: clamp(maxHp(), 1, 5000),
+      bubble: bubble,
+      updatedAt: firebase.database.ServerValue.TIMESTAMP
+    }).catch(function (err) {
+      if (isDenied(err) && !heardPlayers) realmDown();
+    });
+  }
+
+  function resize() {
+    if (!canvas) return;
+    var rect = canvas.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    viewW = Math.max(1, Math.floor(rect.width));
+    viewH = Math.max(1, Math.floor(rect.height));
+    if (window.MONDO_JUICE) window.MONDO_JUICE.sharpCanvas(canvas, viewW, viewH);
+    else {
+      if (canvas.width !== viewW) canvas.width = viewW;
+      if (canvas.height !== viewH) canvas.height = viewH;
+    }
+  }
+  function motionOff() {
+    return !!(window.MONDO_JUICE && MONDO_JUICE.reduced && MONDO_JUICE.reduced());
+  }
+  function sparkle(x, y, color, n) {
+    if (motionOff()) return;
+    var i;
+    for (i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var s = 20 + Math.random() * 50;
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 20, life: 0.45, color: color });
+    }
+  }
+  function stepSparks(dt) {
+    var i;
+    for (i = sparks.length - 1; i >= 0; i--) {
+      sparks[i].life -= dt;
+      sparks[i].x += sparks[i].vx * dt;
+      sparks[i].y += sparks[i].vy * dt;
+      if (sparks[i].life <= 0) sparks.splice(i, 1);
+    }
+  }
+  function spellFx(id, from, to) {
+    var color = id === 'fire' ? '#fb923c' : id === 'frost' || id === 'nova' ? '#7dd3fc' : '#fde68a';
+    sparkle(from.x, from.y - 12, color, 6);
+    if (to) sparkle(to.x, to.y - 8, color, 8);
+  }
+  function refreshAct() {
+    var btn = $('actBtn');
+    if (!btn || !player || !world) return;
+    var giver = null;
+    var gd = 90;
+    ents.forEach(function (e) {
+      if (!e.giver || e.dead) return;
+      var d = dist(e, player);
+      if (d < gd) { gd = d; giver = e; }
+    });
+    var gate = null;
+    var pd = 48;
+    world.portals.forEach(function (p) {
+      var d = Math.hypot((p.x + 0.5) * TILE - player.x, (p.y + 0.5) * TILE - player.y);
+      if (d < pd) { pd = d; gate = p; }
+    });
+    if (giver) {
+      btn.hidden = false;
+      btn.textContent = 'Talk';
+      btn.dataset.act = 'talk';
+    } else if (gate) {
+      btn.hidden = false;
+      btn.textContent = 'Enter';
+      btn.dataset.act = 'enter';
+    } else {
+      btn.hidden = false;
+      btn.textContent = 'Look';
+      btn.dataset.act = 'look';
+    }
+  }
+  function doAct() {
+    var btn = $('actBtn');
+    if (!btn) return;
+    if (btn.dataset.act === 'talk') talkNearest();
+    else if (btn.dataset.act === 'enter' && world) {
+      var best = null;
+      var bd = 48;
+      world.portals.forEach(function (p) {
+        var d = Math.hypot((p.x + 0.5) * TILE - player.x, (p.y + 0.5) * TILE - player.y);
+        if (d < bd) { bd = d; best = p; }
+      });
+      if (best && bd < 22) usePortal(best.side);
+      else if (best) dest = { x: (best.x + 0.5) * TILE, y: (best.y + 0.5) * TILE };
+    } else {
+      var near = null;
+      var nd = 70;
+      ents.forEach(function (e) {
+        if (e.dead) return;
+        var d = dist(e, player);
+        if (d < nd) { nd = d; near = e; }
+      });
+      if (near) {
+        targetId = near.id;
+        if (near.hostile) { chase = true; autoOn = true; $('questDialog').hidden = true; }
+        if (near.giver) openQuest(near);
+      }
+    }
+  }
+  function syncViewport() {
+    var root = document.documentElement;
+    var vv = window.visualViewport;
+    var top = vv ? vv.offsetTop : 0;
+    var h = vv ? vv.height : window.innerHeight;
+    var cssPx = window.MONDO_PAGE && window.MONDO_PAGE.cssPx ? window.MONDO_PAGE.cssPx : Math.round;
+    root.style.setProperty('--vv-top', cssPx(top) + 'px');
+    root.style.setProperty('--vv-h', cssPx(Math.max(1, h)) + 'px');
+    if (!document.body.classList.contains('is-playing')) {
+      root.style.removeProperty('--mmo-nav');
+      return;
+    }
+    var nav = document.querySelector('.studio-nav');
+    var navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+    var fromScreen = navH >= 36;
+    if (!fromScreen) navH = 44;
+    root.style.setProperty('--mmo-nav', (fromScreen ? cssPx(navH) : navH) + 'px');
+    resize();
+  }
+  function rowsFor(kind, cls, frame) {
+    if (frame === 'walk' && !motionOff() && Math.floor(Date.now() / 160) % 2 === 0) frame = 'idle';
+    var hero = frame === 'walk'
+      ? ['..hh..', '.heeh.', '.ossso', 'obwwbo', '.bbbb.', 'b....b', '.o..o.']
+      : frame === 'atk'
+        ? ['..hh..', '.heeh.', '.ossso', 'obwwwb', '.bbbb.', '.b..b.', 'o....o']
+        : ['..hh..', '.heeh.', '.ossso', 'obwwbo', '.bbbb.', '.b..b.', 'o....o'];
+    if (cls === 'mage') hero[0] = '.tttt.';
+    if (cls === 'paladin') hero[0] = 'yyyyyy';
+    if (cls === 'rogue') hero[0] = '.mmmm.';
+    if (kind === 'wolf') {
       return frame === 'walk'
         ? ['..hh....', 'oeeh....', '.ggggg..', 'g.g..g..']
         : ['..hh....', 'oeeh....', '.ggggg..', '.g.g.g..'];

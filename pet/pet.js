@@ -1,4 +1,772 @@
-[... earlier output omitted: 769 lines, 29301 characters dropped from the start ...]
+(() => {
+'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
+const KEY = 'mondosupreme.pet.v1';
+const HATCH_MS = 15000;
+const DAY_MS = 10 * 60 * 1000;
+const AWAY_CAP = 6 * 60 * 60 * 1000;
+const W = 480;
+const H = 270;
+const FLOOR = 236;
+const MENU = ['feed', 'light', 'play', 'meds', 'clean', 'stats', 'away'];
+const LABELS = {
+  egg: 'Egg', blob: 'Blob Baby', kidchi: 'Kid', teenchi: 'Teen',
+  chefchi: 'Chefchi', captainchi: 'Captainchi', cyberchi: 'Cyberchi', phantomchi: 'Phantomchi'
+};
+const ROOMS = ['bedroom', 'beach', 'matrix', 'garden'];
+const HATS = ['', 'captain', 'chef', 'shades', 'party', 'wizard', 'crown'];
+const SPRITES = {
+  egg: ['  ######  ', ' ######## ', '##########', '##########', ' ######## ', '  ######  '],
+  eggCrack: ['  ######  ', ' ##  #### ', '##### ## #', '###  #####', ' ######## ', '  ######  '],
+  blob: ['   ####   ', ' ######## ', '##o####o##', '##########', ' ######## ', '  ##  ##  '],
+  kidchi: ['    ##    ', '   ####   ', ' ######## ', '##o####o##', '##########', ' ##    ## ', '  ##  ##  '],
+  teenchi: ['   ####   ', ' ######## ', '##o####o##', '##########', '####  ####', ' ##    ## ', '  ##  ##  '],
+  chefchi: ['   ++++   ', '   ++++   ', ' ######## ', '##o####o##', '##########', ' ## ++ ## ', '  ##  ##  '],
+  captainchi: ['  ######  ', ' ######## ', '##o####o##', '##########', '####++####', ' ##    ## ', '  ##  ##  '],
+  cyberchi: ['     #    ', '   ####   ', ' ######## ', '##++++##  ', '##########', ' ##    ## ', '  ##  ##  '],
+  phantomchi: ['   ####   ', ' ######## ', '## #### ##', '##########', '##########', '  ######  ', ' #      # ']
+};
+const FUR = {
+  egg: '#f6f1c8', blob: '#7dff6a', kidchi: '#ffe14a', teenchi: '#7fdfff',
+  chefchi: '#fff4d6', captainchi: '#8eb4ff', cyberchi: '#39ff14', phantomchi: '#d0d0d0'
+};
+const $ = s => document.querySelector(s);
+let pet, mode = 'pet', sel = 0, feedPick = 'meal', note = '', noteUntil = 0;
+let careToastAt = 0;
+let play = null, accHunger = 0, accHappy = 0, accPoop = 0;
+let audioCtx = null, soundOn = false, userMuted = false;
+let serverLive = false, rulesBlocked = false, isOwner = false, myUid = '';
+let listening = false, lastPost = 0, pingsReady = false;
+let remote = {}, seenPing = {};
+let canvas, ctx;
+let petX = 220, petY = FLOOR, petVy = 0, face = 1, blinkUntil = 0, nextBlink = 0;
+let targetX = 300, nextWander = 0, lookX = 240, lookY = 120, lookUntil = 0;
+let rubUntil = 0, lastRub = 0, lastCatch = 0, tool = 'ball';
+let balls = [], snacks = [], bits = [], bugs = [], visitors = [];
+let clock = 0, frames = 0, fps = 0, fpsStamp = 0;
+let reduceMotion = false;
+
+function fresh() {
+  return {
+    name: 'Pip', owner: 'You', shell: 'purple', stage: 'egg', species: 'egg',
+    eggStarted: Date.now(), born: 0, lastSeen: Date.now(), ageMs: 0,
+    hunger: 80, happy: 80, clean: 100, weight: 5, care: 0, snacks: 0, meals: 0, games: 0,
+    poops: 0, sick: false, sleepy: false, light: true, vacation: false,
+    warned: false, gone: false, speciesLocked: '', room: 'bedroom', hat: '', keepsake: null
+  };
+}
+function scaleStat(n) {
+  n = Number(n);
+  if (!isFinite(n)) return 50;
+  if (n >= 0 && n <= 4) return n * 25;
+  return clamp(Math.round(n), 0, 100);
+}
+function load() {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY)); } catch { raw = null; }
+  const base = fresh();
+  if (!raw || typeof raw !== 'object') return base;
+  Object.keys(base).forEach(k => { if (raw[k] !== undefined) base[k] = raw[k]; });
+  base.name = cleanName(base.name) || 'Pip';
+  base.owner = cleanName(base.owner) || 'You';
+  if (!/^(purple|blue|pink|green|yellow)$/.test(base.shell)) base.shell = 'purple';
+  if (ROOMS.indexOf(base.room) < 0) base.room = 'bedroom';
+  if (HATS.indexOf(base.hat) < 0) base.hat = '';
+  base.hunger = scaleStat(base.hunger);
+  base.happy = scaleStat(base.happy);
+  if (raw.clean === undefined) base.clean = clamp(100 - (base.poops | 0) * 22, 0, 100);
+  else base.clean = clamp(base.clean | 0, 0, 100);
+  base.weight = clamp(base.weight | 0, 1, 99);
+  base.poops = clamp(base.poops | 0, 0, 4);
+  base.keepsake = normalizeKeepsake(base.keepsake);
+  return base;
+}
+function save() {
+  const data = {};
+  Object.keys(pet).forEach(k => {
+    if (k === 'keepsake' && !pet.keepsake) return;
+    data[k] = pet[k];
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* full */ }
+}
+function cleanName(v) {
+  return String(v || '').replace(/[^A-Za-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 12);
+}
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+function ageDays(p) { return Math.floor((p.ageMs || 0) / DAY_MS); }
+function ageText(p) {
+  const days = ageDays(p);
+  if (days > 0) return days + (days === 1 ? ' day' : ' days');
+  return '0 days (' + Math.floor((p.ageMs || 0) / 60000) + ' min)';
+}
+function ensureAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch { return null; }
+}
+function tone(freq, dur, type, gain) {
+  if (!soundOn) return;
+  const ac = ensureAudio();
+  if (!ac) return;
+  const o = ac.createOscillator();
+  const g = ac.createGain();
+  o.type = type || 'square';
+  o.frequency.setValueAtTime(freq, ac.currentTime);
+  o.connect(g);
+  g.connect(ac.destination);
+  const t = ac.currentTime;
+  g.gain.setValueAtTime(gain || 0.045, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.start(t);
+  o.stop(t + dur);
+}
+function purr() {
+  tone(196, 0.09, 'sine', 0.05);
+  setTimeout(() => tone(262, 0.1, 'triangle', 0.04), 80);
+  setTimeout(() => tone(330, 0.12, 'sine', 0.035), 170);
+}
+function unlockSound() {
+  if (!userMuted) {
+    soundOn = true;
+    const btn = $('#soundBtn');
+    if (btn) {
+      btn.textContent = 'Mute';
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  }
+  ensureAudio();
+}
+function toast(m) {
+  if (window.mondoToast) window.mondoToast(m, 2200);
+  else (window.mondoToastQueue || (window.mondoToastQueue = [])).push([m, 2200]);
+}
+function spoken(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return '';
+  const key = raw.toUpperCase();
+  if (key === 'STILL AN EGG') {
+    const started = pet && pet.eggStarted ? pet.eggStarted : Date.now();
+    const left = Math.max(0, Math.ceil((HATCH_MS - (Date.now() - started)) / 1000));
+    if (left <= 0) return 'Still an egg — about to hatch';
+    return 'Still an egg — hatches in about ' + left + (left === 1 ? ' second' : ' seconds');
+  }
+  if (key === 'YUCK') return 'Yuck! ' + ((pet && pet.name) || 'Pip') + " isn't sick";
+  if (key === 'PICK A GAME') return 'Pick a game';
+  if (key === 'FULL') return 'Full';
+  const fromFriend = raw.match(/^(.*?)\s+(TREAT|WAVED)$/);
+  if (fromFriend && fromFriend[1]) {
+    return fromFriend[2] === 'TREAT' ? fromFriend[1] + ' sent a treat' : fromFriend[1] + ' waved';
+  }
+  const score = raw.match(/^SCORE (\d+)$/);
+  if (score) return 'Score ' + score[1];
+  const notNum = raw.match(/^NOT (\d+)$/);
+  if (notNum) return 'Not ' + notNum[1];
+  if (raw !== key) return raw;
+  const lower = key.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+function say(text) {
+  note = text;
+  noteUntil = performance.now() + 1500;
+  const line = spoken(text);
+  if (line) toast(line);
+}
+function speciesFor(p) {
+  if (p.stage === 'egg') return 'egg';
+  if (p.stage === 'baby') return 'blob';
+  if (p.stage === 'kid') return 'kidchi';
+  if (p.stage === 'teen') return 'teenchi';
+  if (p.speciesLocked) return p.speciesLocked;
+  if (p.games >= 3 && p.care >= 4) return 'cyberchi';
+  if (p.meals >= 4 && p.care >= 2) return 'chefchi';
+  if (p.care <= 0 || p.snacks >= 5) return 'phantomchi';
+  return 'captainchi';
+}
+function evolve() {
+  if (pet.stage === 'egg' || pet.gone) return;
+  const days = ageDays(pet);
+  let stage = 'baby';
+  if (days >= 4) stage = 'adult';
+  else if (days >= 2) stage = 'teen';
+  else if (days >= 1) stage = 'kid';
+  const prev = pet.stage;
+  pet.stage = stage;
+  if (stage === 'adult') {
+    if (!pet.speciesLocked) pet.speciesLocked = speciesFor(pet);
+    pet.species = pet.speciesLocked;
+  } else pet.species = speciesFor(pet);
+  if (prev !== stage) { tone(520, 0.08); tone(780, 0.12); say(LABELS[pet.species] || stage); burst(petX, petY - 40, 8, 'note'); }
+}
+function hatch() {
+  pet.stage = 'baby';
+  pet.species = 'blob';
+  pet.born = Date.now();
+  pet.ageMs = 0;
+  pet.hunger = 70;
+  pet.happy = 80;
+  pet.clean = 100;
+  pet.weight = 5;
+  tone(660, 0.08);
+  tone(880, 0.12);
+  say('HATCHED');
+  burst(petX, petY - 30, 14, 'heart');
+}
+function catchUp() {
+  const now = Date.now();
+  let elapsed = Math.max(0, now - (pet.lastSeen || now));
+  elapsed = Math.min(elapsed, AWAY_CAP);
+  pet.lastSeen = now;
+  if (pet.gone || pet.vacation) return;
+  if (pet.stage === 'egg') {
+    if (now - pet.eggStarted >= HATCH_MS) hatch();
+    return;
+  }
+  const before = {
+    hunger: pet.hunger,
+    happy: pet.happy,
+    clean: pet.clean,
+    poops: pet.poops | 0,
+    sick: !!pet.sick
+  };
+  pet.ageMs += elapsed;
+  const steps = Math.floor(elapsed / (10 * 60 * 1000));
+  const wasEmpty = pet.hunger < 8 && pet.happy < 8;
+  if (steps > 0) {
+    pet.hunger = Math.max(wasEmpty ? 0 : 12, pet.hunger - Math.min(75, steps * 25));
+    pet.happy = Math.max(wasEmpty ? 0 : 12, pet.happy - Math.min(75, steps * 25));
+    pet.clean = Math.max(0, pet.clean - Math.min(40, steps * 12));
+    pet.poops = Math.min(4, pet.poops + Math.min(2, Math.floor(elapsed / (20 * 60 * 1000))));
+    if (pet.poops >= 3 || pet.clean < 20) pet.sick = true;
+    pet.warned = true;
+  }
+  if (wasEmpty && elapsed > 45 * 60 * 1000) pet.gone = true;
+  evolve();
+  if (steps > 0 && !pet.gone) openAwayCard(before);
+}
+const GIFT = {
+  pebble: { name: 'Sandy pebble', quality: 'Simple' },
+  shell: { name: 'Beach shell', quality: 'Nice' },
+  scallop: { name: 'Striped scallop', quality: 'Fine' },
+  conch: { name: 'Spiral conch', quality: 'Rare' }
+};
+const AWAY_LABEL = { meal: 'Feed a meal', clean: 'Clean up', meds: 'Give medicine' };
+let awayChoice = 'meal';
+function normalizeKeepsake(v) {
+  if (!v || typeof v !== 'object') return null;
+  if (!GIFT[v.id]) return null;
+  const at = Number(v.at);
+  return { id: v.id, at: isFinite(at) ? at : 0 };
+}
+function giftFor(care) {
+  const score = care | 0;
+  if (score >= 12) return Object.assign({ id: 'conch' }, GIFT.conch);
+  if (score >= 6) return Object.assign({ id: 'scallop' }, GIFT.scallop);
+  if (score >= 2) return Object.assign({ id: 'shell' }, GIFT.shell);
+  return Object.assign({ id: 'pebble' }, GIFT.pebble);
+}
+function awayLines(before) {
+  const lines = [];
+  if (pet.hunger < before.hunger) lines.push('Got hungry');
+  if (pet.happy < before.happy) lines.push('Got lonely');
+  const messes = (pet.poops | 0) - (before.poops | 0);
+  if (messes === 1) lines.push('Made a mess');
+  else if (messes > 1) lines.push('Made ' + messes + ' messes');
+  if (pet.clean < before.clean) lines.push('Got grimy');
+  if (!before.sick && pet.sick) lines.push('Caught a cold');
+  if (!lines.length) lines.push('Held steady');
+  return lines;
+}
+function urgentAct() {
+  let feed = 100 - clamp(pet.hunger | 0, 0, 100);
+  if ((pet.hunger | 0) < 25) feed += 30;
+  const mess = (100 - clamp(pet.clean | 0, 0, 100)) + (pet.poops | 0) * 18;
+  const sick = pet.sick ? 110 : 0;
+  let best = 'meal';
+  let score = feed;
+  if (mess > score) { best = 'clean'; score = mess; }
+  if (sick > score) best = 'meds';
+  return best;
+}
+function svgEl(name, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+  Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+  return el;
+}
+function drawGift(host, id) {
+  if (!host) return;
+  const svg = svgEl('svg', { viewBox: '0 0 72 72', focusable: 'false' });
+  svg.appendChild(svgEl('circle', { cx: '36', cy: '36', r: '33', fill: '#f6edd8' }));
+  if (id === 'conch') {
+    svg.appendChild(svgEl('path', { d: 'M16 48c0-8 8-18 18-20 12-2 22 4 24 12 1 6-2 10-8 12 6 1 10 6 8 12-4 10-28 12-40 2-4-4-6-10-2-18z', fill: '#fb7185', stroke: '#1c1917', 'stroke-width': '2', 'stroke-linejoin': 'round' }));
+    svg.appendChild(svgEl('path', { d: 'M34 30c8-8 20-6 22 2-6 2-12 2-16 6-2-4-4-6-6-8z', fill: '#ffe4e6', stroke: '#9f1239', 'stroke-width': '1.5', 'stroke-linejoin': 'round' }));
+    svg.appendChild(svgEl('circle', { cx: '50', cy: '24', r: '3.2', fill: '#fff', stroke: '#1c1917', 'stroke-width': '1.5' }));
+  } else if (id === 'scallop') {
+    svg.appendChild(svgEl('path', { d: 'M36 56 L14 42 C10 30 14 16 36 12 C58 16 62 30 58 42 Z', fill: '#fecdd3', stroke: '#1c1917', 'stroke-width': '2', 'stroke-linejoin': 'round' }));
+    ['M36 54 L36 16', 'M36 54 L24 18', 'M36 54 L48 18', 'M36 54 L16 28', 'M36 54 L56 28'].forEach(d => {
+      svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: '#9f1239', 'stroke-width': '1.5', 'stroke-linecap': 'round' }));
+    });
+    svg.appendChild(svgEl('circle', { cx: '36', cy: '54', r: '3', fill: '#1c1917' }));
+  } else if (id === 'shell') {
+    svg.appendChild(svgEl('path', { d: 'M36 56 L18 44 C14 32 18 20 36 16 C54 20 58 32 54 44 Z', fill: '#fdba74', stroke: '#1c1917', 'stroke-width': '2', 'stroke-linejoin': 'round' }));
+    ['M36 54 L36 20', 'M36 54 L26 24', 'M36 54 L46 24'].forEach(d => {
+      svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: '#9a3412', 'stroke-width': '1.6', 'stroke-linecap': 'round' }));
+    });
+    svg.appendChild(svgEl('circle', { cx: '36', cy: '54', r: '3', fill: '#1c1917' }));
+  } else {
+    svg.appendChild(svgEl('ellipse', { cx: '36', cy: '40', rx: '20', ry: '13', fill: '#d6d3d1', stroke: '#1c1917', 'stroke-width': '2' }));
+    svg.appendChild(svgEl('ellipse', { cx: '28', cy: '36', rx: '7', ry: '3.5', fill: '#f5f5f4' }));
+    svg.appendChild(svgEl('ellipse', { cx: '44', cy: '44', rx: '3.5', ry: '2', fill: '#a8a29e' }));
+  }
+  host.replaceChildren(svg);
+}
+function runAwayAct() {
+  if (awayChoice === 'clean') doBath();
+  else if (awayChoice === 'meds') doMeds();
+  else doFeed('meal');
+}
+function openAwayCard(before) {
+  if (!pet || pet.gone || pet.vacation || pet.stage === 'egg') return;
+  const lines = awayLines(before);
+  const gift = giftFor(pet.care);
+  pet.keepsake = { id: gift.id, at: Date.now() };
+  awayChoice = urgentAct();
+  const dialog = $('#awayDialog');
+  const list = $('#awayChanges');
+  if (!dialog || !list) return;
+  list.replaceChildren();
+  lines.forEach(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    list.appendChild(li);
+  });
+  const figure = $('#awayGift');
+  if (figure) figure.dataset.gift = gift.id;
+  const name = $('#awayGiftName');
+  const quality = $('#awayGiftQuality');
+  if (name) name.textContent = gift.name;
+  if (quality) quality.textContent = gift.quality;
+  drawGift($('#awayArt'), gift.id);
+  const act = $('#awayAct');
+  if (act) act.textContent = AWAY_LABEL[awayChoice] || AWAY_LABEL.meal;
+  dialog.returnValue = '';
+  save();
+  if (!dialog.open && typeof dialog.showModal === 'function') dialog.showModal();
+}
+function bindAwayDialog() {
+  const dialog = $('#awayDialog');
+  if (!dialog || dialog.dataset.bound) return;
+  dialog.dataset.bound = '1';
+  dialog.addEventListener('close', () => {
+    const choice = dialog.returnValue;
+    dialog.returnValue = '';
+    if (choice === 'act') runAwayAct();
+  });
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let pressedOutside = false;
+    const outside = e => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    dialog.addEventListener('pointerdown', e => { pressedOutside = outside(e); });
+    dialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e)) dialog.close(); });
+  }
+}
+function nightNow() {
+  const h = new Date().getHours();
+  return h >= 22 || h < 7;
+}
+function tick() {
+  const now = Date.now();
+  const dt = Math.min(2000, Math.max(0, now - pet.lastSeen));
+  pet.lastSeen = now;
+  if (pet.vacation || pet.gone) { save(); paintStatus(); return; }
+  if (pet.stage === 'egg') {
+    if (now - pet.eggStarted >= HATCH_MS) hatch();
+    save();
+    paintStatus();
+    return;
+  }
+  pet.ageMs += dt;
+  pet.sleepy = nightNow() || Math.floor(pet.ageMs / 50000) % 4 === 3;
+  accHunger += dt;
+  accHappy += dt;
+  accPoop += dt;
+  if (accHunger >= 30000) {
+    accHunger = 0;
+    pet.hunger = Math.max(0, pet.hunger - 8);
+    if (pet.hunger < 30) say('HUNGRY');
+  }
+  let happyEvery = 35000;
+  if (pet.sleepy && pet.light) happyEvery = 14000;
+  else if (!pet.sleepy && !pet.light) happyEvery = 22000;
+  else if (pet.sleepy && !pet.light) happyEvery = 50000;
+  if (accHappy >= happyEvery) {
+    accHappy = 0;
+    if (!(pet.sleepy && !pet.light)) pet.happy = Math.max(0, pet.happy - 6);
+  }
+  if (accPoop >= 45000 && pet.poops < 4) {
+    accPoop = 0;
+    pet.poops += 1;
+    pet.clean = Math.max(0, pet.clean - 18);
+    say('POOP');
+    if (pet.poops >= 3 || pet.clean < 15) { pet.sick = true; pet.care = Math.max(-8, pet.care - 1); }
+  }
+  if (pet.hunger < 8 && pet.happy < 8) {
+    pet.warned = true;
+    if (!pet.criticalSince) pet.criticalSince = now;
+    else if (now - pet.criticalSince > 120000) pet.gone = true;
+  } else pet.criticalSince = 0;
+  evolve();
+  save();
+  paintStatus();
+}
+function alive() { return pet && !pet.gone && pet.stage !== 'egg'; }
+function refuseEgg() { say('STILL AN EGG'); tone(120, 0.08); }
+function doFeed(kind) {
+  if (pet.gone) return;
+  if (pet.stage === 'egg') return refuseEgg();
+  unlockSound();
+  if (kind === 'meal') {
+    const before = pet.hunger;
+    pet.hunger = Math.min(100, pet.hunger + 42);
+    pet.weight = Math.min(99, pet.weight + 1);
+    pet.meals += 1;
+    pet.care += 1;
+    say(before >= 92 ? 'FULL' : 'YUM');
+    careToastAt = performance.now();
+    tone(700, 0.06);
+    dropSnack(petX + face * 36, FLOOR - 20, 'burger');
+  } else {
+    pet.happy = Math.min(100, pet.happy + 30);
+    pet.hunger = Math.min(100, pet.hunger + 14);
+    pet.weight = Math.min(99, pet.weight + 2);
+    pet.snacks += 1;
+    if (pet.snacks >= 4 && pet.snacks > pet.meals + 1) { pet.sick = true; say('TOO MUCH CAKE'); }
+    else say('TREAT');
+    careToastAt = performance.now();
+    tone(840, 0.05);
+    dropSnack(petX + face * 28, FLOOR - 28, 'cone');
+  }
+  save();
+  paintStatus();
+}
+function toggleLight() {
+  pet.light = !pet.light;
+  say(pet.light ? 'LIGHT ON' : 'LIGHTS OUT');
+  tone(pet.light ? 600 : 300, 0.05);
+  save();
+}
+function doMeds() {
+  if (pet.gone) return;
+  if (pet.stage === 'egg') return refuseEgg();
+  unlockSound();
+  if (pet.sick || pet.clean < 40) {
+    pet.sick = false;
+    pet.clean = Math.min(100, pet.clean + 28);
+    pet.care += 1;
+    say('ALL BETTER');
+    tone(880, 0.1);
+    burst(petX, petY - 46, 6, 'note');
+  } else { pet.happy = Math.max(0, pet.happy - 8); say('YUCK'); tone(140, 0.08); }
+  save();
+  paintStatus();
+}
+function doBath() {
+  if (pet.gone) return;
+  if (pet.stage === 'egg') return refuseEgg();
+  unlockSound();
+  pet.poops = 0;
+  pet.clean = 100;
+  pet.care += 1;
+  if (pet.sick && pet.hunger > 20) pet.sick = false;
+  say('BUBBLES');
+  tone(520, 0.05, 'sine');
+  for (let i = 0; i < 10; i++) bits.push({ x: petX + (Math.random() - 0.5) * 40, y: petY - 10, vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 40, life: 1, kind: 'bubble' });
+  save();
+  paintStatus();
+}
+function toggleVacation() {
+  if (pet.stage === 'egg' || pet.gone) { say('NOT YET'); return; }
+  pet.vacation = !pet.vacation;
+  say(pet.vacation ? 'SITTER ON' : 'WELCOME HOME');
+  tone(pet.vacation ? 400 : 250, 0.08);
+  save();
+  paintStatus();
+}
+function setHat(id) {
+  if (HATS.indexOf(id) < 0) return;
+  pet.hat = pet.hat === id ? '' : id;
+  say(pet.hat ? 'LOOKING SHARP' : 'HAT OFF');
+  tone(640, 0.05, 'square');
+  document.querySelectorAll('button[data-hat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hat === pet.hat)));
+  save();
+}
+function setRoom(id) {
+  if (ROOMS.indexOf(id) < 0) return;
+  pet.room = id;
+  document.querySelectorAll('button[data-room]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === id)));
+  say(id.toUpperCase());
+  save();
+}
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function scrollLcdIntoView() {
+  const bezel = document.querySelector('.lcd-bezel');
+  if (!bezel || typeof bezel.scrollIntoView !== 'function') return;
+  bezel.scrollIntoView({
+    block: 'start',
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+  });
+}
+function startPlay(type) {
+  if (pet.gone) return;
+  if (pet.stage === 'egg') return refuseEgg();
+  if (pet.sick && type !== 'mind') { say('TOO SICK'); return; }
+  unlockSound();
+  mode = 'game';
+  if (type === 'catch') play = { type, left: 20000, basket: 220, items: [], score: 0, spawn: 0 };
+  else if (type === 'jump') play = { type, y: FLOOR, vy: 0, obs: [], passed: 0, spawn: 400, over: false, run: 0 };
+  else play = { type: 'mind', secret: 1 + Math.floor(Math.random() * 20), low: 1, high: 20, mid: 10, guesses: 6, done: '' };
+  const pick = $('#gamePick');
+  const pads = $('#gamePads');
+  if (pick) pick.hidden = true;
+  if (pads) pads.hidden = false;
+  say(type === 'catch' ? 'CATCH SNACKS' : type === 'jump' ? 'JUMP' : 'HIGH OR LOW');
+  paintStatus();
+  scrollLcdIntoView();
+}
+function finishPlay(won, score) {
+  if (won) {
+    pet.happy = Math.min(100, pet.happy + Math.min(36, 8 + score * 4));
+    pet.games += 1;
+    pet.care += 1;
+    pet.weight = Math.max(1, pet.weight - 1);
+    burst(petX, petY - 40, 10, 'note');
+    tone(880, 0.08);
+  } else tone(140, 0.08);
+  say(won ? ('SCORE ' + score) : 'MISSED');
+  play = null;
+  mode = 'pet';
+  const pads = $('#gamePads');
+  if (pads) pads.hidden = true;
+  save();
+  paintStatus();
+}
+function mindAnswer(dir) {
+  if (!play || play.type !== 'mind' || play.done) return;
+  const secret = play.secret;
+  const mid = play.mid;
+  if (dir === 'same') {
+    if (secret === mid) { play.done = 'yes'; finishPlay(true, 6); return; }
+    play.guesses -= 1;
+    say('NOT ' + mid);
+  } else if ((dir === 'higher' && secret > mid) || (dir === 'lower' && secret < mid)) {
+    if (secret > mid) play.low = mid + 1;
+    else play.high = mid - 1;
+    play.mid = Math.round((play.low + play.high) / 2);
+    tone(720, 0.05);
+    if (play.low >= play.high) { play.mid = play.low; play.done = 'yes'; finishPlay(true, play.guesses); return; }
+    say(dir === 'higher' ? 'HIGHER' : 'LOWER');
+  } else if (secret === mid) {
+    play.done = 'yes';
+    finishPlay(true, play.guesses);
+    return;
+  } else {
+    play.guesses -= 1;
+    tone(140, 0.06);
+    say('NOPE');
+  }
+  if (play && play.guesses <= 0) finishPlay(false, 0);
+}
+function onA() {
+  if (pet.gone) return;
+  if (play && play.type === 'catch') { play.basket = Math.max(24, play.basket - 36); return; }
+  if (play && play.type === 'jump') { jumpPet(); return; }
+  if (play && play.type === 'mind') return mindAnswer('lower');
+  if (mode === 'feed') { feedPick = feedPick === 'meal' ? 'snack' : 'meal'; tone(480, 0.04); return; }
+  if (mode === 'stats') { mode = 'pet'; return; }
+  sel = (sel + 1) % MENU.length;
+  tone(480, 0.04);
+  paintStatus();
+}
+function onB() {
+  if (pet.gone) return resetEgg();
+  if (play && play.type === 'catch') { play.basket = Math.min(W - 24, play.basket + 36); return; }
+  if (play && play.type === 'jump') return jumpPet();
+  if (play && play.type === 'mind') return mindAnswer('same');
+  if (mode === 'feed') { doFeed(feedPick); mode = 'pet'; return; }
+  if (mode === 'stats') { mode = 'pet'; return; }
+  const id = MENU[sel];
+  if (id === 'feed') { if (pet.stage === 'egg') return refuseEgg(); mode = 'feed'; feedPick = 'meal'; tone(520, 0.05); return; }
+  if (id === 'light') return toggleLight();
+  if (id === 'play') return showGames();
+  if (id === 'meds') return doMeds();
+  if (id === 'clean') return doBath();
+  if (id === 'stats') { mode = 'stats'; return; }
+  if (id === 'away') return toggleVacation();
+}
+function onC() {
+  if (play) finishPlay(false, play.score || 0);
+  mode = 'pet';
+  const pads = $('#gamePads');
+  const pick = $('#gamePick');
+  if (pads) pads.hidden = true;
+  if (pick) pick.hidden = true;
+  tone(220, 0.04);
+}
+function showGames() {
+  if (pet.gone) return;
+  if (pet.stage === 'egg') return refuseEgg();
+  const pick = $('#gamePick');
+  if (pick) pick.hidden = false;
+  say('PICK A GAME');
+  scrollLcdIntoView();
+}
+function act(name) {
+  if (name === 'meal') return doFeed('meal');
+  if (name === 'snack') { tool = 'snack'; return doFeed('snack'); }
+  if (name === 'ball') { tool = 'ball'; tossBall(petX + face * 70, FLOOR - 80); say('FETCH'); return; }
+  if (name === 'light') return toggleLight();
+  if (name === 'play') return showGames();
+  if (name === 'meds') return doMeds();
+  if (name === 'clean') return doBath();
+  if (name === 'stats') { mode = mode === 'stats' ? 'pet' : 'stats'; return; }
+  if (name === 'away') return toggleVacation();
+  if (name === 'dress') {
+    const row = $('#hatRow');
+    if (row) row.hidden = !row.hidden;
+  }
+}
+function resetEgg() {
+  const shell = pet.shell, name = pet.name, owner = pet.owner, room = pet.room;
+  pet = fresh();
+  pet.shell = shell;
+  pet.name = name;
+  pet.owner = owner;
+  pet.room = room;
+  pet.eggStarted = Date.now();
+  mode = 'pet';
+  play = null;
+  const pads = $('#gamePads');
+  if (pads) pads.hidden = true;
+  say('NEW EGG');
+  save();
+}
+function burst(x, y, n, kind) {
+  for (let i = 0; i < n; i++) {
+    bits.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 80,
+      vy: -30 - Math.random() * 70,
+      life: 1,
+      kind
+    });
+  }
+}
+function dropSnack(x, y, kind) {
+  snacks.push({ x, y, vx: (Math.random() - 0.5) * 40, vy: -20, kind: kind || 'pizza', r: 8 });
+  if (snacks.length > 6) snacks.shift();
+}
+function tossBall(x, y) {
+  balls.push({ x: petX, y: petY - 30, vx: (x - petX) * 1.4, vy: Math.min(-80, (y - petY) * 1.2), r: 9 });
+  if (balls.length > 4) balls.shift();
+  tone(500, 0.04, 'square');
+}
+function rubPet() {
+  if (!alive()) { if (pet.stage === 'egg') { say('WARM'); petVy = -3; } return; }
+  const now = performance.now();
+  rubUntil = now + 280;
+  unlockSound();
+  if (now - lastRub > 420) {
+    lastRub = now;
+    pet.happy = Math.min(100, pet.happy + 7);
+    burst(petX, petY - 48, 4, 'heart');
+    burst(petX + 10, petY - 36, 2, 'note');
+    purr();
+    say('PURR');
+    save();
+    paintStatus();
+  }
+}
+function jumpPet() {
+  if (play && play.type === 'jump' && play.y >= FLOOR - 1) play.vy = -7.2;
+  else if (!play && petY >= FLOOR - 1) petVy = -7;
+}
+function canvasPoint(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * W;
+  const y = ((e.clientY - rect.top) / rect.height) * H;
+  return { x, y };
+}
+function nearPet(x, y) {
+  const rows = SPRITES[spriteKey()] || SPRITES.blob;
+  const scale = 5;
+  const halfW = rows[0].length * scale * 0.5 + 28;
+  const top = petY - rows.length * scale - 36;
+  return Math.abs(x - petX) <= halfW && y >= top && y <= petY + 18;
+}
+function onPointerDown(e) {
+  if (!canvas) return;
+  canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+  const p = canvasPoint(e);
+  lookX = p.x; lookY = p.y; lookUntil = performance.now() + 2500;
+  if (play && play.type === 'catch') { play.basket = p.x; return; }
+  if (play && play.type === 'jump') { jumpPet(); return; }
+  if (play && play.type === 'mind') return;
+  if (nearPet(p.x, p.y)) { rubPet(); return; }
+  unlockSound();
+  if (tool === 'snack') dropSnack(p.x, p.y - 10, Math.random() < 0.5 ? 'pizza' : 'burger');
+  else tossBall(p.x, p.y);
+}
+function onPointerMove(e) {
+  if (!canvas) return;
+  const p = canvasPoint(e);
+  lookX = p.x; lookY = p.y; lookUntil = performance.now() + 1800;
+  if (play && play.type === 'catch') { play.basket = p.x; return; }
+  if (e.buttons && nearPet(p.x, p.y)) rubPet();
+}
+function moodName() {
+  if (!pet || pet.gone) return 'gone';
+  if (pet.stage === 'egg') return 'egg';
+  if (play) return play.type;
+  if (pet.vacation) return 'sitter';
+  if (!pet.light && (pet.sleepy || nightNow())) return 'nap';
+  if (pet.sick || pet.clean < 32) return 'shiver';
+  if (pet.hunger < 34) return 'hungry';
+  if (pet.happy > 72) return 'joy';
+  if (balls.length || snacks.length) return 'chase';
+  return 'wander';
+}
+function stepWorld(dt) {
+  clock += dt;
+  const sec = dt / 1000;
+  bits.forEach(b => {
+    b.x += b.vx * sec;
+    b.y += b.vy * sec;
+    b.vy += 40 * sec;
+    b.life -= sec * 0.7;
+  });
+  bits = bits.filter(b => b.life > 0);
+  bugs.forEach(b => {
+    b.t += dt;
+    b.x += Math.sin(b.t / 300) * 18 * sec + b.vx * sec;
+    b.y += Math.cos(b.t / 420) * 12 * sec;
     if (b.x < 10) b.x = W - 10;
     if (b.x > W - 10) b.x = 10;
   });

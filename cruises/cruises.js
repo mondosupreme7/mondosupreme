@@ -1,4 +1,473 @@
-[... earlier output omitted: 470 lines, 16799 characters dropped from the start ...]
+(function () {
+  'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
+
+  var CLASS_ORDER = ['Vision', 'Voyager', 'Radiance', 'Freedom', 'Oasis', 'Quantum', 'Icon'];
+  var NAV = {
+    0: 'Under way',
+    1: 'At anchor',
+    2: 'Not under command',
+    3: 'Restricted manoeuvrability',
+    4: 'Constrained by draught',
+    5: 'Moored',
+    6: 'Aground',
+    7: 'Fishing',
+    8: 'Under sail'
+  };
+  var PORTS = {
+    USMIA: 'Miami',
+    USTPA: 'Tampa',
+    USSAN: 'San Diego',
+    USGAL: 'Galveston',
+    USPCV: 'Port Canaveral',
+    USBAY: 'Cape Liberty, Bayonne',
+    BSNAS: 'Nassau',
+    BHNAS: 'Nassau',
+    BSCOC: 'CocoCay',
+    PRSJU: 'San Juan',
+    MXSJD: 'San José del Cabo',
+    MXCZM: 'Cozumel',
+    CZMMEX: 'Cozumel',
+    HRSPU: 'Split',
+    HRDBV: 'Dubrovnik',
+    ITNAP: 'Naples',
+    ESBCN: 'Barcelona',
+    JPNGS: 'Nagasaki',
+    HKHKG: 'Hong Kong',
+    PFPPT: 'Papeete',
+    TCGDT: 'Grand Turk',
+    KNBAS: 'Basseterre',
+    VUVLI: 'Port Vila',
+    ARUBA: 'Aruba'
+  };
+
+  var fleet = [];
+  var positions = {ships: {}, attribution: {}, updated: ''};
+  var markers = Object.create(null);
+  var wakes = Object.create(null);
+  var wakesOn = true;
+  var selected = '';
+  var map;
+  var countTimer = 0;
+  var countChoice = null;
+  var countDefault = null;
+  try { wakesOn = localStorage.getItem('mondosupreme.wakes.v1') !== '0'; } catch (e) { wakesOn = true; }
+
+  document.getElementById('yr').textContent = String(new Date().getFullYear());
+
+  L.Icon.Default.mergeOptions({
+    iconUrl: 'vendor/leaflet/images/marker-icon.png',
+    iconRetinaUrl: 'vendor/leaflet/images/marker-icon-2x.png',
+    shadowUrl: 'vendor/leaflet/images/marker-shadow.png'
+  });
+
+  map = L.map('map', {
+    preferCanvas: true,
+    renderer: L.canvas({padding: 0.5}),
+    worldCopyJump: true,
+    minZoom: 2,
+    fadeAnimation: false,
+    zoomAnimation: true,
+    zoomControl: false
+  });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  L.control.zoom({position: 'bottomright'}).addTo(map);
+  map.fitBounds([[23.0, -84.5], [31.0, -73.5]], {padding: [12, 12], animate: false});
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (map) map.invalidateSize(false); }, 150);
+  });
+
+  document.getElementById('q').addEventListener('input', renderList);
+  document.getElementById('sort').addEventListener('change', renderList);
+  document.getElementById('fit').addEventListener('click', fitFleet);
+
+  function el(tag, text, className) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function posOf(ship) {
+    var ships = positions.ships || {};
+    var row = ships[ship.mmsi];
+    return row && typeof row === 'object' ? row : null;
+  }
+
+  function localTime(iso) {
+    var time = Date.parse(iso);
+    if (!Number.isFinite(time)) return 'Unknown time';
+    return new Date(time).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'});
+  }
+
+  function agePhrase(iso) {
+    var time = Date.parse(iso);
+    if (!Number.isFinite(time)) return '';
+    var seconds = Math.max(0, Math.round((Date.now() - time) / 1000));
+    if (seconds < 60) return seconds + 's ago';
+    var minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return minutes + 'm ' + (seconds % 60) + 's ago';
+    var hours = Math.floor(minutes / 60);
+    if (hours < 48) return hours + 'h ' + (minutes % 60) + 'm ago';
+    return Math.round(hours / 24) + ' days ago';
+  }
+
+  var FRESH_MS = 2 * 60 * 60 * 1000;
+  var STALE_MS = 6 * 60 * 60 * 1000;
+  var QUIET_MS = 24 * 60 * 60 * 1000;
+  var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var TRACK_GAP_H = 6;
+  var TRACK_SPEED = 30;
+  var HIT_PX = 22;
+  var DR_CAP_MS = 15 * 60 * 1000;
+  function fixAge(row) {
+    var heard = heardMs(row);
+    return heard ? Date.now() - heard : Infinity;
+  }
+  function displayPos(row) {
+    if (!row || typeof row.lat !== 'number' || typeof row.lon !== 'number') return null;
+    var age = fixAge(row);
+    var staleFix = age > STALE_MS;
+    if (age > FRESH_MS) return {lat: row.lat, lon: row.lon, estimated: false, stale: staleFix};
+    var sog = typeof row.sog === 'number' ? row.sog : 0;
+    var course = typeof row.cog === 'number' ? row.cog : (typeof row.heading === 'number' ? row.heading : null);
+    if (!(sog > 0.5 && course != null && age > 2000)) return {lat: row.lat, lon: row.lon, estimated: false, stale: false};
+    var hours = Math.min(age, DR_CAP_MS) / 3600000;
+    var nm = Math.min(sog * hours, 5);
+    var rad = course * Math.PI / 180;
+    var dLat = (nm / 60) * Math.cos(rad);
+    var cosLat = Math.cos(row.lat * Math.PI / 180);
+    var dLon = (nm / 60) * Math.sin(rad) / (Math.abs(cosLat) < 0.2 ? 0.2 : cosLat);
+    return {lat: row.lat + dLat, lon: row.lon + dLon, estimated: true, stale: false};
+  }
+  function nmBetween(a, b) {
+    var dLat = (b.lat - a.lat) * Math.PI / 180;
+    var dLon = (b.lon - a.lon) * Math.PI / 180;
+    var lat1 = a.lat * Math.PI / 180;
+    var lat2 = b.lat * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * 3440.065 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function stale(iso) {
+    var time = Date.parse(iso);
+    return Number.isFinite(time) && Date.now() - time > 12 * 60 * 60 * 1000;
+  }
+
+  function portName(token) {
+    var trimmed = token.trim();
+    if (!trimmed) return '';
+    var key = trimmed.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return PORTS[key] ? PORTS[key] + ' (' + trimmed + ')' : trimmed;
+  }
+
+  function destinationText(raw) {
+    if (!raw) return '';
+    return raw.split(/\s*>+\s*/).map(portName).filter(Boolean).join(' → ');
+  }
+
+  function areaText(row) {
+    if (!row) return 'No position yet';
+    if (row.near) return row.near;
+    if (typeof row.lat === 'number' && typeof row.lon === 'number') {
+      return Math.abs(row.lat).toFixed(2) + '° ' + (row.lat >= 0 ? 'N' : 'S') + ', ' +
+        Math.abs(row.lon).toFixed(2) + '° ' + (row.lon >= 0 ? 'E' : 'W');
+    }
+    return 'No position yet';
+  }
+
+  function motionText(row) {
+    if (!row) return 'Speed not reported';
+    var parts = [];
+    if (typeof row.sog === 'number') parts.push(row.sog.toFixed(1) + ' kn');
+    if (typeof row.heading === 'number') parts.push('heading ' + row.heading + '°');
+    else if (typeof row.cog === 'number') parts.push('course ' + Math.round(row.cog) + '°');
+    return parts.length ? parts.join(' · ') : 'Speed not reported';
+  }
+
+  function portText(row) {
+    if (!row) return 'Port not reported';
+    var status = NAV[row.navStatus] || '';
+    var dest = destinationText(row.destination || '');
+    var here = row.navStatus === 1 || row.navStatus === 5;
+    if (here) {
+      var place = row.near || areaText(row);
+      return (status ? status + ' near ' + place : 'Near ' + place) + (dest ? '. Next: ' + dest : '');
+    }
+    if (status && dest) return status + '. Next: ' + dest;
+    if (dest) return 'Next: ' + dest;
+    if (status) return status;
+    return 'Port not reported';
+  }
+
+  function etaText(row) {
+    if (!row || !row.eta) return '';
+    var eta = String(row.eta).trim();
+    if (/^\d{2}-\d{2}\s+\d{2}:\d{2}$/.test(eta)) return 'AIS ETA ' + eta + ' UTC';
+    return 'AIS ETA ' + eta;
+  }
+
+  function popupLine(label, text) {
+    var line = el('div', null, 'popup-row');
+    line.append(el('b', label + ' '));
+    line.append(document.createTextNode(text));
+    return line;
+  }
+
+  function coordText(row) {
+    if (!row || typeof row.lat !== 'number' || typeof row.lon !== 'number') return '';
+    return Math.abs(row.lat).toFixed(2) + '° ' + (row.lat >= 0 ? 'N' : 'S') + ', ' +
+      Math.abs(row.lon).toFixed(2) + '° ' + (row.lon >= 0 ? 'E' : 'W');
+  }
+
+  function popupNode(ship, row) {
+    var box = el('div', null, 'ship-popup');
+    var age = row ? fixAge(row) : Infinity;
+    var staleFix = !row || age > STALE_MS;
+    box.append(el('strong', ship.name, 'popup-title'));
+    if (age > WEEK_MS) box.append(el('div', 'Not seen in over 7 days.', 'popup-note'));
+    box.append(popupLine('Status', staleFix ? ('Last seen ' + (row && row.seen ? agePhrase(row.seen) : 'a while ago')) : (NAV[row.navStatus] || 'Reported')));
+    if (!staleFix) box.append(popupLine('Speed', motionText(row)));
+    if (row && row.seen) box.append(popupLine('Last seen', localTime(row.seen) + ' (' + agePhrase(row.seen) + ')'));
+    else box.append(popupLine('Last seen', 'No report yet'));
+    box.append(popupLine('Destination', destinationText(row && row.destination) || 'Not reported'));
+    var extra = el('div', null, 'popup-extra');
+    extra.hidden = true;
+    extra.append(popupLine('Class', ship.class));
+    var coords = coordText(row);
+    if (coords) extra.append(popupLine('Where', coords));
+    var eta = etaText(row);
+    if (eta) extra.append(popupLine('ETA', eta));
+    extra.append(el('div', 'IMO ' + ship.imo, 'popup-note'));
+    var shown = displayPos(row);
+    if (shown && shown.estimated) extra.append(el('div', 'Moved a short way along the last reported course.', 'popup-note'));
+    var toggle = el('button', 'Details', 'popup-more');
+    toggle.type = 'button';
+    toggle.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      extra.hidden = !extra.hidden;
+      toggle.textContent = extra.hidden ? 'Details' : 'Hide details';
+    });
+    box.append(toggle);
+    box.append(extra);
+    return box;
+  }
+
+  var POPUP_OPTIONS = {
+    className: 'ship-callout',
+    maxWidth: 240,
+    minWidth: 180,
+    autoPan: true,
+    keepInView: true,
+    autoPanPaddingTopLeft: [12, 12],
+    autoPanPaddingBottomRight: [12, 84],
+    closeButton: true
+  };
+
+  var HOME_BOUNDS = L.latLngBounds([23.0, -84.5], [31.0, -73.5]);
+  function showHome() {
+    if (!map) return;
+    map.fitBounds(HOME_BOUNDS, {padding: [12, 12], animate: false});
+  }
+  function fitFleet() {
+    var bounds = L.latLngBounds([]);
+    fleet.forEach(function (ship) {
+      var row = posOf(ship);
+      if (row && typeof row.lat === 'number' && typeof row.lon === 'number') bounds.extend([row.lat, row.lon]);
+    });
+    if (bounds.isValid()) map.fitBounds(bounds, {padding: [24, 24], maxZoom: 3, animate: true});
+  }
+
+  function tamePopup() {
+    var closer = document.querySelector('.leaflet-popup-close-button');
+    if (closer) closer.removeAttribute('href');
+  }
+
+  function holdScroll(fn) {
+    var x = window.scrollX;
+    var y = window.scrollY;
+    fn();
+    window.scrollTo(x, y);
+    requestAnimationFrame(function () { window.scrollTo(x, y); });
+  }
+
+  function selectShip(mmsi, fromMap) {
+    selected = mmsi;
+    var ship = fleet.filter(function (item) { return item.mmsi === mmsi; })[0];
+    var row = ship ? posOf(ship) : null;
+    drawMarkers();
+    Object.keys(markers).forEach(function (key) { paintDot(markers[key], key === mmsi); });
+    renderList();
+    var shown = row ? displayPos(row) : null;
+    if (!(shown && markers[mmsi])) return;
+    var open = function () {
+      map.setView([shown.lat, shown.lon], Math.max(map.getZoom(), 5), {animate: !fromMap});
+      markers[mmsi].hit.setPopupContent(popupNode(ship, row));
+      var opened = markers[mmsi].hit.getPopup();
+      if (opened) opened._mondoCluster = false;
+      markers[mmsi].hit.openPopup();
+      tamePopup();
+    };
+    if (fromMap) holdScroll(open);
+    else open();
+    if (!fromMap) document.querySelector('.ship-map').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  function dotColor(active, staleFix) {
+    if (staleFix) return '#94a3b8';
+    return active ? '#1d4ed8' : '#c8553d';
+  }
+
+  function paintDot(entry, active) {
+    if (!entry || !entry.dot) return;
+    var row = posOf(entry.ship);
+    var quiet = !row || fixAge(row) > QUIET_MS;
+    if (quiet) {
+      entry.dot.setStyle({
+        radius: 5,
+        weight: 2,
+        color: active ? '#1d4ed8' : '#64748b',
+        fillColor: '#64748b',
+        fillOpacity: 0,
+        opacity: 1
+      });
+      return;
+    }
+    entry.dot.setStyle({
+      radius: 5,
+      weight: 2,
+      color: '#ffffff',
+      fillColor: dotColor(active, false),
+      fillOpacity: 1,
+      opacity: 1
+    });
+  }
+
+  function nearbyEntries(latlng) {
+    if (!map || !latlng) return [];
+    var here = map.latLngToContainerPoint(latlng);
+    var found = [];
+    Object.keys(markers).forEach(function (key) {
+      var entry = markers[key];
+      if (!entry || !entry.hit || !map.hasLayer(entry.hit)) return;
+      var there = entry.hit.getLatLng();
+      var point = map.latLngToContainerPoint(there);
+      var dx = point.x - here.x;
+      var dy = point.y - here.y;
+      if (dx * dx + dy * dy > HIT_PX * HIT_PX) return;
+      var origin = {lat: latlng.lat, lon: latlng.lng != null ? latlng.lng : latlng.lon};
+      if (nmBetween(origin, {lat: there.lat, lon: there.lng}) > 3) return;
+      found.push(entry);
+    });
+    found.sort(function (a, b) { return a.ship.name.localeCompare(b.ship.name); });
+    return found;
+  }
+
+  function clusterNode(entries) {
+    var box = el('div', null, 'ship-popup');
+    box.append(el('strong', 'Ships here', 'popup-title'));
+    entries.forEach(function (entry) {
+      var row = posOf(entry.ship);
+      var quiet = row && fixAge(row) > QUIET_MS;
+      var button = el('button', entry.ship.name + (quiet ? ' · quiet' : ''), 'popup-pick');
+      button.type = 'button';
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        selectShip(entry.ship.mmsi, true);
+      });
+      box.append(button);
+    });
+    return box;
+  }
+
+  function moveEntry(entry, lat, lon) {
+    var here = entry.hit.getLatLng();
+    if (here && Math.abs(here.lat - lat) < 0.00005 && Math.abs(here.lng - lon) < 0.00005) return;
+    entry.hit.setLatLng([lat, lon]);
+    entry.dot.setLatLng([lat, lon]);
+  }
+
+  function makeEntry(ship, shown, row) {
+    var renderer = map.options.renderer;
+    var hit = L.circleMarker([shown.lat, shown.lon], {
+      renderer: renderer,
+      radius: HIT_PX,
+      stroke: false,
+      fillOpacity: 0,
+      interactive: true,
+      bubblingMouseEvents: false
+    });
+    var dot = L.circleMarker([shown.lat, shown.lon], {
+      renderer: renderer,
+      radius: 5,
+      weight: 2,
+      color: '#ffffff',
+      fillColor: '#c8553d',
+      fillOpacity: 1,
+      interactive: false
+    });
+    hit.bindPopup(popupNode(ship, row), POPUP_OPTIONS);
+    hit.on('click', function (event) {
+      if (event.originalEvent) L.DomEvent.stop(event.originalEvent);
+      var near = nearbyEntries(event.latlng || hit.getLatLng());
+      if (near.length > 1) {
+        holdScroll(function () {
+          map.closePopup();
+          hit.setPopupContent(clusterNode(near));
+          var opened = hit.getPopup();
+          if (opened) opened._mondoCluster = true;
+          hit.openPopup();
+          tamePopup();
+        });
+        return;
+      }
+      selectShip(ship.mmsi, true);
+    });
+    dot.addTo(map);
+    hit.addTo(map);
+    var entry = {hit: hit, dot: dot, ship: ship};
+    paintDot(entry, ship.mmsi === selected);
+    return entry;
+  }
+
+  function drawMarkers() {
+    var seen = Object.create(null);
+    fleet.forEach(function (ship) {
+      var row = posOf(ship);
+      if (!row || typeof row.lat !== 'number' || typeof row.lon !== 'number') return;
+      if (fixAge(row) > WEEK_MS && ship.mmsi !== selected) return;
+      var shown = displayPos(row);
+      if (!shown) return;
+      seen[ship.mmsi] = true;
+      var entry = markers[ship.mmsi];
+      if (!entry) {
+        entry = makeEntry(ship, shown, row);
+        markers[ship.mmsi] = entry;
+      } else {
+        moveEntry(entry, shown.lat, shown.lon);
+        paintDot(entry, ship.mmsi === selected);
+        if (entry.hit.getTooltip()) entry.hit.unbindTooltip();
+        if (entry.hit.getPopup() && !(entry.hit.isPopupOpen && entry.hit.isPopupOpen())) {
+          entry.hit.setPopupContent(popupNode(ship, row));
+        }
       }
     });
     Object.keys(markers).forEach(function (key) {
