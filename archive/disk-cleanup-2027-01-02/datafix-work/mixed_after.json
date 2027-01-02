@@ -1,0 +1,16 @@
+{
+ "all": {
+  "sessions": 2410594,
+  "sessionsKeepingYahooClose": 21179,
+  "symbolsWithYahooKeptSession": 728,
+  "alpacaSessionsDifferingFromYahooCloseOver0p1pct": 1804829,
+  "yahooKeptSessionsOver1pctFromDividendAdjusted": 2869
+ },
+ "split": {
+  "sessions": 2410594,
+  "sessionsKeepingYahooClose": 21179,
+  "symbolsWithYahooKeptSession": 728,
+  "alpacaSessionsDifferingFromYahooCloseOver0p1pct": 1231675,
+  "yahooKeptSessionsOver1pctFromDividendAdjusted": 2869
+ }
+}

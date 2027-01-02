@@ -1,0 +1,84 @@
+{
+ "sessions": 3,
+ "start": "2026-12-01",
+ "end": "2026-12-03",
+ "workers": 6,
+ "runs": {
+  "before_adjustment_all": {
+   "symbols": 5044,
+   "official": 0,
+   "filled": 0,
+   "fillRate": null,
+   "closedWithR": 0,
+   "meanR": null,
+   "ci95": null,
+   "funnel": {
+    "analyzed": 15121,
+    "noShock": 11522,
+    "earningsClear": 11207,
+    "liquidity": 5224,
+    "trend": 1911,
+    "pullback": 1871,
+    "volumeReversal": 363,
+    "confirming": 182,
+    "score": 4,
+    "rewardRisk": 0,
+    "plannedEntry": 0,
+    "swingEligible": 0
+   },
+   "trades": [],
+   "regimeClosedDays": [],
+   "officialBySession": {
+    "2026-12-01": 0,
+    "2026-12-02": 0,
+    "2026-12-03": 0
+   }
+  },
+  "after_adjustment_split": {
+   "symbols": 5044,
+   "official": 0,
+   "filled": 0,
+   "fillRate": null,
+   "closedWithR": 0,
+   "meanR": null,
+   "ci95": null,
+   "funnel": {
+    "analyzed": 15121,
+    "noShock": 11487,
+    "earningsClear": 11172,
+    "liquidity": 5225,
+    "trend": 1786,
+    "pullback": 1744,
+    "volumeReversal": 343,
+    "confirming": 176,
+    "score": 5,
+    "rewardRisk": 0,
+    "plannedEntry": 0,
+    "swingEligible": 0
+   },
+   "trades": [],
+   "regimeClosedDays": [],
+   "officialBySession": {
+    "2026-12-01": 0,
+    "2026-12-02": 0,
+    "2026-12-03": 0
+   }
+  }
+ },
+ "mixed": {
+  "before_adjustment_all": {
+   "sessions": 2410594,
+   "sessionsKeepingYahooClose": 22072,
+   "symbolsWithYahooKeptSession": 730,
+   "sessionsWhereAlpacaCloseDiffersFromYahooOver0p1pct": 1803936
+  },
+  "after_adjustment_split": {
+   "sessions": 2410594,
+   "sessionsKeepingYahooClose": 21179,
+   "symbolsWithYahooKeptSession": 728,
+   "sessionsWhereAlpacaCloseDiffersFromYahooOver0p1pct": 1231675
+  }
+ },
+ "tradesOnlyBefore": [],
+ "tradesOnlyAfter": []
+}

@@ -1,0 +1,588 @@
+1326801 2012-07-31 10-Q 2012-07-25 None {'us-gaap:CommonClassBMember': 1467762401.0, 'us-gaap:CommonClassAMember': 674605171.0} 
+1326801 2012-10-24 10-Q 2012-10-22 None {'us-gaap:CommonClassAMember': 1099471393.0, 'us-gaap:CommonClassBMember': 1066955915.0} 
+1326801 2013-02-01 10-K 2013-01-29 None {'us-gaap:CommonClassAMember': 1684185170.0, 'us-gaap:CommonClassBMember': 697948924.0} 
+1326801 2013-05-02 10-Q 2013-04-30 None {'us-gaap:CommonClassBMember': 668283406.0, 'us-gaap:CommonClassAMember': 1749622219.0} 
+1326801 2013-07-25 10-Q 2013-07-23 None {'us-gaap:CommonClassBMember': 617804812.0, 'us-gaap:CommonClassAMember': 1817515157.0} 
+1326801 2013-11-01 10-Q 2013-10-29 None {'us-gaap:CommonClassAMember': 1874048211.0, 'us-gaap:CommonClassBMember': 580779919.0} 
+1326801 2014-01-31 10-K 2014-01-28 None {'us-gaap:CommonClassBMember': 574020314.0, 'us-gaap:CommonClassAMember': 1975722473.0} 
+1326801 2014-04-25 10-Q 2014-04-22 None {'us-gaap:CommonClassAMember': 1993729703.0, 'us-gaap:CommonClassBMember': 572617477.0} 
+1326801 2014-07-24 10-Q 2014-07-22 None {'us-gaap:CommonClassBMember': 585003514.0, 'us-gaap:CommonClassAMember': 2015048077.0} 
+1326801 2014-10-30 10-Q 2014-10-27 None {'us-gaap:CommonClassAMember': 2223936268.0, 'us-gaap:CommonClassBMember': 563911667.0} 
+1326801 2015-01-29 10-K 2015-01-27 None {'us-gaap:CommonClassAMember': 2236333833.0, 'us-gaap:CommonClassBMember': 562677981.0} 
+1326801 2015-02-13 10-K/A None None None no_xbrl
+1326801 2015-04-23 10-Q 2015-04-21 None {'us-gaap:CommonClassAMember': 2248896523.0, 'us-gaap:CommonClassBMember': 559339723.0} 
+1326801 2015-07-31 10-Q 2015-07-27 None {'us-gaap:CommonClassAMember': 2259736529.0, 'us-gaap:CommonClassBMember': 557808963.0} 
+1326801 2015-11-05 10-Q 2015-11-02 None {'us-gaap:CommonClassAMember': 2270457461.0, 'us-gaap:CommonClassBMember': 557536592.0} 
+1326801 2016-01-28 10-K 2016-01-25 None {'us-gaap:CommonClassAMember': 2294939865.0, 'us-gaap:CommonClassBMember': 551340611.0} 
+1326801 2016-04-27 10-K/A None None None no_xbrl
+1326801 2016-04-28 10-Q 2016-04-25 None {'us-gaap:CommonClassAMember': 2311865096.0, 'us-gaap:CommonClassBMember': 548439425.0} 
+1326801 2016-07-28 10-Q 2016-07-25 None {'us-gaap:CommonClassAMember': 2322958729.0, 'us-gaap:CommonClassBMember': 548705532.0} 
+1326801 2016-11-03 10-Q 2016-10-28 None {'us-gaap:CommonClassAMember': 2340824544.0, 'us-gaap:CommonClassBMember': 541342934.0} 
+1326801 2017-02-03 10-K 2017-01-30 None {'us-gaap:CommonClassAMember': 2355168103.0, 'us-gaap:CommonClassBMember': 534813231.0} 
+1326801 2017-05-04 10-Q 2017-05-01 None {'us-gaap:CommonClassAMember': 2364782615.0, 'us-gaap:CommonClassBMember': 533394333.0} 
+1326801 2017-07-27 10-Q 2017-07-24 None {'us-gaap:CommonClassAMember': 2370333098.0, 'us-gaap:CommonClassBMember': 533863486.0} 
+1326801 2017-11-02 10-Q 2017-10-30 None {'us-gaap:CommonClassAMember': 2384798040.0, 'us-gaap:CommonClassBMember': 521010708.0} 
+1326801 2018-02-01 10-K 2018-01-29 None {'us-gaap:CommonClassAMember': 2395921635.0, 'us-gaap:CommonClassBMember': 509079123.0} 
+1326801 2018-04-26 10-Q 2018-04-23 None {'us-gaap:CommonClassAMember': 2398606201.0, 'us-gaap:CommonClassBMember': 496021547.0} 
+1326801 2018-07-26 10-Q 2018-07-23 None {'us-gaap:CommonClassAMember': 2411679559.0, 'us-gaap:CommonClassBMember': 475539105.0} 
+1326801 2018-10-31 10-Q 2018-10-26 None {'us-gaap:CommonClassAMember': 2402466211.0, 'us-gaap:CommonClassBMember': 471321401.0} 
+1326801 2019-01-31 10-K 2019-01-28 None {'us-gaap:CommonClassAMember': 2385533940.0, 'us-gaap:CommonClassBMember': 468455860.0} 
+1326801 2019-04-25 10-Q 2019-04-22 None {'us-gaap:CommonClassAMember': 2402542856.0, 'us-gaap:CommonClassBMember': 451945880.0} 
+1326801 2019-07-25 10-Q 2019-07-19 None {'us-gaap:CommonClassAMember': 2405723136.0, 'us-gaap:CommonClassBMember': 447227362.0} 
+1326801 2019-10-31 10-Q 2019-10-25 None {'us-gaap:CommonClassAMember': 2406468226.0, 'us-gaap:CommonClassBMember': 445278305.0} 
+1326801 2020-01-30 10-K 2020-01-23 None {'us-gaap:CommonClassAMember': 2405745740.0, 'us-gaap:CommonClassBMember': 444704919.0} 
+1326801 2020-04-30 10-Q 2020-04-24 None {'us-gaap:CommonClassAMember': 2404551860.0, 'us-gaap:CommonClassBMember': 444551440.0} 
+1326801 2020-07-31 10-Q 2020-07-23 None {'us-gaap:CommonClassAMember': 2404282110.0, 'us-gaap:CommonClassBMember': 444533708.0} 
+1326801 2020-10-30 10-Q 2020-10-23 None {'us-gaap:CommonClassAMember': 2403968963.0, 'us-gaap:CommonClassBMember': 444323708.0} 
+1326801 2021-01-28 10-K 2021-01-22 None {'us-gaap:CommonClassAMember': 2405448410.0, 'us-gaap:CommonClassBMember': 442221541.0} 
+1326801 2021-04-29 10-Q 2021-04-23 None {'us-gaap:CommonClassAMember': 2396047121.0, 'us-gaap:CommonClassBMember': 439417713.0} 
+1326801 2021-07-29 10-Q 2021-07-23 None {'us-gaap:CommonClassAMember': 2383812263.0, 'us-gaap:CommonClassBMember': 435632238.0} 
+1326801 2021-10-26 10-Q 2021-10-20 None {'us-gaap:CommonClassAMember': 2366277848.0, 'us-gaap:CommonClassBMember': 415481668.0} 
+1326801 2022-02-03 10-K 2022-01-28 None {'us-gaap:CommonClassAMember': 2309080018.0, 'us-gaap:CommonClassBMember': 412861942.0} 
+1326801 2022-04-28 10-Q 2022-04-22 None {'us-gaap:CommonClassAMember': 2293518778.0, 'us-gaap:CommonClassBMember': 412804609.0} 
+1326801 2022-07-28 10-Q 2022-07-22 None {'us-gaap:CommonClassAMember': 2280672002.0, 'us-gaap:CommonClassBMember': 406876470.0} 
+1326801 2022-10-27 10-Q 2022-10-21 None {'us-gaap:CommonClassAMember': 2248672204.0, 'us-gaap:CommonClassBMember': 402876470.0} 
+1326801 2023-02-02 10-K 2023-01-27 None {'us-gaap:CommonClassAMember': 2225763078.0, 'us-gaap:CommonClassBMember': 366876470.0} 
+1326801 2023-04-27 10-Q 2023-04-21 None {'us-gaap:CommonClassAMember': 2212153203.0, 'us-gaap:CommonClassBMember': 350578831.0} 
+1326801 2023-07-27 10-Q 2023-07-21 None {'us-gaap:CommonClassAMember': 2222582542.0, 'us-gaap:CommonClassBMember': 350578831.0} 
+1326801 2023-10-26 10-Q 2023-10-20 None {'us-gaap:CommonClassAMember': 2219607026.0, 'us-gaap:CommonClassBMember': 350255706.0} 
+1326801 2024-02-02 10-K 2024-01-26 None {'us-gaap:CommonClassAMember': 2200048907.0, 'us-gaap:CommonClassBMember': 349356199.0} 
+1326801 2024-04-25 10-Q 2024-04-19 None {'us-gaap:CommonClassAMember': 2191446233.0, 'us-gaap:CommonClassBMember': 345087958.0} 
+1326801 2024-08-01 10-Q 2024-07-26 None {'us-gaap:CommonClassAMember': 2184728795.0, 'us-gaap:CommonClassBMember': 345087958.0} 
+1326801 2024-10-31 10-Q 2024-10-25 None {'us-gaap:CommonClassAMember': 2180000871.0, 'us-gaap:CommonClassBMember': 344487662.0} 
+1326801 2025-01-30 10-K 2025-01-24 None {'us-gaap:CommonClassAMember': 2189898148.0, 'us-gaap:CommonClassBMember': 343761117.0} 
+1326801 2025-05-01 10-Q 2025-04-25 None {'us-gaap:CommonClassAMember': 2171148098.0, 'us-gaap:CommonClassBMember': 343179151.0} 
+1326801 2025-07-31 10-Q 2025-07-25 None {'us-gaap:CommonClassAMember': 2168962480.0, 'us-gaap:CommonClassBMember': 343178995.0} 
+1326801 2025-10-30 10-Q 2025-10-24 None {'us-gaap:CommonClassAMember': 2177889269.0, 'us-gaap:CommonClassBMember': 342638328.0} 
+1326801 2026-01-29 10-K 2026-01-23 None {'us-gaap:CommonClassAMember': 2187177748.0, 'us-gaap:CommonClassBMember': 342377716.0} 
+1326801 2026-04-30 10-Q 2026-04-24 None {'us-gaap:CommonClassAMember': 2196045588.0, 'us-gaap:CommonClassBMember': 342377716.0} 
+1326801 2026-07-30 10-Q 2026-07-24 None {'us-gaap:CommonClassAMember': 2205128509.0, 'us-gaap:CommonClassBMember': 342377716.0} 
+1326801 2026-10-22 10-Q 2026-10-16 None {'us-gaap:CommonClassAMember': 2214472367.0, 'us-gaap:CommonClassBMember': 341768886.0} 
+1067983 2008-08-08 10-Q None None None no_xbrl
+1067983 2008-11-07 10-Q None None None no_xbrl
+1067983 2009-03-02 10-K None None None no_xbrl
+1067983 2009-05-08 10-Q None None None no_xbrl
+1067983 2009-08-07 10-Q 2009-07-31 None {'brka:ClassAMember': 1057259.0, 'brka:ClassBMember': 14834062.0} 
+1067983 2009-11-06 10-Q 2009-10-29 1056884.0 {'us-gaap:CommonClassAMember': 1056884.0, 'us-gaap:CommonClassBMember': 14845356.0} 
+1067983 2010-03-01 10-K 2010-02-18 1103764.0 {'us-gaap:CommonClassBMember': 814349921.0, 'us-gaap:CommonClassAMember': 1103764.0} 
+1067983 2010-05-07 10-Q 2010-04-30 0.0 {'us-gaap:CommonClassAMember': 1001313.0, 'us-gaap:CommonClassBMember': 968746390.0} 
+1067983 2010-08-06 10-Q 2010-07-30 976414.0 {'us-gaap:CommonClassAMember': 976414.0, 'us-gaap:CommonClassBMember': 1006635055.0} 
+1067983 2010-11-05 10-Q 2010-10-29 956153.0 {'us-gaap:CommonClassAMember': 956153.0, 'us-gaap:CommonClassBMember': 1037798904.0} 
+1067983 2011-02-28 10-K 2011-02-17 943242.0 {'us-gaap:CommonClassAMember': 943242.0, 'us-gaap:CommonClassBMember': 1057908685.0} 
+1067983 2011-05-06 10-Q 2011-04-29 941481.0 {'us-gaap:CommonClassAMember': 941481.0, 'us-gaap:CommonClassBMember': 1061009224.0} 
+1067983 2011-08-05 10-Q 2011-07-28 None {'us-gaap:CommonClassBMember': 1066954104.0, 'us-gaap:CommonClassAMember': 939981.0} 
+1067983 2011-11-04 10-Q 2011-10-28 None {'us-gaap:CommonClassBMember': 1067219118.0, 'us-gaap:CommonClassAMember': 939280.0} 
+1067983 2012-02-27 10-K 2011-02-15 None {'us-gaap:CommonClassBMember': 1072262656.0, 'us-gaap:CommonClassAMember': 936053.0} 
+1067983 2012-05-04 10-Q 2012-04-27 None {'us-gaap:CommonClassBMember': 1080368809.0, 'us-gaap:CommonClassAMember': 930998.0} 
+1067983 2012-08-03 10-Q 2012-07-26 None {'us-gaap:CommonClassBMember': 1086380702.0, 'us-gaap:CommonClassAMember': 927848.0} 
+1067983 2012-11-02 10-Q 2012-10-25 None {'us-gaap:CommonClassBMember': 1099792631.0, 'us-gaap:CommonClassAMember': 919298.0} 
+1067983 2013-03-01 10-K 2013-02-18 None {'us-gaap:CommonClassBMember': 1125695637.0, 'us-gaap:CommonClassAMember': 892722.0} 
+1067983 2013-05-03 10-Q 2013-04-25 None {'us-gaap:CommonClassBMember': 1128427972.0, 'us-gaap:CommonClassAMember': 891193.0} 
+1067983 2013-08-02 10-Q 2013-07-25 None {'us-gaap:CommonClassBMember': 1162977534.0, 'us-gaap:CommonClassAMember': 868448.0} 
+1067983 2013-11-01 10-Q 2013-10-24 None {'us-gaap:CommonClassBMember': 1169869720.0, 'us-gaap:CommonClassAMember': 863949.0} 
+1067983 2014-03-03 10-K 2014-02-18 None {'us-gaap:CommonClassBMember': 1179141327.0, 'us-gaap:CommonClassAMember': 857911.0} 
+1067983 2014-05-02 10-Q 2014-04-24 None {'us-gaap:CommonClassBMember': 1181859931.0, 'us-gaap:CommonClassAMember': 856453.0} 
+1067983 2014-08-01 10-Q 2014-07-25 None {'us-gaap:CommonClassBMember': 1210134698.0, 'us-gaap:CommonClassAMember': 835607.0} 
+1067983 2014-11-07 10-Q 2014-10-30 None {'us-gaap:CommonClassBMember': 1215932573.0, 'us-gaap:CommonClassAMember': 832214.0} 
+1067983 2015-03-02 10-K 2015-02-18 None {'us-gaap:CommonClassBMember': 1226158699.0, 'us-gaap:CommonClassAMember': 825522.0} 
+1067983 2015-05-01 10-Q 2015-04-23 None {'us-gaap:CommonClassBMember': 1227452053.0, 'us-gaap:CommonClassAMember': 824730.0} 
+1067983 2015-08-07 10-Q 2015-07-30 None {'us-gaap:CommonClassAMember': 811755.0, 'us-gaap:CommonClassBMember': 1247366163.0} 
+1067983 2015-11-06 10-Q 2015-10-30 None {'us-gaap:CommonClassAMember': 811129.0, 'us-gaap:CommonClassBMember': 1248359021.0} 
+1067983 2016-02-29 10-K 2016-02-17 None {'us-gaap:CommonClassAMember': 807811.0, 'us-gaap:CommonClassBMember': 1253479359.0} 
+1067983 2016-05-06 10-Q 2016-04-28 None {'us-gaap:CommonClassAMember': 806658.0, 'us-gaap:CommonClassBMember': 1255598753.0} 
+1067983 2016-08-05 10-Q 2016-07-28 None {'us-gaap:CommonClassBMember': 1282442561.0, 'us-gaap:CommonClassAMember': 788894.0} 
+1067983 2016-11-04 10-Q 2016-10-27 None {'us-gaap:CommonClassBMember': 1289055322.0, 'us-gaap:CommonClassAMember': 784669.0} 
+1067983 2017-02-27 10-K 2017-02-16 None {'us-gaap:CommonClassBMember': 1304592522.0, 'us-gaap:CommonClassAMember': 774680.0} 
+1067983 2017-05-05 10-Q 2017-04-27 None {'us-gaap:CommonClassBMember': 1313501653.0, 'us-gaap:CommonClassAMember': 768910.0} 
+1067983 2017-08-04 10-Q 2017-07-27 None {'us-gaap:CommonClassBMember': 1333772187.0, 'us-gaap:CommonClassAMember': 755437.0} 
+1067983 2017-11-03 10-Q 2017-10-26 None {'us-gaap:CommonClassBMember': 1336892283.0, 'us-gaap:CommonClassAMember': 753528.0} 
+1067983 2018-02-26 10-K 2018-02-13 None {'us-gaap:CommonClassBMember': 1344332039.0, 'us-gaap:CommonClassAMember': 748745.0} 
+1067983 2018-05-07 10-Q 2018-04-27 None {'us-gaap:CommonClassBMember': 1346076963.0, 'us-gaap:CommonClassAMember': 747677.0} 
+1067983 2018-08-06 10-Q 2018-07-26 None {'us-gaap:CommonClassAMember': 734527.0, 'us-gaap:CommonClassBMember': 1365840748.0} 
+1067983 2018-11-05 10-Q 2018-10-25 None {'us-gaap:CommonClassAMember': 733152.0, 'us-gaap:CommonClassBMember': 1362792906.0} 
+1067983 2019-02-25 10-K 2019-02-14 None {'us-gaap:CommonClassAMember': 725807.0, 'us-gaap:CommonClassBMember': 1372751831.0} 
+1067983 2019-05-06 10-Q 2019-04-25 None {'us-gaap:CommonClassAMember': 723114.0, 'us-gaap:CommonClassBMember': 1368243498.0} 
+1067983 2019-08-05 10-Q 2019-07-25 None {'us-gaap:CommonClassAMember': 709836.0, 'us-gaap:CommonClassBMember': 1386311473.0} 
+1067983 2019-11-04 10-Q 2019-10-24 None {'us-gaap:CommonClassAMember': 707755.0, 'us-gaap:CommonClassBMember': 1383414987.0} 
+1067983 2020-02-24 10-K 2020-02-13 None {'us-gaap:CommonClassAMember': 700396.0, 'us-gaap:CommonClassBMember': 1385994959.0} 
+1067983 2020-05-04 10-Q 2020-04-23 None {'us-gaap:CommonClassAMember': 692885.0, 'us-gaap:CommonClassBMember': 1390707370.0} 
+1067983 2020-08-10 10-Q 2020-07-30 None {'us-gaap:CommonClassAMember': 657906.0, 'us-gaap:CommonClassBMember': 1401356454.0} 
+1067983 2020-11-09 10-Q 2020-10-26 None {'us-gaap:CommonClassAMember': 649184.0, 'us-gaap:CommonClassBMember': 1370951744.0} 
+1067983 2021-03-01 10-K 2021-02-16 None {'us-gaap:CommonClassAMember': 640586.0, 'us-gaap:CommonClassBMember': 1336348609.0} 
+1067983 2021-05-03 10-Q 2021-04-22 None {'us-gaap:CommonClassAMember': 637990.0, 'us-gaap:CommonClassBMember': 1326572128.0} 
+1067983 2021-08-09 10-Q 2021-07-26 None {'us-gaap:CommonClassAMember': 623466.0, 'us-gaap:CommonClassBMember': 1325373100.0} 
+1067983 2021-11-08 10-Q 2021-10-27 None {'us-gaap:CommonClassAMember': 619938.0, 'us-gaap:CommonClassBMember': 1303476707.0} 
+1067983 2022-02-28 10-K 2022-02-14 None {'us-gaap:CommonClassAMember': 615333.0, 'us-gaap:CommonClassBMember': 1291212661.0} 
+1067983 2022-05-02 10-Q 2022-04-20 None {'us-gaap:CommonClassAMember': 613707.0, 'us-gaap:CommonClassBMember': 1285751332.0} 
+1067983 2022-08-08 10-Q 2022-07-26 None {'us-gaap:CommonClassAMember': 599924.0, 'us-gaap:CommonClassBMember': 1301126370.0} 
+1067983 2022-11-07 10-Q 2022-10-26 None {'us-gaap:CommonClassAMember': 596826.0, 'us-gaap:CommonClassBMember': 1301981370.0} 
+1067983 2023-02-27 10-K 2023-02-13 None {'us-gaap:CommonClassAMember': 590835.0, 'us-gaap:CommonClassBMember': 1301100243.0} 
+1067983 2023-05-08 10-Q 2023-04-25 None {'us-gaap:CommonClassAMember': 585848.0, 'us-gaap:CommonClassBMember': 1295970861.0} 
+1067983 2023-08-07 10-Q 2023-07-26 None {'us-gaap:CommonClassAMember': 575320.0, 'us-gaap:CommonClassBMember': 1308070268.0} 
+1067983 2023-11-06 10-Q 2023-10-24 None {'us-gaap:CommonClassAMember': 571726.0, 'us-gaap:CommonClassBMember': 1308414093.0} 
+1067983 2024-02-26 10-K 2024-02-12 None {'us-gaap:CommonClassAMember': 566618.0, 'us-gaap:CommonClassBMember': 1310805008.0} 
+1067983 2024-05-06 10-Q 2024-04-19 None {'us-gaap:CommonClassAMember': 562539.0, 'us-gaap:CommonClassBMember': 1311384883.0} 
+1067983 2024-08-05 10-Q 2024-07-23 None {'us-gaap:CommonClassAMember': 553234.0, 'us-gaap:CommonClassBMember': 1325192508.0} 
+1067983 2024-11-04 10-Q 2024-10-21 None {'us-gaap:CommonClassAMember': 551977.0, 'us-gaap:CommonClassBMember': 1328446516.0} 
+1067983 2025-02-24 10-K 2025-02-10 None {'us-gaap:CommonClassAMember': 546189.0, 'us-gaap:CommonClassBMember': 1338051639.0} 
+1067983 2025-05-05 10-Q 2025-04-21 None {'us-gaap:CommonClassAMember': 542999.0, 'us-gaap:CommonClassBMember': 1342836639.0} 
+1067983 2025-08-04 10-Q 2025-07-21 None {'us-gaap:CommonClassAMember': 519193.0, 'us-gaap:CommonClassBMember': 1378545639.0} 
+1067983 2025-11-03 10-Q 2025-10-20 None {'us-gaap:CommonClassAMember': 523010.0, 'us-gaap:CommonClassBMember': 1372820139.0} 
+1067983 2026-03-02 10-K 2026-01-31 None {'us-gaap:CommonClassAMember': 511820.0, 'us-gaap:CommonClassBMember': 1389605139.0} 
+1067983 2026-05-04 10-Q 2026-04-14 None {'us-gaap:CommonClassAMember': 505697.0, 'us-gaap:CommonClassBMember': 1398308677.0} 
+1067983 2026-08-10 10-Q 2026-07-29 None {'us-gaap:CommonClassAMember': 488450.0, 'us-gaap:CommonClassBMember': 1408035161.0} 
+1067983 2026-11-09 10-Q 2026-10-28 None {'us-gaap:CommonClassAMember': 480476.0, 'us-gaap:CommonClassBMember': 1403805594.0} 
+1403161 2008-08-13 10-Q None None None no_xbrl
+1403161 2008-11-21 10-K None None None no_xbrl
+1403161 2009-02-09 10-Q None None None no_xbrl
+1403161 2009-05-06 10-Q None None None no_xbrl
+1403161 2009-07-30 10-Q 2009-07-27 None {'us-gaap:CommonClassAMember': 460127255.0, 'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 140874096.0} 
+1403161 2009-11-20 10-K 2009-11-13 470210301.0 {'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 129429736.0} 
+1403161 2010-02-03 10-Q 2010-01-27 469280842.0 {'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 127450143.0} 
+1403161 2010-05-03 10-Q 2010-04-23 None {'us-gaap:CommonClassAMember': 494994456.0, 'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 99255836.0} 
+1403161 2010-08-02 10-Q 2010-07-22 None {'us-gaap:CommonClassAMember': 496666936.0, 'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 97904242.0} 
+1403161 2010-11-19 10-K 2010-11-10 None {'us-gaap:CommonClassAMember': 496665483.0, 'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 94690736.0} 
+1403161 2011-02-02 10-Q 2011-01-21 None {'us-gaap:CommonClassAMember': 494672749.0, 'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 92754359.0} 
+1403161 2011-05-05 10-Q 2011-04-27 None {'us-gaap:CommonClassAMember': 523238860.0, 'us-gaap:CommonClassBMember': 245513385.0, 'v:ClassCCommonStockMember': 61319195.0} 
+1403161 2011-07-29 10-Q 2011-07-25 None {'us-gaap:CommonClassCMember': 50149459.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 521275625.0} 
+1403161 2011-11-18 10-K 2011-11-10 None {'us-gaap:CommonClassCMember': 45902192.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 521531709.0} 
+1403161 2012-02-08 10-Q 2012-02-01 None {'us-gaap:CommonClassCMember': 42482868.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 525303252.0} 
+1403161 2012-05-02 10-Q 2012-04-27 None {'us-gaap:CommonClassCMember': 40473739.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 527991092.0} 
+1403161 2012-07-27 10-Q 2012-07-19 None {'us-gaap:CommonClassAMember': 527426677.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 38225522.0} 
+1403161 2012-11-16 10-K 2012-11-08 None {'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 29576710.0, 'us-gaap:CommonClassAMember': 535517788.0} 
+1403161 2013-02-06 10-Q 2013-02-01 None {'us-gaap:CommonClassAMember': 529383861.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 28513839.0} 
+1403161 2013-05-01 10-Q 2013-04-26 None {'us-gaap:CommonClassCMember': 28531541.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 517954609.0} 
+1403161 2013-07-24 10-Q None None None no_tag
+1403161 2013-11-22 10-K 2013-11-15 None {'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 506590408.0, 'us-gaap:CommonClassCMember': 26695266.0} 
+1403161 2014-01-30 10-Q 2014-01-24 None {'us-gaap:CommonClassCMember': 26047808.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 504306404.0} 
+1403161 2014-04-24 10-Q 2014-04-21 None {'us-gaap:CommonClassAMember': 499395346.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 25719291.0} 
+1403161 2014-07-24 10-Q 2014-07-21 None {'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 494786783.0, 'us-gaap:CommonClassCMember': 25090128.0} 
+1403161 2014-11-21 10-K 2014-11-14 None {'us-gaap:CommonClassCMember': 23876238.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassAMember': 493201965.0} 
+1403161 2015-01-29 10-Q 2015-01-23 None {'us-gaap:CommonClassAMember': 490962259.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 21762506.0} 
+1403161 2015-04-30 10-Q 2015-04-27 None {'us-gaap:CommonClassAMember': 1957430803.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 21198427.0} 
+1403161 2015-07-23 10-Q 2015-07-17 None {'us-gaap:CommonClassAMember': 1951387285.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 19208816.0} 
+1403161 2015-11-20 10-K 2015-11-13 None {'us-gaap:CommonClassAMember': 1946442415.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 19587524.0} 
+1403161 2016-01-28 10-Q 2016-01-22 None {'us-gaap:CommonClassAMember': 1919130968.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 19411327.0} 
+1403161 2016-04-25 10-Q 2016-04-15 None {'us-gaap:CommonClassAMember': 1904791047.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 18859025.0} 
+1403161 2016-07-25 10-Q 2016-07-15 None {'us-gaap:CommonClassAMember': 1886433824.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 17424121.0} 
+1403161 2016-11-15 10-K 2016-11-09 None {'us-gaap:CommonClassAMember': 1867580597.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 16814896.0} 
+1403161 2017-02-02 10-Q 2017-01-27 None {'us-gaap:CommonClassAMember': 1858020846.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 14504893.0} 
+1403161 2017-04-21 10-Q 2017-04-14 None {'us-gaap:CommonClassAMember': 1846250328.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 13684312.0} 
+1403161 2017-07-20 10-Q 2017-07-14 None {'us-gaap:CommonClassAMember': 1829370035.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 13178922.0} 
+1403161 2017-11-17 10-K 2017-11-10 None {'us-gaap:CommonClassAMember': 1813463251.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 12665935.0} 
+1403161 2018-02-01 10-Q 2018-01-26 None {'us-gaap:CommonClassAMember': 1802624578.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 12400261.0} 
+1403161 2018-04-27 10-Q 2018-04-20 None {'us-gaap:CommonClassAMember': 1786163789.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 12237369.0} 
+1403161 2018-07-27 10-Q 2018-07-20 None {'us-gaap:CommonClassAMember': 1776658361.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 12079719.0} 
+1403161 2018-11-16 10-K 2018-11-09 None {'us-gaap:CommonClassAMember': 1759797999.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 11706272.0} 
+1403161 2019-01-31 10-Q 2019-01-25 None {'us-gaap:CommonClassAMember': 1750176642.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 11686801.0} 
+1403161 2019-04-26 10-Q 2019-04-19 None {'us-gaap:CommonClassAMember': 1738987989.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 11565095.0} 
+1403161 2019-07-26 10-Q 2019-07-19 None {'us-gaap:CommonClassAMember': 1726971494.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 11429957.0} 
+1403161 2019-11-14 10-K 2019-11-08 None {'us-gaap:CommonClassAMember': 1712677044.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 11133345.0} 
+1403161 2020-01-31 10-Q 2020-01-24 None {'us-gaap:CommonClassAMember': 1706024403.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10969172.0} 
+1403161 2020-05-04 10-Q 2020-04-30 None {'us-gaap:CommonClassAMember': 1687112437.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10871873.0} 
+1403161 2020-07-31 10-Q 2020-07-24 None {'us-gaap:CommonClassAMember': 1686007156.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10859763.0} 
+1403161 2020-11-19 10-K 2020-11-13 None {'us-gaap:CommonClassAMember': 1692383762.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10684539.0} 
+1403161 2021-01-29 10-Q 2021-01-22 None {'us-gaap:CommonClassAMember': 1696113603.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10685736.0} 
+1403161 2021-04-29 10-Q 2021-04-23 None {'us-gaap:CommonClassAMember': 1691806129.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10642026.0} 
+1403161 2021-07-29 10-Q 2021-07-23 None {'us-gaap:CommonClassAMember': 1687643027.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10188730.0} 
+1403161 2021-11-18 10-K 2021-11-10 None {'us-gaap:CommonClassAMember': 1669730762.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10099892.0} 
+1403161 2022-01-28 10-Q 2022-01-19 None {'us-gaap:CommonClassAMember': 1658423632.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10281997.0} 
+1403161 2022-04-28 10-Q 2022-04-20 None {'us-gaap:CommonClassAMember': 1645719350.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 10045333.0} 
+1403161 2022-07-28 10-Q 2022-07-20 None {'us-gaap:CommonClassAMember': 1635014650.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9886538.0} 
+1403161 2022-11-16 10-K 2022-11-09 None {'us-gaap:CommonClassAMember': 1628169181.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9812105.0} 
+1403161 2023-01-27 10-Q 2023-01-18 None {'us-gaap:CommonClassAMember': 1624954064.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9745019.0} 
+1403161 2023-04-27 10-Q 2023-04-19 None {'us-gaap:CommonClassAMember': 1618223392.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9580212.0} 
+1403161 2023-07-26 10-Q 2023-07-19 None {'us-gaap:CommonClassAMember': 1606787603.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9539598.0} 
+1403161 2023-11-15 10-K 2023-11-08 None {'us-gaap:CommonClassAMember': 1580679900.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9453068.0} 
+1403161 2024-01-26 10-Q 2024-01-17 None {'us-gaap:CommonClassAMember': 1581590212.0, 'us-gaap:CommonClassBMember': 245513385.0, 'us-gaap:CommonClassCMember': 9406105.0} 
+1403161 2024-04-24 10-Q 2024-04-17 None {'us-gaap:CommonClassAMember': 1574151974.0, 'v:CommonClassB1Member': 245513385.0, 'us-gaap:CommonClassCMember': 9273174.0} 
+1403161 2024-07-24 10-Q 2024-07-17 None {'us-gaap:CommonClassAMember': 1670444965.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 26686926.0} 
+1403161 2024-11-13 10-K 2024-11-06 None {'us-gaap:CommonClassAMember': 1728105021.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 9595774.0} 
+1403161 2025-01-31 10-Q 2025-01-22 None {'us-gaap:CommonClassAMember': 1723362347.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 9240640.0} 
+1403161 2025-04-30 10-Q 2025-04-23 None {'us-gaap:CommonClassAMember': 1710985048.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 9000668.0} 
+1403161 2025-07-30 10-Q 2025-07-22 None {'us-gaap:CommonClassAMember': 1698682527.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 8936701.0} 
+1403161 2025-11-06 10-K 2025-10-30 None {'us-gaap:CommonClassAMember': 1687629770.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 8938707.0} 
+1403161 2026-01-30 10-Q 2026-01-22 None {'us-gaap:CommonClassAMember': 1681093942.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 8904197.0} 
+1403161 2026-04-29 10-Q 2026-04-21 None {'us-gaap:CommonClassAMember': 1659709932.0, 'v:CommonClassB1Member': 4835384.0, 'v:CommonClassB2Member': 120338948.0, 'us-gaap:CommonClassCMember': 8880326.0} 
+1403161 2026-07-29 10-Q 2026-07-21 None {'us-gaap:CommonClassAMember': 1704112694.0, 'v:CommonClassB1Member': 2180148.0, 'v:CommonClassB2Member': 486669.0, 'v:CommonClassB3Member': 60589871.0, 'us-gaap:CommonClassCMember': 17059152.0} 
+1403161 2026-11-05 10-K 2026-10-29 None {'us-gaap:CommonClassAMember': 1724473215.0, 'v:CommonClassB1Member': 2180148.0, 'v:CommonClassB2Member': 486669.0, 'v:CommonClassB3Member': 60589871.0, 'us-gaap:CommonClassCMember': 9080220.0} 
+1141391 2008-08-01 10-Q None None None no_xbrl
+1141391 2008-11-04 10-Q None None None no_xbrl
+1141391 2009-02-19 10-K None None None no_xbrl
+1141391 2009-05-01 10-Q None None None no_xbrl
+1141391 2009-07-31 10-Q 2009-07-24 None {'us-gaap:CommonClassAMember': 109683568.0, 'us-gaap:CommonClassBMember': 19977657.0, 'ma:CommonStockAdditionalSeriesMember': 1803.0} 
+1141391 2009-11-03 10-Q 2009-10-28 109773787.0 {'us-gaap:CommonClassBMember': 19977657.0, 'ma:CommonStockAdditionalSeriesMember': 1812.0} 
+1141391 2010-02-18 10-K 2010-02-11 110441542.0 {'us-gaap:CommonClassBMember': 19977657.0, 'ma:CommonStockAdditionalSeriesMember': 1846.0} 
+1141391 2010-04-22 10-K/A None None None no_xbrl
+1141391 2010-05-04 10-Q 2010-04-28 None {'us-gaap:CommonClassAMember': 110830051.0, 'us-gaap:CommonClassBMember': 19977657.0, 'ma:CommonStockAdditionalSeriesMember': 1864.0} 
+1141391 2010-08-03 10-Q 2010-07-26 118834396.0 {'us-gaap:CommonClassBMember': 12023551.0} 
+1141391 2010-11-02 10-Q 2010-10-27 122530193.0 {'us-gaap:CommonClassBMember': 8350978.0} 
+1141391 2011-02-24 10-K 2011-02-16 None {'us-gaap:CommonClassAMember': 123656120.0, 'us-gaap:CommonClassBMember': 6940312.0} 
+1141391 2011-05-03 10-Q 2011-04-28 None {'us-gaap:CommonClassAMember': 120665389.0, 'us-gaap:CommonClassBMember': 6575005.0} 
+1141391 2011-08-03 10-Q 2011-07-28 None {'us-gaap:CommonClassAMember': 120688256.0, 'us-gaap:CommonClassBMember': 6372930.0} 
+1141391 2011-11-02 10-Q 2011-10-27 None {'us-gaap:CommonClassBMember': 5584467.0, 'us-gaap:CommonClassAMember': 121333270.0} 
+1141391 2011-11-23 10-K/A None None None no_xbrl
+1141391 2012-02-16 10-K 2012-02-09 None {'us-gaap:CommonClassAMember': 121335751.0, 'us-gaap:CommonClassBMember': 5175529.0} 
+1141391 2012-05-02 10-Q 2012-04-26 None {'us-gaap:CommonClassAMember': 121245690.0, 'us-gaap:CommonClassBMember': 5134741.0} 
+1141391 2012-08-01 10-Q 2012-07-26 None {'us-gaap:CommonClassAMember': 119684195.0, 'us-gaap:CommonClassBMember': 5114123.0} 
+1141391 2012-10-31 10-Q 2012-10-25 None {'us-gaap:CommonClassAMember': 119275914.0, 'us-gaap:CommonClassBMember': 4985040.0} 
+1141391 2013-02-14 10-K 2013-02-07 None {'us-gaap:CommonClassBMember': 4808789.0, 'us-gaap:CommonClassAMember': 117961825.0} 
+1141391 2013-05-01 10-Q 2013-04-25 None {'us-gaap:CommonClassAMember': 116857519.0, 'us-gaap:CommonClassBMember': 4710704.0} 
+1141391 2013-07-31 10-Q 2013-07-25 None {'us-gaap:CommonClassAMember': 115994184.0, 'us-gaap:CommonClassBMember': 4629969.0} 
+1141391 2013-10-31 10-Q 2013-10-24 None {'us-gaap:CommonClassAMember': 115800964.0, 'us-gaap:CommonClassBMember': 4576623.0} 
+1141391 2014-02-14 10-K 2014-02-06 None {'us-gaap:CommonClassAMember': 1141285340.0, 'us-gaap:CommonClassBMember': 45255390.0} 
+1141391 2014-05-01 10-Q 2014-04-24 None {'us-gaap:CommonClassAMember': 1123699156.0, 'us-gaap:CommonClassBMember': 44699180.0} 
+1141391 2014-07-31 10-Q 2014-07-24 None {'us-gaap:CommonClassAMember': 1114356419.0, 'us-gaap:CommonClassBMember': 43614765.0} 
+1141391 2014-10-30 10-Q 2014-10-23 None {'us-gaap:CommonClassBMember': 39934825.0, 'us-gaap:CommonClassAMember': 1112920270.0} 
+1141391 2015-02-13 10-K 2015-02-05 None {'us-gaap:CommonClassAMember': 1111261185.0, 'us-gaap:CommonClassBMember': 37191765.0} 
+1141391 2015-04-29 10-Q 2015-04-22 None {'us-gaap:CommonClassAMember': 1116113409.0, 'us-gaap:CommonClassBMember': 24123365.0} 
+1141391 2015-07-29 10-Q 2015-07-22 None {'us-gaap:CommonClassAMember': 1108884100.0, 'us-gaap:CommonClassBMember': 23217125.0} 
+1141391 2015-10-29 10-Q 2015-10-22 None {'us-gaap:CommonClassAMember': 1100233562.0, 'us-gaap:CommonClassBMember': 22535195.0} 
+1141391 2016-02-12 10-K 2016-02-04 None {'us-gaap:CommonClassAMember': 1089482218.0, 'us-gaap:CommonClassBMember': 21256530.0} 
+1141391 2016-04-28 10-Q 2016-04-21 None {'us-gaap:CommonClassAMember': 1078665919.0, 'us-gaap:CommonClassBMember': 20382480.0} 
+1141391 2016-07-28 10-Q 2016-07-21 None {'us-gaap:CommonClassAMember': 1077450630.0, 'us-gaap:CommonClassBMember': 20292910.0} 
+1141391 2016-10-28 10-Q 2016-10-25 None {'us-gaap:CommonClassAMember': 1069495068.0, 'us-gaap:CommonClassBMember': 20119370.0} 
+1141391 2017-02-15 10-K 2017-02-10 None {'us-gaap:CommonClassAMember': 1058599678.0, 'us-gaap:CommonClassBMember': 19320090.0} 
+1141391 2017-05-02 10-Q 2017-04-27 None {'us-gaap:CommonClassAMember': 1053922389.0, 'us-gaap:CommonClassBMember': 17958030.0} 
+1141391 2017-07-27 10-Q 2017-07-24 None {'us-gaap:CommonClassAMember': 1049179397.0, 'us-gaap:CommonClassBMember': 15717897.0} 
+1141391 2017-10-31 10-Q 2017-10-26 None {'us-gaap:CommonClassAMember': 1043602880.0, 'us-gaap:CommonClassBMember': 15060757.0} 
+1141391 2018-02-14 10-K 2018-02-09 None {'us-gaap:CommonClassAMember': 1037246307.0, 'us-gaap:CommonClassBMember': 14138629.0} 
+1141391 2018-05-02 10-Q 2018-04-27 None {'us-gaap:CommonClassAMember': 1030195248.0, 'us-gaap:CommonClassBMember': 13775789.0} 
+1141391 2018-07-26 10-Q 2018-07-23 None {'us-gaap:CommonClassAMember': 1025054754.0, 'us-gaap:CommonClassBMember': 13397705.0} 
+1141391 2018-10-30 10-Q 2018-10-25 None {'us-gaap:CommonClassAMember': 1020931497.0, 'us-gaap:CommonClassBMember': 11862884.0} 
+1141391 2019-02-13 10-K 2019-02-08 None {'us-gaap:CommonClassAMember': 1014237644.0, 'us-gaap:CommonClassBMember': 11671404.0} 
+1141391 2019-04-30 10-Q 2019-04-25 None {'us-gaap:CommonClassAMember': 1009964059.0, 'us-gaap:CommonClassBMember': 11557994.0} 
+1141391 2019-07-30 10-Q 2019-07-25 None {'us-gaap:CommonClassAMember': 1003110553.0, 'us-gaap:CommonClassBMember': 11448914.0} 
+1141391 2019-10-29 10-Q 2019-10-24 None {'us-gaap:CommonClassAMember': 997449179.0, 'us-gaap:CommonClassBMember': 11414514.0} 
+1141391 2020-02-14 10-K 2020-02-11 None {'us-gaap:CommonClassAMember': 994281310.0, 'us-gaap:CommonClassBMember': 10827654.0} 
+1141391 2020-04-29 10-Q 2020-04-24 None {'us-gaap:CommonClassAMember': 993040739.0, 'us-gaap:CommonClassBMember': 10699604.0} 
+1141391 2020-07-30 10-Q 2020-07-27 None {'us-gaap:CommonClassAMember': 992535773.0, 'us-gaap:CommonClassBMember': 8525104.0} 
+1141391 2020-10-28 10-Q 2020-10-23 None {'us-gaap:CommonClassAMember': 988470444.0, 'us-gaap:CommonClassBMember': 8454904.0} 
+1141391 2021-02-12 10-K 2021-02-09 None {'us-gaap:CommonClassAMember': 985146914.0, 'us-gaap:CommonClassBMember': 8215424.0} 
+1141391 2021-04-29 10-Q 2021-04-26 None {'us-gaap:CommonClassAMember': 982905062.0, 'us-gaap:CommonClassBMember': 8142424.0} 
+1141391 2021-07-29 10-Q 2021-07-26 None {'us-gaap:CommonClassAMember': 978828818.0, 'us-gaap:CommonClassBMember': 7946224.0} 
+1141391 2021-10-28 10-Q 2021-10-25 None {'us-gaap:CommonClassAMember': 974709101.0, 'us-gaap:CommonClassBMember': 7848294.0} 
+1141391 2022-02-11 10-K 2022-02-08 None {'us-gaap:CommonClassAMember': 969729455.0, 'us-gaap:CommonClassBMember': 7746984.0} 
+1141391 2022-04-28 10-Q 2022-04-25 None {'us-gaap:CommonClassAMember': 964920839.0, 'us-gaap:CommonClassBMember': 7723884.0} 
+1141391 2022-07-28 10-Q 2022-07-25 None {'us-gaap:CommonClassAMember': 958675890.0, 'us-gaap:CommonClassBMember': 7700184.0} 
+1141391 2022-10-27 10-Q 2022-10-24 None {'us-gaap:CommonClassAMember': 953803041.0, 'us-gaap:CommonClassBMember': 7656734.0} 
+1141391 2023-02-14 10-K 2023-02-08 None {'us-gaap:CommonClassAMember': 945723000.0, 'us-gaap:CommonClassBMember': 7519534.0} 
+1141391 2023-04-27 10-Q 2023-04-24 None {'us-gaap:CommonClassAMember': 940404217.0, 'us-gaap:CommonClassBMember': 7448384.0} 
+1141391 2023-07-27 10-Q 2023-07-24 None {'us-gaap:CommonClassAMember': 934847899.0, 'us-gaap:CommonClassBMember': 7364444.0} 
+1141391 2023-10-26 10-Q 2023-10-23 None {'us-gaap:CommonClassAMember': 930438307.0, 'us-gaap:CommonClassBMember': 7337754.0} 
+1141391 2024-02-13 10-K 2024-02-08 None {'us-gaap:CommonClassAMember': 925723131.0, 'us-gaap:CommonClassBMember': 7168369.0} 
+1141391 2024-05-01 10-Q 2024-04-26 None {'us-gaap:CommonClassAMember': 922470031.0, 'us-gaap:CommonClassBMember': 7145369.0} 
+1141391 2024-07-31 10-Q 2024-07-26 None {'us-gaap:CommonClassAMember': 916710583.0, 'us-gaap:CommonClassBMember': 7124405.0} 
+1141391 2024-10-31 10-Q 2024-10-28 None {'us-gaap:CommonClassAMember': 910767523.0, 'us-gaap:CommonClassBMember': 7063505.0} 
+1141391 2025-02-12 10-K 2025-02-07 None {'us-gaap:CommonClassAMember': 904889521.0, 'us-gaap:CommonClassBMember': 6818985.0} 
+1141391 2025-05-01 10-Q 2025-04-28 None {'us-gaap:CommonClassAMember': 901263158.0, 'us-gaap:CommonClassBMember': 6784465.0} 
+1141391 2025-07-31 10-Q 2025-07-28 None {'us-gaap:CommonClassAMember': 897274172.0, 'us-gaap:CommonClassBMember': 6737665.0} 
+1141391 2025-10-30 10-Q 2025-10-27 None {'us-gaap:CommonClassAMember': 891258183.0, 'us-gaap:CommonClassBMember': 6737665.0} 
+1141391 2026-02-11 10-K 2026-02-06 None {'us-gaap:CommonClassAMember': 885216386.0, 'us-gaap:CommonClassBMember': 6595925.0} 
+1141391 2026-04-30 10-Q 2026-04-27 None {'us-gaap:CommonClassAMember': 877036230.0, 'us-gaap:CommonClassBMember': 6547625.0} 
+1141391 2026-07-30 10-Q 2026-07-27 None {'us-gaap:CommonClassAMember': 869464115.0, 'us-gaap:CommonClassBMember': 6545825.0} 
+1141391 2026-10-29 10-Q 2026-10-26 None {'us-gaap:CommonClassAMember': 864657109.0, 'us-gaap:CommonClassBMember': 6519005.0} 
+1090727 2008-08-08 10-Q None None None no_xbrl
+1090727 2008-11-07 10-Q None None None no_xbrl
+1090727 2009-02-27 10-K None None None no_xbrl
+1090727 2009-05-07 10-Q None None None no_xbrl
+1090727 2009-08-07 10-Q 2009-07-30 None {'us-gaap:CommonClassAMember': 292170687.0, 'us-gaap:CommonClassBMember': 702286537.0} 
+1090727 2009-11-06 10-Q 2009-10-29 706225998.0 {'us-gaap:CommonClassAMember': 286578274.0} 
+1090727 2010-02-26 10-K 2010-02-17 713924267.0 {'us-gaap:CommonClassAMember': 278928093.0} 
+1090727 2010-05-07 10-Q 2010-04-29 None {'us-gaap:CommonClassAMember': 270136836.0, 'us-gaap:CommonClassBMember': 720339087.0} 
+1090727 2010-08-09 10-Q 2010-07-29 None {'us-gaap:CommonClassAMember': 265675246.0, 'us-gaap:CommonClassBMember': 725020296.0} 
+1090727 2010-11-05 10-Q 2010-10-28 None {'us-gaap:CommonClassAMember': 260027339.0, 'us-gaap:CommonClassBMember': 728907161.0} 
+1090727 2011-02-28 10-K 2011-02-15 None {'us-gaap:CommonClassAMember': 252287206.0, 'us-gaap:CommonClassBMember': 734831168.0} 
+1090727 2011-05-05 10-Q 2011-04-26 None {'us-gaap:CommonClassAMember': 248422793.0, 'us-gaap:CommonClassBMember': 737791369.0} 
+1090727 2011-08-05 10-Q 2011-07-28 None {'us-gaap:CommonClassBMember': 736581782.0, 'us-gaap:CommonClassAMember': 244207270.0} 
+1090727 2011-11-04 10-Q 2011-10-27 None {'us-gaap:CommonClassBMember': 723626266.0, 'us-gaap:CommonClassAMember': 241362361.0} 
+1090727 2012-02-27 10-K 2012-02-10 None {'us-gaap:CommonClassBMember': 722705229.0, 'us-gaap:CommonClassAMember': 236015165.0} 
+1090727 2012-05-07 10-Q 2012-04-20 None {'us-gaap:CommonClassAMember': 241362361.0, 'us-gaap:CommonClassBMember': 723626266.0} 
+1090727 2012-08-03 10-Q 2012-07-20 None {'us-gaap:CommonClassBMember': 726328912.0, 'us-gaap:CommonClassAMember': 232112145.0} 
+1090727 2012-11-02 10-Q 2012-10-19 None {'us-gaap:CommonClassBMember': 723576134.0, 'us-gaap:CommonClassAMember': 230434603.0} 
+1090727 2013-02-28 10-K 2013-01-31 None {'us-gaap:CommonClassAMember': 223092434.0, 'us-gaap:CommonClassBMember': 730357508.0} 
+1090727 2013-05-03 10-Q 2013-04-24 None {'us-gaap:CommonClassBMember': 724684764.0, 'us-gaap:CommonClassAMember': 219656583.0} 
+1090727 2013-08-02 10-Q None None None no_tag
+1090727 2013-11-05 10-Q 2013-10-28 None {'us-gaap:CommonClassAMember': 212580580.0, 'us-gaap:CommonClassBMember': 715769524.0} 
+1090727 2014-02-28 10-K 2014-01-31 None {'us-gaap:CommonClassBMember': 711448882.0, 'us-gaap:CommonClassAMember': 211459496.0} 
+1090727 2014-05-08 10-Q 2014-04-29 None {'us-gaap:CommonClassAMember': 209212500.0, 'us-gaap:CommonClassBMember': 706186021.0} 
+1090727 2014-08-06 10-Q 2014-07-29 None {'us-gaap:CommonClassBMember': 706356536.0, 'us-gaap:CommonClassAMember': 207146352.0} 
+1090727 2014-11-06 10-Q 2014-11-03 None {'us-gaap:CommonClassBMember': 702344384.0, 'us-gaap:CommonClassAMember': 202881932.0} 
+1090727 2015-02-27 10-K 2015-02-18 None {'us-gaap:CommonClassAMember': 200480468.0, 'us-gaap:CommonClassBMember': 702058256.0} 
+1090727 2015-05-07 10-Q 2015-04-27 None {'us-gaap:CommonClassAMember': 199730607.0, 'us-gaap:CommonClassBMember': 701515997.0} 
+1090727 2015-08-07 10-Q 2015-07-27 None {'us-gaap:CommonClassAMember': 197740294.0, 'us-gaap:CommonClassBMember': 698448250.0} 
+1090727 2015-11-05 10-Q 2015-10-26 None {'us-gaap:CommonClassAMember': 194272074.0, 'us-gaap:CommonClassBMember': 696142653.0} 
+1090727 2016-02-25 10-K 2016-02-16 None {'us-gaap:CommonClassAMember': 194211012.0, 'us-gaap:CommonClassBMember': 690180604.0} 
+1090727 2016-05-10 10-Q 2016-04-25 None {'us-gaap:CommonClassAMember': 192217866.0, 'us-gaap:CommonClassBMember': 690451249.0} 
+1090727 2016-08-05 10-Q 2016-07-27 None {'us-gaap:CommonClassAMember': 186794026.0, 'us-gaap:CommonClassBMember': 691271662.0} 
+1090727 2016-11-03 10-Q 2016-10-24 None {'us-gaap:CommonClassAMember': 183295098.0, 'us-gaap:CommonClassBMember': 689360373.0} 
+1090727 2017-02-21 10-K 2017-02-08 None {'us-gaap:CommonClassAMember': 180802416.0, 'us-gaap:CommonClassBMember': 689227227.0} 
+1090727 2017-05-04 10-Q 2017-05-01 None {'us-gaap:CommonClassAMember': 178992788.0, 'us-gaap:CommonClassBMember': 688770332.0} 
+1090727 2017-08-03 10-Q 2017-07-24 None {'us-gaap:CommonClassAMember': 177194206.0, 'us-gaap:CommonClassBMember': 688774014.0} 
+1090727 2017-11-02 10-Q 2017-10-24 None {'us-gaap:CommonClassAMember': 174673900.0, 'us-gaap:CommonClassBMember': 687057463.0} 
+1090727 2018-02-21 10-K 2018-02-08 None {'us-gaap:CommonClassAMember': 173362905.0, 'us-gaap:CommonClassBMember': 688251874.0} 
+1090727 2018-05-03 10-Q 2018-04-24 None {'us-gaap:CommonClassAMember': 172128615.0, 'us-gaap:CommonClassBMember': 689559566.0} 
+1090727 2018-08-02 10-Q 2018-07-25 None {'us-gaap:CommonClassAMember': 166955793.0, 'us-gaap:CommonClassBMember': 693388926.0} 
+1090727 2018-10-30 10-Q 2018-10-24 None {'us-gaap:CommonClassAMember': 164014289.0, 'us-gaap:CommonClassBMember': 695211879.0} 
+1090727 2019-02-21 10-K 2019-02-06 None {'us-gaap:CommonClassAMember': 164239863.0, 'us-gaap:CommonClassBMember': 695989113.0} 
+1090727 2019-04-30 10-Q 2019-04-17 None {'us-gaap:CommonClassAMember': 163228691.0, 'us-gaap:CommonClassBMember': 697526933.0} 
+1090727 2019-07-30 10-Q 2019-07-16 None {'us-gaap:CommonClassAMember': 160370017.0, 'us-gaap:CommonClassBMember': 698334960.0} 
+1090727 2019-10-29 10-Q 2019-10-16 None {'us-gaap:CommonClassAMember': 157067643.0, 'us-gaap:CommonClassBMember': 700755043.0} 
+1090727 2020-02-20 10-K 2020-02-06 None {'us-gaap:CommonClassAMember': 156399660.0, 'us-gaap:CommonClassBMember': 702088016.0} 
+1090727 2020-05-08 10-Q 2020-04-23 None {'us-gaap:CommonClassAMember': 158059668.0, 'us-gaap:CommonClassBMember': 704116869.0} 
+1090727 2020-08-04 10-Q 2020-07-20 None {'us-gaap:CommonClassAMember': 156294266.0, 'us-gaap:CommonClassBMember': 707081218.0} 
+1090727 2020-11-02 10-Q 2020-10-20 None {'us-gaap:CommonClassAMember': 149181469.0, 'us-gaap:CommonClassBMember': 715216514.0} 
+1090727 2021-02-22 10-K 2021-02-05 None {'us-gaap:CommonClassAMember': 147531933.0, 'us-gaap:CommonClassBMember': 719506596.0} 
+1090727 2021-05-05 10-Q 2021-04-22 None {'us-gaap:CommonClassAMember': 147215404.0, 'us-gaap:CommonClassBMember': 723317204.0} 
+1090727 2021-08-06 10-Q 2021-07-22 None {'us-gaap:CommonClassAMember': 142752653.0, 'us-gaap:CommonClassBMember': 728289602.0} 
+1090727 2021-11-04 10-Q 2021-10-24 None {'us-gaap:CommonClassAMember': 139983977.0, 'us-gaap:CommonClassBMember': 729158173.0} 
+1090727 2022-02-22 10-K 2022-02-06 None {'us-gaap:CommonClassAMember': 137837443.0, 'us-gaap:CommonClassBMember': 732553960.0} 
+1090727 2022-05-04 10-Q 2022-04-22 None {'us-gaap:CommonClassAMember': 139328843.0, 'us-gaap:CommonClassBMember': 734437505.0} 
+1090727 2022-08-03 10-Q 2022-07-22 None {'us-gaap:CommonClassAMember': 136813849.0, 'us-gaap:CommonClassBMember': 731854184.0} 
+1090727 2022-11-02 10-Q 2022-10-21 None {'us-gaap:CommonClassAMember': 135097238.0, 'us-gaap:CommonClassBMember': 729820920.0} 
+1090727 2023-02-21 10-K 2023-02-03 None {'us-gaap:CommonClassAMember': 133935649.0, 'us-gaap:CommonClassBMember': 724805339.0} 
+1090727 2023-05-03 10-Q 2023-04-24 None {'us-gaap:CommonClassAMember': 134106663.0, 'us-gaap:CommonClassBMember': 724779682.0} 
+1090727 2023-08-08 10-Q 2023-07-24 None {'us-gaap:CommonClassAMember': 131174099.0, 'us-gaap:CommonClassBMember': 723275790.0} 
+1090727 2023-11-01 10-Q 2023-10-19 None {'us-gaap:CommonClassAMember': 128669028.0, 'us-gaap:CommonClassBMember': 723256561.0} 
+1090727 2024-02-20 10-K 2024-02-02 None {'us-gaap:CommonClassAMember': 125836384.0, 'us-gaap:CommonClassBMember': 726816677.0} 
+1090727 2024-05-03 10-Q 2024-04-17 None {'us-gaap:CommonClassAMember': 126159503.0, 'us-gaap:CommonClassBMember': 729399444.0} 
+1090727 2024-08-07 10-Q 2024-07-17 None {'us-gaap:CommonClassAMember': 124068795.0, 'us-gaap:CommonClassBMember': 732509029.0} 
+1090727 2024-11-06 10-Q 2024-10-16 None {'us-gaap:CommonClassAMember': 121999871.0, 'us-gaap:CommonClassBMember': 731369687.0} 
+1090727 2025-02-18 10-K 2025-02-03 None {'us-gaap:CommonClassAMember': 114298155.0, 'us-gaap:CommonClassBMember': 739873795.0} 
+1090727 2025-05-07 10-Q 2025-04-15 None {'us-gaap:CommonClassAMember': 113070725.0, 'us-gaap:CommonClassBMember': 733727081.0} 
+1090727 2025-08-06 10-Q 2025-07-21 None {'us-gaap:CommonClassAMember': 111526738.0, 'us-gaap:CommonClassBMember': 736042904.0} 
+1090727 2025-11-05 10-Q 2025-10-16 None {'us-gaap:CommonClassAMember': 109395545.0, 'us-gaap:CommonClassBMember': 738990054.0} 
+1090727 2026-02-17 10-K 2026-02-02 None {'us-gaap:CommonClassAMember': 105245883.0, 'us-gaap:CommonClassBMember': 743855831.0} 
+1090727 2026-05-06 10-Q 2026-04-16 None {'us-gaap:CommonClassAMember': 103424463.0, 'us-gaap:CommonClassBMember': 746581816.0} 
+1090727 2026-08-05 10-Q 2026-07-17 None {'us-gaap:CommonClassAMember': 101432177.0, 'us-gaap:CommonClassBMember': 749349405.0} 
+1090727 2026-11-04 10-Q 2026-10-15 None {'us-gaap:CommonClassAMember': 99812037.0, 'us-gaap:CommonClassBMember': 751657335.0} 
+320187 2008-07-28 10-K None None None no_xbrl
+320187 2008-10-06 10-Q None None None no_xbrl
+320187 2009-01-07 10-Q None None None no_xbrl
+320187 2009-04-09 10-Q None None None no_xbrl
+320187 2009-07-27 10-K None None None no_xbrl
+320187 2009-10-08 10-Q 2009-08-31 391709510.0 {'us-gaap:CommonClassAMember': 95299318.0} 
+320187 2010-01-06 10-Q 2009-11-30 397462136.0 {'us-gaap:CommonClassAMember': 89990248.0} 
+320187 2010-04-07 10-Q 2010-03-31 395710294.0 {'us-gaap:CommonClassAMember': 89990248.0} 
+320187 2010-07-20 10-K 2010-07-16 None {'us-gaap:CommonClassAMember': 89989448.0, 'us-gaap:CommonClassBMember': 393030005.0} 
+320187 2010-10-06 10-Q 2010-08-31 None {'us-gaap:CommonClassAMember': 89989448.0, 'us-gaap:CommonClassBMember': 387883167.0} 
+320187 2011-01-06 10-Q 2010-11-30 None {'us-gaap:CommonClassAMember': 89989448.0, 'us-gaap:CommonClassBMember': 388505309.0} 
+320187 2011-04-06 10-Q 2011-02-28 None {'us-gaap:CommonClassAMember': 89989448.0, 'us-gaap:CommonClassBMember': 384140491.0} 
+320187 2011-07-22 10-K 2011-07-18 None {'us-gaap:CommonClassBMember': 384840843.0, 'us-gaap:CommonClassAMember': 89989447.0} 
+320187 2011-10-06 10-Q 2011-08-31 None {'us-gaap:CommonClassBMember': 373699186.0, 'us-gaap:CommonClassAMember': 89969448.0} 
+320187 2012-01-05 10-Q 2011-11-30 458913682.0 {'us-gaap:CommonClassBMember': 368944234.0, 'us-gaap:CommonClassAMember': 89969448.0} 
+320187 2012-04-06 10-Q 2012-02-29 458368009.0 {'us-gaap:CommonClassBMember': 368398561.0, 'us-gaap:CommonClassAMember': 89969448.0} 
+320187 2012-07-24 10-K 2012-07-19 455870220.0 {'us-gaap:CommonClassBMember': 365977972.0, 'us-gaap:CommonClassAMember': 89892248.0} 
+320187 2012-10-09 10-Q 2012-08-31 450552418.0 {'us-gaap:CommonClassBMember': 360660170.0, 'us-gaap:CommonClassAMember': 89892248.0} 
+320187 2013-01-09 10-Q 2012-11-30 895711770.0 {'us-gaap:CommonClassBMember': 715927274.0, 'us-gaap:CommonClassAMember': 179784496.0} 
+320187 2013-04-04 10-Q 2013-02-28 893614573.0 {'us-gaap:CommonClassBMember': 715656697.0, 'us-gaap:CommonClassAMember': 177957876.0} 
+320187 2013-07-23 10-K 2013-07-19 890352466.0 {'us-gaap:CommonClassAMember': 177957876.0, 'us-gaap:CommonClassBMember': 712394590.0} 
+320187 2013-10-07 10-Q 2013-10-02 889555117.0 {'us-gaap:CommonClassBMember': 711597241.0, 'us-gaap:CommonClassAMember': 177957876.0} 
+320187 2014-01-07 10-Q 2014-01-02 885484422.0 {'us-gaap:CommonClassBMember': 707526546.0, 'us-gaap:CommonClassAMember': 177957876.0} 
+320187 2014-04-07 10-Q 2014-04-01 878138823.0 {'us-gaap:CommonClassBMember': 700580947.0, 'us-gaap:CommonClassAMember': 177557876.0} 
+320187 2014-07-25 10-K 2014-07-18 868297496.0 {'us-gaap:CommonClassBMember': 690739620.0, 'us-gaap:CommonClassAMember': 177557876.0} 
+320187 2014-10-07 10-Q 2014-10-02 861508468.0 {'us-gaap:CommonClassAMember': 177557876.0, 'us-gaap:CommonClassBMember': 683950592.0} 
+320187 2015-01-07 10-Q 2015-01-02 863938522.0 {'us-gaap:CommonClassBMember': 686380646.0, 'us-gaap:CommonClassAMember': 177557876.0} 
+320187 2015-04-07 10-Q 2015-04-02 859747555.0 {'us-gaap:CommonClassAMember': 177557876.0, 'us-gaap:CommonClassBMember': 682189679.0} 
+320187 2015-07-23 10-K 2015-07-17 855351589.0 {'us-gaap:CommonClassAMember': 177457876.0, 'us-gaap:CommonClassBMember': 677893713.0} 
+320187 2015-10-06 10-Q 2015-10-01 None {'us-gaap:CommonClassAMember': 177457876.0, 'us-gaap:CommonClassBMember': 674735884.0} 
+320187 2016-01-06 10-Q 2016-01-04 None {'us-gaap:CommonClassAMember': 353251752.0, 'us-gaap:CommonClassBMember': 1349896678.0} 
+320187 2016-04-05 10-Q 2016-04-01 None {'us-gaap:CommonClassAMember': 353251752.0, 'us-gaap:CommonClassBMember': 1331470017.0} 
+320187 2016-07-21 10-K 2016-07-15 None {'us-gaap:CommonClassAMember': 329251752.0, 'us-gaap:CommonClassBMember': 1348366883.0} 
+320187 2016-10-11 10-Q 2016-10-06 None {'us-gaap:CommonClassAMember': 329251752.0, 'us-gaap:CommonClassBMember': 1336182454.0} 
+320187 2017-01-05 10-Q 2017-01-03 None {'us-gaap:CommonClassAMember': 329251752.0, 'us-gaap:CommonClassBMember': 1325225378.0} 
+320187 2017-04-04 10-Q 2017-03-31 None {'us-gaap:CommonClassAMember': 329245752.0, 'us-gaap:CommonClassBMember': 1321520800.0} 
+320187 2017-07-20 10-K 2017-07-17 None {'us-gaap:CommonClassAMember': 329245752.0, 'us-gaap:CommonClassBMember': 1313949313.0} 
+320187 2017-10-06 10-Q 2017-10-03 None {'us-gaap:CommonClassAMember': 329245752.0, 'us-gaap:CommonClassBMember': 1302272700.0} 
+320187 2018-01-05 10-Q 2018-01-02 None {'us-gaap:CommonClassAMember': 329065752.0, 'us-gaap:CommonClassBMember': 1297874881.0} 
+320187 2018-04-05 10-Q 2018-04-02 None {'us-gaap:CommonClassAMember': 329065752.0, 'us-gaap:CommonClassBMember': 1282693640.0} 
+320187 2018-07-25 10-K 2018-07-20 None {'us-gaap:CommonClassAMember': 320065752.0, 'us-gaap:CommonClassBMember': 1280488786.0} 
+320187 2018-10-05 10-Q 2018-10-03 None {'us-gaap:CommonClassAMember': 315041752.0, 'us-gaap:CommonClassBMember': 1273066600.0} 
+320187 2019-01-08 10-Q 2019-01-03 None {'us-gaap:CommonClassAMember': 315024752.0, 'us-gaap:CommonClassBMember': 1258772793.0} 
+320187 2019-04-04 10-Q 2019-04-01 None {'us-gaap:CommonClassAMember': 315024752.0, 'us-gaap:CommonClassBMember': 1256724839.0} 
+320187 2019-07-23 10-K 2019-07-19 None {'us-gaap:CommonClassAMember': 315024752.0, 'us-gaap:CommonClassBMember': 1251863621.0} 
+320187 2019-10-04 10-Q 2019-09-30 None {'us-gaap:CommonClassAMember': 315024752.0, 'us-gaap:CommonClassBMember': 1246027581.0} 
+320187 2020-01-07 10-Q 2020-01-02 None {'us-gaap:CommonClassAMember': 315017252.0, 'us-gaap:CommonClassBMember': 1242355516.0} 
+320187 2020-04-07 10-Q 2020-04-02 None {'us-gaap:CommonClassAMember': 315017252.0, 'us-gaap:CommonClassBMember': 1240017482.0} 
+320187 2020-07-24 10-K 2020-07-17 None {'us-gaap:CommonClassAMember': 315017252.0, 'us-gaap:CommonClassBMember': 1244871297.0} 
+320187 2020-10-08 10-Q 2020-09-28 None {'us-gaap:CommonClassAMember': 315017252.0, 'us-gaap:CommonClassBMember': 1254809281.0} 
+320187 2021-01-05 10-Q 2020-12-28 None {'us-gaap:CommonClassAMember': 305011252.0, 'us-gaap:CommonClassBMember': 1271478759.0} 
+320187 2021-04-02 10-Q 2021-03-26 None {'us-gaap:CommonClassAMember': 305011252.0, 'us-gaap:CommonClassBMember': 1274955822.0} 
+320187 2021-07-20 10-K 2021-07-09 None {'us-gaap:CommonClassAMember': 305011252.0, 'us-gaap:CommonClassBMember': 1276789972.0} 
+320187 2021-10-05 10-Q 2021-09-28 None {'us-gaap:CommonClassAMember': 305011252.0, 'us-gaap:CommonClassBMember': 1277806465.0} 
+320187 2022-01-06 10-Q 2021-12-27 None {'us-gaap:CommonClassAMember': 305007252.0, 'us-gaap:CommonClassBMember': 1276288021.0} 
+320187 2022-04-05 10-Q 2022-03-28 None {'us-gaap:CommonClassAMember': 305007252.0, 'us-gaap:CommonClassBMember': 1268760217.0} 
+320187 2022-07-21 10-K 2022-07-08 None {'us-gaap:CommonClassAMember': 304903252.0, 'us-gaap:CommonClassBMember': 1263652653.0} 
+320187 2022-10-06 10-Q 2022-09-29 None {'us-gaap:CommonClassAMember': 304903252.0, 'us-gaap:CommonClassBMember': 1259687689.0} 
+320187 2023-01-05 10-Q 2022-12-28 None {'us-gaap:CommonClassAMember': 304897252.0, 'us-gaap:CommonClassBMember': 1245665731.0} 
+320187 2023-04-06 10-Q 2023-03-30 None {'us-gaap:CommonClassAMember': 304897252.0, 'us-gaap:CommonClassBMember': 1232091564.0} 
+320187 2023-07-20 10-K 2023-07-12 None {'us-gaap:CommonClassAMember': 304897252.0, 'us-gaap:CommonClassBMember': 1225074356.0} 
+320187 2023-10-06 10-Q 2023-09-30 None {'us-gaap:CommonClassAMember': 297897252.0, 'us-gaap:CommonClassBMember': 1224012873.0} 
+320187 2024-01-05 10-Q 2023-12-28 None {'us-gaap:CommonClassAMember': 297897252.0, 'us-gaap:CommonClassBMember': 1217224816.0} 
+320187 2024-04-04 10-Q 2024-03-29 None {'us-gaap:CommonClassAMember': 297897252.0, 'us-gaap:CommonClassBMember': 1211461555.0} 
+320187 2024-07-25 10-K 2024-07-10 None {'us-gaap:CommonClassAMember': 297897252.0, 'us-gaap:CommonClassBMember': 1201461692.0} 
+320187 2024-10-07 10-Q 2024-09-30 None {'us-gaap:CommonClassAMember': 297897252.0, 'us-gaap:CommonClassBMember': 1190598484.0} 
+320187 2025-01-03 10-Q 2024-12-27 None {'us-gaap:CommonClassAMember': 297887752.0, 'us-gaap:CommonClassBMember': 1181239135.0} 
+320187 2025-04-03 10-Q 2025-03-28 None {'us-gaap:CommonClassAMember': 297887752.0, 'us-gaap:CommonClassBMember': 1178102735.0} 
+320187 2025-07-17 10-K 2025-07-09 None {'us-gaap:CommonClassAMember': 288887752.0, 'us-gaap:CommonClassBMember': 1188015740.0} 
+320187 2025-10-01 10-Q 2025-09-24 None {'us-gaap:CommonClassAMember': 288887752.0, 'us-gaap:CommonClassBMember': 1189313611.0} 
+320187 2025-12-30 10-Q 2025-12-22 None {'us-gaap:CommonClassAMember': 288887752.0, 'us-gaap:CommonClassBMember': 1191495650.0} 
+320187 2026-04-01 10-Q 2026-03-25 None {'us-gaap:CommonClassAMember': 281387752.0, 'us-gaap:CommonClassBMember': 1199499281.0} 
+320187 2026-07-15 10-K 2026-07-08 None {'us-gaap:CommonClassAMember': 281387752.0, 'us-gaap:CommonClassBMember': 1202110951.0} 
+320187 2026-10-02 10-Q 2026-09-28 None {'us-gaap:CommonClassAMember': 281387752.0, 'us-gaap:CommonClassBMember': 1203921077.0} 
+1744489 2008-07-30 10-Q None None None no_xbrl
+1744489 2008-11-20 10-K None None None no_xbrl
+1744489 2009-02-03 10-Q None None None no_xbrl
+1744489 2009-05-05 10-Q None None None no_xbrl
+1744489 2009-07-30 10-Q 2009-07-27 1858556517.0 {} 
+1744489 2009-12-02 10-K 2009-11-20 1865010858.0 {} 
+1744489 2010-02-09 10-Q 2010-02-05 1939515471.0 {} 
+1744489 2010-05-11 10-Q 2010-05-04 1958559521.0 {} 
+1744489 2010-08-10 10-Q 2010-08-03 1912606953.0 {} 
+1744489 2010-11-24 10-K 2010-11-16 1893583594.0 {} 
+1744489 2011-02-08 10-Q 2011-02-01 1899069040.0 {} 
+1744489 2011-05-10 10-Q 2011-05-03 1890153714.0 {} 
+1744489 2011-08-09 10-Q 2011-08-02 1856004398.0 {} 
+1744489 2011-11-23 10-K 2011-11-15 1796513187.0 {} 
+1744489 2012-02-07 10-Q 2012-01-31 1792360533.0 {} 
+1744489 2012-05-08 10-Q 2012-05-01 1787364734.0 {} 
+1744489 2012-08-07 10-Q 2012-07-31 1794274732.0 {} 
+1744489 2012-11-21 10-K 2012-11-14 1772122139.0 {} 
+1744489 2013-02-05 10-Q 2013-01-30 1805436313.0 {} 
+1744489 2013-05-07 10-Q 2013-05-01 1800941486.0 {} 
+1744489 2013-08-06 10-Q 2013-07-31 1786442476.0 {} 
+1744489 2013-11-20 10-K 2013-11-14 1757279616.0 {} 
+1744489 2014-02-05 10-Q 2014-01-29 1752059060.0 {} 
+1744489 2014-05-06 10-Q 2014-04-30 1731844061.0 {} 
+1744489 2014-08-05 10-Q 2014-07-30 1716544546.0 {} 
+1744489 2014-11-19 10-K 2014-11-13 1695710842.0 {} 
+1744489 2015-02-03 10-Q 2015-01-28 1699563381.0 {} 
+1744489 2015-05-05 10-Q 2015-04-29 1696761250.0 {} 
+1744489 2015-08-04 10-Q 2015-07-29 1687857933.0 {} 
+1744489 2015-11-25 10-K 2015-11-18 1653177887.0 {} 
+1744489 2016-02-09 10-Q 2016-02-03 1631570150.0 {} 
+1744489 2016-05-10 10-Q 2016-05-04 1622440708.0 {} 
+1744489 2016-08-09 10-Q 2016-08-03 1607101183.0 {} 
+1744489 2016-11-23 10-K 2016-11-16 1591460982.0 {} 
+1744489 2017-02-07 10-Q 2017-02-01 1581248242.0 {} 
+1744489 2017-05-09 10-Q 2017-05-03 1564879056.0 {} 
+1744489 2017-08-08 10-Q 2017-08-02 1543480961.0 {} 
+1744489 2017-11-22 10-K 2017-11-15 1510312194.0 {} 
+1744489 2018-02-06 10-Q 2018-01-31 1503675479.0 {} 
+1744489 2018-05-08 10-Q 2018-05-02 1490523320.0 {} 
+1744489 2018-08-07 10-Q 2018-08-01 1487242596.0 {} 
+1744489 2018-11-21 10-K 2018-11-14 1488670964.0 {} 
+1744489 2019-02-05 10-Q 2019-01-30 1490776763.0 {} 
+1744489 2019-05-08 10-Q 2019-05-01 1799698922.0 {} 
+1744489 2019-08-06 10-Q 2019-07-31 1801379029.0 {} 
+1744489 2019-11-20 10-K 2019-11-13 1802398289.0 {} 
+1744489 2020-02-04 10-Q 2020-01-29 1805438643.0 {} 
+1744489 2020-05-05 10-Q 2020-04-29 1806266743.0 {} 
+1744489 2020-08-04 10-Q 2020-07-29 1807063365.0 {} 
+1744489 2020-11-25 10-K 2020-11-18 1810485037.0 {} 
+1744489 2021-02-11 10-Q 2021-02-03 1815263899.0 {} 
+1744489 2021-05-13 10-Q 2021-05-05 1816932058.0 {} 
+1744489 2021-08-12 10-Q 2021-08-04 1817126595.0 {} 
+1744489 2021-11-24 10-K 2021-11-17 1817655948.0 {} 
+1744489 2022-02-09 10-Q 2022-02-02 1820633408.0 {} 
+1744489 2022-05-11 10-Q 2022-05-04 1821483742.0 {} 
+1744489 2022-08-10 10-Q 2022-08-03 1823057777.0 {} 
+1744489 2022-11-29 10-K 2022-11-23 1823591988.0 {} 
+1744489 2023-01-24 10-K/A 2023-01-18 1826784847.0 {} 
+1744489 2023-02-08 10-Q 2023-02-01 1826807227.0 {} 
+1744489 2023-05-10 10-Q 2023-05-03 1827304988.0 {} 
+1744489 2023-08-09 10-Q 2023-08-02 1829778789.0 {} 
+1744489 2023-11-21 10-K 2023-11-15 1830315921.0 {} 
+1744489 2024-01-24 10-K/A 2024-01-17 1834285760.0 {} 
+1744489 2024-02-07 10-Q 2024-01-31 1834302235.0 {} 
+1744489 2024-05-07 10-Q 2024-05-01 1823043026.0 {} 
+1744489 2024-08-07 10-Q 2024-07-31 1813587380.0 {} 
+1744489 2024-11-14 10-K 2024-11-06 1810939306.0 {} 
+1744489 2025-02-05 10-Q 2025-01-29 1807788865.0 {} 
+1744489 2025-05-07 10-Q 2025-04-30 1797746311.0 {} 
+1744489 2025-08-06 10-Q 2025-07-30 1797933833.0 {} 
+1744489 2025-11-13 10-K 2025-11-05 1785288846.0 {} 
+1744489 2026-02-02 10-Q 2026-01-28 1771519851.0 {} 
+1744489 2026-05-06 10-Q 2026-04-29 1736511424.0 {} 
+1744489 2026-08-05 10-Q 2026-07-29 1726686902.0 {} 
+1744489 2026-11-17 10-K 2026-11-11 1708029668.0 {} 
+1652044 2008-08-07 10-Q None None None no_xbrl
+1652044 2008-11-07 10-Q None None None no_xbrl
+1652044 2009-02-13 10-K None None None no_xbrl
+1652044 2009-05-06 10-Q None None None no_xbrl
+1652044 2009-08-04 10-Q 2009-07-31 None {'us-gaap:CommonClassAMember': 241971977.0, 'us-gaap:CommonClassBMember': 74599324.0} 
+1652044 2009-11-04 10-Q 2009-10-30 242999389.0 {'us-gaap:CommonClassBMember': 74270966.0} 
+1652044 2010-02-12 10-K 2010-01-29 243872592.0 {'us-gaap:CommonClassBMember': 74106699.0} 
+1652044 2010-05-05 10-Q 2010-04-30 None {'us-gaap:CommonClassAMember': 245600411.0, 'us-gaap:CommonClassBMember': 72886098.0} 
+1652044 2010-07-30 10-Q 2010-07-26 None {'us-gaap:CommonClassAMember': 246464004.0, 'us-gaap:CommonClassBMember': 72242108.0} 
+1652044 2010-10-29 10-Q 2010-10-25 None {'us-gaap:CommonClassAMember': 248407078.0, 'us-gaap:CommonClassBMember': 71368036.0} 
+1652044 2011-02-11 10-K 2011-01-31 None {'us-gaap:CommonClassAMember': 250869074.0, 'us-gaap:CommonClassBMember': 70653031.0} 
+1652044 2011-05-10 10-Q 2011-05-02 None {'us-gaap:CommonClassAMember': 252993468.0, 'us-gaap:CommonClassBMember': 69258357.0} 
+1652044 2011-07-27 10-Q 2011-07-21 None {'us-gaap:CommonClassBMember': 68667853.0, 'us-gaap:CommonClassAMember': 254219910.0} 
+1652044 2011-10-26 10-Q 2011-10-20 None {'us-gaap:CommonClassBMember': 67886932.0, 'us-gaap:CommonClassAMember': 256000559.0} 
+1652044 2012-01-26 10-K 2012-01-19 None {'us-gaap:CommonClassBMember': 67175694.0, 'us-gaap:CommonClassAMember': 257960636.0} 
+1652044 2012-04-23 10-K/A None None None no_xbrl
+1652044 2012-04-25 10-Q 2012-04-19 None {'us-gaap:CommonClassBMember': 66046275.0, 'us-gaap:CommonClassAMember': 259960162.0} 
+1652044 2012-07-24 10-Q 2012-07-19 None {'us-gaap:CommonClassBMember': 65061280.0, 'us-gaap:CommonClassAMember': 261972044.0} 
+1652044 2012-10-30 10-Q 2012-10-15 None {'us-gaap:CommonClassBMember': 63637291.0, 'us-gaap:CommonClassAMember': 264956901.0} 
+1652044 2013-01-29 10-K 2013-01-23 None {'us-gaap:CommonClassBMember': 62163063.0, 'us-gaap:CommonClassAMember': 267500149.0} 
+1652044 2013-04-25 10-Q 2013-04-18 None {'us-gaap:CommonClassBMember': 60642777.0, 'us-gaap:CommonClassAMember': 271123286.0} 
+1652044 2013-07-25 10-Q 2013-07-18 None {'us-gaap:CommonClassBMember': 59082802.0, 'us-gaap:CommonClassAMember': 273938171.0} 
+1652044 2013-10-24 10-Q 2013-10-17 None {'us-gaap:CommonClassBMember': 57365706.0, 'us-gaap:CommonClassAMember': 276721703.0} 
+1652044 2014-02-12 10-K 2014-01-30 None {'us-gaap:CommonClassBMember': 56167343.0, 'us-gaap:CommonClassAMember': 279883488.0} 
+1652044 2014-04-24 10-Q 2014-04-16 None {'us-gaap:CommonClassAMember': 281667778.0, 'goog:CapitalClassCMember': 337246657.0, 'us-gaap:CommonClassBMember': 55579441.0} 
+1652044 2014-07-25 10-Q 2014-07-17 None {'us-gaap:CommonClassAMember': 283356281.0, 'goog:CapitalClassCMember': 338209995.0, 'us-gaap:CommonClassBMember': 54825710.0} 
+1652044 2014-10-23 10-Q 2014-10-16 None {'goog:CapitalClassCMember': 339339275.0, 'us-gaap:CommonClassAMember': 284816184.0, 'us-gaap:CommonClassBMember': 54210195.0} 
+1652044 2015-02-09 10-K 2015-01-29 None {'goog:CapitalClassCMember': 340665532.0, 'us-gaap:CommonClassAMember': 286938352.0, 'us-gaap:CommonClassBMember': 53018898.0} 
+1652044 2015-04-29 10-Q 2015-04-23 None {'goog:CapitalClassCMember': 341692317.0, 'us-gaap:CommonClassAMember': 288264671.0, 'us-gaap:CommonClassBMember': 52452377.0} 
+1652044 2015-07-23 10-Q 2015-07-17 None {'goog:CapitalClassCMember': 343928872.0, 'us-gaap:CommonClassAMember': 289886273.0, 'us-gaap:CommonClassBMember': 51720104.0} 
+1652044 2015-10-29 10-Q 2015-10-22 None {'goog:CapitalClassCMember': 345504021.0, 'us-gaap:CommonClassAMember': 291327781.0, 'us-gaap:CommonClassBMember': 50893362.0} 
+1652044 2016-02-11 10-K 2016-02-01 None {'us-gaap:SubsidiariesMember': 0.0, 'goog:CapitalClassCMember': 345539303.0, 'us-gaap:CommonClassAMember': 292580627.0, 'us-gaap:CommonClassBMember': 50199837.0} 
+1652044 2016-03-29 10-K/A None None None no_xbrl
+1652044 2015-10-29 10-Q 2015-10-22 None {'goog:CapitalClassCMember': 345504021.0, 'us-gaap:CommonClassAMember': 291327781.0, 'us-gaap:CommonClassBMember': 50893362.0} 
+1652044 2016-02-11 10-K 2016-02-01 None {'us-gaap:SubsidiariesMember': 0.0, 'goog:CapitalClassCMember': 345539303.0, 'us-gaap:CommonClassAMember': 292580627.0, 'us-gaap:CommonClassBMember': 50199837.0} 
+1652044 2016-03-29 10-K/A None None None no_xbrl
+1652044 2016-05-03 10-Q 2016-04-21 None {'goog:CapitalClassCMember': 343439675.0, 'us-gaap:CommonClassAMember': 293675151.0, 'us-gaap:CommonClassBMember': 49440407.0} 
+1652044 2016-08-04 10-Q 2016-07-28 None {'goog:CapitalClassCMember': 343604144.0, 'us-gaap:CommonClassAMember': 294844176.0, 'us-gaap:CommonClassBMember': 48825477.0} 
+1652044 2016-11-03 10-Q 2016-10-27 None {'goog:CapitalClassCMember': 345090748.0, 'us-gaap:CommonClassAMember': 296087212.0, 'us-gaap:CommonClassBMember': 48060629.0} 
+1652044 2017-02-03 10-K 2017-01-26 None {'goog:CapitalClassCMember': 346933134.0, 'us-gaap:CommonClassAMember': 297117506.0, 'us-gaap:CommonClassBMember': 47369687.0} 
+1652044 2017-05-02 10-Q 2017-04-27 None {'goog:CapitalClassCMember': 346967110.0, 'us-gaap:CommonClassAMember': 297628801.0, 'us-gaap:CommonClassBMember': 47152692.0} 
+1652044 2017-07-25 10-Q 2017-07-17 None {'goog:CapitalClassCMember': 347733652.0, 'us-gaap:CommonClassAMember': 298044925.0, 'us-gaap:CommonClassBMember': 47100911.0} 
+1652044 2017-10-27 10-Q 2017-10-19 None {'goog:CapitalClassCMember': 349479150.0, 'us-gaap:CommonClassAMember': 298279094.0, 'us-gaap:CommonClassBMember': 47043867.0} 
+1652044 2018-02-06 10-K 2018-01-31 None {'goog:CapitalClassCMember': 349843717.0, 'us-gaap:CommonClassAMember': 298492525.0, 'us-gaap:CommonClassBMember': 46961288.0} 
+1652044 2018-04-24 10-Q 2018-04-18 None {'goog:CapitalClassCMember': 348952225.0, 'us-gaap:CommonClassAMember': 298656198.0, 'us-gaap:CommonClassBMember': 46940340.0} 
+1652044 2018-07-24 10-Q 2018-07-18 None {'goog:CapitalClassCMember': 349883498.0, 'us-gaap:CommonClassAMember': 298914199.0, 'us-gaap:CommonClassBMember': 46880076.0} 
+1652044 2018-10-26 10-Q 2018-10-19 None {'goog:CapitalClassCMember': 349615045.0, 'us-gaap:CommonClassAMember': 298971186.0, 'us-gaap:CommonClassBMember': 46879767.0} 
+1652044 2019-02-05 10-K 2019-01-31 None {'goog:CapitalClassCMember': 349291348.0, 'us-gaap:CommonClassAMember': 299360029.0, 'us-gaap:CommonClassBMember': 46535019.0} 
+1652044 2019-02-06 10-K/A None None None no_xbrl
+1652044 2019-04-30 10-Q 2019-04-22 None {'us-gaap:CommonClassAMember': 299436023.0, 'us-gaap:CommonClassBMember': 46544284.0, 'goog:CapitalClassCMember': 348263508.0} 
+1652044 2019-07-26 10-Q 2019-07-19 None {'us-gaap:CommonClassAMember': 299531683.0, 'us-gaap:CommonClassBMember': 46522084.0, 'goog:CapitalClassCMember': 347344583.0} 
+1652044 2019-10-29 10-Q 2019-10-21 None {'us-gaap:CommonClassAMember': 299628223.0, 'us-gaap:CommonClassBMember': 46508584.0, 'goog:CapitalClassCMember': 343550642.0} 
+1652044 2020-02-04 10-K 2020-01-27 None {'us-gaap:CommonClassAMember': 299895185.0, 'us-gaap:CommonClassBMember': 46411073.0, 'goog:CapitalClassCMember': 340979832.0} 
+1652044 2020-04-29 10-Q 2020-04-21 None {'us-gaap:CommonClassAMember': 300050444.0, 'us-gaap:CommonClassBMember': 46407491.0, 'goog:CapitalClassCMember': 336162278.0} 
+1652044 2020-07-31 10-Q 2020-07-23 None {'us-gaap:CommonClassAMember': 300471156.0, 'us-gaap:CommonClassBMember': 46061366.0, 'goog:CapitalClassCMember': 333631113.0} 
+1652044 2020-10-30 10-Q 2020-10-22 None {'us-gaap:CommonClassAMember': 300643829.0, 'us-gaap:CommonClassBMember': 45915231.0, 'goog:CapitalClassCMember': 329867212.0} 
+1652044 2021-02-03 10-K 2021-01-26 None {'us-gaap:CommonClassAMember': 300737081.0, 'us-gaap:CommonClassBMember': 45843112.0, 'goog:CapitalClassCMember': 327556472.0} 
+1652044 2021-04-28 10-Q 2021-04-20 None {'us-gaap:CommonClassAMember': 300746844.0, 'us-gaap:CommonClassBMember': 45836948.0, 'goog:CapitalClassCMember': 323580001.0} 
+1652044 2021-07-28 10-Q 2021-07-20 None {'us-gaap:CommonClassAMember': 301084627.0, 'us-gaap:CommonClassBMember': 45501786.0, 'goog:CapitalClassCMember': 320168491.0} 
+1652044 2021-10-27 10-Q 2021-10-19 None {'us-gaap:CommonClassAMember': 300809676.0, 'us-gaap:CommonClassBMember': 45216540.0, 'goog:CapitalClassCMember': 317737778.0} 
+1652044 2022-02-02 10-K 2022-01-25 None {'us-gaap:CommonClassAMember': 300754904.0, 'us-gaap:CommonClassBMember': 44576938.0, 'goog:CapitalClassCMember': 315639479.0} 
+1652044 2022-04-27 10-Q 2022-04-19 None {'us-gaap:CommonClassAMember': 300763622.0, 'us-gaap:CommonClassBMember': 44359838.0, 'goog:CapitalClassCMember': 313376417.0} 
+1652044 2022-07-27 10-Q 2022-07-22 None {'us-gaap:CommonClassAMember': 5996000000.0, 'us-gaap:CommonClassBMember': 885000000.0, 'goog:CapitalClassCMember': 6163000000.0} 
+1652044 2022-10-26 10-Q 2022-10-18 None {'us-gaap:CommonClassAMember': 5973000000.0, 'us-gaap:CommonClassBMember': 884000000.0, 'goog:CapitalClassCMember': 6086000000.0} 
+1652044 2023-02-03 10-K 2023-01-26 None {'us-gaap:CommonClassAMember': 5956000000.0, 'us-gaap:CommonClassBMember': 883000000.0, 'goog:CapitalClassCMember': 5968000000.0} 
+1652044 2023-04-26 10-Q 2023-04-18 None {'us-gaap:CommonClassAMember': 5941000000.0, 'us-gaap:CommonClassBMember': 882000000.0, 'goog:CapitalClassCMember': 5874000000.0} 
+1652044 2023-07-26 10-Q 2023-07-18 None {'us-gaap:CommonClassAMember': 5933000000.0, 'us-gaap:CommonClassBMember': 875000000.0, 'goog:CapitalClassCMember': 5801000000.0} 
+1652044 2023-10-25 10-Q 2023-10-17 None {'us-gaap:CommonClassAMember': 5918000000.0, 'us-gaap:CommonClassBMember': 873000000.0, 'goog:CapitalClassCMember': 5725000000.0} 
+1652044 2024-01-31 10-K 2024-01-23 None {'us-gaap:CommonClassAMember': 5893000000.0, 'us-gaap:CommonClassBMember': 869000000.0, 'goog:CapitalClassCMember': 5671000000.0} 
+1652044 2024-04-26 10-Q 2024-04-18 None {'us-gaap:CommonClassAMember': 5874000000.0, 'us-gaap:CommonClassBMember': 867000000.0, 'goog:CapitalClassCMember': 5617000000.0} 
+1652044 2024-07-24 10-Q 2024-07-16 None {'us-gaap:CommonClassAMember': 5859000000.0, 'us-gaap:CommonClassBMember': 866000000.0, 'goog:CapitalClassCMember': 5585000000.0} 
+1652044 2024-10-30 10-Q 2024-10-22 None {'us-gaap:CommonClassAMember': 5843000000.0, 'us-gaap:CommonClassBMember': 864000000.0, 'goog:CapitalClassCMember': 5534000000.0} 
+1652044 2025-02-05 10-K 2025-01-28 None {'us-gaap:CommonClassAMember': 5833000000.0, 'us-gaap:CommonClassBMember': 860000000.0, 'goog:CapitalClassCMember': 5497000000.0} 
+1652044 2025-04-25 10-Q 2025-04-17 None {'us-gaap:CommonClassAMember': 5820000000.0, 'us-gaap:CommonClassBMember': 856000000.0, 'goog:CapitalClassCMember': 5459000000.0} 
+1652044 2025-07-24 10-Q 2025-07-16 None {'us-gaap:CommonClassAMember': 5817000000.0, 'us-gaap:CommonClassBMember': 847000000.0, 'goog:CapitalClassCMember': 5430000000.0} 
+1652044 2025-10-30 10-Q 2025-10-22 None {'us-gaap:CommonClassAMember': 5818000000.0, 'us-gaap:CommonClassBMember': 842000000.0, 'goog:CapitalClassCMember': 5407000000.0} 
+1652044 2026-02-05 10-K 2026-01-28 None {'us-gaap:CommonClassAMember': 5822000000.0, 'us-gaap:CommonClassBMember': 837000000.0, 'goog:CapitalClassCMember': 5438000000.0} 
+1652044 2026-04-30 10-Q 2026-04-22 None {'us-gaap:CommonClassAMember': 5824000000.0, 'us-gaap:CommonClassBMember': 836000000.0, 'goog:CapitalClassCMember': 5456000000.0} 
+1652044 2026-07-23 10-Q 2026-07-15 None {'us-gaap:CommonClassAMember': 5868000000.0, 'us-gaap:CommonClassBMember': 835000000.0, 'goog:CapitalClassCMember': 5527000000.0} 
+1652044 2026-10-29 10-Q 2026-10-21 None {'us-gaap:CommonClassAMember': 5888000000.0, 'us-gaap:CommonClassBMember': 827000000.0, 'goog:CapitalClassCMember': 5579000000.0} 

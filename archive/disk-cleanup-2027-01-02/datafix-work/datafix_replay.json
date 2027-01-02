@@ -1,0 +1,42 @@
+{
+ "sessions": 3,
+ "start": "2026-12-01",
+ "end": "2026-12-03",
+ "runs": {
+  "before_adjustment_all": {
+   "symbols": 5044,
+   "official": 0,
+   "filled": 0,
+   "fillRate": null,
+   "closedWithR": 0,
+   "meanR": null,
+   "ci95": null,
+   "funnel": {
+    "analyzed": 15121,
+    "noShock": 11522,
+    "earningsClear": 11207,
+    "liquidity": 5224,
+    "trend": 1911,
+    "pullback": 1871,
+    "volumeReversal": 363,
+    "confirming": 182,
+    "score": 4,
+    "rewardRisk": 0,
+    "plannedEntry": 0,
+    "swingEligible": 0
+   },
+   "trades": [],
+   "perSessionOfficial": {}
+  }
+ },
+ "mixed": {
+  "before_adjustment_all": {
+   "sessions": 2410594,
+   "sessionsKeepingYahooClose": 22072,
+   "symbolsWithYahooKeptSession": 730,
+   "sessionsWhereAlpacaCloseDiffersFromYahooOver0p1pct": 1803936
+  }
+ },
+ "tradesOnlyBefore": [],
+ "tradesOnlyAfter": []
+}

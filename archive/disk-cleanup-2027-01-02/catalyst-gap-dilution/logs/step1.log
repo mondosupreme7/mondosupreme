@@ -1,0 +1,53 @@
+[19:10:22 ET] Fetching SPY daily bars (SIP, adjustment=all)...
+[19:10:22 ET] Saved SPY dev bars: 1288 rows
+[19:10:22 ET] Step 1A: 6438 symbols in 65 batches (SIP split-adjusted, 2015-11-15..2021-02-05)
+[19:11:21 ET]   split batch 10/65 done (got 78 syms)
+[19:12:31 ET]   split batch 20/65 done (got 77 syms)
+[19:13:40 ET]   split batch 30/65 done (got 73 syms)
+[19:14:45 ET]   split batch 40/65 done (got 76 syms)
+[19:15:26 ET]   split batch 50/65 done (got 40 syms)
+[19:16:17 ET]   split batch 60/65 done (got 96 syms)
+[19:16:44 ET]   split batch 65/65 done (got 36 syms)
+[19:16:44 ET] Step 1B: Scanning split-adjusted daily bars for Section 2 gap-up events (2016-01-01..2020-12-31)...
+[19:17:43 ET] Step 1B done: 16055 pre-price candidates across 3551 unique symbols
+[19:17:43 ET] Step 1C: Fetching SIP raw daily bars (2014-06-01..2021-01-15) for 3551 candidate symbols in 36 batches...
+[19:18:25 ET]   raw batch 5/36 done
+[19:19:09 ET]   raw batch 10/36 done
+[19:19:52 ET]   raw batch 15/36 done
+[19:20:36 ET]   raw batch 20/36 done
+[19:21:18 ET]   raw batch 25/36 done
+[19:21:57 ET]   raw batch 30/36 done
+[19:22:42 ET]   raw batch 35/36 done
+[19:22:46 ET]   raw batch 36/36 done
+[19:29:28 ET] Step 1A: 6438 symbols in 65 batches (SIP split-adjusted, 2015-11-15..2021-02-05)
+[19:29:28 ET] Step 1B already done: 16055 pre-price candidates across 3551 symbols
+[19:29:28 ET] Step 1C: Fetching SIP raw daily bars (2014-06-01..2021-01-15) for 3551 candidate symbols in 36 batches...
+[19:29:34 ET] Step 1C done: 10162/16055 pass raw prior_close > $5 across 3056 symbols
+[19:29:34 ET] Step 1D: Fetching SEC EDGAR submissions & XBRL shares for candidate symbols...
+[19:29:35 ET] EDGAR CIK mapped: 2490/3056 symbols (81.5%)
+[19:30:06 ET]   EDGAR fetched 100/2490 symbols
+[19:30:37 ET]   EDGAR fetched 200/2490 symbols
+[19:31:11 ET]   EDGAR fetched 300/2490 symbols
+[19:31:45 ET]   EDGAR fetched 400/2490 symbols
+[19:32:15 ET]   EDGAR fetched 500/2490 symbols
+[19:32:44 ET]   EDGAR fetched 600/2490 symbols
+[19:33:20 ET]   EDGAR fetched 700/2490 symbols
+[19:33:54 ET]   EDGAR fetched 800/2490 symbols
+[19:34:25 ET]   EDGAR fetched 900/2490 symbols
+[19:34:57 ET]   EDGAR fetched 1000/2490 symbols
+[19:35:32 ET]   EDGAR fetched 1100/2490 symbols
+[19:36:05 ET]   EDGAR fetched 1200/2490 symbols
+[19:37:10 ET]   EDGAR fetched 1400/2490 symbols
+[19:37:40 ET]   EDGAR fetched 1500/2490 symbols
+[19:38:19 ET]   EDGAR fetched 1600/2490 symbols
+[19:38:49 ET]   EDGAR fetched 1700/2490 symbols
+[19:39:25 ET]   EDGAR fetched 1800/2490 symbols
+[19:39:57 ET]   EDGAR fetched 1900/2490 symbols
+[19:40:34 ET]   EDGAR fetched 2000/2490 symbols
+[19:41:04 ET]   EDGAR fetched 2100/2490 symbols
+[19:41:36 ET]   EDGAR fetched 2200/2490 symbols
+[19:42:08 ET]   EDGAR fetched 2300/2490 symbols
+[19:42:41 ET]   EDGAR fetched 2400/2490 symbols
+[19:43:08 ET]   EDGAR fetched 2490/2490 symbols
+[19:43:22 ET] Step 1D done: has_cik=8439/10162, dil_30d=447, dil_shares=957, dil_flag=1284, earnings_8k=3540
+[19:43:22 ET] PHASE 1A-1D COMPLETE.

@@ -1,0 +1,29 @@
+{
+ "2005-2015": {
+  "n_periods": 11,
+  "avg_random_quintile_sd_pct": 2.33,
+  "sd_randomquintile_minus_qqq_pct": 9.08,
+  "mde_ir": 0.845,
+  "mde_vs_random_pct": 1.97,
+  "mde_vs_qqq_pct": 7.67,
+  "qqq_available": true
+ },
+ "2010-2015": {
+  "n_periods": 6,
+  "avg_random_quintile_sd_pct": 2.19,
+  "sd_randomquintile_minus_qqq_pct": 10.39,
+  "mde_ir": 1.144,
+  "mde_vs_random_pct": 2.51,
+  "mde_vs_qqq_pct": 11.88,
+  "qqq_available": true
+ },
+ "2011-2015": {
+  "n_periods": 5,
+  "avg_random_quintile_sd_pct": 2.2,
+  "sd_randomquintile_minus_qqq_pct": 11.12,
+  "mde_ir": 1.253,
+  "mde_vs_random_pct": 2.76,
+  "mde_vs_qqq_pct": 13.94,
+  "qqq_available": true
+ }
+}

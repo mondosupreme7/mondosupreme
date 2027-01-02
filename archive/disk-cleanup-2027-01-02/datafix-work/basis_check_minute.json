@@ -1,0 +1,135 @@
+{
+ "SPY": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3573,
+   "yahooMinutesMatched": 1945,
+   "overlaidBarsDifferingFromYahoo": 1938,
+   "medianAbsDiffPct": 0.0042,
+   "maxAbsDiffPct": 0.0886,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3573,
+   "yahooMinutesMatched": 1945,
+   "overlaidBarsDifferingFromYahoo": 1938,
+   "medianAbsDiffPct": 0.0042,
+   "maxAbsDiffPct": 0.0886,
+   "volumeKeptFromYahoo": true
+  }
+ },
+ "QQQ": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3581,
+   "yahooMinutesMatched": 1929,
+   "overlaidBarsDifferingFromYahoo": 1927,
+   "medianAbsDiffPct": 0.0092,
+   "maxAbsDiffPct": 0.2765,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3581,
+   "yahooMinutesMatched": 1929,
+   "overlaidBarsDifferingFromYahoo": 1927,
+   "medianAbsDiffPct": 0.0092,
+   "maxAbsDiffPct": 0.2765,
+   "volumeKeptFromYahoo": true
+  }
+ },
+ "AAPL": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3683,
+   "yahooMinutesMatched": 1947,
+   "overlaidBarsDifferingFromYahoo": 1933,
+   "medianAbsDiffPct": 0.0057,
+   "maxAbsDiffPct": 0.0948,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3683,
+   "yahooMinutesMatched": 1947,
+   "overlaidBarsDifferingFromYahoo": 1933,
+   "medianAbsDiffPct": 0.0057,
+   "maxAbsDiffPct": 0.0948,
+   "volumeKeptFromYahoo": true
+  }
+ },
+ "XOM": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3187,
+   "yahooMinutesMatched": 1785,
+   "overlaidBarsDifferingFromYahoo": 1771,
+   "medianAbsDiffPct": 0.0107,
+   "maxAbsDiffPct": 0.2636,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3187,
+   "yahooMinutesMatched": 1785,
+   "overlaidBarsDifferingFromYahoo": 1771,
+   "medianAbsDiffPct": 0.0107,
+   "maxAbsDiffPct": 0.2636,
+   "volumeKeptFromYahoo": true
+  }
+ },
+ "KO": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3468,
+   "yahooMinutesMatched": 1918,
+   "overlaidBarsDifferingFromYahoo": 1887,
+   "medianAbsDiffPct": 0.0052,
+   "maxAbsDiffPct": 0.1814,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3468,
+   "yahooMinutesMatched": 1918,
+   "overlaidBarsDifferingFromYahoo": 1887,
+   "medianAbsDiffPct": 0.0052,
+   "maxAbsDiffPct": 0.1814,
+   "volumeKeptFromYahoo": true
+  }
+ },
+ "JPM": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3249,
+   "yahooMinutesMatched": 1793,
+   "overlaidBarsDifferingFromYahoo": 1786,
+   "medianAbsDiffPct": 0.0115,
+   "maxAbsDiffPct": 0.2113,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3249,
+   "yahooMinutesMatched": 1793,
+   "overlaidBarsDifferingFromYahoo": 1786,
+   "medianAbsDiffPct": 0.0115,
+   "maxAbsDiffPct": 0.2113,
+   "volumeKeptFromYahoo": true
+  }
+ },
+ "T": {
+  "yahooBars": 1951,
+  "all": {
+   "alpacaBars": 3374,
+   "yahooMinutesMatched": 1889,
+   "overlaidBarsDifferingFromYahoo": 1860,
+   "medianAbsDiffPct": 0.0215,
+   "maxAbsDiffPct": 0.2365,
+   "volumeKeptFromYahoo": true
+  },
+  "split": {
+   "alpacaBars": 3374,
+   "yahooMinutesMatched": 1889,
+   "overlaidBarsDifferingFromYahoo": 1860,
+   "medianAbsDiffPct": 0.0215,
+   "maxAbsDiffPct": 0.2365,
+   "volumeKeptFromYahoo": true
+  }
+ }
+}
