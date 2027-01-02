@@ -126,17 +126,19 @@ $$SR_0 \approx \sqrt{V[\{\widehat{SR}_n\}]}\left((1 - \gamma)\Phi^{-1}\!\left(1 
 
 ---
 
-## 8. Proposed Gate Changes (PROPOSALS ONLY — Director Approval Required)
+## 8. Study Gate Decisions
 
-> **Status: PROPOSALS ONLY.** Current study gates remain unchanged until explicitly approved by Director.
+> **Status: Decisions effective for new pre-registrations from Jan 1, 2027 onward.** P2, P4 and P5 are **ADOPTED (Jan 1, 2027, Director)**. P1 and P3 are **REPORT-ONLY (Jan 1, 2027, Director)** pending Director's review around Jan 15, 2027; they must be reported on every dev pass but do not block. Existing gates remain in force.
 
-| # | Proposed Dev Gate | Threshold | Tool / Check | Justification |
-|---|---|---|---|---|
-| **P1** | **Dev Deflated Sharpe Ratio (DSR)** on net excess return | $\text{DSR} > 0.95$ using $N_{\text{eff}}$ from `TRIAL-LOG.csv` (also report raw $N$) | `_tools/dsr.py` | Directly corrects for our 300+ cumulative small-cap trials. Would have blocked both `sc-gap-pead-1231` (DSR=0.000) and `sc-ftd-squeeze-0101` (DSR=0.000) before touching 2021+. |
-| **P2** | **Calendar-Time Newey–West Excess Test** | Daily calendar-time NW $t > 3.0$ (or at minimum NW LB95 $> 0$ and non-overlapping block LB95 $> 0$) | `_tools/calendar_time.py` | Eliminates overlapping-hold correlation bias that fooled day-clustered LB95 on `sc-ftd-squeeze-0101` (day LB95 +0.07% vs block LB95 −0.08%). Matches HLZ (2016) $t > 3$ bar. |
-| **P3** | **CSCV PBO Across Study Variants** | $\text{PBO} < 0.20$ across the study's $\le 6$ variants (using dev calendar-time daily/block excess returns) | `_tools/pbo.py` | Detects parameter-picking overfit across variant grids before pre-registration locks V1. |
-| **P4** | **Distributional & Ex-2020 Robustness** | Median excess $> 0$ **and** 10%-trimmed excess $> 0$ vs EW universe, plus ex-2020 net excess $> 0$ | Existing harness fields (`ew_universe_control`, `by_year`) | Prevents lottery-ticket right tails and 2020 mania from disguising negative typical-trade alpha (both failed dev passes had negative median excess). |
-| **P5** | **Mandatory Trial Logging** | Every dev screen and Scout pre-screen appends its cell count and dev metrics to `TRIAL-LOG.csv` | `paper-trading/practice/TRIAL-LOG.csv` | Keeps $N$ and $V[\{SR_n\}]$ honest and auditable; stops silent pre-screen selection bias. |
+| # | Dev Gate | Status | Threshold | Tool / Check | Justification |
+|---|---|---|---|---|---|
+| **P1** | **Dev Deflated Sharpe Ratio (DSR)** on net excess return | **REPORT-ONLY** pending ~Jan 15, 2027 review | Report on every dev pass at BOTH the cumulative trial $N$ from `TRIAL-LOG.csv` (raw $N$ and $N_{\text{eff}}$) AND a per-family/month $N$. Proposed reference threshold (not blocking): $\text{DSR} > 0.95$ | `_tools/dsr.py` | Directly corrects for our 300+ cumulative small-cap trials. Would have blocked both `sc-gap-pead-1231` (DSR=0.000) and `sc-ftd-squeeze-0101` (DSR=0.000) before touching 2021+. |
+| **P2** | **Calendar-Time Newey–West Excess Test** | **ADOPTED (Jan 1, 2027, Director)**, minimum form | For holds of 10 trading days or more: calendar-time NW LB95 $> 0$ **AND** non-overlapping block LB95 $> 0$. Report the NW $t$-stat; $t > 3$ is NOT required yet | `_tools/calendar_time.py` | Eliminates overlapping-hold correlation bias that fooled day-clustered LB95 on `sc-ftd-squeeze-0101` (day LB95 +0.07% vs block LB95 −0.08%). Matches HLZ (2016) $t > 3$ bar. |
+| **P3** | **CSCV PBO Across Study Variants** | **REPORT-ONLY** pending ~Jan 15, 2027 review | Report CSCV PBO on every dev pass across the study's $\le 6$ variants (using dev calendar-time daily/block excess returns). Proposed reference threshold (not blocking): $\text{PBO} < 0.20$ | `_tools/pbo.py` | Detects parameter-picking overfit across variant grids before pre-registration locks V1. |
+| **P4** | **Distributional & Ex-2020 Robustness** | **ADOPTED (Jan 1, 2027, Director)** | On dev: median excess $> 0$, 10%-trimmed excess $> 0$ vs the equal-weight universe / same-date control, and ex-2020 net excess $> 0$ | Existing harness fields (`ew_universe_control`, `by_year`) | Prevents lottery-ticket right tails and 2020 mania from disguising negative typical-trade alpha (both failed dev passes had negative median excess). |
+| **P5** | **Mandatory Trial Logging** | **ADOPTED (Jan 1, 2027, Director)** | Every trial and pre-screen cell (Tester and Scout) must be appended to `paper-trading/practice/TRIAL-LOG.csv` | `paper-trading/practice/TRIAL-LOG.csv` | Keeps $N$ and $V[\{SR_n\}]$ honest and auditable; stops silent pre-screen selection bias. |
+
+Record these in the study template (`paper-trading/practice/backtests/_TEMPLATE/PREREG.md` and `RESULTS.md`).
 
 ---
 
