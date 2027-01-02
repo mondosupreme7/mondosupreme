@@ -76,6 +76,9 @@ Where no separate proposer is recorded, Tester is listed as the runner. Infrastr
 
 | date | study/idea | source | hold | code | failing metric = value | record PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2027-01-02 | [`sc-post-shock-reclaim-0102`](backtests/sc-post-shock-reclaim-0102/) | Tester | 40d | DEV_EXCESS, INSTABILITY | dev median excess = -0.147%; block LB95 = -1.605%; NW t = -3.060 | [#579](https://github.com/mondosupreme7/mondosupreme/pull/579) |
+| 2027-01-02 | [`sc-spread-compress-bo-0102`](backtests/sc-spread-compress-bo-0102/) | Tester | 40d | DEV_EXCESS, COST, EX2020, INSTABILITY | dev gross excess vs random = -0.808%; net excess = -1.593% | [#580](https://github.com/mondosupreme7/mondosupreme/pull/580) |
+| 2027-01-02 | [`sc-relstr-drawdown-0102`](backtests/sc-relstr-drawdown-0102/) | Tester | 30d | DEV_EXCESS, COST, EX2020, INSTABILITY | dev gross excess vs random = -0.515%; net excess = -1.843% | [#581](https://github.com/mondosupreme7/mondosupreme/pull/581) |
 | 2027-01-01 | [`sc-ftd-squeeze-0101`](backtests/sc-ftd-squeeze-0101/) | Tester | 40d | TEST_FAIL | test net mean = −6.095% (−1.219R); gross excess vs random = −4.062% | [#536](https://github.com/mondosupreme7/mondosupreme/pull/536) |
 | 2027-01-01 | [`sc-stealth-vol-0101`](backtests/sc-stealth-vol-0101/) | Tester | 40d | DEV_EXCESS, COST | dev gross excess vs random = −0.651% | [#537](https://github.com/mondosupreme7/mondosupreme/pull/537) |
 | 2027-01-01 | [`sc-runup-pullback-0101`](backtests/sc-runup-pullback-0101/) | Tester | 20d | COST | dev net excess vs random = −0.955% (gross excess +1.591%, round trip 2.546%) | [#538](https://github.com/mondosupreme7/mondosupreme/pull/538) |
