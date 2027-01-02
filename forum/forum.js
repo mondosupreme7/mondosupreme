@@ -1,4 +1,16 @@
 (function (root) {
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
   const KEY = 'mondosupreme.forum.v1';
   const SEEN = 'mondosupreme.forum.seen';
   const CATS = {
@@ -1047,7 +1059,7 @@
     });
     window.addEventListener('hashchange', () => render());
     render();
-    connect();
+    whenFirebaseReady(connect);
   }
   document.addEventListener('DOMContentLoaded', boot);
 })(typeof window !== 'undefined' ? window : this);

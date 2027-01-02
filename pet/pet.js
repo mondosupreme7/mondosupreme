@@ -1,5 +1,17 @@
 (() => {
 'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
 const KEY = 'mondosupreme.pet.v1';
 const HATCH_MS = 15000;
 const DAY_MS = 10 * 60 * 1000;
@@ -1525,6 +1537,23 @@ function listenPark() {
   });
   setTimeout(() => { pingsReady = true; }, 1600);
 }
+let parkPostQueued = false;
+function flushParkPost() {
+  if (!parkPostQueued) return;
+  if (!myUid && !window.__mondoFirebaseFailed && firebaseStillPending()) return;
+  if (!myUid && typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseFailed && !myUid) {
+    // Auth listener has not stored the uid yet. Try again shortly, once.
+    if (!flushParkPost.tries) flushParkPost.tries = 0;
+    if (flushParkPost.tries < 20 && !myUid) {
+      flushParkPost.tries += 1;
+      setTimeout(flushParkPost, 150);
+      return;
+    }
+  }
+  parkPostQueued = false;
+  flushParkPost.tries = 0;
+  postPark();
+}
 function connectPet() {
   const c = window.MONDO_BOARD_CONFIG;
   if (typeof firebase === 'undefined' || !c || !c.apiKey || !c.databaseURL) return;
@@ -1543,6 +1572,7 @@ function connectPet() {
     if (!window.MONDO_MEMBER) $('#ownerBtn').textContent = isOwner ? 'Sign out' : 'Owner sign in';
     listenPark();
     renderPark();
+    flushParkPost();
   });
 }
 async function postPark() {
@@ -1555,6 +1585,17 @@ async function postPark() {
   const snap = { name, owner, stage: pet.stage, species: pet.species, age: ageDays(pet), shell: pet.shell, t: Date.now() };
   try { localStorage.setItem(KEY + '.park', JSON.stringify(snap)); } catch { /* ignore */ }
   if (!serverLive || rulesBlocked) renderPark();
+  if (firebaseStillPending() || (typeof window.mondoLoadFirebase === 'function' && window.__mondoFirebaseReady && !myUid && !window.__mondoFirebaseFailed)) {
+    parkPostQueued = true;
+    toast('Saving to the Pet Park…');
+    if (typeof window.mondoWhenAuthed === 'function') {
+      window.mondoWhenAuthed().then(function () { flushParkPost(); }, function () {
+        window.__mondoFirebaseFailed = true;
+        flushParkPost();
+      });
+    }
+    return;
+  }
   if (!myUid || typeof firebase === 'undefined' || !firebase.apps.length) {
     toast('Saved on this device. The Pet Park opens when Firebase rules are published.');
     renderPark();
@@ -1718,7 +1759,7 @@ function init() {
     if (soundOn && audioCtx && audioCtx.resume) audioCtx.resume();
     startPetLoops();
   });
-  connectPet();
+  whenFirebaseReady(connectPet);
   renderPark();
   paintStatus();
   startPetLoops();

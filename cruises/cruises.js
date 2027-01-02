@@ -1,6 +1,18 @@
 (function () {
   'use strict';
 
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
+
   var CLASS_ORDER = ['Vision', 'Voyager', 'Radiance', 'Freedom', 'Oasis', 'Quantum', 'Icon'];
   var NAV = {
     0: 'Under way',
@@ -1428,7 +1440,7 @@
       fleet = Array.isArray(data.ships) ? data.ships : [];
       fillCountShips();
       showCountForm();
-      watchCountDefault();
+      whenFirebaseReady(watchCountDefault);
       paintCount();
       return loadSnapshot();
     })

@@ -1,6 +1,18 @@
 /* Craft. Pixel combat realm. Sprites and tiles are drawn in this file. Sound stays off. Saved in mondosupreme.mmo.v1. */
 (function () {
   'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
   var KEY = 'mondosupreme.mmo.v1';
   var TILE = 32;
   var BOSS_MAX = 900;
@@ -389,6 +401,7 @@
     heardPlayers = true;
     $('syncBanner').hidden = true;
     bots = [];
+    flushRealmChat();
   }
 
   function buildZone(id) {
@@ -1820,6 +1833,27 @@
     saveBoth();
   }
 
+  var queuedRealmChat = [];
+  function flushRealmChat() {
+    if (!queuedRealmChat.length || !realmLive || !myUid || typeof firebase === 'undefined') return;
+    var batch = queuedRealmChat.splice(0);
+    batch.forEach(function (text) {
+      var id = firebase.database().ref().push().key;
+      var updates = {};
+      updates['mmo/chat/' + id] = {
+        name: player.name,
+        faction: player.faction,
+        zone: zoneId,
+        text: text,
+        author: myUid,
+        t: firebase.database.ServerValue.TIMESTAMP
+      };
+      updates['mmo/crate/' + myUid] = firebase.database.ServerValue.TIMESTAMP;
+      firebase.database().ref().update(updates).catch(function (err) {
+        if (isDenied(err) && !heardPlayers) realmDown();
+      });
+    });
+  }
   function bootAuth() {
     if (typeof firebase === 'undefined' || !window.MONDO_BOARD_CONFIG) { realmDown(); return; }
     try {
@@ -1997,6 +2031,10 @@
       log('chat', player.name + ': ' + text);
       player.bubble = text;
       player.bubbleUntil = now() + 6000;
+      if (firebaseStillPending()) {
+        queuedRealmChat.push(text);
+        return;
+      }
       if (!realmLive || !myUid || typeof firebase === 'undefined') return;
       var id = firebase.database().ref().push().key;
       var updates = {};
@@ -2106,7 +2144,7 @@
         }
       }, true);
     }
-    bootAuth();
+    whenFirebaseReady(bootAuth);
     syncViewport();
     resize();
     queueLoop();

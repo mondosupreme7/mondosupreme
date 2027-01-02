@@ -1,6 +1,18 @@
 /* 90s guestbook. Firebase when the rules allow it, this browser otherwise. */
 (function () {
   'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
   var KEY = 'mondosupreme.guestbook.v1';
   var MOODS = ['chill', 'hype', 'cozy', 'wow'];
   var MOOD_LABELS = {chill: 'Chill', hype: 'Hype', cozy: 'Cozy', wow: 'Wow'};
@@ -285,6 +297,20 @@
   function sign(event) {
     event.preventDefault();
     if (sign.pending) return;
+    if (firebaseStillPending()) {
+      sign.pending = true;
+      status('Saving…');
+      var resume = function () {
+        sign.pending = false;
+        sign(event);
+      };
+      var waiter = typeof window.mondoWhenAuthed === 'function' ? window.mondoWhenAuthed() : window.mondoLoadFirebase();
+      waiter.then(resume, function () {
+        window.__mondoFirebaseFailed = true;
+        resume();
+      });
+      return;
+    }
     var name = cleanName($('gbName').value);
     var note = cleanNote($('gbNote').value);
     var homepage = cleanHome($('gbHome').value);
@@ -448,6 +474,11 @@
     if (clear) clear.addEventListener('click', clearAll);
     syncStampName();
     merge([]);
+    document.addEventListener('mondo-firebase-error', function () {
+      window.__mondoFirebaseFailed = true;
+      watch();
+    });
+    whenFirebaseReady(function () {
     if (window.firebase && firebase.auth) {
       firebase.auth().onAuthStateChanged(function (user) {
         owner = isOwner();
@@ -465,6 +496,7 @@
         paint();
       });
     } else watch();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -1,5 +1,17 @@
 (() => {
 'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
 const KEY = 'mondosupreme.wiki.v1';
 const LIMITS = { title: 200, body: 100000, tag: 40, tags: 30, id: 64, pages: 500 };
 const STOCK_EDITED = '2026-10-01T12:00:00.000Z';
@@ -2374,7 +2386,7 @@ function init() {
   });
   window.addEventListener('hashchange', route);
   route();
-  connectWiki();
+  whenFirebaseReady(connectWiki);
 }
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
 if (typeof module !== 'undefined' && module.exports) {

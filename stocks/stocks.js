@@ -1,6 +1,18 @@
 (function () {
   'use strict';
 
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
+
   var KEY = 'mondosupreme.stocks.v1';
   var TICKER = /^[A-Z]{1,5}(?:-[A-Z])?$/;
   var rows = [];
@@ -1970,7 +1982,7 @@
 
   watch = readWatch();
   renderWatch();
-  watchAuth();
+  whenFirebaseReady(watchAuth);
   watchPaperStrip();
   loadPaperBookNote();
   loadSnapshot();

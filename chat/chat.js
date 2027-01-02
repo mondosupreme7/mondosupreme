@@ -1,5 +1,17 @@
 (() => {
 'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
 const NAME_KEY = 'mondosupreme.chat.name';
 const DAY = 86400000;
 const WEEK = 7 * DAY;
@@ -498,7 +510,8 @@ function updateOwnerUi(user) {
   scheduleRender(nearBottom());
 }
 function signedInUid() {
-  const user = firebase.auth && firebase.auth().currentUser;
+  if (typeof firebase === 'undefined' || !firebase.auth) return '';
+  const user = firebase.auth().currentUser;
   return user && user.uid ? user.uid : '';
 }
 function connect() {
@@ -517,6 +530,7 @@ function connect() {
     myUid = user.uid;
     live = true;
     banned = false;
+    if (queue.length) pump();
     offRoom();
     updateOwnerUi(user);
     refreshStatus();
@@ -583,9 +597,22 @@ async function clearRoom() {
   } catch { setStatus('Could not clear the room.'); }
 }
 
+function flushChatQueueLocal() {
+  if (live || !queue.length) return;
+  while (queue.length) {
+    const item = queue.shift();
+    postLocal(item.name, item.text);
+  }
+  refreshStatus();
+}
 function send(name, text) {
   if (banned) { refreshStatus(); return; }
   if (live) { queue.push({ name, text }); pump(); return; }
+  if (firebaseStillPending()) {
+    queue.push({ name, text });
+    setStatus('Sending when live chat connects…');
+    return;
+  }
   postLocal(name, text);
   refreshStatus();
 }
@@ -722,7 +749,17 @@ function init() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && aimCtx && aimCtx.suspend) aimCtx.suspend();
   });
-  if (configured()) connect();
+  if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+    setStatus('Loading…');
+    document.addEventListener('mondo-firebase-error', function () {
+      window.__mondoFirebaseFailed = true;
+      flushChatQueueLocal();
+    });
+    whenFirebaseReady(function () {
+      if (configured()) connect();
+      else refreshStatus();
+    });
+  } else if (configured()) connect();
   else refreshStatus();
 }
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);

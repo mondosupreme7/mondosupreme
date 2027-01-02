@@ -1,6 +1,18 @@
 /* Marketplace classifieds. Firebase when the rules allow it, this browser otherwise. */
 (function () {
   'use strict';
+
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+  if (window.__mondoFirebaseReady) start();
+  else document.addEventListener('mondo-firebase', start, { once: true });
+}
+function firebaseStillPending() {
+  return typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady && !window.__mondoFirebaseFailed;
+}
   var KEY = 'mondosupreme.market.v1';
   var PHOTO_MAX = 70000;
   var PHOTO_RULE = 80000;
@@ -1866,7 +1878,7 @@
       });
     });
     window.addEventListener('hashchange', function () { render(true); });
-    connect();
+    whenFirebaseReady(connect);
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
