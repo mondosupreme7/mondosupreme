@@ -5,6 +5,10 @@
      1. arcade score post      -> arcade/scores/<cart>/<uid>_...
      2. connections/sudoku     -> puzzles/sudoku/<size>/<date>/<uid>
      3. launches sighting      -> launches/sightings/<key>
+     4. chat message           -> chat/m/<uid>_<day>_<seq>
+     5. guestbook entry        -> guestbook/entries/<uid>_...
+   Chat and guestbook posts are made after Firebase is ready but before the
+   anonymous user arrives. The 'retry' case also checks their on-device fallback.
    The Firebase SDK is replaced by an in-page mock, so nothing reaches the live
    database. Any real firebaseio write (REST or WebSocket) is aborted and counted.
    Auth cases: anonymous sign-in delayed 3 s, delayed 10 s, and a loader failure
@@ -15,6 +19,7 @@
      BASE=https://<preview>.workers.dev node ops/test_deferred_writes.mjs
    Optional: PLAYWRIGHT_MODULE=/path/to/playwright (default: "playwright"),
              BROWSERS=webkit,firefox, CASES=3s,10s,retry
+             GAMES=arcade,connections,launches,chat,guestbook
 */
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -23,6 +28,7 @@ const { devices } = pw;
 const BASE = (process.env.BASE || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const BROWSERS = (process.env.BROWSERS || 'webkit,firefox').split(',');
 const CASES = (process.env.CASES || '3s,10s,retry').split(',');
+const GAMES = (process.env.GAMES || 'arcade,connections,launches,chat,guestbook').split(',');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const MOCK = `
@@ -39,6 +45,7 @@ const MOCK = `
     signOut: function(){ emit(null); return Promise.resolve(); },
     setPersistence: function(){ return Promise.resolve(); }
   });
+  window.__releaseAuth = function(){ if (!auth.currentUser) window.__authAt = Math.round(performance.now()); emit(guest); emit(guest); };
   var authFn = function(){ return auth; }; authFn.Auth = { Persistence: { LOCAL: 'local', SESSION: 'session', NONE: 'none' } };
   function snap(path){ return { val: function(){ return path === '.info/connected' ? true : null; }, exists: function(){ return false; }, key: path.split('/').pop(), forEach: function(){}, child: function(k){ return snap(path + '/' + k); } }; }
   var pushN = 0;
@@ -117,7 +124,7 @@ async function runCase(browser, bn, caseName) {
   const delay = caseName === '10s' ? 10000 : 3000;
   const retry = caseName === 'retry';
   const results = [];
-  for (const game of ['arcade', 'connections', 'launches']) {
+  for (const game of ['arcade', 'connections', 'launches'].filter(g => GAMES.includes(g))) {
     const { ctx, page, live, errors, gate } = await newPage(browser, delay, retry);
     gate.on = false;
     const res = { browser: bn, case: caseName, game, ok: false };
@@ -177,11 +184,139 @@ async function runCase(browser, bn, caseName) {
   return results;
 }
 
+function communityWrites(ws, game) {
+  const prefix = game === 'chat' ? 'chat/m/' : 'guestbook/entries/';
+  const out = [];
+  for (const w of ws) {
+    if (w.op === 'update' && w.path === '' && w.val) {
+      for (const k of Object.keys(w.val)) if (k.startsWith(prefix)) out.push({ path: k, val: w.val[k], updates: w.val, t: w.t, authed: w.authed });
+    } else if (w.path.startsWith(prefix)) out.push({ path: w.path, val: w.val, updates: {}, t: w.t, authed: w.authed });
+  }
+  return out;
+}
+
+async function runCommunity(browser, bn, caseName, game) {
+  const fallback = caseName === 'retry';
+  const delay = caseName === '10s' ? 10000 : 3000;
+  // Hold anonymous auth until this test releases it after the post.
+  const { ctx, page, live, errors, gate } = await newPage(browser, 120000, fallback);
+  const consoleErrors = [];
+  page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 300)); });
+  const res = { browser: bn, case: caseName, game, ok: false };
+  try {
+    await page.goto(BASE + '/' + game + '/');
+    await page.waitForFunction(() => typeof window.mondoLoadFirebase === 'function');
+    const text = 'QA ready-gap ' + game + ' ' + caseName;
+    const submit = async () => {
+      if (game === 'chat') {
+        await page.fill('#text', text);
+        await page.locator('#send').click();
+      } else {
+        await page.fill('#gbName', 'QAGuest');
+        await page.fill('#gbNote', text);
+        await page.locator('#gbSign').click();
+      }
+    };
+    if (fallback) {
+      await page.evaluate(() => window.mondoLoadFirebase().catch(() => {}));
+      await submit();
+      await sleep(800);
+      const local = await page.evaluate(({ game, text }) => {
+        if (game === 'chat') return document.getElementById('log').textContent.split(text).length - 1;
+        return JSON.parse(localStorage.getItem('mondosupreme.guestbook.v1') || '[]').filter(r => r.note === text).length;
+      }, { game, text });
+      const failedWrites = communityWrites(await writes(page), game);
+      gate.on = false;
+      await page.locator('#authLoadRetry').click();
+      await page.waitForFunction(() => window.__mondoFirebaseReady && window.firebase && window.__releaseAuth);
+      await sleep(300);
+      await page.evaluate(() => window.__releaseAuth());
+      await sleep(500);
+      res.local = local;
+      res.count = communityWrites(await writes(page), game).length;
+      res.ok = gate.blocked > 0 && local === 1 && failedWrites.length === 0 && res.count === 0 && errors.length === 0;
+    } else {
+      // Fill the form first so the submitted post happens entirely in the auth gap.
+      if (game === 'chat') await page.fill('#text', text);
+      else {
+        await page.fill('#gbName', 'QAGuest');
+        await page.fill('#gbNote', text);
+      }
+      await page.evaluate(() => window.mondoLoadFirebase());
+      await page.waitForFunction(game => window.__mondoFirebaseReady && window.firebase && firebase.apps.length &&
+        (game !== 'chat' || window.__mondoChatOwnsAuth), game);
+      await sleep(300);
+      const day = Math.floor(Date.now() / 86400000) * 86400000;
+      res.atSubmit = await page.evaluate(() => ({
+        ready: !!window.__mondoFirebaseReady,
+        user: !!(window.firebase && firebase.auth && firebase.auth().currentUser),
+        t: Math.round(performance.now())
+      }));
+      const started = Date.now();
+      await page.locator(game === 'chat' ? '#send' : '#gbSign').click();
+      if (game === 'guestbook') {
+        // A repeated guestbook submit while the first is pending must be ignored.
+        await page.evaluate(() => document.getElementById('gbForm').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })));
+      }
+      await sleep(Math.max(0, delay - (Date.now() - started)));
+      res.beforeAuth = communityWrites(await writes(page), game).length;
+      res.waitedMs = Date.now() - started;
+      res.stillWaiting = await page.evaluate(() => !!window.__mondoFirebaseReady && !firebase.auth().currentUser);
+      await page.evaluate(() => window.__releaseAuth());
+      await sleep(1500);
+      // Repeated auth notifications and a repeated loader call must not resend.
+      await page.evaluate(async () => {
+        window.__releaseAuth();
+        await window.mondoLoadFirebase();
+        document.dispatchEvent(new Event('mondo-firebase'));
+      });
+      await sleep(1000);
+      const hits = communityWrites(await writes(page), game);
+      res.count = hits.length;
+      res.hits = hits.map(h => ({ path: h.path, val: h.val, t: h.t, authed: h.authed }));
+      const h = hits[0];
+      const ts = { '.sv': 'timestamp' };
+      let expected, pathOk = false, extraOk = false;
+      if (game === 'chat') {
+        expected = { author: 'qa-guest', name: 'Guest', text, seq: 1, day, t: ts };
+        pathOk = !!h && [day, day + 86400000].some(d => h.path === 'chat/m/qa-guest_' + d + '_1');
+        if (h && h.path !== 'chat/m/qa-guest_' + day + '_1') expected.day = day + 86400000;
+        extraOk = !!h && JSON.stringify(h.updates['chat/c/qa-guest']) === JSON.stringify({ n: 1, day: expected.day }) &&
+          JSON.stringify(h.updates['chat/rate/qa-guest']) === JSON.stringify(ts);
+      } else {
+        expected = { name: 'QAGuest', stamp: 'sun', note: text, homepage: '', location: '', createdAt: ts, author: 'qa-guest' };
+        pathOk = !!h && /^guestbook\/entries\/qa-guest_[0-9a-z]+$/.test(h.path);
+        extraOk = !!h && JSON.stringify(h.updates['guestbook/rate/qa-guest']) === JSON.stringify(ts);
+      }
+      const same = (a, b) => !!a && Object.keys(a).length === Object.keys(b).length &&
+        Object.keys(b).every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+      res.payloadOk = !!h && pathOk && extraOk && same(h.val, expected) && Object.keys(h.updates).length === (game === 'chat' ? 3 : 2);
+      res.authWaited = await page.evaluate(() => window.__authAt || 0);
+      res.ok = res.atSubmit.ready && !res.atSubmit.user && res.stillWaiting && res.waitedMs >= delay &&
+        res.beforeAuth === 0 && hits.length === 1 && res.payloadOk && h.authed &&
+        h.t - res.atSubmit.t >= delay && errors.length === 0;
+    }
+    res.live = live;
+    res.pageErrors = errors;
+    res.consoleErrors = consoleErrors;
+    res.ok = res.ok && live.length === 0;
+  } catch (e) {
+    res.failure = String(e.message).slice(0, 300);
+  }
+  await ctx.close();
+  return res;
+}
+
 let failures = 0;
 for (const bn of BROWSERS) {
   const browser = await pw[bn].launch();
   for (const c of CASES) {
     for (const r of await runCase(browser, bn, c)) {
+      if (!r.ok) failures++;
+      console.log(JSON.stringify(r));
+    }
+    const community = await Promise.all(['chat', 'guestbook'].filter(g => GAMES.includes(g)).map(g => runCommunity(browser, bn, c, g)));
+    for (const r of community) {
       if (!r.ok) failures++;
       console.log(JSON.stringify(r));
     }

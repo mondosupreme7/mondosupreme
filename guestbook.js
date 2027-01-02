@@ -294,15 +294,20 @@ function firebaseStillPending() {
       if (node) node.removeAttribute('aria-invalid');
     });
   }
-  function sign(event) {
+  function sign(event, waited) {
     event.preventDefault();
     if (sign.pending) return;
-    if (firebaseStillPending()) {
+    var waitingForAuth = window.__mondoFirebaseReady && typeof window.mondoWhenAuthed === 'function' &&
+      db() && firebase.auth && !firebase.auth().currentUser;
+    if (waited !== true && (firebaseStillPending() || waitingForAuth)) {
       sign.pending = true;
       status('Saving…');
+      var resumed = false;
       var resume = function () {
+        if (resumed) return;
+        resumed = true;
         sign.pending = false;
-        sign(event);
+        sign(event, true);
       };
       var waiter = typeof window.mondoWhenAuthed === 'function' ? window.mondoWhenAuthed() : window.mondoLoadFirebase();
       waiter.then(resume, function () {
