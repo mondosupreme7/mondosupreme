@@ -1,5 +1,5 @@
 /* App shell for the phone home screen. HTML and JSON are network-first so a publish shows up. */
-var CACHE = 'mondo-shell-v93';
+var CACHE = 'mondo-shell-v94';
 /* Runtime entries (pages, feeds, other assets) share CACHE with the precached shell but are capped. */
 var RUNTIME_MAX_ENTRIES = 80;
 var RUNTIME_MAX_BYTES = 16 * 1024 * 1024;
@@ -7,6 +7,7 @@ var RUNTIME_MAX_BYTES = 16 * 1024 * 1024;
 var BUST_PARAMS = ['t', '_', 'ts', '_t', 'cb', 'nocache', 'timestamp'];
 var SHELL = [
   '/',
+  '/offline/',
   '/manifest.json',
   '/theme-boot.js?v=4',
   '/firebase-boot.js?v=7',
@@ -119,7 +120,7 @@ function matchCached(request, json) {
   var key = cacheKey(request);
   return caches.match(key).then(function (hit) {
     if (hit) return hit;
-    if (!json) return caches.match('/');
+    if (!json) return caches.match('/offline/');
     /* Feeds are often fetched with a ?t= cache-buster; reuse the last saved copy offline. */
     return caches.match(key, { ignoreSearch: true });
   });
