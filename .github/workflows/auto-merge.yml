@@ -17,9 +17,10 @@ name: Auto-merge team PRs
 #                        event by default on public repositories unless an
 #                        Actions event policy allows it.
 #
-# A merge made with GITHUB_TOKEN does not start other workflows, so after each
-# merge the script dispatches pages.yml itself. Other push-path workflows (for
-# example a marker under stocks/.rerun/) are guarded for that reason.
+# A merge made with GITHUB_TOKEN does not start other GitHub workflows, but
+# Cloudflare Workers Builds still deploys the merge commit on main. Other
+# push-path workflows (for example a marker under stocks/.rerun/) are guarded
+# because a GITHUB_TOKEN merge does not start them.
 # The job name below is what the script ignores when it counts checks.
 
 on:
@@ -47,12 +48,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     # contents: merge and delete nothing else. pull-requests and issues: merge,
-    # label, comment. actions: dispatch pages.yml. checks and statuses: read results.
+    # label, comment. checks and statuses: read results.
     permissions:
       contents: write
       pull-requests: write
       issues: write
-      actions: write
       checks: read
       statuses: read
     env:

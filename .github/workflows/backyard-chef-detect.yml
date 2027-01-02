@@ -8,7 +8,7 @@ name: Detect new Backyard Chef uploads
 # ops/state/backyard-chef-ignore.json to drop it from the list.
 # 12:37 UTC is 8:37 a.m. EDT. 13:37 UTC is 8:37 a.m. EST. Both are idempotent, so
 # the one that is an hour off just finds nothing new.
-# Pushes as the mondosupreme-data-bot App, which starts pages.yml and deploys the site.
+# Pushes as the mondosupreme-data-bot App. Cloudflare Workers Builds deploys each push to main.
 
 on:
   schedule:

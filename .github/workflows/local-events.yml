@@ -2,8 +2,8 @@ name: Update local events
 
 # Pulls public Space Coast calendars, the Port Canaveral cruise schedule,
 # and Launch Library 2 into local/events.json. Every 45 minutes.
-# Pushes as the mondosupreme-data-bot App, which starts pages.yml, so that
-# workflow deploys the site when the data changes.
+# Pushes as the mondosupreme-data-bot App. Cloudflare Workers Builds deploys
+# each push to main, so the site updates when the data changes.
 
 on:
   schedule:

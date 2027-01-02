@@ -767,7 +767,7 @@ class WorkflowTest(unittest.TestCase):
         per_symbol = sum(crypto.BACKOFF_SCHEDULE) * crypto.JITTER_HIGH
         fallback = sum(crypto.BACKOFF_SCHEDULE[:crypto.FALLBACK_ATTEMPTS - 1]) * crypto.JITTER_HIGH
         gap = crypto.SYMBOL_PAUSE * (symbols - 1)
-        # Sleep budget for every coin, plus the Pages deploy after a slow run.
+        # Sleep budget for every coin, plus headroom after a slow run.
         needed_minutes = (symbols * (per_symbol + fallback) + gap) / 60 + 15
         self.assertEqual(values, [5, 120])
         self.assertGreaterEqual(values[1], needed_minutes)

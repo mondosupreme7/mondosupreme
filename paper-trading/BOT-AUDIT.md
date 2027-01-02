@@ -8,13 +8,13 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 - Alpaca is a paper account used for market data only. The client talks to `https://data.alpaca.markets` and never to the paper trading host (`scripts/alpaca_data.py`; `scripts/test_alpaca_prices.py`).
 - Robinhood is read-only (historical bars and calendars in research notes). It is not a live feed and it does not place orders.
 - Crypto is price data and paper positions only. No wallets, keys, or orders.
-- No live deployment beyond what already runs (GitHub Actions, GitHub Pages, and the existing Cloudflare cron dispatcher).
+- No live deployment beyond what already runs (GitHub Actions, the Cloudflare Worker `mondosupreme-site`, and the existing Cloudflare cron dispatcher).
 - Secrets never go in the repo, logs, or chat. Workflows pass secret *names* only.
 - Guardrails (`scripts/paper_guardrails.py`) are on `main`. Swing candidate checks in `consider_swing_paper_order` do not write `stocks/paper/ledger.json`. Day-trade guardrails stay off.
 
 ## Architecture
 
-**Have.** Three separate paper books, cash only, published as static JSON on GitHub Pages:
+**Have.** Three separate paper books, cash only, published as static JSON on mondosupreme.com:
 
 - Day-trade engine: `stocks/day-trade/engine/scripts/` (`run.py`, `premarket_plan.py`, `intraday_step.py`, `eod_review.py`, `dtlib.py`), rules in `stocks/day-trade/engine/rules.md`, public book `stocks/day-trade/book.json`.
 - Swing / paper book: screener `scripts/update-oversold-stocks.py` → `stocks/oversold.json`; ledger `stocks/paper/ledger.json`; settlement `scripts/paper_settlement.py`.
@@ -88,7 +88,7 @@ Audit of the existing paper-trading system against a generic “build a stock + 
 
 ## Deployment and monitoring
 
-**Have.** GitHub Actions on the public repo; Pages deploy from `day-trade.yml` and `pages.yml`. Cloudflare Worker `workers/cron-dispatch/` fires `workflow_dispatch` on New York slots because GitHub `schedule` can delay or drop under load. Backup GitHub crons remain for the day-trade review and settlement. Stale marks on failed publishes. Scorecard after settlement. CI: `.github/workflows/ci.yml` (`ci-gate`). Process reviews: `stocks/day-trade/engine/reviews/`.
+**Have.** GitHub Actions on the public repo; the site is deployed by Cloudflare Workers Builds on every push to `main`. Cloudflare Worker `workers/cron-dispatch/` fires `workflow_dispatch` on New York slots because GitHub `schedule` can delay or drop under load. Backup GitHub crons remain for the day-trade review and settlement. Stale marks on failed publishes. Scorecard after settlement. CI: `.github/workflows/ci.yml` (`ci-gate`). Process reviews: `stocks/day-trade/engine/reviews/`.
 
 **Missing.** Crypto refresh and the screener are not on the Worker (`workers/cron-dispatch/README.md`). No pager beyond a failed workflow and the public stale mark. The guardrails decision log is written under `paper-trading/logs/`, but the public scorecard does not surface a `NO_TRADE` day.
 

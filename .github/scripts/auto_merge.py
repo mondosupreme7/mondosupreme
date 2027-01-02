@@ -19,8 +19,7 @@ Decision order for one pull request:
   7. merge() reads the labels once more straight from the REST API and stops if
      a hold label (needs-director, do-not-merge, hold) or a draft is there now,
      or if the labels cannot be read. Otherwise it squash-merges at the exact
-     head SHA, then dispatches pages.yml, because a merge made with
-     GITHUB_TOKEN does not start it.
+     head SHA. Cloudflare Workers Builds deploys the merge commit on main.
 """
 import argparse
 import json
@@ -250,9 +249,6 @@ def merge(number, pr):
     gh("pr", "merge", str(number), "--squash", "--match-head-commit", sha,
        "--subject", subject, "--body", "")
     print(f"PR #{number}: merged at {sha[:7]}")
-    # A merge made with GITHUB_TOKEN does not start pages.yml; dispatch it.
-    gh("workflow", "run", "pages.yml", "--ref", BASE)
-    print("Dispatched pages.yml")
 
 
 def settle(sha, wait_seconds, grace):
