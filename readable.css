@@ -240,9 +240,11 @@ main a:not(.btn):not(.choice):not(.brand):not(.wiki-row):not(.topic):not(.guestb
   color: #0b3d91;
   text-decoration: underline;
 }
+@media (hover: hover) {
 main a:hover:not(.btn):not(.choice):not(.brand):not(.wiki-row):not(.topic):not(.guestbook):not(.status-card):not(.cat-card):not(.shell-hit),
 .choice:hover, .choice:hover .choice-title, .webring a:hover, .hit-title a:hover {
   color: #1d4ed8;
+}
 }
 main a:visited:not(.btn):not(.choice):not(.brand):not(.wiki-row):not(.topic):not(.guestbook):not(.status-card):not(.cat-card):not(.shell-hit),
 .choice:visited, .webring a:visited, .guestbook:visited {
@@ -524,8 +526,10 @@ html[data-theme] .studio-links a,
 html[data-theme] .studio-dock a,
 html[data-theme] .studio-dock button,
 html[data-theme] .studio-clock { color: var(--ink) !important; }
-html[data-theme] .studio-links a[aria-current="page"],
+html[data-theme] .studio-links a[aria-current="page"] { background: var(--chip) !important; }
+@media (hover: hover) {
 html[data-theme] .studio-links a:hover { background: var(--chip) !important; }
+}
 html[data-theme] .studio-apps,
 html[data-theme] .studio-ghost,
 html[data-theme] .studio-close,
@@ -917,10 +921,14 @@ html[data-theme="retro"] .ticker p,
 html[data-theme="retro"] .ticker .ticker-track p,
 html[data-theme="retro"] .ticker a,
 html[data-theme="retro"] .ticker a:visited,
-html[data-theme="retro"] .ticker a:hover,
 html[data-theme="retro"] .ticker a:focus,
 html[data-theme="retro"] .ticker a:focus-visible {
   color: #ffffff !important;
+}
+@media (hover: hover) {
+html[data-theme="retro"] .ticker a:hover {
+  color: #ffffff !important;
+}
 }
 html[data-theme="retro"] .ticker a:focus-visible {
   outline: 3px solid #ffffff;
@@ -1142,7 +1150,10 @@ html:not([data-theme="retro"]) :is(.word-modes,.cruise-tabs,.mode-row){
   box-shadow:none !important
 }
 .shell-hit small,.shell-hit .shell-kind{color:var(--ink-muted) !important}
-.shell-hit:is(:hover,:focus-visible,[aria-selected="true"]){background:var(--surface-2) !important}
+.shell-hit:is(:focus-visible,[aria-selected="true"]){background:var(--surface-2) !important}
+@media (hover: hover) {
+.shell-hit:hover{background:var(--surface-2) !important}
+}
 .shell-results{list-style:none;margin:0;padding:0}
 .shell-results li{margin:0;padding:0}
 .shell-find{
