@@ -1448,6 +1448,14 @@
   function isAdminNow() {
     return !!(window.MONDO_MEMBER && window.MONDO_MEMBER.isOwner && window.MONDO_MEMBER.isOwner());
   }
+  /* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+     Pages that still load Firebase directly run fn immediately. */
+  function whenFirebaseReady(fn) {
+    if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+    var start = function () { window.mondoLoadFirebase().then(function () { fn(); }, function () {}); };
+    if (window.__mondoFirebaseReady) start();
+    else document.addEventListener('mondo-firebase', start, { once: true });
+  }
   function bootAuth() {
     if (!window.firebase || !firebase.auth || !firebase.apps || !firebase.apps.length) return;
     firebase.auth().onAuthStateChanged(function (user) {
@@ -1469,6 +1477,9 @@
     loadCatalog();
     bootAuth();
     watchWire();
+    if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+      whenFirebaseReady(function () { bootAuth(); watchWire(); });
+    }
     var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     var voice = $('voiceBtn');
     if (!Rec) voice.hidden = true;

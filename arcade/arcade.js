@@ -2333,14 +2333,14 @@ function rememberLocal(cart, name, score) {
   updateBest();
   if (!serverLive || rulesBlocked) renderBoard();
 }
-async function pushScore(cart, name, score) {
+async function pushScore(cart, name, score, fixedId) {
   await ensureQuota();
   const day = todayStamp();
   const seq = quota.day === day ? (quota.n || 0) + 1 : 1;
   if (seq > 20) { const err = new Error('quota'); err.code = 'quota'; throw err; }
   const wait = 5200 - (Date.now() - lastPost);
   if (lastPost && wait > 0) await sleep(wait);
-  const id = (myUid + '_' + Date.now().toString(36)).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+  const id = fixedId || (myUid + '_' + Date.now().toString(36)).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
   const updates = {};
   updates['arcade/scores/' + cart + '/' + id] = {
     name, score, seq, day, author: myUid, t: firebase.database.ServerValue.TIMESTAMP
@@ -2351,10 +2351,56 @@ async function pushScore(cart, name, score) {
   lastPost = Date.now();
   quota = { n: seq, day };
 }
+function scoreError(err) {
+  if (err && err.code === 'quota') toast('That is enough scores for today. Your best is saved on this device.');
+  else if (isDenied(err)) {
+    showBanner();
+    renderBoard();
+    toast('Saved on this device. Shared scores open when Firebase rules are published.');
+  } else toast('Could not post that score. It is saved on this device.');
+}
+/* Scores posted before Firebase and auth are ready wait here. Each row keeps a
+   stable id, so a retry writes the same record instead of a duplicate. */
+const queuedScores = [];
+let queuedScoresWaiting = false;
+let queuedScoreSeq = 0;
+function armQueuedScores() {
+  if (queuedScoresWaiting || !queuedScores.length) return;
+  if (typeof window.mondoWhenAuthed !== 'function') return;
+  queuedScoresWaiting = true;
+  window.mondoWhenAuthed().then(async user => {
+    queuedScoresWaiting = false;
+    if (!myUid && user && user.uid) myUid = user.uid;
+    while (queuedScores.length) {
+      const row = queuedScores[0];
+      if (!row.id) row.id = (myUid + '_q' + row.seq.toString(36) + '_' + row.at.toString(36)).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+      try {
+        await pushScore(row.cart, row.name, row.score, row.id);
+        toast('Score posted');
+      } catch (err) {
+        scoreError(err);
+      }
+      queuedScores.shift();
+    }
+  }, () => {
+    // Loader failed: keep the queue. Flush again once Firebase is ready (Retry or next trigger).
+    queuedScoresWaiting = false;
+    document.addEventListener('mondo-firebase', armQueuedScores, { once: true });
+  });
+}
 async function submitScore(name) {
   const score = finalScore;
   const cart = current;
   rememberLocal(cart, name, score);
+  let authUser = null;
+  try { authUser = typeof firebase !== 'undefined' && firebase.apps.length && firebase.auth ? firebase.auth().currentUser : null; } catch { authUser = null; }
+  if ((!myUid || !authUser) && typeof window.mondoWhenAuthed === 'function') {
+    queuedScoreSeq += 1;
+    queuedScores.push({ cart, name, score, seq: queuedScoreSeq, at: Date.now(), id: '' });
+    toast('Score saved. It posts to the shared board when sign-in is ready.');
+    armQueuedScores();
+    return;
+  }
   if (!myUid || typeof firebase === 'undefined' || !firebase.apps.length) {
     toast('Saved on this device. Shared scores open when Firebase rules are published.');
     return;
@@ -2363,12 +2409,7 @@ async function submitScore(name) {
     await pushScore(cart, name, score);
     toast('Score posted');
   } catch (err) {
-    if (err && err.code === 'quota') toast('That is enough scores for today. Your best is saved on this device.');
-    else if (isDenied(err)) {
-      showBanner();
-      renderBoard();
-      toast('Saved on this device. Shared scores open when Firebase rules are published.');
-    } else toast('Could not post that score. It is saved on this device.');
+    scoreError(err);
   }
 }
 function listenScores() {
@@ -2392,7 +2433,19 @@ function updateOwner() {
   if (!window.MONDO_MEMBER) $('#ownerBtn').textContent = isOwner ? 'Sign out' : 'Owner sign in';
   $('#btnClear').hidden = !isOwner;
 }
+/* Firebase loads later (firebase-boot.js). Run fn once it is ready, without starting the load early.
+   Pages that still load Firebase directly run fn immediately. */
+function whenFirebaseReady(fn) {
+  if (typeof window.mondoLoadFirebase !== 'function') { fn(); return; }
+  var start = function () { window.mondoLoadFirebase().then(function () { fn() }, function () {}) }
+  if (window.__mondoFirebaseReady) start()
+  else document.addEventListener('mondo-firebase', start, { once: true })
+}
 function connectArcade() {
+  if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+    whenFirebaseReady(connectArcade);
+    return;
+  }
   const c = window.MONDO_BOARD_CONFIG;
   if (typeof firebase === 'undefined' || !c || !c.apiKey || !c.databaseURL) return;
   try { if (!firebase.apps.length) firebase.initializeApp(c); } catch { return; }
@@ -2515,7 +2568,13 @@ function init() {
   document.addEventListener('mondo-audio', syncSoundButton);
   syncSoundButton();
   $('#ownerBtn').onclick = () => {
-    if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) { toast('Shared sign-in is not available yet'); return; }
+    if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) {
+      if (typeof window.mondoLoadFirebase === 'function' && !window.__mondoFirebaseReady) {
+        window.mondoLoadFirebase().then(() => $('#ownerBtn').click(), () => toast('Shared sign-in is not available yet'));
+        return;
+      }
+      toast('Shared sign-in is not available yet'); return;
+    }
     const user = firebase.auth().currentUser;
     if (isAdminNow()) {
       isOwner = false;

@@ -488,3 +488,6 @@ html[data-theme="retro"] body.search-page .ask-bar input:focus-visible{
   outline:3px solid #111827 !important;
   outline-offset:2px
 }
+
+/* Reserve the loaded wire height so the list does not grow when Firebase fills it after the first tap. */
+#wireList{min-height:636px}

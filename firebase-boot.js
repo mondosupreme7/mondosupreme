@@ -267,6 +267,29 @@
 
   window.mondoLoadFirebase = loadFirebase;
 
+  /* Resolves with the signed-in Firebase user (anonymous or member) once
+     mondoLoadFirebase() has resolved (App Check ready) and auth has a user.
+     No timeout: it keeps waiting while anonymous sign-in is still pending.
+     Rejects only if the loader rejects, so callers keep their queue and call
+     again after Retry or the next trigger (the loader clears its cached
+     promise on failure, so a later call retries the load). */
+  function whenAuthed() {
+    return loadFirebase().then(function () {
+      return new Promise(function (resolve, reject) {
+        var auth;
+        try { auth = window.firebase && firebase.auth && firebase.auth(); } catch (e) { auth = null; }
+        if (!auth) { reject(new Error('Firebase auth unavailable')); return; }
+        if (auth.currentUser) { resolve(auth.currentUser); return; }
+        var off = auth.onAuthStateChanged(function (user) {
+          if (!user) return;
+          setTimeout(function () { try { off(); } catch (e) {} }, 0);
+          resolve(user);
+        });
+      });
+    });
+  }
+  window.mondoWhenAuthed = whenAuthed;
+
   if (appCheckLoaded() || window.__mondoFirebaseReady) {
     loadFirebase().catch(function () {});
     return;
