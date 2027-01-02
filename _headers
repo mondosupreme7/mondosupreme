@@ -24,13 +24,15 @@
   Strict-Transport-Security: max-age=31536000
 
 # /*.css and /*.js match nested files too, because * is a greedy splat.
+# Every same-origin reference carries ?v= (enforced by ops/check_asset_versions.py),
+# except the service worker and the tesseract core files listed below.
 /*.css
   ! Cache-Control
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.js
   ! Cache-Control
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.png
   ! Cache-Control
@@ -57,6 +59,12 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The tesseract worker appends these core filenames to a directory URL, so
+# requests carry no ?v=. This pattern sorts after /*.js; detach then revalidate.
+/recipes/vendor/tesseract/tesseract-core-*.wasm.js
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
