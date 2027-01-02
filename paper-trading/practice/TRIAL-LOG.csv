@@ -1,0 +1,149 @@
+study,variant,source,family,date,window,n_trades,n_blocks,mean_gross,mean_net,mean_excess_vs_control,sharpe_equiv,cells_screened,outcome,notes
+sc-52w-volshock-1231,primary,backtests,smallcap_daily,2026-12-31,dev_2016_2020,2271,27,0.02396,0.00913,-0.00331,0.1901,1,DEV_SKIP,gross_exc=0.0115
+sc-52w-volshock-1231,sens1m,backtests,smallcap_daily,2026-12-31,dev_2016_2020,3577,,0.02136,0.00531,-0.00812,-0.0215,1,DEV_SKIP,gross_exc=0.0079
+sc-ftd-squeeze-0101,V1_primary,backtests,smallcap_daily,2027-01-01,dev_2016_2020,1427,31,0.04577,0.03213,0.01182,0.7204,1,DEV_PASS,gross_exc=0.0255; blk_lb95=-0.0008
+sc-ftd-squeeze-0101,V2_ratio35,backtests,smallcap_daily,2027-01-01,dev_2016_2020,2412,31,0.03452,0.02086,0.00116,0.5434,1,DEV_VARIANT,gross_exc=0.0148; blk_lb95=-0.0090
+sc-ftd-squeeze-0101,V3_ratio75,backtests,smallcap_daily,2027-01-01,dev_2016_2020,762,31,0.05032,0.03710,0.01851,0.8319,1,DEV_VARIANT,gross_exc=0.0317; blk_lb95=0.0048
+sc-ftd-squeeze-0101,V4_hold20,backtests,smallcap_daily,2027-01-01,dev_2016_2020,1445,62,0.02883,0.01526,0.00355,0.7044,1,DEV_VARIANT,gross_exc=0.0171; blk_lb95=-0.0008
+sc-ftd-squeeze-0101,V5_hold60,backtests,smallcap_daily,2027-01-01,dev_2016_2020,1383,20,0.04639,0.03289,0.00710,0.7368,1,DEV_VARIANT,gross_exc=0.0206; blk_lb95=0.0001
+sc-ftd-squeeze-0101,V6_days2,backtests,smallcap_daily,2027-01-01,dev_2016_2020,1472,31,0.04184,0.02823,0.00907,0.6729,1,DEV_VARIANT,gross_exc=0.0227; blk_lb95=-0.0031
+sc-ftd-squeeze-0101,V1_primary,backtests,smallcap_daily,2027-01-01,test_2021_2026,2386,37,-0.04205,-0.06095,-0.05953,-1.1765,1,TEST_FAIL,existing_record_only
+sc-ftd-squeeze-0101,V2_ratio35,backtests,smallcap_daily,2027-01-01,test_2021_2026,3830,37,-0.03712,-0.05570,-0.05460,-1.0433,1,TEST_FAIL,existing_record_only
+sc-ftd-squeeze-0101,V3_ratio75,backtests,smallcap_daily,2027-01-01,test_2021_2026,1340,37,-0.05056,-0.06962,-0.06637,-1.3912,1,TEST_FAIL,existing_record_only
+sc-ftd-squeeze-0101,V4_hold20,backtests,smallcap_daily,2027-01-01,test_2021_2026,2404,73,-0.01608,-0.03523,-0.03952,-1.3444,1,TEST_FAIL,existing_record_only
+sc-ftd-squeeze-0101,V5_hold60,backtests,smallcap_daily,2027-01-01,test_2021_2026,2368,25,-0.06146,-0.08037,-0.07498,-1.0116,1,TEST_FAIL,existing_record_only
+sc-ftd-squeeze-0101,V6_days2,backtests,smallcap_daily,2027-01-01,test_2021_2026,2491,37,-0.04031,-0.05898,-0.05758,-1.1574,1,TEST_FAIL,existing_record_only
+sc-gap-pead-1231,V1_primary,backtests,smallcap_daily,2026-12-31,dev_2016_2020,1647,21,0.05906,0.04350,0.00964,1.1090,1,DEV_PASS,gross_exc=0.0252; blk_lb95=0.0139
+sc-gap-pead-1231,V2_gap6,backtests,smallcap_daily,2026-12-31,dev_2016_2020,2479,21,0.05145,0.03616,0.00330,1.0671,1,DEV_VARIANT,gross_exc=0.0186; blk_lb95=0.0117
+sc-gap-pead-1231,V3_gap10,backtests,smallcap_daily,2026-12-31,dev_2016_2020,1070,21,0.05891,0.04286,0.00964,0.9424,1,DEV_VARIANT,gross_exc=0.0257; blk_lb95=0.0085
+sc-gap-pead-1231,V4_hold40,backtests,smallcap_daily,2026-12-31,dev_2016_2020,1678,32,0.03951,0.02366,-0.00069,0.4294,1,DEV_VARIANT,gross_exc=0.0152; blk_lb95=-0.0130
+sc-gap-pead-1231,V5_vol2x,backtests,smallcap_daily,2026-12-31,dev_2016_2020,1873,21,0.06483,0.04864,0.00764,0.9583,1,DEV_VARIANT,gross_exc=0.0238; blk_lb95=0.0093
+sc-gap-pead-1231,V6_vol4x,backtests,smallcap_daily,2026-12-31,dev_2016_2020,1439,21,0.05895,0.04368,0.01367,1.1030,1,DEV_VARIANT,gross_exc=0.0289; blk_lb95=0.0139
+sc-gap-pead-1231,V1_primary,backtests,smallcap_daily,2026-12-31,test_2021_2026,3071,25,-0.01800,-0.03648,-0.05084,-0.6498,1,TEST_FAIL,existing_record_only
+sc-gap-pead-1231,V2_gap6,backtests,smallcap_daily,2026-12-31,test_2021_2026,4447,25,-0.02152,-0.03976,-0.05343,-0.7076,1,TEST_FAIL,existing_record_only
+sc-gap-pead-1231,V3_gap10,backtests,smallcap_daily,2026-12-31,test_2021_2026,2115,25,-0.01386,-0.03277,-0.04931,-0.5640,1,TEST_FAIL,existing_record_only
+sc-gap-pead-1231,V4_hold40,backtests,smallcap_daily,2026-12-31,test_2021_2026,3086,37,-0.02203,-0.04078,-0.04673,-0.9852,1,TEST_FAIL,existing_record_only
+sc-gap-pead-1231,V5_vol2x,backtests,smallcap_daily,2026-12-31,test_2021_2026,3561,25,-0.01599,-0.03479,-0.05052,-0.6254,1,TEST_FAIL,existing_record_only
+sc-gap-pead-1231,V6_vol4x,backtests,smallcap_daily,2026-12-31,test_2021_2026,2565,25,-0.02284,-0.04134,-0.05443,-0.6824,1,TEST_FAIL,existing_record_only
+sc-gapdown-washout-1231,primary,backtests,smallcap_daily,2026-12-31,dev_2016_2020,751,123,0.00556,-0.01124,-0.00848,-0.1472,1,DEV_SKIP,gross_exc=0.0083
+sc-gapdown-washout-1231,sens1m,backtests,smallcap_daily,2026-12-31,dev_2016_2020,1099,,0.00419,-0.01372,-0.01442,-0.5840,1,DEV_SKIP,gross_exc=0.0035
+sc-quiet-mom-1228,primary,backtests,smallcap_daily,2026-12-28,dev_2016_2020,26673,31,0.03062,0.02086,-0.01102,0.6817,1,DEV_SKIP,gross_exc=-0.0013
+sc-quiet-mom-1228,sens1m,backtests,smallcap_daily,2026-12-28,dev_2016_2020,36558,31,0.02943,0.01931,-0.01126,0.6344,1,DEV_SKIP,gross_exc=-0.0011
+sc-runup-pullback-0101,primary,backtests,smallcap_daily,2027-01-01,dev_2016_2020,1107,,0.04246,0.01700,-0.00955,-0.0059,1,DEV_SKIP,gross_exc=0.0159
+sc-squeeze-bo-1228,primary,backtests,smallcap_daily,2026-12-28,dev_2016_2020,23824,59,0.00642,-0.00485,-0.01185,-0.3011,1,DEV_SKIP,gross_exc=-0.0006
+sc-squeeze-bo-1228,sens1m,backtests,smallcap_daily,2026-12-28,dev_2016_2020,35169,59,0.00348,-0.00856,-0.01500,-0.5842,1,DEV_SKIP,gross_exc=-0.0030
+sc-stealth-vol-0101,primary,backtests,smallcap_daily,2027-01-01,dev_2016_2020,4848,,0.00454,-0.00475,-0.01580,-0.0243,1,DEV_SKIP,gross_exc=-0.0065
+sc-uptrend-pb-1228,primary,backtests,smallcap_daily,2026-12-28,dev_2016_2020,62101,235,0.00321,-0.01028,-0.01178,-1.4474,1,DEV_SKIP,gross_exc=0.0017
+sc-uptrend-pb-1228,sens1m,backtests,smallcap_daily,2026-12-28,dev_2016_2020,86515,235,0.00255,-0.01163,-0.01326,-2.0066,1,DEV_SKIP,gross_exc=0.0009
+abs-strength-mom-1226,primary,backtests,equity_swing,2026-12-26,dev_or_test,,,,,,,1,DEV_SKIP,source_doc=SKIP.md; variants_found=1
+catalyst-events,all_6_variants,backtests,intraday_daytrade,2026-11-30,dev_or_test,,,,,,,6,DEV_SKIP,source_doc=REPORT.md; variants_found=6
+catalyst-gap-dilution,all_3_variants,backtests,equity_swing,2026-11-30,dev_or_test,,,,,,,3,FAIL,source_doc=RESULTS.md; variants_found=3
+dojidad,all_5_variants,backtests,equity_swing,2026-12-19,dev_or_test,,,,,,,5,FAIL,source_doc=RESULTS.md; variants_found=5
+double7,all_4_variants,backtests,equity_swing,2026-12-19,dev_or_test,,,,,,,4,PASS,source_doc=RESULTS.md; variants_found=4
+event-ideas-1224,primary,backtests,equity_swing,2026-12-24,dev_or_test,,,,,,,1,FAIL,source_doc=RESULTS.md; variants_found=1
+futures-trend,primary,backtests,etf_macro_swing,2026-11-30,dev_or_test,,,,,,,1,FAIL,source_doc=RESULTS_TEST.md; variants_found=1
+gapup-nextday-1226,all_6_variants,backtests,equity_swing,2026-12-26,dev_or_test,,,,,,,6,FAIL,source_doc=RESULTS.md; variants_found=6
+intramonth-momentum-1224,primary,backtests,equity_swing,2026-12-24,dev_or_test,,,,,,,1,FAIL,source_doc=RESULTS.md; variants_found=1
+lag7,all_4_variants,backtests,equity_swing,2026-12-18,dev_or_test,,,,,,,4,FAIL,source_doc=RESULTS.md; variants_found=4
+lowvol-quintile,all_6_variants,backtests,equity_swing,2026-12-19,dev_or_test,,,,,,,6,FAIL,source_doc=REPORT.md; variants_found=6
+ltr-momentum-1226,primary,backtests,equity_swing,2026-12-26,dev_or_test,,,,,,,1,FAIL,source_doc=RESULTS.md; variants_found=1
+net-share-issuance,all_6_variants,backtests,equity_swing,2026-12-24,dev_or_test,,,,,,,6,FAIL,source_doc=RESULTS.md; variants_found=6
+orb-both-sides,all_6_variants,backtests,intraday_daytrade,2026-12-18,dev_or_test,,,,,,,6,FAIL,source_doc=RESULTS.md; variants_found=6
+rd-intensity-1226,primary,backtests,equity_swing,2026-12-26,dev_or_test,,,,,,,1,DEV_SKIP,source_doc=SKIP.md; variants_found=1
+rsi2-pullback,all_4_variants,backtests,equity_swing,2026-12-18,dev_or_test,,,,,,,4,FAIL,source_doc=RESULTS.md; variants_found=4
+rubber-band,primary,backtests,equity_swing,2026-12-18,dev_or_test,,,,,,,1,FAIL,source_doc=RESULTS.md; variants_found=1
+sector-momentum,primary,backtests,etf_macro_swing,2026-12-18,dev_or_test,,,,,,,1,FAIL,source_doc=REPORT.md; variants_found=1
+setupalpha-bb,all_5_variants,backtests,equity_swing,2026-12-19,dev_or_test,,,,,,,5,PASS,source_doc=RESULTS.md; variants_found=5
+turn-of-month,all_5_variants,backtests,etf_macro_swing,2026-12-19,dev_or_test,,,,,,,5,FAIL,source_doc=RESULTS.md; variants_found=5
+vrp-range-1224,primary,backtests,etf_macro_swing,2026-12-24,dev_or_test,,,,,,,1,FAIL,source_doc=RESULTS.md; variants_found=1
+vwap-rejection-breakeven,all_6_variants,backtests,intraday_daytrade,2026-12-19,dev_or_test,,,,,,,6,FAIL,source_doc=REPORT.md; variants_found=6
+wealth-creation-hh,all_6_variants,backtests,equity_swing,,dev_or_test,,,,,,,6,DEV_SKIP,source_doc=RESULTS.md; variants_found=6
+scout-run-01,Area_1_equities_factors_anomalie,idea_queue_run_log,scout_literature,2026-12-24,literature_screen,,,,,,,1,SCOUT_SCREEN,Searched FAJ; JBF; SSRN; Quantpedia; Alpha Architect; Papers With Backtest; Robot Wealth; Quanterlab; Trading Studio
+scout-run-02,Area_2_ETFs_and_index_events,idea_queue_run_log,scout_literature,2026-12-24,literature_screen,,,,,,,1,SCOUT_SCREEN,"Searched Dimensional (Jul 2024; Mar/May 2025); FAJ (Arnott et al. 2023); Research Affiliates (""Nixed""; Aug 2024) + live NIXT/SPY; JFE (Sammo"
+scout-run-03,Area_3_event-driven_ideas,idea_queue_run_log,scout_literature,2026-12-24,literature_screen,,,,,,,1,SCOUT_SCREEN,"Searched JF (Cohen et al. 2020 ""Lazy Prices""; Cohen et al. 2012; Mitchell & Pulvino 2001); Accounting Horizons (Bartov & Konchitchki 2017 Fo"
+scout-run-04,Area_4_options-implied_signals_on_s,idea_queue_run_log,scout_literature,2026-12-24,literature_screen,,,,,,,1,SCOUT_SCREEN,Searched RFS (Bollerslev et al. 2009; Nagel 2012; Pan & Poteshman 2006); JF (Ang et al. 2006); JFQA (Cremers & Weinbaum 2010; Xing et al. 20
+scout-run-05,Area_5_seasonality_and_calendar_eff,idea_queue_run_log,smallcap_daily,2026-12-24,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched SSRN (Nathan; Suominen & Tasa Mar/Nov 2026 SSRN 6426026; Harvey; Mazzoleni & Melone Dec 2025 NBER w33554 / SSRN 5172097; Vojtko & D
+scout-run-06,Area_6_intraday_microstructure_auc,idea_queue_run_log,smallcap_daily,2026-12-24,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched JFE (Lou et al. 2019; Akbas et al. 2022; Bogousslavsky 2021; Hendershott et al. 2020); JFQA (Aboody et al. 2018); JFM (Bogousslavsk
+scout-run-07,Area_7_macro_rates_and_cross-asset,idea_queue_run_log,smallcap_daily,2026-12-24,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched RFS (Goyal; Welch & Zafirov Nov 2024 + Ivo Welch Jul 2026 card; Fang; Liu & Roussanov 2026); JFE (Pitkäjärvi et al. 2020; Ozdagli &
+scout-run-08,Area_8_sentiment_and_alternative_da,idea_queue_run_log,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched JFM (Hanauer et al. Sep 2023 SUSIR); JFE (Boehmer et al. 2010; Jiang et al. 2019; Hirshleifer et al. 2013); JEF (Stratmann & Welbor
+scout-run-09,Area_9_pairs_and_stat-arb_on_stocks,idea_queue_run_log,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched RFS (Gatev et al. 2006; Medhat & Schmeling 2022); JFQA (Hameed & Mian 2015); QF (Avellaneda & Lee 2010; Rad et al. 2016; Clegg & Kr
+scout-run-10,Area_10_crypto_proxies_traded_as_eq,idea_queue_run_log,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched FRL (Goh & Jeong Feb 2026 Bitcoin beta; Mourey; Shahrour & Soiman Dec 2025 crypto-stock weekend effect; Kristjanpoller et al. Nov 2
+scout-run-11,Area_11_micro-_and_small-cap_high-,idea_queue_run_log,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Muravyev Aug 2026 HVRP replication; Papers With Backtest Dec 2026 replications & meta-reviews (Kang 2022 negative-CCRV HVRP; 17-bac
+scout-run-12,Area_12_candlestick_studies_patter,idea_queue_run_log,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,24,SCOUT_SCREEN,Searched Papers With Backtest Dec 2026 Caginalp & Laurent (1998) replication (point-in-time S&P 500; 2003–2026) and VLM/OHLC reviews; arXiv 
+scout-run-13,Director_refill_cross-sectional_e,idea_queue_run_log,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,SSRN; Alpha Architect; Papers With Backtest; Arkanum Data; Gyre Research; Gaurav Gupta; Trading Studio; Xfinlink; Quanterlab; FidetoLabs; `/
+scout-run-14,Area_1_equities_factors_anomalie,idea_queue_run_log,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Papers With Backtest (Nov–Dec 2026 replications & Still Working catalogue); arXiv q-fin (Poh et al. 2020/2021 arXiv:2012.07149); SS
+scout-run-15,Small-cap_fast-signal_refocus_outsi,idea_queue_run_log,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Screened short-term reversal; volume and gap shocks; overnight holds; turn of month; earnings-reaction and pre-earnings drift (8-K Item 2.02
+scout-run-16,Area_2_ETFs_and_index_events_Cycle,idea_queue_run_log,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Alpha Architect (Dec 21 2026; Luo; Han & Zhang single-stock leveraged ETF flows); arXiv q-fin (Zhao Aug 2026; arXiv:2608.03703; lev
+scout-run-17,Area_3_event-driven_Cycle_2_small,idea_queue_run_log,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Papers With Backtest (Decoding Inside Information; Death of Insider Trading Alpha); arXiv q-fin (Zhao Sep 2026; arXiv:2602.06198; i
+scout-run-18,Area_4_options-implied_signals_Cyc,idea_queue_run_log,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched SSRN (Han; Huang & Xiao 5946327 customer options x reversal; Saba; Bhuyan & Cetin 4893908; Chen; Cohen; Liang & Sun 4622831); Paper
+scout-run-19,Small-cap_event-driven_screen_froze,idea_queue_run_log,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Screened 4 dated-trigger ideas: Russell reconstitution (NEW); spin-offs via EDGAR 10-12B + Alpaca CA (NEW); EDGAR 8-K Item 2.02 earnings dri
+scout-run-20,Area_5_seasonality_and_calendar_eff,idea_queue_run_log,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Papers With Backtest (dividend capture; 5;878 ex-dates); Birru JFE 2018 (day-of-week cross-section); Etula et al. RFS 2020 (Dash fo
+scout-run-21,Area_6_intraday_microstructure_Cyc,idea_queue_run_log,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Fehle & Zdorovtsov 2003 large-decline overnight reversal (QuantifiedStrategies; StrategyQuant write-ups); Bahcivan; Dam & Gonenc SS
+scout-run-22,Area_7_macro_rates_and_cross-asset,idea_queue_run_log,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched macro-release reaction tables for IWM/SPY; Chen & Jiang SSRN 4706283 (high-beta stocks around macro announcements); arXiv 2612.3192
+scout-run-23,Area_8_sentiment_and_alternative_da,idea_queue_run_log,smallcap_daily,2026-12-28,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched high-volume return premium (Kang SSRN 4934371); SEC fails-to-deliver return studies; and short-squeeze write-ups; measured week-end
+scout-run-24,Area_9_pairs_and_stat-arb_Cycle_2,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Searched Chen; Chen; Chen & Li (Management Science 2019) pairs divergence; screened long-only top-decile pairs divergence on the locked dev 
+scout-run-25,Area_10_crypto_proxies_traded_as_eq,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature pass on Bitcoin proxy / miner equities as leveraged crypto beta
+scout-run-26,Area_11_high-vol_small-cap_themat,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Screened volatility-scaled momentum (Barroso & Santa-Clara 2015); Low-MAX lottery avoidance (Bali et al. 2011); and Volatility Contraction +
+scout-run-27,Area_12_candlestick_studies_catch-,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Marshall; Young & Rose (2006); Lu & Shiu (2012); Lu; Chen & Hsu (2015); screened Bullish Engulfing and Hammer after 5-day <-5% d
+scout-run-28,Area_1_equities_factors_anomali,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Da; Gurun & Warachka (2014) FIP continuous momentum; George & Hwang (2004) & Bhootra & Hur (2013) 52-week high; screened FIP con
+scout-run-29,Area_2_ETFs_and_index_events_catch,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Reviewed Russell 2000 reconstitution and ETF flow literature (S&P 400/600 adds; deletion reversal; and Nixed already skipped)
+scout-run-30,Area_3_event-driven_catch-up_smal,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,14,SCOUT_SCREEN,Reviewed Cycle 2 event-driven families (14 families already dropped Dec 26: Form 4; 13D/13G-to-13D; spinoffs; buybacks; lockups; dividend in
+scout-run-31,Area_4_options-implied_signals_on_s,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Cremers & Weinbaum (2010); Xing et al. (2010); An et al. (2014)
+scout-run-32,Area_5_seasonality_and_calendar_eff,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Lakonishok et al. (1991); Sias & Starks (1997); Ritter (1988); screened Quarter-End 60d Loser Reversal across ADV $5M/$15M/$25M/
+scout-run-33,Area_6_intraday_microstructure_and,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Lou; Polk & Skouras (2019) overnight return persistence; Akbas et al. (2022) overnight-intraday tug-of-war; screened 21d overnig
+scout-run-34,Area_7_macro_and_cross-asset_tradin,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Frazzini & Pedersen (2014) Betting Against Beta; Ang; Chen & Xing (2006) Downside Beta; screened 250d SPY beta D1 and downside b
+scout-run-35,Area_8_sentiment_alt_data_and_shor,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Bali et al. (2011) MAX-filtered reversal (Area 4 lead); CLV buying-pressure accumulation; FINRA short interest (lacks free >=90%
+scout-run-36,Area_9_pairs_and_stat-arb_cycle_3,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Blitz; Huij; Lansdorp & Verbeek (2013; J. Financial Markets) short-term residual reversal; screened factor-neutral residual reve
+scout-run-37,Area_10_crypto_proxies_traded_as_eq,idea_queue_run_log,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Cheng; De Franco; Jiang & Lin; Riding the Blockchain Mania: Public Firms' Speculative 8-K Disclosures (SSRN); screened a long-on
+scout-run-38,Area_11_high-vol_small-cap_genera,idea_queue_run_log,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Heston & Sadka (2008; JFE) and Keloharju; Linnainmaa & Nyberg (2016; JF) calendar-month return seasonality; screened long top-de
+scout-run-39,Area_12_candlestick_studies_cycle,idea_queue_run_log,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Lu; Chen & Hsu (2015) two-day patterns; Marshall; Young & Rose (2006); Caginalp & Laurent (1998); screened Piercing Line; Bullis
+scout-run-40,Area_1_equity_factors_and_anomalies,idea_queue_run_log,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Blitz; Huij & Martens (2011) residual momentum; Grinblatt & Moskowitz (2004) consistent winners; Amihud (2002) illiquidity; scre
+scout-run-41,Area_2_ETFs_and_index_events_cycle,idea_queue_run_log,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Madhavan (2003); Chen; Noronha & Singal (2006); Petajisto (2011) post-reconstitution reversal; screened Russell 2000 additions; 
+scout-run-42,Area_3_event-driven_ideas_cycle_3,idea_queue_run_log,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_SCREEN,Literature: Chen; Hong & Stein (2002) breadth of ownership; Lehavy & Sloan (2008) investor recognition; Choi; Jin & Yan (2013); Cao & Wu (20
+scout-cand-absolute-strength-momentum,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-area1-cycle2-dropped-2026-12-26,screen_grid,scout_candidates,scout_candidate,2026-12-26,pre_screen,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area1-dropped-2026-12-24,screen_grid,scout_candidates,scout_candidate,2026-12-24,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area1-resmom-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,6,SCOUT_DROPPED,explicit_cm=[]; table_rows=6
+scout-cand-area10-crypto8k-2026-12-31,screen_grid,scout_candidates,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,6,SCOUT_DROPPED,explicit_cm=[]; table_rows=6
+scout-cand-area10-dropped-2026-12-25,screen_grid,scout_candidates,scout_candidate,2026-12-25,dev_2016_2020,,,,,,,12,SCOUT_DROPPED,explicit_cm=[]; table_rows=12
+scout-cand-area11-dropped-2026-12-25,screen_grid,scout_candidates,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area11-seasonality-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,2,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=2
+scout-cand-area12-dropped-2026-12-26,screen_grid,scout_candidates,scout_candidate,2026-12-26,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area12-twobar-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-area2-cycle2-dropped-2026-12-26,screen_grid,scout_candidates,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,6,SCOUT_DROPPED,explicit_cm=[]; table_rows=6
+scout-cand-area2-dropped-2026-12-24,screen_grid,scout_candidates,scout_candidate,2026-12-24,dev_2016_2020,,,,,,,7,SCOUT_DROPPED,explicit_cm=[]; table_rows=7
+scout-cand-area2-russell-recon-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,30,SCOUT_CANDIDATE,"explicit_cm=[30, 30]; table_rows=0"
+scout-cand-area3-13f-breadth-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,16,SCOUT_DROPPED,"explicit_cm=[16, 16]; table_rows=47"
+scout-cand-area3-cycle2-dropped-2026-12-26,screen_grid,scout_candidates,smallcap_daily,2026-12-26,dev_2016_2020,,,,,,,7,SCOUT_DROPPED,explicit_cm=[]; table_rows=7
+scout-cand-area3-dropped-2026-12-24,screen_grid,scout_candidates,scout_candidate,2026-12-24,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area4-cycle2-dropped-2026-12-27,screen_grid,scout_candidates,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,6,SCOUT_DROPPED,explicit_cm=[]; table_rows=6
+scout-cand-area4-dropped-2026-12-24,screen_grid,scout_candidates,scout_candidate,2026-12-24,dev_2016_2020,,,,,,,11,SCOUT_DROPPED,explicit_cm=[]; table_rows=11
+scout-cand-area5-cycle2-dropped-2026-12-27,screen_grid,scout_candidates,scout_candidate,2026-12-27,pre_screen,,,,,,,4,SCOUT_DROPPED,explicit_cm=[]; table_rows=4
+scout-cand-area5-dropped-2026-12-24,screen_grid,scout_candidates,scout_candidate,2026-12-24,dev_2016_2020,,,,,,,11,SCOUT_DROPPED,explicit_cm=[]; table_rows=11
+scout-cand-area6-cycle2-dropped-2026-12-27,screen_grid,scout_candidates,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area6-dropped-2026-12-24,screen_grid,scout_candidates,smallcap_daily,2026-12-24,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area7-cycle2-dropped-2026-12-28,screen_grid,scout_candidates,scout_candidate,2026-12-28,pre_screen,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area7-dropped-2026-12-24,screen_grid,scout_candidates,scout_candidate,2026-12-24,dev_2016_2020,,,,,,,15,SCOUT_DROPPED,explicit_cm=[]; table_rows=15
+scout-cand-area8-cycle2-dropped-2026-12-28,screen_grid,scout_candidates,smallcap_daily,2026-12-28,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area8-dropped-2026-12-25,screen_grid,scout_candidates,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,15,SCOUT_DROPPED,explicit_cm=[]; table_rows=15
+scout-cand-area9-dropped-2026-12-25,screen_grid,scout_candidates,smallcap_daily,2026-12-25,dev_2016_2020,,,,,,,15,SCOUT_DROPPED,explicit_cm=[]; table_rows=15
+scout-cand-area9-pairsdiv-2026-12-31,screen_grid,scout_candidates,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-area9-resrev-2026-12-31,screen_grid,scout_candidates,scout_candidate,2026-12-31,pre_screen,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-catchup-areas10-8-2026-12-31,screen_grid,scout_candidates,smallcap_daily,2026-12-31,dev_2016_2020,,,,,,,15,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=15
+scout-cand-data-coverage-finra-russell-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=76
+scout-cand-data-sources-search-2027-01-01,screen_grid,scout_candidates,smallcap_daily,2027-01-01,dev_2016_2020,,,,,,,24,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=24
+scout-cand-event-screen-dropped-2026-12-27,screen_grid,scout_candidates,smallcap_daily,2026-12-27,dev_2016_2020,,,,,,,1,SCOUT_DROPPED,explicit_cm=[]; table_rows=0
+scout-cand-forward-stock-split-pre-effective-runup,screen_grid,scout_candidates,scout_candidate,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-intramonth-momentum-cycle,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-late-filings-nt-10k-10q-short-drift,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-lazy-prices-10k-10q-textual-change,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-learning-to-rank-cross-sectional-momentum,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-post-reconstitution-deletion-reversal,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-quality-filtered-index-deletions-nixt,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-revisit-20d-loser-longhold-2026-12-28,screen_grid,scout_candidates,smallcap_daily,2026-12-28,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-revisit-bigdrop-longhold-2026-12-28,screen_grid,scout_candidates,smallcap_daily,2026-12-28,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-revisit-earn-2.02-coverage-2026-12-28,screen_grid,scout_candidates,smallcap_daily,2026-12-28,dev_2016_2020,,,,,,,37,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=37
+scout-cand-revisit-earn-2.02-longhold-2026-12-28,screen_grid,scout_candidates,smallcap_daily,2026-12-28,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-smallcap-20d-loser-reversal,screen_grid,scout_candidates,smallcap_daily,,dev_2016_2020,,,,,,,1,SCOUT_NEARMISS,explicit_cm=[]; table_rows=0
+scout-cand-variance-risk-premium-range-spy,screen_grid,scout_candidates,scout_candidate,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
+scout-cand-wealth-creation-hh,screen_grid,scout_candidates,scout_candidate,,dev_2016_2020,,,,,,,1,SCOUT_CANDIDATE,explicit_cm=[]; table_rows=0
