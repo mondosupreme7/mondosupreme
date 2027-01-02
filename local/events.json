@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:53:20Z",
+ "updated": "2027-01-02T00:45:26Z",
  "sources": [
   {
    "name": "City of Cocoa",
@@ -11,7 +11,7 @@
    "name": "City of Cocoa",
    "url": "https://www.cocoafl.gov/common/modules/iCalendar/iCalendar.aspx?catID=15&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "City of Cocoa Beach",
@@ -29,7 +29,7 @@
    "name": "City of Titusville",
    "url": "https://www.titusville.com/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "name": "City of Titusville",
@@ -135,34 +135,6 @@
    "description": "7:30 \u2013 8:30. Happy Hour. Three-hour open bar 8:30 \u2013 9:30. Elegantly-served dinner with a live floor show featuring the Swingtimers Trio 9:30 \u2013 12:30. Dancing to Art Martin\u2019s Rock & Roll Revue with vocalists Tony Schillizi and the Swingtimers Trio Countdown to the New Year with the ball drop at Times Square, and cap it off with a champagne toast. Black tie suggested.",
    "source": "Visit Space Coast",
    "sourceUrl": "https://www.visitspacecoast.com/events/",
-   "kind": "event"
-  },
-  {
-   "id": "e0284cba7e3ee757",
-   "title": "City Hall Closed - New Year's Day",
-   "start": "2027-01-01T13:00:00Z",
-   "end": "2027-01-01T22:00:00Z",
-   "town": "Titusville",
-   "venue": "City Hall - 555 South Washington Avenue Titusville FL 32796",
-   "category": "Family",
-   "url": "https://www.titusville.com/calendar.aspx?EID=2488",
-   "description": "https://www.titusville.com/calendar.aspx?EID=2488",
-   "source": "City of Titusville",
-   "sourceUrl": "https://www.titusville.com/calendar.aspx",
-   "kind": "event"
-  },
-  {
-   "id": "9b52ffbb90cb88c9",
-   "title": "Brevard Count Dog Training Club Lure Course",
-   "start": "2027-01-01T14:00:00Z",
-   "end": "2027-01-01T22:00:00Z",
-   "town": "Cocoa",
-   "venue": "Cocoa Riverfront Park - 401 Riveredge Blvd. Cocoa FL 32922",
-   "category": "Family",
-   "url": "https://www.cocoafl.gov/calendar.aspx?EID=6364",
-   "description": "https://www.cocoafl.gov/calendar.aspx?EID=6364",
-   "source": "City of Cocoa",
-   "sourceUrl": "https://www.cocoafl.gov/calendar.aspx",
    "kind": "event"
   },
   {
@@ -915,7 +887,7 @@
    "town": "Port Canaveral",
    "venue": "Space Launch Complex 40",
    "category": "Launches",
-   "url": "https://ll.thespacedevs.com/2.2.0/launch/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=json",
+   "url": "https://ll.thespacedevs.com/2.2.0/launch/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
    "description": "Go for Launch \u00b7 SpaceX \u00b7 Falcon 9 \u00b7 Space Launch Complex 40",
    "source": "Launch Library 2",
    "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
